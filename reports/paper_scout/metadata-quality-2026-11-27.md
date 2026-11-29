@@ -11,7 +11,7 @@
 - **Future or imprecise source dates:** 4
 - **Persistent-memory reason without explicit memory evidence:** 0
 - **High-scoring agentic-AI papers without explicit memory evidence:** 0
-- **Maybe papers with core memory phrases:** 50
+- **Maybe papers with core memory phrases:** 51
 
 ## Year-Only Publication Dates
 
@@ -76,7 +76,8 @@
 
 ## Maybe Papers With Core Memory Phrases
 
-- **TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination** — maybe, 2026-11-25, precision=day, source=arxiv
+- **Semantic Density Does Not Predict Agent-Memory Collapse** — maybe, 2026-10-28, precision=day, source=openalex
+- **TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination** — maybe, 2026-11-25, precision=day, source=openalex
 - **Self-Knowledging APIs: Governed Runtime Memory as an Architectural Layer for Agent-Driven Business Services** — maybe, 2026-11-23, precision=day, source=openalex
 - **Epistemic Architectures of Agent Memory: From Index-Free Logs to Governed Consolidation** — maybe, 2026-11-23, precision=day, source=openalex
 - **DriftGuard: Online Memory-Drift Detection via Causal Attribution for LLM Agents** — maybe, 2026-11-19, precision=day, source=openalex
@@ -125,4 +126,3 @@
 - **Beyond Memory Leaderboards: Evaluating Scientific Memory as Budgeted Context Restoration** — maybe, 2026-07-18, precision=day, source=openalex
 - **MemPoison: Uncovering Persistent Memory Threats and Structural Blind Spots in LLM Agents** — maybe, 2026-07-16, precision=day, source=openalex
 - **PM-Bench: Evaluating Prospective Memory in LLM Agents** — maybe, 2026-07-14, precision=day, source=openalex
-- **Plausibly wrong: peer-voted retention can fall below random in capped shared memory for LLM agents** — maybe, 2026-07-05, precision=day, source=openalex

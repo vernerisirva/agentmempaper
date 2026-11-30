@@ -59,16 +59,237 @@
             <p>The strong performance that modern semantic correspondence methods achieve at standard thresholds plateaus sharply at fine-grained thresholds. We argue that this plateau stems not from the representational capacity of backbone features, but from a grid-tied readout. Patch-based vision transformers tokenize images on...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality reviewed</h2>
+      <p>The work addresses a well-motivated and quantified structural bottleneck in vision-transformer-based matching with a sound architectural formulation, clear implementation details, and solid empirical validation across established benchmark splits.</p>
+      <p>The paper transparently identifies limitations, noting that target-side quantization is merely mitigated by densification rather than eliminated, and that axis-aligned flat coordinate conditioning lacks geometric structure and coarse-to-fine hierarchy.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-11-30T14:55:29.404335+00:00.</p>
+        <p>Coverage: 41862 of 41862 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>standard448×448, patch-14 setting, 84.9% of
+ground-truth keypoints have no grid feature representing their precise lo-
+cation at PCK@0.01. This is a structural limitation at the representation
+level, independent of the matching strategy. We address this withIm-
+Corr: Sub-pixel Semantic Correspondence via Implicit F eature
+Decoding, which formulates correspondence estimation over a continu-
+ous feature field queryable at arbitrary continuous coordinates. A FiLM-
+conditioned decoder is trained to embed sub-pixel positional information
+into the feature field. On the source side, querying the field directly at
+the exact keypoint coordinate theoretically reduces the representation-
+level quantization error to zero; on the target side, decoding the field
+onto a grid arbitrarily denser than the backbone grid substantially re-
+duces quantization error. On SPair-71k andAP-10K(intra-species, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cross-
+species, and cross-family), ImCorr improves performance at fine-grained
+thresholds (PCK@0.01–0.05), achieving a 6.2 percentage point gain over
+the prior state of the art at PCK@0.01 on SPair-71k. These results ex-
+perimentally demonstrate that representational continuity is an effec-
+tive solution for precise semantic correspondence. Code is available at
+https://github.com/YusungChoi/ImCorr.
+Keywords:SemanticCorrespondence·ImplicitFeatureDecoding·Sub-
+pixel Localization</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ImCorr: Sub-pixel Semantic Correspondence via Implicit Feature Decoding 3
+Image Size Patch Size PCK@0.1 PCK@0.05 PCK@0.01
+224×224 14 2.70% 27.56% 96.23%16 5.30% 36.72% 97.22%
+448×448 14 0.26% 2.88%84.91%16 0.28% 5.41% 88.59%
+896×896 14 &lt;0.01% 0.22%44.06%16 0.03% 0.34% 55.16%
+T able 1:Proportion of keypoints unreachable within the PCK threshold (relative
+to target bounding box) when only feature map grid points are considered as candi-
+dates (SPair-71k, 499,188 keypoints). This represents a structural ceiling independent
+of backbone quality.
+where within the patch a keypoint lies, meaning that the keypoint&#x27;s exact po-
+sitional information is not reflected in the representation. For patch sizes 14
+and 16, the distance between a keypoint and its nearest patch center reaches
+mean values of 5.35px and 6.13px, and maximum values of 9.90px and 11.31px,
+respectively, irrespective of image </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>directly learning sub-pixel
+positional information that interpolation cannot produce. On the source side,
+the continuous field is queried directly at the exact keypoint coordinate, the-
+oretically eliminating the representation-level quantization error; on the target
+side, the feature field is decoded onto a grid denser than the backbone grid,
+substantially reducing quantization error.
+Experiments on SPair-71k [13] and AP-10K [18] show that ImCorr achieves
+consistentlysuperiorperformanceatfine-grainedthresholds(PCK@0.05,PCK@0.01).
+These results experimentally demonstrate that grid quantization — long ob-
+scured by the loose thresholds of standard benchmarks — is in fact the bot-
+tleneck of precise correspondence, and that representational continuity is its
+solution. Our contributions are summarized as follows:
+–We formalize and empirically demonstrate that the performance plateau </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We now present the concrete architecture that realizes the continuous feature
+fieldF I :R 2 →R C introduced conceptually in Section 3.1. We propose a FiLM
+(Feature-wise Linear Modulation)-conditioned decoder [15]. FiLM is a modula-
+tion technique that generates channel-wise scale and shift parameters from a
+conditioning input to transform a feature representation. This decoder is shared
+across all images, and takes as input a grid feature and a relative offset from the
+grid center to decode the feature at an arbitrary query coordinate.
+FiLM-Conditioned Decoder.The grid featureZis first transformed into a
+latent code map via a1×1convolution, from which the latent codez∗ =Z[ ˆx]of
+each grid point is retrieved. The offset∆=x−ˆxbetween the query coordinate
+xand the grid point ˆxis projected into a2C-dimensional vector via a two-layer
+MLPφ:
+[γ;β] =φ(∆)∈R 2C, (5)
+whereγ,β∈R C denote the </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>betweenxand the
+diagonally opposite grid point of each neighbor as weights. For training stability,
+a bilinear interpolation of the original grid featureZat the query coordinatexis
+added to the ensembled feature as a residual, and the result is finally projected
+ImCorr: Sub-pixel Semantic Correspondence via Implicit Feature Decoding 9
+to the output feature dimension via a linear layerψ, completingFI(x):
+FI(x) =ψ
+ X
+t
+St
+S ·f θ(z∗t ,x−v ∗t ) + Bilinear(Z,x)
+!
+, (8)
+whereS= Pt St andBilinear(Z,x)denotes the bilinear interpolation of the
+original grid featureZatx. Asxapproaches grid pointv ∗t, the corresponding
+weightS t increases, ensuring that the feature field transitions smoothly across
+grid boundaries. This decoder is applied symmetrically on both sides of cor-
+respondence estimation: on the source side, it is queried at the exact keypoint
+coordinatextoobtainF </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training.The objective of training is to learn a continuous feature fieldF I
+that faithfully represents the semantic feature at any queried coordinate, such
+that it can produce accurate correspondences at arbitrary sub-pixel locations.
+To this end, the backbone encoder is adapted from its pretrained weights via a
+lightweight parameter-efficient method [7], and is trained jointly with the FiLM-
+conditioned decoder.
+During training, a source-target image pair(I s,I t)is provided along with
+ground-truth keypoint coordinate pairs(x,y). The resulting featuresFs(x)and
+{Ft(q)}q∈G′ yield a predicted correlation distributionPoverG′ via softmax over
+sim(Fs(x), Ft(q)), where(i, j)indexes a candidate location onG′.
+Following MARCO [2], we supervise the predicted correlation distributionP
+with a Gaussian soft targetgσ centered at the ground-truth location, annealing
+σfromσ max toσ min over training </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to realize a coarse-to-fine curriculum:
+LCE =−
+X
+(i,j)
+gσ(i, j) logP(i, j). (9)
+Inference.At inference time, window soft-argmax [19] is applied within a lo-
+cal windowW( ˆy0)centered at the initial estimate ˆy0 obtained from Eq. (4),
+producing the final sub-pixel correspondence:
+ˆy=
+X
+q∈W( ˆy0)
+q·softmax(sim(F s(x), Ft(q))/τinf ). (10)
+This final step further reduces the residual quantization error introduced by the
+discrete gridG ′, yielding a continuous correspondence estimate.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use pretrained DINOv2-B/14 [14] as the backbone, kept frozen and adapted
+with LoRA [7], with input images resized so that the feature map is64×64.
+Training uses batch size 4 and Adam [8] with an initial learning rate of6×10−4;
+the Gaussian soft-target widthσis annealed from 3 to 1. On the target side
+we use a densification factor ofr= 4, and at inference window soft-argmax is
+applied within a window of size 45. Full training details, including the LoRA
+configuration and training cost, are given in the supplementary material.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from SPair-71k.
+Evaluation Metric.WeevaluateusingPercentageofCorrectKeypoints(PCK),
+the standard metric for semantic correspondence. A predicted keypoint is con-
+sidered correct if it falls within a radius ofα·max(h, w)from the ground-truth
+keypoint, wherehandwdenote the height and width of the target object bound-
+ing box on both SPair-71k and AP-10K (αbbox). We report results at three
+thresholdsα∈ {0.01,0.05,0.1}, with particular emphasis on performance at the
+fine-grained thresholds PCK@0.01 and PCK@0.05.</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 presents the quantitative comparison on SPair-71k [13] and AP-10K
+(intra-species, cross-species, and cross-family) [18]. ImCorr achieves a new state
+of the art at fine-grained thresholds (PCK@0.01, PCK@0.05) across all four
+benchmarks. At PCK@0.01, ImCorr improves over the previous best-performing
+method, MARCO [2], by+6.2%p on SPair-71k,+3.6%p on AP-10K intra-
+species,+3.5%p on cross-species, and+3.9%p on cross-family, while also ranking
+first on every benchmark at PCK@0.05. The margin over the runner-up meth-
+ods excluding MARCO, namely Geo-SC [19] and Jamais Vu [11], is considerably
+ImCorr: Sub-pixel Semantic Correspondence via Implicit Feature Decoding 11
+T able 2:Quantitative comparison on standard semantic correspondence benchmarks.
+We report per-image PCK (%,↑) at multiple thresholds on SPair-71k and three splits
+of AP-10K (intra-species, cross-species, cross-family). The </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>best and second-best results
+per column areboldedand underlined , respectively.§uses depth maps at training;†
+uses object masks at training;‡uses object masks at inference.
+SPair-71k AP-10K (I.S.) AP-10K (C.S.) AP-10K (C.F.)
+Method Backbone 0.01 0.05 0.10 0.01 0.05 0.10 0.01 0.05 0.10 0.01 0.05 0.10
+Unsupervised/Weakly Supervised
+DINOv2+NN [20] ViT-B 6.3 38.4 53.9 6.4 41.0 60.9 5.3 37.0 57.3 4.4 29.4 47.4
+DIFT [17] SD 7.2 39.7 52.9 6.2 34.8 50.3 5.1 30.8 46.0 3.7 22.4 35.0
+SD+DINO [20] SD+ViT-B 7.9 44.7 59.9 7.6 43.5 62.9 6.4 39.7 59.3 5.2 30.8 48.3
+DIY-SC [4] SD+ViT-B 10.1 53.8 71.6 - - 70.6 - - 69.8 - - 57.8
+Supervised methods
+NeMF [6] ResNet101 3.2 34.2 53.6 - - - - - - - - -
+DHF [10] SD 8.7 50.2 64.9 8.0 45.8 62.7 6.8 42.4 60.0 5.0 32.7 47.8
+SD+DINO (S) [20] SD+ViT-B 9.6 57.7 74.6 9.9 57.0 77.0 8.8 53.9 74.0 6.9 46.2 65.8
+GECO† [5] ViT-B 14.2 59.6 73.6 19.2 67.1 82.5 17.4 64.9 81.2 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>14.5 60.4 76.6
+Jamais Vu † §[11] SD+ViT-B 20.5 71.9 82.5 - - - - - - - - -
+Geo-SC‡ [19] SD+ViT-B 21.7 72.8 83.2 23.2 73.2 87.7 21.7 70.3 85.9 18.3 63.2 78.5
+MARCO† [2] ViT-L 27.0 77.6 87.2 32.6 77.4 89.1 32.2 76.6 88.3 28.5 71.1 83.4
+ImCorr(Ours) ViT-B 33.2 78.986.2 36.2 78.6 90.0 35.7 77.7 89.4 32.4 73.682.9
+larger: on SPair-71k at PCK@0.01, ImCorr outperforms Geo-SC by+11.5%p
+and Jamais Vu by+12.7%p.
+At the standard threshold (PCK@0.10), ImCorr also maintains competitive
+performance with existing state-of-the-art methods across SPair-71k, AP-10K
+intra-species, cross-species, and cross-family.
+Notably, these gains are achieved with fewer resources. ImCorr employs
+DINOv2-B/14[14]asitsbackbone,whereasMARCOreliesonthelargerDINOv2-
+L/14. Furthermore, while comparison methods including Geo-SC, MARCO, and
+Jamais Vu leverage additional supervisory signals such as object masks or depth
+maps </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ImCorr: Sub-pixel Semantic Correspondence via Implicit Feature Decoding 13
+T able 3:Ablation on source-side query and target-side decoding. We report per-image
+PCK (%,↑) on SPair-71k.✓denotes the component is enabled.
+Setting Src Tgt PCK@0.01 PCK@0.05 PCK@0.10
+Baseline 19.1 72.9 83.3
++ Src Query✓25.6 77.286.7
++ Tgt Decoding✓30.1 76.1 84.1
+Full model (Ours)✓ ✓33.2 78.986.2
+Gain over baseline +14.1 +6.0 +2.9
+Densification Factorr.Table 4 analyzes the effect of the densification factor
+rof the dense search gridG′. Asrincreases from 2 to 4, consistent improvements
+are observed at fine-grained thresholds: PCK@0.01 increases from 30.3 to 33.2,
+and PCK@0.05 from 76.2 to 78.9. This is attributable to the fact that a denser
+grid increases the likelihood that ground-truth locations previously unreachable
+within the candidate set become accessible. Beyondr= 4, however, PCK@0.01
+decreases </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PCK (%,↑) on SPair-71k.
+r PCK@0.01 PCK@0.05 PCK@0.10
+2 30.3 76.286.9
+4 33.2 78.986.2
+6 32.9 78.0 85.6
+8 31.7 77.1 85.1
+Inference Resolution.To ensure a fair comparison, we additionally evalu-
+ate ImCorr at an input resolution of 770, matching the inference resolution of
+MARCO [2], which holds the previous state of the art at fine-grained thresholds.
+Despite using a backbone that is 3.5×smaller than that of MARCO (DINOv2-B,
+86Mvs.DINOv2-L,303Mparameters)[14],ImCorrachieves32.1%atPCK@0.01
+on SPair-71k under this setting, outperforming MARCO (27.0%) by 5.1%p. This
+confirms that the performance gains stem from the structural design of the con-
+tinuous feature field, rather than from differences in input resolution or backbone
+capacity.
+Interpolation Baseline.To directly validate our claim that a continuous field
+cannot be substituted by interpolation, we additionally evaluate a variant of </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+baseline in Table 3 (a purely grid-based method that directly uses backbone
+grid features without the FiLM decoder) equipped with bilinear interpolation
+on both the source and target sides. This variant achieves 20.9% at PCK@0.01
+on SPair-71k, a modest improvement over the baseline (19.1%) but still sub-
+stantially below our full model (33.2%). This confirms that interpolation merely
+blends existing grid values without generating new position-specific semantic
+information, whereas the learned FiLM decoder directly learns to produce it.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While ImCorr enables feature queries at arbitrary sub-pixel coordinates, sev-
+eral limitations remain. The target-side quantization error is only substantially
+reduced through densification rather than eliminated, sinceG′ remains a finite
+discrete grid.
+More fundamentally, our decoder conditions on the relative offset of a query
+point through a single FiLM modulation, treating every location within a cell as
+a flat, axis-aligned coordinate. It therefore cannot represent where a query lies
+within a patch hierarchically, from coarse to fine, and its axis-aligned parameter-
+ization is misaligned with the orientation-agnostic, radius-based criterion that
+PCK employs. As a result, precise localization within a single patch remains
+an open problem, and accuracy at the strictest threshold is still far below that
+at the standard threshold. Encoding within-cell position in a more </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>structured,
+geometry-aware manner is a promising direction for future work.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Implementation Details
+Backbone and adaptation.We use pretrained DINOv2-B/14 [14] as the backbone
+encoder. Input images are resized such that the resulting feature map has a
+spatial resolution of64×64(an input resolution of896×896). The backbone
+weights are kept frozen and adapted with LoRA [7] (rank 16,α= 1, i.e., scaling
+α/rank= 1/16), applied to the second MLP projection (fc2) of the last six
+transformer blocks (blocks 6–11, 0-indexed).
+Decoder.The offset MLPφhas a hidden dimension of 64. The rendering MLP
+ρis width-preserving (C→C→C) with a pre-activation design, as described
+in Sec. 3.2.
+Training.Training uses a batch size of 4 and the Adam optimizer [8] with an
+initial learning rate of6×10−4 and a StepLR scheduler. The standard deviation
+σof the Gaussian soft target is annealed fromσmax = 3toσ min = 1over the
+course of training. Training runs for 5 epochs on a single NVIDIA A100 </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SXM,
+taking approximately 30 hours.
+Inference.On the target side, a densification factor ofr= 4is applied to the
+dense search gridG′, yielding a256×256candidate lattice. Window soft-argmax
+is applied within a local window of size 45 to produce the final sub-pixel corre-
+spondence.</blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -107,7 +328,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

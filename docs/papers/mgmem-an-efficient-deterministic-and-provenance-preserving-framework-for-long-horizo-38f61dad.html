@@ -59,16 +59,220 @@
             <p>Long-horizon Large Language Model (LLM) agents need persistent memory that surfaces the right past interaction at the right time across thousands of turns. Many systems index by invoking generative LLMs to rewrite history into summaries, facts, or knowledge graphs--a step that is (a) costly (thousands of generative...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality reviewed</h2>
+      <p>MGMem presents a solid, well-motivated systems contribution to agent memory that eliminates expensive generative LLM calls during indexing. The experimental design is rigorous, featuring controlled local re-runs, detailed ablations, sensitivity analysis, and human validation.</p>
+      <p>The manuscript explicitly addresses its current scope restriction to English dialogue, dependence on parser quality, graph computation scaling with conversation length, and evidence coverage trade-offs on multi-session queries [E97719a427f08521e-B0087].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-11-30T14:56:08.056607+00:00.</p>
+        <p>Coverage: 95145 of 95145 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-horizon Large Language Model (LLM) agents need persistent memory that
+surfaces the right past interaction at the right time across thousands of turns. Many
+systems index by invoking generative LLMs to rewrite history into summaries,
+facts, or knowledge graphs—a step that is (a) costly (thousands of generative calls
+per build), (b) non-deterministic (undermining reproducibility and giving inconsis-
+tent answers across runs), and (c) provenance-erasing (the reader sees synthesized
+text, not the original turn). We propose MGMem, a framework with no generative
+indexing calls that replaces this step with a deterministic discriminative-parser
+pipeline: recurring mentions across sessions are organized into an incidence graph,
+question mentions are resolved by a subject-conditioned three-stage resolver, and
+raw dialogue episodes are returned to the reader. On English multi-session </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recurring mentions across sessions into an
+incidence graph, and returns the original dialogue episodes to the reader so that the audit trail from
+answer to source is preserved by construction. The framework isefficient(zero generative LLM calls
+during indexing),deterministic(the same input produces the same index), andprovenance-preserving
+(the reader sees raw dialogue episodes, never synthesized text). Figure 1 positions MGMem on
+the indexing-cost vs. end-to-end QA-accuracy plane, where it combines high accuracy with zero
+generative indexing calls.
+Contributions.
+(1) MGMem provides a memory-system architecture that is simultaneously efficient (zero
+generative indexing calls), deterministic, and provenance-preserving (raw dialogue episodes
+are returned to the reader).
+(2) We introduce a subject-conditioned three-stage resolver (exact → subject-local bridge →
+full-graph bridge) over an </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MGMem represents long-term memory as an undirected weighted graph
+G= (V,E G,R, ϕ),(1)
+where V is a set of normalizedmention types—people, places, objects, activities, dates, and other
+content-bearing expressions—each identified by a deterministic lexical key, so distinct surfaces such
+as rainbow sidewalks and the rainbow sidewalk collapse to a single node. For each e∈ E,
+letT e ⊆ Vbe its mention set. Edges are weighted by episode-level co-occurrence,
+wuv =
+{e∈ E:u, v∈T e},(2)
+and the incidence relation R={(v, e) :v∈T e} records every node&#x27;s source episodes, giving G
+its provenance: any node, edge, or downstream score can be traced back to specific dialogue turns.
+Finally, ϕ(·) :V →R d is a dense embedding map over mention keys, used only for query-time
+bridging. The graph is intentionally weaker than a knowledge graph: an edge records co-occurrence,
+not entailment or causation, and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mention identification.Following the memory literature, &quot;LLM call&quot; denotes generative LLM
+inference; MGMem issues none during indexing. We extract mentions with spaCy [Honnibal et al.,
+2020] using the transformer-based pipeline en_core_web_trf, a discriminative parser that returns
+deterministic token-level annotations (POS, dependency, named entity). A progressive cascade over
+the parse—named entities on a closed proper-noun whitelist, noun chunks, verb-headed subtrees,
+POS patterns, and content singletons—collects each turn&#x27;s mentions in trust order; the union of a
+turn&#x27;s mentions with the speaker identifier forms the episode mention set Te. Cascade stages, the
+proper-noun whitelist, and a worked example are deferred to Appendix A.
+Lexical normalization and merging.A normalizer ν(·) maps each surface to a canonical key
+via speaker alias resolution if the surface matches a known </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The question q is mapped to content mentions Mq and subjects Aq ⊆M q by running thesame
+extractor as indexing over the question text. A mention enters Aq iff its dependency tag is
+nsubj/nsubjpass or it matches a known speaker alias. Source-aligned parsing is critical: with
+one extractor on both sides, modifier and verb tokens (e.g.specific themes,explored) become valid
+lookup keys rather than being silently dropped by a question-only LLM parser. Each m∈M q is then
+localized by a three-stage resolver, with at most k=5 accepted evidence nodes per mention (Stage 1
+first; up tok ego=3from Stage 2; remaining slots from Stage 3).
+Stage 1 (exact).Ifν(m)∈ V, the corresponding node is taken withω= 1.0.
+Stage 2 (subject-local bridge).Subjects are projected into the graph as A⋆q ={ν(a) :a∈A q} ∩ V,
+defining the ego graph
+N(A ⋆q) =  [
+a∈A⋆q
+{v∈ V:w av &gt;0}
 
-        <ul></ul>
+\A ⋆q.(3)
+For each m unresolved by Stage </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let Z Vq be the set of evidence nodes from the resolver, with confidence ω(v) and a flag indicating an
+exact or bridged origin. For each episode e, the hit set H(e, q) =Te ∩Z Vq collects matched nodes;
+episodes withH=∅are excluded. The remaining episodes are ranked by an additive composition
+S(e, q) =S evi(e, q) +Scov(e, q) +Scoh(e, q).(4)
+The evidence term aggregates the IDF-weighted, confidence-modulated contribution of every hit:
+Sevi(e, q) =
+X
+v∈H(e,q)
+idf(v)·ω(v) α,(5)
+with ω(v) = 1 for an exact (Stage 1) hit andω(v)∈(0,1) for a bridged hit (thecos similarity recorded
+by Stage 2 or 3). The IDF is a square-root variant, idf(v) =
+p
+log(N/df v) for 0&lt;df v &lt; N(and
+zero for hub nodes with df v =N , such as the two speaker identifiers that appear in every episode),
+with N=|E| . The √· compresses dynamic range so a single rare proper noun does not dominate
+scoring; the exponent α= 2 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>detailed in Appendix G (Table 8).
+Baselines and baseline provenance.We compare against retrieval baselines (BM25 [Robertson and
+Zaragoza, 2009], Dense, BM25+Dense Hybrid via reciprocal-rank fusion [Cormack et al., 2009],
+NaiveRAG, HippoRAG 2 [Gutiérrez et al., 2025]) and generated-memory systems (A-Mem [Xu
+et al., 2025], Mem0 [Chhikara et al., 2025], LightMem [Fang et al., 2026], MemoryOS [Kang et al.,
+2025], AnchorMem [Shen et al., 2026], EMem [Zhou and Han, 2025]). Dense and Hybrid use the
+all-MiniLM-L6-v2 episode encoder [Reimers and Gurevych, 2019] consistent with prior LoCoMo
+memory comparisons.MGMem, EMem, AnchorMem, LightMem, and Hybrid are locally rerun
+with seeds 42–44 under the same raw conversations, question set, reader, judge, QA prompt, and
+evaluation code.Other generated-memory rows are retained as reference values from Shen et al.
+[2026], Fang et al. [2026], Xu et al. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method Single-Hop Multi-Hop Open-Domain Temporal Overall
+Retrieval baselines
+BM25 71.11 34.75 38.54 55.76 59.22
+Dense† 64.21 48.23 50.00 48.91 57.14
+Hybrid‡ 78.83 46.45 47.22 58.15 66.62
+NaiveRAG 61.24 41.49 45.83 43.61 52.99
+HippoRAG 2 66.11 55.67 50.00 59.50 61.82
+Full Context 14.15 18.79 27.08 10.59 15.06
+Generated-memory systems
+A-Mem 57.40 42.91 23.96 51.09 51.35
+Mem0 45.54 30.85 28.12 33.96 39.31
+LightMem67.30 51.30 45.83 64.38 62.42
+MemoryOS 55.65 56.74 42.71 23.36 48.31
+AnchorMem81.21 56.62 48.26 66.98 71.69
+EMem85.77 54.61 46.18 65.11 73.29
+Ours87.79 57.80 49.65 68.43 75.89
+Table 1: LoCoMo QA accuracy (%); reader: GPT-4o-mini, judge: Qwen2.5-32B-Instruct. MGMem,
+Hybrid, EMem, AnchorMem, and LightMem report means over three locally matched runs (seeds
+42–44); bold marks the largest mean among these methods. Other retrieval rows retain original
+single-run values; A-Mem, Mem0, </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval; its 15.06% accuracy reflects the lost-in-the-middle effect
+(Appendix B) and motivates indexed memory access.
+7
+Method Complete indexing (s) Gen. calls Gen. tokens (M)
+MGMem199.02±43.370 0
+AnchorMem984.26±41.76 4,058.7±21.1 3.989±0.029
+EMem2,816.44±273.39 6,081.3±5.5 3.792±0.004
+LightMem2,552.47±100.63 309.0±4.4 0.860±0.003
+BM251.67±0.080 0
+Dense13.62±0.170 0
+Hybrid13.53±0.760 0
+NaiveRAG12.98±0.390 0
+Table 3: Complete indexing cost over all ten LoCoMo conversations, mean ± sample standard
+deviation across three fresh-index local runs. Wall time includes initialization, segmentation, parsing,
+embedding, graph construction, and serialization as applicable. Software installation and model
+downloads are excluded. Generative calls/tokens are separate from total computation.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>turns through R; generated answers can still be unsupported. A stratified 200-answer human
+audit finds94.00%evidence support and94.50%human–judge agreement (Appendix F).
+Online cost.In the three-run profiling experiment, retrieval and reader wall totals over LoCoMo are
+159.36±45.10s and207.28±4.34s, respectively; resource details are in Appendix A. The reader
+sees at most five raw episodes. This bounds the returned item count, while token count depends on
+segmentation and retrieval still depends on graph size.
+LongMemEval transfer.On the full LongMemEval-S benchmark ( 500 questions, six types),
+MGMem reaches 72.60% overall, versus BM25 at 74.60% and Hybrid at 73.80%,and leads or ties
+on single-session types among local retrieval comparisons (Table 8; quoted generated-memory rows
+are not strictly matched-protocol).
+Additional ablations on the IDF variant and dense-fusion strategy, as </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>function of retrieval rank, broken down by question
+category. MGMem (blue, solid) and Hybrid (orange, dashed) under the same reader / judge configu-
+ration.
+Method All ten conversationsconv-26Excludingconv-26
+MGMem75.89±0.10 77.19±1.90 75.74±0.25
+EMem73.29±0.10 74.78±1.52 73.13±0.22
+AnchorMem71.69±0.36 76.97±1.14 71.11±0.50
+LightMem62.42±0.10 64.47±1.74 62.20±0.15
+Table 6: Accuracy (%), mean ± sample SD over seeds 42–44. Excluding the development conversa-
+tion leaves 1,388 questions.
+Repeated runs and development exclusion.For the paired MGMem–EMem interval, 10,000
+replicates resample ten conversation IDs with replacement, retain all question pairs within each
+conversation, and compute question-count-weighted differences. The same sampled conversation
+list is applied to all seeds before averaging; the percentile 95% interval is [+0.22,+5.15] pp. Only
+ten clusters are available. </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>F1/BLEU-1 means (sample SD) are 0.3988 (0.0006)/0.3365 (0.0006)
+for MGMem, 0.3955 (0.0005)/0.3263 (0.0011) for EMem, 0.3588 (0.0026)/0.2920 (0.0030) for
+AnchorMem, and 0.3434 (0.0028)/0.2713 (0.0015) for LightMem.
+Human audit and adversarial questions.Two annotators independently check 50 answers per
+answerable category and agree on final labels. Human–judge agreement is 46/50 multi-hop, 48/50
+temporal, 46/50 open-domain, and 49/50 single-hop (189/200 overall; 94.50%, Wilson 95% CI
+[90.42%, 96.90%]). Evidence support counts are 46, 48, 45, and 49 (188/200; 94.00%, CI [89.81%,
+96.53%]). These are category-balanced sample rates. In matched Run 42 over 446 adversarial
+questions, correct refusals are 153 for MGMem (34.30%, CI [30.05%, 38.83%]), 144 for Hybrid
+(32.29%, [28.11%, 36.76%]), and 123 for AnchorMem (27.58%, [23.64%, 31.90%]).
+17</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>67.60
+Hybrid‡ 95.71 96.4380.00 65.4160.90 71.79 73.80
+NaiveRAG 90.00 98.21 53.33 48.48 39.85 67.95 61.00
+Full Context 87.14 89.29 36.67 45.45 31.5876.92 56.80
+Generated-memory systems
+A-Mem 92.86 96.43 46.67 48.87 47.36 64.11 62.60
+Mem0 81.43 41.07 60.00 46.21 40.15 70.12 53.61
+LightMem 87.14 32.14 68.18 71.74 67.18 83.12 68.64
+MemoryOS 80.00 64.29 30.00 31.06 32.33 48.72 44.80
+Ours 97.14 100.00 80.00 55.64 61.65 75.64 72.60
+Table 8: End-to-end QA judge accuracy on LONGMEMEVAL-S [Wu et al., 2025] (%), broken down
+by the six question types. Generated-memory rows are quoted references; highlighting compares
+local retrieval rows only.
+Multi-session and temporal coverage.Incomplete all-session coverage is one measured factor,
+especially for temporal questions, and does not explain the full multi-session gap. Conditional
+accuracies are not a controlled cross-method comparison. The paired </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>H Additional Ablations
+Component ablation: full retrieval metrics.Table 10 reports the per-ablation hit@1, hit@5,
+MRR, and absolute / relative drops in judge accuracy that underlie the heatmap in Figure 4 (b).
+Variant Hypothesis testedhit@1 hit@5 MRR Judge Acc.∆pp∆%
+Full MGMem all mechanisms 0.591 0.837 0.701 0.7485 0.00 —
+w/ LLM query parser query mentions from separate LLM parser 0.574 0.829 0.689 0.723−2.6−3.4
+Exact match only flat literal mention-IDF access 0.533 0.790 0.651 0.689−6.0−7.9
+w/o IDF remove rare-mention weighting 0.559 0.802 0.669 0.708−4.1−5.4
+w/o subject-local bridge remove subject ego expansion 0.534 0.791 0.652 0.688−6.1−8.1
+w/o graph coherence remove co-occurrence tie-shaper 0.574 0.830 0.689 0.727−2.2−2.9
+w/o conservative dense remove dense tie-break 0.548 0.811 0.664 0.706−4.3−5.7
+Stage-isolation ablation
+Stage 1+2, no Stage 3 disable full-graph bridge stage only </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hyperparameter-light design: the production setting is robust within the practical
+neighborhood, and no axis is fragile.
+Sweep axis Setting hit@1 hit@5 hit@10 MRR
+θ(prod 0.45)
+θ= 0.350.5898 0.8379 0.8952 0.7011
+θ= 0.45(prod) 0.5911 0.8372 0.8932 0.7010
+θ= 0.550.5879 0.8359 0.8926 0.6998
+k(prod 5)
+k= 30.5911 0.8372 0.8919 0.7014
+k= 5(prod) 0.5911 0.8372 0.8932 0.7010
+k= 100.5885 0.8366 0.8926 0.6995
+α(prod 2)
+α= 10.5833 0.8385 0.8945 0.6965
+α= 2(prod) 0.5911 0.8372 0.8932 0.7010
+α= 30.5885 0.8294 0.8913 0.6980
+α= 40.5879 0.8249 0.8887 0.6957
+β(prod 0.3)
+β= 0.00.5918 0.8359 0.8926 0.7007
+β= 0.3(prod) 0.5911 0.8372 0.8932 0.7010
+β= 0.50.5905 0.8366 0.8932 0.7007
+β= 0.70.5905 0.8359 0.8932 0.7007
+γ(prod 0.2)
+γ= 0.00.5918 0.8372 0.8926 0.7014
+γ= 0.2(prod) 0.5911 0.8372 0.8932 0.7010
+γ= 0.40.5911 0.8366 0.8932 0.7007
+γ= 0.60.5911 0.8372 0.8932 0.7007
+Table 14: Five-axis sensitivity sweep on </blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -107,7 +311,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

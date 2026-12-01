@@ -59,16 +59,190 @@
             <p>Feature recovery targets the geometry of a clean visual representation; multimodal prediction depends on how a readout uses that representation. We examine this distinction in controlled systems connecting a shared visual encoder to frozen language-side models through learned readouts. Across four downstream models...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality reviewed</h2>
+      <p>This study is a well-controlled, methodologically sound investigation that clearly decouples representation fidelity from interface usability. The experimental protocols, controls, and uncertainty analyses are comprehensive, fully meeting the criteria for inclusion.</p>
+      <p>The authors transparently report that example-level bootstrap resampling may understate within-image correlation, that cross-model differences reflect diagnostic readout behavior rather than native architecture capabilities, and that five-checkpoint correlations remain exploratory.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-01T22:20:42.976886+00:00.</p>
+        <p>Coverage: 55446 of 55446 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Feature recovery targets the geometry of a clean visual representation; multimodal prediction depends on how a readout uses that
+representation. We examine this distinction in controlled systems connecting a shared visual encoder to frozen language-side
+models through learned readouts. Across four downstream models and nine benchmarks, recovery has mixed effects under a
+clean-trained readout. Readout adaptation improves the reported utility in most evaluated model–benchmark combinations, yet
+adapting directly to raw features is often competitive with or better than adapting after explicit recovery. In a GQA control,
+additional readout training on recovered clean features raises the score from 58.82 to 59.35, while adaptation using recovered
+clean and corrupted features reaches 59.67. This limits attribution of the entire adaptation gain to distribution matching. Separate
+fidelity </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>representation–readout eval-
+uation that distinguishes the utility effect of recovery
+under a fixed readout, the effect of readout adaptation,
+and the marginal benefit of recovery when both readouts
+are adapted.
+• Across four downstream models and nine benchmarks,
+we show that recovery-only utility effects are hetero-
+geneous, readout adaptation improves recovered-input
+utility in most evaluated settings, and explicit recovery
+provides no consistent advantage over direct adaptation
+to raw corrupted features.
+• We complement these utility comparisons with separate
+representation-fidelity analyses, a clean-only continua-
+tion control, adaptation-data scaling, task-agnostic recov-
+ery, and statistical and corruption-level diagnostics.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We study how representation recovery and readout adaptation
+affect multimodal prediction. Our controlled system consists
+of a shared visual encoder, a model-specific readout, and a
+frozen language-side model. We intervene on the represen-
+tation supplied to the readout and on the readout parameters,
+while measuring the resulting feature fidelity and downstream
+utility. Figure 2 summarizes this design.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To study the relationship between representation recovery
+and downstream utility, we train recovery modules using
+3
+paired clean and corrupted visual representations without
+downstream multimodal supervision.
+The recovery module maps a corrupted representation to a
+recovered representation,
+ˆz=Rθ(˜z).(7)
+A common restoration component of the recovery objective
+is
+Lrest =λ 1∥ˆz−z∥22 +λ 21−cos(ˆz, z).(8)
+Different recovery configurations may augment this restora-
+tion component with additional structure-preserving regular-
+ization. In particular, the task-agnostic Open Images recovery
+configuration uses the auxiliary terms reported in Appendix 9.
+Recovery modules are trained with representation-level su-
+pervision and no downstream question–answer labels. For
+each recovery setting, the trained module is held fixed during
+readout adaptation and downstream evaluation. Representa-
+tion </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test readout dependence by adapting the readout while
+holding the visual encoder and recovery module fixed. This
+intervention measures how updating the readout changes the
+utility of a given representation.
+For each evaluated MLLM m, we construct a model-
+specific replacement readout P (m) that maps the shared DI-
+NOv3 representation space into the native visual-token space
+expected by the frozen downstream model:
+P (m) :Z → T(m).(9)
+We first train a clean-trained interface using clean visual
+representations:
+P (m)f = arg minP ℓ(P(z), t(m)),(10)
+Here, t(m) denotes the native visual-token target supplied
+by the original MLLM visual pathway. In the main GQA
+experiments, this target is extracted from the corresponding
+clean image.
+The clean-trained readout serves as the fixed reference con-
+dition. Each adapted readout is initialized from the corre-
+sponding clean-trained readout and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate a 2×2 design that varies the representation
+supplied to the readout and whether the readout is adapted.
+The representation is either the encoder output directly (Raw)
+or the output of the recovery module (Recovered); the read-
+out is either held at its clean-trained parameters (Frozen) or
+adapted to the corresponding input distribution (Adapted).
+This yields Raw-Frozen, Recovered-Frozen, Raw-Adapted,
+and Recovered-Adapted. The following contrasts distinguish
+the utility effects of recovery, readout adaptation, and their
+combination.
+Recovery effect.Comparing Recovered-Frozen and Raw-
+Frozen measures the downstream utility effect of inserting the
+recovery intervention while keeping the readout fixed:
+∆rec =U(Recovered-Frozen)
+− U(Raw-Frozen). (12)
+A non-positive point estimate of∆rec indicates no observed
+utility gain under the fixed readout. Interpreting this result
+as DUG </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first compare the utility effects of recovery and readout
+adaptation across models and benchmarks.
+Table 1 reports the four controlled conditions across four
+models and nine benchmarks. Recovery under a frozen read-
+out does not yield a consistent utility gain; its effect varies
+across tasks and architectures.
+Changing the readout produces a substantially more con-
+sistent effect. Holding the recovered input fixed, Recovered-
+Adapted outperforms Recovered-Frozen in 33 of 36 model–
+benchmark combinations. Because the representation is un-
+changed within each comparison, this result establishes sub-
+stantial readout dependence of downstream utility.
+Explicit recovery, however, provides no uniform advantage
+once the readout is adapted. Recovered-Adapted exceeds
+Raw-Adapted in only 10 of 36 combinations; direct adapta-
+tion to raw corrupted features is competitive with or better
+than </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Control
+Fidelity varies across recovery settings. The task-specific mod-
+ule does not improve encoder-space fidelity on the GQA diag-
+nostic subset (Appendix F), whereas the Open Images-trained
+module improves all four fidelity metrics on ImageNet-1K
+(Appendix B.3). These measurements characterize different
+recovery and evaluation settings.
+To distinguish distribution matching from additional read-
+out optimization, Table 2 adds a clean-only continuation con-
+trol to the canonical LLaV A-1.5 GQA setting.
+With the same initialization and optimization budget, clean-
+only adaptation raises GQA from 58.82 to 59.35; including
+recovered corrupted inputs reaches 59.67. Thus, the full
+0.85-point gain cannot be attributed solely to matching the
+corrupted-input distribution.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>performance is not monotonic
+5
+Figure 3.Representation recovery and readout adaptation affect downstream utility through different interventions. The four conditions
+compare raw and recovered features under frozen and adapted readouts. Recovery has heterogeneous utility effects under a fixed readout, while
+adaptation can change the utility of the same representation.
+Table 1.Downstream utility across four models and nine benchmarks. Scores follow Appendix A.5 and characterize controlled systems using
+a shared DINOv3 encoder and model-specific replacement readouts. The best and second-best results within each setting are highlighted.
+Model Condition GQA TextVQA TallyQA POPE VQAv2 VizWiz MMStar BLINK NaturalBench
+LLaV A-1.5
+Raw-Frozen 58.99 9.96 54.00 82.42 65.45 17.83 27.53 36.12 46.86
+Recovered-Frozen 58.82 9.57 49.01 80.91 64.62 17.29 27.38 36.1445.69
+Raw-Adapted 59.74 10.11 55.29 82.47 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10.38 36.67 77.73 26.19 11.54 35.78 25.43 47.16
+Table 2.Matched-optimization control on GQA. Clean-only adaptation excludes recovered corrupted inputs; scores are percentages.
+Condition Adaptation input GQA↑∆vs. Frozen
+Recovered-Frozen Frozen 58.82 0.00
+Clean-only Adapted Recovered clean 59.35 +0.53
+Recovered-Adapted Recovered clean + corrupted 59.67 +0.85
+in data scale. For example, raw-input GQA reaches 59.65 at
+10%, compared with59.44at100%.
+The amount of data needed to exceed the frozen baseline
+also depends on the representation and task. At 5% on POPE,
+the raw-input score of 81.88 remains below Raw-Frozen
+(82.42), while the recovered-input score of 81.94 exceeds
+Recovered-Frozen (80.91). Thus, smaller adaptation sets can
+improve utility, but do not uniformly match or exceed the
+frozen baselines.
+Task-specific versus task-agnostic recovery.We evaluate
+a recovery module trained on </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bolded.
+Recovery Training Condition GQA POPE VQAv2 VizWiz MMStar BLINK NaturalBench
+Task-specific Recovered-Frozen 58.82 80.91 64.62 17.29 27.38 36.1445.69Recovered-Adapted 59.67 82.18 66.53 18.28 27.7135.12 46.92
+OpenImages Generic Recovered-Frozen 59.09 82.37 65.29 17.79 27.24 35.82 47.03Recovered-Adapted 59.84 82.51 66.63 18.30 28.78 36.17 47.36
+mixed: GQA and NaturalBench improve slightly, while the
+other five benchmarks decrease relative to Raw-Frozen. Read-
+out adaptation increases all seven benchmark scores (Table 4),
+including GQA (59.09→59.84 ), VQAv2 (65.29→66.63 ),
+and MMStar (27.24→28.78 ). The utility gains from read-
+out adaptation therefore extend to recovery trained on task-
+agnostic data.
+The ImageNet fidelity evaluation and downstream utility
+evaluations use different datasets. They characterize the same
+recovery module but do not constitute matched </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We additionally evaluate the Open Images-trained recovery module on held-out ImageNet-1K representations. This test measures
+whether the generic recovery module improves representation fidelity independently of downstream multimodal supervision.
+Table 15.Representation-level validation of the task-agnostic Open Images recovery module on ImageNet-1K. Lower error and higher
+similarity are better.
+Representation MSE↓Norm-MSE↓Cosine↑Alignment↑
+Raw 0.003091 0.032864 0.982917 0.993639
+Recovered0.002993 0.031825 0.983556 0.994151
+Recovery reduces both reconstruction-error metrics and increases both similarity metrics on ImageNet-1K, extending its
+fidelity improvements to a dataset distinct from the Open Images training set.
+C Statistical Reliability
+We evaluate the stability of the controlled comparisons across random seeds and quantify uncertainty using paired bootstrap
+confidence intervals.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>raw-adaptation effect by ∆raw, and the
+marginal recovery effect after adaptation by∆ marg.
+∆rec =U(Recovered-Frozen)− U(Raw-Frozen),(15)
+∆adapt =U(Recovered-Adapted)− U(Recovered-Frozen),(16)
+∆raw =U(Raw-Adapted)− U(Raw-Frozen),(17)
+∆marg =U(Recovered-Adapted)− U(Raw-Adapted).(18)
+Table 17.Paired-bootstrap confidence intervals for the controlled utility effects on LLaV A-1.5. Each entry reports the percentage-point
+difference followed by its 95% percentile confidence interval.95% percentile confidence interval. Differences are computed before rounding
+and may differ by0.01percentage points from subtracting the displayed scores.
+Benchmark∆ rec ∆adapt ∆raw ∆marg
+GQA−0.17 [−0.44,0.11] +0.85 [0.58,1.14] +0.75 [0.53,0.96]−0.07 [−0.26,0.12]
+TextVQA−0.39 [−0.60,−0.18] +0.40 [0.18,0.62] +0.16 [−0.02,0.34]−0.14 [−0.29,0.01]
+TallyQA−4.99 [−5.41,−4.59] +5.72 [5.29,6.16] +1.28 [0.98,1.57]−0.55 </blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -107,7 +281,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

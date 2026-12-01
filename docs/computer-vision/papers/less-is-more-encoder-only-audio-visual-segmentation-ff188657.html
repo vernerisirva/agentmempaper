@@ -59,16 +59,187 @@
             <p>Audio-Visual Semantic Segmentation (AVSS) aims to identify, segment, and classify sound-emitting objects in video frames. Previous Transformer-based AVSS approaches largely inherit design principles from image segmentation models. Recent studies show that these image segmentation models contain redundant components...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality reviewed</h2>
+      <p>The work presents a clean, well-scoped architectural simplification backed by reproducible benchmark metrics and informative ablations on audio-visual semantic segmentation.</p>
+      <p>The authors identify that in very low-data settings (such as S4 and MS3 without AVSS scale), specialized models with built-in inductive biases can outperform plain ViT models.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-01T22:19:26.314959+00:00.</p>
+        <p>Coverage: 29469 of 29469 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Audio-Visual Semantic Segmentation (A VSS) aims to identify, seg-
+ment, and classify sound-emitting objects in video frames. Previous
+Transformer-based A VSSapproaches largely inherit design princi-
+ples from image segmentation models. Recent studies show that
+these image segmentation models contain redundant components that
+contribute little to the segmentation performance. Following this in-
+sight, we proposeEncoder-onlyAudio-VisualSegmentation ( EASE).
+EASE runs at up to 365 FPS, 3 × faster than prior State-of-the-
+Art (SotA) A VS models at comparable accuracy, and trains in under
+11 GPU-hours. Furthermore, we achieve SotA A VSSperformance
+across different backbones and input resolutions. Our results demon-
+strate that A VSScan be both simpler and faster, providing a scalable
+foundation for future research and real-time applications. Code,
+model weights, and samples are available at </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>summarized as follows: i) a simple,
+strong, and efficient baseline for A VSthat enables adopting VFMs
+for A VS, ii) a model-agnostic cross-modal fusion technique with
+audio feature enhancement, and iii) extensive experiments on all
+A VSsub-tasks to demonstrate the balance between segmentation
+performance and efficiency of our method.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Encoder-onlyAudio-VisualSegmentation ( EASE), presented in
+Fig. 2, is a simplified approach for A VSbuilt on top of a plain ViT
+architecture making it fully compatible with modern VFMs. It also
+introduces new components: a Gumbel-Softmax-based audio feature
+enhancement module, a mid-backbone audio query injection strategy,
+and a bidirectional audio-visual fusion module with learned soft
+clustering. Our model achieves state-of-the-art performance while
+being up to3×faster than existing methods.
+Audio Feature Extraction.We follow the standard pipeline es-
+tablished in [1, 2]. Audio is encoded with a pretrained and frozen
+VGGish [35] encoder, producing frame-level features fa ∈R T×128 ,
+where T is the number of frames. This yields a single feature vec-
+tor per frame, which lacks discriminative semantic structure across
+different sound sources and intra-class variations.
+To address this, we </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>introduce a clustering step that groups audio
+features around K learned semantic centers ca ∈R T×K×128 . Each
+frame is assigned to the centers based on feature similarity, producing
+audio representations that better capture semantic variation within
+and across sound categories. We refer to this process asaudio fea-
+ture enhancement. In our experiments, setting K to the number of
+semantic classes in A VSBench [1, 2] yielded the best results.
+The cluster assignments are learned end-to-end via the Gumbel-
+Softmax operation, which enables discrete-like cluster selection while
+remaining fully differentiable during training. Standard softmax
+produces soft, distributed assignments across all K centers, whereas
+Gumbel-Softmax encourages sparser, more committed assignments
+that correspond to distinct semantic categories. Following [36], we
+use ca to compute a discriminative semantic enhancement </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>backbone into two stages at block L1.
+The first stage processes visual tokens independently, producing rich
+visual representations fm ∈R T×N m×D, where Nm is the number
+of patch tokens, andDis the shared feature dimension.
+After L1 blocks, we generate sparse audio queries from the en-
+hanced audio feature ˆfa using the query generator (Query Genin
+Fig. 2). This is done by cross-attending ˆfa with a learnable query
+vector, using ˆfa as keys and values. The audio representation is then
+projected to a shared feature dimension D of the visual backbone,
+yielding a set of sparse queriesq∈R T×N q ×D, where Nq is the num-
+ber of query tokens. Since fm already carries positional information
+from the L1 stage, learnable positional encodings are added only to
+q. The queries are then concatenated with the visual token sequence
+along the sequence dimension to form the joint cross-modal sequence
+s(0) </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Audio-Visual Fusion Module.The A V Fusionmodule takes vi-
+sual mask features f (l−1)m and enhanced audio features ˆfa as input
+and returns enhanced visual tokens ˜f (l)m . It operates only on token
+sequences of dimension D, so it imposes no constraints on the visual
+backbone and applies to any ViT-based model without modification.
+Prior to fusion, ˆfa is projected to the shared dimensionD.
+Stage 1: Visual-Guided Audio SuppressionWe cluster the visual
+tokens using Gumbel-Softmax clustering, with Kv learnable visual
+cluster centers, producing visual clusters cm ∈R T×K v ×D. In our
+experiments, Kv = 5 yielded the best results. We then attend ˆfa
+over cm via cross-attention to assess how well each audio cluster
+is grounded in the visual scene, and map the result to a score s∈
+[0,1] T×K v through a linear layer and sigmoid operation. Scaling
+ˆfa with s yields visually-grounded audio features </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PVTv2, we adopt
+the same training strategy but disable the layer-wise learning rate
+decay to enable full model fine-tuning. For training and testing, we
+utilize two NVIDIA A100 GPUs. We train S4 for 46 and 22 epochs,
+MS3 for 80 and 40 epochs, and A VSSfor 36 and 22 epochs for
+PVTv2 and DINOv3 models, respectively. In GPU hours, training
+takes up to 7 and 5 hours for S4, up to 1.5 hours for both for MS3,
+and up to 15 and 11 hours for A VSS using the PVTv2 and DINOv3.
+All methods, except DDESeg [36], use the frozen VGGish [35]
+audio encoder (72M parameters) as their audio backbone. DDESeg
+[36] replaces VGGish [35] with HTSAT, a substantially smaller and
+more modern audio encoder (29M parameters). We report parameter
+counts, including the audio encoder, to ensure transparency in Table 1.
+Evaluation Metrics.For quantitative evaluation, we follow com-
+mon practice and use the mean Jaccard </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>index (J ) [38] and F-score
+with β2 = 0.3 (F). To evaluate the model efficiency, we utilize
+inference speed frames per second (FPS) and the average number
+of floating-point operations (FLOPs) calculated with a batch size of
+1 on a single NVIDIA RTX 4090 GPU. FLOPs are obtained using
+the DeepSpeed [39] profiler and reported as GFLOPs (FLOPs ×109).
+Note that reported GLOPs are not operations per second but rather
+Table 1:Quantitative comparison on A VSS [1, 2] with ef-
+ficiency evaluations.We compare performance on A VSSand
+throughput between EASE and SotA approaches with open-source
+code. †Retrained on the standard data split and benchmark metrics.
+‡DDESeg uses HTSAT (29M) as its audio encoder, while all other
+methods use VGGish (72M) [ 35]. Parameter counts are reported
+inclusive of audio encoders.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A VSS
+Method Backb. Params Inp. J ↑ F ↑FPS↑GFLOPs↓
+A VSegFormer [3] PVTv2 186M224 2 36.7 42.0 27 99
+A VSegFormer [3] PVTv2 186M512 2 37.3 42.8 23 504
+AA VS [7] Swin-B 187M384 2 48.5 53.2 69 151
+Selm [9] Swin-B 186M448 2 41.3 46.9 71 258
+COMBO [5] PVTv2 499M224 2 42.1 46.1 73 346
+DDESeg†‡ [36] Transf. 133M224 2 43.3 48.7 27 179
+EASEPVTv2 147M224 2 42.3 47.6 15940
+EASEPVTv2 147M384 2 46.1 50.6 141 105
+EASEViT-B 187M224 2 45.8 50.736596
+EASEViT-B 187M384 2 49.8 54.1 181 291
+EASEViT-L 424M224 2 52.2 57.2 225 227
+EASEViT-L 424M384 2 56.5 61.086 721
+the number of floating-point operations. We evaluate all models us-
+ing their official codebases while employing a unified dataloading
+pipeline to eliminate differences in dataloading efficiency.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A VSS S4 MS3
+Method Backb. Inp. J ↑ F ↑ J ↑ F ↑ J ↑ F ↑
+TPA VI [1] PVTv2224 2 29.8 35.2 78.7 87.9 54.0 64.5
+CATR [25] PVTv2224 2 32.8 38.5 84.4 91.3 62.7 74.5
+ECMV AE [31] PVTv2224 2 - - 81.7 90.1 57.8 70.8
+AQFormer* [23] PVTv2224 2 - - 81.6 89.4 62.2 72.7
+A VSegFormer [3] PVTv2224 2 36.7 42.0 82.1 89.9 58.4 69.3
+COMBO [5] PVTv2224 2 42.1 46.1 84.7 91.959.2 71.2
+CA VP [24] PVTv2224 2 30.4 35.3 78.8 88.9 55.8 67.1
+EASE* PVTv2224 2 42.3 47.680.4 89.7 60.8 68.7
+A VSegFormer [3] PVTv2512 2 37.3 42.8 83.1 90.5 61.3 73.0
+A VS-Mamba [30] PVTv2448 2 39.7 45.185.0 92.6 68.6 78.6
+Selm [9] PVTv2448 2 41.3 46.9 83.5 91.2 60.3 71.3
+EASE* PVTv2384 2 46.1 50.683.0 90.9 61.9 69.8
+A VSC [29] Swin-B224 2 - - 81.3 88.6 59.5 65.7
+BA VS [26] Swin-B224 2 33.6 37.5 82.7 89.8 59.6 65.9
+QDFormer [8] Swin-T224 2 - - 79.5 88.2 61.9 66.1
+DDESeg†‡ [36] Trans.224 4 43.3 48.789.4 93.2 67.8 75.1
+EASEViT-B224 2 45.8 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>7, 8, 9, 23, 24, 25,
+26, 29, 30, 31, 36], despite using no task-specific components, as
+shown in Table 2. The results on ViT-B are also highly comparable.
+On the remaining metrics, specialized models retain an advantage
+in the low-data S4 and MS3 regimes. We attribute this to the small
+dataset sizes: the built-in inductive biases of specialized modules,
+such as multiscale feature extraction, audio source separation, and
+localized processing, help capture fine-grained spatial detail when
+training data is very limited. Such specialization may also increase the
+risk of overfitting and, as shown in Table 1, reduce overall efficiency.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A VSS
+Audio Enhancer Type J ↑ F ↑
+Linear 44.3 49.3
+Precomputed Clusters 43.9 48.8
+Learned Clusters45.8 50.7
+Audio Enhancer.To assess the impact of audio feature enhancement,
+we evaluate three configurations: our learned clustering, the pre-
+calculated audio feature bank enhancement from DDESeg [36], and
+a single linear projection layer as a baseline. The learned clustering-
+based audio enhancement significantly outperforms the alternatives.
+The pre-calculated audio feature bank from DDESeg [36] does not
+improve over the single linear projection baseline, and in some cases
+reduces performance, suggesting its static nature cannot capture the
+context-dependent audio-visual interactions in segmentation.
+Table 5:Ablation on different Audio-Visual Fusion Modules.
+EASE performance using DINOv3-B [15] 2242 model on A VSBench-
+Semantic [2] benchmarks.
 
-        <ul></ul>
+A VSS
+Fusion Module Type J ↑ F ↑
+Bi-way </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Attention 43.5 48.7
+A VFusionw/o Clustering 44.4 49.5
+A VFusion45.8 50.7
+Audio-Visual Fusion.We further ablate the design of the audio-
+visual fusion module. Table 5 compares three fusion configurations:
+a simple cross-attention baseline, the bi-directional attention module
+from CA VP [24], and the clustering-based bi-directional fusion used
+in EASE, which is inspired by DDESeg [36]. The clustering-based
+fusion module significantly outperforms the alternatives, effectively
+capturing the complex relationships between the modalities.</blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -107,7 +278,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

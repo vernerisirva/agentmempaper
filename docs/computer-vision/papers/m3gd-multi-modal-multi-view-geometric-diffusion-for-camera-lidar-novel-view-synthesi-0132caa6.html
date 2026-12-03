@@ -59,16 +59,298 @@
             <p>Robotic novel view synthesis (NVS) must recover both visual appearance and metric 3D structure, yet most generative NVS methods rely only on images, overlooking LiDAR, a complementary sensor common on robotic platforms. We present M3GD, a Camera--LiDAR multimodal representation for generative NVS that composes indep...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality reviewed</h2>
+      <p>The manuscript presents a scoped and practically relevant contribution to robotic vision, backed by exhaustive empirical evidence, solid baseline comparisons, and clear ablation controls. The presentation is transparent about both strengths and trade-offs.</p>
+      <p>The authors candidly address limitations including the mixing of multi-surface depth layers due to simple cell pooling, vulnerability to dynamic scene motion, unmodeled camera-LiDAR temporal delays, and quality degradation at minimal Euler solver steps.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-03T03:29:12.136892+00:00.</p>
+        <p>Coverage: 99786 of 99786 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hand-crafted depth image.
+We instantiate this perspective with M3GD, an RGB–
+LiDAR multimodal representation for generative NVS. We
+analyze a particular pairing of frozen Depth Anything 3 (DA3)
+image features and Utonia point-cloud features [23], [24] and
+find that they share substantial spatial structure after camera
+projection. Each M3GD LiDAR packet then combines two
+complementary representations derived from the same sweep
+on the same image-latent grid: explicit geometry statistics
+retain direct information about metric range, sampling support,
+and sensor timing, while pooled Utonia descriptors expose
+learned 3D structure from point-cloud pretraining. Their con-
+catenation provides a view-aligned representation between Li-
+DAR and the generative NVS backbone. The resulting design
+keeps the paper&#x27;s focus: how to combine dense appearance
+reasoning with both explicit and learned sparse </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3D evidence
+without separately pretraining a cross-modal translator.
+Our contributions are therefore summarized as follows:
+•We identify a specific class of independently trained,
+frozen 2D image and 3D point-cloud foundation represen-
+tation pairs whose projected 3D features share substantial
+spatial structure with the 2D image latents. This cross-
+modal compatibility motivates their incorporation into an
+image-latent generative model.
+•We introduce M3GD, an RGB–LiDAR multimodal condi-
+tioning method for generative NVS that combines explicit
+geometry statistics with learned point-cloud foundation-
+model descriptors in a projected feature representation
+and injects it into an image-latent generative model
+trained with multimodal flow matching, without requiring
+separate pretraining of a cross-modal translator.
+•We evaluate M3GD on GrandTour and show that adding
+projected LiDAR packets </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per-view LiDAR packet. Fig. 1 details this projected RGB–LiDAR representation. A zero-initialized residual adapter composes
+this packet with the DA3 grid cell by cell. (c) The resulting source tokens (RGB + LiDAR) and target tokens (noise + LiDAR query) enter the multi-view
+flow matching network, which integrates the learned velocity field forKEuler steps to produce the target latent; frozen decoders recover RGB and depth.
+Arrow colors distinguish the image-appearance (blue), metric-geometry (teal), and generation (purple) pathways.
+IV . Methodology
+A. Overview
+M3GD composes 2D and 3D representations through a
+projected RGB–LiDAR conditioning pathway (Fig. 1). The
+frozen DA3 encoder maps the RGB imageIto anH×W
+latent gridz, the space in which the inherited GLD backbone
+generates novel views. In parallel, the frozen Utonia encoder
+assigns a descriptor to every point of the LiDAR </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>offset
+∆τis a per-view scalar broadcast into every occupied cell.
+Empty cells (n q=0) carryg q =0.
+Learned point descriptors and packet.The learned com-
+ponent averages the frozen Utonia descriptors of the support-
+ing points, and the packet concatenates both components
+hq = 1nq Xk∈Sq EUtonia(P) k, ℓ q = [g q;h q ],(8)
+whereE Utonia(P) k ∈R Cu is the descriptor of pointk, so
+hq ∈R Cu. Stackingℓ q over theH×Wlatent grid yields the
+per-view packetℓ∈R (6+Cu)×H×W . Cells withn q=0are zero
+in every channel of both components.
+The two components provide complementary views of the
+same measurement. The explicit componentg q preserves
+metric range together with the sparsity, density, local depth
+variation, and timing of the projected sensor support. The
+learned componenth q supplies a pretrained descriptor of the
+3D points contributing to that cell. Camera projection supplies
+their shared </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>spatial index, while the residual adapter learns
+how to mix their channels with the image latent.
+Target-view LiDAR as a geometric query.A target packet
+is computed by exactly the procedure above: sweep selection,
+projection, and eqs. (6)–(8) do not depend on whether the view
+is a source or a target. What differs is how the packet enters
+the model. A source packet is mixed with the view&#x27;s image
+latent, whereas a target view has no image latent, so its packet
+is the only observation-dependent conditioning of that view
+(Section IV-D). The construction therefore assumes only that
+the platform&#x27;s LiDAR stream covers the queried timestamp,
+On the robot (Section VI-F), it is the sweep nearest the query
+timestamp on the logged stream. The query is appearance-free
+by construction, since the explicit channels are computed from
+projected point locations alone and Utonia receives only </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>v is the role scalar
+of eq. (5) broadcast over the grid as a single channel, and
+ϕ:R (C+6+C u+1)×H×W →R C×H×W is a zero-initialized
+residual adapter, so˜c v retains the shape ofc v and the per-
+view transformer input[ ˜cv ;z t,v ]∈R 2C×H×W is unchanged
+7
+in shape from image-only GLD. Forv∈ V tgt, eq. (9)
+reduces to˜c v =ϕ([0;ℓ v; 1 ]), so the packet is the only
+observation-dependent conditioning aside from camera geom-
+etry. M3GD therefore substitutes˜c v forc v in eq. (5), giving
+y=
 
-        <ul></ul>
+{˜cv}Vv=1,{(K v, Tv)}Vv=1,{r v}Vv=1 and leaving the
+other two components untouched. Because˜c v depends on
+neither the noisy latent nor the flow timet, the adapter is
+evaluated once per synthesis query and reused across all
+integration steps.
+At initialization, the model is exactly the pretrained image-
+only GLD, and the optimizer opens the LiDAR pathway only
+as far as it reduces the synthesis loss, a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>target-only
+loss with the all-view variant and finds that the target-only one
+performs slightly better.
+Conditioning dropout and guidance.During training, the
+camera conditioning and the LiDAR packets are independently
+replaced by their null values with probability0.1each, fol-
+lowing Classifier-Free Guidance (CFG). The LiDAR null is
+the all-zero packet, the same value an empty cell already
+takes in eq. (8), so a nulled view looks like a view in which
+no point projected anywhere. Because the model sees such
+packets on a fraction of training views, it learns to synthesize
+without LiDAR as well, and a sweep can simply be omitted
+at deployment when none is available. TheZerocontrol of
+Section VI-D2 trains a separate model on this all-zero input
+for every view and thereby measures the no-LiDAR floor. At
+inference we apply classifier-free guidance with a jointly nulled
+condition
+vcfgθ (zt, </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>without projected
+points are empty. The explicit componentgcontains the six
+channels of eq. (7) and the learned componenthcontains the
+1224pooled Utonia channels, so the packetℓ= [g;h]is a
+1230×H×Wconditioning tensor.
+Residual adapter.We inject LiDAR conditioning at DA3-
+Base level-0, which is both the level synthesized by the image
+diffusion backbone and the strongest overall match in the
+representation analysis of Section VI-A2. LiDAR conditioning
+therefore enters at the same level at which generation occurs;
+the deeper feature levels are reconstructed only after sampling,
+when the frozen encoder propagates the generated level-0
+8
+latent (Section IV-E). The adapterϕis a two-layer1×1
+convolution with SiLU activation and a zero-initialized final
+layer, with channels1230 + 1536 + 1→256→1536. The
+extra channel is the source/target role map. It adds∼1.1M
+parameters, roughly0.2%of the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transformer.
+Training and inference.We fine-tune from the released
+GLD checkpoint with AdamW for50k optimization steps at
+global batch size32, constant learning rate5×10 −5, bf16
+precision, EMA decay0.9995, and the independent camera
+and LiDAR conditioning dropout of Section IV-E. Each clip
+providesV=4shuffled views for both training and evaluation,
+with1–3source views per example during training and2
+at evaluation, and frame gaps of1–20frames at the native
+camera rate. Inference follows the guided Euler procedure of
+Section IV-E with aK=50-step flow-matching schedule; the
+deployment study variesKwithout retraining. All unlisted
+settings follow the GLD defaults.
+B. Dataset and Evaluation Metrics
+Dataset.We use GrandTour [66], an ANYmal-D quadruped
+carrying the Boxi sensor payload that traverses indoor facil-
+ities, urban outdoor scenes, and natural terrain. GrandTour
+suits M3GD on three </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE I
+Feature-structure similarity on GrandTour. All metrics are computed on shared16×24image-grid cells with valid projected LiDAR support.
+The study covers599,774successfully processed images from48recordings and three HDR camera streams.Bestand second-best are
+highlighted within each comparison block.
+Feature pair PCA ch. corr.↑CKA↑SVCCA-20↑Jaccard@10↑Affinity corr.↑
+DA3-Base feature level vs. Utonia
+DA3-Base level-0–Utonia0.6412 0.6590 0.60400.3551 0.5737
+DA3-Base level-1–Utonia0.6212 0.6451 0.5911 0.34020.5997
+DA3-Base level-2–Utonia0.6347 0.5459 0.5789 0.3460 0.5372
+DA3-Base level-3–Utonia0.64260.4688 0.57960.35650.4580
+Image backbone comparison vs. Utonia
+DA3-Base level-0–Utonia0.6412 0.6590 0.6040 0.3551 0.5737
+DINOv2–Utonia0.6155 0.6363 0.5792 0.2690 0.5659
+VGGT–Utonia0.6398 0.4284 0.5826 0.3497 0.3424
+Cross-modal alignment vs. image-only reference
+DA3-Base </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE II
+Baseline comparison on the GrandTour evaluation split (2,400clips).↑/↓indicate that higher/lower is better;bestand second-best per column
+are highlighted. ∗ fine-tuned on the GrandTour training set; † trained on the DA3 level-0feature.
+2D Appearance 2D Geometry (Depth) 3D Reconstruction
+Method PSNR↑SSIM↑LPIPS↓AbsRel↓RMSE↓δ&lt;1.25↑MEt3R↓Reproj.↓
+Diffusion-based methods
+Matrix3D [73]16.90 0.374 0.502 0.282 0.570 0.5870.1840.071
+MVGenMaster [74]17.45 0.406 0.446 0.285 0.568 0.629 0.243 0.072
+GLD [8]17.92 0.414 0.450 0.303 0.602 0.592 0.283 0.064
+GLD∗† [8]21.62 0.531 0.302 0.173 0.354 0.777 0.1910.059
+Splat-based methods
+MVSplat [15]18.57 0.450 0.484 0.318 0.769 0.475 0.212 0.062
+DepthSplat [16]17.98 0.415 0.505 0.355 0.836 0.436 0.234 0.066
+PixelSplat [14]18.69 0.449 0.497 0.320 0.768 0.472 0.234 0.061
+M3GD∗† (Ours)22.33 0.549 0.283 0.145 0.314 0.8100.189 0.059</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE III
+Depth readout comparison, using identical latent predictions as
+Table II. Thenative readoutscores depth decoded directly from the
+synthesized latent (GLD-default); theRGB readoutfirst decodes to
+RGB and re-encodes through the DA3 encoder (protocol of Table II).
+Both are scored against the same pseudo-ground truth. Notation
+follows Table II;bestwithin each readout.
+Method AbsRel↓RMSE↓δ&lt;1.25↑
+Native readout (GLD-default)
+GLD0.358 0.747 0.478
+GLD∗† 0.248 0.500 0.565
+M3GD∗† (Ours)0.227 0.472 0.579
+RGB readout (protocol of Table II)
+GLD0.303 0.602 0.592
+GLD∗† 0.173 0.354 0.777
+M3GD∗† (Ours)0.145 0.314 0.810
+OurRGB readoutinstead decodes to RGB and re-encodes
+through the frozen encoder (DPT(E DA3(DRGB(ˆz0)))), the
+only readout defined for the RGB-only baselines. Table III
+compares the two on identical latent predictions.
+The RGB readout reports uniformly lower error for
+M3GD∗†. We </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE IV
+Sampling cost of the diffusion methods on the GrandTour evaluation
+split. All methods useN=2source views andM=2target views.
+Latency is measured per target pair over the full sampling procedure,
+including the V AE decode to RGB and, for GLD, both stages of its
+native cascade; for M3GD it also includes generation of the LiDAR
+packet. V alues are averaged over three runs (±standard deviation);
+peak reserved GPU memory is measured on a single NVIDIA RTX
+A5000, following the protocol of Table VII.Bestper column.
+Method Latency (s)↓Memory (GiB)↓
+Matrix3D [73]77.7±0.1 11.0
+MVGenMaster [74]10.3±0.1 10.5
+GLD [8]17.3±0.8 9.7
+M3GD∗† (Ours)10.2±0.2 6.5
+per sampling step whereas M3GD samples in a single pass.
+Matrix3D and MVGenMaster run in their original configu-
+rations at higher resolutions (512×512and384×576against
+336×224), and Matrix3D additionally samples once per target
+view; even </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE V
+Effect of LiDAR conditioning across training modes (multi-step ,
+level-0latent).Bestper column. ‡ Off-the-shelf: frozen released
+GLD checkpoint, no LiDAR adapter. § As ‡, with the LiDAR adapter
+trained.tgt-onlyscores the loss on the target-view latents only , not
+on the jointly denoised source views. ¶ Classifier-free LiDAR
+(cfg-dropout0.1); at evaluation a single CFG scale of1.5is applied to
+the joint camera+LiDAR condition.
+Training mode LiDAR PSNR↑SSIM↑LPIPS↓
+freeze ✗‡ 17.39 0.380 0.468✓§ 19.11 0.434 0.394
+scratch ✗21.53 0.520 0.311✓22.16 0.534 0.295
+fine-tune ✗21.56 0.525 0.303✓22.22 0.542 0.285
+fine-tune
+(tgt-only loss)
+✗21.62 0.531 0.302
+✓22.27 0.548 0.287
+✓(cfg) ¶ 22.33 0.549 0.283
+LiDAR packet as a geometric query, M3GD better anchors the
+target-view layout when the source images are ambiguous or
+do not reveal the target-facing surface. This effect is visible in
+both the </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VI
+Effect of LiDAR input mode on thehard subset(maximum camera
+baseline between views&gt;1m,n=1,407; Section V-B). Each row is a
+separately trained model under the default recipe of Section VI-D1;
+only the LiDAR input changes. Highlighting follows Table II.
+LiDAR input mode PSNR↑SSIM↑LPIPS↓
+Full (real packet)21.00 0.476 0.314
+Geom-only20.90 0.471 0.319
+Zero20.37 0.455 0.336
+Learnable param20.37 0.455 0.336
+No LiDAR (floor)20.31 0.455 0.336
+all jointly denoised views (tgt-only), gives a further improve-
+ment (22.27). Training the LiDAR branch with classifier-free
+dropout adds a final increment, yielding our best configuration
+at22.33/0.549/0.283(PSNR / SSIM / LPIPS). We therefore
+adopt fine-tuning with a target-only loss and classifier-free
+LiDAR conditioning as our default recipe.
+2) LiDAR Input Mode:Table VI separates the effect of
+the LiDAR packetcontentfrom the effect of the </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VII
+On-robot quality , latency , and memory scaling on the W arthog platform with two fixed source views (N= 2). Quality is averaged over30
+queries; latency and peak GPU reserved memory are measured over four synchronized post-warm-up queries.
+Configuration M3GD Quality M3GD Computational Cost
+StepsKTargetsM PSNR (dB)↑SSIM↑LPIPS↓ Latency (s)↓Lat./Target (s)↓Mem. (GiB)↓
+1 2 14.13 0.279 0.889 3.13±0.441.56±0.224.22
+5 2 15.86 0.2810.480 3.63±0.45 1.81±0.22 5.70
+5 3 15.65 0.280 0.489 3.77±0.45 1.26±0.15 5.96
+5 4 15.54 0.276 0.494 3.91±0.440.98±0.116.11
+10 2 15.84 0.2700.476 4.26±0.44 2.13±0.22 5.80
+10 3 15.67 0.270 0.481 4.54±0.45 1.51±0.15 6.05
+10 4 15.58 0.267 0.483 4.83±0.44 1.21±0.11 6.25
+20 2 15.74 0.262 0.478 5.50±0.44 2.75±0.22 5.97
+20 3 15.59 0.261 0.481 6.08±0.45 2.03±0.15 6.29
+20 4 15.51 0.259 0.481 6.69±0.44 1.67±0.11 6.50
+G. Onboard Runtime Tradeoff
+Table IV establishes </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the ablations attributable.
+Scale and scope of evaluation.Both the NVS benchmark
+and the representation study use GrandTour recordings from
+one robot platform (ANYmal-D). Extending the evaluation
+to wide-baseline cross-camera synthesis, other platforms, and
+driving datasets would probe how far the measured DA3–
+Utonia structure transfers across domains; the packet interface
+itself is platform-agnostic. We will release our code and eval-
+uation protocols to facilitate these extensions. The comparison
+against feed-forward splatting baselines is matched in fine-
+tuning data but cannot perfectly equalize pretraining corpora
+across methods.
+Dynamic scenes.Packets assume the time-nearest sweep
+describes the scene at the image timestamp. Fast-moving
+objects violate this even at small∆t; neither the packet schema
+(beyond the variance channel) nor the model addresses object
+motion </blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -107,7 +389,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

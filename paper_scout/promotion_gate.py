@@ -145,8 +145,15 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
         payload['reasoning'] = {'enabled': False, 'exclude': True}
         payload['provider'] = {'require_parameters': True,
                                'max_price': {'prompt': input_price, 'completion': output_price}}
-        if active_run_budget.get() is not None:
+        budget = active_run_budget.get()
+        if budget is not None:
             payload['provider']['max_price']['request'] = 0
+            if settings.model == ADJUDICATOR_MODEL:
+                payload['provider']['sort'] = 'price'
+                if retry or budget.openrouter_request_bound(payload) > budget.remaining_usd:
+                    # Restrict the actual provider offer before the independent
+                    # dispatch check. Rates are USD per million tokens.
+                    payload['provider']['max_price'].update(prompt=.26, completion=.80)
     elif settings.provider == 'google':
         payload['reasoning_effort'] = 'none'
     else:
@@ -273,6 +280,12 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
         client = http or HttpClient(timeout_seconds=180, retries=1)
         if type(getattr(client, 'retries', None)) is int and client.retries != 1:
             raise ValueError('promotion client cannot retry calls')
+        budget = active_run_budget.get()
+        if budget is not None and adjudicator_settings.provider == 'openrouter':
+            # Even an empty primary decision must fit before paying for the
+            # primary. The complete adjudication and each retry are checked again.
+            preview = request_payload('adjudicator', adjudicator_settings, context, selected.coverage, {})
+            budget.check_openrouter_request([], preview)
         primary_payload = request_payload('primary', primary_settings, context, selected.coverage)
         primary = call_model('primary', primary_settings, context, primary_payload, client,
                              receipt['calls'], receipt['run_id'])

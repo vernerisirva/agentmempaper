@@ -92,6 +92,16 @@ class Models:
 
 
 class PromotionTests(unittest.TestCase):
+    def test_unaffordable_adjudication_skips_both_providers(self):
+        from paper_scout.operational_preflight import RunBudget, active_run_budget
+        token = active_run_budget.set(RunBudget(prior_daily_spend_usd=.26))
+        try:
+            result, models = self.run_gate()
+            self.assertEqual(models.payloads, [])
+            self.assertEqual(result.execution["budget_stop"], "openrouter_projection_exceeds_ceiling")
+        finally:
+            active_run_budget.reset(token)
+
     def run_gate(self, models=None, text=None, seed=None):
         c, _, original, original_seed = fixture()
         models = models or Models()

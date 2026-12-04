@@ -223,6 +223,14 @@ class RunBudget:
             return False, "openrouter_ceiling_reached"
         return True, "within_budget"
 
+    @staticmethod
+    def openrouter_request_bound(payload):
+        # Count each escaped wire byte as a token, allow for provider framing,
+        # and charge the full completion limit at the submitted route prices.
+        prices = payload["provider"]["max_price"]
+        prompt_bound = len(json.dumps(payload, ensure_ascii=True).encode("ascii")) + 4096
+        return (prompt_bound * prices["prompt"] + payload["max_tokens"] * prices["completion"]) / 1_000_000
+
     def check_openrouter_request(self, calls, payload):
         """Recheck the remaining allowance before dispatch, including a retry."""
         within_paper = 0.0
@@ -245,8 +253,7 @@ class RunBudget:
         # a prompt token and allow 4,096 more for provider chat framing.
         # Charge the full completion limit at the maximum permitted route rates.
         prices = payload["provider"]["max_price"]
-        prompt_bound = len(json.dumps(payload, ensure_ascii=True).encode("ascii")) + 4096
-        upper_usd = (prompt_bound * prices["prompt"] + payload["max_tokens"] * prices["completion"]) / 1_000_000
+        upper_usd = self.openrouter_request_bound(payload)
         if prices.get("request") != 0 or upper_usd > DEFAULT_OPENROUTER_RUN_CEILING_USD:
             raise CostCeilingExceeded("request_price_exceeds_daily_ceiling")
         if upper_usd > round(self.remaining_usd - within_paper, 12):

@@ -21,7 +21,7 @@ import tempfile
 import unittest
 
 from paper_scout.batch_population import TRACKS
-from paper_scout.config import TRACK_CONFIG_PATHS, TRACK_SITES, load_config, track_links
+from paper_scout.config import ACTIVE_TRACKS, TRACK_CONFIG_PATHS, TRACK_SITES, load_config, track_links
 from paper_scout.discovery_evaluation import evaluate_discovery
 from paper_scout.evaluation import evaluate_relevance_examples, relevance_fixture_examples
 from paper_scout.models import ClassificationResult, PaperCandidate
@@ -76,14 +76,10 @@ class TrackRegistration(unittest.TestCase):
             values = [str(getattr(config, attribute)) for config in paths.values()]
             self.assertEqual(len(values), len(set(values)), f"{attribute} is shared between tracks")
 
-    def test_every_track_can_navigate_to_every_other_track(self):
+    def test_only_active_libraries_appear_in_navigation(self):
         for track in TRACK_CONFIG_PATHS:
-            labels = {label for label, _ in track_links(track)}
-            self.assertEqual(labels, {label for key, (label, _) in TRACK_SITES.items() if key != track})
-            self.assertIn("Computer Vision", labels | {TRACK_SITES[track][0]})
-        # Relative, and pointing at the published locations rather than at a build path.
-        self.assertIn(("Computer Vision", "computer-vision/index.html"), track_links("agent_memory"))
-        self.assertIn(("Agentic Memory", "../index.html"), track_links(TRACK))
+            self.assertNotIn("Computer Vision", {name for name, _ in track_links(track)})
+        self.assertIn(("Research feed", "../index.html"), track_links(TRACK))
         self.assertIn(("Engram", "../engram/index.html"), track_links(TRACK))
 
 
@@ -235,19 +231,10 @@ class DiscoveryPlan(unittest.TestCase):
             self.assertIn(term, text)
 
     def test_the_documented_slot_budget_matches_the_configured_queries(self):
-        """The README's provider-slot arithmetic is used for rate-limit planning.
-
-        It read "three normal daily runs use 38 logical search slots" until this track was
-        added, which is the kind of number that silently stops describing reality. Pinned
-        against the planner rather than against a literal, so the prose has to be corrected
-        whenever a budget or a track changes.
-        """
-        planned = sum(len(plan_queries(load_config(track_id=track, env={})))
-                      for track in TRACK_CONFIG_PATHS)
+        planned = sum(len(plan_queries(load_config(track_id=track, env={}))) for track in ACTIVE_TRACKS)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        words = {3: "three", 4: "four", 5: "five", 6: "six"}
-        count = len(TRACK_CONFIG_PATHS)
-        self.assertIn(f"{words.get(count, count)} normal daily runs", readme)
+        self.assertEqual(len(ACTIVE_TRACKS), 3)
+        self.assertIn("three active specialist runs", readme)
         self.assertIn(f"{planned} logical search slots", readme)
 
     def test_discovery_fixtures_are_all_reachable(self):
@@ -838,28 +825,14 @@ class WorkflowIntegration(unittest.TestCase):
         text = (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
         return yaml.load(text, Loader=yaml.BaseLoader), text
 
-    def test_the_daily_workflow_discovers_seeds_evaluates_and_builds_this_track(self):
-        workflow, _ = self.workflow("paper-scout.yml")
-        commands = "\n".join(step.get("run", "") for step in workflow["jobs"]["scout"]["steps"])
-        for command in (f"run --track {TRACK} --no-llm",
-                        f"ingest-seeds --track {TRACK}",
-                        f"build-site --track {TRACK}",
-                        f"evaluate-relevance --track {TRACK}",
-                        f"evaluate-quality --track {TRACK}",
-                        f"evaluate-discovery --track {TRACK}",
-                        f"validate-idempotency --track {TRACK}"):
-            self.assertIn(command, commands)
+    def test_scheduled_workflows_retain_state_and_retire_discovery(self):
+        for name in ("paper-scout.yml", "paper-scout-backfill.yml"):
+            workflow, text = self.workflow(name)
+            self.assertIn("data/computer_vision/paper_scout.sqlite3", text)
+            for cmd in ("run", "backfill", "ingest-seeds"):
+                self.assertNotIn(f"{cmd} --track {TRACK}", text)
 
-    def test_the_daily_assessment_stage_covers_every_registered_track(self):
-        """The assessment step names no track, so a new one must reach it automatically.
-
-        Every other stage lists its tracks explicitly, which makes it easy to read the
-        assessment step as having been missed. It has not: `operational-assess` accepts no
-        --track flag and builds its configs from TRACKS. This pins both halves -- the
-        command really does take no narrowing flag, and the selection it performs really
-        does cover every registered track -- so a fifth track cannot be silently left out
-        of the only path that can promote a paper into a main library.
-        """
+    def test_historical_tracks_remain_available_for_offline_selection(self):
         workflow, _ = self.workflow("paper-scout.yml")
         assess = next(step for step in workflow["jobs"]["scout"]["steps"]
                       if step["name"] == "Bounded scientific assessment")
@@ -1086,7 +1059,7 @@ class WorkflowIntegration(unittest.TestCase):
                          if step["name"] == "Run discovery and metadata update")
         self.assertNotIn("GEMINI_API_KEY", discovery.get("env", {}))
         self.assertNotIn("OPENROUTER_API_KEY", discovery.get("env", {}))
-        self.assertIn(f"run --track {TRACK} --no-llm", discovery["run"])
+        self.assertNotIn(f"run --track {TRACK}", discovery["run"])
 
     def test_no_track_config_can_raise_the_daily_assessment_bound(self):
         """A track's own assessment quota cannot reach the scheduled pipeline.

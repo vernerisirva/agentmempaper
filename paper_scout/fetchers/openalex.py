@@ -4,7 +4,7 @@ import json
 import os
 from datetime import date, timedelta
 
-from paper_scout.deduplication import normalize_doi, normalize_openalex_id
+from paper_scout.deduplication import normalize_arxiv_id, normalize_doi, normalize_openalex_id
 from paper_scout.dates import publication_date
 from paper_scout.http import HttpClient
 from paper_scout.models import PaperCandidate, SourceFetchResult
@@ -61,6 +61,8 @@ def parse_openalex_works(json_text: str) -> list[PaperCandidate]:
         openalex_id = normalize_openalex_id(item.get("id"))
         landing_page_url = ((item.get("primary_location") or {}).get("landing_page_url")) or item.get("id")
         published = publication_date(item.get("publication_date"), "openalex")
+        doi = normalize_doi(item.get("doi"))
+        arxiv_id = normalize_arxiv_id(doi.removeprefix("10.48550/arxiv.")) if doi and doi.startswith("10.48550/arxiv.") else None
         papers.append(
             PaperCandidate(
                 title=item.get("title") or item.get("display_name") or "",
@@ -72,7 +74,8 @@ def parse_openalex_works(json_text: str) -> list[PaperCandidate]:
                 abstract=_abstract_from_inverted_index(item.get("abstract_inverted_index")),
                 source="openalex",
                 source_id=openalex_id or item.get("id") or "",
-                doi=normalize_doi(item.get("doi")),
+                doi=doi,
+                arxiv_id=arxiv_id,
                 openalex_id=openalex_id,
                 url=landing_page_url,
                 published_date=published.value,

@@ -309,7 +309,8 @@ class ProviderContractTest(unittest.TestCase):
         discovery = by_name["Run discovery and metadata update"]
         self.assertNotIn("GEMINI_API_KEY", discovery.get("env", {}))
         self.assertNotIn("OPENROUTER_API_KEY", discovery.get("env", {}))
-        for track in TRACKS:
+        from paper_scout.config import ACTIVE_TRACKS
+        for track in ACTIVE_TRACKS:
             self.assertIn(f"run --track {track} --no-llm", discovery["run"])
 
         # Assessment runs behind the RUN_ASSESSMENT gate and a passing preflight, and

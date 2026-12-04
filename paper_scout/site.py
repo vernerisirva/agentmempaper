@@ -110,6 +110,8 @@ class LibraryPaper:
     relevance_label: str | None = None
     future_date: bool = False
     is_new: bool = False
+    research_topics: list[str] = field(default_factory=list)
+    research_score: int = 0
     screening_abstract: str | None = None
     metadata_warnings: list[str] = field(default_factory=list)
     quality_score: int | None = None
@@ -946,6 +948,11 @@ def _refresh_rule_classifications(papers: list[LibraryPaper], relevance_profile:
             raw={},
         )
         classification = classify_with_rules(candidate, profile=relevance_profile)
+        if paper.research_topics:
+            classification = replace(classification, decision="relevant",
+                                     score=max(classification.score, paper.research_score),
+                                     reason="Research topics: " + ", ".join(paper.research_topics),
+                                     tags=list(dict.fromkeys([*paper.research_topics, *classification.tags])))
         refreshed.append(
             LibraryPaper(
                 **{
@@ -1077,6 +1084,8 @@ def _date_override(item: dict[str, object]) -> DateOverride:
 
 
 def _relevance_label(paper: LibraryPaper, relevance_profile: str = "agent_memory") -> str:
+    if paper.research_topics:
+        return ", ".join(paper.research_topics)
     tags = set(paper.tags)
     text = " ".join([paper.title, paper.reason, paper.abstract_summary, " ".join(paper.tags)]).lower()
     if relevance_profile == "engram":
@@ -1184,6 +1193,8 @@ def _merge_two_papers(left: LibraryPaper, right: LibraryPaper) -> LibraryPaper:
         score=max(left.score, right.score),
         decision=decision,
         tags=tags,
+        research_topics=_ordered_unique(left.research_topics + right.research_topics),
+        research_score=max(left.research_score, right.research_score),
         source=best.source,
         source_id=best.source_id,
         doi=best.doi or left.doi or right.doi,
@@ -1329,6 +1340,8 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
                 title=_redact_secrets(str(row["title"])),
                 authors=[_redact_secrets(author) for author in _json_list(row["authors_json"])],
                 abstract_summary=_redact_secrets(str(row["abstract_summary"] or row["abstract"] or "")),
+                research_topics=_json_list(row["research_topics"]) if "research_topics" in row.keys() else [],
+                research_score=(row["research_score"] or 0) if "research_score" in row.keys() else 0,
                 screening_abstract=_redact_secrets(str(row["abstract"] or row["abstract_summary"] or "")),
                 reason=_redact_secrets(str(row["relevance_reason"] or "")),
                 score=int(row["relevance_score"]),
@@ -1595,15 +1608,17 @@ def _paper_detail_json(
 
 def _paper_provenance(paper: LibraryPaper, generated_at: str | None = None) -> dict[str, object]:
     has_curation = bool(paper.research_note or paper.pinned or paper.review_status)
+    screening = "local semantic and mechanism screening" if paper.research_topics else "deterministic rules"
+    relevance = screening if paper.research_topics else "deterministic screening"
     return {
-        "screening_source": "deterministic rules + curation" if has_curation else "deterministic rules",
+        "screening_source": screening + (" + curation" if has_curation else ""),
         "metadata_sources": paper.sources or [paper.source],
         "source_ids": paper.source_ids,
         "date_source": paper.publication_date_source,
         "publication_date_source": paper.publication_date_source,
         "publication_date_precision": _publication_precision(paper),
         "publication_date_confidence": paper.publication_date_confidence,
-        "relevance_source": "deterministic screening + curation" if has_curation else "deterministic screening",
+        "relevance_source": relevance + (" + curation" if has_curation else ""),
         "curation_note": "manually added" if has_curation else None,
         "curated": has_curation,
         "generated_at": generated_at,
@@ -1646,6 +1661,7 @@ def _library_paper_to_json(paper: LibraryPaper) -> dict[str, object]:
         "abstract_summary": paper.abstract_summary,
         "relevance_reason": paper.reason,
         "relevance_label": paper.relevance_label or _relevance_label(paper),
+        "research_topics": paper.research_topics,
         "relevance_score": paper.score,
         "relevance_decision": paper.decision,
         "tags": paper.tags,
@@ -1688,6 +1704,7 @@ def _library_paper_to_json(paper: LibraryPaper) -> dict[str, object]:
     data["publication_status"] = paper.publication_status
     data["publication_status_evidence"] = paper.publication_status_evidence
     data["library_admission"] = "main" if _main_library(paper) else "review" if _review_candidate(paper) else "not_surfaced"
+    data["assessment_label"] = _assessment_label(paper)
     data["scholarly_quality"] = _quality_to_json(paper)
     return data
 
@@ -1932,12 +1949,12 @@ def _render_about_page(
     is_agent_memory = site_title == "Agentic Memory Paper Library"
     page_title = "About Paper Scout" if is_agent_memory else f"About {site_title}"
     tracking_text = (
-        "Paper Scout watches for work on agentic memory, LLM agent memory, long-term, episodic, semantic, and procedural memory, memory benchmarks, deep research agents, and Engram-style or parametric memory mechanisms."
+        "Paper Scout follows agentic AI, memory (including Engram), deep research, self-improving AI, reinforcement learning, continual learning and related foundational methods."
         if is_agent_memory
         else f"{site_title} is generated by Paper Scout from a track-specific search configuration, relevance rubric, SQLite state, and optional curation file."
     )
     relevance_text = (
-        "The scout uses deterministic filters and optional LLM classification. Highly relevant means the paper directly supports agent-memory research; possible matches have less certain topical relevance."
+        "The research monitor compares titles and abstracts to topic and exclusion descriptions using a local embedding model. Specialist libraries also use track-specific screening rules."
         if is_agent_memory
         else "The scout uses deterministic filters and optional LLM classification. Highly relevant means the paper directly supports autonomous/deep research workflows; possible matches have less certain topical relevance."
     )
@@ -2018,7 +2035,7 @@ def _render_about_page(
           </article>
           <article>
             <h2>Sources</h2>
-            <p>The daily scout queries arXiv, OpenAlex, and Semantic Scholar. Source metadata can disagree, lag, or contain future publication dates from publisher feeds.</p>
+            <p>Paper Scout queries arXiv, OpenAlex, Semantic Scholar and Hugging Face Daily Papers. Source metadata can disagree, lag, or contain future publication dates from publisher feeds.</p>
           </article>
           <article>
             <h2>Deduplication</h2>
@@ -2030,7 +2047,7 @@ def _render_about_page(
           </article>
           <article>
             <h2>Scholarly-quality assessment</h2>
-            <p>Paper Scout separates topical relevance from scientific-quality assessment. The main library contains only highly relevant, quality-screened papers with a manuscript-based pass. Pending papers are assessed automatically. Inconclusive results and possible topical matches remain available without requiring manual review.</p>
+            <p>Paper Scout separates topical relevance from scientific-quality assessment. The unified research feed labels pending candidates explicitly. The quality-screened view requires a manuscript-based pass. Pending papers are assessed automatically. Inconclusive results and possible topical matches remain available without requiring manual review.</p>
             <p>Institutional affiliation, employer, country, author identity and prestige are not quality criteria. Peer review is informative metadata but is not sufficient. Preprints and repository-only manuscripts can pass with adequate methods, evidence, comparisons appropriate to the claims, and limitations. Missing full text leaves quality uncertain.</p>
             <p>Deterministic text patterns and legacy scores cannot earn pass. Research cards retain concise rationale, limitations, full-text provenance and versioned assessments. Quality screening does not prove scientific correctness.</p>
           </article>
@@ -2848,6 +2865,7 @@ def _section_count(digest: ParsedDigest, section: str) -> int:
 
 def _source_label(source: str) -> str:
     labels = {
+        "huggingface": "Hugging Face Daily Papers",
         "arxiv": "arXiv",
         "openalex": "OpenAlex",
         "semantic_scholar": "Semantic Scholar",

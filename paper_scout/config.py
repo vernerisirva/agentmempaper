@@ -76,11 +76,14 @@ TRACK_CONFIG_PATHS = {
 
 # Public paths, independent of local build/output overrides.
 TRACK_SITES = {
-    "agent_memory": ("Agentic Memory", "."),
+    "agent_memory": ("Research feed", "."),
     "deep_research": ("Deep Research", "deep-research"),
     "engram": ("Engram", "engram"),
     "computer_vision": ("Computer Vision", "computer-vision"),
 }
+
+
+ACTIVE_TRACKS = ("agent_memory", "deep_research", "engram")
 
 
 def validate_track(track_id: str) -> str:
@@ -94,7 +97,7 @@ def track_links(track_id: str) -> tuple[tuple[str, str], ...]:
     current = TRACK_SITES[track_id][1]
     return tuple(
         (label, posixpath.relpath(posixpath.join(path, "index.html"), current))
-        for key, (label, path) in TRACK_SITES.items() if key != track_id
+        for key, (label, path) in TRACK_SITES.items() if key != track_id and key in ACTIVE_TRACKS
     )
 
 

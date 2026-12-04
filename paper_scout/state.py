@@ -69,7 +69,7 @@ class PaperStore:
                 VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
                 ON CONFLICT(canonical_key) DO UPDATE SET
                     title = excluded.title,
-                    authors_json = excluded.authors_json,
+                    authors_json = CASE WHEN excluded.authors_json = '[]' THEN papers.authors_json ELSE excluded.authors_json END,
                     abstract = CASE WHEN excluded.abstract != '' THEN excluded.abstract ELSE papers.abstract END,
                     source = CASE
                         WHEN (
@@ -124,7 +124,8 @@ class PaperStore:
                             CASE papers.publication_date_precision WHEN 'exact' THEN 3 WHEN 'day' THEN 3 WHEN 'month' THEN 2 WHEN 'year' THEN 1 ELSE 0 END
                         ) THEN excluded.updated_date
                         ELSE papers.updated_date END,
-                    raw_json = excluded.raw_json,
+                    raw_json = CASE WHEN excluded.source = 'huggingface'
+                                    THEN papers.raw_json ELSE excluded.raw_json END,
                     relevance_score = excluded.relevance_score,
                     relevance_decision = excluded.relevance_decision,
                     relevance_reason = excluded.relevance_reason,
@@ -158,6 +159,16 @@ class PaperStore:
                     classification.abstract_summary,
                 ),
             )
+            if classification.classifier == "research":
+                db.execute("UPDATE papers SET research_topics=?, research_score=? WHERE canonical_key=?",
+                           (json.dumps(classification.tags), classification.score, key))
+            else:
+                # A subsequent sighting in the legacy memory track cannot discard a
+                # broader positive screen. Curation still runs after both classifiers.
+                db.execute("""UPDATE papers SET relevance_decision='relevant',
+                           relevance_score=MAX(relevance_score,research_score),
+                           relevance_reason='Topical match from the research monitor.', tags_json=research_topics
+                           WHERE canonical_key=? AND research_topics != '[]' AND relevance_decision != 'relevant'""", (key,))
         return key
 
     def record_sighting(self, run_id: int, canonical_key: str, candidate: PaperCandidate, search_term: str) -> None:
@@ -231,7 +242,8 @@ class PaperStore:
             row = db.execute("SELECT canonical_key FROM papers WHERE canonical_key = ?", (key,)).fetchone()
             if row:
                 return str(row[0])
-            for column, value in (("arxiv_id", normalize_arxiv_id(candidate.arxiv_id)),
+            arxiv = normalize_arxiv_id(candidate.arxiv_id)
+            for column, value in (("arxiv_id", arxiv), ("doi", f"10.48550/arxiv.{arxiv}" if arxiv else None),
                                   ("doi", normalize_doi(candidate.doi)),
                                   ("semantic_scholar_id", candidate.semantic_scholar_id),
                                   ("openalex_id", candidate.openalex_id)):
@@ -508,6 +520,13 @@ class PaperStore:
                     last_seen_at TEXT NOT NULL
                 );
 
+                CREATE TABLE IF NOT EXISTS popularity(
+                    canonical_key TEXT NOT NULL, signal TEXT NOT NULL, observed_at TEXT NOT NULL,
+                    day TEXT GENERATED ALWAYS AS (substr(observed_at,1,10)) VIRTUAL,
+                    value INTEGER NOT NULL CHECK(value >= 0),
+                    UNIQUE(canonical_key, signal, day)
+                );
+
                 CREATE TABLE IF NOT EXISTS sightings(
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     run_id INTEGER NOT NULL,
@@ -581,6 +600,8 @@ class PaperStore:
                 );
                 """
             )
+            _ensure_column(db, "papers", "research_topics", "TEXT")
+            _ensure_column(db, "papers", "research_score", "INTEGER")
             _ensure_column(db, "papers", "publication_year", "TEXT")
             _ensure_column(db, "papers", "publication_date_precision", "TEXT")
             _ensure_column(db, "papers", "publication_date_source", "TEXT")

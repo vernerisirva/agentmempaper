@@ -27,6 +27,8 @@ def structured_card_for_paper(paper: Any, relevance_profile: str = "agent_memory
 
 
 def related_topics_for_paper(paper: Any, relevance_profile: str = "agent_memory") -> list[str]:
+    if getattr(paper, "research_topics", []):
+        return list(paper.research_topics)
     text = _combined_text(paper)
     topics = set(_tags(paper))
     if relevance_profile == "computer_vision":
@@ -193,6 +195,8 @@ def _research_relevance(paper: Any, relevance_profile: str = "agent_memory") -> 
     note = getattr(paper, "research_note", None)
     if note:
         return _field(note, "high", "curation")
+    if getattr(paper, "research_topics", []):
+        return _field("Research topics: " + ", ".join(paper.research_topics), "medium", "rule")
     if getattr(paper, "decision", "") == "relevant":
         if relevance_profile == "engram":
             return _field("Direct relation to Engram / conditional memory based on title/abstract screening.", "medium", "rule")

@@ -30,7 +30,7 @@ class SemanticScholarFetcher:
         params = {
             "query": term,
             "limit": max_results,
-            "fields": "paperId,title,abstract,url,year,publicationDate,authors,externalIds,openAccessPdf",
+            "fields": "paperId,title,abstract,url,year,publicationDate,authors,externalIds,openAccessPdf,citationCount",
         }
         payload = self.http.get_text("https://api.semanticscholar.org/graph/v1/paper/search", params=params, headers=headers)
         cutoff = date.today() - timedelta(days=days)

@@ -1,57 +1,29 @@
 # Paper Scout
 
-Paper Scout is a local-first daily research-monitoring agent for papers related to agentic memory, LLM agent memory, memory mechanisms for long-running or deep-research agents, and Engram-style or parametric-memory mechanisms when they connect to language-model behavior.
+Paper Scout follows research on agentic AI, memory, deep research, self-improving models, reinforcement learning, continual learning and foundational methods that enable them. The [research feed](https://vernerisirva.github.io/agentmempaper/) combines new topical matches with papers that have passed manuscript review. Search by title, author or topic, filter by category and assessment status, or sort by publication recency, trending, relevance or scientific quality.
 
-It fetches candidates from arXiv, Semantic Scholar, and OpenAlex; deduplicates canonical papers; classifies relevance with deterministic rules by default; stores state in SQLite; and writes Markdown digests under `digests/`.
+The research monitor reads Hugging Face Daily Papers, arXiv, OpenAlex and Semantic Scholar. A pinned CPU embedding model compares titles and abstracts to positive and out-of-scope descriptions. Conditional memory and Engram belong to agentic memory. Multimodal systems qualify when the main contribution addresses an in-scope question. Generic perception, unrelated robotics, retrieval applications and general neural network applications are outside the monitor's scope.
 
-## Scope
+The project retains its specialist digests, research cards, citations, provenance, assessment limitations, curation and archives. The [30-day evaluation](reports/paper_scout/research-monitor-evaluation.md) gives measured coverage, sampled precision, cost and known misses.
 
-The default config in `config/paper_scout.yaml` tracks:
-
-- agentic memory, persistent memory, episodic/semantic/procedural memory, memory policies, and agent-memory benchmarks;
-- deep research agents, autonomous research agents, and literature-review agents;
-- Engram, Megatron-LM Engram, parametric memory, model-internal memory, and memory mechanisms.
-
-The Engram/Megatron-LM context is treated as research context, not as proof that Engram-style approaches cannot work.
-
-## Four independent libraries
+## Active and historical libraries
 
 | Track | Site output | State | Curation |
 | --- | --- | --- | --- |
 | `agent_memory` (default) | `docs/` | `data/paper_scout.sqlite3` | `config/curation.yaml` |
 | `deep_research` | `docs/deep-research/` | `data/deep_research/paper_scout.sqlite3` | `config/curation/deep_research.yaml` |
 | `engram` | `docs/engram/` | `data/engram/paper_scout.sqlite3` | `config/curation/engram.yaml` |
-| `computer_vision` | `docs/computer-vision/` | `data/computer_vision/paper_scout.sqlite3` | `config/curation/computer_vision.yaml` |
+| `computer_vision` (archived) | `docs/computer-vision/` | `data/computer_vision/paper_scout.sqlite3` | `config/curation/computer_vision.yaml` |
 
-Each track has its own relevance, notes, notification history and first-seen timestamps. Bibliographic overlap is allowed. The explicit registry rejects unknown tracks and mismatched config IDs. Existing default commands remain Agentic Memory commands. Navigation derives relative paths for every registered track, including detail pages.
+Each track retains its own curation, first-seen timestamps and assessment history. The broader monitor stores eligible papers and timestamped popularity observations in the existing root database. Cross-track identity matching combines aliases for display. Archive and card URLs stay available at their historical paths.
 
 The Engram library concerns memory integrated with language-model computation: conditional memory, learned lookup tables, hashed n-grams, memory readers and gates, frozen-memory transfer, tokenizer-independent addressing, memory grafting, capacity scaling, training, editing and efficient execution. It requires substantive title/abstract evidence and does not require the word “agent”. An Engram mention, generic parametric memory, or a related-work citation alone does not establish relevance. Adjacent neural memory layers, product-key memories, model-memory editing and test-time memory may remain review candidates. Biological engrams, unrelated software, generic RAG/chat history and generic fine-tuning/distillation are excluded. Negative results and memory-table offloading studies are eligible; relevance and methodological quality are separate.
 
 Engram generates the same index, latest, archive, about, JSON/CSV/BibTeX exports, schema and per-paper HTML/JSON cards as the existing libraries. Its intended Pages path after deployment is [the Engram library](https://vernerisirva.github.io/agentmempaper/engram/). The sidecar schema stays `paper-scout-card-v2`; the existing `relation_to_agentic_memory` key has track-appropriate visible wording. Seed curation is explicitly based on primary abstracts, with unsupported architectural/evaluation fields unextracted. Implementation discussions are separate links on About, without automatic GitHub monitoring.
 
-### Computer Vision
+### Historical Computer Vision records
 
-The Computer Vision library emphasises object detection because that is the work it is read for: the YOLO family, one-stage and anchor-free detectors, DETR and its real-time descendants, the R-CNN lineage, open-vocabulary and small-object detection, detection losses and label assignment, and detector deployment. Competing detector families are in scope deliberately, so the library shows where YOLO differs from the alternatives rather than only where it wins.
-
-The surrounding field is covered as well: segmentation (semantic, instance, panoptic, promptable), tracking, pose and keypoints, visual backbones and representation learning, vision-language work where visual methodology is the contribution, 3D and depth, and efficient or edge vision.
-
-Relevance and scientific quality remain separate questions, as in every other track. Highly relevant means the paper makes a methodological contribution to computer vision. A paper that applies an existing detector to a single dataset is a review candidate, and the reason is the absence of a general-method claim rather than the application area: a medical, remote-sensing or agricultural paper that contributes a broadly useful method is a core paper. Vision-language work needs visual methodology or visual evaluation to qualify; accepting images is not enough. Generic machine learning with no visual subject, memory-management work, robotics where perception is incidental, and image generation with no perception contribution are excluded.
-
-Only quality-promoted papers enter the main library: high relevance, a Gemini pass, an independent DeepSeek pass, a deterministic integrity and provenance pass, and no suppression. Review candidates stay searchable on `review.html` and are not implied to be weak. Institutional affiliation, venue and prestige are not quality criteria; preprints and repository-only manuscripts remain eligible on manuscript evidence.
-
-Detection metrics are read as the distinct quantities they are. AP50, AP75 and mAP50-95 are different averages over different IoU thresholds, and frames per second is a throughput measure that is not interchangeable with per-image latency. No deterministic rule rewards a reported number, and there is no hard-coded minimum AP improvement anywhere: a small benchmark gain is not by itself high-quality science.
-
-`config/seeds/computer_vision.json` declares sixteen foundational arXiv IDs, every one resolved from primary metadata before being written. They anchor the YOLO lineage, the R-CNN lineage, the DETR line, the Vision Transformer and Swin, Segment Anything and DINOv2. Seeds are screened and quality-assessed like any other paper and carry a curation note identifying the lineage they anchor; being seeded does not admit a paper to the main library.
-
-Keyword discovery concentrates on detection and fills the arXiv budget with five queries plus a bounded `cs.CV` category sweep; the sweep carries the breadth and the relevance screen does the topical filtering. Coverage is therefore a monitored slice of computer vision, not a claim of complete literature coverage, and a truncated sweep window is reported in source diagnostics.
-
-```bash
-python3 -m paper_scout ingest-seeds --track computer_vision
-python3 -m paper_scout run --track computer_vision --no-notify
-python3 -m paper_scout build-site --track computer_vision
-```
-
-The dashboard adds a Topic filter alongside the existing search and sort controls, so YOLO, object detection and the other topics can be isolated without turning the page into a single-subject application. Its intended Pages path is [the Computer Vision library](https://vernerisirva.github.io/agentmempaper/computer-vision/).
+The Computer Vision database, curation, exports, cards and archive remain available at their original locations. The weekday and weekly schedules skip its searches and seeds. Daily assessment excludes it from nomination while consulting its receipts and suppressions to avoid repeat assessments across tracks. All four databases still participate in snapshot verification and restore.
 
 ### Engram bootstrap and historical recovery
 
@@ -82,7 +54,7 @@ The daily and weekly workflows bootstrap missing seeds. Weekly Engram backfill u
 | Model calls | 0 by default for relevance and quality; no new provider or required key |
 | Full-text/site enrichment | 0 for Engram by default; rendering uses saved metadata |
 
-Steady-state Engram discovery therefore permits at most 48 HTTP attempts (36 search + 12 metadata) and bootstrap can add at most 24 attempts. Successful no-retry search usually needs 12 requests. Provider throttling is shared by hostname across clients in a process, including arXiv metadata enrichment. The workflows execute tracks sequentially in the existing shared writer-concurrency group; an extra track does not imply a separate account quota. The four normal daily runs use 52 logical search slots combined: agent memory 14 (6 arXiv including the category sweep, 4 OpenAlex, 4 Semantic Scholar), deep research 12, Engram 12, and computer vision 14 (6 arXiv including the cs.CV sweep, 4 OpenAlex, 4 Semantic Scholar). The two existing pre-run live-smoke checks add 26 slots; Engram has no duplicate live-smoke step. Quality remains optionally configurable through the existing interfaces; switching to a model-backed mode requires an explicit call budget and the existing provider credentials.
+Steady-state Engram discovery therefore permits at most 48 HTTP attempts (36 search + 12 metadata) and bootstrap can add at most 24 attempts. Successful no-retry search usually needs 12 requests. Provider throttling is shared by hostname across clients in a process, including arXiv metadata enrichment. The workflows execute tracks sequentially in the existing shared writer-concurrency group; an extra track does not imply a separate account quota. The three active specialist runs use up to 38 logical search slots combined. The two existing live-smoke checks add 26 slots. The broader research monitor has the separate bounds below. Quality remains optionally configurable through the existing interfaces; switching to a model-backed mode requires an explicit call budget and the existing provider credentials.
 
 Per-query raw counts, accepted candidates, page limits, truncation, attempts, retries and metadata requests are saved in `reports/paper_scout/engram/discovery-run-<run-id>.json`. These are bounded coverage diagnostics, not estimates of literature recall. Fixed regression results are labeled separately from live retrieval.
 
@@ -110,7 +82,7 @@ git diff --check
 
 ## Setup
 
-Paper Scout requires Python 3.11 or newer. The runtime dependency is `pypdf`, used for bounded open-access full-text extraction. Tests and generated-site validation additionally use `jsonschema` and `PyYAML` from `requirements-dev.txt`:
+Paper Scout requires Python 3.11 or newer. Install the runtime dependencies for manuscript extraction, card validation and local embeddings. Tests and the workflow validator also use the development requirements.
 
 ```bash
 python3 -m venv .venv
@@ -238,13 +210,23 @@ Source outcomes are separated so real zero-result responses are not confused wit
 
 The command does not send email or webhook notifications and does not mark papers as notified.
 
-## Discovery And Recovery
+## Discovery and recovery
 
-Discovery queries are intentionally separate from the larger relevance vocabulary. Each source receives a small, deduplicated plan with a request budget; arXiv supports phrase, all-terms, and raw query modes. The Agentic Memory track also performs one bounded recent-category sweep over `cs.AI`, `cs.CL`, and `cs.LG`. Every broadly retrieved candidate still passes through the normal conservative relevance classifier.
+```bash
+python -m paper_scout monitor --days 7
+python -m paper_scout monitor --days 30
+python -m paper_scout build-feed
+```
 
-Failed source queries are persisted in the track's SQLite state with bounded exponential retry timing. Daily runs retry due failures within the source budget. A separate weekly 45-day Agentic Memory backfill workflow recovers papers missed through outages or indexing delays, preserves the publication date, records the actual recovery time as `first_seen_at`, and does not notify by default. That backfill workflow can also be triggered manually.
+The weekday monitor fetches up to 100 entries for each of the last seven UTC listing dates. A separate global trending request retrieves 100 ranked records and retains those submitted during those seven days. The weekly recovery walks 30 dated listings. Listing dates determine eligibility on Hugging Face. The manuscript's original publication date and the observation timestamp remain distinct. The official API currently returns a global list when sorting by trending, so the monitor applies the date window after retaining each returned position. [Daily Papers API](https://huggingface.co/docs/huggingface_hub/en/package_reference/hf_api#huggingface_hub.HfApi.list_daily_papers)
 
-`evaluate-discovery` writes `discovery-eval-YYYY-MM-DD.md` in the track report directory. It is synthetic regression coverage for known retrieval routes, not an estimate of production discovery recall.
+Each seven-day slice also gets one arXiv sweep over cs.AI, cs.CL, cs.LG and cs.MA, capped at 80 manuscripts. OpenAlex and Semantic Scholar each get four targeted queries of up to 25 records. At most one additional OpenAlex query expands up to five related identifiers from highly relevant OpenAlex results. Provider failures and capped responses are reported by route. Overlapping discovery windows retry missed dates. The specialist jobs retain their existing query budgets and failed-query queues.
+
+Titles and abstracts are scored against the topic and background descriptions in [research.toml](config/research.toml). The first run downloads pinned public model weights. Set `PAPER_SCOUT_SCREEN_MODEL` to a local copy for offline screening. The monitor has no scientific credentials or assessment call path. The default feed orders relevant papers by date. A scientific pass depends on the existing manuscript evidence and adjudication gates.
+
+Popularity weights and the age half-life are configured in the same file. Each UTC day retains the latest observed upvote count, global list position and source-specific citation count. Upvotes use a logarithm, rank uses a reciprocal logarithm, and growth uses the change per day between observations in the last 30 days. Citation growth uses the largest available within-provider estimate. Observation freshness decays exponentially and older publications receive an additional age discount. Trending details show each weighted contribution. A missing signal stays unknown. Relevance and scientific-quality inputs exclude all popularity fields.
+
+`build-feed` reads public card exports and the root database's aggregate trend scores. It combines topical labels across matching identifiers, respects suppression, consults historical assessment outcomes, and links to the existing paper detail page. The scheduled build runs this command after the specialist builds. Scientific-quality sorting puts screened papers first and uses a published score when available. Digests and per-track exports remain at their original URLs.
 
 ## State Strategy
 
@@ -254,8 +236,7 @@ Failed source queries are persisted in the track's SQLite state with bounded exp
 - Track-specific state can also be overridden with `PAPER_SCOUT_AGENT_MEMORY_STATE_PATH` or `PAPER_SCOUT_DEEP_RESEARCH_STATE_PATH`.
 - `data/.gitkeep` keeps the state directory present.
 - SQLite sidecar files are ignored: `*.sqlite3-journal`, `*.sqlite3-wal`, and `*.sqlite3-shm`.
-- Runtime SQLite state is ignored and never committed. The scheduled daily and weekly workflows restore and replace one `paper-scout-runtime-state` GitHub Release asset after generated outputs have been committed successfully. A release asset is used instead of Actions cache because the state controls deduplication and the complete site library, so cache eviction would be unsafe.
-- The migration's first missing release bootstraps state from the explicitly named final Git-tracked commit (`026158c36d109669e16b1c008b69d1031a2a357b`), not merely the current parent. This preserves accumulated state even if another normal commit lands before the first workflow run. The fallback emits a workflow warning and is intended only for recovery; it may not contain work completed after that seed.
+- The durable snapshot lives in a dedicated private repository. The transport requires `PAPER_SCOUT_STATE_REPO` and a step-scoped `PAPER_SCOUT_STATE_TOKEN`. It verifies privacy and fails closed on corrupt, partial or inaccessible state. Only an explicit first-run initialization can create new databases when the private release does not exist.
 - State writers share one queued workflow-concurrency group. Before each durable upload, the workflow verifies SQLite integrity, checkpoints WAL mode into the main database, switches it to rollback-journal mode, and removes sidecars. Do not delete the `paper-scout-runtime-state` release while scheduled workflows are active.
 - If the durable-state upload fails after source output has been pushed, the workflow fails loudly. The next run restores the previous durable snapshot and can reprocess recent papers (at-least-once recovery) rather than silently losing them; rerun the failed workflow promptly to minimize duplicate digest entries.
 - Before staging generated output, both workflows reject files at or above 95 MiB with a clear diagnostic. Runtime state is explicitly excluded from `git add` and checked again after staging.
@@ -562,15 +543,14 @@ assessment. No manual paper review is required. The assessment status page disti
 from possible topical matches. The main library still requires a valid scientific pass.
 An inconclusive scientific result is retained, not repeatedly assessed until it passes.
 
-Each weekday run may assess up to **two papers per track, eight overall**, under the
+Each weekday run may assess up to **two papers per active track, six across the three active tracks**, under the
 existing **$0.30 known OpenRouter spend ceiling**. Papers waiting at least seven days get
-the first assessment opportunity in each track, oldest discovery first. Recent discoveries
-use the remaining capacity. Tracks take turns and the starting track rotates by UTC date,
+the first assessment opportunity in each track, oldest discovery first. Trending candidates get priority within the remaining queue. Tracks take turns and the starting track rotates by UTC date,
 so a spending limit cannot always favor the same track. Acquisition is bounded to twelve
 candidates per track; existing technical retry limits and cooldowns still apply.
 
 The spending check uses a $0.05 projection before each paper, reconciled against actual
-receipts afterward. It can stop the run before eight papers; a single paper may overrun
+receipts afterward. It can stop the run before all slots are used; a single paper may overrun
 its estimate. Unpriced requests stop further assessment. Gemini usage remains recorded in
 tokens under the MSc allocation, not included in the OpenRouter monetary ceiling. Queue
 metrics record eligible and overdue counts so backlog progress can be checked.
@@ -639,14 +619,7 @@ python -m paper_scout smoke-live --track agent_memory --days 14 --max-results-pe
 python -m paper_scout smoke-live --track deep_research --days 14 --max-results-per-source 25 --no-notify --ci
 ```
 
-Then it runs both daily tracks:
-
-```bash
-python -m paper_scout run --track agent_memory
-python -m paper_scout build-site --track agent_memory
-python -m paper_scout run --track deep_research
-python -m paper_scout build-site --track deep_research
-```
+Discovery then runs the three active specialist searches and the seven-day monitor. Credential preflight gates the bounded scientific assessment. The site build publishes the unified feed and retains the historical archive. The weekly workflow performs discovery and site generation without scientific credentials.
 
 The live smoke step uses GitHub-hosted Python TLS defaults and a temporary SQLite state path. One failed source is reported but should not fail the workflow; the workflow should fail only if the Paper Scout code crashes unexpectedly. Markdown, JSON, and command logs are uploaded as artifacts, and the live smoke summary is included in the GitHub Actions step summary.
 

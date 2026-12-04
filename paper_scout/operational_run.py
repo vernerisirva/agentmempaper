@@ -46,7 +46,7 @@ from paper_scout.operational_preflight import (
 
 #: v3 records the backlog/recent selection policy and complete eligible queue counts.
 OPERATIONAL_RUN_VERSION = "operational-run-v3"
-SELECTION_POLICY_VERSION = "backlog-and-recent-v2"
+SELECTION_POLICY_VERSION = "backlog-and-trending-v3"
 BACKLOG_AFTER_DAYS = 7
 ELIGIBLE_RELEVANCE = "relevant"
 
@@ -227,8 +227,16 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
         queues[track, "backlog"] = [
             OperationalCandidate(c.canonical_id, c.track, c.rank, c.title, c.retry,
                                  "backlog", c.identities) for _, c in backlog]
-        queues[track, "recent"] = [c for _, c in eligible if c.canonical_id not in backlog_ids][
-            :limit - len(backlog)]
+        recent = [c for _, c in eligible if c.canonical_id not in backlog_ids]
+        path = Path(configs[track].sqlite_path)
+        if path.exists():
+            from paper_scout.trending import trending_scores
+            with closing(sqlite3.connect(path)) as db:
+                trends = trending_scores(db, day)
+            # Backlog retains its reserved oldest-first slot. Use fresh attention
+            # to order remaining nominees only after scientific eligibility checks.
+            recent.sort(key=lambda c: -trends.get(c.canonical_id, {}).get("score", 0))
+        queues[track, "recent"] = recent[:limit - len(backlog)]
 
     # Give every track a turn before its next candidate. Backlog goes first; rotating
     # the first track by date shares a tight spend ceiling across all tracks over time.

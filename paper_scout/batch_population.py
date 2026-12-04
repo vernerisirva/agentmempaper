@@ -540,17 +540,26 @@ def repository_code_sha(root: Path = REPOSITORY_ROOT) -> str:
     default is the repository this package lives in, not the working directory, so a
     manifest built from elsewhere does not record provenance over some other tree.
     """
-    head_path = Path(root) / ".git" / "HEAD"
+    git_dir = Path(root) / ".git"
+    if git_dir.is_file():
+        pointer = git_dir.read_text(encoding="utf-8").strip()
+        if not pointer.startswith("gitdir: "):
+            return "unknown"
+        git_dir = Path(root) / pointer.removeprefix("gitdir: ")
+    common_dir = git_dir
+    if (git_dir / "commondir").exists():
+        common_dir = git_dir / (git_dir / "commondir").read_text(encoding="utf-8").strip()
+    head_path = git_dir / "HEAD"
     if not head_path.exists():
         return "unknown"
     head = head_path.read_text(encoding="utf-8").strip()
     if not head.startswith("ref:"):
         return head
     ref = head.split(":", 1)[1].strip()
-    direct = Path(root) / ".git" / ref
+    direct = common_dir / ref
     if direct.exists():
         return direct.read_text(encoding="utf-8").strip()
-    packed = Path(root) / ".git" / "packed-refs"
+    packed = common_dir / "packed-refs"
     if packed.exists():
         for line in packed.read_text(encoding="utf-8").splitlines():
             if line.endswith(" " + ref):

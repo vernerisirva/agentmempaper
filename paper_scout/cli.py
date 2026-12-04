@@ -14,7 +14,7 @@ from paper_scout.batch_population import (
     TRACKS, build_population, population_manifest, repository_code_sha, track_configs,
     verify_manifest, write_manifest,
 )
-from paper_scout.config import TRACK_CONFIG_PATHS, load_config
+from paper_scout.config import ACTIVE_TRACKS, TRACK_CONFIG_PATHS, load_config
 from paper_scout.discovery_evaluation import evaluate_discovery, write_discovery_report
 from paper_scout.digest import write_digest
 from paper_scout.evaluation import evaluate_relevance_examples, relevance_fixture_examples, write_relevance_report
@@ -37,6 +37,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--config", default="config/paper_scout.yaml")
     parser.add_argument("--verbose", action="store_true")
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    monitor = subparsers.add_parser("monitor", help="Screen broad scholarly and Daily Papers listings locally")
+    monitor.add_argument("--days", type=int, help="Listing window, from 1 through 30 days (default 7)")
+    monitor.add_argument("--audit", type=Path, help="Write an isolated bibliographic evaluation sample")
+    feed = subparsers.add_parser("build-feed", help="Build unified index from the active public libraries")
+    feed.add_argument("--docs-dir", type=Path, default=Path("docs"))
 
     run_parser = subparsers.add_parser("run", help="Fetch, classify, persist, and write today's digest")
     run_parser.add_argument("--no-notify", action="store_true")
@@ -177,6 +183,16 @@ def main(argv: list[str] | None = None) -> int:
     track_id = getattr(args, "track", None)
     config = load_config(args.config, track_id=track_id)
 
+    if args.command == "monitor":
+        from paper_scout.monitor import run_monitor
+        report = run_monitor(config.sqlite_path, args.days, audit_path=args.audit)
+        print(json.dumps(report, indent=2))
+        return 0 if report["ok"] else 1
+    if args.command == "build-feed":
+        from paper_scout.feed import build_feed
+        build_feed(args.docs_dir, config.sqlite_path)
+        return 0
+
     if args.command == "run":
         result = run_scout(config, digest_date=args.date, notifications_enabled=not args.no_notify,
                            no_llm=args.no_llm)
@@ -255,6 +271,11 @@ def main(argv: list[str] | None = None) -> int:
             quality_config=config.quality,
             enrich_dates=config.site_enrichment_enabled and not args.offline,
         )
+        if result.built and config.track_id == "agent_memory":
+            from paper_scout.feed import build_feed
+            root = Path(args.docs_dir) if args.docs_dir else config.docs_dir
+            if (root / "data/papers.json").is_file():
+                build_feed(root, config.sqlite_path, allow_partial=True)
         print(result.message)
         return 0
 
@@ -458,7 +479,9 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
         budget.max_per_run = min(args.max_per_run, MAX_PAPERS_PER_RUN)
 
     build_time = args.build_time or f"{args.date}T00:00:00"
-    selected, summaries = select_operational_candidates(configs, build_time, budget)
+    selected, summaries = select_operational_candidates(
+        {track: configs[track] for track in ACTIVE_TRACKS}, build_time, budget,
+        assessment_sources={track: cfg.sqlite_path for track, cfg in configs.items()})
     metrics.tracks = {track: summary.to_dict() for track, summary in summaries.items()}
     metrics.high_relevance_candidates = sum(s.high_relevance for s in summaries.values())
     metrics.papers_discovered = sum(s.ranked for s in summaries.values())

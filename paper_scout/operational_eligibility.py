@@ -130,8 +130,9 @@ def is_technical_attempt(row: Any) -> bool:
     outcome = outcome_of(row)
     if outcome == "not_assessed":
         execution = _payload(row).get("execution") or {}
-        if execution.get("budget_stop") and all(call.get("status") == "success"
-                                               for call in execution.get("calls", [])):
+        temporary = execution.get("budget_stop") in {
+            "daily_reservation_expired", "openrouter_projection_exceeds_ceiling", "request_price_exceeds_remaining_budget"}
+        if temporary and all(call.get("status") == "success" for call in execution.get("calls", [])):
             # An allowance exhausted before dispatch says nothing about whether
             # this manuscript can be assessed. Preserve real failed attempts.
             return False

@@ -94,16 +94,45 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         receipt = {"execution": {"outcome": "not_assessed", "budget_stop": "daily_reservation_expired",
                                  "calls": [{"status": "success"}]}}
         self.assertEqual(retry_state("paper", [receipt] * 3).attempts, 0)
+        receipt["execution"]["budget_stop"] = "request_price_exceeds_daily_ceiling"
+        self.assertFalse(retry_state("paper", [receipt] * 3).eligible)
+        receipt["execution"]["budget_stop"] = "request_price_exceeds_remaining_budget"
         receipt["execution"]["calls"].append({"status": "contract_failure"})
         self.assertFalse(retry_state("paper", [receipt] * 3).eligible)
 
     def test_retry_cannot_spend_a_previous_calls_reservation_again(self):
         budget = RunBudget(prior_daily_spend_usd=.25)
-        budget.check_openrouter_request([])
+        payload = {"provider": {"max_price": {"prompt": 1.65, "completion": 4.95, "request": 0}},
+                   "max_tokens": 4096, "messages": []}
+        budget.check_openrouter_request([], payload)
         with self.assertRaises(CostCeilingExceeded):
-            budget.check_openrouter_request([{"provider": "openrouter", "usage": {"cost_usd": .03}}])
+            budget.check_openrouter_request([{"provider": "openrouter", "usage": {"cost_usd": .03}}], payload)
         self.assertEqual(budget.stopped_reason, "openrouter_projection_exceeds_ceiling")
 
+
+    def test_expensive_first_request_never_reaches_transport(self):
+        from unittest.mock import Mock
+        from paper_scout.operational_preflight import active_run_budget
+        from paper_scout.promotion_gate import call_model
+        budget = RunBudget(prior_daily_spend_usd=.25)
+        payload = {"model": "deepseek/deepseek-v4-pro-0813",
+                   "provider": {"max_price": {"prompt": 1.65, "completion": 4.95, "request": 0}},
+                   "max_tokens": 4096, "messages": [{"role": "user", "content": "x" * 25000}]}
+        http, calls = Mock(), []
+        token = active_run_budget.set(budget)
+        try:
+            with self.assertRaisesRegex(CostCeilingExceeded, "request_price_exceeds_remaining_budget"):
+                call_model("adjudicator", SimpleNamespace(provider="openrouter"), None, payload, http, calls, "run")
+            http.post_json.assert_not_called()
+            self.assertEqual(calls, [])
+            self.assertTrue(budget.may_assess("agent_memory")[0])
+            payload["messages"][0]["content"] *= 8
+            with self.assertRaisesRegex(CostCeilingExceeded, "request_price_exceeds_daily_ceiling"):
+                budget.check_openrouter_request([], payload)
+            payload["messages"][0]["content"] = "short"
+            budget.check_openrouter_request([], payload)
+        finally:
+            active_run_budget.reset(token)
 
     def test_operational_cli_reconciles_usage_then_fails_closed_on_an_unpriced_run(self):
         from paper_scout import cli

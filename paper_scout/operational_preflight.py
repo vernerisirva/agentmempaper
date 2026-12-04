@@ -23,6 +23,7 @@ from __future__ import annotations
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
+import json
 import math
 import os
 from typing import Any
@@ -222,7 +223,7 @@ class RunBudget:
             return False, "openrouter_ceiling_reached"
         return True, "within_budget"
 
-    def check_openrouter_request(self, calls):
+    def check_openrouter_request(self, calls, payload):
         """Recheck the remaining allowance before dispatch, including a retry."""
         within_paper = 0.0
         for call in calls:
@@ -238,6 +239,19 @@ class RunBudget:
             self._stop("openrouter_projection_exceeds_ceiling")
         if self.stopped_reason:
             raise CostCeilingExceeded(self.stopped_reason)
+
+        # These pinned text-only requests have two messages, a JSON schema,
+        # no tools and no hidden reasoning. Count every escaped wire byte as
+        # a prompt token and allow 4,096 more for provider chat framing.
+        # Charge the full completion limit at the maximum permitted route rates.
+        prices = payload["provider"]["max_price"]
+        prompt_bound = len(json.dumps(payload, ensure_ascii=True).encode("ascii")) + 4096
+        upper_usd = (prompt_bound * prices["prompt"] + payload["max_tokens"] * prices["completion"]) / 1_000_000
+        if prices.get("request") != 0 or upper_usd > DEFAULT_OPENROUTER_RUN_CEILING_USD:
+            raise CostCeilingExceeded("request_price_exceeds_daily_ceiling")
+        if upper_usd > round(self.remaining_usd - within_paper, 12):
+            # A shorter paper may still fit. Keep the shared walk open.
+            raise CostCeilingExceeded("request_price_exceeds_remaining_budget")
 
     def reserve(self, track: str, projected_usd: float | None = None) -> None:
         """Check the projected cost of the next paper before it is assessed.

@@ -145,6 +145,8 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
         payload['reasoning'] = {'enabled': False, 'exclude': True}
         payload['provider'] = {'require_parameters': True,
                                'max_price': {'prompt': input_price, 'completion': output_price}}
+        if active_run_budget.get() is not None:
+            payload['provider']['max_price']['request'] = 0
     elif settings.provider == 'google':
         payload['reasoning_effort'] = 'none'
     else:
@@ -170,7 +172,7 @@ def _billing(provider, usage):
 def call_model(role, settings, context, payload, client, calls, run_id):
     budget = active_run_budget.get()
     if budget is not None and settings.provider == "openrouter":
-        budget.check_openrouter_request(calls)
+        budget.check_openrouter_request(calls, payload)
     call = {'kind': role, 'model': settings.model, 'provider': settings.provider,
             'context_id': context.context_id,
             'attempt': 1 + sum(c['kind'] == role for c in calls),

@@ -19,6 +19,30 @@ def paper(key, seen, decision="relevant"):
 
 
 class AutomaticSelection(unittest.TestCase):
+    def test_automatic_screen_defers_stale_matches_and_prioritizes_focus(self):
+        batch = [paper(key, "2026-10-16") for key in ("stale", "other", "focus")]
+        outcomes = [SimpleNamespace(decision="maybe", score=50, tags=[]),
+                    SimpleNamespace(decision="relevant", score=78, tags=["Continual learning"]),
+                    SimpleNamespace(decision="relevant", score=65, tags=["Agentic AI"])]
+        with patch("paper_scout.operational_run.SemanticScreen") as screen, \
+                patch("paper_scout.operational_run._paper_to_candidate", side_effect=lambda p: p):
+            screen.return_value.classify.side_effect = outcomes
+            selected, summaries = self.select({"t": batch}, screen_automatic=True)
+            self.assertEqual([c.canonical_id for c in selected], ["focus", "other"])
+            self.assertEqual((summaries["t"].eligible, summaries["t"].scope_deferred), (3, 1))
+            screen.assert_called_once()
+
+    def test_reviewed_ids_restrict_both_lanes_before_nomination(self):
+        papers = {"t": [paper("old-" + str(i), "2026-09-01") for i in range(20)]
+                       + [paper("recent", "2026-10-16"), paper("done", "2026-10-16")]}
+        selected, summaries = self.select(papers, reviewed_ids=frozenset({"old-19", "recent", "done"}),
+                                          stored={"done": [row("success")]})
+        self.assertEqual([(c.canonical_id, c.queue) for c in selected],
+                         [("old-19", "backlog"), ("recent", "recent")])
+        self.assertEqual((summaries["t"].eligible, summaries["t"].outside_reviewed_ids), (21, 19))
+        for ids in (frozenset(), frozenset({"stale-id"})):
+            self.assertEqual(self.select(papers, reviewed_ids=ids)[0], [])
+
     def select(self, papers, day="2026-10-16", stored=None, suppressed=None, **kwargs):
         configs = {track: SimpleNamespace(sqlite_path=track, track=track) for track in papers}
         with patch("paper_scout.operational_run.ranked_candidates",

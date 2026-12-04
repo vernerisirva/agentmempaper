@@ -134,6 +134,27 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         finally:
             active_run_budget.reset(token)
 
+    def test_failed_scope_screen_releases_reserved_day_with_zero_spend(self):
+        from paper_scout import cli
+        from paper_scout.operational_run import ResearchScreenUnavailable
+        PaperStore(self.path)
+        day = daily_budget.utc_day()
+        owner = daily_budget.reserve_day(self.path, day)
+        env = {"PAPER_SCOUT_DAILY_RESERVATION": owner, "GEMINI_API_KEY": "fixture",
+               "OPENROUTER_API_KEY": "fixture"}
+        args = SimpleNamespace(max_per_track=None, max_per_run=None, date=day.isoformat(),
+                               build_time=None, dry_run=False, metrics=self.root / "metrics.json")
+        with patch.dict(os.environ, env, clear=True), redirect_stdout(io.StringIO()), patch(
+                "paper_scout.config.load_config", return_value=SimpleNamespace(sqlite_path=self.path)), patch(
+                "paper_scout.operational_run.select_operational_candidates", side_effect=ResearchScreenUnavailable), patch(
+                "paper_scout.daily_budget.provider_daily_budget") as billing:
+            self.assertEqual(cli._operational_assess(args, None), 0)
+        billing.assert_not_called()
+        report = json.loads(args.metrics.read_text())
+        self.assertEqual(report["budget"]["stopped_reason"], "research_screen_unavailable")
+        self.assertEqual(report["cost"]["deepseek_cost_usd"], 0)
+        self.assertIsNotNone(daily_budget.reserve_day(self.path, day))
+
     def test_operational_cli_reconciles_usage_then_fails_closed_on_an_unpriced_run(self):
         from paper_scout import cli
         from paper_scout.operational_eligibility import retry_state

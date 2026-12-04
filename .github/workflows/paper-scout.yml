@@ -34,6 +34,10 @@ on:
         description: "Run the bounded scientific-assessment stage (scheduled runs always do)"
         type: boolean
         default: false
+      assessment_paper_ids:
+        description: "Exact reviewed paper IDs separated by whitespace, or automatic for the regular queue"
+        type: string
+        default: automatic
       allow_state_initialize:
         description: "FIRST RUN ONLY: create empty state when no private snapshot exists"
         type: boolean
@@ -207,6 +211,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PAPER_SCOUT_DAILY_RESERVATION: ${{ steps.reserve-budget.outputs.owner }}
+          PAPER_SCOUT_ASSESSMENT_IDS: ${{ github.event_name == 'schedule' && 'automatic' || inputs.assessment_paper_ids }}
           PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "0.30"
         run: |
           set -o pipefail

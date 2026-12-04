@@ -464,7 +464,7 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
     from paper_scout.operational_preflight import (
         MAX_PAPERS_PER_RUN, MAX_PAPERS_PER_TRACK, CostCeilingExceeded, RunBudget,
         active_run_budget, credential_preflight)
-    from paper_scout.operational_run import OperationalMetrics, select_operational_candidates
+    from paper_scout.operational_run import OperationalMetrics, ResearchScreenUnavailable, select_operational_candidates
     from paper_scout.batch_population import TRACKS
 
     metrics = OperationalMetrics()
@@ -479,9 +479,17 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
         budget.max_per_run = min(args.max_per_run, MAX_PAPERS_PER_RUN)
 
     build_time = args.build_time or f"{args.date}T00:00:00"
-    selected, summaries = select_operational_candidates(
-        {track: configs[track] for track in ACTIVE_TRACKS}, build_time, budget,
-        assessment_sources={track: cfg.sqlite_path for track, cfg in configs.items()})
+    scope = os.environ.get("PAPER_SCOUT_ASSESSMENT_IDS", "automatic")
+    try:
+        selected, summaries = select_operational_candidates(
+            {track: configs[track] for track in ACTIVE_TRACKS}, build_time, budget,
+            assessment_sources={track: cfg.sqlite_path for track, cfg in configs.items()},
+            reviewed_ids=None if scope == "automatic" else frozenset(scope.split()), screen_automatic=True)
+    except ResearchScreenUnavailable:
+        # A workflow reservation may already exist. Settle it below with zero calls.
+        selected, summaries = [], {}
+        budget._stop("research_screen_unavailable")
+        print("::warning::Paid assessment skipped because the topical screen did not complete.")
     metrics.tracks = {track: summary.to_dict() for track, summary in summaries.items()}
     metrics.high_relevance_candidates = sum(s.high_relevance for s in summaries.values())
     metrics.papers_discovered = sum(s.ranked for s in summaries.values())
@@ -502,7 +510,7 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
         print(f"nominee {candidate.track} rank={candidate.rank} {candidate.canonical_id}"
               f" ({candidate.retry.reason})")
     if args.dry_run:
-        return finish(0)
+        return finish(1 if budget.stopped_reason else 0)
     if not preflight.ok:
         # Loud, and nothing is written. Every selected paper stays exactly as eligible as
         # it was, because no assessment row is created for a credential problem.

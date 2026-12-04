@@ -20,7 +20,10 @@ reported, and only by environment-variable name.
 """
 from __future__ import annotations
 
+from contextvars import ContextVar
 from dataclasses import dataclass, field
+from datetime import UTC, date, datetime
+import json
 import math
 import os
 from typing import Any
@@ -28,16 +31,13 @@ from typing import Any
 from paper_scout.promotion_protocol import MODEL_PROVIDERS, PROVIDERS
 
 PREFLIGHT_VERSION = "credential-preflight-v1"
-BUDGET_VERSION = "operational-budget-v2"
+BUDGET_VERSION = "operational-budget-v3"
 
-#: Up to two papers per track and eight overall, subject to the unchanged spending
-#: ceiling. One slot gives the oldest backlog a turn; recent papers use the remainder.
-#: Acquisition failures cost no model call and are bounded separately below.
-MAX_PAPERS_PER_TRACK = 2
-MAX_PAPERS_PER_RUN = 8
+#: One shared pool. The optional CLI track limit can only tighten this bound.
+MAX_PAPERS_PER_RUN = 6
+MAX_PAPERS_PER_TRACK = MAX_PAPERS_PER_RUN
 
-#: Bounded manuscript acquisition attempts per track: up to six backlog candidates
-#: and the remaining attempts for recent candidates. Technical failures retain the
+#: Acquisition attempts are bounded per track. Both queues can borrow idle capacity. Technical failures retain the
 #: existing cooldown and retry limit, so an unavailable paper cannot block the queue.
 MAX_ACQUISITION_WALK = 12
 
@@ -49,12 +49,10 @@ OPENROUTER_CEILING_ENV = "PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD"
 #: made. Batch 6 measured $0.29777891 across ten papers, or $0.0297779 each; this is
 #: rounded up and allows for the bounded adjudicator retry.
 #:
-#: The ceiling is enforced between papers, not inside one. A single paper's calls are
-#: already committed once they are issued, so the guarantee this provides is: the run
-#: never *starts* a paper whose expected cost would carry it past the ceiling. The
-#: residual exposure is one paper's overrun. Enforcing a true hard cap would require a
-#: provider-side spend limit on the OpenRouter key, which is an account setting rather
-#: than something this process can impose.
+#: Operational runs recheck this headroom before each OpenRouter dispatch,
+#: including retries, and require a matching provider-enforced spending cap.
+#: OpenRouter may finish an in-flight request whose actual price exceeds the
+#: projection. The private daily reservation prevents reruns from resetting it.
 #:
 #: The paper limit is a maximum, not promised throughput: the spending ceiling can
 #: stop the run sooner. Actual priced receipts determine the next reservation.
@@ -133,10 +131,14 @@ def credential_preflight(primary_model: str | None = None,
 #: Reasons from RunBudget.may_assess that end the whole run rather than one track.
 #: Defined beside may_assess so a caller classifying a refusal cannot drift from the
 #: strings it actually returns; the walk imports this rather than repeating the literals.
-RUN_LEVEL_STOP_REASONS = frozenset({"run_paper_limit_reached", "openrouter_ceiling_reached",
+RUN_LEVEL_STOP_REASONS = frozenset({"run_paper_limit_reached", "daily_reservation_expired", "openrouter_ceiling_reached",
                                     "openrouter_projection_exceeds_ceiling", "unknown_model_cost"})
 #: Reasons that end only the track they were raised for.
 TRACK_LEVEL_STOP_REASONS = frozenset({"track_paper_limit_reached"})
+
+
+# Only operational-assess installs a budget; archived batch replay retains its contract.
+active_run_budget = ContextVar("active_run_budget", default=None)
 
 
 class CostCeilingExceeded(RuntimeError):
@@ -157,6 +159,8 @@ class RunBudget:
     openrouter_ceiling_usd: float = DEFAULT_OPENROUTER_RUN_CEILING_USD
     assessed_per_track: dict[str, int] = field(default_factory=dict)
     openrouter_spend_usd: float = 0.0
+    prior_daily_spend_usd: float = 0.0
+    reservation_day: date | None = None
     gemini_input_tokens: int = 0
     gemini_output_tokens: int = 0
     gemini_calls: int = 0
@@ -176,7 +180,7 @@ class RunBudget:
                 raise ValueError(f"{OPENROUTER_CEILING_ENV} is not a number") from exc
             if not math.isfinite(ceiling) or ceiling <= 0:
                 raise ValueError(f"{OPENROUTER_CEILING_ENV} must be positive")
-        return cls(openrouter_ceiling_usd=ceiling)
+        return cls(openrouter_ceiling_usd=min(ceiling, DEFAULT_OPENROUTER_RUN_CEILING_USD))
 
     def _stop(self, reason: str) -> None:
         """Record a run-level stop, enforcing that it really is run-level.
@@ -199,7 +203,7 @@ class RunBudget:
 
     @property
     def remaining_usd(self) -> float:
-        return self.openrouter_ceiling_usd - self.openrouter_spend_usd
+        return self.openrouter_ceiling_usd - (self.prior_daily_spend_usd + self.openrouter_spend_usd)
 
     def may_assess(self, track: str) -> tuple[bool, str]:
         """Whether one more paper may be assessed on this track.
@@ -215,9 +219,39 @@ class RunBudget:
             return False, "run_paper_limit_reached"
         if self.assessed_per_track.get(track, 0) >= self.max_per_track:
             return False, "track_paper_limit_reached"
-        if self.openrouter_spend_usd >= self.openrouter_ceiling_usd:
+        if self.remaining_usd <= 0:
             return False, "openrouter_ceiling_reached"
         return True, "within_budget"
+
+    def check_openrouter_request(self, calls, payload):
+        """Recheck the remaining allowance before dispatch, including a retry."""
+        within_paper = 0.0
+        for call in calls:
+            if call["provider"] == "openrouter":
+                cost = call["usage"].get("cost_usd")
+                if type(cost) not in (int, float) or not math.isfinite(cost) or cost < 0:
+                    self.stop_for_unknown_cost()
+                    raise CostCeilingExceeded(self.stopped_reason)
+                within_paper += cost
+        if self.reservation_day is not None and datetime.now(UTC).date() != self.reservation_day:
+            self._stop("daily_reservation_expired")
+        elif round(self.remaining_usd - within_paper - ESTIMATED_OPENROUTER_USD_PER_PAPER, 12) < 0:
+            self._stop("openrouter_projection_exceeds_ceiling")
+        if self.stopped_reason:
+            raise CostCeilingExceeded(self.stopped_reason)
+
+        # These pinned text-only requests have two messages, a JSON schema,
+        # no tools and no hidden reasoning. Count every escaped wire byte as
+        # a prompt token and allow 4,096 more for provider chat framing.
+        # Charge the full completion limit at the maximum permitted route rates.
+        prices = payload["provider"]["max_price"]
+        prompt_bound = len(json.dumps(payload, ensure_ascii=True).encode("ascii")) + 4096
+        upper_usd = (prompt_bound * prices["prompt"] + payload["max_tokens"] * prices["completion"]) / 1_000_000
+        if prices.get("request") != 0 or upper_usd > DEFAULT_OPENROUTER_RUN_CEILING_USD:
+            raise CostCeilingExceeded("request_price_exceeds_daily_ceiling")
+        if upper_usd > round(self.remaining_usd - within_paper, 12):
+            # A shorter paper may still fit. Keep the shared walk open.
+            raise CostCeilingExceeded("request_price_exceeds_remaining_budget")
 
     def reserve(self, track: str, projected_usd: float | None = None) -> None:
         """Check the projected cost of the next paper before it is assessed.
@@ -229,12 +263,15 @@ class RunBudget:
         """
         if projected_usd is None:
             projected_usd = ESTIMATED_OPENROUTER_USD_PER_PAPER
+        if self.reservation_day is not None and datetime.now(UTC).date() != self.reservation_day:
+            self._stop("daily_reservation_expired")
+            raise CostCeilingExceeded(self.stopped_reason)
         allowed, reason = self.may_assess(track)
         if not allowed:
             raise CostCeilingExceeded(reason)
         if not math.isfinite(projected_usd) or projected_usd < 0:
             raise ValueError("projected cost cannot be negative")
-        if self.openrouter_spend_usd + projected_usd > self.openrouter_ceiling_usd:
+        if round(self.remaining_usd - projected_usd, 12) < 0:
             self._stop("openrouter_projection_exceeds_ceiling")
             raise CostCeilingExceeded(self.stopped_reason)
 
@@ -248,7 +285,7 @@ class RunBudget:
         self.gemini_calls += gemini_calls
         self.gemini_input_tokens += gemini_input_tokens
         self.gemini_output_tokens += gemini_output_tokens
-        if self.openrouter_spend_usd >= self.openrouter_ceiling_usd:
+        if self.remaining_usd <= 0:
             self._stop("openrouter_ceiling_reached")
 
     def to_dict(self) -> dict[str, Any]:
@@ -260,6 +297,8 @@ class RunBudget:
             "papers_assessed_total": self.total_assessed,
             "openrouter_ceiling_usd": round(self.openrouter_ceiling_usd, 8),
             "openrouter_spend_usd": round(self.openrouter_spend_usd, 8),
+            "reservation_day_utc": self.reservation_day.isoformat() if self.reservation_day else None,
+            "prior_daily_spend_usd": round(self.prior_daily_spend_usd, 8),
             "openrouter_calls": self.openrouter_calls,
             "gemini_calls": self.gemini_calls,
             "gemini_input_tokens": self.gemini_input_tokens,

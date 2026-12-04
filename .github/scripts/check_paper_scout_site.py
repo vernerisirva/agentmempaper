@@ -15,7 +15,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from paper_scout.config import TRACK_CONFIG_PATHS, load_config
+from paper_scout.config import ACTIVE_TRACKS, TRACK_CONFIG_PATHS, load_config
 from paper_scout.runtime_snapshot import STATE_PATHS
 
 
@@ -84,7 +84,11 @@ def validate_workflows(root: Path) -> list[str]:
             errors.append(f"missing workflow jobs: {name}")
         steps = [step for job in workflow["jobs"].values() for step in job["steps"]]
         commands = "\n".join(step.get("run", "") for step in steps)
-        for track in (TRACK_CONFIG_PATHS if name == "paper-scout.yml" else ("agent_memory", "engram")):
+        if any(f"{cmd} --track computer_vision" in commands for cmd in ("run", "backfill", "ingest-seeds")):
+            errors.append(f"{name} schedules the retired computer vision track")
+        if "paper_scout monitor" not in commands or "paper_scout build-feed" not in commands:
+            errors.append(f"{name} missing unified discovery or feed")
+        for track in ACTIVE_TRACKS:
             for command in (("run", "build-site") if name == "paper-scout.yml" else ("backfill", "build-site")):
                 if f"{command} --track {track}" not in commands:
                     errors.append(f"{name} missing {command} for {track}")

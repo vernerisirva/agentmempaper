@@ -14,7 +14,7 @@ from test_operational_eligibility import row
 
 def paper(key, seen, decision="relevant"):
     return SimpleNamespace(canonical_id=key, title=key, first_seen_at=seen,
-                           decision=decision, doi=None, arxiv_id=None, openalex_id=None,
+                           score=80, decision=decision, doi=None, arxiv_id=None, openalex_id=None,
                            semantic_scholar_id=None, url=None)
 
 
@@ -60,6 +60,12 @@ class AutomaticSelection(unittest.TestCase):
             self.assertEqual(selected[0].canonical_id, f"old-{i}")
             stored[f"old-{i}"] = [row("success")]
 
+    def test_recent_relevance_competes_across_tracks(self):
+        low, high = paper("low", "2026-10-16"), paper("high", "2026-10-16")
+        low.score, high.score = 64, 91
+        selected, _ = self.select({"a": [low], "b": [high]})
+        self.assertEqual([c.canonical_id for c in selected], ["high", "low"])
+
     def test_tracks_rotate_and_take_turns_before_another_attempt(self):
         first_tracks = []
         for i in range(4):
@@ -74,7 +80,7 @@ class AutomaticSelection(unittest.TestCase):
         selected, summaries = self.select({"t": [paper(str(i), "2026-09-01") for i in range(100)]})
         self.assertEqual(len(selected), 12)
         self.assertEqual(len({c.canonical_id for c in selected}), 12)
-        self.assertEqual(sum(c.queue == "backlog" for c in selected), 6)
+        self.assertEqual(sum(c.queue == "backlog" for c in selected), 12)
         self.assertEqual(summaries["t"].eligible, 100)
         self.assertEqual(summaries["t"].backlog_eligible, 100)
 
@@ -86,7 +92,7 @@ class AutomaticSelection(unittest.TestCase):
     def test_small_old_only_queue_can_use_both_slots(self):
         selected, _ = self.select({"t": [paper("older", "2026-09-01"), paper("old", "2026-09-02")]})
         self.assertEqual([(c.canonical_id, c.queue) for c in selected],
-                         [("older", "backlog"), ("old", "recent")])
+                         [("older", "backlog"), ("old", "backlog")])
 
     def test_arxiv_assessment_survives_a_doi_identity_change(self):
         # Production reproduction: MemCode was assessed under arxiv:2610.19472,
@@ -128,13 +134,13 @@ class AutomaticWalk(unittest.TestCase):
     def success(self):
         return self.h.fake_assessment("success", gemini=1, openrouter=1, cost=0.03, status="pass")
 
-    def test_one_backlog_and_one_recent_paper_are_assessed(self):
+    def test_paid_turns_alternate_while_both_lanes_have_work(self):
         nominees = [replace(self.h.nominee("t", i, str(i)), queue=q)
                     for i, q in enumerate(["backlog", "backlog", "recent", "recent"])]
         metrics, budget, seen, _ = self.h.walk(
             nominees, {str(i): self.success() for i in range(4)}, budget=RunBudget())
-        self.assertEqual(seen, ["0", "2"])
-        self.assertEqual(budget.total_assessed, 2)
+        self.assertEqual(seen, ["0", "2", "1", "3"])
+        self.assertEqual(budget.total_assessed, 4)
         self.assertEqual(metrics.papers_walked + metrics.nominees_not_walked, 4)
 
     def test_failed_acquisition_preserves_the_backlog_slot(self):
@@ -146,12 +152,12 @@ class AutomaticWalk(unittest.TestCase):
         self.assertEqual(seen, ["0", "1", "2"])
         self.assertEqual(budget.total_assessed, 2)
 
-    def test_without_backlog_two_recent_papers_can_use_the_capacity(self):
+    def test_without_backlog_recent_papers_can_use_the_capacity(self):
         nominees = [self.h.nominee("t", i, str(i)) for i in range(3)]
         _, budget, seen, _ = self.h.walk(nominees, {str(i): self.success() for i in range(3)},
                                        budget=RunBudget())
-        self.assertEqual(seen, ["0", "1"])
-        self.assertEqual(budget.total_assessed, 2)
+        self.assertEqual(seen, ["0", "1", "2"])
+        self.assertEqual(budget.total_assessed, 3)
 
     def test_cross_track_alias_is_not_assessed_twice(self):
         nominees = [replace(self.h.nominee(t, 1, key), identities=("arxiv:2609.32521",))

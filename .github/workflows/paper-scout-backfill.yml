@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: paper-scout-${{ github.ref }}
+  group: paper-scout-refs/heads/main
   cancel-in-progress: false
   queue: max
 
@@ -56,6 +56,15 @@ jobs:
           python -m paper_scout evaluate-discovery --track agent_memory | tee discovery-eval-agent-memory.log
           python -m paper_scout evaluate-discovery --track engram | tee discovery-eval-engram.log
 
+      - name: Recover broad research listings
+        env:
+          SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
+        run: |
+          set -o pipefail
+          python -m paper_scout monitor --days 30 | tee research-monitor.log || {
+            echo "::warning::Research monitor unavailable during backfill."
+          }
+
       - name: Run bounded 45-day backfill
         env:
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
@@ -64,10 +73,14 @@ jobs:
           set -o pipefail
           python -m paper_scout backfill --track agent_memory --days 45 --no-notify --no-llm | tee paper-scout-backfill-agent-memory.log
           python -m paper_scout build-site --track agent_memory | tee paper-scout-build-site-agent-memory.log
+          python -m paper_scout backfill --track deep_research --days 45 --no-notify --no-llm | tee paper-scout-backfill-deep-research.log
+          python -m paper_scout build-site --track deep_research | tee paper-scout-build-site-deep-research.log
           # See the daily workflow: an unresolvable seed must not cost the whole run.
           python -m paper_scout ingest-seeds --track engram --allow-unresolved | tee paper-scout-seeds-engram.log
           python -m paper_scout backfill --track engram --days 45 --no-notify --no-llm | tee paper-scout-backfill-engram.log
           python -m paper_scout build-site --track engram | tee paper-scout-build-site-engram.log
+
+          python -m paper_scout build-feed
 
       - name: Validate generated schemas, links, and runtime exclusion
         run: python .github/scripts/check_paper_scout_site.py

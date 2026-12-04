@@ -28,9 +28,10 @@ walk, against papers that actually contact a model.
 from __future__ import annotations
 
 from contextlib import closing
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, timedelta
 import json
+from itertools import islice
 from pathlib import Path
 import sqlite3
 
@@ -46,7 +47,7 @@ from paper_scout.operational_preflight import (
 
 #: v3 records the backlog/recent selection policy and complete eligible queue counts.
 OPERATIONAL_RUN_VERSION = "operational-run-v3"
-SELECTION_POLICY_VERSION = "backlog-and-recent-v2"
+SELECTION_POLICY_VERSION = "shared-backlog-and-trending-v4"
 BACKLOG_AFTER_DAYS = 7
 ELIGIBLE_RELEVANCE = "relevant"
 
@@ -62,10 +63,12 @@ class OperationalCandidate:
     retry: RetryState
     queue: str = "recent"
     identities: tuple[str, ...] = ()
+    relevance: int = 0
+    trend: float = 0
 
     def to_dict(self) -> dict:
         return {"canonical_id": self.canonical_id, "track": self.track, "rank": self.rank,
-                "title": self.title, "queue": self.queue, "selection": self.retry.to_dict()}
+                "title": self.title, "queue": self.queue, "relevance": self.relevance, "trend": self.trend, "selection": self.retry.to_dict()}
 
 
 def _stored_assessments(path: Path) -> dict[str, list[dict]]:
@@ -145,8 +148,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     selected for, because one manuscript can be discovered under more than one track and
     must not be assessed twice under two canonical ids.
 
-    A track with nothing eligible nominates nothing. Its slot is never handed to another
-    track, so the usual daily maximum stays below the per-run ceiling by design.
+    Idle tracks leave the entire shared assessment pool available to other tracks.
     """
     budget = budget or RunBudget()
     now = now or datetime.now(UTC)
@@ -184,6 +186,10 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     queues: dict[tuple[str, str], list[OperationalCandidate]] = {}
     limit = max(0, walk_limit) if budget.max_per_track > 0 and budget.max_per_run > 0 else 0
 
+    def priority(candidate):
+        # Within a ten-point relevance band prefer fresh provider attention.
+        return (-int(candidate.relevance // 10), -candidate.trend, -candidate.relevance, candidate.rank)
+
     def first_seen(paper) -> date:
         try:
             return date.fromisoformat((paper.first_seen_at or "")[:10])
@@ -214,32 +220,47 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                 summary.retry_blocked += 1
                 continue
             candidate = OperationalCandidate(paper.canonical_id, track, rank, paper.title, state,
-                                             identities=aliases)
+                                             identities=aliases, relevance=paper.score)
             eligible.append((first_seen(paper), candidate))
         summary.eligible = len(eligible)
         backlog = sorted((item for item in eligible if item[0] <= cutoff),
                          key=lambda item: (item[0], item[1].rank, item[1].canonical_id))
         summary.backlog_eligible = len(backlog)
-        # Half the acquisition attempts go to the oldest waiting papers. The walk
-        # spends at most one assessment on this queue, leaving a slot for recent papers.
-        backlog = backlog[:min((limit + 1) // 2, max(1, len(eligible) - 1))]
-        backlog_ids = {candidate.canonical_id for _, candidate in backlog}
-        queues[track, "backlog"] = [
-            OperationalCandidate(c.canonical_id, c.track, c.rank, c.title, c.retry,
-                                 "backlog", c.identities) for _, c in backlog]
-        queues[track, "recent"] = [c for _, c in eligible if c.canonical_id not in backlog_ids][
-            :limit - len(backlog)]
+        recent = [c for seen, c in eligible if seen > cutoff]
+        path = Path(configs[track].sqlite_path)
+        trends = {}
+        if path.exists() and eligible:
+            from paper_scout.trending import trending_scores
+            with closing(sqlite3.connect(path)) as db:
+                trends = trending_scores(db, day)
+        # Keep the oldest paper in the fairness lane. Fresh attention can also
+        # bring an older discovery into contention for the other paid turns.
+        priority_pool = recent + [replace(c, queue="trending") for _, c in backlog[1:]
+                                  if trends.get(c.canonical_id, {}).get("score", 0) > 0]
+        priority_pool = [replace(c, trend=trends.get(c.canonical_id, {}).get("score", 0)) for c in priority_pool]
+        priority_pool.sort(key=priority)
+        take_priority = max(limit // 2, limit - len(backlog))
+        nominees = priority_pool[:take_priority]
+        nominated = {c.canonical_id for c in nominees}
+        oldest = [replace(c, queue="backlog") for _, c in backlog if c.canonical_id not in nominated]
+        oldest = oldest[:limit - len(nominees)]
+        # Old trending nominees overlap the backlog. Use any spare acquisition
+        # capacity for further recent discoveries, without duplicating a paper.
+        nominated.update(c.canonical_id for c in oldest)
+        extra = (c for c in priority_pool[take_priority:] if c.canonical_id not in nominated)
+        queues[track, "recent"] = nominees + list(islice(extra, limit - len(oldest) - len(nominees)))
+        queues[track, "backlog"] = oldest
 
-    # Give every track a turn before its next candidate. Backlog goes first; rotating
-    # the first track by date shares a tight spend ceiling across all tracks over time.
-    for queue in ("backlog", "recent"):
-        for index in range(limit):
-            for track in track_order:
-                candidates = queues[track, queue]
-                if index < len(candidates):
-                    candidate = candidates[index]
-                    selected.append(candidate)
-                    summaries[track].candidates.append(candidate)
+    # Backlog rotates across tracks by day. Within each track it stays oldest first.
+    for index in range(limit):
+        for track in track_order:
+            backlog = queues[track, "backlog"]
+            if index < len(backlog):
+                selected.append(backlog[index])
+    recent = [c for track in track_order for c in queues[track, "recent"]]
+    selected.extend(sorted(recent, key=priority))
+    for candidate in selected:
+        summaries[candidate.track].candidates.append(candidate)
     return selected, summaries
 
 

@@ -196,11 +196,7 @@ def identities(canonical_id: str, *, title: str = "", doi: str | None = None,
 def paper_identities(paper) -> tuple[str, ...]:
     """Identities of one ranked library paper.
 
-    This is the same field set a stored row contributes, so the two sides of a match
-    are derived alike. An arXiv id that exists only inside a raw source record still
-    reaches this side, because the site loader fills arxiv_id from the record when the
-    stored column is empty; that is a single chosen identifier for the paper, not a
-    free-text scan of everything the record happens to mention.
+    Only the manuscript's own identifiers contribute on either side of a match.
     """
     return identities(paper.canonical_id, title=paper.title, doi=paper.doi,
                       arxiv_id=paper.arxiv_id, openalex_id=paper.openalex_id,
@@ -540,17 +536,26 @@ def repository_code_sha(root: Path = REPOSITORY_ROOT) -> str:
     default is the repository this package lives in, not the working directory, so a
     manifest built from elsewhere does not record provenance over some other tree.
     """
-    head_path = Path(root) / ".git" / "HEAD"
+    git_dir = Path(root) / ".git"
+    if git_dir.is_file():
+        pointer = git_dir.read_text(encoding="utf-8").strip()
+        if not pointer.startswith("gitdir: "):
+            return "unknown"
+        git_dir = Path(root) / pointer.removeprefix("gitdir: ")
+    common_dir = git_dir
+    if (git_dir / "commondir").exists():
+        common_dir = git_dir / (git_dir / "commondir").read_text(encoding="utf-8").strip()
+    head_path = git_dir / "HEAD"
     if not head_path.exists():
         return "unknown"
     head = head_path.read_text(encoding="utf-8").strip()
     if not head.startswith("ref:"):
         return head
     ref = head.split(":", 1)[1].strip()
-    direct = Path(root) / ".git" / ref
+    direct = common_dir / ref
     if direct.exists():
         return direct.read_text(encoding="utf-8").strip()
-    packed = Path(root) / ".git" / "packed-refs"
+    packed = common_dir / "packed-refs"
     if packed.exists():
         for line in packed.read_text(encoding="utf-8").splitlines():
             if line.endswith(" " + ref):

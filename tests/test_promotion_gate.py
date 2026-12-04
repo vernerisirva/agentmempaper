@@ -121,6 +121,9 @@ class PromotionTests(unittest.TestCase):
             self.assertEqual(result.execution['outcome'], 'success')
             self.assertEqual(len(models.payloads), 2)
             paper = self.library(result)
+            from paper_scout.feed import verified_promotion
+            from paper_scout.site import _quality_to_json
+            self.assertEqual(verified_promotion(_quality_to_json(paper)), expected)
             self.assertEqual(_main_library(paper), expected)
             self.assertEqual(_review_candidate(paper), not expected)
         result, _ = self.run_gate()

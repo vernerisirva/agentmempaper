@@ -9,6 +9,7 @@ import uuid
 
 from paper_scout.evidence_context import build_evidence_context, digest
 from paper_scout.http import HttpClient, HttpRequestError
+from paper_scout.operational_preflight import active_run_budget, CostCeilingExceeded
 from paper_scout.promotion_protocol import (
     ASSESSMENT_VERSION, GATE_VERSION, INDEPENDENCE_CONTRACT, PRIMARY_MODEL,
     ADJUDICATOR_MODEL, RUBRIC, RECEIPT_VERSION, agreement, canonical_json, parse_response,
@@ -144,6 +145,8 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
         payload['reasoning'] = {'enabled': False, 'exclude': True}
         payload['provider'] = {'require_parameters': True,
                                'max_price': {'prompt': input_price, 'completion': output_price}}
+        if active_run_budget.get() is not None:
+            payload['provider']['max_price']['request'] = 0
     elif settings.provider == 'google':
         payload['reasoning_effort'] = 'none'
     else:
@@ -167,6 +170,9 @@ def _billing(provider, usage):
 
 
 def call_model(role, settings, context, payload, client, calls, run_id):
+    budget = active_run_budget.get()
+    if budget is not None and settings.provider == "openrouter":
+        budget.check_openrouter_request(calls, payload)
     call = {'kind': role, 'model': settings.model, 'provider': settings.provider,
             'context_id': context.context_id,
             'attempt': 1 + sum(c['kind'] == role for c in calls),
@@ -302,6 +308,9 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
                        concise_summary=primary['quality_rationale'],
                        quality_rationale=primary['quality_rationale'],
                        quality_uncertainty=primary['limitations'])
+    except CostCeilingExceeded as exc:
+        receipt["budget_stop"] = str(exc)
+        return pending('not_assessed', 'Daily spending allowance unavailable before the next request.')
     except HttpRequestError:
         return pending('transport_failure', 'A scientific model call failed; technical review pending.')
     except Exception as exc:

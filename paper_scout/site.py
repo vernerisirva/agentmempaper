@@ -21,7 +21,7 @@ from .fetchers.arxiv import parse_arxiv_feed
 from .http import HttpClient
 from .models import PaperCandidate
 from .operational_eligibility import is_completed_scientific_assessment
-from .promotion_protocol import DUAL_PROMOTION_GATE_VERSIONS, adjudicator_consistency_error
+from .promotion_protocol import ASSESSMENT_VERSION, DUAL_PROMOTION_GATE_VERSIONS, GATE_VERSION, adjudicator_consistency_error
 from .publication import publication_status
 from .quality import combined_rank_score
 from .quality_models import QualityAssessment, QualityEvidence, recommendation_for_score
@@ -110,6 +110,9 @@ class LibraryPaper:
     relevance_label: str | None = None
     future_date: bool = False
     is_new: bool = False
+    feed_identities: tuple[str, ...] = ()
+    research_topics: list[str] = field(default_factory=list)
+    research_score: int = 0
     screening_abstract: str | None = None
     metadata_warnings: list[str] = field(default_factory=list)
     quality_score: int | None = None
@@ -136,6 +139,7 @@ class LibraryPaper:
     quality_downranked: bool = False
     quality_note: str | None = None
     quality_manual_override: bool = False
+    quality_verified_promotion: bool = False
     include_despite_quality: bool = False
     quality_status: str = "not_assessed"
     quality_rationale: str = "Scientific quality has not yet been assessed under the manuscript evidence gate."
@@ -588,6 +592,20 @@ def _infer_arxiv_id_from_text(value: str) -> str | None:
     return None
 
 
+def _location_arxiv_id(raw: dict) -> str | None:
+    # OpenAlex locations describe this work. Abstracts and references in the
+    # very same raw record can contain identifiers belonging to other papers.
+    for location in raw.get("locations") or []:
+        if isinstance(location, dict):
+            for field in ("landing_page_url", "pdf_url"):
+                url = location.get(field) or ""
+                if isinstance(url, str) and re.fullmatch(r"https?://(?:www\.)?arxiv\.org/(?:abs|pdf)/[^?#\s]+", url):
+                    arxiv = _infer_arxiv_id_from_text(url)
+                    if arxiv:
+                        return arxiv
+    return None
+
+
 def _paper_year(paper: LibraryPaper) -> str:
     date_value = paper.publication_year or paper.published_date or paper.first_seen_date
     match = re.match(r"(\d{4})", date_value or "")
@@ -946,6 +964,11 @@ def _refresh_rule_classifications(papers: list[LibraryPaper], relevance_profile:
             raw={},
         )
         classification = classify_with_rules(candidate, profile=relevance_profile)
+        if paper.research_topics:
+            classification = replace(classification, decision="relevant",
+                                     score=max(classification.score, paper.research_score),
+                                     reason="Research topics: " + ", ".join(paper.research_topics),
+                                     tags=list(dict.fromkeys([*paper.research_topics, *classification.tags])))
         refreshed.append(
             LibraryPaper(
                 **{
@@ -1077,6 +1100,8 @@ def _date_override(item: dict[str, object]) -> DateOverride:
 
 
 def _relevance_label(paper: LibraryPaper, relevance_profile: str = "agent_memory") -> str:
+    if paper.research_topics:
+        return ", ".join(paper.research_topics)
     tags = set(paper.tags)
     text = " ".join([paper.title, paper.reason, paper.abstract_summary, " ".join(paper.tags)]).lower()
     if relevance_profile == "engram":
@@ -1138,6 +1163,12 @@ def _relevance_label(paper: LibraryPaper, relevance_profile: str = "agent_memory
     return "Peripheral review candidate"
 
 
+def _feed_identities(paper: LibraryPaper) -> tuple[str, ...]:
+    from paper_scout.batch_population import identities
+    return paper.feed_identities or identities(paper.canonical_id, doi=paper.doi, arxiv_id=paper.arxiv_id,
+        openalex_id=paper.openalex_id, semantic_scholar_id=paper.semantic_scholar_id, url=paper.url)
+
+
 def _with_aggregates(paper: LibraryPaper) -> LibraryPaper:
     sources = _ordered_unique([paper.source, *paper.sources])
     source_ids = _merge_source_ids(paper.source_ids, {paper.source: _ordered_unique([paper.source_id])})
@@ -1172,10 +1203,17 @@ def _merge_two_papers(left: LibraryPaper, right: LibraryPaper) -> LibraryPaper:
     assessed = max((left, right), key=assessment_order)
     quality_fields = {key: value for key, value in assessed.__dict__.items()
                       if key.startswith("quality_")}
+    # Historical dashboard deduplication can match on title alone. Only
+    # attest a receipt when the exported canonical record is its owner.
+    left_ids, right_ids = set(_feed_identities(left)), set(_feed_identities(right))
+    same_manuscript = bool(left_ids & right_ids)
+    quality_fields["quality_verified_promotion"] = (assessed.quality_verified_promotion
+                                                    and (assessed is best or same_manuscript))
     quality_fields["quality_suppressed"] = left.quality_suppressed or right.quality_suppressed
     return replace(
         best,
         **quality_fields,
+        feed_identities=tuple(sorted(left_ids | right_ids)) if same_manuscript else _feed_identities(best),
         canonical_id=best.canonical_id,
         title=best.title,
         authors=best.authors or left.authors or right.authors,
@@ -1184,6 +1222,8 @@ def _merge_two_papers(left: LibraryPaper, right: LibraryPaper) -> LibraryPaper:
         score=max(left.score, right.score),
         decision=decision,
         tags=tags,
+        research_topics=_ordered_unique(left.research_topics + right.research_topics),
+        research_score=max(left.research_score, right.research_score),
         source=best.source,
         source_id=best.source_id,
         doi=best.doi or left.doi or right.doi,
@@ -1310,7 +1350,9 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
         newly_discovered = appeared_in_latest_run and bool(latest_started_at and first_seen_at and first_seen_at >= latest_started_at)
         doi = _redact_secrets(str(row["doi"])) if row["doi"] else None
         url = _redact_secrets(str(row["url"])) if row["url"] else None
-        arxiv_id = _redact_secrets(str(row["arxiv_id"])) if row["arxiv_id"] else _infer_arxiv_id_from_text(" ".join([str(row["doi"] or ""), str(row["url"] or ""), str(row["raw_json"] or "")]))
+        raw = json.loads(row["raw_json"] or "{}")
+        arxiv_id = (_redact_secrets(str(row["arxiv_id"])) if row["arxiv_id"] else
+                    _infer_arxiv_id_from_text(" ".join([doi or "", url or "", canonical_id])) or _location_arxiv_id(raw))
         sources = _initial_sources(row, row_sightings, arxiv_id)
         source_ids = _initial_source_ids(row, row_sightings, arxiv_id)
         alternate_urls = _initial_urls(row, arxiv_id)
@@ -1322,13 +1364,15 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
         unassessed_uncertainty = ("No valid scientific promotion decision is published for this paper."
                                   if withheld else "Manuscript evidence has not been reviewed.")
         publication = publication_status(PaperCandidate(str(row["title"]), [], "", str(row["source"]), str(row["source_id"]),
-            doi=doi, arxiv_id=arxiv_id, url=url, raw=json.loads(row["raw_json"] or "{}")))
+            doi=doi, arxiv_id=arxiv_id, url=url, raw=raw))
         papers.append(
             LibraryPaper(
                 canonical_id=_redact_secrets(canonical_id),
                 title=_redact_secrets(str(row["title"])),
                 authors=[_redact_secrets(author) for author in _json_list(row["authors_json"])],
                 abstract_summary=_redact_secrets(str(row["abstract_summary"] or row["abstract"] or "")),
+                research_topics=_json_list(row["research_topics"]) if "research_topics" in row.keys() else [],
+                research_score=(row["research_score"] or 0) if "research_score" in row.keys() else 0,
                 screening_abstract=_redact_secrets(str(row["abstract"] or row["abstract_summary"] or "")),
                 reason=_redact_secrets(str(row["relevance_reason"] or "")),
                 score=int(row["relevance_score"]),
@@ -1359,6 +1403,10 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
                 quality_status=quality.quality_status if quality else "not_assessed",
                 quality_rationale=quality.quality_rationale if quality else unassessed_rationale,
                 quality_uncertainty=quality.quality_uncertainty if quality else unassessed_uncertainty,
+                # QualityAssessment replays the complete private receipt on read.
+                quality_verified_promotion=bool(quality and quality.canonical_id == canonical_id
+                    and quality.quality_status == "pass" and quality.quality_gate_version == GATE_VERSION
+                    and quality.assessment_version == ASSESSMENT_VERSION),
                 quality_gate_version=quality.quality_gate_version if quality else None,
                 quality_full_text_assessed=quality.full_text_assessed if quality else False,
                 quality_promotion={k: quality.execution[k] for k in
@@ -1595,15 +1643,17 @@ def _paper_detail_json(
 
 def _paper_provenance(paper: LibraryPaper, generated_at: str | None = None) -> dict[str, object]:
     has_curation = bool(paper.research_note or paper.pinned or paper.review_status)
+    screening = "local semantic and mechanism screening" if paper.research_topics else "deterministic rules"
+    relevance = screening if paper.research_topics else "deterministic screening"
     return {
-        "screening_source": "deterministic rules + curation" if has_curation else "deterministic rules",
+        "screening_source": screening + (" + curation" if has_curation else ""),
         "metadata_sources": paper.sources or [paper.source],
         "source_ids": paper.source_ids,
         "date_source": paper.publication_date_source,
         "publication_date_source": paper.publication_date_source,
         "publication_date_precision": _publication_precision(paper),
         "publication_date_confidence": paper.publication_date_confidence,
-        "relevance_source": "deterministic screening + curation" if has_curation else "deterministic screening",
+        "relevance_source": relevance + (" + curation" if has_curation else ""),
         "curation_note": "manually added" if has_curation else None,
         "curated": has_curation,
         "generated_at": generated_at,
@@ -1640,12 +1690,14 @@ def _digest_to_json(digest: ParsedDigest) -> dict[str, object]:
 
 def _library_paper_to_json(paper: LibraryPaper) -> dict[str, object]:
     data = {
+        "feed_identities": list(_feed_identities(paper)),
         "canonical_id": paper.canonical_id,
         "title": paper.title,
         "authors": paper.authors,
         "abstract_summary": paper.abstract_summary,
         "relevance_reason": paper.reason,
         "relevance_label": paper.relevance_label or _relevance_label(paper),
+        "research_topics": paper.research_topics,
         "relevance_score": paper.score,
         "relevance_decision": paper.decision,
         "tags": paper.tags,
@@ -1688,6 +1740,7 @@ def _library_paper_to_json(paper: LibraryPaper) -> dict[str, object]:
     data["publication_status"] = paper.publication_status
     data["publication_status_evidence"] = paper.publication_status_evidence
     data["library_admission"] = "main" if _main_library(paper) else "review" if _review_candidate(paper) else "not_surfaced"
+    data["assessment_label"] = _assessment_label(paper)
     data["scholarly_quality"] = _quality_to_json(paper)
     return data
 
@@ -1698,6 +1751,7 @@ def _quality_to_json(paper: LibraryPaper) -> dict[str, object]:
         "rationale": paper.quality_rationale,
         "uncertainty": paper.quality_uncertainty,
         "gate_version": paper.quality_gate_version,
+        "verified_promotion": paper.quality_verified_promotion and not paper.quality_manual_override,
         "full_text_assessed": paper.quality_full_text_assessed,
         "promotion": paper.quality_promotion,
         "coverage": paper.quality_coverage,
@@ -1932,12 +1986,12 @@ def _render_about_page(
     is_agent_memory = site_title == "Agentic Memory Paper Library"
     page_title = "About Paper Scout" if is_agent_memory else f"About {site_title}"
     tracking_text = (
-        "Paper Scout watches for work on agentic memory, LLM agent memory, long-term, episodic, semantic, and procedural memory, memory benchmarks, deep research agents, and Engram-style or parametric memory mechanisms."
+        "Paper Scout follows agentic AI, memory (including Engram), deep research, self-improving AI, reinforcement learning, continual learning and related foundational methods."
         if is_agent_memory
         else f"{site_title} is generated by Paper Scout from a track-specific search configuration, relevance rubric, SQLite state, and optional curation file."
     )
     relevance_text = (
-        "The scout uses deterministic filters and optional LLM classification. Highly relevant means the paper directly supports agent-memory research; possible matches have less certain topical relevance."
+        "The research monitor compares titles and abstracts to topic and exclusion descriptions using a local embedding model. Specialist libraries also use track-specific screening rules."
         if is_agent_memory
         else "The scout uses deterministic filters and optional LLM classification. Highly relevant means the paper directly supports autonomous/deep research workflows; possible matches have less certain topical relevance."
     )
@@ -2018,7 +2072,7 @@ def _render_about_page(
           </article>
           <article>
             <h2>Sources</h2>
-            <p>The daily scout queries arXiv, OpenAlex, and Semantic Scholar. Source metadata can disagree, lag, or contain future publication dates from publisher feeds.</p>
+            <p>Paper Scout queries arXiv, OpenAlex, Semantic Scholar and Hugging Face Daily Papers. Source metadata can disagree, lag, or contain future publication dates from publisher feeds.</p>
           </article>
           <article>
             <h2>Deduplication</h2>
@@ -2030,7 +2084,7 @@ def _render_about_page(
           </article>
           <article>
             <h2>Scholarly-quality assessment</h2>
-            <p>Paper Scout separates topical relevance from scientific-quality assessment. The main library contains only highly relevant, quality-screened papers with a manuscript-based pass. Pending papers are assessed automatically. Inconclusive results and possible topical matches remain available without requiring manual review.</p>
+            <p>Paper Scout separates topical relevance from scientific-quality assessment. The unified research feed labels pending candidates explicitly. The quality-screened view requires a manuscript-based pass. Pending papers are assessed automatically. Inconclusive results and possible topical matches remain available without requiring manual review.</p>
             <p>Institutional affiliation, employer, country, author identity and prestige are not quality criteria. Peer review is informative metadata but is not sufficient. Preprints and repository-only manuscripts can pass with adequate methods, evidence, comparisons appropriate to the claims, and limitations. Missing full text leaves quality uncertain.</p>
             <p>Deterministic text patterns and legacy scores cannot earn pass. Research cards retain concise rationale, limitations, full-text provenance and versioned assessments. Quality screening does not prove scientific correctness.</p>
           </article>
@@ -2848,6 +2902,7 @@ def _section_count(digest: ParsedDigest, section: str) -> int:
 
 def _source_label(source: str) -> str:
     labels = {
+        "huggingface": "Hugging Face Daily Papers",
         "arxiv": "arXiv",
         "openalex": "OpenAlex",
         "semantic_scholar": "Semantic Scholar",

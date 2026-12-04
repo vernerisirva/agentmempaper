@@ -128,6 +128,14 @@ def is_technical_attempt(row: Any) -> bool:
     tried, so it consumes no part of the retry budget.
     """
     outcome = outcome_of(row)
+    if outcome == "not_assessed":
+        execution = _payload(row).get("execution") or {}
+        temporary = execution.get("budget_stop") in {
+            "daily_reservation_expired", "openrouter_projection_exceeds_ceiling", "request_price_exceeds_remaining_budget"}
+        if temporary and all(call.get("status") == "success" for call in execution.get("calls", [])):
+            # An allowance exhausted before dispatch says nothing about whether
+            # this manuscript can be assessed. Preserve real failed attempts.
+            return False
     return outcome is not None and outcome in TECHNICAL_OUTCOMES
 
 

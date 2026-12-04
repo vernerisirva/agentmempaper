@@ -11,12 +11,8 @@ name: Paper Scout
 #   INDEPENDENT_REVIEW                  PASS_WITH_NOTES, 0 unresolved blockers
 #   FIRST_OPERATIONAL_SMOKE             PASS   run 35461618434, 2 assessed, 2 promoted
 #
-# Automatic assessment policy approved on 2026-10-16: up to 2 papers per track and 8
-# overall, with the unchanged $0.30 known OpenRouter ceiling. Oldest waiting papers
-# get the first opportunity; recent discoveries use remaining capacity. Actual spending
-# can stop a run before the paper maximum. This workflow and the weekly backfill share
-# one concurrency group with cancel-in-progress false and queue max, which is what keeps a
-# single writer on the durable state.
+# Six shared assessment slots per run, subject to the remaining UTC daily
+# OpenRouter allowance. Both private state writers share one repository-wide lock.
 on:
   schedule:
     # 04:00 UTC is 06:00 in Europe/Helsinki (UTC+2), weekdays only.
@@ -49,7 +45,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: paper-scout-${{ github.ref }}
+  group: paper-scout-refs/heads/main
   cancel-in-progress: false
   queue: max
 
@@ -109,29 +105,31 @@ jobs:
           python -m paper_scout evaluate-relevance --track agent_memory | tee relevance-eval-agent-memory.log
           python -m paper_scout evaluate-relevance --track deep_research | tee relevance-eval-deep-research.log
           python -m paper_scout evaluate-relevance --track engram | tee relevance-eval-engram.log
-          python -m paper_scout evaluate-relevance --track computer_vision | tee relevance-eval-computer-vision.log
           python -m paper_scout evaluate-quality --track agent_memory | tee quality-eval-agent-memory.log
           python -m paper_scout evaluate-quality --track deep_research | tee quality-eval-deep-research.log
           python -m paper_scout evaluate-quality --track engram | tee quality-eval-engram.log
-          python -m paper_scout evaluate-quality --track computer_vision | tee quality-eval-computer-vision.log
           python -m paper_scout evaluate-discovery --track agent_memory | tee discovery-eval-agent-memory.log
           python -m paper_scout evaluate-discovery --track deep_research | tee discovery-eval-deep-research.log
           python -m paper_scout evaluate-discovery --track engram | tee discovery-eval-engram.log
-          python -m paper_scout evaluate-discovery --track computer_vision | tee discovery-eval-computer-vision.log
           python -m paper_scout validate-idempotency --track agent_memory | tee idempotency-agent-memory.log
           python -m paper_scout validate-idempotency --track deep_research | tee idempotency-deep-research.log
           python -m paper_scout validate-idempotency --track engram | tee idempotency-engram.log
-          python -m paper_scout validate-idempotency --track computer_vision | tee idempotency-computer-vision.log
           PAPER_SCOUT_STATE_PATH=${{ runner.temp }}/paper_scout_agent_memory_smoke.sqlite3 python -m paper_scout smoke-live --track agent_memory --days 14 --max-results-per-source 25 --no-notify --ci | tee live-smoke-agent-memory.log
           PAPER_SCOUT_STATE_PATH=${{ runner.temp }}/paper_scout_deep_research_smoke.sqlite3 python -m paper_scout smoke-live --track deep_research --days 14 --max-results-per-source 25 --no-notify --ci | tee live-smoke-deep-research.log
-          # Engram and computer vision have no live-smoke step, by the same reasoning: the
-          # two smokes above already exercise every provider this repository talks to, and
-          # each additional one costs 26 more logical search slots against shared provider
-          # throttling for no new signal. A provider regression that would break the new
-          # tracks breaks these two first, in the same run, before the assessment stage.
+
 
       # 2. Discovery and metadata only. --no-llm keeps the scientific gate out of this
       #    step entirely, so a discovery run can never write an assessment row.
+      - name: Screen broad research listings
+        if: ${{ !inputs.deploy_only }}
+        env:
+          SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
+        run: |
+          set -o pipefail
+          python -m paper_scout monitor --days 7 | tee research-monitor.log || {
+            echo "::warning::Research monitor unavailable. The weekly recovery revisits these listings."
+          }
+
       - name: Run discovery and metadata update
         if: ${{ !inputs.deploy_only }}
         env:
@@ -153,8 +151,6 @@ jobs:
           # as an error annotation, and the next run retries it.
           python -m paper_scout ingest-seeds --track engram --allow-unresolved | tee paper-scout-seeds-engram.log
           python -m paper_scout run --track engram --no-llm | tee paper-scout-run-engram.log
-          python -m paper_scout ingest-seeds --track computer_vision --allow-unresolved | tee paper-scout-seeds-computer-vision.log
-          python -m paper_scout run --track computer_vision --no-llm | tee paper-scout-run-computer-vision.log
 
       # 3. Credential preflight. Reports presence by variable name only and never a
       #    value. It gates the assessment stage rather than failing the job: a failed job
@@ -188,16 +184,29 @@ jobs:
                     file=__import__("sys").stderr)
           PY
 
-      # 4. The bounded scientific-assessment stage: at most two papers per track and eight
-      #    per run, under the unchanged per-run OpenRouter ceiling. Backlog candidates
-      #    run first, oldest first, followed by recent discoveries.
-      #    The shared cost guard can stop a run before the paper maximum is reached.
+      - name: Reserve daily assessment budget in private state
+        id: reserve-budget
+        if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' }}
+        env:
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: |
+          owner=$(python -m paper_scout.daily_budget)
+          if [ -n "$owner" ]; then
+            python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
+            python .github/scripts/paper_scout_state.py persist
+          else
+            echo "::notice::Daily assessment allowance exhausted or reserved."
+          fi
+          echo "owner=$owner" >> "$GITHUB_OUTPUT"
+
       - name: Bounded scientific assessment
         id: assess
-        if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' }}
+        if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' && steps.reserve-budget.outputs.owner != '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PAPER_SCOUT_DAILY_RESERVATION: ${{ steps.reserve-budget.outputs.owner }}
           PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "0.30"
         run: |
           set -o pipefail
@@ -212,7 +221,8 @@ jobs:
           python -m paper_scout build-site --track agent_memory | tee paper-scout-build-site-agent-memory.log
           python -m paper_scout build-site --track deep_research | tee paper-scout-build-site-deep-research.log
           python -m paper_scout build-site --track engram | tee paper-scout-build-site-engram.log
-          python -m paper_scout build-site --track computer_vision | tee paper-scout-build-site-computer-vision.log
+
+          python -m paper_scout build-feed
 
       - name: Validate generated schemas, links, and runtime exclusion
         run: python .github/scripts/check_paper_scout_site.py

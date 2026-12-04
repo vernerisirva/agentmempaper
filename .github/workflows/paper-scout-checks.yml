@@ -17,6 +17,10 @@ jobs:
           python-version: "3.12"
       - name: Install declared dependencies
         run: python -m pip install -r requirements-dev.txt
+      - name: Validate pinned semantic model on topic fixtures
+        env:
+          PAPER_SCOUT_VALIDATE_ENCODER: "1"
+        run: python -m unittest discover -s tests -p test_research_monitor.py
       - name: Offline tests and all-track builds
         run: |
           python -m unittest discover -s tests -p '*.py'
@@ -27,6 +31,7 @@ jobs:
             python -m paper_scout validate-idempotency --track "$track"
             python -m paper_scout build-site --track "$track" --offline
           done
+          python -m paper_scout build-feed
           python .github/scripts/check_paper_scout_site.py
           python .github/scripts/check_generated_file_sizes.py digests docs reports/paper_scout
           git diff --check

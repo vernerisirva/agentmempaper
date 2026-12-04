@@ -37,6 +37,8 @@ import sqlite3
 
 from paper_scout.batch_population import identities, paper_identities, ranked_candidates
 from paper_scout.config import ScoutConfig
+from paper_scout.research import SemanticScreen
+from paper_scout.site import _paper_to_candidate
 from paper_scout.operational_eligibility import (
     OPERATIONAL_POLICY_VERSION, RETRY_POLICY, RetryState, retry_state,
 )
@@ -47,9 +49,14 @@ from paper_scout.operational_preflight import (
 
 #: v3 records the backlog/recent selection policy and complete eligible queue counts.
 OPERATIONAL_RUN_VERSION = "operational-run-v3"
-SELECTION_POLICY_VERSION = "shared-backlog-and-trending-v4"
+SELECTION_POLICY_VERSION = "research-scope-backlog-and-trending-v5"
 BACKLOG_AFTER_DAYS = 7
 ELIGIBLE_RELEVANCE = "relevant"
+PRIORITY_TOPICS = {"Agentic AI", "Agentic memory", "Self-improving AI", "Reinforcement learning"}
+
+
+class ResearchScreenUnavailable(RuntimeError):
+    """Unattended nominations require a completed topical screen."""
 
 
 @dataclass(frozen=True)
@@ -65,10 +72,12 @@ class OperationalCandidate:
     identities: tuple[str, ...] = ()
     relevance: int = 0
     trend: float = 0
+    topics: tuple[str, ...] = ()
 
     def to_dict(self) -> dict:
         return {"canonical_id": self.canonical_id, "track": self.track, "rank": self.rank,
-                "title": self.title, "queue": self.queue, "relevance": self.relevance, "trend": self.trend, "selection": self.retry.to_dict()}
+                "title": self.title, "queue": self.queue, "relevance": self.relevance, "trend": self.trend,
+                "screen_topics": list(self.topics), "selection": self.retry.to_dict()}
 
 
 def _stored_assessments(path: Path) -> dict[str, list[dict]]:
@@ -114,6 +123,8 @@ class TrackSelection:
     backlog_eligible: int = 0
     already_assessed: int = 0
     retry_blocked: int = 0
+    outside_reviewed_ids: int = 0
+    scope_deferred: int = 0
     candidates: list[OperationalCandidate] = field(default_factory=list)
     #: Filled in by the caller after the walk: candidates tried and rejected by
     #: acquisition or the coverage gate before any model was contacted.
@@ -123,6 +134,8 @@ class TrackSelection:
         return {"ranked": self.ranked, "high_relevance": self.high_relevance,
                 "suppressed": self.suppressed,
                 "eligible": self.eligible, "backlog_eligible": self.backlog_eligible,
+                "outside_reviewed_ids": self.outside_reviewed_ids,
+                "scope_deferred": self.scope_deferred,
                 "completed_scientific_assessment": self.already_assessed,
                 "retry_blocked": self.retry_blocked,
                 "nominated": [c.to_dict() for c in self.candidates],
@@ -133,7 +146,9 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                                   budget: RunBudget | None = None,
                                   now: datetime | None = None,
                                   assessment_sources: dict[str, Path] | None = None,
-                                  walk_limit: int = MAX_ACQUISITION_WALK
+                                  walk_limit: int = MAX_ACQUISITION_WALK,
+                                  reviewed_ids: frozenset[str] | None = None,
+                                  screen_automatic: bool = False
                                   ) -> tuple[list[OperationalCandidate], dict[str, TrackSelection]]:
     """Nominate, in rank order, the candidates each track may try this run.
 
@@ -185,10 +200,12 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
         track_order = track_order[offset:] + track_order[:offset]
     queues: dict[tuple[str, str], list[OperationalCandidate]] = {}
     limit = max(0, walk_limit) if budget.max_per_track > 0 and budget.max_per_run > 0 else 0
+    screen = None
 
     def priority(candidate):
         # Within a ten-point relevance band prefer fresh provider attention.
-        return (-int(candidate.relevance // 10), -candidate.trend, -candidate.relevance, candidate.rank)
+        return (not PRIORITY_TOPICS.intersection(candidate.topics), -int(candidate.relevance // 10),
+                -candidate.trend, -candidate.relevance, candidate.rank)
 
     def first_seen(paper) -> date:
         try:
@@ -219,13 +236,29 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
             if not state.eligible:
                 summary.retry_blocked += 1
                 continue
+            seen = first_seen(paper)
+            summary.eligible += 1
+            summary.backlog_eligible += seen <= cutoff
+            if reviewed_ids is not None and paper.canonical_id not in reviewed_ids:
+                summary.outside_reviewed_ids += 1
+                continue
+            relevance, topics = paper.score, ()
+            if screen_automatic and reviewed_ids is None:
+                try:
+                    if screen is None:
+                        screen = SemanticScreen()
+                    match = screen.classify(_paper_to_candidate(paper))
+                except Exception as exc:
+                    raise ResearchScreenUnavailable("Could not complete the topical screen") from exc
+                if match.decision != ELIGIBLE_RELEVANCE:
+                    summary.scope_deferred += 1
+                    continue
+                relevance, topics = match.score, tuple(match.tags)
             candidate = OperationalCandidate(paper.canonical_id, track, rank, paper.title, state,
-                                             identities=aliases, relevance=paper.score)
-            eligible.append((first_seen(paper), candidate))
-        summary.eligible = len(eligible)
+                                             identities=aliases, relevance=relevance, topics=topics)
+            eligible.append((seen, candidate))
         backlog = sorted((item for item in eligible if item[0] <= cutoff),
                          key=lambda item: (item[0], item[1].rank, item[1].canonical_id))
-        summary.backlog_eligible = len(backlog)
         recent = [c for seen, c in eligible if seen > cutoff]
         path = Path(configs[track].sqlite_path)
         trends = {}

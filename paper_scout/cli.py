@@ -550,16 +550,16 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
             # day, before any spend was recorded in the local ledger.
             try:
                 observed, available = daily_budget.provider_daily_budget()
-            except (OSError, KeyError, ValueError, TypeError) as exc:
-                reason = ("provider_spending_limit_unconfirmed" if isinstance(exc, daily_budget.ProviderBudgetUnavailable)
-                          else "provider_daily_usage_unavailable")
+            except (OSError, KeyError, ValueError, TypeError):
+                reason = "provider_daily_usage_unavailable"
                 budget._stop(reason)
                 metrics.nominees_not_walked = len(selected)
                 daily_budget.settle_day(path, day, owner, prior, 0, daily_budget.utc_day())
                 print(f"::warning::Paid assessment skipped: {reason}.")
                 return finish(0)
             budget.prior_daily_spend_usd = max(prior, observed)
-            budget.openrouter_ceiling_usd = min(budget.openrouter_ceiling_usd, observed + available)
+            if available is not None:
+                budget.openrouter_ceiling_usd = min(budget.openrouter_ceiling_usd, observed + available)
         token = active_run_budget.set(budget)
         try:
             _assess_selected(selected, configs, budget, metrics, summaries)

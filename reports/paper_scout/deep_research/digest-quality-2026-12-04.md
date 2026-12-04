@@ -1,9 +1,9 @@
 # Paper Scout Digest Quality - 2026-12-04
 
-- **Digest papers checked:** 6
+- **Digest papers checked:** 3
 - Likely false positives flagged: 0
 - Maybe-relevant core-memory papers flagged: 0
-- Suspicious high-relevance papers flagged: 1
+- Suspicious high-relevance papers flagged: 0
 - **Workflow behavior:** advisory only; this report does not fail the daily run.
 
 ## Likely False Positives
@@ -16,9 +16,4 @@
 
 ## Suspicious High-Relevance Papers
 
-### DR Tulu 2: Scaling Simulated Environments for Deep Research Agents
-
-- **Source:** openalex [https://arxiv.org/abs/2612.02821](https://arxiv.org/abs/2612.02821)
-- **Decision:** relevant (91/100)
-- **Matched broad terms:** evacuation/traffic/simulation
-- **Suggested action:** review, downgrade, or exclude unless the paper explicitly focuses on agent memory.
+- None

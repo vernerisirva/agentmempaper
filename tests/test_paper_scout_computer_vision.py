@@ -732,20 +732,13 @@ class DurableState(unittest.TestCase):
 
 
 class OperationalBounds(unittest.TestCase):
-    def test_the_run_ceiling_is_two_slots_per_track(self):
-        from paper_scout.operational_preflight import MAX_PAPERS_PER_RUN, MAX_PAPERS_PER_TRACK
-        self.assertEqual(MAX_PAPERS_PER_TRACK, 2)
-        self.assertEqual(MAX_PAPERS_PER_RUN, 2 * len(TRACKS))
-
-    def test_an_unused_track_slot_is_never_lent_to_another_track(self):
+    def test_idle_tracks_leave_the_whole_pool_available(self):
         from paper_scout.operational_preflight import RunBudget
         budget = RunBudget()
-        budget.record(TRACK, openrouter_usd=0.01)
-        budget.record(TRACK, openrouter_usd=0.01)
-        self.assertEqual(budget.may_assess(TRACK), (False, "track_paper_limit_reached"))
-        self.assertTrue(budget.may_assess("agent_memory")[0])
-        # Three tracks with nothing eligible do not hand their slots to this one.
-        self.assertEqual(budget.total_assessed, 2)
+        for _ in range(6):
+            budget.reserve("agent_memory")
+            budget.record("agent_memory", openrouter_usd=.01)
+        self.assertEqual(budget.may_assess("deep_research"), (False, "run_paper_limit_reached"))
 
     def test_the_cost_ceiling_was_not_raised_for_the_fourth_track(self):
         from paper_scout.operational_preflight import (
@@ -1084,7 +1077,7 @@ class WorkflowIntegration(unittest.TestCase):
             # Deliberately NOT asserting quota <= 1: the field is inert in the scheduled
             # pipeline, and forcing it to 1 would change what a manual run does.
         budget_track, budget_run = MAX_PAPERS_PER_TRACK, MAX_PAPERS_PER_RUN
-        self.assertEqual((budget_track, budget_run), (2, 2 * len(TRACKS)))
+        self.assertEqual((budget_track, budget_run), (6, 6))
 
     def test_the_committed_ceiling_matches_the_code(self):
         from paper_scout.operational_preflight import DEFAULT_OPENROUTER_RUN_CEILING_USD

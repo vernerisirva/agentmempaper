@@ -463,7 +463,7 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
     from paper_scout.operational_eligibility import TECHNICAL_OUTCOMES
     from paper_scout.operational_preflight import (
         MAX_PAPERS_PER_RUN, MAX_PAPERS_PER_TRACK, CostCeilingExceeded, RunBudget,
-        credential_preflight)
+        active_run_budget, credential_preflight)
     from paper_scout.operational_run import OperationalMetrics, select_operational_candidates
     from paper_scout.batch_population import TRACKS
 
@@ -521,8 +521,45 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
               f" No assessment was attempted and no candidate eligibility was consumed.")
         return finish(1)
 
+    from paper_scout import daily_budget
+    path = configs["agent_memory"].sqlite_path
+    day = daily_budget.utc_day()
+    owner = os.environ.get("PAPER_SCOUT_DAILY_RESERVATION")
+    if not selected and not owner:
+        return finish(0)
+    if not owner and not os.getenv("GITHUB_ACTIONS"):
+        owner = daily_budget.reserve_day(path, day)
+    if not owner:
+        budget._stop("daily_reservation_unavailable")
+        metrics.nominees_not_walked = len(selected)
+        return finish(0)
     try:
-        _assess_selected(selected, configs, budget, metrics, summaries)
+        prior = daily_budget.start_day(path, day, owner)
+        budget.prior_daily_spend_usd = prior
+        budget.reservation_day = day
+        if selected:
+            # This read-only provider counter also covers the first deployment
+            # day, before any spend was recorded in the local ledger.
+            try:
+                observed, available = daily_budget.provider_daily_budget()
+            except (OSError, KeyError, ValueError, TypeError) as exc:
+                reason = ("provider_spending_limit_unconfirmed" if isinstance(exc, daily_budget.ProviderBudgetUnavailable)
+                          else "provider_daily_usage_unavailable")
+                budget._stop(reason)
+                metrics.nominees_not_walked = len(selected)
+                daily_budget.settle_day(path, day, owner, prior, 0, daily_budget.utc_day())
+                print(f"::warning::Paid assessment skipped: {reason}.")
+                return finish(0)
+            budget.prior_daily_spend_usd = max(prior, observed)
+            budget.openrouter_ceiling_usd = min(budget.openrouter_ceiling_usd, observed + available)
+        token = active_run_budget.set(budget)
+        try:
+            _assess_selected(selected, configs, budget, metrics, summaries)
+        finally:
+            active_run_budget.reset(token)
+        if not metrics.unknown_cost_calls and not metrics.unattributed_calls:
+            daily_budget.settle_day(path, day, owner, budget.prior_daily_spend_usd,
+                                    budget.openrouter_spend_usd, daily_budget.utc_day())
     except Exception as exc:  # noqa: BLE001 - the metrics record must survive any failure.
         logging.getLogger(__name__).warning("Operational assessment run aborted: %s", exc)
         metrics.technical_failures += 1
@@ -536,9 +573,8 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
     Selection cannot tell whether a manuscript is retrievable without fetching it, so a
     track nominates several candidates and this walk tries them in order. A candidate
     rejected by acquisition or the coverage gate issues no request, costs nothing, and
-    does not consume a slot. At most one backlog candidate per track reaches a model;
-    recent candidates use the remaining per-track capacity. The selector interleaves
-    tracks so one track cannot consume the shared spending budget before others try.
+    does not consume a slot. Oldest backlog and high-priority recent papers alternate
+    paid turns until the shared pool fills or both acquisition queues are empty.
 
     Rejections are still persisted, exactly as before. That is deliberate: it is what
     parks a permanently unavailable manuscript at the retry budget instead of re-probing
@@ -553,12 +589,12 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
     # a real assessment and one stopped by a run-global condition are different events,
     # and skipped_before_model is grouped across runs.
     consumed: dict[str, str] = {}
-    backlog_consumed: set[str] = set()
+    from collections import deque
+    backlog = deque(c for c in selected if c.queue == "backlog")
+    recent = deque(c for c in selected if c.queue != "backlog")
     attempted_identities: set[str] = set()
 
     def consume_slot(candidate) -> None:
-        if candidate.queue == "backlog":
-            backlog_consumed.add(candidate.track)
         if budget.assessed_per_track.get(candidate.track, 0) >= budget.max_per_track:
             consumed[candidate.track] = "track_slot_consumed"
 
@@ -581,19 +617,21 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
         metrics.nominees_not_walked += 1
         record_skip(candidate, outcome)
 
-    for position, candidate in enumerate(selected):
+    while backlog or recent:
+        # Only paid attempts advance the alternating turn. A free acquisition
+        # failure leaves that lane its turn, and either lane can fill idle slots.
+        prefer_backlog = budget.total_assessed % 2 == 0
+        lane = (backlog or recent) if prefer_backlog else (recent or backlog)
+        candidate = lane.popleft()
         if candidate.track in consumed:
             # Finished, for the reason recorded when it finished.
             note_not_walked(candidate, consumed[candidate.track])
-            continue
-        if candidate.queue == "backlog" and candidate.track in backlog_consumed:
-            note_not_walked(candidate, "backlog_slot_consumed")
             continue
         allowed, reason = budget.may_assess(candidate.track)
         if not allowed:
             if reason in RUN_LEVEL_STOP_REASONS:
                 print(f"::warning::Stopping the walk: {reason}")
-                for remaining in selected[position:]:
+                for remaining in (candidate, *backlog, *recent):
                     note_not_walked(remaining, reason)
                 return
             consumed[candidate.track] = reason
@@ -619,7 +657,7 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
             budget.reserve(candidate.track)
         except CostCeilingExceeded as exc:
             print(f"::warning::Stopping before {candidate.canonical_id}: {exc}")
-            for remaining in selected[position:]:
+            for remaining in (candidate, *backlog, *recent):
                 # A fixed literal, not the exception text: skipped_before_model is grouped
                 # and compared across runs, so its vocabulary has to be stable. The
                 # specific reason is in the warning above and in budget.stopped_reason.

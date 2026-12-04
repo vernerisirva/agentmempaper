@@ -21,7 +21,6 @@ from paper_scout.trending import measurements, record
 
 
 def discovery_routes(end, days, config):
-    start = end - timedelta(days=days - 1)
     daily = DailyPapers()
     for offset in range(days):
         day = end - timedelta(days=offset)
@@ -32,13 +31,12 @@ def discovery_routes(end, days, config):
 
     # Partition recovery so a busy last day cannot exhaust every category slot.
     arxiv = ArxivFetcher()
-    for offset in range(0, days, 7):
-        until = end - timedelta(days=offset)
-        since = max(start, until - timedelta(days=6))
+    for offset in range(days):
+        day = end - timedelta(days=offset)
         query = (f"(cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.MA) AND "
-                 f"submittedDate:[{since:%Y%m%d}0000 TO {until:%Y%m%d}2359]")
+                 f"submittedDate:[{day:%Y%m%d}0000 TO {day:%Y%m%d}2359]")
         planned = PlannedQuery("arxiv", query, query, "raw", "category_sweep")
-        yield "arxiv", since.isoformat(), partial(arxiv.search_planned_with_diagnostics,
+        yield "arxiv", day.isoformat(), partial(arxiv.search_planned_with_diagnostics,
                                                    planned, days, config["arxiv_limit"])
     sources = (OpenAlexFetcher(), SemanticScholarFetcher(max_metadata_requests=0))
     for provider in sources:
@@ -118,9 +116,12 @@ def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, o
             counts[provider] += 1
             row = {"key": key, "title": paper.title, "abstract": paper.abstract,
                    "decision": match.decision, "topics": match.tags, "score": match.score}
+            previous_topics = audit.get(key, {}).get("topics", [])
             if key not in audit or (match.decision == "relevant", match.score) > (
                     audit[key]["decision"] == "relevant", audit[key]["score"]):
                 audit[key] = row
+            if match.decision == "relevant":
+                audit[key]["topics"] = sorted(set(previous_topics).union(match.tags))
 
     try:
         for source, route, fetch in (discovery_routes(end, days, config) if routes is None else routes):

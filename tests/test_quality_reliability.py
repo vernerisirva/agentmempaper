@@ -296,12 +296,8 @@ class ProviderContractTest(unittest.TestCase):
         self.assertEqual(workflow["on"]["schedule"], [{"cron": "0 4 * * 1-5"}])
         from paper_scout.operational_preflight import (
             DEFAULT_OPENROUTER_RUN_CEILING_USD, MAX_PAPERS_PER_RUN, MAX_PAPERS_PER_TRACK)
-        from paper_scout.batch_population import TRACKS
-        self.assertEqual(MAX_PAPERS_PER_TRACK, 2)
-        # Two slots per track under the approved automatic-assessment policy.
-        self.assertEqual(MAX_PAPERS_PER_RUN, 2 * len(TRACKS))
-        self.assertEqual(MAX_PAPERS_PER_RUN, 8)
-        # Adding the fourth track did not buy more money. The ceiling is unchanged.
+        self.assertEqual(MAX_PAPERS_PER_TRACK, MAX_PAPERS_PER_RUN)
+        self.assertEqual(MAX_PAPERS_PER_RUN, 6)
         self.assertEqual(DEFAULT_OPENROUTER_RUN_CEILING_USD, 0.30)
 
         # Discovery must not be able to enter the scientific gate: it neither receives a
@@ -351,14 +347,19 @@ class ProviderContractTest(unittest.TestCase):
         self.assertNotIn("download-paper-scout-state", text)
         self.assertIn("PAPER_SCOUT_STATE_REPO", text)
 
-        # The state PAT reaches only the two steps that invoke the transport. A
+        # The state PAT reaches only steps that invoke the private transport. A
         # workflow- or job-level env block would hand it to every third-party action in
         # the job, which is a far wider blast radius than the transport needs.
         self.assertNotIn("PAPER_SCOUT_STATE_TOKEN", (workflow.get("env") or {}))
         self.assertNotIn("PAPER_SCOUT_STATE_TOKEN", (workflow["jobs"]["scout"].get("env") or {}))
         carrying = [s["name"] for s in steps if "PAPER_SCOUT_STATE_TOKEN" in (s.get("env") or {})]
         self.assertEqual(sorted(carrying), ["Persist private Paper Scout state",
+                                            "Reserve daily assessment budget in private state",
                                             "Restore private Paper Scout state"])
+        reserve = by_name["Reserve daily assessment budget in private state"]
+        self.assertLess(steps.index(reserve), steps.index(by_name["Bounded scientific assessment"]))
+        self.assertLess(reserve["run"].index("paper_scout_state.py persist"), reserve["run"].index("GITHUB_OUTPUT"))
+        self.assertIn("steps.reserve-budget.outputs.owner", by_name["Bounded scientific assessment"]["if"])
         for name in carrying:
             self.assertIn("paper_scout_state.py", by_name[name]["run"])
 
@@ -397,6 +398,7 @@ class ProviderContractTest(unittest.TestCase):
             # Cancelling mid-run could abandon state between snapshot and persist.
             self.assertEqual(concurrency["cancel-in-progress"], "false")
             self.assertEqual(concurrency["queue"], "max")
+        self.assertNotIn("github.ref", groups[0])
         self.assertEqual(len(set(groups)), 1, "the two writers must serialize")
 
     def test_backfill_workflow_scopes_the_state_credential_too(self):

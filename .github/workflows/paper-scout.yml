@@ -11,12 +11,8 @@ name: Paper Scout
 #   INDEPENDENT_REVIEW                  PASS_WITH_NOTES, 0 unresolved blockers
 #   FIRST_OPERATIONAL_SMOKE             PASS   run 35461618434, 2 assessed, 2 promoted
 #
-# Daily assessment allows up to 2 papers per active track and 6
-# across the three active tracks, with the unchanged $0.30 known OpenRouter ceiling. Oldest waiting papers
-# get the first opportunity; trending discoveries lead the remaining queue. Actual spending
-# can stop a run before the paper maximum. This workflow and the weekly backfill share
-# one concurrency group with cancel-in-progress false and queue max, which is what keeps a
-# single writer on the durable state.
+# Six shared assessment slots per run, subject to the remaining UTC daily
+# OpenRouter allowance. Both private state writers share one repository-wide lock.
 on:
   schedule:
     # 04:00 UTC is 06:00 in Europe/Helsinki (UTC+2), weekdays only.
@@ -49,7 +45,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: paper-scout-${{ github.ref }}
+  group: paper-scout-refs/heads/main
   cancel-in-progress: false
   queue: max
 
@@ -188,16 +184,29 @@ jobs:
                     file=__import__("sys").stderr)
           PY
 
-      # 4. The bounded scientific-assessment stage: at most two papers per track and eight
-      #    per run, under the unchanged per-run OpenRouter ceiling. Backlog candidates
-      #    run first, oldest first, followed by recent discoveries.
-      #    The shared cost guard can stop a run before the paper maximum is reached.
+      - name: Reserve daily assessment budget in private state
+        id: reserve-budget
+        if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' }}
+        env:
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: |
+          owner=$(python -m paper_scout.daily_budget)
+          if [ -n "$owner" ]; then
+            python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
+            python .github/scripts/paper_scout_state.py persist
+          else
+            echo "::notice::Daily assessment allowance exhausted or reserved."
+          fi
+          echo "owner=$owner" >> "$GITHUB_OUTPUT"
+
       - name: Bounded scientific assessment
         id: assess
-        if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' }}
+        if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' && steps.reserve-budget.outputs.owner != '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PAPER_SCOUT_DAILY_RESERVATION: ${{ steps.reserve-budget.outputs.owner }}
           PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "0.30"
         run: |
           set -o pipefail

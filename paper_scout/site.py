@@ -21,7 +21,7 @@ from .fetchers.arxiv import parse_arxiv_feed
 from .http import HttpClient
 from .models import PaperCandidate
 from .operational_eligibility import is_completed_scientific_assessment
-from .promotion_protocol import DUAL_PROMOTION_GATE_VERSIONS, adjudicator_consistency_error
+from .promotion_protocol import ASSESSMENT_VERSION, DUAL_PROMOTION_GATE_VERSIONS, GATE_VERSION, adjudicator_consistency_error
 from .publication import publication_status
 from .quality import combined_rank_score
 from .quality_models import QualityAssessment, QualityEvidence, recommendation_for_score
@@ -110,6 +110,7 @@ class LibraryPaper:
     relevance_label: str | None = None
     future_date: bool = False
     is_new: bool = False
+    feed_identities: tuple[str, ...] = ()
     research_topics: list[str] = field(default_factory=list)
     research_score: int = 0
     screening_abstract: str | None = None
@@ -138,6 +139,7 @@ class LibraryPaper:
     quality_downranked: bool = False
     quality_note: str | None = None
     quality_manual_override: bool = False
+    quality_verified_promotion: bool = False
     include_despite_quality: bool = False
     quality_status: str = "not_assessed"
     quality_rationale: str = "Scientific quality has not yet been assessed under the manuscript evidence gate."
@@ -587,6 +589,20 @@ def _infer_arxiv_id_from_text(value: str) -> str | None:
     url_match = re.search(r"arxiv\.org/(?:abs|pdf)/([^?#\s\"}]+)", value, flags=re.I)
     if url_match:
         return normalize_arxiv_id(url_match.group(1))
+    return None
+
+
+def _location_arxiv_id(raw: dict) -> str | None:
+    # OpenAlex locations describe this work. Abstracts and references in the
+    # very same raw record can contain identifiers belonging to other papers.
+    for location in raw.get("locations") or []:
+        if isinstance(location, dict):
+            for field in ("landing_page_url", "pdf_url"):
+                url = location.get(field) or ""
+                if isinstance(url, str) and re.fullmatch(r"https?://(?:www\.)?arxiv\.org/(?:abs|pdf)/[^?#\s]+", url):
+                    arxiv = _infer_arxiv_id_from_text(url)
+                    if arxiv:
+                        return arxiv
     return None
 
 
@@ -1147,6 +1163,12 @@ def _relevance_label(paper: LibraryPaper, relevance_profile: str = "agent_memory
     return "Peripheral review candidate"
 
 
+def _feed_identities(paper: LibraryPaper) -> tuple[str, ...]:
+    from paper_scout.batch_population import identities
+    return paper.feed_identities or identities(paper.canonical_id, doi=paper.doi, arxiv_id=paper.arxiv_id,
+        openalex_id=paper.openalex_id, semantic_scholar_id=paper.semantic_scholar_id, url=paper.url)
+
+
 def _with_aggregates(paper: LibraryPaper) -> LibraryPaper:
     sources = _ordered_unique([paper.source, *paper.sources])
     source_ids = _merge_source_ids(paper.source_ids, {paper.source: _ordered_unique([paper.source_id])})
@@ -1181,10 +1203,17 @@ def _merge_two_papers(left: LibraryPaper, right: LibraryPaper) -> LibraryPaper:
     assessed = max((left, right), key=assessment_order)
     quality_fields = {key: value for key, value in assessed.__dict__.items()
                       if key.startswith("quality_")}
+    # Historical dashboard deduplication can match on title alone. Only
+    # attest a receipt when the exported canonical record is its owner.
+    left_ids, right_ids = set(_feed_identities(left)), set(_feed_identities(right))
+    same_manuscript = bool(left_ids & right_ids)
+    quality_fields["quality_verified_promotion"] = (assessed.quality_verified_promotion
+                                                    and (assessed is best or same_manuscript))
     quality_fields["quality_suppressed"] = left.quality_suppressed or right.quality_suppressed
     return replace(
         best,
         **quality_fields,
+        feed_identities=tuple(sorted(left_ids | right_ids)) if same_manuscript else _feed_identities(best),
         canonical_id=best.canonical_id,
         title=best.title,
         authors=best.authors or left.authors or right.authors,
@@ -1321,7 +1350,9 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
         newly_discovered = appeared_in_latest_run and bool(latest_started_at and first_seen_at and first_seen_at >= latest_started_at)
         doi = _redact_secrets(str(row["doi"])) if row["doi"] else None
         url = _redact_secrets(str(row["url"])) if row["url"] else None
-        arxiv_id = _redact_secrets(str(row["arxiv_id"])) if row["arxiv_id"] else _infer_arxiv_id_from_text(" ".join([str(row["doi"] or ""), str(row["url"] or ""), str(row["raw_json"] or "")]))
+        raw = json.loads(row["raw_json"] or "{}")
+        arxiv_id = (_redact_secrets(str(row["arxiv_id"])) if row["arxiv_id"] else
+                    _infer_arxiv_id_from_text(" ".join([doi or "", url or "", canonical_id])) or _location_arxiv_id(raw))
         sources = _initial_sources(row, row_sightings, arxiv_id)
         source_ids = _initial_source_ids(row, row_sightings, arxiv_id)
         alternate_urls = _initial_urls(row, arxiv_id)
@@ -1333,7 +1364,7 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
         unassessed_uncertainty = ("No valid scientific promotion decision is published for this paper."
                                   if withheld else "Manuscript evidence has not been reviewed.")
         publication = publication_status(PaperCandidate(str(row["title"]), [], "", str(row["source"]), str(row["source_id"]),
-            doi=doi, arxiv_id=arxiv_id, url=url, raw=json.loads(row["raw_json"] or "{}")))
+            doi=doi, arxiv_id=arxiv_id, url=url, raw=raw))
         papers.append(
             LibraryPaper(
                 canonical_id=_redact_secrets(canonical_id),
@@ -1372,6 +1403,10 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
                 quality_status=quality.quality_status if quality else "not_assessed",
                 quality_rationale=quality.quality_rationale if quality else unassessed_rationale,
                 quality_uncertainty=quality.quality_uncertainty if quality else unassessed_uncertainty,
+                # QualityAssessment replays the complete private receipt on read.
+                quality_verified_promotion=bool(quality and quality.canonical_id == canonical_id
+                    and quality.quality_status == "pass" and quality.quality_gate_version == GATE_VERSION
+                    and quality.assessment_version == ASSESSMENT_VERSION),
                 quality_gate_version=quality.quality_gate_version if quality else None,
                 quality_full_text_assessed=quality.full_text_assessed if quality else False,
                 quality_promotion={k: quality.execution[k] for k in
@@ -1655,6 +1690,7 @@ def _digest_to_json(digest: ParsedDigest) -> dict[str, object]:
 
 def _library_paper_to_json(paper: LibraryPaper) -> dict[str, object]:
     data = {
+        "feed_identities": list(_feed_identities(paper)),
         "canonical_id": paper.canonical_id,
         "title": paper.title,
         "authors": paper.authors,
@@ -1715,6 +1751,7 @@ def _quality_to_json(paper: LibraryPaper) -> dict[str, object]:
         "rationale": paper.quality_rationale,
         "uncertainty": paper.quality_uncertainty,
         "gate_version": paper.quality_gate_version,
+        "verified_promotion": paper.quality_verified_promotion and not paper.quality_manual_override,
         "full_text_assessed": paper.quality_full_text_assessed,
         "promotion": paper.quality_promotion,
         "coverage": paper.quality_coverage,

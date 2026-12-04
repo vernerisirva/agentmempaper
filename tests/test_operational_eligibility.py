@@ -390,12 +390,9 @@ class ProviderFailureKeepsPapersEligible(unittest.TestCase):
 
 class RunBudgetBounds(unittest.TestCase):
     def test_default_limits_allow_backlog_and_recent_papers(self):
-        from paper_scout.batch_population import TRACKS
         budget = RunBudget()
-        self.assertEqual(budget.max_per_track, 2)
-        # The approved policy allows two slots per track within the shared money ceiling.
-        self.assertEqual(budget.max_per_run, 2 * len(TRACKS))
-        self.assertEqual(budget.max_per_run, 8)
+        self.assertEqual(budget.max_per_track, 6)
+        self.assertEqual(budget.max_per_run, 6)
         self.assertEqual(budget.openrouter_ceiling_usd, 0.30)
 
     def test_four_bounded_assessments_stay_under_the_unchanged_cost_ceiling(self):
@@ -414,8 +411,8 @@ class RunBudgetBounds(unittest.TestCase):
         self.assertLess(budget.openrouter_spend_usd, budget.openrouter_ceiling_usd)
         self.assertIsNone(budget.stopped_reason)
 
-    def test_two_papers_per_track(self):
-        budget = RunBudget()
+    def test_optional_lower_track_limit(self):
+        budget = RunBudget(max_per_track=2)
         budget.record("agent_memory", openrouter_usd=0.01)
         budget.record("agent_memory", openrouter_usd=0.01)
         allowed, reason = budget.may_assess("agent_memory")
@@ -554,21 +551,19 @@ class CostAttribution(unittest.TestCase):
 
 
 class OperationalSelection(unittest.TestCase):
-    """Selection uses the completed-assessment predicate and never moves a track's quota."""
+    """Selection uses the completed-assessment predicate and a shared run budget."""
 
-    def test_engram_quota_is_not_transferred(self):
+    def test_idle_engram_capacity_is_available_to_other_tracks(self):
         from paper_scout.operational_run import MAX_PAPERS_PER_RUN as run_cap
-        self.assertEqual(MAX_PAPERS_PER_TRACK, 2)
+        self.assertEqual(MAX_PAPERS_PER_TRACK, 6)
         self.assertEqual(run_cap, MAX_PAPERS_PER_RUN)
-        # A track with nothing eligible contributes nothing; it cannot lend its slot,
-        # because the per-track ceiling is enforced per track rather than globally.
         budget = RunBudget()
         budget.record("agent_memory", openrouter_usd=0.0)
         budget.record("deep_research", openrouter_usd=0.0)
         budget.record("agent_memory", openrouter_usd=0.0)
         budget.record("deep_research", openrouter_usd=0.0)
-        self.assertFalse(budget.may_assess("agent_memory")[0])
-        self.assertFalse(budget.may_assess("deep_research")[0])
+        self.assertTrue(budget.may_assess("agent_memory")[0])
+        self.assertTrue(budget.may_assess("deep_research")[0])
         self.assertTrue(budget.may_assess("engram")[0])
         self.assertEqual(budget.total_assessed, 4)
 
@@ -624,6 +619,18 @@ class AcquisitionWalk(unittest.TestCase):
              patch.object(cli, "assess_and_store_candidate", fake_assess):
             cli._assess_selected(nominees, configs, budget, metrics, summaries)
         return metrics, budget, seen, summaries
+
+    def test_shared_slots_allow_one_busy_track_to_use_six(self):
+        from dataclasses import replace
+        for old_count in (0, 3, 8):
+            with self.subTest(old_count):
+                nominees = [replace(self.nominee("busy", n, str(n)),
+                                    queue="backlog" if n < old_count else "recent") for n in range(8)]
+                results = {str(n): self.fake_assessment("success", openrouter=1, cost=.05) for n in range(8)}
+                _, budget, seen, _ = self.walk(nominees, results, RunBudget())
+                self.assertEqual(seen, ["0", "3", "1", "4", "2", "5"] if old_count == 3 else list("012345"))
+                self.assertEqual(budget.total_assessed, 6)
+                self.assertAlmostEqual(budget.openrouter_spend_usd, .30)
 
     def test_walk_continues_past_a_candidate_that_never_reached_a_model(self):
         nominees = [self.nominee("agent_memory", r, f"p{r}") for r in (1, 2, 3)]
@@ -949,7 +956,7 @@ class AcquisitionWalk(unittest.TestCase):
 class WalkNomination(unittest.TestCase):
     def test_nomination_is_capped_by_the_walk_limit_not_the_assessment_bound(self):
         from paper_scout.operational_preflight import MAX_ACQUISITION_WALK, MAX_PAPERS_PER_TRACK
-        self.assertEqual(MAX_PAPERS_PER_TRACK, 2)
+        self.assertEqual(MAX_PAPERS_PER_TRACK, 6)
         self.assertGreater(MAX_ACQUISITION_WALK, MAX_PAPERS_PER_TRACK)
         self.assertLessEqual(MAX_ACQUISITION_WALK, 12)
 

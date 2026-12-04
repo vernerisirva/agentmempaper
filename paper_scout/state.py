@@ -159,16 +159,25 @@ class PaperStore:
                     classification.abstract_summary,
                 ),
             )
-            if classification.classifier == "research":
-                db.execute("UPDATE papers SET research_topics=?, research_score=? WHERE canonical_key=?",
-                           (json.dumps(classification.tags), classification.score, key))
-            else:
-                # A subsequent sighting in the legacy memory track cannot discard a
-                # broader positive screen. Curation still runs after both classifiers.
-                db.execute("""UPDATE papers SET relevance_decision='relevant',
-                           relevance_score=MAX(relevance_score,research_score),
-                           relevance_reason='Topical match from the research monitor.', tags_json=research_topics
-                           WHERE canonical_key=? AND research_topics != '[]' AND relevance_decision != 'relevant'""", (key,))
+            # Merge after the upsert has acquired SQLite's write lock. Provider
+            # arrival order and later specialist classifications must preserve
+            # the full set of positive research labels.
+            previous = db.execute("SELECT research_topics, research_score FROM papers WHERE canonical_key=?",
+                                  (key,)).fetchone()
+            topics = set(json.loads(previous[0] or "[]"))
+            research_score = previous[1] or 0
+            if classification.classifier == "research" and classification.decision == "relevant":
+                topics.update(classification.tags)
+                research_score = max(research_score, classification.score)
+            if topics:
+                tags = topics.union(classification.tags) if classification.decision == "relevant" else topics
+                reason = (classification.reason if classification.decision == "relevant"
+                          else "Topical match from the research monitor.")
+                db.execute("""UPDATE papers SET research_topics=?, research_score=?, tags_json=?,
+                           relevance_decision='relevant', relevance_score=MAX(relevance_score,?),
+                           relevance_reason=? WHERE canonical_key=?""",
+                           (json.dumps(sorted(topics)), research_score, json.dumps(sorted(tags)),
+                            research_score, reason, key))
         return key
 
     def record_sighting(self, run_id: int, canonical_key: str, candidate: PaperCandidate, search_term: str) -> None:

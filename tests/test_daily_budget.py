@@ -1,0 +1,135 @@
+import io
+import json
+import os
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stdout
+from datetime import date, timedelta
+from types import SimpleNamespace
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from paper_scout import daily_budget
+from paper_scout.operational_preflight import CostCeilingExceeded, RunBudget
+from paper_scout.runtime_snapshot import STATE_PATHS, pack_snapshot, restore_snapshot
+from paper_scout.state import PaperStore
+
+
+class DailyAssessmentBudgetTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.path = self.root / STATE_PATHS[0]
+        self.path.parent.mkdir(parents=True)
+        self.day = date(2026, 12, 4)
+
+    def test_only_one_reservation_can_start_and_priced_spend_survives_reruns(self):
+        with ThreadPoolExecutor(4) as executor:
+            owners = list(executor.map(lambda _: daily_budget.reserve_day(self.path, self.day), range(4)))
+        [owner] = [o for o in owners if o]
+        self.assertEqual(daily_budget.start_day(self.path, self.day, owner), 0)
+        with self.assertRaises(ValueError):
+            daily_budget.start_day(self.path, self.day, owner)
+        daily_budget.settle_day(self.path, self.day, owner, 0, .23, self.day)
+        next_owner = daily_budget.reserve_day(self.path, self.day)
+        prior = daily_budget.start_day(self.path, self.day, next_owner)
+        budget = RunBudget(prior_daily_spend_usd=prior)
+        budget.reserve("agent_memory")
+        budget.record("agent_memory", openrouter_usd=.04)
+        with self.assertRaises(CostCeilingExceeded):
+            budget.reserve("deep_research")
+        daily_budget.settle_day(self.path, self.day, next_owner, prior, .04, self.day)
+        self.assertIsNone(daily_budget.reserve_day(self.path, self.day))
+
+    def test_crash_after_checkpoint_cannot_reopen_the_allowance(self):
+        for name in STATE_PATHS:
+            PaperStore(self.root / name)
+        owner = daily_budget.reserve_day(self.path, self.day)
+        archive = self.root / "private-state.tar.gz"
+        pack_snapshot(archive, self.root)
+        daily_budget.start_day(self.path, self.day, owner)
+        restored = self.root / "restored"
+        restore_snapshot(archive, restored)
+        path = restored / STATE_PATHS[0]
+        self.assertIsNone(daily_budget.reserve_day(path, self.day))
+        self.assertIsNone(daily_budget.reserve_day(path, self.day + timedelta(days=1)))
+        self.assertIsNotNone(daily_budget.reserve_day(path, self.day + timedelta(days=2)))
+
+    def test_midnight_and_invalid_provider_usage_fail_closed(self):
+        owner = daily_budget.reserve_day(self.path, self.day)
+        daily_budget.start_day(self.path, self.day, owner)
+        tomorrow = self.day + timedelta(days=1)
+        daily_budget.settle_day(self.path, self.day, owner, .15, .12, tomorrow)
+        next_owner = daily_budget.reserve_day(self.path, tomorrow)
+        self.assertAlmostEqual(daily_budget.start_day(self.path, tomorrow, next_owner), .12)
+        yesterday = daily_budget.utc_day() - timedelta(days=1)
+        with self.assertRaisesRegex(CostCeilingExceeded, "expired"):
+            RunBudget(reservation_day=yesterday).reserve("engram")
+        self.assertEqual(RunBudget.from_env({"PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD": "5"}).openrouter_ceiling_usd, .30)
+        for value in (None, -1, True, "unknown", float("nan"), .24):
+            response = io.BytesIO(json.dumps({"data": {"usage_daily": value, "limit": .30,
+                "limit_remaining": .06, "limit_reset": "daily"}}).encode())
+            with patch.dict(os.environ, {"OPENROUTER_API_KEY": "fixture"}), patch.object(daily_budget, "urlopen", return_value=response):
+                if value == .24:
+                    self.assertEqual(daily_budget.provider_daily_budget(), (value, .06))
+                else:
+                    with self.assertRaises(ValueError):
+                        daily_budget.provider_daily_budget()
+
+    def test_missing_or_excessive_server_limit_disables_paid_work(self):
+        for limit in (None, .31, .30):
+            data = {"usage_daily": .25, "limit": limit, "limit_remaining": .05, "limit_reset": "daily"}
+            response = io.BytesIO(json.dumps({"data": data}).encode())
+            with patch.dict(os.environ, {"OPENROUTER_API_KEY": "fixture"}), patch.object(daily_budget, "urlopen", return_value=response):
+                if limit == .30:
+                    self.assertEqual(daily_budget.provider_daily_budget(), (.25, .05))
+                else:
+                    with self.assertRaises(daily_budget.ProviderBudgetUnavailable):
+                        daily_budget.provider_daily_budget()
+
+    def test_spending_refusal_does_not_retire_a_manuscript(self):
+        from paper_scout.operational_eligibility import retry_state
+        receipt = {"execution": {"outcome": "not_assessed", "budget_stop": "daily_reservation_expired",
+                                 "calls": [{"status": "success"}]}}
+        self.assertEqual(retry_state("paper", [receipt] * 3).attempts, 0)
+        receipt["execution"]["calls"].append({"status": "contract_failure"})
+        self.assertFalse(retry_state("paper", [receipt] * 3).eligible)
+
+    def test_retry_cannot_spend_a_previous_calls_reservation_again(self):
+        budget = RunBudget(prior_daily_spend_usd=.25)
+        budget.check_openrouter_request([])
+        with self.assertRaises(CostCeilingExceeded):
+            budget.check_openrouter_request([{"provider": "openrouter", "usage": {"cost_usd": .03}}])
+        self.assertEqual(budget.stopped_reason, "openrouter_projection_exceeds_ceiling")
+
+
+    def test_operational_cli_reconciles_usage_then_fails_closed_on_an_unpriced_run(self):
+        from paper_scout import cli
+        from paper_scout.operational_eligibility import retry_state
+        from paper_scout.operational_preflight import active_run_budget
+        from paper_scout.operational_run import OperationalCandidate, TrackSelection
+        from paper_scout.promotion_gate import PRIMARY_MODEL, ADJUDICATOR_MODEL
+        PaperStore(self.path)
+        c = OperationalCandidate("p", "agent_memory", 1, "Paper", retry_state("p", []))
+        args = SimpleNamespace(max_per_track=None, max_per_run=None, date=self.day.isoformat(),
+                               build_time=None, dry_run=False, metrics=self.root / "metrics.json")
+        priors = []
+        def walk(selected, configs, budget, metrics, summaries):
+            self.assertIs(active_run_budget.get(), budget)
+            priors.append(budget.prior_daily_spend_usd)
+            budget.record(c.track, openrouter_usd=.035)
+            if len(priors) == 2:
+                metrics.unknown_cost_calls = 1
+
+        env = {"GEMINI_API_KEY": "fixture", "OPENROUTER_API_KEY": "fixture",
+               "PAPER_SCOUT_QUALITY_LLM_MODEL": PRIMARY_MODEL, "PAPER_SCOUT_QUALITY_ADJUDICATOR_MODEL": ADJUDICATOR_MODEL}
+        with patch.dict(os.environ, env, clear=True), redirect_stdout(io.StringIO()), patch(
+            "paper_scout.config.load_config", return_value=SimpleNamespace(sqlite_path=self.path)), patch(
+            "paper_scout.operational_run.select_operational_candidates", return_value=([c], {c.track: TrackSelection(c.track)})), patch(
+            "paper_scout.daily_budget.provider_daily_budget", return_value=(.15, .15)), patch.object(cli, "_assess_selected", side_effect=walk):
+            for _ in range(3):
+                self.assertEqual(cli._operational_assess(args, None), 0)
+        self.assertEqual(priors, [.15, .185])
+        self.assertEqual(json.loads(args.metrics.read_text())["budget"]["stopped_reason"], "daily_reservation_unavailable")

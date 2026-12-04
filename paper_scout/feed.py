@@ -13,7 +13,7 @@ from string import Template
 
 from paper_scout.batch_population import identities
 from paper_scout.config import ACTIVE_TRACKS, TRACK_SITES
-from paper_scout.operational_eligibility import is_completed_scientific_assessment
+from paper_scout.promotion_protocol import ASSESSMENT_VERSION, GATE_VERSION
 from paper_scout.research import settings
 from paper_scout.trending import trending_scores
 
@@ -37,11 +37,9 @@ def grouped_exports(root, allow_partial=False):
         if allow_partial and track != "agent_memory" and not path.exists():
             continue
         for row in json.loads(path.read_bytes()):
-            aliases = identities(row["canonical_id"], **{k: row.get(k) for k in (
-                "title", "doi", "arxiv_id", "openalex_id", "semantic_scholar_id", "url")})
-            # A matching title alone may justify skipping a duplicate paid
-            # attempt, but cannot transfer a different manuscript's verdict.
-            aliases = [alias for alias in aliases if not alias.startswith("title:")]
+            # Fresh exports carry only identifiers bound before any title-only
+            # dashboard merge. Historical exports can vouch for their own key.
+            aliases = row.get("feed_identities") or identities(row["canonical_id"])
             for alias in aliases:
                 parents.setdefault(alias, alias)
             key = representative(aliases[0])
@@ -54,6 +52,23 @@ def grouped_exports(root, allow_partial=False):
     return groups.values()
 
 
+def promotion_outcome(quality):
+    promotion = quality.get("promotion")
+    return promotion.get("outcome") if isinstance(promotion, dict) else None
+
+
+def verified_promotion(quality):
+    return (quality.get("verified_promotion") is True
+            and quality.get("status") == "pass"
+            and quality.get("gate_version") == GATE_VERSION
+            and quality.get("assessment_version") == ASSESSMENT_VERSION
+            and quality.get("assessor_type") in {"llm", "hybrid"}
+            and quality.get("assessment_scope") in {"full_text", "partial_full_text"}
+            and quality.get("full_text_assessed") is True
+            and promotion_outcome(quality) == "success"
+            and not quality.get("manual_override"))
+
+
 def feed_entries(groups, trends):
     entries = []
     for group in groups:
@@ -62,19 +77,21 @@ def feed_entries(groups, trends):
         if not active or any(row["scholarly_quality"].get("suppressed") for _, row in group):
             continue
         assessed = [(track, row) for track, row in group if row["scholarly_quality"].get("assessed_at")]
-        completed = [(track, row) for track, row in assessed if is_completed_scientific_assessment(
-            {**row["scholarly_quality"], "execution": row["scholarly_quality"].get("promotion", {})})]
+        completed = [(track, row) for track, row in assessed if
+                     verified_promotion(row["scholarly_quality"]) or
+                     (row["scholarly_quality"]["status"] in {"uncertain", "insufficient"}
+                      and row["scholarly_quality"].get("full_text_assessed") is True
+                      and promotion_outcome(row["scholarly_quality"]) in {"scientific", "success", None})]
         track, chosen = max(completed or assessed or active, key=lambda pair: (
             pair[1]["scholarly_quality"].get("assessed_at") or "", pair[1]["library_admission"] == "main",
             pair[1]["relevance_score"]))
         quality = chosen["scholarly_quality"]
         if quality["status"] == "insufficient":
             continue
-        passed = quality["status"] == "pass"
-        status = "Quality screened" if passed else chosen.get("assessment_label", "Pending assessment")
-        if not passed and status in {"Awaiting AI assessment", "Quality reviewed", "Possible topical match"}:
-            status = "Pending assessment"
-        if status == "Pending assessment" and quality["status"] == "uncertain" and quality.get("full_text_assessed"):
+        passed = bool(quality.get("assessed_at")) and verified_promotion(quality)
+        status = "Quality screened" if passed else "Pending assessment"
+        if (quality["status"] == "uncertain" and quality.get("full_text_assessed") is True
+                and promotion_outcome(quality) in {"scientific", "success", None}):
             status = "Assessment inconclusive"
         topics = sorted({topic for source, row in active
                          for topic in (row.get("research_topics") or [FALLBACK_TOPIC[source]])})

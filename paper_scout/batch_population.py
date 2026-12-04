@@ -196,11 +196,7 @@ def identities(canonical_id: str, *, title: str = "", doi: str | None = None,
 def paper_identities(paper) -> tuple[str, ...]:
     """Identities of one ranked library paper.
 
-    This is the same field set a stored row contributes, so the two sides of a match
-    are derived alike. An arXiv id that exists only inside a raw source record still
-    reaches this side, because the site loader fills arxiv_id from the record when the
-    stored column is empty; that is a single chosen identifier for the paper, not a
-    free-text scan of everything the record happens to mention.
+    Only the manuscript's own identifiers contribute on either side of a match.
     """
     return identities(paper.canonical_id, title=paper.title, doi=paper.doi,
                       arxiv_id=paper.arxiv_id, openalex_id=paper.openalex_id,

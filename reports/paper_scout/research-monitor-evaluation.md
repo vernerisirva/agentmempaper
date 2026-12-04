@@ -1,5 +1,48 @@
 # Research monitor evaluation, 4 December 2026
 
+## Shared assessment capacity
+
+The follow-up run found **170 eligible papers** in isolated state. All were newly seen and twelve were nominated for the bounded acquisition walk. A single busy track can now fill all six paid turns. When both lanes have work, turns alternate between rotating oldest-first backlog and a priority queue ranked by relevance band and then popularity. Older discoveries with fresh attention also compete in that queue. A free acquisition failure preserves the turn. Existing scientific admission, evidence, independence and adjudication criteria continue to apply.
+
+At six paid attempts per weekday, the 170-paper cohort would take **at least 29 successful weekdays**, assuming no new arrivals, duplicates, failed assessments or competing work. The previous 100-paper cohort would take at least 17. Six papers at the historical Batch 6 mean of $0.02978 each would cost about $0.18 on OpenRouter, or about $5.06 for 170. The conservative $0.05 projection gives $0.30 for six and $8.50 for 170. Gemini usage is reported separately in tokens. The live evaluation made zero paid calls.
+
+## Durable UTC budget
+
+Daily and backfill workflows share the existing main-branch writer lock across refs. After credential preflight, the daily workflow writes an exclusive UTC reservation to the private root database and uploads a verified four-database snapshot before exposing the reservation to the assessment step. Paid runs start from the greater of settled receipts and OpenRouter's read-only daily usage. Both paper admission and individual OpenRouter dispatches check remaining headroom, including the adjudicator's permitted retry.
+
+Paid work also requires OpenRouter to report an applicable key or budget limit of $0.30 or less. When it cannot confirm the cap, the workflow reports the reason and continues discovery and publication. A normal settlement releases unused capacity. A crash before the final persist or an unknown charge keeps the allowance reserved for the reservation day and the following UTC day. The extra day covers a call spanning midnight. Tests reproduce reruns, concurrent reservation attempts, restoring the pre-call checkpoint after a crash, unknown charges and midnight settlement. The test run did not access the production key or private release. The provider may finish a request already in flight when it hits a spending limit. [Read-only key endpoint](https://openrouter.ai/docs/api/api-reference/api-keys/get-current-api-key) · [Provider spending controls](https://openrouter.ai/blog/insights/governing-team-ai-spend/)
+
+## Daily arXiv windows
+
+The follow-up recovery covered **5 November through 4 December 2026** using a new isolated database, the same pinned encoder and the same categories and 80-entry per-query limit. Thirty daily windows screened **2,320 arXiv observations**, compared with 400 in the five original windows. Twenty-nine daily windows hit the cap and one returned zero. Across 70 routes, the monitor screened 1,117 Daily Papers observations, 2,320 arXiv observations and 94 OpenAlex observations. All four Semantic Scholar queries received HTTP 429. Deduplication yielded **3,372 records, 170 relevant and 11 possible**. The mandatory weights-rewriting paper remained classified under Self-improving AI. The original blinded precision audit below applies to its original five-window population.
+
+## Held-out terminology
+
+An independent reviewer selected six relevant papers and two adjacent controls before scoring, checked for overlap with earlier listings and fixtures, and wrote short contribution paraphrases. The encoder, topic descriptions and thresholds stayed frozen. Required topics can overlap. [Frozen examples and selection method](../../tests/fixtures/research_relevance_heldout.json)
+
+| Input | Relevant papers surfaced | Required topic assignments recovered | Controls excluded |
+| --- | ---: | ---: | ---: |
+| Actual titles and independently paraphrased abstracts | 2/6 | 1/7 | 2/2 |
+| Same IDs with original provider titles and abstracts | 4/6 | 3/7 | 2/2 |
+
+SEAL recovered Self-improving AI under both inputs. Explorer-Zero surfaced only under Reinforcement learning. The original abstracts restored OPT-Zero's Self-improving AI label and SokoBench's Agentic AI label. WITNESS and the self-evolving harness missed under both inputs. The results describe these terminology challenges. An estimate of population recall would require a representative sample of relevant papers outside the retrieved set.
+
+## Scientific status in the unified feed
+
+The private-state exporter revalidates the full manuscript receipt under the current dual promotion and independence protocol before attesting a pass. The feed also checks scope, assessor, gate and assessment versions, successful execution, curation and suppression. A legacy pass, misleading display label, missing attestation, metadata-only result or technical failure cannot set the badge or scientific sorting score. Identifier matching uses the manuscript's own fields and structured locations. A shared title or a citation in a provider's raw record cannot transfer a verified outcome.
+
+The checked-in exports predate the attestation. The local feed built from them contains **1,029 papers, zero marked quality-screened**. Across active track exports there are 14 legacy single-scientist passes and 135 current-gate pass rows before deduplication. The next reviewed build from private receipts can restore badges for genuine current promotions. The test suite also sends a valid mocked dual-model promotion through persistence, read-time receipt verification and public export.
+
+## Topic labels across providers
+
+When the same canonical paper arrives twice, SQLite unions its positive topic labels and keeps the higher research relevance score within the write transaction. The per-run audit and unified feed retain the labels from both providers. Regressions cover both arrival orders, an arXiv revision, an OpenAlex DOI alias and a later specialist classification.
+
+## Follow-up validation
+
+The full local suite passed **718 tests** with the pinned encoder enabled. The generated-file size and Git whitespace checks passed. Both production live-smoke commands completed using isolated state. Agent memory returned 486 unique records and deep research returned 146. arXiv and OpenAlex responded and Semantic Scholar throttled both checks. The four track evaluation, idempotency and offline-site builds passed. The generated schema, link, exposure and workflow validator reported zero errors. Browser checks exercised the checked-in feed at desktop and mobile widths, including the empty screened filter, category selection, four sorts, pagination, a paper citation and the archive.
+
+## Original five-window evaluation
+
 A single bounded recovery run screened public listings for 5 November through 4 December 2026, inclusive, using an empty isolated SQLite database. It returned **1,538 unique records and 100 relevant candidates**. An independent AI reviewer judged **38 of 40 sampled positives in scope**. This measures topical precision among retrieved records. Scientific assessment was disabled and the population of all relevant papers is unknown.
 
 ## Discovery
@@ -23,13 +66,11 @@ The reviewer sampled without replacement from each prediction group, shuffled th
 
 Three of 15 sampled nonpositives were in scope. These included long-horizon game agents, reward design for a multimodal model and embodied self-improvement. Static embeddings can miss the main contribution in long or domain-specific abstracts. The sample and route caps cannot establish population recall or precision for an individual category. The paper fixtures exercise seven positive categories, a multi-label case, adjacent research and unrelated applications with and without popularity. [Relevance fixtures](../../tests/fixtures/research_relevance.json)
 
-## Assessment capacity and cost
+## Original assessment capacity and cost
 
 The production selector found **100 eligible, zero completed and zero overdue** in the isolated root database. All were first seen during recovery. The run wrote zero scientific receipts and issued zero paid requests. Production overlap and existing suppressions could change these counts.
 
-At two root-track assessment slots per weekday, 100 eligible papers would need at least 50 successful weekday runs if no new papers arrived. At the existing $0.05 OpenRouter reservation per paper this represents about $5 in projected adjudication cost over time. The three active tracks can together use six slots per weekday. The scheduled job retains its $0.30 known-spend ceiling and stops after unpriced requests. Actual receipts can differ from reservations. The existing ceiling is per workflow execution, so manual reruns start a fresh budget. Gemini usage is accounted for separately. These estimates exclude runner time.
-
-The oldest eligible candidates keep a reserved opportunity. Trending orders the remaining eligible nominees. Outages, full-text acquisition, technical retry cooldowns and available scientific credentials affect realized throughput. Backlog pressure is a material limitation at this discovery rate.
+At the time of this original evaluation, two root-track assessments per weekday implied at least 50 successful weekday runs. The shared-pool and daily-budget results above supersede that estimate.
 
 ## Popularity and source investigations
 

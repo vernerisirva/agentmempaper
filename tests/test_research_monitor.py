@@ -1,7 +1,7 @@
 import json
 import os
 from dataclasses import replace
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 import tempfile
 import unittest
@@ -15,9 +15,10 @@ from paper_scout.fetchers.huggingface import DailyPapers
 from paper_scout.fetchers.openalex import parse_openalex_works
 from paper_scout.http import HttpRequestError
 from paper_scout.models import ClassificationResult, PaperCandidate
-from paper_scout.monitor import run_monitor
+from paper_scout.monitor import discovery_routes, run_monitor
+from paper_scout.promotion_protocol import ASSESSMENT_VERSION, GATE_VERSION
 from paper_scout.operational_run import select_operational_candidates
-from paper_scout.research import SemanticScreen
+from paper_scout.research import SemanticScreen, settings
 from paper_scout.runtime_snapshot import STATE_PATHS, pack_snapshot, restore_snapshot
 from paper_scout.site import _load_library_papers, _refresh_rule_classifications
 from paper_scout.state import PaperStore
@@ -49,6 +50,35 @@ class ResearchMonitoringTests(unittest.TestCase):
                     self.assertNotEqual(result.decision, "relevant")
                 popular = replace(paper, raw={"upvotes": 30000, "citationCount": 1000})
                 self.assertEqual(result, screen.classify(popular))
+
+    @unittest.skipUnless(os.getenv("PAPER_SCOUT_SCREEN_MODEL") or os.getenv("PAPER_SCOUT_VALIDATE_ENCODER"),
+                         "needs pinned public embedding weights")
+    def test_heldout_unfamiliar_terminology(self):
+        rows = json.loads((Path(__file__).parent / "fixtures/research_relevance_heldout.json").read_text())["examples"]
+        screen = SemanticScreen()
+        surfaced = labels = 0
+        for row in rows:
+            result = screen.classify(candidate(row))
+            if row["expected_topics"]:
+                surfaced += result.decision == "relevant"
+                labels += len(set(row["expected_topics"]) & set(result.tags))
+            else:
+                self.assertNotEqual(result.decision, "relevant", row["title"])
+        # Regression floors from the frozen baseline. Better recall is welcome.
+        self.assertGreaterEqual(surfaced, 2)
+        self.assertGreaterEqual(labels, 1)
+
+    def test_arxiv_daily_windows_are_bounded_and_contiguous(self):
+        end = date(2024, 3, 2)
+        for days in (1, 7, 30):
+            routes = [(label, fetch) for provider, label, fetch in discovery_routes(end, days, settings()["discovery"])
+                      if provider == "arxiv"]
+            self.assertEqual(len(routes), days)
+            for offset, (label, fetch) in enumerate(routes):
+                day = end - timedelta(days=offset)
+                self.assertEqual(label, day.isoformat())
+                self.assertIn(f"submittedDate:[{day:%Y%m%d}0000 TO {day:%Y%m%d}2359]", fetch.args[0].provider_query)
+                self.assertEqual(fetch.args[2], 80)
 
     def test_daily_route_discovers_self_edits_and_survives_another_provider_outage(self):
         http = Mock()
@@ -91,7 +121,8 @@ class ResearchMonitoringTests(unittest.TestCase):
             with self.subTest(first.source), tempfile.TemporaryDirectory() as tmp:
                 store = PaperStore(Path(tmp) / "papers.db")
                 key = store.upsert_paper(first, match)
-                self.assertEqual(key, store.upsert_paper(second, match))
+                other = replace(match, score=61, tags=["Agentic AI"])
+                self.assertEqual(key, store.upsert_paper(second, other))
                 store.upsert_paper(replace(hf, arxiv_id=hf.arxiv_id + "v3"), match)
                 self.assertEqual(store.paper_count(), 1)
                 self.assertIn("open_access", store.candidate_by_key(key).raw)
@@ -99,6 +130,26 @@ class ResearchMonitoringTests(unittest.TestCase):
                 store.upsert_paper(hf, ClassificationResult(10, "irrelevant", "Memory screen"))
                 [paper] = _refresh_rule_classifications(_load_library_papers(store.path))
                 self.assertEqual((paper.decision, paper.score), ("relevant", 91))
+                self.assertEqual(paper.research_topics, ["Agentic AI", "Self-improving AI"])
+                store.upsert_paper(hf, ClassificationResult(71, "relevant", "Specialist topic", ["specialist"]))
+                with PaperStore(store.path)._connect() as db:
+                    tags, score = db.execute("SELECT tags_json, research_score FROM papers").fetchone()
+                    self.assertEqual((json.loads(tags), score), (sorted([*paper.research_topics, "specialist"]), 91))
+
+    def test_provider_order_keeps_all_positive_topics_in_the_run_audit(self):
+        positive = ClassificationResult(85, "relevant", "fit", ["Self-improving AI"], classifier="research")
+        first = candidate(FIXTURES[0])
+        second = replace(first, source="openalex", abstract="A second provider abstract")
+        matches = {first.abstract: positive, second.abstract: replace(positive, score=61, tags=["Agentic AI"])}
+        for papers in ((first, second), (second, first)):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                screen = Mock()
+                screen.classify.side_effect = lambda paper: matches[paper.abstract]
+                routes = [(p.source, "test", lambda item=p: (1, [item])) for p in papers]
+                run_monitor(root / "state.db", 7, screen=screen, observed=DAY, routes=routes, audit_path=root / "audit.json")
+                [row] = json.loads((root / "audit.json").read_text())
+                self.assertEqual((row["score"], row["topics"]), (85, ["Agentic AI", "Self-improving AI"]))
 
     def test_signal_history_decays_and_survives_a_snapshot_with_archived_cv(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -142,6 +193,41 @@ class ResearchMonitoringTests(unittest.TestCase):
             self.assertEqual([(c.canonical_id, c.queue) for c in order],
                              [(keys[0], "backlog"), (keys[2], "recent"), (keys[1], "recent")])
 
+    def test_old_trending_work_can_compete_for_a_priority_turn(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            store = PaperStore(Path(tmp) / "papers.db")
+            cfg = replace(load_config(track_id="agent_memory"), sqlite_path=store.path)
+            keys = []
+            for n in range(4):
+                p = replace(candidate(FIXTURES[0]), title=f"Independent study {n}", arxiv_id=f"2611.1000{n}")
+                keys.append(store.upsert_paper(p, ClassificationResult(85, "relevant", "fit")))
+            with store._connect() as db:
+                record(db, keys[-1], DAY.isoformat(), {"hf_rank": 1})
+            papers = [replace(p, first_seen_at="2026-10-01") for p in sorted(
+                      _load_library_papers(store.path), key=lambda p: p.canonical_id)]
+            with patch("paper_scout.operational_run.ranked_candidates", return_value=(papers, DAY.isoformat())):
+                order, _ = select_operational_candidates({"agent_memory": cfg}, DAY.isoformat())
+            self.assertEqual(order[0].canonical_id, keys[0])
+            self.assertEqual([(c.canonical_id, c.queue) for c in order if c.queue != "backlog"],
+                             [(keys[-1], "trending")])
+            self.assertEqual(len(set(c.canonical_id for c in order)), 4)
+
+    def test_cited_paper_cannot_supply_a_feed_identifier(self):
+        from paper_scout.site import _library_paper_to_json, _merge_two_papers
+        with tempfile.TemporaryDirectory() as tmp:
+            store = PaperStore(Path(tmp) / "papers.db")
+            p = replace(candidate(FIXTURES[0]), source="openalex", arxiv_id=None, source_id="W123",
+                        openalex_id="W123", raw={"reference": "https://arxiv.org/abs/2611.21885"})
+            store.upsert_paper(p, ClassificationResult(91, "relevant", "test"))
+            [first] = _load_library_papers(store.path)
+            self.assertIsNone(first.arxiv_id)
+            foreign = replace(first, canonical_id="arxiv:2611.21885", openalex_id=None,
+                              arxiv_id="2611.21885", score=12, quality_verified_promotion=True,
+                              quality_assessor_type="llm", quality_scope="full_text")
+            merged = _merge_two_papers(first, foreign)
+            self.assertFalse(merged.quality_verified_promotion)
+            self.assertNotIn("arxiv:2611.21885", _library_paper_to_json(merged)["feed_identities"])
+
     def test_a_shared_title_cannot_transfer_an_unrelated_promotion(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -157,10 +243,25 @@ class ResearchMonitoringTests(unittest.TestCase):
                    detail_page="papers/result.html", scholarly_quality={"status": "not_assessed"})
         assessed = dict(row, relevance_decision="maybe", scholarly_quality={"status": "pass",
                         "assessed_at": "2026-11-13", "assessment_scope": "full_text", "assessor_type": "llm"})
+        row["research_topics"] = ["Agentic AI"]
+        assessed["scholarly_quality"].update(verified_promotion=True, gate_version=GATE_VERSION,
+            assessment_version=ASSESSMENT_VERSION, promotion={"outcome": "success"}, full_text_assessed=True)
         group = [("agent_memory", row), ("deep_research", assessed)]
         [entry] = feed_entries([group], {})
         self.assertTrue(entry["passed"])
         self.assertEqual(entry["detail"], "deep-research/papers/result.html")
         self.assertEqual(entry["trend"], {})
+        baseline = assessed["scholarly_quality"]
+        for change in ({"verified_promotion": False}, {"verified_promotion": "true"}, {"gate_version": "scientific-gate-v1"},
+                       {"assessment_version": None}, {"assessment_scope": "metadata_only"}, {"full_text_assessed": False},
+                       {"assessor_type": "manual_override"}, {"manual_override": True}, {"promotion": {}},
+                       {"promotion": {"outcome": "transport_failure"}}, {"assessed_at": None}):
+            with self.subTest(change):
+                bad = dict(assessed, assessment_label="Quality screened", scholarly_quality={**baseline, **change})
+                [entry] = feed_entries([[("agent_memory", row), ("deep_research", bad)]], {})
+                self.assertEqual((entry["passed"], entry["status"], entry["quality"]), (False, "Pending assessment", None))
+        extra = dict(row, research_topics=["Self-improving AI"])
+        [entry] = feed_entries([group + [("engram", extra)]], {})
+        self.assertEqual(entry["topics"], ["Agentic AI", "Self-improving AI"])
         assessed["scholarly_quality"]["suppressed"] = True
         self.assertEqual(feed_entries([group], {}), [])

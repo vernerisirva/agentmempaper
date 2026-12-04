@@ -220,13 +220,13 @@ python -m paper_scout build-feed
 
 The weekday monitor fetches up to 100 entries for each of the last seven UTC listing dates. A separate global trending request retrieves 100 ranked records and retains those submitted during those seven days. The weekly recovery walks 30 dated listings. Listing dates determine eligibility on Hugging Face. The manuscript's original publication date and the observation timestamp remain distinct. The official API currently returns a global list when sorting by trending, so the monitor applies the date window after retaining each returned position. [Daily Papers API](https://huggingface.co/docs/huggingface_hub/en/package_reference/hf_api#huggingface_hub.HfApi.list_daily_papers)
 
-Each seven-day slice also gets one arXiv sweep over cs.AI, cs.CL, cs.LG and cs.MA, capped at 80 manuscripts. OpenAlex and Semantic Scholar each get four targeted queries of up to 25 records. At most one additional OpenAlex query expands up to five related identifiers from highly relevant OpenAlex results. Provider failures and capped responses are reported by route. Overlapping discovery windows retry missed dates. The specialist jobs retain their existing query budgets and failed-query queues.
+Each UTC date gets one arXiv sweep over cs.AI, cs.CL, cs.LG and cs.MA, capped at 80 manuscripts. The weekday window therefore covers up to 560 arXiv entries and the recovery window up to 2,400. Busy individual dates can still truncate. OpenAlex and Semantic Scholar each get four targeted queries of up to 25 records. At most one additional OpenAlex query expands up to five related identifiers from highly relevant OpenAlex results. Provider failures and capped responses are reported by route. Overlapping discovery windows retry missed dates. The specialist jobs retain their existing query budgets and failed-query queues.
 
 Titles and abstracts are scored against the topic and background descriptions in [research.toml](config/research.toml). The first run downloads pinned public model weights. Set `PAPER_SCOUT_SCREEN_MODEL` to a local copy for offline screening. The monitor has no scientific credentials or assessment call path. The default feed orders relevant papers by date. A scientific pass depends on the existing manuscript evidence and adjudication gates.
 
 Popularity weights and the age half-life are configured in the same file. Each UTC day retains the latest observed upvote count, global list position and source-specific citation count. Upvotes use a logarithm, rank uses a reciprocal logarithm, and growth uses the change per day between observations in the last 30 days. Citation growth uses the largest available within-provider estimate. Observation freshness decays exponentially and older publications receive an additional age discount. Trending details show each weighted contribution. A missing signal stays unknown. Relevance and scientific-quality inputs exclude all popularity fields.
 
-`build-feed` reads public card exports and the root database's aggregate trend scores. It combines topical labels across matching identifiers, respects suppression, consults historical assessment outcomes, and links to the existing paper detail page. The scheduled build runs this command after the specialist builds. Scientific-quality sorting puts screened papers first and uses a published score when available. Digests and per-track exports remain at their original URLs.
+`build-feed` reads public card exports and the root database's aggregate trend scores. It combines topical labels across matching identifiers, respects suppression, and links to the existing paper detail page. The screened badge requires a current promotion receipt revalidated during the private-state build. Older public exports lack this evidence and appear pending until rebuilt. The feed keeps historical inconclusive outcomes visible. The scheduled build runs this command after the specialist builds. Scientific-quality sorting puts screened papers first and uses a published score when available. Digests and per-track exports remain at their original URLs.
 
 ## State Strategy
 
@@ -543,17 +543,11 @@ assessment. No manual paper review is required. The assessment status page disti
 from possible topical matches. The main library still requires a valid scientific pass.
 An inconclusive scientific result is retained, not repeatedly assessed until it passes.
 
-Each weekday run may assess up to **two papers per active track, six across the three active tracks**, under the
-existing **$0.30 known OpenRouter spend ceiling**. Papers waiting at least seven days get
-the first assessment opportunity in each track, oldest discovery first. Trending candidates get priority within the remaining queue. Tracks take turns and the starting track rotates by UTC date,
-so a spending limit cannot always favor the same track. Acquisition is bounded to twelve
-candidates per track; existing technical retry limits and cooldowns still apply.
+Each execution can assess **up to six papers across the three active tracks**. One track can use all six. Paid turns alternate between papers waiting at least seven days and recent discoveries. Backlog turns rotate across tracks by UTC date and take the oldest first within each track. Recent papers and older discoveries with fresh trending signals compete across tracks by ten-point relevance band, then trending score, exact relevance score and rank. Each track nominates up to twelve manuscripts. A free acquisition failure leaves its lane the next turn. If either lane empties, the other uses the remaining capacity.
 
-The spending check uses a $0.05 projection before each paper, reconciled against actual
-receipts afterward. It can stop the run before all slots are used; a single paper may overrun
-its estimate. Unpriced requests stop further assessment. Gemini usage remains recorded in
-tokens under the MSc allocation, not included in the OpenRouter monetary ceiling. Queue
-metrics record eligible and overdue counts so backlog progress can be checked.
+**The OpenRouter allowance is $0.30 per UTC day.** Before the first paid request the workflow reserves the remainder in the existing private root database and uploads a verified four-database checkpoint. Subsequent runs use the greater of settled local receipts and OpenRouter's reported daily usage. Each paper and each OpenRouter dispatch, including retries, needs $0.05 of remaining headroom. Gemini usage is reported separately in tokens under the MSc allocation.
+
+Paid execution also verifies a provider-enforced key or applicable spending limit of $0.30 or less. A tighter weekly, monthly or lifetime limit works too. Missing billing data, an unconfirmed limit or insufficient headroom skips paid work. A crash before final persistence or an unknown charge keeps the reservation through the following UTC day to cover midnight. A successful run releases unused dollars. OpenRouter allows already in-flight requests to finish, so a final charge can exceed its projection. The production key's settings are private and require verification at run time. [OpenRouter key information](https://openrouter.ai/docs/api/api-reference/api-keys/get-current-api-key) · [Provider enforcement](https://openrouter.ai/blog/insights/governing-team-ai-spend/)
 
 ## User-Friendly Daily Reading
 

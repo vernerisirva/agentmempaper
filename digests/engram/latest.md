@@ -6,7 +6,7 @@ Latest daily digest: [2026-12-04](2026-12-04.md).
 
 ## Run Summary
 
-- **Run ID:** 90
+- **Run ID:** 91
 - **Candidates fetched:** 100
 - **New unique papers:** 90
 - **Relevant:** 4
@@ -19,7 +19,7 @@ Latest daily digest: [2026-12-04](2026-12-04.md).
 - openalex: incomplete discovery window for 'hashed memory language model'; single-page record limit reached.
 - openalex: incomplete discovery window for 'cross-model memory transfer'; single-page record limit reached.
 - openalex: incomplete discovery window for 'learned lookup memory language model'; single-page record limit reached.
-- semantic_scholar: incomplete discovery window for 'Engram'; single-page record limit reached.
+- semantic_scholar failed for 'Engram': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
 - semantic_scholar: incomplete discovery window for 'conditional memory language model'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'frozen memory reader adaptation'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'tokenizer-agnostic Engram'; single-page record limit reached.

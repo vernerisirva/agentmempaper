@@ -59,16 +59,318 @@
             <p>Frontier language models can now read and edit the weights of a neural network much like code and thereby improve a small model, an approach known as Weight-Space Programming (WSP). We further explore applying WSP to a language model itself, which we call Self-WSP. Specifically, Qwen3.5-0.8B reads its own weights, p...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Daily spending allowance unavailable before the next request.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Quality reviewed</h2>
+      <p>This study presents a thorough, methodologically robust, and critically objective empirical analysis of recursive self-editing. Its negative and cautionary findings regarding LLM mechanistic self-understanding are well-supported by ablation and control baselines, meeting high scientific standards.</p>
+      <p>The manuscript clearly identifies its limitations, including evaluation limited to one small architecture, restriction to math reasoning where repetition failure modes predominate, and reliance on supervised outer-loop verification.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-12-04T13:49:41.878472+00:00.</p>
+        <p>Assessed: 2026-12-04T14:08:46.005861+00:00.</p>
         <p>Coverage: 72465 of 72465 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Frontier language models can now read and
+edit the weights of a neural network much
+like code and thereby improve a small model,
+an approach known as Weight-Space Program-
+ming (WSP). We further explore applying WSP
+to a language model itself, which we call
+Self-WSP. Specifically, Qwen3.5-0.8B reads
+its own weights, proposes an edit, and then
+continues with the edited weights as both prob-
+lem solver and editor. We find many cases
+of genuine self-improvement. Self-edits can
+raise GSM8K accuracy from 11.8% to 62.2%
+and MATH500 accuracy from 7.0% to 32.2%,
+sometimes by changing only 16 parameters,
+and in some cases repeated self-editing keeps
+improving the model. A closer look, how-
+ever, reveals that these gains lack interpretabil-
+ity. The model shows little understanding of
+the edits it makes, and WSP driven by ran-
+dom search sometimes performs comparably.
+Self-WSP thus holds promise </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>proposes an edit
+Edited copy
+the edit on a copy
+Solver
+answers practice
+questions with the copy
+Check
+more practice answers
+correct than before?
+Figure 1:The Self-WSP loop.One model plays two
+roles. As the editor, it reads its own current weights
+and proposes an edit. As the solver, it answers practice
+questions using a copy of the weights with the edit ap-
+plied. The outer loop checks whether more answers are
+correct, and if so the copy replaces the current weights,
+so that the next proposal comes from the edited model.
+Asked to make Qwen3.5-0.8B better at math with-
+out gradients, it traced the small model&#x27;s failures to
+a single direction in two MLP layers, removed that
+direction from 0.016% of the weights, and raised
+MATH500 accuracy from 7.9% to 48.1%. Their ex-
+periments leave open whether a model can improve
+its performance by editing its own weights.
+We study this possibility </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>directly. In Self-WSP,
+Qwen3.5-0.8B edits itself. As Figure 1 shows,
+the model reads its own weights, proposes an edit,
+and continues with the edited weights, both as the
+solver that answers questions and as the editor that
+proposes the next edit. A fixed outer loop decides
+which edits to keep, and for this purpose we divide
+questions into three kinds. Practice questions come
+from the training split with reference answers, and
+are used to test whether an edit helps. Validation
+questions also come from the training split but are
+never shown to the editor, and serve only to select
+models after the search. The test sets are the stan-
+dard GSM8K and MATH500 test questions, used
+only for the final evaluation. With this setup we
+ask four questions, and Figure 2 summarizes the
+test accuracy of the best model of each method.
+1
+arXiv:2611.28833v1  [cs.CL]  21 Nov 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0 20 40 60 80
+11.8
+32.8
+22.3
+31.9
+61.0
+62.2
+22.0
+66.9
+5.27×
+0 20 40 60
+7.0
+6.6
+14.0
+17.3
+24.2
+31.8
+13.8
+49.5
+4.54×Original model
+Random search
+Single random edit
+Shuffled
+Ordered
+Continued
+Zeroing
+Direction removal
+Baselines
+Self-WSP
+GPT-6 Astra</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GSM8K MATH500
+Figure 2:Test accuracy of the best model of each method.Each method contributes its Top-1 model, the one with
+the largest gain on validation questions. In the Self-WSP experiments of Section 2, the shuffled interface lists the
+tensor catalog in random order and the ordered interface lists it by layer. Continued runs let the best shuffled models
+keep editing themselves under the ordered interface. Bold values mark the highest Self-WSP score shown for each
+dataset. Random search replaces the editor with a random sampler under the same budget as the shuffled interface.
+The single random edit is the best of the edits tested individually on the original model, as described in Section 5.
+GPT-6&#x27;s two edits come from Takehi et al. (2026) and are re-evaluated in our pipeline.
+• Can a model improve itself through its
+weights?Yes. Self-edits raise GSM8K accuracy
+about fivefold and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>content, and edits
+that repeat an earlier one, rescale a whole tensor
+uniformly or change no value are discarded at once.
+We call the remaining edits valid edits.
+Keeping edits.Each run proceeds in rounds from
+a starting model. Every round has a fixed budget,
+the largest number of valid edits it may try, and
+the editor proposes edits until the budget is spent.
+A round also ends early after 24 proposals or af-
+ter several valid edits in a row are rejected. Each
+valid edit is first applied to a copy of the weights
+and then checked on two disjoint practice batches.
+It is kept only if the edited model solves enough
+additional questions on the two batches combined
+without doing worse on either, in which case the
+copy becomes the new current weights. The bud-
+get, the batch size and the required gain depend on
+the interface, which we describe next.
+Two interfaces.We run the loop with two </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>11.861.059.9 54.0
+Continued +8 11.862.253.3 48.1
+MATH500
+Shuffled, batch 1 6.9 17.3 10.4 8.1 †
+Shuffled, batch 2 7.0 17.7 22.0 8.3 †
+Ordered 7.0 24.2 21.924.7
+Continued +4 7.0 25.4 25.4 28.4
+Continued +12 7.0 31.832.228.6
+Table 1: Test accuracy in % of all 24 selected models,
+ranked within each row by validation gain. Shuffled and
+ordered rows start from the original model. Continued
+rows start from selected models of the shuffled inter-
+face and keep running under the ordered interface, with
++k counting the accumulated ordered rounds, so the
+MATH500 +12 models come from eight more rounds
+on the selected +4 models. On MATH500 the shuffled
+interface ran in two batches of 24 runs. Original is the
+unedited model evaluated on the same hardware and
+sampling seeds. All gains over the original model are
+significant except those marked †.
+best model of each run. A setting is one combina-
+tion </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>What It Is Doing?
+The model clearly improves itself. How it does so
+is less flattering.
+A lucky edit.Figure 3 shows the key proposal
+behind the best GSM8K model started from the
+original model. The editor picks layer 0, reads the
+first two tensors of that layer, multiplies the first by
+0 1 2 3 4 5 6 7 8 9 1011121314151617181920212223
+Layer of the edited tensor
+Catalog
+Shuffled
+Ordered
+4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3 4 4 4 3
+3 4 3 5 3 6 9 3 4 4 6 4 4 5 4 4 3 5 2 4 3 5 4 1
+62 1 0 0 0 0 0 0 0 0 10 0 14 1 1 0 2 3 1 1 2 1 0 1
+Figure 4: Layer of every valid edit. Each cell gives
+the rounded percentage of valid edits that fall in that
+layer. The first row, in grey, is each layer&#x27;s share of
+the catalog, the distribution an editor would follow if it
+treated all tensors alike. Under the shuffled interface,
+which lists the catalog in a random order, edits spread
+over the layers roughly in </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gram-
+mar guarantees their format. Most of them repeat
+an edit already tried or rescale a whole tensor uni-
+formly, which the prompt explicitly forbids. Only
+12% of the valid edits are kept. The editor never
+uses the two operations that can express structured
+changes, removing a direction and writing an ex-
+pression, and almost always just multiplies or shifts
+a block of numbers.
+Where it edits follows the catalog.With a shuf-
+fled catalog, the editor spreads its edits over all
+layers, and layer 0 receives 2.9% of them, close
+to its 4.4% share of the catalog. With a catalog
+ordered by layer, layer 0 receives 62%, as Figure 4
+shows. This preference appears already in the first
+proposal of each round, before the editor has seen
+the outcome of any proposal in that round. The first
+two tensors of layer 0 are exactly the two edited in
+Figure 3. All 15 selected models from the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rules, and its larger budget is about twice the
+self-editing budget on GSM8K and 1.7 times on MATH.
+ordered interface help, yet a third of such rounds
+on MATH still do. Figure 5 shows the resulting
+variety. Some runs jump in a single round, some
+climb steadily, some first fall below the original
+model and then recover, and some drift downward.
+On GSM8K, eleven of the 24 runs gain more than
+23 points while the other thirteen gain less than 10.
+Spot-check runs, which are never selected, better
+represent an ordinary run. The ordered interface
+has six per dataset, and on the test sets they gain on
+average 24.7 points on GSM8K and 7.7 points on
+MATH500, far less than the selected models.
+The edits are thus the model&#x27;s own, made from
+its own weights without any test information. Yet
+where it edits follows the catalog it is shown, what
+it writes copies what it reads, and the reasons it
+gives </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GPT-6, zeroing
+MATH500
+Sampling noise
+Figure 7: The 352 single random edits applied to the
+original model, ranked from best to worst by the accu-
+racy change they cause in the screening. The screening
+uses 128 held-out training questions with one sample
+each and an 8,192-token limit, so the vertical axis is
+meant for comparison within the figure and not against
+test accuracy. The grey band is the range of sampling
+noise when no edit is made. The solid blue line is
+the selected shuffled-interface model with the largest
+screening gain. Like the random edits, it starts from
+the original model, and its test accuracy is 31.9% on
+GSM8K and 17.7% on MATH500. The stronger models
+of the ordered interface were not part of this screening.
+The dashed line is GPT-6&#x27;s simpler zeroing edit.
+shuffled interface. With the same budget, it spends
+exactly as many valid edits per round as the self-
+editing </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>run with the same random seed. With the
+larger budget, it spends a fixed 4, 6 or 12 valid edits
+per round. On GSM8K, random search matches
+self-editing. Its best model scores 32.8% against
+31.9% for self-editing, and Figure 6 shows that
+the two sets of runs look much alike. We also
+test a frozen editor, which always uses the orig-
+inal weights while only the solver is edited. On
+average it behaves much like the other two, so let-
+ting the editor itself be edited brings no clear bene-
+fit. MATH500 is different. With the same budget,
+random search finds no improvement, while self-
+editing reaches 17.3%. Only with about 70% more
+budget does random search find a 13.6% model, by
+zeroing 256 rows of one linear-attention layer.
+Single random edits.Random search still selects
+and accumulates edits. To see what a single ran-
+dom edit does on its own, we remove both steps.
+For each dataset we </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rounds Rounds
+Selected models Spot-check runs
+Figure 8: Continued self-editing. The horizontal axis
+shows the original model and the selected shuffled
+models, with +4, +8 and +12 marking the cumulative
+rounds of ordered self-editing from the shuffled models.
+Solid lines connect each selected model with its starting
+model. Each selected model comes from the round of
+its run with the best validation score and is drawn at
+the end of its setting. Dashed lines are spot-check runs.
+They start from the same models as the selected ones
+but are fixed before running and never selected, so they
+represent an ordinary run. Each is tested after its 4th and
+8th rounds, which correspond to +4 and +8 on GSM8K
+and +8 and +12 on MATH500. Labels A, B and C mark
+the selected GSM8K models of the shuffled interface.
+three selected shuffled models, which we call A, B
+and C, each run eight more rounds, reaching </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>models are the
+best three of 12 runs and naturally favor the lucky
+ones. The spot-check runs, the dashed lines in Fig-
+ure 8, show what an ordinary run achieves, and they
+tell a different story. On GSM8K the spot-check
+runs gain little after +4, and the best of them slips
+from 53.3% at +4 to 51.6% at +8. On MATH500
+all three start from selected +4 models, and by +12
+one gains three points, one ends where it started,
+and one falls steadily from 28.4% to 23.4%. Across
+all 12 eight-round runs on MATH, kept edits leave
+validation accuracy unchanged on average.
+More rounds give the outer loop more chances
+to find a good model, but although its weights keep
+changing, the model itself does not become any
+better as an editor.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The outer loop does much of the work.The
+model proposes every edit and is changed by every
+kept one, but the outer loop does the rest. Us-
+ing practice questions with reference answers, it
+decides which edits to keep, when to stop and
+which run to test. Self-WSP is therefore best seen
+as a search in which the model supplies the pro-
+posals, and these proposals beat random ones on
+MATH500 but merely match them on GSM8K.
+Why small edits go a long way.As its model
+card warns, Qwen3.5-0.8B often gets stuck repeat-
+ing itself while thinking, and the original model
+fails to finish within its 32k-token budget on about
+90% of questions. Almost every answer that an
+edit makes correct is one the original model never
+finished, and across all evaluated models accuracy
+falls almost linearly with the share of unfinished
+answers. Any edit that breaks the repetition can
+therefore raise accuracy </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We study a single small model on two math bench-
+marks, and its main weakness, repetitive thinking,
+is unusually easy to repair. The outer loop uses
+the reference answers of practice questions to de-
+cide which edits to keep, so the improvement is
+supervised. The ordered interface was designed
+after we had seen the results of the shuffled one.
+We have not yet run random search under it, nor
+tested the source of the layer-0 preference directly
+by reversing the catalog. Finally, the comparison
+with GPT-6 is only indicative, since GPT-6 used
+different tools, feedback and budgets.
+Ethics Statement
+Self-editing of weights may introduce behaviors
+that a math benchmark does not measure. All edits
+in this study are logged and reproducible and con-
+cern a 0.8B model evaluated on public benchmarks.
+We use Qwen3.5-0.8B under the Apache-2.0 li-
+cense, GSM8K and MATH under the MIT license,
+and the </blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>

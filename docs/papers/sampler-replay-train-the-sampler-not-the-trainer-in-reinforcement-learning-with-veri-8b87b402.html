@@ -59,16 +59,280 @@
             <p>Train-inference mismatch is a well-known problem that degrades reinforcement learning with verifiable rewards (RLVR) performance. This problem is currently framed as training the trainer with samples coming from an imperfect version of itself: a sampler optimized to meet some efficiency criteria. Therefore, current...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Daily spending allowance unavailable before the next request.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Quality reviewed</h2>
+      <p>The manuscript presents a rigorous theoretical reformulation, clean algebraic proofs, an engineered systems solution for memory management, and solid empirical validation across diverse LLM benchmarks and quantization regimes.</p>
+      <p>The authors transparently acknowledge that Activation Trust Weighting lacks rigorous theoretical justification and has not yet been benchmarked in true asynchronous rollout environments where generation spans multiple policy iterations [E105607e4f46b9ea2-B0062].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-12-04T13:49:56.416490+00:00.</p>
+        <p>Assessed: 2026-12-04T14:09:32.996551+00:00.</p>
         <p>Coverage: 67576 of 67576 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Train-inference mismatch is a well-known problem that degrades reinforcement learning with verifiable
+rewards (RLVR) performance. This problem is currently framed as training the trainer with samples
+coming from an imperfect version of itself: a sampler optimized to meet some efficiency criteria.
+Therefore, current RLVR algorithms are designed to account for the discrepancy in the trainer&#x27;s
+gradient due to the sampler&#x27;s off-policy rollouts. In this paper, we reframe the problem: we argue
+that RLVR should strive totrain the sampler, since it is the sampler&#x27;s performance at test time
+that we ultimately care about. Therefore, we view the trainer merely as a mechanism to get an
+approximation of the sampler&#x27;s true gradient. We proposeSampler Replay, an algorithm that replays
+the sampler&#x27;s hidden states, logits, and routing decisions in the trainer&#x27;s forward pass to better
+approximate the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sampler&#x27;s gradient. Across tasks and model scales, we show that Sampler Replay
+stabilizes training under severe train-inference mismatch induced by quantization (weights, activations,
+KV cache), weight perturbation, and staleness, outperforming strong baselines. Furthermore, we show
+that Sampler Replay is a generalization of techniques that have been widely used in the literature to
+address TIM but that, so far, have been treated independently. Notably, we mathematically prove
+that Score Centering is a special case of Sampler Replay, where only the logits are replayed.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DAPO, W4A8 + INT4 KV
+Figure 1 .Left: Sampler replay. The sampler&#x27;s hidden states and its logits are replayed in the trainer&#x27;s forward pass.
+Right top: Qwen3-4B-Instruct-2507 on Sokoban with a W8A8 + INT4 KV sampler. Both Sampler Replay and Sampler
+Replay + ATW (τ = 0.1) are stable and achieve higher reward than SC and SC+TIS. Right bottom: Qwen3-4B-Base
+on DAPO with a W4A8 + INT4 KV sampler. Sampler Replay + ATW (τ = 0.3) is the most stable and performs the
+best. SC+TIS trains slower than SC in both.
+examples of Sampler Replay. Furthermore, we show that Score Centering (Marek and Ryabinin, 2026), a
+recent RLVR stabilization method, is mathematically equivalent to replaying the sampler&#x27;s logits, making it
+another subset of Sampler Replay. We generalize these approaches by including hidden state replay throughout
+the model. By replaying hidden states, as well as logits, we demonstrate </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sampler Replay aligns the trainer&#x27;s forward pass, when constructing the computational graph of the loss, with
+the sampler&#x27;s recorded forward pass. Since the backward pass depends on the values encountered during the
+forward pass, we expect this intervention to yield a better approximation of the sampler&#x27;s backward pass.
+Sampler Replay replays the hidden states, logits, and router of the sampler in the trainer, preventing the
+accumulation of computational differences that cause the forward passes to diverge.
+3
+Formally, let F (x)be an operation in the architecture that receives inputx and outputs y. Let Fπ and
+Fµ refer to trainer and sampler operations, respectively. Replaying here means replacingy = Fπ(x)with
+Fπ(x) +sg(Fµ(x) − Fπ(x)). This way, the sampler&#x27;s computation gets replayed along the forward pass
+preventing the divergence, while the backward pass computes gradient through the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trainer. This trick is
+known as Straight-Through-Estimator (STE). We denote byπreplayθ the trainer&#x27;s computational graph with
+the sampler&#x27;s recorded values replayed. To make it more concrete, we define how we replay each.
+Hidden States ReplayWe record the hidden states of the sampler in inference time. In training time, we replace
+the trainer&#x27;s hidden states at layeriwithh iπ =h iπ + sg(hiµ −h iπ).
+Logits ReplayWe record the logits of the sampler for the vocabulary tokens in inference time. In training time,
+we replace trainer&#x27;s logits bylπ = lπ + sg(lµ −l π). We prove that Logits Replay is mathematically equivalent
+to Score Centering in Section 3.1.
+Rollout Router Replay (R3)In Mixture-of-Expert models, we also replay the router following Ma et al. (2026).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>softmax(ztrainer)and q =
+softmax(zsampler)be the trainer&#x27;s and the sampler&#x27;s next-token distributions at a fixed prefix. For each
+token v in vocabulary V, let pv and qv denote the probabilities that the trainer and sampler assign tov,
+respectively. Let y be the sampled token with advantageA. Compare full-vocabulary Score Centering,
+LSC =−A
+
+logp y −
+X
+v
+qv logp v
+!
+,
+with policy-gradient loss when replaying sampler logits,
+Lreplay =−Alog softmax(˜z)y,˜z=z trainer + stopgrad (zsampler −z trainer).
+The two losses have the same gradient:
+∇ztrainer LSC =∇ ztrainer Lreplay =−A(e y −q).
+wheree y denotesy&#x27;s one-hot vector.
+Proof.For any logit vectorzand tokenv, differentiating the log-softmax gives
+∂
+∂zu
+log[softmax(z)]v = ∂∂zu
+
+zv −log
+X
+w∈V
+ezw
+!
+=1 {u=v} −[softmax(z)] u.
+In vector form, this is∇z log[softmax(z)]v =e v −softmax(z), wheree v is the one-hot vector for tokenv.
+Applying this </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gives
+∇ztrainer Lreplay =−A(e y −q) =∇ ztrainer LSC.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the gradients propagated through that layer to others. To
+conservatively measure the mismatch across all layers for some tokent, we take the largest cosine distance
+between hidden stateshi, tacross all layersT:
+dt = maxi∈T 1−cos(h µi,t, hπi,t).(6)
+This measure ranges from zero when the hidden states agree in direction at every layer to two when they
+point in opposite directions at any layer. We hypothesize that the larger this mismatch, the less reliable the
+trainer&#x27;s gradient estimate is. We therefore down-weight each token&#x27;s gradient contribution linearly with its
+mismatch, using the following weight:
+wt = max
+
+0,1− dt
+τ
+
+.(7)
+This gives full weight to tokens with zero mismatch, progressively less weight to tokens with larger mismatch,
+and zero weight at and beyond a thresholdτ &gt;0. We call thisActivation Trust Weighting(ATW). Combining
+replay and weighting, we estimate the sampler&#x27;s </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy gradient as
+bgµ =E x∼D, y∼µ
+
+ |y|Xt=1 At max 0,1− dtτ | {z }
+Trust Weighting
+∇θ logπ replayθ (yt |x, y&lt;t)
+| {z }
+Sampler replay
+
+ .(8)
+5
+0 500 1000 1500 2000 2500 3000
+RL steps
+0.0
+0.2
+0.4
+0.6
+0.8Train reward
+Qwen3-0.6B on Countdown
+INT8 sampler (W + A + KV)
+0 500 1000 1500 2000 2500 3000
+RL steps
+0.0
+0.2
+0.4
+0.6
+0.8
+Qwen3-0.6B on Countdown
+Δθ ∼ N(0, 0.05²)
+0 200 400 600 800 1000
+RL steps
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+Qwen3-0.6B-Base on GSM8K
+INT4 KV cache
+Sampler Replay Sampler Replay + ATW SC SC + TIS TIS
+Figure 2 .Qwen3-0.6B on Countdown with an INT8 sampler and fixed noise on sampler, and Qwen3-0.6B-Base on
+GSM8K with an INT4 KV cache. Sampler Replay is more stable and achieves the highest reward.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>behind the
+trainer, by training Qwen3-0.6B on Countdown and Qwen3.5-0.8B-Base on GSM8K. Finally, we train a
+Mixture-of-Experts Qwen3-30B-A3B-Base on INTELLECT-2 math, following Marek and Ryabinin (2026).
+For each run, we report mean and standard error across 3 seeds, see Section B for full hyperparameters.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Next, we scale to larger models and harder tasks. We train Qwen3-4B-Base on the English subset of DAPO-
+Math-17K (Yu et al., 2025) and evaluate on AIME 2024 and 2025 math contests (Dekoninck et al., 2026). To
+test TIM, we quantize matrix-multiplications to either (4-bit - W4A8) or (8-bits - W8A8), and KV-cache
+to 4-bits. As shown in Figure 3, Sampler Replay+ATW achieves the best performance across both tasks.
+6
+0 100 200 300 400 500
+0.0
+0.1
+0.2
+0.3
+0.4Train reward
+0 100 200 300 400 500
+0.00
+0.05
+0.10
+0.15
+0.20AIME 2024, avg@32
+0 100 200 300 400 500
+0.00
+0.05
+0.10
+0.15
+0.20AIME 2025, avg@32
+0 100 200 300 400 500
+RL steps
+0.0
+0.2
+0.4
+0.6Train reward
+0 100 200 300 400 500
+RL steps
+0.0
+0.1
+0.2
+0.3AIME 2024, avg@32
+0 100 200 300 400 500
+RL steps
+0.0
+0.1
+0.2
+0.3AIME 2025, avg@32
+Qwen3-4B-Base on DAPO, W4A8 + INT4 KV Sampler
+Qwen3-4B-Base on DAPO, W8A8 + INT4 KV Sampler
+Sampler Replay Sampler </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To evaluate on a complex OOD task, we train Qwen3-4B-Instruct-2507 on Sokoban puzzles. In the game, an
+agent plan a complex series of actions in order to push 3 boxes onto their target in a maze, given physical
+constraints. These synthetically-generated puzzles greatly reduce the chance of eval contamination (Shao
+et al., 2025) and mid-training exposure. We quantize the sampler with W8A8+KV-4 schema which reduces
+KV cache size four times. As shown in Figure 4 Replay+ATW and Replay both achieve higher reward than
+both SC and SC+TIS. They are also more stable across seeds as confirmed by error bands. At step 600,
+Replay+ATW scores55.9%on validation while SC scores45.6%. Additionally, SC+TIS trains worse than
+SC, showing that off-policy view is not suitable here. As a sanity check, we also train an unquantized BF16
+sampler with TIS.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SC + TIS
+Figure 5 .Qwen3-30B-A3B-Base on INTELLECT-
+2 math, W8A8 + INT4 KV sampler; Sampler Re-
+play+ATW (τ = 0 .3) reaches SC&#x27;s peak reward.
+SC+TIS stalls.
+We now focus on the extra TIM of Mixture-of-Experts
+models and follow Marek and Ryabinin (2026) to train
+Qwen3-30B-A3B-Base on INTELLECT-2 math. We
+train with W8A8 weights and INT4 KV cache, SGD
+with learning rate of 0.01, a very small maximum con-
+text length of 1024 tokens, and a batch of 16 prompts
+with 8 responses per prompt. As shown in Figure 5
+Sampler Replay+ATW and SC achieve the same final
+performance, though SC achieves it earlier. We ob-
+serve that ATW is crucial to stabilize Sampler Replay
+and prevent collapse. Notably, SC+TIS does not im-
+prove at all, demonstrating that TIS might harm SC
+7
+0 200 400 600
+RL steps
+0.0
+0.2
+0.4
+0.6
+0.8Train reward
+BF16 Sampler (TIS)
+0 200 400 600
+RL steps
+0.0
+0.2
+0.4
+0.6
+0.8Validation </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Next, we study TIM due to data staleness caused by multiple updates between sampling of the data and
+training on the data. We follow the minibatch synchronous RL setup of Marek and Ryabinin (2026); Liu et al.
+(2026), where the sampler generates 64 minibatches at a time. The trainer then does 64 updates, making the
+data 0-63 steps stale. We train Qwen3-0.6B on Countdown and Qwen3.5-0.8B-Base on GSM8K. As shown in
+Figure 6 (left), Sampler Replay+ATW and SC+TIS succeed on Countdown. But neither Sampler Replay nor
+SC works without ATW or TIS, showing that these additions are necessary to account for staleness-induced
+TIM. On GSM8K shown in Figure 6 (right), only Sampler Replay+ATW improves reward. These setups
+might be confounded. TIS and ATW down-weight gradients effectively reducing the learning rate under SGD.
+This slows trainer moving away from the sampler. We discuss limitations of ATW </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SC + TIS
+0 25 50 75 100
+RL steps
+0
+2
+4
+6
+8
+10
+12
+14
+16
+18
+20
+22
+24
+26
+Layers
+Figure 9 .Layerwise gradient alignment for Qwen3-0.6B on Countdown with perturbed sampler weights (computed on
+2,048 trajectories each step). The top row shows cosine similarity between the trainer&#x27;s gradient and the sampler&#x27;s.
+The bottom row shows the trainer&#x27;s gradient norm divided by the sampler&#x27;s. Sampler Replay achieves high cosine
+similarity and the same norm as the sampler&#x27;s true gradient using the trainer despite the weight offset.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>similarity in layer 0 is0.76
+with Sampler Replay, compared with0.49for logit replay alone,0.43for SC, and0.37for SC + TIS.
+Sampler Replay also keeps the gradient norm ratio close to one across layers. With SC + TIS, the trainer&#x27;s
+gradients become progressively smaller relative to the sampler&#x27;s, particularly in the early layers. Over the
+same final 20 steps, the mean norm ratio in layer 0 is0.65with SC + TIS and0.97with Sampler Replay.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We record the BF16 residual stream entering each decoder layer and the final normalization. A single rollout
+batch can produce hundreds of GiB of hidden states, so we store them in node-local RAM or on local disk.
+Inspired by how vLLM manages per-token state for PagedAttention, we use two preallocated GPU buffers to
+stage the writes. While the sampler fills one, the other drains asynchronously to local storage. This keeps
+GPU staging memory fixed as rollouts grow. During training, we load the states for microbatchi + 1while
+microbatch i runs its forward and backward passes. Appendix A describes in more detail how the sampler
+records and stores the hidden states and how the trainer replays them.
+When the sampler and trainer share an unquantized LM head, we avoid transferring full-vocabulary logits.
+We replay the head&#x27;s input, the sampler&#x27;s final hidden stateafternormalization, instead. </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Activation Trust Weighting, though empirically quite effective, does not have strong theoretical grounding.
+Optimization theory may offer more principled ways to estimate the sampler&#x27;s gradient. Also, though we
+have tested Sampler Replay in policy-lag and data staleness setups, we have not explicitly implemented it in
+asynchronous RLVR (Noukhovitch et al., 2025). Various async RLVR adoptions of Score Centering imply that
+Sampler Replay is likely to be effective there as well, though it may require further investigation of design
+choices. For example, in async RLVR, a single rollout may be generated over multiple updates of the sampler
+(Piché et al., 2025). Therefore, we can either replay the hidden states recorded during rollout or recompute
+them with the current weights. The former is easier to implement, but it remains unclear which approach
+achieves better performance.</blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -123,7 +387,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:22</li><li>Last seen by Paper Scout: 2026-12-04 13:33:24</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:22</li><li>Last seen by Paper Scout: 2026-12-04 14:04:11</li></ul>
             <ul><li>arXiv: 2611.41862</li><li>Hugging Face Daily Papers IDs: 2611.41862</li><li>arXiv IDs: 2611.41862</li></ul>
           </section>
           <section class="detail-panel">

@@ -6,19 +6,18 @@ Latest daily digest: [2026-12-04](2026-12-04.md).
 
 ## Run Summary
 
-- **Run ID:** 204
-- **Candidates fetched:** 781
-- **New unique papers:** 724
-- **Relevant:** 64
-- **Maybe relevant:** 122
-- **Irrelevant:** 595
-- **Source summary:** arxiv: 368, openalex: 400, semantic_scholar: 13
+- **Run ID:** 206
+- **Candidates fetched:** 990
+- **New unique papers:** 894
+- **Relevant:** 89
+- **Maybe relevant:** 164
+- **Irrelevant:** 737
+- **Source summary:** arxiv: 577, openalex: 400, semantic_scholar: 13
 
 ## Source Warnings
 
-- arxiv failed for 'agent memory': http error for https://export.arxiv.org/api/query?search_query=all%3Aagent+AND+all%3Amemory&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending: request failed after 3 attempts: HTTP Error 429: Too Many Requests
-- arxiv failed for 'parametric memory': http error for https://export.arxiv.org/api/query?search_query=all%3Aparametric+AND+all%3Amemory&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending: request failed after 3 attempts: HTTP Error 429: Unknown Error
-- arxiv failed for 'self-improving language models': http error for https://export.arxiv.org/api/query?search_query=all%3Aself+AND+all%3Aimproving+AND+all%3Alanguage+AND+all%3Amodels&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending: request failed after 3 attempts: HTTP Error 429: Unknown Error
+- arxiv: incomplete discovery window for 'agent memory'; single-page record limit reached.
+- arxiv: incomplete discovery window for 'self-improving language models'; single-page record limit reached.
 - arxiv: incomplete discovery window for 'cs.AI,cs.CL,cs.LG'; single-page record limit reached.
 - openalex: incomplete discovery window for 'agent memory'; single-page record limit reached.
 - openalex: incomplete discovery window for 'procedural memory language model'; single-page record limit reached.

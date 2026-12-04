@@ -2,9 +2,9 @@
 
 - **CI mode:** True
 - **Sources attempted:** 3
-- **Sources succeeded:** 2
-- **Sources failed:** 1
-- **Raw records:** 200
+- **Sources succeeded:** 3
+- **Sources failed:** 0
+- **Raw records:** 300
 - **Candidates fetched:** 149
 - **Unique papers:** 146
 - **State initialized:** True
@@ -38,11 +38,10 @@
 
 ### semantic_scholar
 
-- Status: Failed
-- Queries attempted: 1
-- Raw records: 0
+- Status: Success - zero results
+- Queries attempted: 4
+- Raw records: 100
 - Converted candidates: 0
-- Error: HTTP/API error: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
 
 
 ## Decisions
@@ -66,7 +65,7 @@
 
 ## Source Failures
 
-- semantic_scholar (HTTP/API error) for `deep research agent`: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- None
 
 ## Deduplication Examples
 

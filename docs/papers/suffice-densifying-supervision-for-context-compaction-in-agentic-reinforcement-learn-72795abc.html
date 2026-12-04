@@ -59,16 +59,177 @@
             <p>Integrating context compaction techniques into agentic reinforcement learning (RL) allows large-language-model (LLM)-based agents to overcome the limit of the context window and to explore and learn more thoroughly on long-horizon tasks. However, current compaction-integrated agentic RL supervises trajectories only...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Daily spending allowance unavailable before the next request.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Quality reviewed</h2>
+      <p>The manuscript presents a sound theoretical formulation and practical RL algorithm for context compaction, substantiated by thorough ablation experiments and competitive performance on established benchmarks without circular evaluation.</p>
+      <p>The authors explicitly discuss key limitations including sample variance from single-trajectory reference sampling and the context reduction caused by reserving token headroom for the deferred reference window.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-12-04T13:50:09.586635+00:00.</p>
+        <p>Assessed: 2026-12-04T14:10:04.666258+00:00.</p>
         <p>Coverage: 84396 of 84396 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task results
+from errors or omissions in a summary or from incorrect decisions. This difficulty in credit assignment
+leads to a cold-start problem, making it hard for the model to learn to produce good summaries from
+scratch. In this work, we proposeSuffix-CompatibilityEstimation (SuffiCE). SuffiCE uses deferred
+summarization to postpone the application of a summary and obtain reference actions under the original
+context, and then uses compatibility scoring to compare the likelihoods of these actions under the
+original and compacted contexts, which provides a local reward for the summary without additional
+supervision. Experiments across various benchmarks and backbones show that SuffiCE outperforms all
+baselines, overcoming the cold-start problem to learn a distinct summarization pattern.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>et al., 2026a, Wu et al., 2025]. We therefore ask:how can we
+construct a reward that evaluates summary quality without additional supervision, so as to improve
+credit assignment and address the cold-start problem in compaction-integrated agentic RL?
+To provide such a reward, we proposeSuffix-CompatibilityEstimation (SuffiCE). The underlying
+idea is that a good summary should preserve the information needed for subsequent decisions, so
+replacing the full history with the summary should change the subsequent trajectory distribution
+as little as possible. SuffiCE combines deferred summarization with compatibility scoring. Deferred
+summarization delays the application of a generated summary while the agent continues to interact
+under the original context, collecting a local reference trajectory that does not depend on the summary.
+Compatibility scoring replays this reference window under </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SuffiCE builds on the intuition that a good summary should retain the information needed by
+subsequent decisions, so replacing the raw context𝐻𝑡 with the compressed context𝐻′𝑡 preserves the
+trajectory distribution. A natural measure of this difference is the KL divergence from the raw-context
+distribution to the compressed-context distribution:
+𝐷KL
+
+𝜋𝜃(·|𝐻 𝑡)∥𝜋 𝜃(·|𝐻 ′𝑡) =𝔼 𝜏&gt;𝑡∼𝜋𝜃(·|𝐻 𝑡)
+
+log 𝜋𝜃(𝜏&gt;𝑡|𝐻 𝑡)𝜋𝜃(𝜏&gt;𝑡|𝐻 ′𝑡),(8)
+where 𝜏&gt;𝑡 =(𝑎 𝑡,𝑠𝑡+1,𝑎𝑡+1,...) is the subsequent trajectory from step𝑡 onward, and𝜋𝜃(·|𝐻 𝑡) and
+𝜋𝜃(·|𝐻 ′𝑡)are the subsequent trajectory distributions induced by the raw and compressed contexts.
+Computing this KL divergence over the trajectory space is intractable, and repeatedly sampling from
+a given history requires rewinding the environment at high cost. We therefore adopt pair-wise
+estimation. We sample a subsequent trajectory𝜏&gt;𝑡 from𝜋𝜃(·|𝐻 𝑡), replay it verbatim </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given𝜎, SuffiCE replays it verbatim after𝐻′𝑡 as a scoring-only virtual trajectory[𝐻′𝑡,𝜎] and computes
+its log-probability within a single forward pass. Taking the negative log-likelihood ratio gives the
+compatibility reward:
+𝑅suffice𝑧 =log𝜋 𝜃(𝜎|𝐻 ′𝑡)−log𝜋 𝜃(𝜎|𝐻 𝑡).(12)
+In expectation,𝑅suffice𝑧 = 0means the summary fully preserves the policy&#x27;s behavioral distribution,
+whereas the magnitude of𝑅suffice𝑧 &lt; 0measures the behavioral shift caused by compaction. Because
+unknown environment transitions cancel when replaying the same trajectory, we only need to compute
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SuffiCE: Densifying Supervision for Context Compaction in Agentic RL with Suffix-Compatibility Estimation
+the normalized log-probability over all the output tokens, averaging within each action and then
+across the window:
+log𝜋𝜃(𝜎|𝑐)= 1𝐿
+𝐿∑︁
+ℓ=1
+1
+|𝑎𝑡+ℓ−1|
+|𝑎𝑡+ℓ−1|∑︁
+𝑘=1
+log𝜋𝜃
+
+𝑎𝑡+ℓ−1,𝑘|[𝑐,𝜎 &lt;ℓ],𝑎 𝑡+ℓ−1,&lt;𝑘
+
+,(13)
+where 𝑐∈{𝐻 𝑡,𝐻′𝑡} is the context. When𝑐=𝐻 𝑡, the log-probability terms are taken directly from the
+sampled trajectory. When𝑐=𝐻 ′𝑡, they are computed from the virtual trajectory[𝐻′𝑡,𝜎].
+However, optimizing𝑅suffice𝑧 alone allows the policy to copy the interaction history verbatim as a
+trivial optimum with𝑅suffice𝑧 = 0, which is an undesirable form of reward hacking. We therefore add a
+piecewise-linear length budget reward:
+𝑅budget𝑧 =−clip
+ |𝑧|−𝐵 threshold
+𝐵boundary−𝐵 threshold
+,0,1
+
+,(14)
+where|𝑧| is the number of tokens in the summary,𝐵threshold is the length boundary up to </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SuffiCE follows the GRPO-style policy optimization from Section 3.3, except that agent trajectories
+may contain both action turns and summary turns. For action turns, we retain the shared outcome
+advantage 𝐴outcome𝑖 . For each summary𝑧, we additionally compute a compatibility advantage and a
+length budget advantage:
+𝐴suffice𝑧 =clip
+
+𝑅suffice𝑧 −mean({𝑅 suffice𝑧′ }𝑧′∈Z)
+std({𝑅 suffice𝑧′ }𝑧′∈Z) ,−𝜅,𝜅
+!
+,
+𝐴budget𝑧 = 𝑅budget𝑧 −mean({𝑅 budget𝑧′ }𝑧′∈Z)std({𝑅 budget𝑧′ }𝑧′∈Z) , (15)
+whereZ is the set containing all summaries generated within𝐺. Since𝑅suffice𝑧 is unbounded, we clip
+𝐴suffice𝑧 to[−𝜅,𝜅] for numerical stability. BecauseZ spans different trajectories within𝐺, 𝐴suffice𝑧 and
+𝐴budget𝑧 still provide non-zero supervision signals even when all trajectories fail early in training. We
+then combine the outcome advantage with a weighted sum of these two local advantages to obtain
+the total </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>advantage for summary𝑧:
+𝐴summary𝑧 =𝐴 outcome𝑖 +𝜆 suffice𝐴suffice𝑧 +𝜆 budget𝐴budget𝑧 ,(16)
+where 𝐴outcome𝑖 is the outcome advantage of the trajectory containing𝑧, and𝜆suffice and 𝜆budget are the
+weights on the local advantages, controlling the strength of the local rewards. Putting these together
+yields the overall SuffiCE objective:
+JSuffiCE(𝜃)=𝔼 𝑥∼D,𝐺∼𝜋 𝜃(·|𝑥)
+ 1𝑁 𝑁∑︁𝑖=1 1˝|𝐺𝑖|𝑗=1|𝐺𝑖,𝑗| |𝐺𝑖|∑︁𝑗=1L 𝐺𝑖,𝑗,𝐴 𝑖,𝑗 ;𝜃,(17)
+where 𝐴𝑖,𝑗 denotes the advantage of the𝑗-th turn in the𝑖-th trajectory, equal to𝐴outcome𝑖 for action
+turns and𝐴 summary𝑧 for summary turns.
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SuffiCE: Densifying Supervision for Context Compaction in Agentic RL with Suffix-Compatibility Estimation
+Table 1| Performance on ALFWorld and WebShop. ALFWorld reports subtask and overall success
+rates. WebShop reports overall task score and success rate. Values are mean± standard deviation
+over three seeds on the held-out test split. Thebest and second-best results are highlighted.
+Method ALFWorld WebShopPick Look Clean Heat Cool Pick2 All Score Succ.
+Qwen3-4B
+Untrained w/o Comp.77.1±2.3 35.9±15.8 16.0±4.6 4.2±2.9 0.0±0.0 25.0±9.0 30.5±2.4 12.0±1.4 6.7±1.1
+Untrained w/ Comp.87.6 ±3.6 38.5±6.3 32.1±1.7 4.2±2.9 5.3±5.0 58.3±3.4 43.1±2.9 17.9±0.9 7.4±1.0
+PPO w/o Comp. 100.0±0.0 94.9±3.6 84.0±4.6 75.0±0.0 65.3±6.8 58.3±3.4 80.2±0.9 83.3±0.5 70.3±0.4
+PPO w/ Comp. 100.0±0.0 76.9±6.3 64.2±1.7 72.9±2.9 70.7±6.8 80.6±5.2 79.3±0.6 78.4±0.4 66.1±0.4
+GRPO w/o Comp.98.1 ±2.7 76.9±6.3 60.5±1.7 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>95.8±2.9 94.7±5.0 94.4±2.0 97.1±0.6 89.0±0.5 79.3±0.6</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SuffiCE: Densifying Supervision for Context Compaction in Agentic RL with Suffix-Compatibility Estimation
+Table 2| Performance on SciWorld. We report task scores and subtask breakdowns. Values are mean
+±standard deviation over three seeds. Thebest and second-best results are highlighted.
+Method SciWorldMeasure Test-Cond Find Chem-Mix Lifespan All
+Qwen3-4B
+Untrained w/o Comp.10.4 ±2.2 3.2±0.4 27.1±1.5 11.7±0.2 13.9±2.8 11.5±0.7
+Untrained w/ Comp.15.6 ±5.0 5.6±0.9 29.4±0.5 13.6±0.0 37.8±6.7 16.2±1.1
+PPO w/o Comp.60.6 ±1.9 70.4±0.4 67.8±2.1 14.3±1.9 88.9±1.6 68.2±0.6
+PPO w/ Comp. 62.2±1.8 76.8±1.2 82.3±4.7 39.6±8.6 88.9±5.7 75.8±1.3
+GRPO w/o Comp.58.0 ±0.4 76.4±1.0 48.8±2.7 14.9±0.9 85.6±8.3 65.5±1.0
+GRPO w/ Comp.57.1 ±2.8 73.2±1.0 83.4±2.0 27.4±5.7 84.4±5.7 72.8±1.1
+SuffiCE (Ours) 62.9±2.0 80.4±0.7 91.3±1.2 32.9±8.5 88.3±2.4 79.6±0.3
+Qwen2.5-7B-Instruct
+Untrained w/o Comp.27.8 ±3.6 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3| Results of the summary strategy ablation on SciWorld with Qwen2.5-7B-Instruct. We report
+the average task score and number of steps, compactions, and tokens replacing the history. No comp.
+and Self Sum. refer to GRPO w/o Comp. and GRPO w/ Comp., Keep last and Keep recent retain the
+latest one and three turns verbatim, and Frozen Sum. uses the frozen initial model to summarize.
+Method %Score #Step #Comp. #Token
+Rule-based
+No comp.74.9 ±0.0 10.2 0.0 0.0
+Keep last81.2 ±0.2 19.4 0.5 157.8
+Keep recent80.7 ±0.1 24.3 0.8 449.4
+Model-based
+Frozen Sum.75.6 ±0.4 25.9 0.8 60.9
+Self Sum. 81.5±0.1 21.7 0.8 60.1
+SuffiCE (Ours) 85.1±0.5 22.2 0.5 157.1
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 4 compares the per-step wall-clock time of SuffiCE and the GRPO baselines, broken down into
+the rollout and training stages. Compared with the non-compaction baseline, enabling compaction
+substantially increases the step time, as compaction allows longer trajectories whose computational
+cost grows with trajectory length. Relative to the compaction baseline, SuffiCE incurs additional yet
+acceptable overhead in the training stage to compute compatibility rewards, but takes less time in
+rollout owing to shorter trajectories. Consequently, the overall per-step time remains comparable
+with only a 5.7% overhead. A detailed breakdown is provided in Appendix H.
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Although SuffiCE is concise and self-contained in design, it still has two potential limitations. First,
+although the pair-wise log-likelihood ratio in compatibility scoring provides an unbiased estimate of
+the KL divergence between subsequent trajectory distributions, using a single reference trajectory per
+compaction can incur high variance due to the limited sample size. This design reflects a practical
+trade-off against computational and interaction costs, and future work could explore variance-
+reduction methods such as control-variate KL estimators or exact per-token KL divergence over the
+full vocabulary distribution. Second, deferred summarization requires triggering compaction early to
+reserve space for the reference window under the raw context and retains this window verbatim upon
+reconstruction. This extra overhead lowers the agent&#x27;s effective context window ceiling, </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SuffiCE: Densifying Supervision for Context Compaction in Agentic RL with Suffix-Compatibility Estimation
+0 20 40 60 80 100 120 140
+Training step
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Test score
+GRPO w/o Comp.
+GRPO w/ Comp.
+SuffiCE (Ours)
+Figure 7| Evaluation curves on SciWorld with Qwen2.5-7B-Instruct, averaged over a moving window.
+Table 6| Results of the method design ablation on SciWorld with Qwen2.5-7B-Instruct. We report
+the average task score and number of steps, compactions, and tokens in summaries. w/𝐿= 1and w/
+𝐿= 5vary the reference window length, w/o Scoring sets𝜆suffice = 0, and w/o Budget sets𝜆budget = 0.
+Method %Score #Step #Comp. #Token
+GRPO w/ Comp.81.5 ±0.1 21.7 0.8 60.1
+SuffiCE (Ours) 85.1±0.5 22.2 0.5 157.1
+w/𝐿=1 80.6 ±1.0 20.4 0.5 158.6
+w/𝐿=5 84.2±0.5 21.0 0.3 151.1
+w/o Scoring80.7 ±0.3 22.7 0.6 101.9
+w/o Budget80.1 ±0.7 32.4 1.3 329.2
+rollout savings partially offset the extra </blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -123,7 +284,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:24</li><li>Last seen by Paper Scout: 2026-12-04 13:33:26</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:24</li><li>Last seen by Paper Scout: 2026-12-04 14:04:13</li></ul>
             <ul><li>arXiv: 2611.41420</li><li>Hugging Face Daily Papers IDs: 2611.41420</li><li>arXiv IDs: 2611.41420</li></ul>
           </section>
           <section class="detail-panel">

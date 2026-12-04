@@ -59,16 +59,179 @@
             <p>Assistants for everyday life and scientific work must engage with users in real time while carrying out tasks that can take substantially longer than a conversational response. We present Sage-Interaction, an interaction omni-model that combines full-duplex communication with agentic task delegation through asynchro...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Daily spending allowance unavailable before the next request.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Quality reviewed</h2>
+      <p>The paper provides a comprehensive, reproducible methodology and a rigorous, well-rounded multi-benchmark evaluation covering audio, video, and agentic delegation against prominent open- and closed-source baselines.</p>
+      <p>The authors clearly acknowledge the latency constraint of remaining slightly above 1 second due to post-training limitations on an existing base architecture without end-to-end architectural co-design.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-12-04T13:49:14.337455+00:00.</p>
+        <p>Assessed: 2026-12-04T14:09:07.288576+00:00.</p>
         <p>Coverage: 51234 of 51234 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2026-12-2
+Sage-Interaction, an Omni Interaction Model
+with Agentic Task Delegation
+Luxin Xu*, Zhiqiu Zhang*, Song Dai*, Futing Wang*, Yingpeng Ma*, Yun Luo†B , Yansong Shi,
+Haodi Lei, Changlian Ma, Yuhan Zhu, Xuyang Hu, Yang Yang, Qi Zhang, Yafu LiB, Tong ZhuB,
+Limin WangB, Yu ChengB
+Sage-Interaction Team, Shanghai AI Lab.* Equal Contribution. † Project Lead, luoyun1@pjlab.org.cn.
+Project: https://github.com/InternLM/Sage-Interaction Huggingface: internlm/Sage-Interaction
+Assistants for everyday life and scientific work must engage with users in real time while carrying out
+tasks that can take substantially longer than a conversational response. We present Sage-Interaction,
+an interaction omni-model that combines full-duplex communication with agentic task delegation
+through asynchronous background execution. To train Sage-Interaction, we develop a role-playing
+multi-agent system that </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sage-Interaction achieves an interaction quality score of 80.73 on FD-Bench V1.5 [22],
+outperforming the evaluated open- and closed-source full-duplex systems, including Moss-Live [30]
+and Realtime-Venus [44]. Its turn-taking latency on FD-Bench V1 [23] is 1.29 seconds, on par
+with leading systems, and it maintains conversational continuity when handling user interruptions,
+background speech, and situations in which the user is speaking with another person. For streaming
+video understanding and proactive response, Sage-Interaction performs among the leading open
+models of comparable scale. It scores 41.1 on OmniVideoBench [18] and 40.5 on LVOmniBench [41],
+leading the listed systems on both benchmarks. On agentic tasks, Sage-Interaction achieves state-of-
+the-art delegation F1 on Daily Delegation. Its time-to-speech latency is 1.02 seconds, slightly longer
+than GPT-Realtime-2.1 [29] </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our delegation data targets three connected abilities: deciding when to delegate, maintaining
+conversation while work is pending, and incorporating results when they arrive. We cover every-
+day assistance, scientific computation, and timed tasks through multi-agent role-playing synthesis,
+environment-grounded rollouts, and TimeSpeak episodes.
+Multi-Agent Role-Playing Synthesis.We develop a multi-agent role-playing framework that con-
+structs complete dialogues around source-supported goals and facts. Theuserrequests help or
+changes a requirement; thefrontend assistantclarifies, answers directly, or delegates; and theback-
+end executorreturns a result or execution status. The frontend then uses this feedback to continue
+the conversation. Authoring agents compose these interactions, while independent reviewing agents
+check that requests are self-contained, responses use information </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sage-Interaction is initialized from MiniCPM-o 4.5 and retains the backbone&#x27;s inference modes
+and existing special tokens. We introduce&lt;|delegate|&gt; as a duplex action token that triggers
+delegation to a background model. To initialize its input embedding, we take the input embedding
+of the chunk-end token&lt;|chunk_eos|&gt; and extract its component orthogonal to the&lt;|speak|&gt;
+input embedding. We scale this component to0.3 times the norm of the speak embedding and add it
+to the speak embedding.
+Multimodal Duplex Format
+&lt;unit&gt;&lt;image&gt;./&lt;/image&gt;&lt;audio&gt;./&lt;/audio&gt;&lt;|listen|&gt;&lt;/unit&gt;
+&lt;unit&gt;&lt;image&gt;./&lt;/image&gt;&lt;audio&gt;./&lt;/audio&gt;
+&lt;|speak|&gt;The light is green.&lt;|turn_eos|&gt;&lt;|chunk_eos|&gt;&lt;/unit&gt;
+&lt;unit&gt;&lt;image&gt;./&lt;/image&gt;&lt;audio&gt;./&lt;/audio&gt;
+&lt;|delegate|&gt;{&quot;query&quot;:&quot;Look up today&#x27;s weather forecast for Shanghai.&quot;}
+&lt;|chunk_eos|&gt;&lt;/unit&gt;
+Figure2: Duplex format. The model receives successive&lt;unit&gt; blocks in stream order </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&lt;|speak|&gt;, or&lt;|delegate|&gt;. At each position𝑖∈ℐ , 𝑦𝑖
+is the target token and𝑝𝑖 is its probability under the full-vocabulary softmax. The speech objective
+ℒspeech combines weighted cross-entropy overℐwith an action classification term over𝒜.
+ℒspeech =
+∑︀
+𝑖∈ℐ 𝑤𝑖(−log𝑝 𝑖)∑︀
+𝑖∈ℐ 𝑤𝑖
++ 4ℒact.(1)
+We assign weights of1, 5, and30 to the&lt;|listen|&gt;, &lt;|speak|&gt;, and&lt;|delegate|&gt; , respectively.
+The weight of&lt;|speak|&gt; is 10 when the action coincides with the end of a real user utterance.
+Delegation payload tokens, turn-end tokens, and chunk-end tokens receive weights of3, 8, and 2,
+respectively. Ordinary text tokens have unit weight. At positions whose target is an action token,ℒact
+applies equal-weight cross-entropy to the softmax over the three action logits from the same language
+model.
+Proactive video interaction.To emphasize difficult action decisions and account for the prevalence
+of listening, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we apply focal weighting [48] at action positions in𝒜. Let 𝑛𝑐 be the count of action class
+𝑐 in the microbatch and𝐾 the number of action classes present. The video objectiveℒvideo combines
+focal-weighted cross-entropy over𝒜with standard cross-entropy overℐ∖𝒜.
+ℒvideo = 1|ℐ|
+⎡
+⎣∑︁
+𝑖∈𝒜
+𝛼𝑦𝑖(1−𝑝 𝑖)2(−log𝑝 𝑖) + ∑︁
+𝑖∈ℐ∖𝒜
+(−log𝑝 𝑖)
+⎤
+⎦ , 𝛼 𝑐 = |𝒜|𝐾𝑛𝑐 .(2)
+The focal term uses full-vocabulary probabilities, and𝛼𝑐 is computed for the action classes present in
+each microbatch. Text tokens, including delegation payloads, receive unit weight. The video objective
+uses a zero coefficient for the auxiliary action classification term.
+Speech synthesis.For speech or video examples with aligned speech targets, we add a TTS cross-
+entropy term with coefficient1. The TTS decoder predicts the next discrete audio codec token,
+including the speech end token, conditioned on the reply text and the language </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At inference time, the system consists of two layers that run asynchronously (Figure 3). The frontend is
+Sage-Interaction, which interacts with the user in real time. The backend is DeepSeek-V4.1-Flash [7],
+which carries out delegated tasks. The frontend does not pause for the backend; it continues to
+perceive and respond while delegated work is in progress.
+Streaming Frontend.The frontend consumes the input stream in one-second units, each containing
+the audio and visual embeddings of that interval, and selects one of three actions for each unit:
+listen, speak, or delegate (Figure 2). Because this decision is made at every unit, the model
+itself determines when to start speaking, when to yield to the user, and when to ignore backchannels
+or background speech.
+Delegation.To delegate, the frontend emits&lt;|delegate|&gt; followed by a natural-language request.
+The backend sees only this </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sage-Interaction: An Open-Source Duplex Model for Real-Time Interaction and Asynchronous Task Delegation
+FD-Bench V1 FD-Bench V1.5 Knowledge
+Turn-taking Userinterruption Userbackchannel Backgroundspeech Talking toothers Avg LlamaQuestions AlpacaEval
+Model TOR↑Lat. (s)↓Respond↑Resume↑Resume↑Resume↑Avg Acc↑Qual./5↑
+Closed-Source
+Doubao-Duplex 98.32 1.39 27.83 91.84 38.67 39.33 49.42 82.47 4.61
+Moss-Live 81.51 1.47 74.83 81.63 72.3388.3379.28 86.87 4.62
+Qwen3.5-Omni-
+plus-realtime 100.002.13 90.17 41.50 4.33 0.67 34.17 81.20 4.67
+Qwen3.5-Omni-
+flash-realtime 100.00 0.6791.00 16.33 0.00 0.00 26.83 83.07 4.67
+Qwen3.8-Omni-
+flash-realtime 98.32 1.1993.3327.21 0.00 0.00 30.14 86.47 4.80
+GPT-Realtime-
+2.0 (minimal) 99.16 1.45 84.33 48.98 10.00 7.00 37.58 83.20 4.72
+GPT-Realtime-
+2.0 (xhigh) 88.24 2.10 81.17 80.61 7.00 9.33 44.53 89.804.94
+GPT-Realtime-
+2.1 (minimal) 94.96 1.39 81.67 54.76 3.00 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sage-Interaction: An Open-Source Duplex Model for Real-Time Interaction and Asynchronous Task Delegation
+Sage-Interaction Other models
+Daily Delegation
+Delegation F1 ↑
+0 25 50 75 100
+Quality ↑
+0 1 2 3 4 5
+Sage-Interaction 80.47 4.13
+GPT-2.1-mini (xhigh) 67.61 3.90
+GPT-2.1 (xhigh) 65.69 4.13
+Qwen3.5-Plus 63.35 4.13
+Qwen3.8-Flash 55.77 4.19
+Moss-Live 43.48 4.36
+Realtime-Venus 21.90 3.40
+Time Speak
+Delegation F1 ↑
+0 25 50 75 100
+Latency ↓
+0 1 2 3s
+GPT-2.1 (xhigh) 90.61 0.92s
+Sage-Interaction 85.96 1.02s
+GPT-2.1-mini (xhigh) 83.33 2.65s
+Moss-Live 79.07 1.33s
+Qwen3.8-Flash 74.60 2.23s
+Qwen3.5-Plus 71.49 1.76s
+Realtime-Venus 22.60 1.25s
+Full model names: GPT-2.1 (xhigh) = GPT-Realtime-2.1 (xhigh); GPT-2.1-mini (xhigh) = GPT-Realtime-2.1-mini (xhigh); Qwen3.5-Plus = Qwen3.5-Omni-plus-realtime;
+Qwen3.8-Flash = Qwen3.8-Omni-flash-realtime; Realtime-Venus = Realtime-Venus-Omni. Moss-Live and </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sage-Interaction: An Open-Source Duplex Model for Real-Time Interaction and Asynchronous Task Delegation
+Ours Open-source
+Sage-
+Interaction
+MiniCPM-
+o 4.5
+Realtime-
+Venus
+Qwen3-
+Omni-30B-A3B
+Joy-AI-
+Interaction VideoChat3
+Charades
+mIoU↑ 21.60.9 1.8 – 10.1 6.0
+ProactiveVideoQA
+PAUC↑ 42.330.9 29.6 – 30.7 32.1
+StreamingBench
+Accuracy↑ 69.1 68.0 70.264.3 63.3 60.2
+Daily-Omni
+Accuracy↑ 80.1 79.4 81.372.6 54.1 56.2
+WorldSense
+Accuracy↑ 52.9 52.0 54.049.6 43.0 45.8
+OmniVideoBench
+Accuracy↑ 41.138.2 39.2 38.4 36.7 35.2
+LVOmniBench
+Accuracy↑ 40.534.3 38.9 39.7 36.3 36.2
+Figure5: Evaluation of proactive response and omni video understanding. Sage-Interaction obtains
+thebestscoreonfourofthesevenlistedbenchmarksandremainscompetitiveonthethreebenchmarks
+led by Realtime-Venus.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Currently, because Sage-Interaction relies primarily on post-training without modifying the underlying
+architecture, its response latency remains constrained above the 1-second threshold. In future work,
+we plan to move beyond post-training existing open-source backbones toward end-to-end training of
+Sage-Interaction, unifying pre-training and post-training alongside architectural optimizations. This
+shift will enable us to build a proprietary omni-modal foundation model and co-scale both model size
+and training data, ultimately enhancing real-time interaction performance and inference speed.</blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -123,7 +286,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:16</li><li>Last seen by Paper Scout: 2026-12-04 13:33:18</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:16</li><li>Last seen by Paper Scout: 2026-12-04 14:04:03</li></ul>
             <ul><li>arXiv: 2612.02084</li><li>Hugging Face Daily Papers IDs: 2612.02084</li><li>arXiv IDs: 2612.02084</li></ul>
           </section>
           <section class="detail-panel">

@@ -61,12 +61,8 @@ def settle_day(path, day, owner, prior, spend, ended):
                           ON CONFLICT(day) DO UPDATE SET spent=spent+excluded.spent""", (ended.isoformat(), spend))
 
 
-class ProviderBudgetUnavailable(ValueError):
-    """The provider does not confirm a sufficient spending safeguard."""
-
-
 def provider_daily_budget():
-    """Read the key's UTC usage and its tightest applicable remaining allowance."""
+    """Read UTC usage and any additional provider-imposed headroom."""
     key = next(os.environ[name] for name in ("OPENROUTER_API_KEY", "PAPER_SCOUT_LLM_API_KEY")
                if os.environ.get(name, "").strip())
     request = Request("https://openrouter.ai/api/v1/key", headers={"Authorization": "Bearer " + key})
@@ -79,17 +75,14 @@ def provider_daily_budget():
     usage = data["usage_daily"]
     if not amount(usage):
         raise ValueError("invalid daily cost returned by OpenRouter")
-    # OpenRouter enforces all applicable caps. A smaller weekly, monthly or
-    # lifetime allowance also bounds today's spend. Resets occur at midnight UTC.
-    limits = [(data.get("limit"), data.get("limit_remaining"), data.get("limit_reset"))]
+    limits = []
+    if data.get("limit") is not None:
+        limits.append((data["limit"], data["limit_remaining"]))
     for cap in data.get("budgets") or ():
-        limits.append((cap["limit_usd"], cap["remaining_usd"], cap["reset_interval"]))
-    available = [remaining for limit, remaining, reset in limits
-                 if amount(limit) and limit <= DEFAULT_OPENROUTER_RUN_CEILING_USD
-                 and amount(remaining) and remaining <= limit and reset in {None, "daily", "weekly", "monthly"}]
-    if not available:
-        raise ProviderBudgetUnavailable("OpenRouter did not confirm a spending limit of $0.30 or less")
-    return usage, min(available)
+        limits.append((cap["limit_usd"], cap["remaining_usd"]))
+    if any(not amount(limit) or not amount(remaining) or remaining > limit for limit, remaining in limits):
+        raise ValueError("invalid remaining allowance returned by OpenRouter")
+    return usage, min((remaining for _, remaining in limits), default=None)
 
 
 if __name__ == "__main__":

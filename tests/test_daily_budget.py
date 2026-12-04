@@ -78,16 +78,21 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         daily_budget.provider_daily_budget()
 
-    def test_missing_or_excessive_server_limit_disables_paid_work(self):
+    def test_shared_key_uses_daily_usage_and_any_tighter_provider_headroom(self):
         for limit in (None, .31, .30):
-            data = {"usage_daily": .25, "limit": limit, "limit_remaining": .05, "limit_reset": "daily"}
+            data = {"usage_daily": .25, "limit": limit, "limit_remaining": .05 if limit else None}
             response = io.BytesIO(json.dumps({"data": data}).encode())
             with patch.dict(os.environ, {"OPENROUTER_API_KEY": "fixture"}), patch.object(daily_budget, "urlopen", return_value=response):
-                if limit == .30:
-                    self.assertEqual(daily_budget.provider_daily_budget(), (.25, .05))
-                else:
-                    with self.assertRaises(daily_budget.ProviderBudgetUnavailable):
+                self.assertEqual(daily_budget.provider_daily_budget(), (.25, .05 if limit else None))
+        for remaining in (.01, -1):
+            data = {"usage_daily": .25, "limit": None, "budgets": [{"limit_usd": 1, "remaining_usd": remaining}]}
+            response = io.BytesIO(json.dumps({"data": data}).encode())
+            with patch.dict(os.environ, {"OPENROUTER_API_KEY": "fixture"}), patch.object(daily_budget, "urlopen", return_value=response):
+                if remaining < 0:
+                    with self.assertRaises(ValueError):
                         daily_budget.provider_daily_budget()
+                else:
+                    self.assertEqual(daily_budget.provider_daily_budget(), (.25, .01))
 
     def test_spending_refusal_does_not_retire_a_manuscript(self):
         from paper_scout.operational_eligibility import retry_state
@@ -178,7 +183,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         with patch.dict(os.environ, env, clear=True), redirect_stdout(io.StringIO()), patch(
             "paper_scout.config.load_config", return_value=SimpleNamespace(sqlite_path=self.path)), patch(
             "paper_scout.operational_run.select_operational_candidates", return_value=([c], {c.track: TrackSelection(c.track)})), patch(
-            "paper_scout.daily_budget.provider_daily_budget", return_value=(.15, .15)), patch.object(cli, "_assess_selected", side_effect=walk):
+            "paper_scout.daily_budget.provider_daily_budget", return_value=(.15, None)), patch.object(cli, "_assess_selected", side_effect=walk):
             for _ in range(3):
                 self.assertEqual(cli._operational_assess(args, None), 0)
         self.assertEqual(priors, [.15, .185])

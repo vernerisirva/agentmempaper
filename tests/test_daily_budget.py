@@ -139,6 +139,25 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         finally:
             active_run_budget.reset(token)
 
+    def test_tighter_price_is_submitted_and_still_must_fit(self):
+        from paper_scout.operational_preflight import active_run_budget
+        from paper_scout.promotion_gate import request_payload
+        from paper_scout.promotion_protocol import ADJUDICATOR_MODEL
+        budget = RunBudget(prior_daily_spend_usd=.15579858)
+        token = active_run_budget.set(budget)
+        try:
+            settings = SimpleNamespace(provider="openrouter", model=ADJUDICATOR_MODEL)
+            context = SimpleNamespace(canonical_id="p", source_hash="s", context_id="c", text="x"*140000)
+            payload = request_payload("adjudicator", settings, context, {})
+            self.assertEqual(payload["provider"]["max_price"], {"prompt": .26, "completion": .80, "request": 0})
+            self.assertEqual(payload["model"], ADJUDICATOR_MODEL)
+            budget.check_openrouter_request([], payload)
+            budget.prior_daily_spend_usd = .26
+            with self.assertRaises(CostCeilingExceeded):
+                budget.check_openrouter_request([], payload)
+        finally:
+            active_run_budget.reset(token)
+
     def test_failed_scope_screen_releases_reserved_day_with_zero_spend(self):
         from paper_scout import cli
         from paper_scout.operational_run import ResearchScreenUnavailable

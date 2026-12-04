@@ -59,16 +59,187 @@
             <p>No abstract summary available.</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality reviewed</h2>
+      <p>The study offers a solid, controlled ablation study isolating an overlooked confound (embedding window truncation) in AI agent memory benchmarks, presented with rigorous baseline controls, clear negative task outcomes, and complete method disclosure.</p>
+      <p>The author clearly delineates limitations, including the reliance on a single short-context embedding model, the lack of an active longitudinal evaluation for the Combination and Internalization phases within this benchmark, and the simplicity of heuristic rule-based extraction.</p>
       <p>Publication: preprint. Source metadata identifies a working manuscript/preprint; peer review is not established.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-04T05:02:33.372211+00:00.</p>
+        <p>Coverage: 41211 of 41211 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AI agent memory systems face a fundamental design question: sho uld conversational history be stored
+verbatim or transformed into structured knowledge before retrieval? W e propose that the SECI model
+of knowledge creation ( Nonaka and Takeuchi 1995 ) provides empirically testable design principles for
+AI agent memory architecture. We adapt the four SECI phases to the AI agent context and evaluate
+structured extraction against raw storage baselines on LongMemE val ( Wu et al. 2025 ). Across 500
+questions spanning six memory task types, SECI-based extract ion achieves 93.9% Recall@5 versus
+92.1% for raw storage, both using the same embedding model and ve ctor database. The dominant fac-
+tor is embedding window truncation: the model processes 256 to kens maximum, while sessions average
+10,000 characters. Raw storage loses approximately 90% of conte nt at the embedding layer; extrac-
+tion </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>condenses sessions into representations that fit the wind ow. Per-task analysis reveals extraction
+leads on four of six question types, while raw storage outperforms o n knowledge-update questions.
+The empirical contribution is mechanistic: we identify embedd ing window truncation as a previously
+unreported confound in the long-term-memory retrieval literature and isolate the gain attributable
+to representation condensation alone, holding embedder, vect or store, and retrieval depth fixed. Code
+and data are publicly available.
+Keywords: AI agent memory, Long-term retrieval, LongMemEval, Embedd ing truncation, Knowledge
+management, SECI model</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>modes, making the
+design space comparable across systems.
+For the empirical contribution, we run con-
+trolled retrieval experiments on LongMemEval
+(Wu et al. 2025 ), the standard ICLR 2025 bench-
+mark for long-term chat memory, in which every
+approach is evaluated with the same embed-
+ding model, the same vector store, and the same
+retrieval depth. The only variable that changes is
+the representation of session content. Under these
+conditions, we isolate a previously unreported but
+mechanistically simple confound: embedding win-
+dow truncation. The dominant retrieval-quality
+factor is whether the chosen representation fits the
+embedder&#x27;s input window, not whether the rep-
+resentation is semantically richer in any abstract
+sense.
+Our contributions are:</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>characters, compared to
+an average of 10,000 characters for the raw ses-
+sion. Critically, this condensation fits within the
+embedding model&#x27;s input window (256 tokens for
+all-MiniLM-L6-v2), whereas the raw session does
+not.
+Combination. Combination integrates
+explicit knowledge from multiple sources. We
+implement this as a consolidation cycle that
+merges duplicate entries, detects stale knowledge
+(with configurable retention periods), identifies
+cross-references between knowledge entries, and
+rebuilds the retrieval index. In our production
+system, this runs weekly; for the benchmark
+evaluation, it is not exercised (each question is
+evaluated independently).
+Internalization. Internalization converts
+explicit knowledge back into tacit knowledge
+through practice. In the AI agent context, this
+occurs when retrieved knowledge entries are
+loaded into the LLM&#x27;s context window for a </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use LongMemEval S ( Wu et al. 2025 ), which
+contains 500 questions across six task types:
+single-session-user (70), single-session-assistant
+(56), single-session-preference (30), multi-session
+(133), temporal-reasoning (133), and knowledge-
+update (78). Each question includes approxi-
+mately 48 haystack sessions (range: 38–62, mean:
+48), of which 1–3 are evidence sessions containing
+the answer. Abstention questions (30 instances,
+identified by the abs suffix) are excluded from
+retrieval evaluation, leaving 470 evaluated ques-
+tions. This follows the evaluation protocol estab-
+lished by Wu et al. (2025).
+4
+T able 1 Mapping of SECI phases to AI agent memory operations.
+Phase KM Original AI Memory Adaptation Implementation
+Socialization Tacit → Tacit Session occurs, context experienced Conversation happe ns
+Externalization Tacit → Explicit Extract structured facts from session /distill </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Database
+All approaches use ChromaDB ( Chroma Inc.
+2024) with the default embedding function (all-
+MiniLM-L6-v2 ( Reimers and Gurevych 2019 )),
+producing 384-dimensional embeddings with
+cosine similarity search. This model has a max-
+imum sequence length of 256 tokens, which is
+critical to interpreting the results (see Section 5.3).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The SECI extraction is rule-based (no LLM
+involved in the extraction step):
+• T opic: First user message, truncated to 200
+characters.
+• F ollow-up: Last user message (if more than
+one), truncated to 200 characters.
+• Resolution: Last assistant message, truncated
+to 200 characters.
+• Date: Session timestamp from the benchmark
+metadata.
+This produces a structured markdown rep-
+resentation of approximately 500 characters per
+session. The extraction is deliberately simple to
+isolate the effect of condensation from the effect
+of LLM-based understanding.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 presents the overall retrieval results
+across all 470 evaluated questions (30 abstention
+instances excluded).
+SECI hybrid + keyword achieves the high-
+est R@5 (0.939), outperforming the MemPalace
+method (0.921) by 1.8 percentage points. SECI
+extraction alone scores 0.937. The user-only index-
+ing strategy (removing assistant turns) improves
+5
+T able 2 Session-level retrieval performance on LongMemEval S (470 questions, 30 abstention skipped). All approaches
+use all-MiniLM-L6-v2 embeddings via ChromaDB. Best result s per metric in bold.
+Approach R@5 R@10 NDCG@5 NDCG@10
+Raw all turns 0.859 0.928 0.803 0.830
+Raw user-only (MemPalace) 0.921 0.963 0.868 0.885
+SECI extraction 0.937 0.967 0.891 0.903
+SECI hybrid + keyword 0.939 0.966 0.897 0.908
+raw retrieval by 6.2 percentage points (0.859 →
+0.921), confirming the design choice made by
+MemPalace.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Effect
+The embedding model (all-MiniLM-L6-v2) has a
+maximum sequence length of 256 tokens, approx-
+imately 1,000 characters. LongMemEval sessions
+average 10,042 characters (range: 35–31,809).
+When a raw session is embedded, the model
+processes only the first approximately 1,000 char-
+acters, discarding the remaining approximately
+90% of the content.
+SECI extraction condenses the full session into
+approximately 500 characters. The entire extrac-
+tion fits within the 256-token window. No content
+is truncated.
+This explains the retrieval advantage of extrac-
+tion: extraction does not produce &quot;better&quot; repre-
+sentations in any abstract sense; it produces repre-
+sentations that are fully visible to the embedding
+model, whereas raw storage produces representa-
+tions that are mostly invisible due to truncation.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preserves temporal update signals.
+6
+T able 3 R@5 by question type. Bold indicates best per type. ∆ shows SE CI hybrid advantage (+) or disadvantage ( −)
+versus raw user-only.
+Approach Know. Upd. Multi-Sess. SS-Asst. SS-Pref. SS-User T e mp. Reas.
+n=72 n=121 n=56 n=30 n=64 n=127
+Raw user-only 0.986 0.906 0.964 0.967 0.922 0.869
+SECI extraction 0.958 0.932 0.982 0.967 0.969 0.888
+SECI hybrid+kw 0.965 0.937 0.982 0.967 0.969 0.884
+∆ (hybrid) −2.1pp +3.1pp +1.8pp 0.0pp +4.7pp +1.5pp
+Raw all Raw user-only SECI extract SECI hybrid
+0.8
+0.85
+0.9
+0.95
+1
+0.86
+0.92
+0.94 0.94
+Recall@5
+Fig. 1 Recall@5 across four retrieval approaches on LongMemEval S (470 questions). SECI hybrid + keyword achieves
+the highest score (0.939), outperforming raw user-only by 1 .8 percentage points. All approaches use the same embedding
+model (all-MiniLM-L6-v2, 256-token max sequence length).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>raw and
+extracted approaches. We leave this comparison to
+future work.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rule-based extraction. Our extraction
+uses heuristic condensation (first/last mes-
+sages), not LLM-based summarization. LLM
+extraction would likely produce higher-quality
+representations but at significant cost.
+Single embedding model. Results are spe-
+cific to all-MiniLM-L6-v2 (256-token window).
+The truncation advantage of extraction diminishes
+with longer-context models.
+No Combination or Internalization eval-
+uation. The benchmark evaluates each question
+independently, so the SECI Combination (cross-
+session consolidation) and Internalization (con-
+text loading) phases are not tested. Longitudinal
+evaluation would require a different experimental
+design.
+Retrieval depth. Our top-10 retrieval is more
+constrained than MemPalace&#x27;s top-50. This affects
+absolute recall numbers but not the relative com-
+parison between approaches.
+8</blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -107,7 +278,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

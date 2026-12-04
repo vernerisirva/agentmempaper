@@ -59,16 +59,183 @@
             <p>Recent advances in video object segmentation with Multimodal Large Language Model (MLLM) reasoning have demonstrated the effectiveness of using a single textual token, such as SEG, to predict segmentation masks across images and videos. However, we observe that this single-token strategy lacks the granularity requir...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality reviewed</h2>
+      <p>The manuscript presents a clear, well-motivated architectural extension to MLLM-based video object segmentation with thorough experimental validation and informative ablations that isolate the specific contribution.</p>
+      <p>The authors explicitly discuss computational constraints restricting exploration to 1B and 4B models, dependence on additional image and video supervision datasets, and potential dual-use risks such as tracking and surveillance.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-04T05:01:26.867162+00:00.</p>
+        <p>Coverage: 59547 of 59547 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recent advances in video object segmentation with Multimodal Large Language
+Model (MLLM) reasoning have demonstrated the effectiveness of using a single
+textual token (e.g., &lt;SEG&gt;) to predict segmentation masks across images and videos.
+However, we observe that this single-token strategy lacks the granularity required
+to precisely localize multiple objects across time in video segmentation tasks. To
+address this limitation, in this work, we develop &quot;Multi-Token Reasoning for Video
+Object Segmentation&quot; (MoVISA). MoVISA uses multiple segmentation tokens
+(e.g., &lt;SEG0&gt;, &lt;SEG1&gt;, ...) to represent an object across different frames. This
+design enables a more fine-grained alignment between language prompts and spatio-
+temporal mask predictions, enhancing both performance and interpretability. On the
+challenging MeViS, DA VIS17, ReVOS, and Ref-Youtube-VOS benchmarks, our
+model achieves a 13.2% </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>M0 M3M2 M4M1
+Figure 1: Overview of MoVISA. Given an input video and a referring expression, MoVISA samples
+a subset of key frames and generates one segmentation token per frame. The segmentation tokens
+are processed by a mask decoder to generate the corresponding masks, which are then added to a
+memory bank for mask propagation to non-key frames.
+local information at each frame. In many real-world scenarios, such as tracking a moving object
+or resolving temporally-anchored expressions (e.g., &quot;Please segment the horse running around&quot;), it
+becomes increasingly difficult for a single token to represent diverse spatial manifestations of the
+object across time. The reliance on a single global &lt;SEG&gt; embedding introduces an information
+bottleneck in long-range tracking or cluttered scenes.
+To alleviate this bottleneck, we present Multi-Token Reasoning for Video Object Segmentation
+(MoVISA). It </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>introduces fine-grained, object-frame aligned &lt;SEG_n,t&gt; tokens for each object n at
+frame t, as illustrated in Figure 1. Instead of collapsing all spatial-temporal reasoning into a single
+representation, our approach allows the model to reason about each frame-object pair independently
+to capture subtle variations across the video. Each &lt;SEG_n,t&gt; token is projected into a spatial
+segmentation mask via a modified SAM2.
+Our contributions are summarized as follows:
+• We propose multi-token prompting, introducing explicit, object-frame aligned segmentation
+tokens into vision-language prompts, and enabling precise spatio-temporal segmentation.
+• We integrate this token design into a unified, end-to-end trainable framework with SAM2 and
+MLLM backbones, without requiring external VOS or heuristic post-processing modules.
+• We demonstrate that our method consistently outperforms single-token </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Instruction Formulation via &lt;SEG&gt; Tokens. We explore the strategy of incorporating segmentation
+tokens into the instruction-prompting framework, which relies on the generation ability of LLM,
+where the model is trained to autoregressively output segmentation tokens. In this setting, we structure
+the input as a multi-turn dialogue. The user sequentially queries the assistant to segment multiple
+4
+objects, and the assistant responds by generating a list of segmentation tokens. Each object is
+associated with a unique block of &lt;SEG&gt; tokens: one per frame to capture spatial-temporal variation.
+Formally, let the set of queried objects be O = {o1, o2, . . . , oO} and let the set of sampled frames
+be referred to be T = {t1, t2, . . . , tT }. For each object oi ∈ Oand frame tj ∈ T, we define a
+corresponding segmentation token &lt;SEG&gt;ki,m, where:
+ki,m = (i − 1) · T + m, m ∈ {1, . . . , T}, i ∈ {1, . </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The hidden states corresponding to the predicted &lt;SEG&gt; tokens are extracted from the final layer of
+the LLM and projected via a two-layer MLP adapter into SAM2&#x27;s prompt embedding space. These
+features serve as spatial-temporal mask prompts for the SAM2 decoder, similar to how box or click
+prompts are processed in SAM2 [Kirillov et al., 2023]. For each indexed token, SAM2 predicts a
+binary mask corresponding to the target object in its respective frame.
+As in Sa2V A, we supervise only the masks at key frames and use the SAM2 memory encoder to
+propagate these predictions to non-key frames via memory attention. The key innovation in our
+method lies in using distinct &lt;SEG&gt; prompts per object and frame, which enriches the quality of
+key-frame segmentation and provides a more informative memory representation for propagation.
+In contrast, using the same segmentation across frames (as in Sa2V </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train our model jointly on image and video object segmentation tasks using a one-shot instruction-
+tuning paradigm. Each training sample consists of a natural language query and either an image or a
+sampled video clip, with corresponding segmentation masks as supervision. We adopt a co-training
+setup across multiple datasets to promote generalization across spatial and spatio-temporal domains.
+5
+Table 1: Overview of training data and model size.
+Model Backbone Video Datasets (5.8K) Image Datasets (56K) Ref-SA V (37k)
+MoVISAV InternVL-2.5 4B MeViS (2.0K),
+Ref-YTVOS (1.3K),
+ReVOS (2.5K)
+- -
+MoVISAVIR InternVL-2.0 1B MeViS (2.0K),
+Ref-YTVOS (1.3K),
+ReVOS (2.5K)
+RefCOCO,
+RefCOCO+,
+RefCOCOg (56K)
+✓
+Our training objective consists of two components: (1) a language modeling loss for predicting the
+correct sequence of &lt;SEG&gt; tokens via the LLM, and (2) a segmentation loss applied to the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>masks
+produced by the SAM2 decoder. Following Sa2V A [Yuan et al., 2025], we define two losses: a
+cross-entropy loss Ltext and a segmentation loss Lmask. The language modeling loss Ltext is the
+autoregressive cross-entropy loss for predicting the correct sequence of indexed &lt;SEG&gt; tokens:
+Ltext = CE(ˆytext, ytext).
+Here, ytext is the ground-truth sequence of &lt;SEG&gt; tokens, and ˆytext is the LLM-predicted sequence.
+The segmentation loss Lmask is the sum of the pixel-wise binary cross-entropy loss and the Dice loss:
+Lmask = LCE( ˆM , M) +LDICE( ˆM , M).
+M, ˆM denote the ground truth and predicted masks respectively. To total loss for textitgeneration-
+based instruction is defined as:
+Linstruction = Ltext + Lmask.
+The model is trained end-to-end, and gradients are propagated both through the LLM (to improve
+&lt;SEG&gt; token prediction) and through the SAM2 decoder (to refine spatio-temporal </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2: Performance comparison on Referring VOS dataset.
+Methods Backbone MeViS Ref-YT-VOS Ref-DA VIS17
+URVOS [Oh et al., 2020] ResNet50 26M 27.8 47.2 51.6
+LBDT [Ding et al., 2022] ResNet50 26M 29.3 49.4 54.1
+MTTR [Botach et al., 2022] Video-Swin-T 28M 30.0 55.3 –
+ReferFormer [Wu et al., 2022] Video-Swin-B 50M 31.0 62.9 61.1
+LMPM [Ding et al., 2023] Swin-T 28M 37.2 – –
+OnlineRefer [Wu et al., 2023] Swin-L 197M – 63.5 64.8
+LISA [Lai et al., 2024] LLaV A 13B 37.9 54.4 66.0
+TrackGPT [Stroh, 2024] LLaV A 13B 41.2 59.5 66.5
+VISA [Yan et al., 2024] Chat-UniVi 13B 44.5 63.0 70.4
+LISA [Lai et al., 2024] LLaV A 7B 37.2 53.9 64.8
+TrackGPT [Stroh, 2024] LLaV A 7B 40.1 56.4 63.2
+VISA [Yan et al., 2024] Chat-UniVi 7B 43.5 61.5 69.4
+GLUSS [Lin et al., 2025] LISA-v1 7B 50.3 66.6 –
+GLUSA [Lin et al., 2025] LISA-v1 7B 51.3 67.3 –
+Sa2V A-8B [Yuan et al., 2025] InternVL-2.5 8B 46.9 70.7 75.2
+Sa2V A-1B </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[Yuan et al., 2025] InternVL-2.0 1B 41.7 65.3 72.3
+MoVISAVIR (Ours) InternVL-2.0 1B 47.2 65.7 73.2
+Sa2V A-4B [Yuan et al., 2025] InternVL-2.5 4B 46.2 70.0 73.8
+MoVISAV (Ours) InternVL-2.5 4B 47.1 63.1 70.1
+Table 3: Performance comparison on ReVOS dataset.
+Method Backbone Referring Reasoning Overall
+ReferFormer [Wu et al., 2022] ResNet50 26M 16.9 12.8 14.9
+MTTR [Botach et al., 2022] Video-Swin-T 50M 30.0 21.0 25.5
+LMPM [Ding et al., 2023] Swin-T 28M 34.1 18.8 26.4
+ReferFormer [Wu et al., 2022] Video-Swin-B 50M 32.7 23.4 28.1
+LLaMA-VID [Li et al., 2024]+LMPM Swin-T 28M 34.1 18.2 26.1
+VISA Chat-UniVi 13B 54.1 40.9 47.5
+LISA [Lai et al., 2024] LLaV A 7B 45.7 36.1 40.9
+VISA Chat-UniVi 7B 52.9 39.2 46.1
+Sa2V A-8B [Yuan et al., 2025] InternVL-2.5 8B – – 57.6
+Sa2V A-1B [Yuan et al., 2025] InternVL-2.0 1B – – 47.6
+MoVISAVIR (Ours) InternVL-2.0 1B 56.8 46.4 51.6
+Sa2V A-4B [Yuan et al., 2025] </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the model on a broad range of video referring segmentation benchmarks: Ref-YouTube-
+VOS [Oh et al., 2020], MeViS [Ding et al., 2023], Ref-DA VIS17 [Khoreva et al., 2018], and video
+reasoning segmentation benchmark: ReVOS [Yan et al., 2024]. We adopt the J&amp;F metric, which
+combines region similarity (J) and contour accuracy (F), to assess segmentation quality.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Referring VOS. As shown in Tab. 2, compared with classic methods trained with significantly larger
+training datasets, our MoVISAV(1B) still outperforms Sa2V A-4b by 0.9 J&amp;F on the most challenging
+MEViS dataset. Our MoVISAVIR achieves a 5.5 point improvement compared to Sa2V A-1b while
+having a comparable model size and a similar training dataset size. On Ref-YT-VOS and Ref-
+DA VIS17 data, MoVISAVIR outperforms the Sa2V A-1b baseline by 0.4 J&amp;F and 0.9 J&amp;F respectively.
+However, we do observe a performance drop for MoVISA V on Ref-YT-VOS and Ref-DA VIS17,
+which highlights the benefits of adding image segmentation and the Ref-SA V data during training.
+Reason VOS. In Tab. 3, we compare our proposed MoVISA model with existing state-of-art models
+using the ReVOS dataset. MoVISA VIR(1B) outperforms Sa2V A-1B by 4.0 points on J&amp;F, and
+MoVISAVIR(4B) outperforms Sa2V A-4b by 0.1 points on J&amp;F. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training Datasets. We first study the effectiveness of image segmentation data and the Ref-SA V
+dataset proposed by Sa2V A [Yuan et al., 2025]. In Tab. 4, we observe a significant performance
+drop across all datasets when using the InternVL-2.0 1B model as the backbone. The J&amp;F scores
+drop by 8, 7.3, 17.2 points on MeViS, Ref-YT-VOS, and Ref-DA VIS17 respectively. This indicates
+that visual knowledge learned from image data is useful for training MLLM understanding tasks.
+Moreover, the descriptive content available in Ref-SA V data is also crucial for fine-grained visual
+concept understanding.
+Segmentation Token Design. To demonstrate that our multi-token design for different frames and
+objects improves results, we compare to the following alternatives: (1) Single-Token: Following prior
+works such as LISA, VISA, and Sa2V A, we generate only a single&lt;SEG&gt; token for the entire video.
+(2) </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Frame Tokens: We generate indexed tokens &lt;SEG&gt;kT for each frame T , but do not distinguish
+between different objects, thereby ignoring object variations during multi-turn dialogue formulation.
+(3) Frame-Object Tokens (Ours): Our proposed setting generates indexed tokens &lt;SEG&gt;ko,t for each
+object o and each frame t, explicitly modeling both object and frame variations.
+From Tab. 5, we observe results to improve from single tokens to frame tokens to frame-object tokens,
+corroborating our claim that a single token is limiting.
+Decoder-Only Instruction We follow the generation-based formulation in our main experiments,
+using the cross-entropy loss during training. To better understand the formulation, we also ablate
+whether a language-driven loss shifts the training objective away from object segmentation. To
+eliminate the reliance on language modeling supervision, we use a decoder-only </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reasoning-based video object segmentation technology
+can also be abused for mass-surveillance or unwanted tracking. Every deployment differs and should
+be implemented with great care.
+Due to computational limitations, in this work, we focus on 1B and 4B parameter models. While we
+think these models are particularly useful for real-world use-cases, it is certainly valuable to assess
+improvements for larger models, which is beyond our capabilities.
+9</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Question: Does the paper report error bars suitably and correctly defined or other appropriate
+information about the statistical significance of the experiments?
+Answer: [No]
+Justification: We do not report statistical significance as the experiments are costly, in line
+with prior works.
+Guidelines:
+• The answer NA means that the paper does not include experiments.
+• The authors should answer &quot;Yes&quot; if the results are accompanied by error bars, confi-
+dence intervals, or statistical significance tests, at least for the experiments that support
+the main claims of the paper.
+• The factors of variability that the error bars are capturing should be clearly stated (for
+example, train/test split, initialization, random drawing of some parameter, or overall
+run with given experimental conditions).
+• The method for calculating the error bars should be explained (closed form formula,
+call to a </blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -107,7 +274,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

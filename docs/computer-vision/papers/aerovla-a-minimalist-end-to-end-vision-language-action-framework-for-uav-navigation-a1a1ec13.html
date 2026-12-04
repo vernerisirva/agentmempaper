@@ -59,16 +59,300 @@
             <p>Vision-language navigation for unmanned aerial vehicles requires visual interpretation and continuous control in three-dimensional environments. Existing hierarchical approaches often rely on dense oracle guidance or auxiliary object detectors, limiting navigation autonomy and potentially creating semantic gaps betw...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality reviewed</h2>
+      <p>The work addresses a clear technical limitation in modular UAV navigation systems by uniting navigation and stopping into an end-to-end VLA architecture. Its empirical claims are supported by simulation benchmarks across multiple backbones, ablative studies, and physical robotic trials.</p>
+      <p>The authors explicitly discuss key limitations, including the lack of explicit temporal memory for backtracking/long-horizon exploration, challenges in differentiating fine-grained visual distractors, and sensitivity to real-world GNSS drift.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-04T05:03:10.400341+00:00.</p>
+        <p>Coverage: 60006 of 60006 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1
+AeroVLA+: A Minimalist End-to-End Vision-Language-Action
+Framework for UA V Navigation with Onboard Deployment
+Peng Xu, Chengcheng Wang, Linbo Wang, Xiaoheng Deng, and Shaohua Wan
+Abstract—Vision-language navigation for unmanned aerial
+vehicles requires visual interpretation and continuous control in
+three-dimensional environments. Existing hierarchical approaches
+often rely on dense oracle guidance or auxiliary object detectors,
+limiting navigation autonomy and potentially creating semantic
+gaps between multimodal perception and action. To address
+these limitations, we propose AeroVLA, a minimalist end-to-end
+vision-language-action framework. First, we introduce a dual-
+view perception strategy that reduces visual redundancy while
+preserving cues for forward navigation and precise grounding.
+Second, to improve navigation autonomy, we replace step-by-step
+oracle guidance with fuzzy </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hints that convey the approximate
+relative direction of the target. Finally, we unify continuous 3-
+degree-of-freedom kinematic commands and an intrinsic landing
+signal in a single control space, allowing the policy to decide
+when to stop without an external object detector. On TravelUA V ,
+AeroVLA performs well in seen environments and shows strong
+generalization to unseen maps. We further examine the empirical
+basis of directional hint design, compare hint granularities and
+representations in closed loop, and probe policy attention and
+responses to textual edits. A Q8-quantized policy deployed on
+a Jetson Orin NX achieves an inference rate of 1.17 Hz, with
+real-world trials providing preliminary evidence of sim-to-real
+transfer without real-world fine-tuning.
+Index Terms—Unmanned Aerial Vehicles, Vision-Language
+Navigation, Vision-Language-Action Models, Edge Deployment,
+Behavioral </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>establishes a unified perception–action loop.
+By replacing step-by-step oracle guidance with fuzzy hints
+based on the current target bearing relative to the UA V ,
+AeroVLA encourages active visual grounding to support agile
+and robust spatial reasoning. By mapping visual observations
+and language prompts directly to motion and stopping decisions,
+AeroVLA seamlessly unifies long-distance cruising and target-
+directed stopping within a single policy.
+The original AeroVLA paper [12] introduced the framework
+and evaluated its OpenVLA-7B implementation in simulation.
+This journal extension, titled AeroVLA+, investigates three
+questions: Can the same navigation framework be adapted
+to different vision–language architectures? What evidence
+supports the directional hint design, and how does the policy
+respond to changes in the hint or target description? Can a
+compact implementation run onboard </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Perception
+Several UA V-VLN benchmarks provide multi-view observa-
+tions, typically comprising five distinct camera views. Although
+these views broaden visual coverage, processing all of them at
+each decision step increases the computational load and can add
+inference latency on resource-constrained onboard hardware.
+AeroVLA instead adopts a dual-view design using front and
+downward RGB images. The front view provides cues for
+scene understanding and path selection, while the downward
+view offers a top-down perspective for target identification and
+ground alignment. This design is also well suited to consumer-
+grade UA Vs equipped with forward- and downward-facing
+cameras.
+As shown in Fig. 2(a), we stack the front image above
+the downward image to form a single visual input. Given
+Ifront, Idown ∈R H×W×3 , the resulting mosaic is
+Icomp = [Ifront;I down]∈R 2H×W×3 ,</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FUZZY DIRECTIONAL HINT MAPPING FROM ONBOARD
+IMU/GNSS-DERIVED RELATIVE ANGLE.
+Angle Range|θ|Fuzzy Hint (θ &gt;0/θ &lt;0)
+0◦ ≤ |θ| ≤15◦ &quot;straight ahead&quot;
+15◦ &lt;|θ| ≤60◦ &quot;forward-right&quot; / &quot;forward-left&quot;
+60◦ &lt;|θ| ≤120◦ &quot;to your right&quot; / &quot;to your left&quot;
+120◦ &lt;|θ| ≤180◦ &quot;to your right rear&quot; / &quot;to your left rear&quot;
+where the semicolon denotes concatenation along the height
+dimension. In the default AirSim [36] camera setup, the camera
+orientations and fields of view (FoVs) place neighboring regions
+of the scene on either side of the mosaic seam. When the mosaic
+seam coincides with a boundary in the encoder&#x27;s patch grid,
+no patch straddles the two views, while self-attention can still
+relate patches across the seam. During fine-tuning, we freeze
+the visual encoder and train all parameters of the main visual
+connector. The connector maps the features extracted from the
+mosaic into the language model&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>remains the responsibility of
+the flight controller. Rather than relying on detections from
+an external object detector such as Grounding DINO [11] to
+decide when to stop, AeroVLA learns motion and stopping
+within the same policy. During training, terminal frames are
+labeled with a zero-motion command ⟨0,0,0⟩ and a LAND
+token. At inference, navigation ends if the output contains
+LAND or the action codes equal the exact zero-motion code
+⟨00,49,49⟩ ; otherwise, the codes are dequantized into a 3-DoF
+motion command. This formulation unifies motion and stopping
+under a single behavior cloning objective, allowing the policy
+to decide when to end navigation without an external detector.
+Numerical Action Encoding.Earlier VLA methods such
+as RT-2 [30] use dedicated tokens to represent discretized
+actions (e.g., &lt;act_0&gt; through &lt;act_255&gt;). AeroVLA
+instead represents action codes using numbers </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train AeroVLA by behavior cloning from expert demon-
+strations. Each training sample (It, Pt, y∗t )∈ D consists of
+the visual observation It, the structured prompt Pt, and the
+target output sequence y∗t . The target sequence encodes the
+expert motion command and includes LAND on terminal frames.
+We minimize the autoregressive negative log-likelihood of the
+target output tokens:
+L=−E (It,Pt,y∗t )∼D
+
+
+|y∗t |X
+j=1
+logp ϕ
 
-        <ul></ul>
+y∗t,j |I t, Pt, y∗t,&lt;j
+
+ ,(2)
+where y∗t,j is the j-th token in the target sequence and
+y∗t,&lt;j denotes the preceding target tokens. This frame-level
+supervision matches the reactive policy: each decision is
+conditioned on the current observation and prompt.
+IV. EXPERIMENTS
+A. Dataset and Evaluation Metrics
+Dataset.We evaluate AeroVLA on the TravelUA V bench-
+mark [8], specifically theUAV-Need-Helptask, which contains
+∼12k human-piloted trajectories. In our </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluation, we replace
+the original step-by-step oracle guidance with coarse directional
+hints. We follow the official data splits. The training split
+contains 7,922 trajectories, and the Seen, Unseen Object, and
+Unseen Map test splits contain 1,418, 629, and 958 trajectories,
+respectively.
+Evaluation Metrics.Following standard protocols [8], we
+report Navigation Error (NE) measuring the Euclidean distance
+to the target, Success Rate (SR) indicating the percentage
+of episodes ending within 20 meters of the target, Oracle
+Success Rate (OSR) indicating the percentage of episodes that
+come within 20 meters of the target at any point along their
+trajectories, and Success weighted by Path Length (SPL) to
+balance success with trajectory efficiency.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE II
+COMPARISON ON THETESTSEENSET. SR, OSR,ANDSPLARE REPORTED IN PERCENTAGE(%). BOLD AND UNDERLINE DENOTE THE BEST AND
+SECOND-BEST MODEL RESULTS.
+Method Full Easy Hard
+NE↓SR↑OSR↑SPL↑NE↓SR↑OSR↑SPL↑NE↓SR↑OSR↑SPL↑
+Human 14.15 94.51 94.51 77.84 11.68 95.44 95.44 76.19 17.16 93.37 93.37 79.85
+Random Action 222.20 0.14 0.21 0.07 142.07 0.26 0.39 0.13 320.12 0.00 0.00 0.00
+Fixed Action 188.61 2.27 8.16 1.40 121.36 3.48 11.48 2.14 270.69 0.79 4.09 0.49
+CMA [16] 135.73 8.37 18.72 7.90 84.89 11.48 24.52 10.68 197.77 4.57 11.65 4.51
+TravelUA V-DA [8] 98.66 17.45 48.87 15.76 66.40 20.26 51.23 18.10 138.04 14.02 45.98 12.90
+NavFoM [10] 93.05 29.17 49.24 25.03 58.98 32.91 53.16 27.87 143.83 23.58 43.40 20.80
+LongFly [9]60.0236.39 65.8731.07 38.1038.52 71.9031.24 85.2033.94 58.9430.88
+Ours (AeroVLA 7B) 65.88 47.96 57.69 38.54 43.76 49.30 61.30 37.14 93.16 46.30 53.23 40.26</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE III
+ZERO-SHOT GENERALIZATION ONOUT-OF-DISTRIBUTION(OOD)ENVIRONMENTS. UOANDUMDENOTE THETESTUNSEENOBJECT ANDTESTUNSEEN
+MAP SETS,RESPECTIVELY. SR, OSR,ANDSPLARE REPORTED IN PERCENTAGE(%). BOLD AND UNDERLINE DENOTE THE BEST AND SECOND-BEST
+RESULTS WITHIN EACH BENCHMARK SPLIT.
+SplitMethod Full Easy Hard
+NE↓SR↑OSR↑SPL↑NE↓SR↑OSR↑SPL↑NE↓SR↑OSR↑SPL↑
+UO
+Random Action 260.14 0.16 0.16 0.16 174.10 0.48 0.48 0.48 302.96 0.00 0.00 0.00
+Fixed Action 212.84 3.66 9.54 2.16 151.66 6.70 13.88 3.72 243.29 2.14 7.38 1.38
+CMA [16] 155.79 9.06 16.06 8.68 102.92 14.83 22.49 13.90 182.09 6.19 12.86 6.08
+TravelUA V [8] 118.11 22.42 46.90 20.51 86.12 24.40 49.28 22.03 134.03 21.43 45.71 19.75
+NavFoM [10] 108.04 29.83 47.99 27.20 70.51 32.54 50.72 29.54 133.01 28.03 46.18 25.64
+LongFly [9] 66.74 43.87 64.56 38.39 54.84 38.01 56.84 31.36 57.0750.25 74.1645.27
+Ours (AeroVLA 7B) 61.45 56.60 64.86 46.61 45.72 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE IV
+ABLATION ON DATA CURATION,PERCEPTION VIEWS,AND ACTION
+TOKENIZATION. METRICS ARE IN PERCENTAGE(%).
+Training Data / Method Seen UO UM
+SR↑SPL↑SR↑SPL↑SR↑SPL↑
+LongFly [9] 36.39 31.07 43.87 38.39 11.27 9.32
+Ours - custom tokens 39.84 31.73 38.79 32.77 26.51 19.98
+Ours - 5-view input 41.54 32.69 51.51 42.33 21.71 13.46
+Ours w/o filtering 40.90 32.59 51.99 42.67 32.15 22.67
+Ours (AeroVLA 7B) 47.96 38.54 56.60 46.61 37.58 28.22
+experiences significant SR and SPL drops across all splits.
+These results support reusing the existing numerical vocabulary,
+which allows the model to draw on numerical magnitude and
+order learned during pretraining without having to learn new
+action-token embeddings from limited UA V demonstrations
+(Sec. III-D).
+G. Applicability Across Different Models
+To assess the applicability of AeroVLA beyond the orig-
+inal OpenVLA-7B implementation, we evaluate four </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE V
+AEROVLAWITH DIFFERENT MODELS. SRANDSPLARE REPORTED AS
+PERCENTAGES.
+Backbone Seen UO UM
+SR↑SPL↑SR↑SPL↑SR↑SPL↑
+OpenVLA-7B 47.96 38.54 56.60 46.61 37.58 28.22
+Qwen3-VL-2B 51.91 41.75 60.41 51.21 42.69 35.37
+Qwen3.5-2B 54.58 44.76 61.36 52.42 42.48 36.26
+Gemma4-E2B 47.18 37.22 49.28 40.28 44.57 35.91
+SmolVLM2-2.2B 41.68 33.02 44.99 37.33 40.40 29.98</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VI
+ABLATION ON DIRECTIONAL HINT GRANULARITY AND REPRESENTATION.
+METRICS ARE PERCENTAGES.
+Directional Hint Seen UO UM
+SR↑SPL↑SR↑SPL↑SR↑SPL↑
+5-bucket 42.31 33.79 53.73 44.08 36.12 30.29
+7-bucket (Ours) 51.91 41.75 60.41 51.21 42.69 35.37
+12-clock 46.33 37.67 56.75 48.39 39.46 33.46
+Numerical bearing 48.31 40.04 54.21 46.48 44.36 37.61
+seven buckets perform best on Seen and UO, while numerical
+bearings lead on UM. Twelve-clock hints outperform five
+buckets but remain below seven buckets. These results suggest
+that finer directional information does not necessarily improve
+navigation. This is consistent with target bearing providing
+guidance rather than uniquely specifying the appropriate action.
+C. Attention and Textual Perturbation Analysis
+Attention Visualization.Figure 6 presents six illustrative
+cases using the Qwen3-VL-2B policy. Attention maps are
+computed from the original </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VII
+STEERING DISTRIBUTIONS UNDER DIRECTIONAL HINTS.
+Hint L-large L-small Straight R-small R-large
+Original 0.0% 1.0% 97.7% 1.0% 0.3%
+Left 22.7% 12.3% 64.5% 0.5% 0.0%
+Right 0.3% 0.2% 68.8% 12.8% 17.8%
+Left rear 51.5% 2.7% 41.0% 0.5% 4.3%
+Right rear 3.8% 0.0% 38.2% 4.5% 53.5%
+VI. REAL-WORLDDEPLOYMENT ANDEVALUATION
+A. Platform and Onboard Pipeline
+The platform combines a Holybro X500 V2 quadrotor, a
+Pixhawk 6C flight controller, and an NVIDIA Jetson Orin NX
+16GB onboard computer (Fig. 7). Images from the forward-
+facing and downward-facing IMX219 cameras are undistorted
+and cropped to match the simulated field of view. A Q8-
+quantized AeroVLA policy based on Qwen3-VL-2B runs
+onboard via llama.cpp without real-world fine-tuning.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VIII
+STOP RESPONSES TO TARGET-DESCRIPTION PERTURBATIONS.
+TargetsNOriginal Perturbed Change (pp)
+All 480 55.0% 36.9%−18.1
+Larger objects 224 60.3% 34.4%−25.9
+Others 256 50.4% 39.1%−11.3
+approximately 3 m, and switch to OFFBOARD mode to begin
+navigation. As in simulation, inference and action execution
+alternate, with each action completed before the next inference
+step. Actions are executed with operator confirmation, and the
+operator can terminate the trial and take over by switching to
+POSCTL mode if a safety risk arises.
+Evaluation criteria.A trial ends when the model initiates
+a stop, the operator takes over, or a technical abort occurs,
+whichever happens first. Any subsequent flight is excluded
+from evaluation. In field trials, a model-initiated stop ends
+navigation and commands the UA V to hover. Success requires
+a model-initiated stop within 5 m horizontal distance of </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+target. Oracle success requires entering this target region before
+or at trial termination, regardless of whether the policy stops
+successfully. SR and OSR are computed over all formal trials,
+including technical aborts.
+C. Measured Results
+Navigation outcomes.Across 16 evaluated trials in the two
+environments, the policy achieves56.3% SR (9/16)and68.8%
+OSR (11/16). Nine trials end with model-initiated stopping
+within the target region, while two additional trials reach the
+region but terminate with operator intervention. The remaining
+five trials comprise two collision-risk interventions, one GNSS-
+related navigation failure, and two control or software-related
+10
+aborts. Successful trials show the UA V adjusting its heading,
+approaching the specified target, and stopping within the target
+region. These results provide preliminary evidence of sim-to-
+real task transfer without </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>real-world fine-tuning.
+Fig. 7. Quadrotor platform for onboard deployment and real-world evaluation.
+Onboard efficiency.In an offline benchmark with 54 post-
+warm-up requests at 384×768 , the policy achieves a mean
+latency of 854.4 ms and an inference rate of1.17 Hz. Request
+timing includes input serialization, model inference through
+the local service, communication, and response decoding.
+Separately sampled camera-pipeline measurements average
+36.3 ms, including acquisition, image processing, and preview
+JPEG encoding. With Q8 0 language weights and an F16
+vision encoder/projector, the system operates in the 40 W power
+mode, with an average module input power of 23.52 W and an
+estimated energy consumption of 20.10 J per request. Module-
+level measurements include camera preview and background
+system activity.
+D. Sim-to-Real Analysis
+Visual differences.To examine policy responses to </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>target
+is visible. However, inaccurate localization can still misdirect
+navigation, as observed in one trial.
+VII. LIMITATIONS
+The current policy relies on the latest visual observation
+and directional hint without explicit temporal memory, limiting
+its ability to maintain spatial context for long-horizon explo-
+ration and backtracking. Distinguishing visually similar objects
+using fine-grained target descriptions remains challenging.
+a b c d
+Fig. 8. Real-world visual observations (front above, down below): (a) low-light
+noise, (b) motion blur, (c) camera-view tilt, and (d) backlighting.
+With behavior cloning, reliability may also decline in out-
+of-distribution scenarios that are poorly represented in the
+expert demonstrations.
+VIII. CONCLUSION
+This paper presents AeroVLA, fundamentally rethinking
+the prevailing modular methodologies in UA V vision-language
+navigation. Our work </blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -107,7 +391,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -1,18 +1,18 @@
 # Latest Paper Scout Digest
 
-Latest daily digest: [2026-12-03](2026-12-03.md).
+Latest daily digest: [2026-12-04](2026-12-04.md).
 
-# Paper Scout Digest - 2026-12-03
+# Paper Scout Digest - 2026-12-04
 
 ## Run Summary
 
-- **Run ID:** 85
-- **Candidates fetched:** 92
-- **New unique papers:** 83
+- **Run ID:** 86
+- **Candidates fetched:** 96
+- **New unique papers:** 85
 - **Relevant:** 4
-- **Maybe relevant:** 2
-- **Irrelevant:** 86
-- **Source summary:** arxiv: 9, openalex: 82, semantic_scholar: 1
+- **Maybe relevant:** 3
+- **Irrelevant:** 89
+- **Source summary:** arxiv: 9, openalex: 85, semantic_scholar: 2
 
 ## Source Warnings
 
@@ -21,7 +21,7 @@ Latest daily digest: [2026-12-03](2026-12-03.md).
 - openalex: incomplete discovery window for 'learned lookup memory language model'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'Engram'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'conditional memory language model'; single-page record limit reached.
-- semantic_scholar failed for 'frozen memory reader adaptation': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
-- semantic_scholar: incomplete discovery window for 'tokenizer-agnostic Engram'; single-page record limit reached.
+- semantic_scholar: incomplete discovery window for 'frozen memory reader adaptation'; single-page record limit reached.
+- semantic_scholar failed for 'tokenizer-agnostic Engram': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
 
 No new relevant or maybe-relevant papers found.

@@ -6,7 +6,7 @@ Latest daily digest: [2026-12-04](2026-12-04.md).
 
 ## Run Summary
 
-- **Run ID:** 149
+- **Run ID:** 151
 - **Candidates fetched:** 134
 - **New unique papers:** 127
 - **Relevant:** 15
@@ -20,41 +20,59 @@ Latest daily digest: [2026-12-04](2026-12-04.md).
 - openalex: incomplete discovery window for 'autonomous research agent'; single-page record limit reached.
 - openalex: incomplete discovery window for 'AI scientist'; single-page record limit reached.
 - openalex: incomplete discovery window for 'automated literature review'; single-page record limit reached.
-- semantic_scholar: incomplete discovery window for 'deep research agent'; single-page record limit reached.
+- semantic_scholar failed for 'deep research agent': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
 - semantic_scholar: incomplete discovery window for 'autonomous research agent'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'AI scientist'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'automated literature review'; single-page record limit reached.
 
 ## Highly Relevant
 
-### [MMSearchArt: Training Unified Multimodal Deep Research Agents with Scalable Synthetic Task Mixtures](https://arxiv.org/abs/2612.05121)
+### [TESSERACT: AN AUTONOMOUS 4- DIMENSIONAL MULTI-AGENT INTELLIGENCE ENGINE FOR VERIFIABLE DEEP RESEARCH AND ZERO HALLUCINATION SYNTHESIS](https://doi.org/10.33564/ijeast.2026.v11i07.005)
 
-- **Authors:** Xiaohan Yu, Liyan Liu, Xiangnan Chen, Tao Xu, Ziao Ma, Zhuo Tao, et al.
-- **Date:** 2026-12-03
+- **Authors:** Afroz Khan, Shrikrishna Bhosale, Shruti Bokade, Somnath Mule
+- **Date:** 2026-11-01
+- **Source:** openalex
+- **Relevance:** relevant (93/100)
+- **Reason:** Studies multi-step planning, multi-agent workflows, or hypothesis and experiment-design agents for research.
+- **Tags:** multi-agent-research, deep-research-agents
+- **Abstract summary:** Compiling technical research from uncurated web sources requires evaluating dozens of conflicting articles and extracting empirical data points. Standard Large Language Models (LLMs) and basic Retrieval Augmented Generation (RAG) tools invent statistics in long texts, lose technical context through naive vector chun...
+
+### [Wrangled, Grounded, Constrained, & Mechanistic: What it took to successfully deploy an AI scientist in compositional biology](https://doi.org/10.63765/ggra7752)
+
+- **Authors:** Maxwell Shapiro, Margarita Khariton, Joseph Lozier, Ash Eldritch, Anton Jackson-Smith, Scott Riggs
+- **Date:** 2026-10-27
+- **Source:** openalex
+- **Relevance:** relevant (93/100)
+- **Reason:** Studies AI-scientist or scientific-discovery agents.
+- **Tags:** ai-scientist, deep-research-agents
+- **Abstract summary:** This Developer Note reports the third and final deliverable of our ARIA AI Scientist program, in which the pyruvate-acetate pathway (PAP) was deliberately chosen over more complex energy modules; with fewer components, it allowed the experimental loop run at an accelerated pace to test our AI co-scientist. We report...
+
+### [¿Se acerca el fin del investigador científico humano? Debate sobre el artículo: Ahmad R, et al. A Society of AI Scientists](https://doi.org/10.5281/zenodo.24731227)
+
+- **Authors:** Diego Giménez Belmonte
+- **Date:** 2026-11-22
+- **Source:** openalex
+- **Relevance:** relevant (93/100)
+- **Reason:** Studies AI-scientist or scientific-discovery agents.
+- **Tags:** ai-scientist, deep-research-agents
+- **Abstract summary:** Los agentes de inteligencia artificial (IA) pueden automatizar buena parte del trabajo científico. ¿Qué tareas siguen requiriendo el juicio del investigador? A partir de A Society of AI Scientists y de un estudio sobre los fallos de los agentes de investigación, este artículo de opinión distingue entre la exactitud...
+
+### [SplatLab: Autonomous Scientific Discovery for 3DGS Research](https://arxiv.org/abs/2610.30468)
+
+- **Authors:** Seemandhar Jain, Manmohan Krishna Chandraker
+- **Date:** 2026-10-21
 - **Source:** openalex
 - **Relevance:** relevant (91/100)
 - **Reason:** Studies autonomous or deep research agents.
 - **Tags:** deep-research-agents
-- **Abstract summary:** Multimodal deep research agents extend internal knowledge with diverse external information sources. Their effectiveness depends on three core capabilities: visual grounding, cross-modal evidence seeking, and evidence organization and presentation. These capabilities underpin a broad spectrum of tasks, from targeted...
+- **Abstract summary:** Scientific discovery requires more than generating hypotheses: ideas must be grounded in prior work, translated into executable methods, experimentally validated, challenged by counterevidence, and communicated through reproducible findings. Despite recent advances in autonomous research agents, closing this entire...
 
-## Maybe Relevant
+### [TailHorizon: Tail-aware horizon allocation for long-horizon autonomous research agents](https://doi.org/10.5281/zenodo.24121493)
 
-### [ABRAgent: An Autonomous Battery Research Agent for Evidence-Grounded Design and Physics-Guided Evaluation](https://arxiv.org/abs/2612.05305)
-
-- **Authors:** Yingying Wu, Kaiquan Hu, Bingyu Cao, Zishan Zhao, Changyi Ma, Xuan Song
-- **Date:** 2026-12-03
+- **Authors:** Sayan Chowdhury
+- **Date:** 2026-11-01
 - **Source:** openalex
-- **Relevance:** maybe (51/100)
-- **Reason:** Review candidate: may support deep research workflows but needs human judgment.
-- **Tags:** citation-grounding
-- **Abstract summary:** Battery design depends on combining material properties, electrode and electrolyte selections, and cell-level constraints that are rarely reported under the same testing conditions. Here we introduce the Autonomous Battery Research Agent (ABRAgent), a workflow that extracts structured literature records, retrieves r...
-
-### [Copanion: Towards a Trustworthy Autonomous Research Agent](https://arxiv.org/abs/2612.04936)
-
-- **Authors:** Xiaohe Bo, Ruifeng Hu, Jianxun Lian, Haotian Li, Ji Zhu, Hao Liao, et al.
-- **Date:** 2026-12-03
-- **Source:** openalex
-- **Relevance:** maybe (45/100)
-- **Reason:** Review candidate: research-adjacent system, but the agentic research workflow evidence is limited.
+- **Relevance:** relevant (91/100)
+- **Reason:** Studies autonomous or deep research agents.
 - **Tags:** deep-research-agents
-- **Abstract summary:** Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or insufficiently validated findings. Their expanding research trajectories also ma...
+- **Abstract summary:** Given a fixed compute budget, should a language-model agent make one long attempt at a task, or several shorter independent ones? The answer differs from task to task, and systems usually fix it by hand. We describe TailHorizon, a small controller that runs m = 4 short probe attempts, computes the ratio of the large...

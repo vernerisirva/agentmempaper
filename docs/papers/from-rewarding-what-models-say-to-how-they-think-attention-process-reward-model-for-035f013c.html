@@ -59,16 +59,180 @@
             <p>Reinforcement learning (RL) has become an important component in large language models (LLMs). However, existing RL approaches focus on final outputs or textual solution trajectories, leading to coarse-grained rewards and unreliable reasoning. Such paradigms focus mainly on what the model outputs while overlooking h...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality reviewed</h2>
+      <p>The manuscript presents a scoped theoretical motivation regarding textual reward aliasing, sound architectural and training designs, thorough ablations, and consistent empirical gains across diverse baselines and benchmarks.</p>
+      <p>The authors document the sensitivity to the internal advantage coefficient beta, note that architectural search for internal reward modeling remains open, and examine mixed effects on response length depending on backbone and base algorithm.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-04T14:21:12.306059+00:00.</p>
+        <p>Coverage: 60282 of 60282 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning (RL) has become an important component in large language
+models (LLMs). However, existing RL approaches focus on final outputs or textual solution
+trajectories, leading to coarse-grained rewards and unreliable reasoning. Such paradigms
+focus mainly on what the model outputs while overlooking how the model internally
+reasons. Therefore, can we reward how a model thinks internally rather than merely what it
+says? We first reveal the problem of textual reward aliasing in existing reward modeling
+approaches. Motivated by this, we propose the Attention Process Reward Model (APRM),
+which assigns internal rewards based on hidden states and attention maps to capture high-
+quality reasoning patterns. With only approximately 46M parameters, APRM is trained
+using ranking and counterfactual objectives, and its reward guides RL optimization while
+being periodically updated to </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Problem Formulation.Given a prompt x∼ D, an autoregressive policy πθ generates a reasoning trajectory
+y∼π θ(· |x). A verifier V evaluates the final answer and provides an outcome reward rout =V(x, y)∈
+{0,1} . Meanwhile, the model produces internal representations, including hidden states H and attention
+maps A. Our objective is to improve reasoning performance by exploiting both external outcome feedback
+and internal process information. To this end, APRM, parameterized by ϕ, estimates an internal process
+rewards APRM =S ϕ(H,A), which is incorporated into policy optimization as an auxiliary learning signal.
+2
+Proposition 1 (Textual Reward Aliasing). In self-attention, representations are computed as C=A V ,
+where A is the attention matrix and V is the value matrix. When rank([V,1])&lt; T, where T is the sequence
+length. There exist distinct attention matricesA̸=A ′ such thatA V=A </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning structure is often distributed across to-
+kens and attention interactions. APRM therefore
+compresses them into latent reasoning concepts, en-
+abling structured process-level modeling while reduc-
+ing memory overhead. For each rollout sample, APRM uses the final-layer hidden states H∈R T×d and
+constructs an average attention over heads and layers from the lastKlayers:
+A= 1K
+LX
+ℓ=L−K+1
 
-        <ul></ul>
+1
+Nh
+NhX
+h=1
+A(ℓ,h)
+!
+∈R T×T ,
+whereN h denotes the number of attention heads.
+Then we construct attention-aware token representations by fusing each token representation with its attention-
+weighted context:
+Z= LayerNorm
+
+H+ MLP([H;AH)
+
+.
+3
+To obtain latent reasoning concepts, APRM first uses a learnable projection matrix Wc∈R d×M to compute
+concept-assignment logits and applies softmax over the token dimension, followed by weighted pooling to
+derive the concept representations:
+W= </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To enhance APRM&#x27;s ability to represent the model&#x27;s internal reasoning process and better capture the
+interactions between attention patterns and hidden states, we propose the Edge-Biased Graph Attention
+Network. Given the concept representations C and the sparse concept graph ˆAc, APRM applies stacked
+Edge-Biased GAT layers to model dependencies among latent reasoning concepts. For each concept edge,
+ˆAc,ij is used both as an additive bias in the attention logits and as a multiplicative gate on the transmitted
+message:
+αij = Softmaxj
+
+QiK⊤j√dh +b( ˆAc,ij)! ,m ij =α ij g( ˆAc,ij)V j.
+Here,b(·)andg(·)denote the edge bias and edge gate functions, respectively.
+After graph propagation, APRM applies mean pooling and max pooling over concept nodes. The pooled
+representations are concatenated and fed into an MLP to produce the final internal process score:
+sAPRM =S ϕ(H,A).
+Due to space </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Figure 3, during reinforcement learning, APRM provides an additional internal advantage signal.
+For each rollout group {yi}Gi=1, the base RL algorithm first computes its original token-level advantage Abasei,t .
+APRM assigns an internal score to each trajectory and incorporates its group-centered value into the policy
+advantage:
+Ai,t =A basei,t +βI active(x)
+
+Sϕ(Hi,A i)− 1G
+GX
+j=1
+Sϕ(Hj,A j)
+
+ ,
+where β controls the contribution of the model-internal signal. In this way, APRM can be seamlessly
+integrated with mainstream RL algorithms such as GRPO (Shao et al., 2024). To handle the drift of attention
+distributions during policy training, we periodically update APRM using newly generated rollouts from the
+latest policy. The detailed algorithmic process is provided in Appendix F.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets.We conduct experiments on four widely used reasoning benchmarks, including AIME2025, AMC,
+MATH500 (Lightman et al., 2024), and OlympiadBench (He et al., 2024). For training, we construct a unified
+dataset of 10K samples by randomly mixing problems from DAPO-17k (Yu et al., 2026) and MATH level 3
+5
+Qwen3-1.7b-Base Qwen3-4b-Base
+Figure 4: Stratified Pearson correlations between APRM scores and proxy quality signals within correct and
+incorrect samples on Qwen3-1.7b-Base and Qwen3-4b-Base backbones.
+to 5 (Hendrycks et al., 2021). To reduce the impact of randomness, we report both average@8 and pass@8 as
+the primary evaluation metrics.
+Baselines.We compare our method against several representative RL and PRM methods, including GRPO
+(Shao et al., 2024), GPG (Chu et al., 2025), GMPO (Zhao et al., 2025), GSPO (Zheng et al., 2025a), and FAPO
+(Ding et al., 2025). We adopt Qwen3-1.7b-Base </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and Qwen3-4b-Base (Yang et al., 2025) as the backbone
+models for all methods. For the APRM training, we set λrank = 1.0, λcf = 0.05, mrk =m cf = 0.2. We
+adopt the Verl framework to RL, and the maximum prompt length is 512 tokens. For Qwen3-1.7b-Base,
+the maximum response length is set to 4096 with β= 0.3 . For Qwen3-4b-Base, the maximum response
+length is set to 3072 with β= 0.1 . In addition, APRM is lightweight, introducing only about 46M additional
+parameters. More details about hyperparameters are shown in Appendix D.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 shows that adding APRM generally improves the corresponding RL algorithms across both model
+scales, especially on pass@8. On Qwen3-1.7b-Base, GRPO+APRM raises average pass@8 from 52.62%
+7
+Table 2: Performance comparison of different RL algorithms and APRM-enhanced variants. Best results are
+highlighted in bold.∆indicates the performance change of the method by applying the APRM.
+Method AIME2025 AMC MA TH500 Olympiad A verage
+avg@8 pass@8 avg@8 pass@8 avg@8 pass@8 avg@8 pass@8 avg@8 pass@8
+Qwen3-1.7b-Base
+Base 1.67% 10.00% 27.81% 60.00% 47.40% 75.80% 20.77% 41.99% 24.41% 46.95%
+GRPO 5.00% 20.00% 39.69% 65.00% 61.43% 78.60% 27.32% 46.88% 33.36% 52.62%
+GSPO 3.75% 13.33% 40.94% 72.50% 61.32% 78.40% 26.80% 47.03% 33.20% 52.82%
+GPG 5.83% 20.00% 39.38% 67.50% 63.10% 80.00% 29.53% 50.15% 34.46% 54.41%
+GMPO 4.58% 10.00% 41.25%75.00%62.22% 78.40% 29.66% 47.77% 34.43% 52.79%
+FAPO 3.75% </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>13.3% 37.50% 65.00% 58.65% 74.80% 24.72% 42.73% 31.16% 48.97%
+GRPO+APRM 6.25% 26.67%42.50% 67.50% 61.82% 80.00% 28.62% 49.70% 34.80% 55.97%
+∆+1.25 +6.67 +2.81 +2.50 +0.40 +1.40 +1.30 +2.82 +1.44 +3.35
+GSPO+APRM4.58% 20.00%43.13%72.50% 60.90% 78.80% 28.15% 48.07% 34.19% 54.84%
+∆+0.83 +6.67 +2.19 +0.00 -0.42 +0.40 +1.35 +1.04 +0.99 +2.03
+GPG+APRM 6.25% 26.67%40.62%75.00% 63.30% 80.40% 29.99% 50.45% 35.04% 58.13%
+∆+0.42 +6.67 +1.25 +7.50 +0.20 +0.40 +0.46 +0.30 +0.58 +3.72
+Qwen3-4b-Base
+Base 3.75% 13.33% 29.38% 77.50% 44.98% 81.40% 22.55% 51.63% 25.16% 55.97%
+GRPO 10.00% 23.33% 57.81% 85.00% 72.65% 82.60% 41.36% 55.79% 45.46% 61.68%
+GSPO 10.83% 23.33% 57.50% 77.50% 73.18% 84.40% 40.02% 57.72% 45.38% 60.74%
+GPG 12.50% 26.67% 58.13% 85.00% 73.33% 84.40%41.69%59.64% 46.41% 63.93%
+GMPO 12.50% 26.67% 59.69% 80.00% 73.70% 83.20% 41.26% 58.61% 46.79% 62.12%
+FAPO 9.17% 23.33% 55.31% 80.00% 72.08% </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>83.60% 37.80% 54.30% 43.59% 60.31%
+GRPO+APRM11.67%30.00%56.88%87.50%73.13% 84.00% 41.12% 58.75% 45.70% 65.06%
+∆+1.67 +6.67 -0.94 +2.50 +0.47 +1.40 -0.24 +2.97 +0.24 +3.38
+GPG+APRM 13.33% 30.00% 60.31% 87.50% 73.82% 85.60%40.62%60.24% 47.02% 65.84%
+∆+0.83 +3.33 +2.18 +2.50 +0.50 +1.20 -1.07 +0.60 +0.61 +1.91
+to 55.97%, while GPG+APRM achieves the best result with 58.13%. On Qwen3-4b-Base, GRPO+APRM
+improves pass@8 from 61.68% to 65.06%, and GPG+APRM obtains the best average performance with
+47.02% avg@8 and 65.84% pass@8. The larger improvement on pass@8 suggests that APRM mainly
+enhances the quality and diversity of the candidate solution set rather than only improving the top-ranked
+single output. By providing a process-level auxiliary signal, APRM encourages the policy to assign higher
+probability to trajectories with more coherent intermediate reasoning structures.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To further evaluate the generalizability of APRM, we conduct two additional experiments on Qwen3.5-2B
+instruct and code generation. The cold-start APRM achieves a pairwise ranking accuracy of 91.93%. For
+cross-task validation, we extend APRM to code generation using 3,000 problems from DeepCoder-Preview-
+Dataset. The code-domain cold-start APRM achieves a pairwise ranking accuracy of 75.56%. As shown in
+Table 5, on mathematical reasoning, DAPO+APRM improves the average Avg@8 and Pass@8 by 1.34 and
+4.78 percentage points, respectively. On code generation, it achieves gains of 1.64 and 2.96 percentage points,
+respectively. These results demonstrate that APRM generalizes across instruction-tuned models and task
+domains, supporting its potential as a general-purpose internal process reward model.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mathematical Reasoning Code Generation
+AIME2025 AMC MA TH500 Olympiad A verage LiveCodeBench v5 HumanEval A verage
+avg@8 pass@8 avg@8 pass@8 avg@8 pass@8 avg@8 pass@8 avg@8 pass@8 avg@8 pass@8 avg@8 pass@8 avg@8 pass@8
+Qwen3.5-2b
+Instruct 10.42 20.00 50.31 77.50 68.23 85.20 39.32 61.28 42.07 61.00 10.08 21.15 54.88 79.88 32.48 50.51
+GRPO 20.83 33.33 66.25 85.00 75.78 87.60 48.50 64.39 52.84 67.58 – – – – – –
+DAPO 21.67 33.3372.5090.00 79.35 88.60 52.36 66.91 56.47 69.71 14.02 23.30 61.59 83.54 37.80 53.42
+DAPO+APRM 25.00 43.3370.0095.00 80.45 89.60 55.80 70.03 57.81 74.49 16.08 26.16 62.80 86.59 39.44 56.38
+∆vs. DAPO +3.33 +10.00 -2.50 +5.00 +1.10 +1.00 +3.44 +3.12 +1.34 +4.78 +2.06 +2.87 +1.22 +3.05 +1.64 +2.96
+PPO. Following this direction, GPG (Chu et al., 2025) revisits vanilla policy gradient and directly optimizes
+the original RL objective without relying on surrogate losses; GSPO </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To investigate the respective contributions of attention-derived representations and graph modeling, we
+conduct additional architectural ablations on Qwen3.5-2B across mathematical reasoning and code generation.
+Specifically, we compare the full APRM with two variants: (1) APRM w/o GAT, which removes graph
+propagation, and (2) Hidden MLP, which uses hidden-state representations without attention-based concept
+modeling. All variants are trained under identical data and training configurations, with nearly matched
+trainable parameter counts to minimize the influence of model capacity.
+Table 7: Architectural ablation of APRM on Qwen3.5-2B. Ranking accuracy is evaluated on code generation
+and mathematical reasoning.
+Architecture Parameters Code Acc. Math Acc.
+APRM 44.251M75.56% 91.93%
+APRM w/o GAT 44.251M 75.31% 90.95%
+Hidden MLP 44.128M 71.42% 84.39%
+As shown in Table 7, attention-based </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>concept modeling provides substantial improvements over the hidden-
+state-only MLP, increasing ranking accuracy by 4.14 and 6.56 percentage points on code generation and
+mathematics, respectively. Incorporating GAT further improves accuracy by 0.25 and 0.98 percentage points,
+indicating a modest additional benefit from modeling concept-level dependencies.
+Overall, these results highlight the importance of attention-derived representations in APRM, while suggesting
+that graph-based relational modeling provides complementary benefits. Nevertheless, identifying the optimal
+architecture for internal process reward modeling remains an open direction for future research.
+19</blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -107,7 +271,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

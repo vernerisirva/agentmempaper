@@ -59,16 +59,341 @@
             <p>External memory enables LLM agents to improve from experience by distilling trajectories of past tasks into concise lessons for new tasks. However, memory can also lead to memory-induced degradation, where an agent fails on tasks it would solve without memory, often because it follows a lesson that is incorrect, or...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality reviewed</h2>
+      <p>The study addresses a concrete failure mode in agent memory systems with sound technical formulation, robust empirical evaluation across multiple distinct benchmark domains, appropriate baselines, ablation studies, and error analysis.</p>
+      <p>The authors explicitly acknowledge limitations including prompt scaling limits due to inlining all insights, reliance on LLM judges for qualitative reasoning analyses, and leaving unverified insights subject to agent interpretation errors.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-04T14:20:51.136592+00:00.</p>
+        <p>Coverage: 128626 of 128626 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks. Yet, existing
+approaches provide lessons without the trajectories
+they came from, leaving the agent no way to check
+them, even though the evidence needed to catch an
+erroneous lesson often remains in that trajectory.
+To this end, we presentWikiTrace, an evidence-
+linked memory system that keeps each lesson to-
+gether with a path back to its original trajectory
+(Figures 1b and 2), combining the strengths of
+both: a lesson concisely tells the agent what to
+do, whereas the trajectory faithfully records what
+actually happened but is too long to reread for ev-
+ery decision. Specifically, WikiTrace organizes its
+memory into three layers linked from top to bottom:
+each lesson is stored as a conciseinsight, which
+links down to acompilationthat summarizes why
+its trajectory succeeded or failed, and further down
+to theraw trajectoryitself. Then, on a new task,
+the agent starts from all </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>insights and, whenever an
+insight lacks details needed to act, conflicts with
+another, or comes from a failed trajectory, descends
+through its links with terminal tools to recover miss-
+ing details or revise the insight before acting.
+We validate WikiTrace on five agentic bench-
+marks comprising eight suites, spanning simulated
+text worlds (Shridhar et al., 2021; Wang et al., 2022;
+Dagan et al., 2025) and tool-use environments (Yao
+et al., 2025; Barres et al., 2026; Trivedi et al., 2024).
+WikiTrace achieves the best performance on every
+suite, improving over the agent without memory by
+10.7 points on average and outperforming a base-
+line given the same insights alone by 3.2 points,
+while reducing memory-induced degradation (Re-
+gression from 6.5% to 4.5%). Further analyses
+show that the agent consults the linked evidence
+more often on harder tasks, where its advantage is
+largest, and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We consider an agent that reuses a fixed corpus of
+past runs collected without memory,
+Dtrain ={(x i, ri, si)}Ni=1.
+Each run consists of a taskxi, a trajectory ri record-
+ing the agent&#x27;s actions and observations, and a bi-
+nary outcome si ∈ {0,1}indicating task success
+or failure. No gold solutions or expert explanations
+are available, so a run&#x27;s outcome does not exactly
+tell us why it succeeded or failed. Thus, an insight
+drawn from it is not always valid.
+We construct memory M from this corpus be-
+fore any test task runs, with no additional run to
+validate an individual memory item. Once con-
+structed, the memory remains fixed and read-only
+for an agent solving new tasks. Our objective is
+to improve task performance through experience
+reuse while limiting memory-induced degradation
+on tasks the agent solves without memory.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WikiTrace constructs memory M= (R, C, I, E),
+consisting of raw trajectories R, compilations C,
+insights I, and source links E. Each run is pro-
+cessed independently so that every extracted lesson
+remains connected to the experience it came from.
+Compilation and insight extractionA compiler
+reads a task xi, the agent&#x27;s trajectory ri on that
+task, and a binary signal si of its success or failure,
+producing a compilation ci and a set of insights Ii:
+(ci, Ii) = Compiler(xi, ri, si).
+The compilation summarizes the run&#x27;s key deci-
+sions and supporting observations, using separate
+templates for successful and failed runs (Ouyang
+et al., 2026; Yang et al., 2026). For successful runs,
+1A cause is often implicit, and an agent acts differently
+across runs even without memory. Many cases therefore show
+no link to any memory item (E).
+it describes decisions associated with success; for
+failed runs, </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WikiTrace lets the agent start from the insights and
+descend to their source runs when an insight may
+not hold or does not say enough to act on now.
+Initial inputThe agent first receives all insights,
+each stating what to do, when it applies, and the
+id of its source run. The message then lists the
+three past runs whose tasks are most similar to the
+4
+Table 1:Main results.Mean over three trials, ± the standard deviation across trials in small type. Avg. averages
+the eight suites. Best results are bolded and second-best results are underlined.
+ALFWorld
+ScienceWorld
+PlanCraft τ 3-bench
+Retail
+AppWorld
+Avg.
+Method Seen Unseen Seen Unseen Normal Challenge
+No Memory 94.4±2.094.3±1.983.7±0.872.3±1.956.3±1.286.8±1.9 75.4±3.472.7±2.279.5±1.6
+AWM 94.7±1.297.3±0.988.9±4.776.3±3.757.3±2.185.5±2.179.3±0.773.4±1.781.6±0.3
+ReasoningBank </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BenchmarksWe evaluate on eight suites across
+five benchmarks. Three are simulated text worlds,
+where the agent issues one text command at a
+time: ALFWorld (Shridhar et al., 2021) (household
+tasks), ScienceWorld (Wang et al., 2022) (science
+experiments) and PlanCraft (Dagan et al., 2025)
+(Minecraft crafting). Two are tool-use environ-
+ments: AppWorld (Trivedi et al., 2024) poses every-
+day tasks through application APIs, and τ 3-bench
+Retail (Yao et al., 2025; Barres et al., 2026) com-
+bines conversation with a simulated customer and
+tool calls over an order database. AppWorld in-
+cludes Test-Normal and Test-Challenge; the latter
+requires unseen applications. Appendix A.1 details
+suite construction and splits.
+Baselines No Memoryis the same agent with
+nothing added to its prompt or files.A WM(Wang
+et al., 2025) abstracts successful trajectories into
+reusable workflows.ExpeL(Zhao et al., </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2024)
+keeps a list of free-form rules and reviews the
+whole list against each successful trajectory to add,
+edit or remove rules.ReasoningBank(Ouyang
+et al., 2026) distills successful and failed trajec-
+tories into reasoning strategies and retrieves them
+by task similarity. We adapt their official imple-
+mentations to our offline protocol (Appendix A.3).
+Insights Onlygives the same insights as WikiTrace
+but mounts no source compilations or raw trajecto-
+ries and omits the prompt to descend, so the two
+differ only in access to source runs.
+ProtocolWe run three trials per suite and method.
+In each trial, every method builds its memory once
+from the same No Memory runs of the training
+tasks and is tested on the same test tasks. No
+method may make additional runs to validate its
+memory. All methods use the same agent: a Pi
+terminal agent (Earendil Works, 2025) given each
+benchmark&#x27;s ReAct </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instruction. The agent and
+memory builders use deepseek-v4-flash2 with
+high reasoning effort. We report each benchmark&#x27;s
+original metric, averaged over the three trials. See
+Appendix A.2 for implementation details.
+2The 2026-04-23 release.
+5
+Hard
+Medium
+Easy
+44
+32
+22
+Descent (%)
+0 10 20
++12.4 +16.4
++3.3 +7.1
++0.8 +2.5
+Score Lead (Δ)
+Descent Stay
+Cited Insights
+ALFWorld
+ScienceWorld
+PlanCraft
+24
+22
+33
+0 10 20
++0.6 +5.3
++0.9 +2.5
++5.5 +8.6
+Descent Stay
+Descent Stay Insights Only WikiTrace
+(a) Difficulty(b) Benchmark
+Figure 6:WikiTrace against Insights Only by de-
+scentin the text-world benchmarks. Score Lead ∆ is
+WikiTrace minus Insights Only, and circle radius gives
+the insights reported as used. Difficulty: No Memory
+solves the task in none (Hard), one or two (Medium) or
+all three (Easy) trials.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 shows that WikiTrace achieves the high-
+est performance on all eight suites, averaging 90.2
+compared with 79.5 for No Memory. It also ex-
+ceeds Insights Only by 3.2 points on average,
+demonstrating the benefit of source evidence and
+the descent prompt beyond the same insights alone.
+Notably, WikiTrace is the only memory method
+that matches or exceeds No Memory on every suite,
+suggesting that revisiting source evidence helps
+mitigate memory-induced degradation.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Aggregate performance does not distinguish im-
+provements on previously failed tasks from failures
+on previously solved tasks. We therefore report
+Gain and Regression separately.
+Gain and Regression.For task i, let Bi denote the major-
+ity No Memory outcome across three trials and Mi,t the
+outcome with memory in trial t. Gain measures success
+on tasks No Memory fails, while Regression measures
+failure on tasks No Memory solves:
+Gain = Pr
+i,t
+(Mi,t = 1|B i = 0),
+Regression = Pr
+i,t
+(Mi,t = 0|B i = 1).
+Figure 5 reports both rates averaged across suites,
+with 95% bootstrap confidence intervals over tasks
+(Appendix C.1). To account for variation across
+runs, we evaluate three additional No Memory tri-
+als against the same reference outcomes Bi. The
+dashed line shows this rerun baseline, measuring
+outcome changes without memory.
+WikiTrace achieves a Regression of 4.5%, com-
+pared with 6.5% </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for Insights Only and 9.7% for
+the rerun baseline. Its Regression is lower than
+Insights Only on seven of the eight suites, and it
+is the only method whose Regression confidence
+interval lies entirely below the rerun band. This
+reduction accompanies higher Gain: WikiTrace ex-
+ceeds the rerun baseline by 35 percentage points,
+compared with 27 for Insights Only and 7 to 14
+for existing memory methods. Because WikiTrace
+and Insights Only differ only in access to source
+runs, the higher Gain and lower Regression are at-
+tributable to that access. Relative to Insights Only,
+wrong or out-of-scope items cause half as many of
+WikiTrace&#x27;s regressions (Figure 3). Appendix C
+provides results for individual suites.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Insights Only gives the agent the same insights,
+so comparing it with WikiTrace on the same task
+and trial shows what access to source runs adds.
+We split WikiTrace&#x27;s test runs in the three text-
+world benchmarks into Descent runs, which open a
+compilation or raw trajectory, and Stay runs, which
+do not (Figure 6). WikiTrace descends more often
+on harder tasks, in 22% of runs on Easy tasks and
+44% on Hard ones. Descent runs lead Insights
+Only by 1.6 to 4.7 points more than Stay runs at
+every difficulty and on every benchmark. The gap
+between Descent and Stay grows with difficulty,
+from 1.8 points on Easy tasks to 3.7 on Medium
+and 4.1 on Hard ones. These results suggest that
+source runs help more on harder tasks. The agent
+chooses when to descend, however, so Descent and
+Stay runs differ in more than the descent.
+Stay runs also lead Insights Only, by 0.6 to 12.4
+points. In Stay runs, </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 5.1 shows when descent helps, but not why
+the agent descends or what the opened run changes.
+To find out, an LLM judge reads the agent&#x27;s rea-
+soning around each descent in the three text-world
+benchmarks and labels three things: itstrigger,
+3After each run, the agent names the insights it applied.
+6
+85
+90Score
+Craft seen
+70
+80
+Craft unseen
+92
+94
+96
+Sci
+Succ. Fail. Both
+0
+5
+10Regr. (%)
+Succ. Fail. Both
+0
+5
+10
+Succ. Fail. Both
+0
+5
+10
+Insights Only WikiTrace
+Figure 7:Score and Regression by memory subset.
+Memory is built from successful runs (Succ.), failed
+runs (Fail.) or both. Arrows mark Insights Only&#x27;s higher
+Regression with failed runs.
+what prompted the descent; itstarget, what the
+agent looked for in the opened run; and itseffect,
+what the run contributed to the agent&#x27;s next ac-
+tions (Figures 8 and 9). The judge, gpt-5.6-sol
+at medium reasoning effort, agrees with a </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To examine whether WikiTrace&#x27;s advantage comes
+from greater memory construction cost, we in-
+crease existing methods&#x27; construction budgets by
+running their builders over the same training tra-
+jectories nine times for AWM and three times for
+ExpeL and ReasoningBank. Figure 10 shows that
+WikiTrace retains the highest average performance
+7
+Craft
+Sci Avg.
+Method Seen Unseen
+NM 68.7±3.355.3±2.189.6±1.571.2±0.3
+AWM 66.0±2.847.0±2.991.7±1.068.2±0.5
+ReasoningBank 74.7±4.253.3±5.290.9±1.973.0±2.3
+ExpeL 79.0±12.867.0±14.188.6±1.478.2±8.5
+Insights Only 92.3±2.187.7±3.392.6±0.890.9±1.6
+WT 95.7±1.7 89.0±1.6 93.3±0.8 92.7±0.4
+Table 2:Results with GLM-5.3-flash. Mean over
+three trials. NM is No Memory and WT is WikiTrace.
+even with these larger baseline budgets. At test
+time, WikiTrace costs 1.17 times as much per task
+as Insights Only, averaged across suites, while im-
+proving average performance by </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WikiTrace also achieves the highest performance
+on all three evaluated suites with GLM-5.3-flash
+(Table 2). We evaluate all methods on PlanCraft
+and ScienceWorld at medium reasoning effort, us-
+ing training executions generated by the same
+model to construct memory. WikiTrace averages
+92.7, exceeding Insights Only by 1.8 percentage
+points and No Memory by 21.5. Each existing
+memory method falls below No Memory on at least
+one suite. This pattern mirrors the DeepSeek re-
+sults, supporting the benefit of source-linked mem-
+ory across the two models.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory is built from binary trajectory outcomes,
+so a compilation&#x27;s diagnosis of a failure, and any
+insight drawn from it, may be wrong. A source link
+lets the agent check an insight against its run but
+does not verify the insight. WikiTrace places every
+insight in the first message so that the agent never
+misses one, and the prompt therefore grows with
+the memory. A memory too large to place in full
+would need the agent to find the insights it needs, a
+retrieval problem this work leaves open. The causes
+of degradation (Section 3.2) and the descent labels
+(Section 5.2) come from an LLM judge that reads
+the agent&#x27;s reasoning, so they describe what that
+reasoning states, not what produced the outcome.
+8
+Taskcraftacacia_slab
+Solution
+66
+Agent&#x27;s Common Mistake
+Auto-craft: After one item is
+placed, the output shows a
+product.
+22
+Agents think this preview is an
+already crafted item and try </blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -107,7 +432,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

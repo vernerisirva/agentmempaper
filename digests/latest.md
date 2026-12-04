@@ -6,13 +6,13 @@ Latest daily digest: [2026-12-04](2026-12-04.md).
 
 ## Run Summary
 
-- **Run ID:** 206
-- **Candidates fetched:** 990
-- **New unique papers:** 894
-- **Relevant:** 89
+- **Run ID:** 208
+- **Candidates fetched:** 986
+- **New unique papers:** 892
+- **Relevant:** 88
 - **Maybe relevant:** 164
-- **Irrelevant:** 737
-- **Source summary:** arxiv: 577, openalex: 400, semantic_scholar: 13
+- **Irrelevant:** 734
+- **Source summary:** arxiv: 577, openalex: 400, semantic_scholar: 9
 
 ## Source Warnings
 
@@ -24,8 +24,8 @@ Latest daily digest: [2026-12-04](2026-12-04.md).
 - openalex: incomplete discovery window for 'memory distillation language model'; single-page record limit reached.
 - openalex: incomplete discovery window for 'parametric memory language model'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'agent memory'; single-page record limit reached.
-- semantic_scholar: incomplete discovery window for 'procedural memory language model'; single-page record limit reached.
-- semantic_scholar: incomplete discovery window for 'memory distillation'; single-page record limit reached.
+- semantic_scholar failed for 'procedural memory language model': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- semantic_scholar failed for 'memory distillation': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
 - semantic_scholar: incomplete discovery window for 'parametric memory LLM'; single-page record limit reached.
 
 No new relevant or maybe-relevant papers found.

@@ -59,16 +59,252 @@
             <p>As environments and task demands change, previously useful experience may become less effective, requiring embodied agents to continually evolve their stored experience. Experiences are inherently interdependent: revising one can alter when and how others apply, calling for experiences and their relations to evolve...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality reviewed</h2>
+      <p>EmbodiEvo addresses a clear gap in embodied continual learning by treating experience updates and their relational interdependencies jointly. The experimental design is solid, standard baselines are tested under matched computational backbones, and claims remain closely aligned with the reported simulation data.</p>
+      <p>The authors explicitly discuss constraints regarding evaluation purely in simulated environments rather than real-world robots, the lack of low-level VLA control integration, and the finite 200-episode interaction horizon.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-04T14:21:58.997809+00:00.</p>
+        <p>Coverage: 84232 of 84232 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As environments and task demands change, previously
+useful experience may become less effective, requiring em-
+bodied agents to continually evolve their stored experience.
+Experiences are inherently interdependent: revising one
+can alter when and how others apply, calling for experi-
+ences and their relations to evolve together . We present
+EmbodiEvo, a self-improvement framework that uses exe-
+cution feedback to drive continual experience evolution. At
+its core is a Compositional Experience Graph that explicitly
+represents experiences and their relations. State-Grounded
+Experience Composition retrieves paths connecting cur-
+rent and target states, composing experiences from differ-
+ent tasks to guide execution in new tasks. Joint Experience
+Evolution uses execution trajectories and usage feedback
+to jointly plan updates to experiences and their relations
+while accounting for their </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>follows:
+• We proposeEmbodiEvo, a self-improving framework
+that closes the loop between experience-guided task ex-
+ecution and feedback-driven experience evolution. Its
+Compositional Experience Graph(CEG) is a directed
+state-transition graph that explicitly represents experi-
+ences and their relations for joint evolution.
+• We develop two complementary mechanisms for us-
+ing and evolving the CEG:State-Grounded Experience
+Compositioncomposes task-relevant experiences through
+shared states to guide execution, andJoint Experience
+Evolutionevolves experiences and their relations by
+jointly planning node and edge edits from execution feed-
+back while accounting for their dependencies.
+• Extensive experiments demonstrate that EmbodiEvo im-
+proves held-out task success through continual experi-
+ence evolution. It achieves success rates of 75.7%, 79.0%,
+and 51.0% on EB-Habitat, EB-ALFRED, and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Embodied-
+CLBench benchmarks, respectively, outperforming the
+strongest baselines by 9.0%, 5.7%, and 10.0%.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our framework,EmbodiEvo, follows an online self-
+improvement cycle that alternates betweenexperience-
+guided task executionandfeedback-driven experience evo-
+lutionover successive task batches, as shown in Fig. 2 and
+summarized in Algorithm 1. In batchk, the agent executes
+tasks with the current CEGG k held fixed. At each planning
+step,State-Grounded Experience Compositionretrieves and
+composes relevant experiences fromG k based on the task
+instruction and the current and target states, as detailed in
+Sec. 3.2.1. The experiences guide the agent&#x27;s subsequent
+interaction with the environment, during which execution
+trajectories and experience-use records are collected.
+After the batch, candidate state-transition experiences
+are extracted from the collected trajectories, while the
+experience-use records provide execution feedback on pre-
+viously stored experiences.Joint Experience </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>serve as
+interfaces for experience composition, connecting the out-
+come state of one experience to the entry state of another.
+We define an experience composition as adirected path
+C= (e i1 , . . . , eiL )consisting ofL≥1experience edges in
+the CEG. ForL≥2, consecutive edges satisfy
+dst(eiℓ ) = src(eiℓ+1 ), ℓ= 1, . . . , L−1, (6)
+wheresrcanddstdenote the source and target state nodes
+of an experience edge, respectively. WhenL= 1, the com-
+position consists of a single experience. This path-based
+representation allows the same stored experience to partici-
+pate in different compositions for different tasks.
+To retrieve state-grounded compositions, GRAPHRE-
+TRIEVEfirst matches the current states cur and target state
+star to candidate entry and outcome nodes in the CEG. Can-
+didate entry nodes are grounded in the current observations
+and interaction history, whereas candidate outcome </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evolve the CEG through additions, revisions, and re-
+movals of state nodes and experience edges. To distinguish
+changes to experiences from changes to their relations, we
+formulate them as edge and node edits, respectively, and
+jointly plan both according to their dependencies. From tra-
+jectories collected during experience-guided execution, we
+extract candidate experiencesX. From the corresponding
+experience-use records, we aggregate feedbackFon the
+applicability, strategy adoption, and realized outcomes of
+stored experiences. Together,XandFguide the joint plan-
+ning of the edge and node edits
+Node Edits.Node edits∆Vadd states needed to repre-
+sent new experiences or refine existing transitions, merge
+states with equivalent execution-relevant conditions, and re-
+vise incomplete or inaccurate state descriptions. When a re-
+finement applies to only a subset of the experiences </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>experi-
+ence from basic household tasks to solve unseen advanced
+tasks that require combining previously learned skills. It
+contains 168 basic tasks across six categories and 100 ad-
+vanced tasks, each combining atomic actions from two to
+four basic-task categories. We report held-out task success
+rate (SR, %) using each benchmark&#x27;s success criterion.
+Evaluation Protocol.We use Qwen3.8-27B [32] as the
+backbone model for the base agent across all benchmarks.
+All methods share the same task splits and interaction or-
+der. Each run starts without cross-episode experience and
+completes a single pass through the interaction tasks. Expe-
+rience updates occur only at batch boundaries, using trajec-
+tories and feedback exclusively from the interaction stream.
+Accumulated experience remains fixed throughout held-out
+evaluation. For each EmbodiedBench environment, we hold
+out each of three </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>averaged across the three held-out
+folds, covering 300 episodes in each environment. Avg. denotes the overall success rate across the six categories.
+Method EB-Habitat EB-ALFRED
+Avg. Base Com. Comp. Vis. Spa. Long Avg. Base Com. Comp. Vis. Spa. Long
+NoExp 60.7 96 46 68 58 44 52 68.7 78 70 78 58 52 76
+Mem0 [5] 65.3 98 56 78 64 40 56 71.7 78 74 80 58 62 78
+G-Memory [55] 60.0 94 508060 34 42 67.3 78 80 68 44 58 76
+LangMem [17] 65.3 96 52 72 66 46 60 73.3 82 82 80 56 68 72
+ReasoningBank [28] 63.7 96 60 74 58 38 56 69.3 80 82 70 52 58 74
+ReMe [4] 66.7 96 62 70 68 54 50 70.7 74 76 78 527272
+Graph-of-Skills [19] 62.3 92 46 70 74 46 46 71.7 82 72 80 62 60 74
+EmbodiSkill [15] 65.7 96 38 78 62 56 64 71.7 80 78 78 56 64 74
+SHAPER [42] 62.310046 66 68 36 58 70.7 74 82 78 56 64 70
+EmbodiEvo (Ours) 75.798 66 80 80 60 70 79.0 84 86 84 66 72 82
+Table 2. Held-out task results on EmbodiedCLBench after </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>168
+basic tasks, using an 18-action budget for all methods. Overall
+SR (%) is computed over all 100 advanced tasks. The remaining
+columns report successful/total tasks, grouped by the number of
+distinct basic-task categories they combine.
+Method Overall Basic-Task Categories
+2 3 4
+NoExp 28.0 8/34 12/34 8/32
+Mem0 [5] 38.0 12/34 11/34 15/32
+G-Memory [55] 35.0 10/34 12/34 13/32
+LangMem [17] 38.0 11/34 14/34 13/32
+ReasoningBank [28] 27.0 8/34 10/34 9/32
+ReMe [4] 35.0 11/34 12/34 12/32
+Graph-of-Skills [19] 41.0 12/34 14/34 15/32
+EmbodiSkill [15] 34.0 11/34 11/34 12/32
+SHAPER [42] 28.0 6/34 9/34 13/32
+EmbodiEvo (Ours) 51.0 14/34 18/34 19/32</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state-grounded composition in combining ex-
+Table 3. Ablations on EB-Habitat using Qwen3.8-27B. Results are
+averaged across the three held-out folds. Avg. denotes the overall
+success rate (%) over all 300 held-out episodes.
+Ablation Avg. EB-Habitat
+Base Com. Comp. Vis. Spa. Long
+NoExp 60.7 96 46 68 58 44 52
+Experience Retrieval
+Edge Retrieval 72.09864 72 766260
+Path Retrieval (Ours) 75.7 98 66 80 806070
+Experience Evolution
+Append Only 68.3 94 60 68 70 58 60
+Node Edits Only 69.7 94 60 70 76 56 62
+Edge Edits Only 71.0 96 64 72 76 56 62
+Independent Edits 72.798 6676 74 58 64
+w/o Usage Feedback 71.3 96 56 78 766062
+Joint Edits (Ours) 75.7 98 66 80 80 60 70
+periences along task-relevant graph paths according to the
+current execution state to guide multi-stage execution.
+Fig. 3 illustrates how experience guides recovery and
+task completion. In Fig. 3.A, NoExp repeats failed pickup
+attempts </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>independently. Independent Edits achieves 72.7%
+SR, outperforming Append Only (68.3%), Node Edits Only
+(69.7%), and Edge Edits Only (71.0%). These results high-
+light the complementary benefits of refining shared state ab-
+stractions and the experience transitions defined over them,
+beyond simply accumulating new experience.
+Evolution Mechanisms.We further examine how revisions
+are coordinated and what feedback informs them. Unlike
+Independent Edits, Joint Edits coordinates node and edge
+revisions according to their dependencies. The w/o Us-
+age Feedback variant retains trajectories and joint editing
+but removes experience-use records of applicability, adop-
+tion, and execution outcomes. Joint Edits improves over-
+all SR from 72.7% to 75.7%, while removing usage feed-
+back reduces it to 71.3%, with the largest drops on Com-
+mon and Long-Horizon tasks (10% and 8%, respectively).
+These </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>results support accounting for dependencies between
+shared states and their associated transitions during evolu-
+tion, while highlighting the value of experience-specific us-
+age feedback in guiding targeted graph revisions.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EmbodiedBench.For each environment, we partition the
+300 episodes into three category-balanced folds of 100
+episodes, with 16–17 episodes from each capability sub-
+set per fold. Episodes sharing a normalized instruction
+or an underlying task instance are assigned to the same
+fold. Underlying task instances are identified by original
+trajectory identifiers in EB-ALFRED and by the pair of
+scene ID and original episode ID in EB-Habitat. For EB-
+Habitat, episodes with identical initial states and goals are
+also grouped together. Each fold is held out in turn, while
+the remaining 200 episodes are used for experience accu-
+mulation. Each run starts without experience accumulated
+from prior task interactions.
+EmbodiedCLBench.We retain the benchmark&#x27;s Ba-
+sic/Advanced task division, using the full set of 168 Ba-
+sic tasks for experience accumulation and the 100 Ad-
+vanced tasks for held-out </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at every
+checkpoint after initialization. Most gains occur within the first 100 interactions, with success rates remaining above 75% thereafter. The
+curves correspond to Tab. 5 and come from an additional experiment conducted separately from the runs reported in Tab. 1.
+Table 4. Fold-Wise Results under the Grouped Three-Fold Evaluation Protocol. We report the number of successful episodes on Embod-
+iedBench. Each fold contains 100 evaluation episodes, and Overall denotes the total number of successful episodes across the three folds.
+EB-Habitat EB-ALFRED
+MethodFold 1 Fold 2 Fold 3OverallFold 1 Fold 2 Fold 3Overall
+Eval. episodes100 100 100 300 100 100 100 300
+NoExp 63 62 57 182 65 75 66 206
+Mem0 66 70 60 196 67 84 64 215
+G-Memory 63 58 59 180 67 70 65 202
+LangMem 64 69 63 196 65 81 74 220
+ReasoningBank 66 68 57 191 69 72 67 208
+ReMe 73 69 58 200 66 74 72 212
+Graph-of-Skills 65 62 60 187 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To assess the robustness of EmbodiEvo across random
+seeds, we repeat the full EB-Habitat evaluation with three
+seeds (101, 102, and 103), using the same 300 held-out
+episodes in each run. As shown in Tab. 8, EmbodiEvo con-
+sistently outperforms NoExp across all three runs, improv-
+ing the mean success rate from 60.22% to 76.11%, a gain
+of 15.89%. Moreover, EmbodiEvo exhibits a lower stan-
+dard deviation across seeds (1.35 vs. 1.71), indicating more
+consistent performance across independent runs.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Simulation-Based Evaluation and Real-World Deploy-
+ment.Our experiments primarily evaluate task-level em-
+bodied execution in simulated environments, including EB-
+Habitat and EB-ALFRED. Although these benchmarks
+cover diverse tasks and require the composition of expe-
+riences at different levels of granularity, they do not fully
+capture the uncertainties and execution constraints of phys-
+ical robotic systems. In particular, our current evaluation
+does not examine experience composition within vision-
+language-action (VLA) policies for low-level robot con-
+trol. Future work could extend EmbodiEvo to VLA-based
+benchmarks with finer-grained control interfaces and in-
+vestigate how experience evolution can support real-world
+robotic interaction.
+Diversity and Transferability of Experience.Our experi-
+ence graphs are constructed and evolved separately within
+each benchmark environment, </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>using interactions collected
+under the corresponding task and execution settings. Our
+experiments therefore focus on continual cross-task expe-
+rience transfer within individual environments, rather than
+transferring a unified experience graph across different en-
+vironments, agents, or action interfaces. While this set-
+ting allows us to examine experience evolution under con-
+trolled conditions, it leaves open how well the learned expe-
+riences and their structural relations generalize across het-
+erogeneous sources of interaction. Future work could inves-
+tigate constructing and evolving shared experience graphs
+from trajectories collected by different agents, policies, and
+environments, enabling broader experience transfer across
+embodied systems.
+Scale and Horizon of Continual Evolution.Our cur-
+rent experiments examine experience evolution over a finite
+number of interaction </blockquote></details></li></ul>
       </details>
       <p>Quality screening does not prove scientific correctness.</p>
     </section>
@@ -107,7 +343,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -123,7 +359,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:27</li><li>Last seen by Paper Scout: 2026-12-04 14:03:58</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:27</li><li>Last seen by Paper Scout: 2026-12-04 14:16:39</li></ul>
             <ul><li>arXiv: 2612.03276</li><li>arXiv IDs: 2612.03276</li><li>Hugging Face Daily Papers IDs: 2612.03276</li></ul>
           </section>
           <section class="detail-panel">

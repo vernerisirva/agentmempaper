@@ -611,6 +611,7 @@ class PaperStore:
             )
             _ensure_column(db, "papers", "research_topics", "TEXT")
             _ensure_column(db, "papers", "research_score", "INTEGER")
+            _ensure_column(db, "papers", "broad_ai", "INTEGER NOT NULL DEFAULT 0")
             _ensure_column(db, "papers", "publication_year", "TEXT")
             _ensure_column(db, "papers", "publication_date_precision", "TEXT")
             _ensure_column(db, "papers", "publication_date_source", "TEXT")

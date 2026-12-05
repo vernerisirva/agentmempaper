@@ -31,18 +31,19 @@ from typing import Any
 from paper_scout.promotion_protocol import MODEL_PROVIDERS, PROVIDERS
 
 PREFLIGHT_VERSION = "credential-preflight-v1"
-BUDGET_VERSION = "operational-budget-v3"
+BUDGET_VERSION = "operational-budget-v4"
 
 #: One shared pool. The optional CLI track limit can only tighten this bound.
-MAX_PAPERS_PER_RUN = 6
+MAX_PAPERS_PER_DAY = 50
+MAX_PAPERS_PER_RUN = MAX_PAPERS_PER_DAY
 MAX_PAPERS_PER_TRACK = MAX_PAPERS_PER_RUN
 
 #: Acquisition attempts are bounded per track. Both queues can borrow idle capacity. Technical failures retain the
 #: existing cooldown and retry limit, so an unavailable paper cannot block the queue.
-MAX_ACQUISITION_WALK = 12
+MAX_ACQUISITION_WALK = 2 * MAX_PAPERS_PER_DAY
 
 #: Per-run ceiling on *known* OpenRouter spend, in USD. A maximum, not a target.
-DEFAULT_OPENROUTER_RUN_CEILING_USD = 0.30
+DEFAULT_OPENROUTER_RUN_CEILING_USD = 1.00
 OPENROUTER_CEILING_ENV = "PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD"
 
 #: Expected OpenRouter cost of one paper's adjudication, reserved *before* the calls are
@@ -50,7 +51,7 @@ OPENROUTER_CEILING_ENV = "PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD"
 #: rounded up and allows for the bounded adjudicator retry.
 #:
 #: Operational runs recheck this headroom before each OpenRouter dispatch,
-#: including retries, and require a matching provider-enforced spending cap.
+#: including retries, against the submitted provider price limits.
 #: OpenRouter may finish an in-flight request whose actual price exceeds the
 #: projection. The private daily reservation prevents reruns from resetting it.
 #:
@@ -131,7 +132,7 @@ def credential_preflight(primary_model: str | None = None,
 #: Reasons from RunBudget.may_assess that end the whole run rather than one track.
 #: Defined beside may_assess so a caller classifying a refusal cannot drift from the
 #: strings it actually returns; the walk imports this rather than repeating the literals.
-RUN_LEVEL_STOP_REASONS = frozenset({"run_paper_limit_reached", "daily_reservation_expired", "openrouter_ceiling_reached",
+RUN_LEVEL_STOP_REASONS = frozenset({"daily_paper_limit_reached", "provider_rate_limited", "scientific_provider_unavailable", "run_paper_limit_reached", "daily_reservation_expired", "openrouter_ceiling_reached",
                                     "openrouter_projection_exceeds_ceiling", "unknown_model_cost"})
 #: Reasons that end only the track they were raised for.
 TRACK_LEVEL_STOP_REASONS = frozenset({"track_paper_limit_reached"})
@@ -160,6 +161,7 @@ class RunBudget:
     assessed_per_track: dict[str, int] = field(default_factory=dict)
     openrouter_spend_usd: float = 0.0
     prior_daily_spend_usd: float = 0.0
+    prior_daily_attempts: int = 0
     reservation_day: date | None = None
     gemini_input_tokens: int = 0
     gemini_output_tokens: int = 0
@@ -215,6 +217,8 @@ class RunBudget:
         """
         if self.stopped_reason:
             return False, self.stopped_reason
+        if self.prior_daily_attempts + self.total_assessed >= MAX_PAPERS_PER_DAY:
+            return False, "daily_paper_limit_reached"
         if self.total_assessed >= self.max_per_run:
             return False, "run_paper_limit_reached"
         if self.assessed_per_track.get(track, 0) >= self.max_per_track:
@@ -231,6 +235,11 @@ class RunBudget:
         prompt_bound = len(json.dumps(payload, ensure_ascii=True).encode("ascii")) + 4096
         return (prompt_bound * prices["prompt"] + payload["max_tokens"] * prices["completion"]) / 1_000_000
 
+    def check_dispatch_day(self):
+        if self.reservation_day is not None and datetime.now(UTC).date() != self.reservation_day:
+            self._stop("daily_reservation_expired")
+            raise CostCeilingExceeded(self.stopped_reason)
+
     def check_openrouter_request(self, calls, payload):
         """Recheck the remaining allowance before dispatch, including a retry."""
         within_paper = 0.0
@@ -241,9 +250,8 @@ class RunBudget:
                     self.stop_for_unknown_cost()
                     raise CostCeilingExceeded(self.stopped_reason)
                 within_paper += cost
-        if self.reservation_day is not None and datetime.now(UTC).date() != self.reservation_day:
-            self._stop("daily_reservation_expired")
-        elif round(self.remaining_usd - within_paper - ESTIMATED_OPENROUTER_USD_PER_PAPER, 12) < 0:
+        self.check_dispatch_day()
+        if round(self.remaining_usd - within_paper - ESTIMATED_OPENROUTER_USD_PER_PAPER, 12) < 0:
             self._stop("openrouter_projection_exceeds_ceiling")
         if self.stopped_reason:
             raise CostCeilingExceeded(self.stopped_reason)
@@ -302,6 +310,8 @@ class RunBudget:
             "max_papers_per_run": self.max_per_run,
             "papers_assessed_per_track": dict(sorted(self.assessed_per_track.items())),
             "papers_assessed_total": self.total_assessed,
+            "prior_daily_attempts": self.prior_daily_attempts,
+            "daily_attempt_limit": MAX_PAPERS_PER_DAY,
             "openrouter_ceiling_usd": round(self.openrouter_ceiling_usd, 8),
             "openrouter_spend_usd": round(self.openrouter_spend_usd, 8),
             "reservation_day_utc": self.reservation_day.isoformat() if self.reservation_day else None,

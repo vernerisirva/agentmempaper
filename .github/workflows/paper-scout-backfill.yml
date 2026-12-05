@@ -17,6 +17,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: paper-scout-refs/heads/main
@@ -25,10 +27,16 @@ concurrency:
 
 jobs:
   backfill:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -142,3 +150,12 @@ jobs:
           PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
           PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
         run: python .github/scripts/paper_scout_state.py persist --report "${RUNNER_TEMP}/state-persist.json"
+
+      - name: Upload public recovery site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Publish recovery discoveries
+        id: deployment
+        uses: actions/deploy-pages@v4

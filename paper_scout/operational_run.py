@@ -31,11 +31,12 @@ from contextlib import closing
 from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, timedelta
 import json
+import os
 from itertools import islice
 from pathlib import Path
 import sqlite3
 
-from paper_scout.batch_population import identities, paper_identities, ranked_candidates
+from paper_scout.batch_population import identities, paper_identities, ranked_candidates, _row_identities
 from paper_scout.config import ScoutConfig
 from paper_scout.research import SemanticScreen
 from paper_scout.site import _paper_to_candidate
@@ -52,7 +53,7 @@ OPERATIONAL_RUN_VERSION = "operational-run-v3"
 SELECTION_POLICY_VERSION = "research-scope-backlog-and-trending-v5"
 BACKLOG_AFTER_DAYS = 7
 ELIGIBLE_RELEVANCE = "relevant"
-PRIORITY_TOPICS = {"Agentic AI", "Agentic memory", "Self-improving AI", "Reinforcement learning"}
+PRIORITY_TOPICS = {"Agentic AI", "Agentic memory", "Self-improving AI", "Reinforcement learning", "LLM training and reasoning"}
 
 
 class ResearchScreenUnavailable(RuntimeError):
@@ -97,6 +98,16 @@ def _stored_assessments(path: Path) -> dict[str, list[dict]]:
                 payload = json.loads(row["payload_json"])
             except (TypeError, ValueError):
                 payload = {}
+            from paper_scout.promotion_protocol import DUAL_PROMOTION_GATE_VERSIONS
+            from paper_scout.quality_models import QualityAssessment
+            if (payload.get("quality_gate_version") in DUAL_PROMOTION_GATE_VERSIONS
+                    and (payload.get("execution") or {}).get("outcome") == "success"):
+                try:
+                    valid = QualityAssessment.from_dict(payload)
+                    if valid.canonical_id != row["canonical_id"]:
+                        raise ValueError("receipt owner differs")
+                except (ValueError, KeyError, TypeError):
+                    payload = {"assessed_at": payload.get("assessed_at"), "execution": {"outcome": "integrity_failure"}}
             grouped.setdefault(str(row["canonical_id"]), []).append(payload)
     return grouped
 
@@ -148,6 +159,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                                   assessment_sources: dict[str, Path] | None = None,
                                   walk_limit: int = MAX_ACQUISITION_WALK,
                                   reviewed_ids: frozenset[str] | None = None,
+                                  publication: dict | None = None,
                                   screen_automatic: bool = False
                                   ) -> tuple[list[OperationalCandidate], dict[str, TrackSelection]]:
     """Nominate, in rank order, the candidates each track may try this run.
@@ -170,6 +182,8 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
 
     sources = assessment_sources or {track: Path(config.sqlite_path)
                                      for track, config in configs.items()}
+    from paper_scout.daily_budget import assessment_claims
+    blocked, claimed = assessment_claims(sources["agent_memory"], os.getenv("PAPER_SCOUT_DAILY_RESERVATION")) if "agent_memory" in sources else (set(), None)
     stored: dict[str, list[dict]] = {}
     for path in sources.values():
         for canonical_id, payloads in _stored_assessments(Path(path)).items():
@@ -178,17 +192,26 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     # original receipts intact, but match their identifiers to the current paper.
     # Stable row indexes prevent one receipt matching several aliases from counting as
     # several technical attempts.
+    suppressed = set().union(*(_suppressed(Path(path)) for path in sources.values()))
+    aliases_by_key = {key: set(identities(key)) for key in stored.keys() | suppressed}
+    # Resolve historical keys against the identifiers in their own bibliographic rows.
+    for path in sources.values():
+        if not Path(path).exists() or not aliases_by_key:
+            continue
+        with closing(sqlite3.connect(path)) as db:
+            db.row_factory = sqlite3.Row
+            if db.execute("SELECT 1 FROM sqlite_master WHERE name='papers'").fetchone():
+                for row in db.execute("SELECT canonical_key,title,doi,arxiv_id,openalex_id,semantic_scholar_id,url FROM papers"):
+                    if row["canonical_key"] in aliases_by_key:
+                        aliases_by_key[row["canonical_key"]].update(_row_identities(row))
     history: dict[str, dict[int, dict]] = {}
     row_index = 0
     for canonical_id, payloads in stored.items():
         for payload in payloads:
-            for alias in identities(canonical_id):
+            for alias in aliases_by_key[canonical_id]:
                 history.setdefault(alias, {})[row_index] = payload
             row_index += 1
-    suppressed: set[str] = set()
-    for path in sources.values():
-        suppressed |= _suppressed(Path(path))
-    suppressed_aliases = {alias for key in suppressed for alias in identities(key)}
+    suppressed_aliases = {alias for key in suppressed for alias in aliases_by_key[key]}
 
     selected: list[OperationalCandidate] = []
     summaries: dict[str, TrackSelection] = {}
@@ -224,14 +247,26 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
         eligible = []
         for rank, paper in enumerate(ranked, start=1):
             aliases = paper_identities(paper)
+            key = (track, paper.canonical_id)
             if suppressed_aliases.intersection(aliases):
+                if publication is not None:
+                    publication[key] = {"suppressed": True}
                 summary.suppressed += 1
                 continue
             prior = {index: payload for alias in aliases
                      for index, payload in history.get(alias, {}).items()}
             state = retry_state(paper.canonical_id, prior.values(), now=now)
+            if publication is not None:
+                publication[key] = {"retry": state.reason, "outcome": state.last_outcome}
             if state.completed:
                 summary.already_assessed += 1
+                continue
+            if blocked.intersection(aliases):
+                if publication is not None:
+                    publication[key]["retry"] = "interrupted_batch"
+                summary.retry_blocked += 1
+                continue
+            if claimed is not None and not claimed.intersection(aliases):
                 continue
             if not state.eligible:
                 summary.retry_blocked += 1
@@ -254,6 +289,8 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                     summary.scope_deferred += 1
                     continue
                 relevance, topics = match.score, tuple(match.tags)
+            if publication is not None:
+                publication[key].update(queued=True, topics=topics)
             candidate = OperationalCandidate(paper.canonical_id, track, rank, paper.title, state,
                                              identities=aliases, relevance=relevance, topics=topics)
             eligible.append((seen, candidate))
@@ -272,7 +309,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                                   if trends.get(c.canonical_id, {}).get("score", 0) > 0]
         priority_pool = [replace(c, trend=trends.get(c.canonical_id, {}).get("score", 0)) for c in priority_pool]
         priority_pool.sort(key=priority)
-        take_priority = max(limit // 2, limit - len(backlog))
+        take_priority = max(3 * limit // 4, limit - len(backlog))
         nominees = priority_pool[:take_priority]
         nominated = {c.canonical_id for c in nominees}
         oldest = [replace(c, queue="backlog") for _, c in backlog if c.canonical_id not in nominated]

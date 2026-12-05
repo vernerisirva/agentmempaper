@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from functools import partial
 import json
@@ -20,6 +21,25 @@ from paper_scout.state import PaperStore
 from paper_scout.trending import measurements, record
 
 
+def arxiv_window(source, day, first, last, days, limit):
+    query = (f"(cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.MA) AND "
+             f"submittedDate:[{day:%Y%m%d}{first} TO {day:%Y%m%d}{last}]")
+    planned = PlannedQuery("arxiv", query, query, "raw", "category_sweep")
+    return partial(source.search_planned_with_diagnostics, planned, days, limit)
+
+
+def capped_recovery(queries, end, days, limit):
+    # A descending, full-day result has already covered the newest submissions.
+    capped = sorted(q["route"] for q in queries if q["source"] == "arxiv" and q.get("capped"))
+    if not capped:
+        return
+    offset = end.toordinal() % len(capped)
+    source = ArxivFetcher()
+    for label in (capped[offset:] + capped[:offset])[:2 if days <= 7 else 8]:
+        day = datetime.fromisoformat(label).date()
+        yield "arxiv", label + " 00:00–11:59 UTC", arxiv_window(source, day, "0000", "1159", days, limit)
+
+
 def discovery_routes(end, days, config):
     daily = DailyPapers()
     for offset in range(days):
@@ -33,11 +53,7 @@ def discovery_routes(end, days, config):
     arxiv = ArxivFetcher()
     for offset in range(days):
         day = end - timedelta(days=offset)
-        query = (f"(cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.MA) AND "
-                 f"submittedDate:[{day:%Y%m%d}0000 TO {day:%Y%m%d}2359]")
-        planned = PlannedQuery("arxiv", query, query, "raw", "category_sweep")
-        yield "arxiv", day.isoformat(), partial(arxiv.search_planned_with_diagnostics,
-                                                   planned, days, config["arxiv_limit"])
+        yield "arxiv", day.isoformat(), arxiv_window(arxiv, day, "0000", "2359", days, config["arxiv_limit"])
     sources = (OpenAlexFetcher(), SemanticScholarFetcher(max_metadata_requests=0))
     for provider in sources:
         for query in config["target_queries"]:
@@ -100,8 +116,15 @@ def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, o
             entry["screened"] += 1
             existing = store.existing_key(paper)
             key = existing or canonical_key(paper)
-            if match.decision == "relevant":
-                key = store.upsert_paper(paper, match)
+            values = measurements(paper)
+            broad = bool(values) and (match.decision == "relevant" or screen.broad_ai(paper))
+            if match.decision == "relevant" or broad:
+                if match.decision == "relevant" or existing is None:
+                    classification = match if match.decision == "relevant" else replace(match, decision="maybe")
+                    key = store.upsert_paper(paper, classification)
+                if broad:
+                    with store._connect() as db:
+                        db.execute("UPDATE papers SET broad_ai=1 WHERE canonical_key=?", (key,))
                 if existing is None:
                     created.add(key)
                 if (key, provider, route) not in seen:
@@ -109,7 +132,6 @@ def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, o
                     seen.add((key, provider, route))
                 if provider == "openalex" and route != "related" and match.score >= 70:
                     related_ids.extend(paper.raw.get("related_works") or [])
-            values = measurements(paper)
             if values:
                 with store._connect() as db:
                     record(db, key, observed.isoformat(), values)
@@ -126,6 +148,9 @@ def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, o
     try:
         for source, route, fetch in (discovery_routes(end, days, config) if routes is None else routes):
             consume(source, route, fetch)
+        if routes is None:
+            for source, route, fetch in capped_recovery(queries, end, days, config["arxiv_limit"]):
+                consume(source, route, fetch)
         ids = list(dict.fromkeys(str(i).split("/")[-1] for i in related_ids
                                  if re.fullmatch(r"(?:https://openalex.org/)?W\d+", str(i))))[:5]
         if ids:

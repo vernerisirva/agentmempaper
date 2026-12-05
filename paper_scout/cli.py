@@ -536,13 +536,14 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
     if not selected and not owner:
         return finish(0)
     if not owner and not os.getenv("GITHUB_ACTIONS"):
-        owner = daily_budget.reserve_day(path, day)
+        owner = daily_budget.reserve_day(path, day, {alias for c in selected for alias in c.identities})
     if not owner:
         budget._stop("daily_reservation_unavailable")
         metrics.nominees_not_walked = len(selected)
         return finish(0)
     try:
         prior = daily_budget.start_day(path, day, owner)
+        budget.prior_daily_attempts = daily_budget.attempts_used(path, day)
         budget.prior_daily_spend_usd = prior
         budget.reservation_day = day
         if selected:
@@ -565,9 +566,9 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
             _assess_selected(selected, configs, budget, metrics, summaries)
         finally:
             active_run_budget.reset(token)
-        if not metrics.unknown_cost_calls and not metrics.unattributed_calls:
-            daily_budget.settle_day(path, day, owner, budget.prior_daily_spend_usd,
-                                    budget.openrouter_spend_usd, daily_budget.utc_day())
+        daily_budget.settle_day(path, day, owner, budget.prior_daily_spend_usd,
+                                budget.openrouter_spend_usd, daily_budget.utc_day(), budget.total_assessed,
+                                hold=bool(metrics.unknown_cost_calls or metrics.unattributed_calls))
     except Exception as exc:  # noqa: BLE001 - the metrics record must survive any failure.
         logging.getLogger(__name__).warning("Operational assessment run aborted: %s", exc)
         metrics.technical_failures += 1
@@ -581,8 +582,7 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
     Selection cannot tell whether a manuscript is retrievable without fetching it, so a
     track nominates several candidates and this walk tries them in order. A candidate
     rejected by acquisition or the coverage gate issues no request, costs nothing, and
-    does not consume a slot. Oldest backlog and high-priority recent papers alternate
-    paid turns until the shared pool fills or both acquisition queues are empty.
+    does not consume a slot. One in four paid turns goes to the oldest backlog; the remaining turns favor current discoveries until the shared pool fills or both acquisition queues are empty.
 
     Rejections are still persisted, exactly as before. That is deliberate: it is what
     parks a permanently unavailable manuscript at the retry budget instead of re-probing
@@ -590,7 +590,7 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
     """
     from paper_scout.operational_eligibility import TECHNICAL_OUTCOMES
     from paper_scout.operational_preflight import (
-        ESTIMATED_OPENROUTER_USD_PER_PAPER, RUN_LEVEL_STOP_REASONS, CostCeilingExceeded)
+        RUN_LEVEL_STOP_REASONS, CostCeilingExceeded)
 
     summaries = summaries or {}
     # Why each finished track finished. The label matters: a track that spent its slot on
@@ -628,7 +628,7 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
     while backlog or recent:
         # Only paid attempts advance the alternating turn. A free acquisition
         # failure leaves that lane its turn, and either lane can fill idle slots.
-        prefer_backlog = budget.total_assessed % 2 == 0
+        prefer_backlog = (budget.prior_daily_attempts + budget.total_assessed) % 4 == 0
         lane = (backlog or recent) if prefer_backlog else (recent or backlog)
         candidate = lane.popleft()
         if candidate.track in consumed:
@@ -673,11 +673,12 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
             return
         metrics.papers_walked += 1
         attempted_identities.update(identities)
+        stats = QualityRunStats()
         try:
             assessment = assess_and_store_candidate(
                 config.quality, store, paper, canonical_id,
                 ClassificationResult(0, decision, "Stored relevance classification."),
-                curation_path=config.curation_path)
+                curation_path=config.curation_path, stats=stats)
         except Exception as exc:  # noqa: BLE001 - retain metrics and fail closed on unknown spend.
             logging.getLogger(__name__).warning("Operational assessment failed for %s: %s",
                                                 canonical_id, exc)
@@ -685,10 +686,8 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
             metrics.technical_failures += 1
             metrics.retry_eligible_failures += 1
             # A raise can happen after requests were issued, so this is treated as a
-            # model-consuming attempt: charge the estimate rather than zero and stop
-            # further spending, since the actual price is unknown.
-            budget.record(candidate.track,
-                          openrouter_usd=ESTIMATED_OPENROUTER_USD_PER_PAPER)
+            # model-consuming attempt. Retain the entire reservation until reconciled.
+            budget.record(candidate.track)
             metrics.unknown_cost_calls += 1
             budget.stop_for_unknown_cost()
             consume_slot(candidate)
@@ -709,6 +708,10 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
             metrics.credential_skipped += 1
             consumed[candidate.track] = "scientific_path_unavailable"
             record_skip(candidate, "scientific_path_unavailable")
+            continue
+        if stats.reused_receipt:
+            metrics.skipped_before_model += 1
+            record_skip(candidate, "existing_receipt")
             continue
         outcome = (assessment.execution or {}).get("outcome")
         usage = _role_usage(assessment)

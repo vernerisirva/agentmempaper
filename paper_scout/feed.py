@@ -6,13 +6,17 @@ from contextlib import closing
 from datetime import UTC, datetime
 from html import escape
 import json
+import posixpath
 from pathlib import Path
 import re
 import sqlite3
 from string import Template
 
 from paper_scout.batch_population import identities
-from paper_scout.config import ACTIVE_TRACKS, TRACK_SITES
+from paper_scout.config import ACTIVE_TRACKS, TRACK_SITES, load_config
+from paper_scout.operational_eligibility import TECHNICAL_OUTCOMES
+from paper_scout.operational_run import select_operational_candidates, ResearchScreenUnavailable
+from paper_scout.site import _datetime_value
 from paper_scout.promotion_protocol import ASSESSMENT_VERSION, GATE_VERSION
 from paper_scout.research import settings
 from paper_scout.trending import trending_scores
@@ -69,40 +73,81 @@ def verified_promotion(quality):
             and not quality.get("manual_override"))
 
 
-def feed_entries(groups, trends):
+STATUS = {
+    "screened": "Quality screened",
+    "queued": "Queued for assessment",
+    "discovered": "Discovered",
+    "inconclusive": "Assessment inconclusive",
+    "unavailable": "Assessment unavailable",
+    "insufficient": "Scientifically insufficient",
+}
+
+
+def assessment_status(quality, states):
+    if quality.get("assessed_at") and verified_promotion(quality):
+        return "screened", ""
+    outcome = promotion_outcome(quality)
+    if (quality.get("assessed_at") and quality.get("assessor_type") in {"llm", "hybrid", "manual_override"}
+            and quality.get("assessment_scope") in {"full_text", "partial_full_text"}
+            and quality.get("full_text_assessed") is True and outcome in {"scientific", "success", None}):
+        if quality["status"] in {"insufficient", "uncertain"}:
+            return ("insufficient" if quality["status"] == "insufficient" else "inconclusive"), ""
+    if any(s.get("queued") for s in states):
+        retrying = any(s.get("retry") == "retry_eligible" for s in states)
+        return "queued", "Eligible for a technical retry" if retrying else ""
+    reasons = {s.get("retry") for s in states}
+    if "interrupted_batch" in reasons:
+        return "unavailable", "Interrupted batch awaiting receipt reconciliation"
+    if "retry_budget_exhausted" in reasons:
+        return "unavailable", "Automatic retries exhausted"
+    if "retry_cooldown" in reasons:
+        return "unavailable", "Retry deferred during cooldown"
+    if outcome in TECHNICAL_OUTCOMES or any(s.get("outcome") in TECHNICAL_OUTCOMES for s in states):
+        return "unavailable", "Technical assessment incomplete"
+    if quality.get("status") == "pass" and quality.get("assessed_at"):
+        return "unavailable", "Historical review lacks a current promotion receipt"
+    return "discovered", ""
+
+
+def feed_entries(groups, trends, publication=None, broad_keys=()):
+    publication = publication or {}
     entries = []
     for group in groups:
-        active = [(track, row) for track, row in group if track in ACTIVE_TRACKS
-                  and row["relevance_decision"] == "relevant" and row["library_admission"] in {"main", "review"}]
-        if not active or any(row["scholarly_quality"].get("suppressed") for _, row in group):
+        states = [publication.get((track, r["canonical_id"]), {}) for track, r in group]
+        if any(s.get("suppressed") for s in states) or any(r["scholarly_quality"].get("suppressed") for _, r in group):
             continue
-        assessed = [(track, row) for track, row in group if row["scholarly_quality"].get("assessed_at")]
-        completed = [(track, row) for track, row in assessed if
-                     verified_promotion(row["scholarly_quality"]) or
-                     (row["scholarly_quality"]["status"] in {"uncertain", "insufficient"}
-                      and row["scholarly_quality"].get("full_text_assessed") is True
-                      and promotion_outcome(row["scholarly_quality"]) in {"scientific", "success", None})]
-        track, chosen = max(completed or assessed or active, key=lambda pair: (
-            pair[1]["scholarly_quality"].get("assessed_at") or "", pair[1]["library_admission"] == "main",
-            pair[1]["relevance_score"]))
+        specialist = [(t, r) for t, r in group if t in ACTIVE_TRACKS and r["relevance_decision"] == "relevant"
+                      and (r["library_admission"] in {"main", "review"} or r["scholarly_quality"]["status"] == "insufficient")]
+        active = [(t, r) for t, r in group if t in ACTIVE_TRACKS]
+        trend = max((trends[r["canonical_id"]] for _, r in active if r["canonical_id"] in trends),
+                    key=lambda item: item["score"], default={})
+        trending = trend.get("score", 0) > 0 and any(
+            r["canonical_id"] in broad_keys or r.get("research_topics") or publication.get((t,r["canonical_id"]), {}).get("topics")
+            for t, r in active)
+        if not (specialist or trending):
+            continue
+        assessed = [(t,r) for t,r in group if r["scholarly_quality"].get("assessed_at")]
+        completed = [(t,r) for t,r in assessed if assessment_status(r["scholarly_quality"], [])[0]
+                     in {"screened", "inconclusive", "insufficient"}]
+        track, chosen = max(completed or assessed or specialist or active, key=lambda pair: (
+            _datetime_value(pair[1]["scholarly_quality"].get("assessed_at")) or datetime.min,
+            pair[1]["library_admission"] == "main", pair[1]["relevance_score"]))
         quality = chosen["scholarly_quality"]
-        if quality["status"] == "insufficient":
-            continue
-        passed = bool(quality.get("assessed_at")) and verified_promotion(quality)
-        status = "Quality screened" if passed else "Pending assessment"
-        if (quality["status"] == "uncertain" and quality.get("full_text_assessed") is True
-                and promotion_outcome(quality) in {"scientific", "success", None}):
-            status = "Assessment inconclusive"
-        topics = sorted({topic for source, row in active
-                         for topic in (row.get("research_topics") or [FALLBACK_TOPIC[source]])})
+        status, reason = assessment_status(quality, states)
+        topics = {tag for s in states for tag in s.get("topics", ())}
+        for source, row in specialist:
+            topics.update(row.get("research_topics") or publication.get((source, row["canonical_id"]), {}).get("topics")
+                          or [FALLBACK_TOPIC[source]])
         detail = chosen["detail_page"]
         if not re.fullmatch(r"papers/[\w.-]+\.html", detail):
             raise ValueError("unexpected public research-card path")
-        trend = next((trends[row["canonical_id"]] for _, row in active if row["canonical_id"] in trends), {})
-        entries.append(dict(title=chosen["title"], authors=chosen["authors"], topics=topics, status=status,
-            passed=passed, date=chosen.get("effective_sort_date") or chosen.get("publication_date") or "",
+        alternate_details = [(Path(TRACK_SITES[t][1]) / r["detail_page"]).as_posix() for t,r in group
+                             if re.fullmatch(r"papers/[\w.-]+\.html", r["detail_page"])]
+        entries.append(dict(alternate_details=alternate_details, title=chosen["title"], authors=chosen["authors"], topics=sorted(topics), status=STATUS[status],
+            status_key=status, reason=reason, passed=status == "screened", trending_view=trending,
+            date=chosen.get("effective_sort_date") or chosen.get("publication_date") or "",
             relevance=max(row["relevance_score"] for _, row in active),
-            quality=quality.get("overall_quality_score") if passed else None, trend=trend,
+            quality=quality.get("overall_quality_score") if status == "screened" else None, trend=trend,
             sources=sorted({s for _, row in active for s in row.get("sources", [])}),
             detail=(Path(TRACK_SITES[track][1]) / detail).as_posix()))
     return sorted(entries, key=lambda row: (row["date"], row["relevance"]), reverse=True)
@@ -115,30 +160,113 @@ def card(row):
     trend = row["trend"]
     contributions = ", ".join(f"{key.replace('_', ' ')} {value:g}" for key, value in trend.get("contributions", {}).items())
     signals = f'<details><summary>Trending {trend["score"]:g}</summary>{e(contributions)}</details>' if trend else '<span class="unobserved">Popularity unobserved</span>'
-    status_class = "screened" if row["passed"] else "pending"
+    status_class = row["status_key"]
+    retry = f'<small>{e(row["reason"])}</small>' if row["reason"] else ""
     topics = "".join(f"<span>{e(t)}</span>" for t in row["topics"])
     return f'''<article data-authors="{e(', '.join(authors))}" data-topics="{e('|'.join(row['topics']))}" data-date="{e(row['date'])}"
         data-relevance="{row['relevance']}" data-quality="{row['quality'] if row['quality'] is not None else -1}"
         data-trending="{trend.get('score', -1)}" data-status="{status_class}">
-      <div class="meta"><time>{e(row['date'] or 'Undated')}</time><span class="{status_class}">{e(row['status'])}</span></div>
+      <div class="meta"><time>{e(row['date'] or 'Undated')}</time><span class="{status_class}">{e(row['status'])}</span>{retry}</div>
       <h2><a href="{e(row['detail'])}">{e(row['title'])}</a></h2>
       <p class="authors">{e(byline)}</p><div class="topics">{topics}</div>
       <div class="sources">{e(' · '.join(row['sources']))}{signals}</div></article>'''
 
 
+def navigation(prefix):
+    links = (("Research feed", "index.html"), ("Trending AI &amp; LLM", "trending.html"),
+             ("Archive", "archive.html"), ("Assessment methods", "about.html"))
+    return (f'<a class="brand" href="{prefix}index.html">Paper Scout</a><nav aria-label="Research resources">'
+            + " ".join(f'<a href="{prefix}{url}">{label}</a>' for label, url in links) + '</nav>')
+
+
+def redirect(target):
+    url = escape(target, quote=True)
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Paper Scout</title>'
+            f'<meta http-equiv="refresh" content="0;url={url}"><link rel="canonical" href="{url}"></head>'
+            f'<body><a href="{url}">Continue to Paper Scout</a></body></html>')
+
+
+def consolidate(root, entries):
+    from urllib.parse import urlencode
+    statuses = {detail: row for row in entries for detail in row["alternate_details"]}
+    for track, (_, directory) in TRACK_SITES.items():
+        base = root / directory
+        if not base.is_dir():
+            continue
+        prefix = "" if track == "agent_memory" else "../"
+        if prefix:
+            target = ("archive.html" if track == "computer_vision" else
+                      "../index.html?" + urlencode({"category": FALLBACK_TOPIC[track]}))
+            (base / "index.html").write_text(redirect(target))
+        for name, query in (("review.html", "?status=queued"), ("latest.html", "?sort=date")):
+            if (base / name).is_file() and track != "computer_vision":
+                (base / name).write_text(redirect(prefix + "index.html" + query))
+        for path in [*base.glob("*.html"), *(base / "papers").glob("*.html")]:
+            if path.name in {"index.html", "trending.html"}:
+                continue
+            paper = path.parent.name == "papers"
+            old = path.read_text()
+            nav = navigation(("../" if paper else "") + prefix)
+            new = re.sub(r'<nav class="top-nav".*?</nav>', lambda _: '<div class="top-nav">' + nav + '</div>',
+                         old, count=1, flags=re.DOTALL)
+            row = statuses.get(path.relative_to(root).as_posix())
+            if row and paper:
+                # The underlying research card remains available, including earlier receipts.
+                caption = escape(row["status"] + (" · " + row["reason"] if row["reason"] else ""))
+                if path.relative_to(root).as_posix() != row["detail"]:
+                    href = escape(posixpath.relpath(row["detail"], path.parent.relative_to(root).as_posix()))
+                    caption += f' · <a href="{href}">Current research card and receipt</a>'
+                new = re.sub(r'(<section class="detail-panel wide quality-detail-panel">\s*<h2>).*?(</h2>)',
+                             lambda m: m[1] + escape(row["status"]) + m[2], new, count=1)
+                new = re.sub(r'<p class="eyebrow">(?:Structured paper detail|Paper Scout assessment.*?)</p>',
+                             lambda _: f'<p class="eyebrow">Paper Scout assessment · {caption}</p>', new, count=1)
+            if path == root / "archive.html" and 'id="historical-collections"' not in new:
+                links = " · ".join(f'<a href="{d}/archive.html">{escape(label)}</a>' for key,(label,d) in TRACK_SITES.items()
+                                   if key != "agent_memory" and (root / d / "archive.html").is_file())
+                new = new.replace('<section class="archive-list"', f'<p id="historical-collections">Historical collections · {links}</p><section class="archive-list"', 1)
+            if new != old:
+                path.write_text(new)
+
+
 def build_feed(root, state_path, as_of=None, *, allow_partial=False):
+    from collections import Counter
     today = as_of or datetime.now(UTC).date()
-    trends = {}
+    trends, broad, publication = {}, set(), {}
     if Path(state_path).is_file():
         with closing(sqlite3.connect(Path(state_path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
             trends = trending_scores(db, today)
-    entries = feed_entries(grouped_exports(root, allow_partial), trends)
+            if "broad_ai" in {r[1] for r in db.execute("PRAGMA table_info(papers)")}:
+                broad = {r[0] for r in db.execute("SELECT canonical_key FROM papers WHERE broad_ai=1")}
+        if not allow_partial:
+            configs = {t: load_config(track_id=t) for t in TRACK_SITES}
+            try:
+                select_operational_candidates({t:configs[t] for t in ACTIVE_TRACKS}, today.isoformat(),
+                    assessment_sources={t:c.sqlite_path for t,c in configs.items()}, publication=publication,
+                    screen_automatic=True)
+            except ResearchScreenUnavailable:
+                # Never publish a partial queue if the local encoder was unavailable.
+                publication.clear()
+                print("::warning::Automatic queue could not be verified during publication.")
+    entries = feed_entries(grouped_exports(root, allow_partial), trends, publication, broad)
     template = Template((Path(__file__).parent / "templates/feed.html").read_text())
-    archive_links = [(directory + "/archive.html", label + " archive") for label, directory in
-                     (TRACK_SITES["deep_research"], TRACK_SITES["engram"])]
-    html = template.substitute(
-        archives="".join(f'<a href="{url}">{label}</a>' for url, label in archive_links if (root / url).is_file()),
-        count=f"{len(entries):,}", options="".join(f"<option>{escape(t)}</option>" for t in settings()["topics"]),
-        cards="\n".join(card(row) for row in entries))
-    (root / "index.html").write_text(html, encoding="utf-8")
+    for file, heading, papers, order, description in (
+        ("index.html", "Research feed", entries, "date", ""),
+        ("trending.html", "Trending AI &amp; LLM", sorted((r for r in entries if r["trending_view"]),
+              key=lambda r:r["trend"]["score"], reverse=True), "trending",
+         "<p>Recent attention from Hugging Face Daily Papers and citation growth. Scientific assessment is shown separately.</p>")):
+        counts = Counter(r["status_key"] for r in papers)
+        html = template.substitute(heading=heading, description=description, navigation=navigation(""),
+            default_sort=order, count=f"{len(papers):,}",
+            options="".join(f"<option>{escape(t)}</option>" for t in settings()["topics"]),
+            statuses="".join(f'<option value="{key}">{label} ({counts[key]})</option>' for key,label in STATUS.items()),
+            cards="\n".join(card(row) for row in papers))
+        (root / file).write_text(html, encoding="utf-8")
+    if not allow_partial:
+        consolidate(root, entries)
+        summary = {"as_of_utc": today.isoformat(), "papers": len(entries),
+                   "categories": {t:sum(t in r["topics"] for r in entries) for t in settings()["topics"]},
+                   "statuses": {s:sum(r["status_key"] == s for r in entries) for s in STATUS},
+                   "trending": sum(r["trending_view"] for r in entries),
+                   "trending_outside_categories": sum(r["trending_view"] and not r["topics"] for r in entries)}
+        (root / "data/feed-summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     return len(entries)

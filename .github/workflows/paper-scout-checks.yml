@@ -20,7 +20,9 @@ jobs:
       - name: Validate pinned semantic model on topic fixtures
         env:
           PAPER_SCOUT_VALIDATE_ENCODER: "1"
-        run: python -m unittest discover -s tests -p test_research_monitor.py
+        run: |
+          python -m unittest discover -s tests -p test_research_monitor.py
+          python -m unittest discover -s tests -p test_unified_library.py
       - name: Offline tests and all-track builds
         run: |
           python -m unittest discover -s tests -p '*.py'

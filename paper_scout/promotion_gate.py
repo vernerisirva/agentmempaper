@@ -178,8 +178,10 @@ def _billing(provider, usage):
 
 def call_model(role, settings, context, payload, client, calls, run_id):
     budget = active_run_budget.get()
-    if budget is not None and settings.provider == "openrouter":
-        budget.check_openrouter_request(calls, payload)
+    if budget is not None:
+        budget.check_dispatch_day()
+        if settings.provider == "openrouter":
+            budget.check_openrouter_request(calls, payload)
     call = {'kind': role, 'model': settings.model, 'provider': settings.provider,
             'context_id': context.context_id,
             'attempt': 1 + sum(c['kind'] == role for c in calls),
@@ -194,7 +196,10 @@ def call_model(role, settings, context, payload, client, calls, run_id):
         raise ValueError('invalid response envelope')
     call['usage'] = _reported_usage(response)
     call['billing'] = _billing(settings.provider, call['usage'])
-    if response.get('error') or response.get('model') != settings.model:
+    error = response.get("error")
+    if isinstance(error, dict) and str(error.get("code", "")).isdigit():
+        raise HttpRequestError("http", settings.base_url, "provider rejected completion", status_code=int(error["code"]))
+    if error or response.get('model') != settings.model:
         raise ValueError('provider error or wrong returned model')
     choices = response.get('choices')
     if not isinstance(choices, list) or len(choices) != 1:
@@ -324,7 +329,13 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
     except CostCeilingExceeded as exc:
         receipt["budget_stop"] = str(exc)
         return pending('not_assessed', 'Daily spending allowance unavailable before the next request.')
-    except HttpRequestError:
+    except HttpRequestError as exc:
+        budget = active_run_budget.get()
+        if budget is not None:
+            if exc.status_code in {402, 429}:
+                budget._stop("provider_rate_limited")
+            elif exc.status_code in {401, 403} or exc.status_code is None or exc.status_code >= 500:
+                budget._stop("scientific_provider_unavailable")
         return pending('transport_failure', 'A scientific model call failed; technical review pending.')
     except Exception as exc:
         # No output repair, scientific negative verdict or exposure of provider response/key.

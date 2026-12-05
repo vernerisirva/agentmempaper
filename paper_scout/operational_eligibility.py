@@ -113,12 +113,15 @@ def is_completed_scientific_assessment(row: Any) -> bool:
         return False
     if payload.get("assessment_scope") not in SCIENTIFIC_SCOPES:
         return False
+    status = payload.get("quality_status")
+    if status == "not_assessed" or status not in {None, "pass", "uncertain", "insufficient"}:
+        return False
     outcome = outcome_of(payload)
     if outcome is None:
         # Pre-receipt history: the assessor type and scope are the only evidence, and
         # both already say a semantic assessor read the manuscript.
         return True
-    return outcome not in TECHNICAL_OUTCOMES
+    return outcome in SCIENTIFIC_OUTCOMES
 
 
 def is_technical_attempt(row: Any) -> bool:

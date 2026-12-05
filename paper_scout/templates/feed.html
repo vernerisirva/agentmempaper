@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research feed · Paper Scout</title>
+<title>$heading · Paper Scout</title>
 <style>
 :root{color-scheme:light;--ink:#172e2c;--muted:#48615b;--line:#cdd8cf;--paper:#fafaf6;--green:#204d40}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
 header,main{max-width:72rem;margin:auto;padding:0 clamp(1rem,4vw,3rem)}
 header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.2rem;border-bottom:1px solid var(--ink)}
-.brand{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:750;letter-spacing:-.03em}
+.brand{text-decoration:none;font-family:"Source Sans 3",system-ui,sans-serif;font-weight:750;letter-spacing:-.03em}
 a{color:inherit;text-underline-offset:.2em}nav{display:flex;gap:1rem;flex-wrap:wrap;font-size:.88rem}
 h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.027em}
 h1{font-size:clamp(2.6rem,6vw,4.7rem);margin:2rem 0 1.5rem}
@@ -23,35 +23,55 @@ h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}.authors{margin:.
 summary,button{cursor:pointer}button{margin:1rem 0 3rem}footer{margin:2rem 0;color:var(--muted)}
 .unobserved{display:none}main[data-order="trending"] .unobserved{display:inline}[hidden]{display:none!important}@media(max-width:40rem){form label{flex:1 1 42%}form label:first-child{flex-basis:100%}input,select{width:100%;min-width:0}header{flex-wrap:wrap}}
 </style></head>
-<body><header><span class="brand">Paper Scout</span><nav aria-label="Research resources"><a href="archive.html">Archive</a>$archives<a href="about.html">Assessment methods</a></nav></header>
-<main><h1>Research feed</h1>
+<body><header>$navigation</header>
+<main><h1>$heading</h1>$description
 <form aria-label="Filter papers" hidden>
 <label>Search<input type="search" id="search" placeholder="Title, author, or topic"></label>
 <label>Category<select id="category"><option value="">All categories</option>$options</select></label>
-<label>Assessment<select id="status"><option value="">All statuses</option><option value="screened">Quality screened</option><option value="pending">Awaiting or inconclusive</option></select></label>
+<label>Assessment<select id="status"><option value="">All statuses</option>$statuses</select></label>
 <label>Sort by<select id="sort"><option value="date">Newest relevant papers</option><option value="trending">Trending</option><option value="relevance">Relevance</option><option value="quality">Scientific quality</option></select></label>
 </form>
 <p id="count" aria-live="polite">$count papers</p><div id="papers">$cards</div>
 <button id="more" type="button" hidden>Show more papers</button>
-<footer>Research cards include citations, source provenance and assessment limitations.</footer></main>
+<footer>Scientific badges reflect automated manuscript assessment. Peer review and independent replication require separate evidence.</footer></main>
 <script>
 const form=document.querySelector('form'), list=document.querySelector('#papers'), more=document.querySelector('#more');
 const items=[...list.children].map(node=>({node,text:(node.textContent+" "+node.dataset.authors).toLowerCase(),data:node.dataset}));
 const get=id=>document.getElementById(id).value;
+const controls=['category','status','sort','search'];
+const defaultSort='$default_sort';
+function restore(){
+  const params=new URLSearchParams(location.search);
+  for(const id of controls){
+    const el=document.getElementById(id);
+    const value=params.get(id) || (id==='sort' ? defaultSort : '');
+    el.value=el.tagName==='SELECT' && ![...el.options].some(o=>o.value===value) ? (id==='sort'?defaultSort:'') : value;
+  }
+}
+function share(){
+  const url=new URL(location.href);
+  for(const id of controls){
+    const value=get(id);
+    if(value && !(id==='sort' && value===defaultSort)) url.searchParams.set(id,value);
+    else url.searchParams.delete(id);
+  }
+  history.replaceState(null,'',url);
+}
 let limit=40;
 function render(){
   const query=get('search').trim().toLowerCase(), category=get('category'), status=get('status'), sort=get('sort');
   const matches=items.filter(({text,data})=>(!query||text.includes(query))&&(!category||data.topics.split('|').includes(category))&&(!status||data.status===status));
   document.querySelector('main').dataset.order=sort;
   matches.sort((a,b)=>{
-    if(sort==='quality' && a.data.status!==b.data.status) return a.data.status==='screened'?-1:1;
+    if(sort==='quality' && (a.data.status==='screened')!==(b.data.status==='screened')) return a.data.status==='screened'?-1:1;
     return (sort==='date'?0:Number(b.data[sort])-Number(a.data[sort]))||b.data.date.localeCompare(a.data.date);
   });
   list.replaceChildren(...matches.slice(0,limit).map(item=>item.node));
   document.querySelector('#count').textContent=matches.length ? matches.length.toLocaleString()+' papers' : 'No matching papers';
   more.hidden=matches.length<=limit;
 }
+restore(); window.addEventListener('popstate',()=>{restore();limit=40;render()});
 form.hidden=false;form.addEventListener('submit',e=>e.preventDefault());
-form.addEventListener('input',()=>{limit=40;render()});
+form.addEventListener('input',()=>{limit=40;share();render()});
 more.addEventListener('click',()=>{limit+=40;render()});render();
 </script></body></html>

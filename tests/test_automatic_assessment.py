@@ -101,12 +101,12 @@ class AutomaticSelection(unittest.TestCase):
         self.assertEqual(set(first_tracks), {"a", "b", "c", "d"})
 
     def test_bounded_nominations_report_the_full_backlog_and_do_not_duplicate(self):
-        selected, summaries = self.select({"t": [paper(str(i), "2026-09-01") for i in range(100)]})
-        self.assertEqual(len(selected), 12)
-        self.assertEqual(len({c.canonical_id for c in selected}), 12)
-        self.assertEqual(sum(c.queue == "backlog" for c in selected), 12)
-        self.assertEqual(summaries["t"].eligible, 100)
-        self.assertEqual(summaries["t"].backlog_eligible, 100)
+        selected, summaries = self.select({"t": [paper(str(i), "2026-09-01") for i in range(125)]})
+        self.assertEqual(len(selected), 100)
+        self.assertEqual(len({c.canonical_id for c in selected}), 100)
+        self.assertEqual(sum(c.queue == "backlog" for c in selected), 100)
+        self.assertEqual(summaries["t"].eligible, 125)
+        self.assertEqual(summaries["t"].backlog_eligible, 125)
 
     def test_missing_and_future_discovery_dates_cannot_jump_the_queue(self):
         selected, _ = self.select({"t": [paper("missing", None), paper("bad", "unknown"),
@@ -158,12 +158,12 @@ class AutomaticWalk(unittest.TestCase):
     def success(self):
         return self.h.fake_assessment("success", gemini=1, openrouter=1, cost=0.03, status="pass")
 
-    def test_paid_turns_alternate_while_both_lanes_have_work(self):
+    def test_priority_turns_preserve_a_backlog_slot(self):
         nominees = [replace(self.h.nominee("t", i, str(i)), queue=q)
                     for i, q in enumerate(["backlog", "backlog", "recent", "recent"])]
         metrics, budget, seen, _ = self.h.walk(
             nominees, {str(i): self.success() for i in range(4)}, budget=RunBudget())
-        self.assertEqual(seen, ["0", "2", "1", "3"])
+        self.assertEqual(seen, ["0", "2", "3", "1"])
         self.assertEqual(budget.total_assessed, 4)
         self.assertEqual(metrics.papers_walked + metrics.nominees_not_walked, 4)
 
@@ -219,7 +219,7 @@ class AutomaticWalk(unittest.TestCase):
         nominees = [self.h.nominee(t, i, t+str(i)) for i in range(2) for t in ("a", "b", "c", "d")]
         result = self.h.fake_assessment("success", gemini=1, openrouter=1, cost=0.08)
         _, budget, seen, _ = self.h.walk(nominees, {c.canonical_id: result for c in nominees},
-                                       budget=RunBudget())
+                                       budget=RunBudget(openrouter_ceiling_usd=.30))
         self.assertEqual(len(seen), 4)
         self.assertEqual(budget.stopped_reason, "openrouter_ceiling_reached")
 

@@ -4,25 +4,33 @@ from datetime import UTC, datetime, timedelta
 import json
 import math
 import os
+from pathlib import Path
 import sqlite3
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
-from paper_scout.operational_preflight import DEFAULT_OPENROUTER_RUN_CEILING_USD, ESTIMATED_OPENROUTER_USD_PER_PAPER
+from paper_scout.operational_preflight import DEFAULT_OPENROUTER_RUN_CEILING_USD, ESTIMATED_OPENROUTER_USD_PER_PAPER, MAX_PAPERS_PER_DAY
 
 
 def utc_day():
     return datetime.now(UTC).date()
 
 
-def reserve_day(path, day):
+def reserve_day(path, day, candidates=None):
     """Claim the day's remaining allowance before any provider request is made."""
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
         db.execute("""CREATE TABLE IF NOT EXISTS operational_daily_budget (
                    day TEXT PRIMARY KEY, spent REAL NOT NULL DEFAULT 0,
-                   owner TEXT, started INTEGER NOT NULL DEFAULT 0)""")
-        db.execute("INSERT OR IGNORE INTO operational_daily_budget(day) VALUES(?)", (day.isoformat(),))
+                   owner TEXT, started INTEGER NOT NULL DEFAULT 0,
+                   attempts INTEGER NOT NULL DEFAULT 0, candidates TEXT)""")
+        columns = {row[1] for row in db.execute("PRAGMA table_info(operational_daily_budget)")}
+        if "candidates" not in columns:
+            db.execute("ALTER TABLE operational_daily_budget ADD COLUMN candidates TEXT")
+        if "attempts" not in columns:
+            # NULL means the legacy counter is unknown, so that date cannot be claimed.
+            db.execute("ALTER TABLE operational_daily_budget ADD COLUMN attempts INTEGER")
+        db.execute("INSERT OR IGNORE INTO operational_daily_budget(day,attempts) VALUES(?,0)", (day.isoformat(),))
         # An interrupted assessment might have crossed midnight. Hold its
         # remaining allowance through the following day as well.
         prior = (day - timedelta(days=1)).isoformat()
@@ -30,11 +38,30 @@ def reserve_day(path, day):
                          WHERE day >= ? AND owner IS NOT NULL""", (prior,)).fetchone():
             return None
         owner = uuid4().hex
-        claimed = db.execute("""UPDATE operational_daily_budget SET owner=?, started=0
-                                WHERE day=? AND spent <= ?""",
-                             (owner, day.isoformat(), round(DEFAULT_OPENROUTER_RUN_CEILING_USD
+        claimed = db.execute("""UPDATE operational_daily_budget SET owner=?, started=0, candidates=?
+                                WHERE day=? AND attempts < ? AND spent <= ?""",
+                             (owner, json.dumps(sorted(candidates)) if candidates is not None else None,
+                              day.isoformat(), MAX_PAPERS_PER_DAY, round(DEFAULT_OPENROUTER_RUN_CEILING_USD
                                                             - ESTIMATED_OPENROUTER_USD_PER_PAPER, 8)))
         return owner if claimed.rowcount else None
+
+
+def assessment_claims(path, owner):
+    """Retain unresolved manuscript identities after an interrupted private checkpoint."""
+    blocked = set()
+    own = None
+    if not Path(path).exists():
+        return blocked, own
+    with closing(sqlite3.connect(path)) as db:
+        if "candidates" not in {row[1] for row in db.execute("PRAGMA table_info(operational_daily_budget)")}:
+            return blocked, own
+        for claim, raw in db.execute("SELECT owner,candidates FROM operational_daily_budget WHERE owner IS NOT NULL AND candidates IS NOT NULL"):
+            aliases = set(json.loads(raw))
+            if claim == owner:
+                own = aliases
+            else:
+                blocked.update(aliases)
+    return blocked, own
 
 
 def start_day(path, day, owner):
@@ -47,18 +74,25 @@ def start_day(path, day, owner):
         return db.execute("SELECT spent FROM operational_daily_budget WHERE day=?", (day.isoformat(),)).fetchone()[0]
 
 
-def settle_day(path, day, owner, prior, spend, ended):
+def attempts_used(path, day):
+    with closing(sqlite3.connect(path)) as db:
+        return db.execute("SELECT attempts FROM operational_daily_budget WHERE day=?", (day.isoformat(),)).fetchone()[0]
+
+
+def settle_day(path, day, owner, prior, spend, ended, attempts=0, *, hold=False):
     """Release unused capacity only after all issued calls are priced."""
     with closing(sqlite3.connect(path)) as db, db:
-        result = db.execute("""UPDATE operational_daily_budget SET spent=?, owner=NULL, started=0
-                               WHERE day=? AND owner=? AND started=1""", (prior + spend, day.isoformat(), owner))
+        result = db.execute("""UPDATE operational_daily_budget SET spent=?, attempts=attempts+?, owner=?, started=?,
+                               candidates=CASE WHEN ? THEN candidates ELSE NULL END
+                               WHERE day=? AND owner=? AND started=1""", (prior + spend, attempts, owner if hold else None, int(hold), int(hold), day.isoformat(), owner))
         if not result.rowcount:
             raise ValueError("daily reservation changed before settlement")
         if ended != day:
             # The receipt is per run. Conservatively count all its calls on
             # both days when the last assessment straddles the reset.
-            db.execute("""INSERT INTO operational_daily_budget(day, spent) VALUES(?, ?)
-                          ON CONFLICT(day) DO UPDATE SET spent=spent+excluded.spent""", (ended.isoformat(), spend))
+            db.execute("""INSERT INTO operational_daily_budget(day, spent, attempts) VALUES(?, ?, ?)
+                          ON CONFLICT(day) DO UPDATE SET spent=spent+excluded.spent, attempts=attempts+excluded.attempts""",
+                       (ended.isoformat(), spend, attempts))
 
 
 def provider_daily_budget():
@@ -85,6 +119,40 @@ def provider_daily_budget():
     return usage, min((remaining for _, remaining in limits), default=None)
 
 
+def plan_workflow_batch():
+    from paper_scout.config import ACTIVE_TRACKS, TRACK_SITES, load_config
+    from paper_scout.operational_run import ResearchScreenUnavailable, select_operational_candidates
+
+    configs = {t: load_config(track_id=t) for t in TRACK_SITES}
+    day = utc_day()
+    scope = os.getenv("PAPER_SCOUT_ASSESSMENT_IDS", "automatic")
+    try:
+        selected, _ = select_operational_candidates(
+            {t:configs[t] for t in ACTIVE_TRACKS}, day.isoformat(),
+            assessment_sources={t:c.sqlite_path for t,c in configs.items()},
+            reviewed_ids=None if scope == "automatic" else frozenset(scope.split()), screen_automatic=True,
+            walk_limit=min(MAX_PAPERS_PER_DAY, max(0, int(os.getenv("MAX_ATTEMPTS", "50")))) * 2)
+    except ResearchScreenUnavailable:
+        import sys
+        print("::warning::Automatic assessment scope unavailable.", file=sys.stderr)
+        selected = []
+    return {"day": day.isoformat(), "aliases": sorted({alias for c in selected for alias in c.identities})}
+
+
 if __name__ == "__main__":
+    import argparse
     from paper_scout.config import load_config
-    print(reserve_day(load_config(track_id="agent_memory").sqlite_path, utc_day()) or "")
+    parser = argparse.ArgumentParser()
+    command = parser.add_mutually_exclusive_group(required=True)
+    command.add_argument("--plan", type=Path)
+    command.add_argument("--claim", type=Path)
+    args = parser.parse_args()
+    if args.plan:
+        args.plan.write_text(json.dumps(plan_workflow_batch()))
+    else:
+        plan = json.loads(args.claim.read_text())
+        day = utc_day()
+        owner = None
+        if plan["day"] == day.isoformat() and plan["aliases"]:
+            owner = reserve_day(load_config(track_id="agent_memory").sqlite_path, day, plan["aliases"])
+        print(owner or "")

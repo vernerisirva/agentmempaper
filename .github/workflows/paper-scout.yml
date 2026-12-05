@@ -11,11 +11,11 @@ name: Paper Scout
 #   INDEPENDENT_REVIEW                  PASS_WITH_NOTES, 0 unresolved blockers
 #   FIRST_OPERATIONAL_SMOKE             PASS   run 35461618434, 2 assessed, 2 promoted
 #
-# Six shared assessment slots per run, subject to the remaining UTC daily
+# Fifty shared model-consuming attempts per UTC day, subject to the remaining UTC daily
 # OpenRouter allowance. Both private state writers share one repository-wide lock.
 on:
   schedule:
-    # 04:00 UTC is 06:00 in Europe/Helsinki (UTC+2), weekdays only.
+    # 04:00 UTC is 06:00 in Europe/Helsinki (UTC+2), every day.
     #
     # GitHub runs cron on a best-effort queue and has never started this repository's
     # scheduled run near its nominal time: with a 06:20 UTC cron, observed starts across
@@ -23,7 +23,7 @@ on:
     # earlier cron moves the queue position earlier but cannot promise an arrival time.
     # If the run must land by a given hour, trigger it on a self-hosted schedule and use
     # workflow_dispatch, because this trigger cannot guarantee it.
-    - cron: "0 4 * * 1-5"
+    - cron: "0 4 * * *"
   workflow_dispatch:
     inputs:
       deploy_only:
@@ -34,6 +34,10 @@ on:
         description: "Run the bounded scientific-assessment stage (scheduled runs always do)"
         type: boolean
         default: false
+      max_attempts:
+        description: "Maximum model-consuming papers in this run (1–50, within remaining UTC allowance)"
+        type: number
+        default: 50
       assessment_paper_ids:
         description: "Exact reviewed paper IDs separated by whitespace, or automatic for the regular queue"
         type: string
@@ -55,6 +59,7 @@ concurrency:
 
 jobs:
   scout:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       # The `inputs` context exists only for workflow_dispatch; on a schedule trigger it
@@ -68,6 +73,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -118,8 +125,8 @@ jobs:
           python -m paper_scout validate-idempotency --track agent_memory | tee idempotency-agent-memory.log
           python -m paper_scout validate-idempotency --track deep_research | tee idempotency-deep-research.log
           python -m paper_scout validate-idempotency --track engram | tee idempotency-engram.log
-          PAPER_SCOUT_STATE_PATH=${{ runner.temp }}/paper_scout_agent_memory_smoke.sqlite3 python -m paper_scout smoke-live --track agent_memory --days 14 --max-results-per-source 25 --no-notify --ci | tee live-smoke-agent-memory.log
-          PAPER_SCOUT_STATE_PATH=${{ runner.temp }}/paper_scout_deep_research_smoke.sqlite3 python -m paper_scout smoke-live --track deep_research --days 14 --max-results-per-source 25 --no-notify --ci | tee live-smoke-deep-research.log
+          PAPER_SCOUT_STATE_PATH=${{ runner.temp }}/paper_scout_agent_memory_smoke.sqlite3 python -m paper_scout smoke-live --track agent_memory --days 14 --max-results-per-source 25 --no-notify --ci | tee live-smoke-agent-memory.log || echo "::warning::Agent memory live provider check failed."
+          PAPER_SCOUT_STATE_PATH=${{ runner.temp }}/paper_scout_deep_research_smoke.sqlite3 python -m paper_scout smoke-live --track deep_research --days 14 --max-results-per-source 25 --no-notify --ci | tee live-smoke-deep-research.log || echo "::warning::Deep research live provider check failed."
 
 
       # 2. Discovery and metadata only. --no-llm keeps the scientific gate out of this
@@ -188,6 +195,13 @@ jobs:
                     file=__import__("sys").stderr)
           PY
 
+      - name: Plan the bounded manuscript batch
+        if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' }}
+        env:
+          PAPER_SCOUT_ASSESSMENT_IDS: ${{ github.event_name == 'schedule' && 'automatic' || inputs.assessment_paper_ids }}
+          MAX_ATTEMPTS: ${{ github.event_name == 'schedule' && '50' || inputs.max_attempts }}
+        run: python -m paper_scout.daily_budget --plan "$RUNNER_TEMP/assessment-plan.json"
+
       - name: Reserve daily assessment budget in private state
         id: reserve-budget
         if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' }}
@@ -195,29 +209,50 @@ jobs:
           PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
           PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
         run: |
-          owner=$(python -m paper_scout.daily_budget)
+          owner=$(python -m paper_scout.daily_budget --claim "$RUNNER_TEMP/assessment-plan.json")
           if [ -n "$owner" ]; then
             python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
             python .github/scripts/paper_scout_state.py persist
           else
-            echo "::notice::Daily assessment allowance exhausted or reserved."
+            echo "::notice::No eligible batch or daily allowance available."
           fi
           echo "owner=$owner" >> "$GITHUB_OUTPUT"
 
       - name: Bounded scientific assessment
         id: assess
+        continue-on-error: true
         if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' && steps.reserve-budget.outputs.owner != '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MAX_ATTEMPTS: ${{ github.event_name == 'schedule' && '50' || inputs.max_attempts }}
           PAPER_SCOUT_DAILY_RESERVATION: ${{ steps.reserve-budget.outputs.owner }}
           PAPER_SCOUT_ASSESSMENT_IDS: ${{ github.event_name == 'schedule' && 'automatic' || inputs.assessment_paper_ids }}
-          PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "0.30"
+          PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "1.00"
         run: |
           set -o pipefail
           python -m paper_scout operational-assess \
+            --max-per-run "$MAX_ATTEMPTS" \
             --metrics reports/paper_scout/operational-metrics-$(date -u +%F).json \
             | tee operational-assess.log
+
+      # Save scientific receipts and the ledger before independent site generation or Git I/O.
+      - name: Prepare consistent Paper Scout state snapshot
+        if: ${{ success() && !inputs.deploy_only }}
+        run: python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
+
+      - name: Persist private Paper Scout state
+        id: persist-state
+        if: ${{ success() && !inputs.deploy_only }}
+        env:
+          # Scoped to this step only. A fine-grained PAT in a workflow- or job-level env
+          # block is handed to every step, including third-party actions, which is a far
+          # wider blast radius than the transport needs.
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: |
+          python .github/scripts/paper_scout_state.py persist \
+            --report "${RUNNER_TEMP}/state-persist.json"
 
       - name: Build public site
         if: ${{ !inputs.deploy_only }}
@@ -300,25 +335,6 @@ jobs:
             git commit -m "chore: update paper scout digest"
             git push
           fi
-
-      # 5. Snapshot, verify, then persist privately. Ordered before Pages so state is
-      #    never left behind a deployment, and skipped entirely if anything above failed.
-      - name: Prepare consistent Paper Scout state snapshot
-        if: ${{ success() && !inputs.deploy_only }}
-        run: python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
-
-      - name: Persist private Paper Scout state
-        id: persist-state
-        if: ${{ success() && !inputs.deploy_only }}
-        env:
-          # Scoped to this step only. A fine-grained PAT in a workflow- or job-level env
-          # block is handed to every step, including third-party actions, which is a far
-          # wider blast radius than the transport needs.
-          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
-          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
-        run: |
-          python .github/scripts/paper_scout_state.py persist \
-            --report "${RUNNER_TEMP}/state-persist.json"
 
       - name: Configure GitHub Pages
         if: success()

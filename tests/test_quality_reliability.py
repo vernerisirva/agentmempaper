@@ -292,13 +292,15 @@ class ProviderContractTest(unittest.TestCase):
         steps = workflow["jobs"]["scout"]["steps"]
         by_name = {s["name"]: s for s in steps}
 
+        self.assertLess(steps.index(by_name["Persist private Paper Scout state"]), steps.index(by_name["Build public site"]))
+
         # The schedule is live. What must not drift are the bounds it runs under.
-        self.assertEqual(workflow["on"]["schedule"], [{"cron": "0 4 * * 1-5"}])
+        self.assertEqual(workflow["on"]["schedule"], [{"cron": "0 4 * * *"}])
         from paper_scout.operational_preflight import (
             DEFAULT_OPENROUTER_RUN_CEILING_USD, MAX_PAPERS_PER_RUN, MAX_PAPERS_PER_TRACK)
         self.assertEqual(MAX_PAPERS_PER_TRACK, MAX_PAPERS_PER_RUN)
-        self.assertEqual(MAX_PAPERS_PER_RUN, 6)
-        self.assertEqual(DEFAULT_OPENROUTER_RUN_CEILING_USD, 0.30)
+        self.assertEqual(MAX_PAPERS_PER_RUN, 50)
+        self.assertEqual(DEFAULT_OPENROUTER_RUN_CEILING_USD, 1.00)
 
         # Discovery must not be able to enter the scientific gate: it neither receives a
         # scientific credential nor runs the assessment queue.
@@ -313,7 +315,7 @@ class ProviderContractTest(unittest.TestCase):
         # carries the per-run cost ceiling.
         assess = by_name["Bounded scientific assessment"]
         self.assertIn("env.RUN_ASSESSMENT == 'true'", assess["if"])
-        self.assertEqual(assess["env"]["PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD"], "0.30")
+        self.assertEqual(assess["env"]["PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD"], "1.00")
         preflight = by_name["Scientific credential preflight"]
         self.assertLess(steps.index(preflight), steps.index(assess))
 

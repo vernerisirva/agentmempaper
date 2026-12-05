@@ -32,7 +32,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         self.assertEqual(daily_budget.start_day(self.path, self.day, owner), 0)
         with self.assertRaises(ValueError):
             daily_budget.start_day(self.path, self.day, owner)
-        daily_budget.settle_day(self.path, self.day, owner, 0, .23, self.day)
+        daily_budget.settle_day(self.path, self.day, owner, 0, .93, self.day)
         next_owner = daily_budget.reserve_day(self.path, self.day)
         prior = daily_budget.start_day(self.path, self.day, next_owner)
         budget = RunBudget(prior_daily_spend_usd=prior)
@@ -57,6 +57,38 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         self.assertIsNone(daily_budget.reserve_day(path, self.day + timedelta(days=1)))
         self.assertIsNotNone(daily_budget.reserve_day(path, self.day + timedelta(days=2)))
 
+    def test_attempts_survive_reruns_midnight_and_legacy_migration(self):
+        import sqlite3
+        with sqlite3.connect(self.path) as db:
+            db.execute("CREATE TABLE operational_daily_budget(day TEXT PRIMARY KEY, spent REAL NOT NULL DEFAULT 0, owner TEXT, started INTEGER DEFAULT 0)")
+            db.execute("INSERT INTO operational_daily_budget(day,spent) VALUES(?,.2)", (self.day.isoformat(),))
+        self.assertIsNone(daily_budget.reserve_day(self.path, self.day))
+        day = self.day + timedelta(days=1)
+        owner = daily_budget.reserve_day(self.path, day)
+        daily_budget.start_day(self.path, day, owner)
+        daily_budget.settle_day(self.path, day, owner, 0, .11, day, 49)
+        owner = daily_budget.reserve_day(self.path, day)
+        prior = daily_budget.start_day(self.path, day, owner)
+        budget = RunBudget(prior_daily_attempts=daily_budget.attempts_used(self.path, day))
+        budget.reserve("a")
+        budget.record("a", gemini_calls=1)
+        self.assertFalse(budget.may_assess("b")[0])
+        tomorrow = day + timedelta(days=1)
+        daily_budget.settle_day(self.path, day, owner, prior, .01, tomorrow, budget.total_assessed)
+        self.assertIsNone(daily_budget.reserve_day(self.path, day))
+        self.assertEqual(daily_budget.attempts_used(self.path, tomorrow), 1)
+
+    def test_unsettled_private_claim_survives_crash_and_only_its_owner_can_run_it(self):
+        names = {"arxiv:2611.21885", "canonical:arxiv:2611.21885"}
+        owner = daily_budget.reserve_day(self.path, self.day, names)
+        self.assertEqual(daily_budget.assessment_claims(self.path, owner), (set(), names))
+        self.assertEqual(daily_budget.assessment_claims(self.path, None), (names, None))
+        daily_budget.start_day(self.path, self.day, owner)
+        other = daily_budget.reserve_day(self.path, self.day + timedelta(days=2), {"different"})
+        self.assertEqual(daily_budget.assessment_claims(self.path, other), (names, {"different"}))
+        daily_budget.settle_day(self.path, self.day, owner, 0, .01, self.day, 1)
+        self.assertEqual(daily_budget.assessment_claims(self.path, other), (set(), {"different"}))
+
     def test_midnight_and_invalid_provider_usage_fail_closed(self):
         owner = daily_budget.reserve_day(self.path, self.day)
         daily_budget.start_day(self.path, self.day, owner)
@@ -67,7 +99,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         yesterday = daily_budget.utc_day() - timedelta(days=1)
         with self.assertRaisesRegex(CostCeilingExceeded, "expired"):
             RunBudget(reservation_day=yesterday).reserve("engram")
-        self.assertEqual(RunBudget.from_env({"PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD": "5"}).openrouter_ceiling_usd, .30)
+        self.assertEqual(RunBudget.from_env({"PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD": "5"}).openrouter_ceiling_usd, 1.0)
         for value in (None, -1, True, "unknown", float("nan"), .24):
             response = io.BytesIO(json.dumps({"data": {"usage_daily": value, "limit": .30,
                 "limit_remaining": .06, "limit_reset": "daily"}}).encode())
@@ -106,7 +138,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         self.assertFalse(retry_state("paper", [receipt] * 3).eligible)
 
     def test_retry_cannot_spend_a_previous_calls_reservation_again(self):
-        budget = RunBudget(prior_daily_spend_usd=.25)
+        budget = RunBudget(prior_daily_spend_usd=.95)
         payload = {"provider": {"max_price": {"prompt": 1.65, "completion": 4.95, "request": 0}},
                    "max_tokens": 4096, "messages": []}
         budget.check_openrouter_request([], payload)
@@ -119,7 +151,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         from unittest.mock import Mock
         from paper_scout.operational_preflight import active_run_budget
         from paper_scout.promotion_gate import call_model
-        budget = RunBudget(prior_daily_spend_usd=.25)
+        budget = RunBudget(prior_daily_spend_usd=.95)
         payload = {"model": "deepseek/deepseek-v4-pro-0813",
                    "provider": {"max_price": {"prompt": 1.65, "completion": 4.95, "request": 0}},
                    "max_tokens": 4096, "messages": [{"role": "user", "content": "x" * 25000}]}
@@ -131,7 +163,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
             http.post_json.assert_not_called()
             self.assertEqual(calls, [])
             self.assertTrue(budget.may_assess("agent_memory")[0])
-            payload["messages"][0]["content"] *= 8
+            payload["messages"][0]["content"] *= 30
             with self.assertRaisesRegex(CostCeilingExceeded, "request_price_exceeds_daily_ceiling"):
                 budget.check_openrouter_request([], payload)
             payload["messages"][0]["content"] = "short"
@@ -143,7 +175,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         from paper_scout.operational_preflight import active_run_budget
         from paper_scout.promotion_gate import request_payload
         from paper_scout.promotion_protocol import ADJUDICATOR_MODEL
-        budget = RunBudget(prior_daily_spend_usd=.15579858)
+        budget = RunBudget(prior_daily_spend_usd=.85579858)
         token = active_run_budget.set(budget)
         try:
             settings = SimpleNamespace(provider="openrouter", model=ADJUDICATOR_MODEL)
@@ -152,7 +184,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
             self.assertEqual(payload["provider"]["max_price"], {"prompt": .26, "completion": .80, "request": 0})
             self.assertEqual(payload["model"], ADJUDICATOR_MODEL)
             budget.check_openrouter_request([], payload)
-            budget.prior_daily_spend_usd = .26
+            budget.prior_daily_spend_usd = .96
             with self.assertRaises(CostCeilingExceeded):
                 budget.check_openrouter_request([], payload)
         finally:

@@ -35,6 +35,7 @@ class SemanticScreen:
         self.labels = list(config["topics"])
         descriptions = [*config["topics"].values(), config["background"]["descriptions"]]
         self.ends = np.cumsum([len(group) for group in descriptions])[:-1]
+        self.broad_references = encoder.encode(config["broad_ai"]["descriptions"])
         self.references = encoder.encode([text for group in descriptions for text in group])
 
     def classify(self, paper: PaperCandidate) -> ClassificationResult:
@@ -59,3 +60,10 @@ class SemanticScreen:
         decision = "relevant" if labels else "maybe" if best >= self.thresholds["minimum"] and best > groups[-1] else "irrelevant"
         reason = "Semantic topic match: " + ", ".join(labels) if labels else "No clear in-scope primary contribution."
         return ClassificationResult(round(100 * best), decision, reason, labels, classifier="research")
+
+    def broad_ai(self, paper: PaperCandidate) -> bool:
+        """A separate semantic comparison for popular AI research outside the taxonomy."""
+        vector = self.encoder.encode([paper.title[:600] + ". " + paper.abstract[:3500]])[0]
+        broad = float((vector @ self.broad_references.T).max())
+        background = float((vector @ self.references[self.ends[-1]:].T).max())
+        return broad >= self.thresholds["minimum"] and broad >= background + self.thresholds["margin"]

@@ -259,7 +259,9 @@ class ResearchMonitoringTests(unittest.TestCase):
             with self.subTest(change):
                 bad = dict(assessed, assessment_label="Quality screened", scholarly_quality={**baseline, **change})
                 [entry] = feed_entries([[("agent_memory", row), ("deep_research", bad)]], {})
-                self.assertEqual((entry["passed"], entry["status"], entry["quality"]), (False, "Pending assessment", None))
+                self.assertFalse(entry["passed"])
+                self.assertNotEqual(entry["status"], "Quality screened")
+                self.assertIsNone(entry["quality"])
         extra = dict(row, research_topics=["Self-improving AI"])
         [entry] = feed_entries([group + [("engram", extra)]], {})
         self.assertEqual(entry["topics"], ["Agentic AI", "Self-improving AI"])

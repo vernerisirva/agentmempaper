@@ -41,7 +41,7 @@ class EngramTests(unittest.TestCase):
         config = load_config(track_id="engram", env={})
         self.assertEqual(config.docs_dir, Path("docs/engram"))
         self.assertEqual(config.sqlite_path, Path("data/engram/paper_scout.sqlite3"))
-        self.assertEqual(config.quality.mode, "deterministic")
+        self.assertEqual(config.quality.mode, "auto")
         self.assertFalse(config.relevance_llm_enabled)
         for action in (lambda: load_config(track_id="typo"),
                        lambda: classify_with_rules(seed_fixtures()[0], "typo"),

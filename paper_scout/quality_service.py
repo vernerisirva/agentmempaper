@@ -29,6 +29,7 @@ class QualityRunStats:
     assessed: list[QualityAssessment] = field(default_factory=list)
     failures: list[str] = field(default_factory=list)
     extraction_failures: list[str] = field(default_factory=list)
+    reused_receipt: bool = False
     cache_hits: int = 0
     cache_misses: int = 0
     suppressed: list[str] = field(default_factory=list)
@@ -66,6 +67,8 @@ def assess_and_store_candidate(
     # Historical passes are retained. Reassessment requires an explicitly targeted force.
     existing = store.get_current_quality_assessment(canonical_id)
     if existing and existing.quality_status == "pass" and not force and manual_assessment is None:
+        if stats:
+            stats.reused_receipt = True
         return _finalize_assessment(config, store, candidate, existing, curation_path, stats, cache_hit=True)
     if manual_assessment is not None:
         from paper_scout.quality_llm import validate_manual_quality_review
@@ -73,6 +76,8 @@ def assess_and_store_candidate(
     current = store.get_current_quality_assessment(canonical_id,
         assessment_version=config.assessment.version, rubric_version=config.assessment.rubric_version)
     if current and current.quality_status in {"pass", "insufficient"} and not force and manual_assessment is None:
+        if stats:
+            stats.reused_receipt = True
         return _finalize_assessment(config, store, candidate, current, curation_path, stats, cache_hit=True)
     document: FullTextDocument | None = None
     extraction_errors: list[str] = []
@@ -102,6 +107,8 @@ def assess_and_store_candidate(
     if matching and not force and manual_assessment is None and quality_assessment_matches_mode(config, matching, no_llm=no_llm):
         if stats:
             stats.extraction_failures.extend(extraction_errors)
+        if stats:
+            stats.reused_receipt = True
         return _finalize_assessment(config, store, candidate, matching, curation_path, stats, cache_hit=True)
 
     deterministic = assess_quality_deterministically(

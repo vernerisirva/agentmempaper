@@ -92,9 +92,23 @@ class Models:
 
 
 class PromotionTests(unittest.TestCase):
+    def test_quota_envelope_stops_the_next_paper_and_preserves_receipt(self):
+        from paper_scout.operational_preflight import RunBudget, active_run_budget
+        budget = RunBudget()
+        token = active_run_budget.set(budget)
+        try:
+            models = Models()
+            with patch.object(models, "post_json", return_value='{"error":{"code":429}}') as post:
+                result, _ = self.run_gate(models)
+            self.assertEqual(post.call_count, 1)
+            self.assertEqual(result.execution["outcome"], "transport_failure")
+            self.assertEqual(budget.may_assess("another_track"), (False, "provider_rate_limited"))
+        finally:
+            active_run_budget.reset(token)
+
     def test_unaffordable_adjudication_skips_both_providers(self):
         from paper_scout.operational_preflight import RunBudget, active_run_budget
-        token = active_run_budget.set(RunBudget(prior_daily_spend_usd=.26))
+        token = active_run_budget.set(RunBudget(prior_daily_spend_usd=.96))
         try:
             result, models = self.run_gate()
             self.assertEqual(models.payloads, [])

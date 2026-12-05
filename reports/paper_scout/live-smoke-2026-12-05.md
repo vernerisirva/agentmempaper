@@ -4,7 +4,7 @@
 - **Sources attempted:** 3
 - **Sources succeeded:** 2
 - **Sources failed:** 1
-- **Raw records:** 525
+- **Raw records:** 575
 - **Candidates fetched:** 512
 - **Unique papers:** 485
 - **State initialized:** True
@@ -39,8 +39,8 @@
 ### semantic_scholar
 
 - Status: Failed
-- Queries attempted: 1
-- Raw records: 0
+- Queries attempted: 3
+- Raw records: 50
 - Converted candidates: 0
 - Error: HTTP/API error: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
 
@@ -66,7 +66,7 @@
 
 ## Source Failures
 
-- semantic_scholar (HTTP/API error) for `agent memory`: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- semantic_scholar (HTTP/API error) for `memory distillation`: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
 
 ## Deduplication Examples
 

@@ -4,8 +4,8 @@
 - **Sources attempted:** 3
 - **Sources succeeded:** 2
 - **Sources failed:** 1
-- **Raw records:** 250
-- **Candidates fetched:** 149
+- **Raw records:** 225
+- **Candidates fetched:** 148
 - **Unique papers:** 143
 - **State initialized:** True
 - **Idempotency passed:** True
@@ -39,14 +39,9 @@
 ### semantic_scholar
 
 - Status: Failed
-- Queries attempted: 3
-- Raw records: 50
-- Converted candidates: 1
-- Sample title: Copanion: Towards a Trustworthy Autonomous Research Agent
-- Sample source ID: f6465b0de60722b5c1d6abfc78916e5aba86ccd3
-- Sample URL: https://www.semanticscholar.org/paper/f6465b0de60722b5c1d6abfc78916e5aba86ccd3
-- Sample published date: 2026-12-03
-- Abstract: yes
+- Queries attempted: 2
+- Raw records: 25
+- Converted candidates: 0
 - Error: HTTP/API error: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
 
 
@@ -71,12 +66,11 @@
 
 ## Source Failures
 
-- semantic_scholar (HTTP/API error) for `AI scientist`: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- semantic_scholar (HTTP/API error) for `autonomous research agent`: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
 
 ## Deduplication Examples
 
 - arxiv:2611.39522: arxiv:2611.39522, arxiv:2611.39522
-- arxiv:2612.04936: arxiv:2612.04936, semantic_scholar:f6465b0de60722b5c1d6abfc78916e5aba86ccd3
 - arxiv:2612.03971: arxiv:2612.03971, arxiv:2612.03971
 - arxiv:2611.36672: arxiv:2611.36672, arxiv:2611.36672
 - doi:10.1111/aos.70277: openalex:W7239718191, openalex:W7239718191

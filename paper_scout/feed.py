@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from contextlib import closing
-from datetime import UTC, datetime
+from datetime import UTC, datetime, time
 from html import escape
 import json
 import posixpath
@@ -20,6 +20,9 @@ from paper_scout.site import _datetime_value
 from paper_scout.promotion_protocol import ASSESSMENT_VERSION, GATE_VERSION
 from paper_scout.research import settings
 from paper_scout.trending import trending_scores
+from paper_scout.leaderboard import leaderboard, load_evidence
+from paper_scout.leaderboard_site import write_leaderboards
+from paper_scout.attention_sources import reference
 
 FALLBACK_TOPIC = {"agent_memory": "Agentic memory", "engram": "Agentic memory", "deep_research": "Deep research"}
 
@@ -109,7 +112,7 @@ def assessment_status(quality, states):
     return "discovered", ""
 
 
-def feed_entries(groups, trends, publication=None, broad_keys=()):
+def feed_entries(groups, trends, publication=None, broad_keys=(), attention_keys=()):
     publication = publication or {}
     entries = []
     for group in groups:
@@ -124,7 +127,13 @@ def feed_entries(groups, trends, publication=None, broad_keys=()):
         trending = trend.get("score", 0) > 0 and any(
             r["canonical_id"] in broad_keys or r.get("research_topics") or publication.get((t,r["canonical_id"]), {}).get("topics")
             for t, r in active)
-        if not (specialist or trending):
+        keys = sorted({alias.removeprefix("canonical:") for _,r in active
+                       for alias in (r.get("feed_identities") or identities(r["canonical_id"]))
+                       if not alias.startswith("title:")})
+        scope = any((r["canonical_id"] in broad_keys or r.get("research_topics") or publication.get((t,r["canonical_id"]), {}).get("topics"))
+                    and not (r.get("research_topics") and r["relevance_decision"] == "irrelevant") for t,r in active)
+        leaderboard_candidate = scope and any(k in attention_keys for k in keys)
+        if not (specialist or trending or leaderboard_candidate):
             continue
         assessed = [(t,r) for t,r in group if r["scholarly_quality"].get("assessed_at")]
         completed = [(t,r) for t,r in assessed if assessment_status(r["scholarly_quality"], [])[0]
@@ -143,7 +152,18 @@ def feed_entries(groups, trends, publication=None, broad_keys=()):
             raise ValueError("unexpected public research-card path")
         alternate_details = [(Path(TRACK_SITES[t][1]) / r["detail_page"]).as_posix() for t,r in group
                              if re.fullmatch(r"papers/[\w.-]+\.html", r["detail_page"])]
-        entries.append(dict(alternate_details=alternate_details, title=chosen["title"], authors=chosen["authors"], topics=sorted(topics), status=STATUS[status],
+        manuscript = None
+        # A dashboard title merge can donate unrelated metadata fields. Only the
+        # exported, pre-merge identifiers may bind a manuscript to a ranking.
+        for key in keys:
+            url = ("https://arxiv.org/abs/" + key[6:] if key.startswith("arxiv:") else
+                   "https://doi.org/" + key[4:] if key.startswith("doi:") else "")
+            if url and reference(url):
+                manuscript = url
+                break
+        entries.append(dict(attention_keys=keys, attention_eligible=leaderboard_candidate,
+            manuscript=manuscript, publication_date=chosen.get("publication_date") or chosen.get("publication_year"),
+            alternate_details=alternate_details, title=chosen["title"], authors=chosen["authors"], topics=sorted(topics), status=STATUS[status],
             status_key=status, reason=reason, passed=status == "screened", trending_view=trending,
             date=chosen.get("effective_sort_date") or chosen.get("publication_date") or "",
             relevance=max(row["relevance_score"] for _, row in active),
@@ -174,7 +194,7 @@ def card(row):
 
 def navigation(prefix):
     links = (("Research feed", "index.html"), ("Trending AI &amp; LLM", "trending.html"),
-             ("Archive", "archive.html"), ("Assessment methods", "about.html"))
+             ("Popularity leaderboard", "leaderboard.html"), ("Archive", "archive.html"), ("Assessment methods", "about.html"))
     return (f'<a class="brand" href="{prefix}index.html">Paper Scout</a><nav aria-label="Research resources">'
             + " ".join(f'<a href="{prefix}{url}">{label}</a>' for label, url in links) + '</nav>')
 
@@ -209,6 +229,9 @@ def consolidate(root, entries):
             nav = navigation(("../" if paper else "") + prefix)
             new = re.sub(r'<nav class="top-nav".*?</nav>', lambda _: '<div class="top-nav">' + nav + '</div>',
                          old, count=1, flags=re.DOTALL)
+            if '<nav aria-label="Research resources">' in new and 'Popularity leaderboard</a>' not in new:
+                new = re.sub(r'<nav aria-label="Research resources">.*?</nav>', lambda _: nav[nav.index("<nav "):],
+                             new, count=1, flags=re.DOTALL)
             row = statuses.get(path.relative_to(root).as_posix())
             if row and paper:
                 # The underlying research card remains available, including earlier receipts.
@@ -230,10 +253,13 @@ def consolidate(root, entries):
 
 def build_feed(root, state_path, as_of=None, *, allow_partial=False):
     from collections import Counter
-    today = as_of or datetime.now(UTC).date()
+    end = datetime.now(UTC) if as_of is None else datetime.combine(as_of,time.max,UTC)
+    today = end.date()
+    evidence = load_evidence(None, end)
     trends, broad, publication = {}, set(), {}
     if Path(state_path).is_file():
         with closing(sqlite3.connect(Path(state_path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            evidence = load_evidence(db, end)
             trends = trending_scores(db, today)
             if "broad_ai" in {r[1] for r in db.execute("PRAGMA table_info(papers)")}:
                 broad = {r[0] for r in db.execute("SELECT canonical_key FROM papers WHERE broad_ai=1")}
@@ -247,13 +273,16 @@ def build_feed(root, state_path, as_of=None, *, allow_partial=False):
                 # Never publish a partial queue if the local encoder was unavailable.
                 publication.clear()
                 print("::warning::Automatic queue could not be verified during publication.")
-    entries = feed_entries(grouped_exports(root, allow_partial), trends, publication, broad)
+    entries = feed_entries(grouped_exports(root, allow_partial), trends, publication, broad,
+                           set(evidence[0]) | set(evidence[1]))
+    board = leaderboard(entries, evidence, end, settings()["leaderboard"])
+    write_leaderboards(root, board, navigation(""))
     template = Template((Path(__file__).parent / "templates/feed.html").read_text())
     for file, heading, papers, order, description in (
         ("index.html", "Research feed", entries, "date", ""),
         ("trending.html", "Trending AI &amp; LLM", sorted((r for r in entries if r["trending_view"]),
               key=lambda r:r["trend"]["score"], reverse=True), "trending",
-         "<p>Recent attention from Hugging Face Daily Papers and citation growth. Scientific assessment is shown separately.</p>")):
+         "<p><a href='leaderboard.html'>Popularity leaderboard</a> · Ranked attention over 48 hours, seven days and 14 days.</p>")):
         counts = Counter(r["status_key"] for r in papers)
         html = template.substitute(heading=heading, description=description, navigation=navigation(""),
             default_sort=order, count=f"{len(papers):,}",

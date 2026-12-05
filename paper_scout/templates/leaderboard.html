@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$label · Research popularity leaderboard · Paper Scout</title>
+<style>
+:root{color-scheme:light;--ink:#172e2c;--muted:#435d55;--line:#cdd8cf;--green:#204d40}
+*{box-sizing:border-box}body{margin:0;background:#fafaf6;color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+header,main{max-width:72rem;margin:auto;padding:0 clamp(1rem,4vw,3rem)}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.2rem;border-bottom:1px solid var(--ink)}
+.brand{font-weight:750;text-decoration:none}a{color:inherit;text-underline-offset:.2em}nav,.links{display:flex;flex-wrap:wrap;gap:.45rem 1rem}header nav{font-size:.88rem}
+h1,h2,.rank{font-family:"Source Serif 4",Georgia,serif;font-weight:500;line-height:1.1}h1{font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.04em;margin:2.4rem 0 1.4rem}
+.tabs{gap:.25rem;padding-bottom:.7rem;border-bottom:1px solid var(--line)}.tabs a{padding:.45rem .7rem;text-decoration:none}.tabs [aria-current]{background:var(--green);color:white;border-radius:.2rem}
+.meta,.topics,.links,.metrics,.coverage{font-size:.87rem}.meta,.period,.topics{color:var(--muted)}.meta{display:flex;gap:.45rem 1rem;flex-wrap:wrap}
+ol{list-style:none;padding:0}.paper{display:grid;grid-template-columns:3rem minmax(0,1fr) 5rem;gap:1rem;border-top:1px solid var(--line);padding:1.1rem 0}
+.rank{font-size:2rem;color:var(--muted)}h2{font-size:clamp(1.35rem,3vw,2rem);margin:.35rem 0}h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}
+p{margin:.5rem 0}.score{text-align:right;font-size:1.25rem;font-variant-numeric:tabular-nums}.score small{display:block;color:var(--muted);font-size:.72rem;font-weight:500}
+.metrics{padding-left:1.15rem;margin:.5rem 0}.links{display:block;color:var(--green);overflow-wrap:anywhere}summary{cursor:pointer}details{margin:.7rem 0}.period{font-size:.9rem}
+.coverage{padding:1rem 0;margin-top:.5rem}.coverage ul{padding-left:1.25rem}footer{margin:2rem 0}a:focus-visible,summary:focus-visible{outline:3px solid #176a9b;outline-offset:3px}
+@media(max-width:42rem){header{flex-wrap:wrap}.paper{grid-template-columns:2rem minmax(0,1fr);gap:.6rem}.score{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:.45rem}.tabs{gap:0}.tabs a{padding:.45rem}.rank{font-size:1.55rem}}
+</style></head>
+<body><header>$nav</header><main><h1>Research popularity leaderboard</h1>
+<nav class="tabs" aria-label="Leaderboard window">$tabs</nav>
+<p class="period">$start to $end UTC · Showing $count of $eligible papers with qualifying attention</p>
+<p>Ranked from observed activity. Coverage is partial. A first counter reading establishes a baseline.</p>
+<details class="coverage"><summary>Source coverage and ranking method</summary><ul>$coverage
+<li><b>X</b> · Search links only. Automated mention, account and engagement counts require separate API access.</li></ul>
+<p>Trending now uses measured growth and newly dated discussions. The longer windows also count observed positions in the global Hugging Face trending list. Counter changes require two readings inside the window. An older paper can qualify when it attracts fresh attention.</p>
+<p>Each source has its own saturation scale. The score combines attention volume, rate per day and freshness, then adds a bonus for independent sources. An account contributes through its strongest post per paper. Related measures on Hugging Face and overlapping citation indexes each contribute at most one source score. The score is in points and has no percentage interpretation.</p>
+<p>Discussion engagement is a sampled lower bound. Newly posted discussions contribute their observed totals. Older discussions need a measured increase. Differences in coverage can change rankings. Scientific status comes from the paper’s library record.</p></details>
+<ol aria-label="$label">$rows</ol><footer><a href="trending.html">Browse the full trending feed</a> · <a href="data/leaderboard.json">Download ranking data</a></footer>
+</main></body></html>

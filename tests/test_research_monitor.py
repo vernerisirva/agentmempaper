@@ -226,6 +226,9 @@ class ResearchMonitoringTests(unittest.TestCase):
                               quality_assessor_type="llm", quality_scope="full_text")
             merged = _merge_two_papers(first, foreign)
             self.assertFalse(merged.quality_verified_promotion)
+            foreign_negative = replace(foreign, quality_status="insufficient", quality_assessed_at="2026-12-05",
+                                       quality_promotion={"outcome":"success"})
+            self.assertEqual(_merge_two_papers(first,foreign_negative).quality_status, first.quality_status)
             self.assertNotIn("arxiv:2611.21885", _library_paper_to_json(merged)["feed_identities"])
 
     def test_a_shared_title_cannot_transfer_an_unrelated_promotion(self):

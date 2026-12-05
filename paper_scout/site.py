@@ -1201,15 +1201,13 @@ def _merge_two_papers(left: LibraryPaper, right: LibraryPaper) -> LibraryPaper:
         })
         return completed, _datetime_value(paper.quality_assessed_at) or datetime.min
 
-    assessed = max((left, right), key=assessment_order)
-    quality_fields = {key: value for key, value in assessed.__dict__.items()
-                      if key.startswith("quality_")}
-    # Historical dashboard deduplication can match on title alone. Only
-    # attest a receipt when the exported canonical record is its owner.
+    # A title-only duplicate can describe a different paper. Only strong aliases
+    # can transfer a scientific or technical decision to the metadata owner.
     left_ids, right_ids = set(_feed_identities(left)), set(_feed_identities(right))
     same_manuscript = bool(left_ids & right_ids)
-    quality_fields["quality_verified_promotion"] = (assessed.quality_verified_promotion
-                                                    and (assessed is best or same_manuscript))
+    assessed = max((left, right), key=assessment_order) if same_manuscript else best
+    quality_fields = {key: value for key, value in assessed.__dict__.items()
+                      if key.startswith("quality_")}
     quality_fields["quality_suppressed"] = left.quality_suppressed or right.quality_suppressed
     return replace(
         best,

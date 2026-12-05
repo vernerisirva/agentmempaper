@@ -28,6 +28,8 @@ class DailyPapers:
             if not start.isoformat() <= submitted <= end.isoformat():
                 continue
             raw = {"upvotes": item.get("upvotes")}
+            if isinstance(item.get("githubRepo"), str):
+                raw["github_repo"] = item["githubRepo"]
             if params.get("sort") == "trending":
                 raw["hf_rank"] = rank  # position in the global API response, before date filtering
             papers.append(PaperCandidate(

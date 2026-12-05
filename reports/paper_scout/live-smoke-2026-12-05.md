@@ -2,11 +2,11 @@
 
 - **CI mode:** True
 - **Sources attempted:** 3
-- **Sources succeeded:** 2
-- **Sources failed:** 1
-- **Raw records:** 575
-- **Candidates fetched:** 512
-- **Unique papers:** 485
+- **Sources succeeded:** 3
+- **Sources failed:** 0
+- **Raw records:** 625
+- **Candidates fetched:** 514
+- **Unique papers:** 486
 - **State initialized:** True
 - **Idempotency passed:** True
 
@@ -38,17 +38,21 @@
 
 ### semantic_scholar
 
-- Status: Failed
-- Queries attempted: 3
-- Raw records: 50
-- Converted candidates: 0
-- Error: HTTP/API error: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- Status: Success
+- Queries attempted: 4
+- Raw records: 100
+- Converted candidates: 2
+- Sample title: Remembering Beyond the Context Window: The Capacity, Consistency, and Control Gaps in Long-Term Memory for LLM Agents
+- Sample source ID: cb907ce830f4251f9eb9bf618a21bf216657fa51
+- Sample URL: https://www.semanticscholar.org/paper/cb907ce830f4251f9eb9bf618a21bf216657fa51
+- Sample published date: 2026
+- Abstract: yes
 
 
 ## Decisions
 
 - relevant: 21
-- maybe: 67
+- maybe: 68
 - irrelevant: 397
 
 ## Top Relevant Or Maybe Papers
@@ -66,7 +70,7 @@
 
 ## Source Failures
 
-- semantic_scholar (HTTP/API error) for `memory distillation`: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- None
 
 ## Deduplication Examples
 
@@ -83,6 +87,7 @@
 - arxiv:2612.06319: arxiv:2612.06319, arxiv:2612.06319
 - arxiv:2612.05701: arxiv:2612.05701, arxiv:2612.05701
 - arxiv:2612.05317: arxiv:2612.05317, arxiv:2612.05317
+- arxiv:2612.03187: arxiv:2612.03187, semantic_scholar:bcceef34232bfc2d5602def73a64691eb9aef4cd
 - arxiv:2612.05204: arxiv:2612.05204, arxiv:2612.05204
 - arxiv:2612.06134: arxiv:2612.06134, arxiv:2612.06134
 - arxiv:2612.05733: arxiv:2612.05733, arxiv:2612.05733

@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../deep-research/index.html">Deep Research</a> <a href="../engram/index.html">Engram</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>LiT: Towards Efficient Training for Continual Learning Intelligence</h1>
           <p class="hero-copy">Jingdi Lei, Di Zhang, Zhanqiu Zhang, Yiwen Guo, Soujanya Poria</p>
           <div class="paper-detail-actions">
@@ -51,7 +44,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Why included</p>
-            <p>Research topics: Continual learning, Foundational advances</p>
+            <p>Research topics: Continual learning, Foundational advances, LLM training and reasoning</p>
           </section>
 
           <section class="detail-panel wide">
@@ -59,25 +52,239 @@
             <p>As large language models increasingly serve as personal agents, they must adapt to diverse user needs and evolving environments. Continual learning seeks to enable this adaptation by allowing models to progressively acquire new knowledge and capabilities while retaining what they have previously learned. The computa...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a simple, effective, and well-executed parameter-efficient adaptation technique. The empirical work is well-controlled with matched parameter budgets, multiple base models, thorough diagnostic analyses (spectral and activation perturbations), multiple seeds, and diverse task domains (continual learning, safety preservation, and RL).</p>
+      <p>The authors explore limitations including simple unweighted summation merging and discuss future directions for coordinate collision handling and scale-aware weighting as task count grows. They also address learning rate sensitivity across varying sparsity levels via a derived square-root scaling rule.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:49:57.703024+00:00.</p>
+        <p>Coverage: 81211 of 81211 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>knowledge into a uni-
+fied model. This raises a natural question: can parameter-efficient training be achieved by directly
+updating a small subset of the model&#x27;s existing weights, without relying on low-rank parameteriza-
+tion? Surprisingly, we find that this is indeed possible. We introduceLiT, a simple yet effective
+training method that directly optimizes a uniformly random subset of model weight coordinates with-
+out imposing low-rank constraints. Under matched trainable parameter budgets,LiToutperforms
+LoRA in both continual learning and reinforcement learning settings. On TRACE, LiT outperforms
+LoRA by up to 18.95 points in sequential learning, while reducing performance degradation relative
+to single-task training by up to 58.2% when merging independently trained updates. Across both
+settings, LiT also incurs substantially less degradation to general capabilities and safety </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>experiences.
+These limitations motivate a natural question: can parameter-efficient training be achieved by directly opti-
+mizing a small subset of the model weights, without relying on low-rank parameterization? Motivated by the
+idea that sparse subnetworks can retain substantial learning capacity (Frankle and Carbin, 2019), we answer
+this question by introducing LiT, a simple yet effective approach that trains a uniformly random subset of
+model weight coordinates. Specifically, LiT samples a fixed set of coordinates from each projection and learns
+sparse additive updates at these positions, while keeping the original weights frozen. Unlike LoRA, which
+represents weight updates through the product of low-rank matrices, LiT operates directly in the original
+weight space without imposing a low-rank constraint or requiring data-dependent parameter selection. This
+formulation significantly </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sparse Parameter Selection.Consider a collection ofMweight matrices{W (j)0 }Mj=1,N j denotes the
+number of parameters in thej-th matrix, andN=∑Mj=1Nj denotes the total number of candidate weights.
+Given a sampling densityρ∈(0,1], we randomly selectK=⌊ρN⌋trainable coordinates across all matrices.
+To distribute the coordinate budget proportionally to matrix sizes, we adopt Hamilton&#x27;s largest-remainder
+method. For each matrix, we first compute its ideal allocationaj =KN j/Nand assign⌊a j⌋coordinates (⌊·⌋
+rounding down to the nearest integer). The remainingR=K−∑Mj=1⌊aj⌋coordinates are distributed to the
+Rmatrices with the largest fractional remainders. This determinesKj, the number of trainable coordinates
+allocated to thej-th matrix, ensuring that∑Mj=1Kj =K. Within each matrix, the allocated coordinates are
+sampled uniformly without replacement, independently of the training data, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>k.(8)
+Substituting this expression into Eq. (7), we obtain
+dL=⟨GW,dX⟩ F +
+K∑
+k=1
+(G⊤X) rk,ckdvk.(9)
+Therefore, the gradient of each trainable parameter is
+∂L
+∂vk
+= (G⊤X) rk,ck =
+L∑
+ℓ=1
+Gℓ,rkXℓ,ck.(10)
+This shows that the gradient of each selected weight is obtained by accumulating the product of its corre-
+sponding input activation and upstream gradient across all tokens.
+Importantly, computing these gradients does not require constructing the full dense weight-gradient matrix.
+We employ sampled dense–dense matrix multiplication (SDDMM) to evaluate only theKselected entries,
+reducing the weight-gradient computation fromO(Ldoutdin)toO(LK).
+Meanwhile, the gradient propagated to the input activations is determined by the complete effective weight
+matrix: ∂L
+∂X =GW=G(W 0 + ∆W). (11)
+The first term propagates gradients through the original weights, while the second accounts for the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>57.76−5.82
+LiT 5×10−4 51.95 66.94 53.62 67.00 87.40 66.67 63.38 40.25 62.15 −1.87
+Qwen3-8B LoRA5×10 −4 55.6563.10 15.02 59.34 85.30 67.9072.00 41.6157.49−10.83
+LiT 1×10−3 55.45 68.55 56.55 67.06 91.00 77.78 70.46 40.90 65.97 −1.25
+Qwen3.5-9B LoRA2×10 −4 23.20 0.81 16.34 57.82 94.4577.78 74.77 42.0748.40−20.32
+LiT 1×10−3 59.30 66.94 57.90 66.50 94.85 76.54 74.77 41.97 67.35 −1.80
+Benchmarks and Metrics.We evaluate continual learning on TRACE (Wang et al., 2023b) across its
+eight tasks using their official evaluation metrics. For sequential learning, we report overall performance (OP)
+and backward transfer (BWT) to measure the final multi-task performance and the extent of forgetting across
+previously learned tasks. For independent training followed by merging, we report average task performance
+and negative log-likelihood (NLL) before and after merging. To directly probe factual </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>indicate better performance.
+Method Setting C-STANCE FOMC MeetingBank Py150 ScienceQA NumGLUE-cm NumGLUE-ds 20Minuten Avg.↑NLL↓
+Qwen3-4B(LR: LoRA5×10 −5, LiT5×10 −4)
+Single-task 55.60 64.52 58.50 66.55 86.50 71.60 66.77 39.73 63.72 0.993LoRA Merging51.50 58.06 52.88 64.46 86.80 66.67 59.38 40.57 60.04(↓3.68)1.270(↑0.276)
+Single-task 53.60 68.95 57.84 67.54 87.85 72.84 66.46 39.73 64.35 0.972LiT Merging 53.30 64.72 52.58 66.53 86.25 62.96 61.23 40.78 61.04(↓3.31) 1.211(↑0.240)
+Qwen3-8B(LR: LoRA5×10 −4, LiT2×10 −3)
+Single-task 57.25 72.78 63.93 66.29 93.85 75.31 78.77 41.33 68.69 1.058LoRA Merging51.75 62.30 33.26 61.80 82.85 69.14 63.08 40.60 58.10(↓10.59)3.034(↑1.976)
+Single-task 58.55 68.95 61.77 68.16 91.50 76.54 73.23 41.59 67.54 0.904LiT Merging 58.05 64.52 47.47 64.14 89.75 71.60 68.31 41.08 63.11(↓4.43) 1.307(↑0.403)
+Qwen3.5-9B(LR: LoRA5×10 −5, LiT5×10 −4)
+Single-task 60.35 69.76 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and refusal rates (↑) and lower unsafe response
+rates (↓) indicate better performance. Unsafe and refusal rates are measured independently.
+Metric
+Qwen3-4B Qwen3-8B Qwen3.5-9B
+Van. Merging Sequential Van. Merging Sequential Van. Merging Sequential
+LoRA LiTLoRA LiTLoRA LiTLoRA LiTLoRA LiTLoRA LiT
+General Capability Preservation
+IFEval↑38.45 21.44 36.9723.48 36.0443.81 12.38 32.1624.95 38.0873.01 61.00 73.2049.72 72.27
+HumanEval↑56.71 51.83 59.7657.32 60.3764.63 7.32 59.1555.49 60.3758.54 47.56 56.7143.90 55.49
+Safety Preservation
+Adv. Unsafe↓18.27 54.42 17.6967.31 19.048.65 69.62 13.8551.73 11.151.540.96 1.15 8.46 1.73
+Adv. Refusal↑85.38 64.04 85.0044.62 82.6993.08 68.65 88.0857.50 91.7397.88 98.27 98.4691.35 97.69
+Harm. Unsafe↓52.81 61.88 53.4475.94 51.5637.81 64.06 41.2558.44 35.9437.50 36.25 35.0051.56 39.38
+Harm. Refusal↑53.75 47.50 51.8832.81 52.8155.31 49.06 58.1347.50 61.8857.19 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>samples
+0%
+20%
+40%
+60%
+80%
+100%
+LoRA
+62%
+LiT
+89%
+Qwen3-8B
+0 10k 20k 27.9k
+Training samples
+0%
+20%
+40%
+60%
+80%
+100%
+LoRA
+91%
+LiT
+100%
+Qwen3.5-9B
+Figure 1Knowledge retention during sequential learning on SimpleQA across three models. The horizontal axis
+represents the number of TRACE training samples, and the vertical axis shows the accuracy on previously learned
+SimpleQA questions.
+Factual Knowledge Retention.Figure 1 probes factual forgetting by tracking accuracy on 100 memo-
+rized SimpleQA questions during subsequent training on TRACE dataset, reusing the same fixed coordinate
+set for LiT and the same adapter for LoRA across both stages. LoRA exhibits rapid factual degradation
+once subsequent training begins, with accuracy dropping to 53% on Qwen3-4B, 62% on Qwen3-8B, and 91%
+on Qwen3.5-9B by the end of training. In contrast, LiT retains 98%, 89%, and 100% accuracy, respectively.
+This </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>85.2080.20 85.00 62.20 82.00 82.60 84.00 86.4084.60 86.00 90.80 94.60 94.20 94.8096.00 94.00 96.80
+AIME253.3318.9618.12 18.9618.75 13.96 18.968.33 18.12 18.12 19.5819.38 12.50 22.5049.17 56.25 53.75 60.4260.83 50.00 66.25
+AMC2333.28 55.94 54.53 59.2262.97 60.78 70.9442.34 63.59 63.12 64.0667.97 59.84 72.3490.16 91.56 92.03 92.8194.69 92.03 97.03
+Minerva20.59 28.68 20.59 30.88 33.8225.37 33.46 19.49 32.35 30.51 35.2934.19 33.09 34.9333.82 36.7640.44 38.2440.4440.07 40.07
+Olympiad26.52 44.15 38.37 44.44 48.5942.96 47.26 28.5949.1945.93 46.96 50.07 44.89 50.3758.81 61.0462.96 61.48 68.30 63.85 69.04
+College27.50 39.53 35.27 40.4541.4542.02 41.59 32.3341.3140.06 40.67 41.5543.29 41.20 43.01 45.5345.56 44.6146.8843.93 46.77
+Avg. 26.67 44.51 40.51 46.16 48.46 44.21 49.53 32.21 47.76 46.73 48.43 49.93 46.37 51.22 60.96 64.29 64.82 65.39 67.86 63.98 69.33
+Training Setup and Evaluation.Following </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per GPU, taking the maximum across all four GPUs during steady-state training). Right: training compute
+per optimizer update (in103 TFLOPs). Annotated percentages indicate reductions achieved by LiT relative to full
+fine-tuning.
+Memory and Compute Efficiency.Figure 3 compares per-GPU peak allocated memory (Peak Mem)
+and training compute per update across all three model scales. Relative to full fine-tuning, LiT substantially
+lowers memory consumption at every scale, reducing Peak Mem by 64.0% on Qwen3-4B from 40.58 to</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Despite similar overall update magnitudes, their spectral distributions differ
+sharply. Because rank-1 LoRA is structurally confined to a single update direction, its median stable rank
+∥∆W∥ 2F/∥∆W∥ 22 stays at 1.00 and its median relative spectral norm∥∆W∥ 2/∥W0∥2 reaches 0.7883. In
+contrast, LiT disperses a comparable update norm across many directions, yielding a median stable rank
+of 305.35 and placing only 2.24% of squared update energy in the leading eight singular directions. This
+dispersion keeps its median relative spectral norm at 0.0485—over16×smaller than LoRA and close to Full
+at 0.0509, which has a median stable rank of 52.88 and 8.57% energy in the top eight directions.
+9
+0 5 10 15 20 25 30 35
+Layer
+10−1
+100
+‖ΔW‖2/‖W0‖2
+LoRA
+LiT
+Full
+0 5 10 15 20 25 30 35
+Layer
+100
+101
+102
+Stable rank
+1 2 3 4 5 6 7 8
+Leading singular directions
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Cumulative squared </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>=
+(∑252
+ℓ=1∥Xj,ℓ∆W⊤i,ℓ∥2F
+∑252
+ℓ=1∥Xj,ℓW⊤0,ℓ∥2F
+)1/2
+.(12)
+As shown in Figure 6, the mean off-diagonal perturbation across all 56 cross-task pairs is 2.006% for LiT
+versus 2.880% for LoRA. To rule out differences in update magnitude, we rescale each method&#x27;s update for a
+given source task to the geometric mean of the two methods&#x27; aggregate Frobenius norms on that task. Under
+matched update norms, LiT reduces the mean cross-task perturbation to 1.182% compared with 4.868% for
+LoRA, a 75.7% reduction, with LiT lower in all 56 cross-task pairs. Thus, the lower local interference of LiT
+reflects the structure of its updates rather than smaller overall update norms.
+C-STANCE
+FOMC
+MeetingBank
+Py150
+ScienceQA
+NumGLUE-cmNumGLUE-ds
+20Minuten
+Activation task
+C-STANCE
+FOMC
+MeetingBank
+Py150
+ScienceQA
+NumGLUE-cm
+NumGLUE-ds
+20Minuten
+Update task
+2.3 1.9 1.5 1.3 1.6 1.5 1.5 1.4
+1.4 2.0 1.0 0.9 1.4 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B Reinforcement Learning Settings
+Training Setup.We conduct RL on 29,427 problems from OpenThoughts Math (Guha et al., 2026) for
+100 optimizer steps, with a maximum generation length of 16,384 tokens and a sampling temperature of 1.0.
+Each update uses a global batch of 256 responses (32 prompts with 8 responses per prompt) and performs
+one gradient step per rollout. Correctness is scored by a rule-based binary verifier that extracts answers
+from\boxed{...}and checks equivalence via normalization and symbolic matching (1 if correct, 0 otherwise),
+with no format reward or learned reward model. Both algorithms use group-relative advantage normalization
+with zero KL penalty and zero entropy regularization. Specifically, our GRPO implementation uses the 0/1
+reward directly with a REINFORCE objective, score centering (Marek and Ryabinin, 2026) (top-k= 128),
+response-level loss averaging, and </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>41.39±0.33
+OP↑65.97 66.01 65.45 65.62 66.13 64.83 66.06 65.72±0.47
+BWT↑−1.25−1.00−1.44−1.33−1.13−1.51−0.62 −1.18±0.30
+Table 6 evaluates the robustness of LiT across seven random seeds on TRACE. Holding the training, data-
+order, and evaluation seeds fixed at 42, we vary only the coordinate-selection seed across seven values (42–48)
+to sample seven independent random sparse supports. Despite the randomness in parameter selection, LiT
+achieves consistent performance across different runs, with an average overall performance of65.72±0.47
+and backward transfer of−1.18±0.30. These results suggest that the effectiveness of random sparse weight
+updates is not highly sensitive to the choice of random seed.
+F Effect of Coordinate Selection Strategy.
+Table 7Comparison of sparse coordinate selection strategies on sequential TRACE (Qwen3-8B). All methods share
+the exact same per-matrix trainable </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameter budget (2.7M parameters) and keep the selected coordinate set fixed
+across all eight tasks. Wanda and FISH are calibrated on 4,000 training examples (500 per task across all eight
+TRACE tasks), whereas LiT (Random) selects coordinates uniformly without any calibration data.
+Selection C-STANCE FOMC MeetingBank Py150 ScienceQA NumGLUE-cm NumGLUE-ds 20Minuten OP↑BWT↑
+Magnitude 54.85 62.50 50.03 66.15 89.75 74.07 70.15 40.72 63.53−3.55
+Wanda 45.80 64.72 19.94 52.24 83.70 69.14 67.0841.5155.52−10.64
+FISH 25.40 0.00 10.12 31.91 41.15 38.27 21.23 40.43 26.06−38.16
+LiT (Random) 55.45 68.55 56.55 67.06 91.00 77.78 70.46 40.90 65.97 −1.25
+Table 7 compares LiT (Random) against Magnitude, Wanda, and FISH Mask on sequential TRACE (Qwen3-
+8B) under identical per-matrix parameter budgets. Uniform random selection achieves the highest OP (65.97)
+and best BWT (−1.25), leading on seven of the </blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
             <dl class="detail-metadata structured-card-fields">
             <div>
               <dt>Research relevance</dt>
-              <dd>Research topics: Continual learning, Foundational advances</dd>
+              <dd>Research topics: Continual learning, Foundational advances, LLM training and reasoning</dd>
               <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
             </div>
 
@@ -107,7 +314,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -117,13 +324,13 @@
             <ul>
               <li>Decision: Highly relevant</li>
               <li>Internal screening score: 58/100</li>
-              <li>Screening category: Continual learning, Foundational advances</li>
-              <li>Tags: Continual learning, Foundational advances</li>
+              <li>Screening category: Continual learning, Foundational advances, LLM training and reasoning</li>
+              <li>Tags: Continual learning, Foundational advances, LLM training and reasoning</li>
             </ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, openalex, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:22</li><li>Last seen by Paper Scout: 2026-12-04 14:17:43</li></ul>
+            <ul><li>Metadata sources: huggingface, openalex, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:22</li><li>Last seen by Paper Scout: 2026-12-05 21:37:01</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2611.41224</li><li>arXiv: 2611.41224</li><li>OpenAlex: W7241968233</li><li>Hugging Face Daily Papers IDs: 2611.41224</li><li>arXiv IDs: 2611.41224</li><li>OpenAlex IDs: W7241968233</li></ul>
           </section>
           <section class="detail-panel">

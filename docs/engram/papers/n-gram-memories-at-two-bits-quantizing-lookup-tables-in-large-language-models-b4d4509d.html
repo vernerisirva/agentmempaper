@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../../index.html">Research feed</a> <a href="../../deep-research/index.html">Deep Research</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>N-Gram Memories at Two Bits: Quantizing Lookup Tables in Large Language Models</h1>
           <p class="hero-copy">Donghoon Han, Minseop Jung, Dong Woo Kwak, SeungJae Lee, Junhoo Lee</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,390 @@
             <p>Conditional memory expands language-model capacity through selective lookup, but the full embedding table must remain available for every possible input. We introduce Conditional Program (CP), a compressed representation that reconstructs only the rows an input requests. CP represents each row by a short code and a...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Independent scientific assessments have not been performed.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Quality screened</h2>
+      <p>This paper presents a complete, rigorous, and practically impactful contribution addressing the specific challenge of compressing sparse-lookup conditional memory tables in LLMs. The technical approach is mathematically grounded, well-abated, and extensively benchmarked against strong baselines with clear empirical validation.</p>
+      <p>The authors clearly outline the scope boundaries and limitations, noting that the uniform unrotated approach does not generalize directly to token-indexed tables (such as Gemma PLE) without protecting sensitive rows, that fitted-codebook comparisons were tested primarily on Qwen, and that serving measurements reflect eager execution on a single node.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-10-19T09:37:36.199484+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:49:34.642184+00:00.</p>
+        <p>Coverage: 106626 of 106626 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Conditional memory expands language-model
+capacity through selective lookup, but the full
+embedding table must remain available for ev-
+ery possible input. We introduce Conditional
+Program (CP), a compressed representation
+that reconstructs only the rows an input re-
+quests. CP represents each row by a short
+code and a local scale, with a reconstruction
+program shared across the table. We instan-
+tiate this representation with a Gaussian trel-
+lis, norm restoration and independently decod-
+able row records. CP&#x27;s two-bit code lowers out-
+put KL by 41–63% relative to 2-bit round-to-
+nearest. Analysis across three trained n-gram
+memory families shows that Gaussian-like co-
+ordinate statistics coexist with learned relation-
+ships among rows; at matched storage budgets,
+the shared trellis outperforms the fitted code-
+books and low-rank residual variants we test.
+For DeepSeek, it reduces </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conditional
+memory into its compressed representation.
+Specifically, CP represents each row with a short
+code and a local scale, using a decoder shared
+across the table. We model normalized row con-
+tents as the accumulation of many small learning
+contributions dispersed across coordinates; when
+these contributions are weakly dependent and none
+dominates, a Gaussian source approximation fol-
+lows from a central-limit argument. Therefore, we
+encode rows in their stored coordinate system with
+a shared Gaussian trellis (Tseng et al., 2024b). The
+local scale restores the decoded vector&#x27;s norm, and
+independently stored row records allow the run-
+time to fetch and reconstruct only requested entries
+(Figure 1). At two bits, CP reduces table storage
+by roughly four- to eightfold, with most reported
+task scores remaining close to their original values.
+For a 4,096-token DeepSeek prefill from </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>host mem-
+ory, its row layout reduces lookup time from 10.78
+to 6.54 ms compared with a QTIP tile-window de-
+1
+arXiv:2610.21810v3  [cs.LG]  21 Oct 2026
+Shared trellis rule
+small lookup + arithmetic
+local scale
+Input Addresses
+CP memory
+Code Scale
+01 10 11 …
+Independent row records
+Shared decoder Restore norm Existing readout
++ downstream model
+(a) Offline: encode each row once (b) Online: execute only selected rows
+Original row
+Low-error trellis path
+Row record
+(bf16)
+Record
+Decode
+Shared rule
+Restored row
+Row code Local scale Shared trellis Reconstructed row
+Figure 1:Conditional Program (CP).An input selects row addresses in the compressed memory. Each record
+contains a trellis code and a bf16 scale; a shared decoder reconstructs the vector, and the scale restores its norm
+before the existing readout.(a)Offline, the encoder selects a low-error trellis path and stores its code with </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We propose Conditional Program (CP), a com-
+pressed representation that preserves the selective
+access pattern of conditional memory. Rather than
+storing each embedding directly, CP represents
+each row with a short code and a reconstruction
+rule shared across the table. Specifically, each row
+ei is represented by a code ci and a local scale αi,
+and reconstructed through a shared functionf:
+ˆei =α if(c i).(6)
+The reconstruction function is shared across the
+table, while each row retains only its code and
+scale. Since reconstruction is performed only for
+requested rows, CP exchanges storage across the
+full table for computation on a small subset.
+The key challenge is to construct a shared re-
+construction rule that accurately represents diverse
+learned embeddings using short codes. We sepa-
+rate each row&#x27;s magnitude from its contents and
+define the normalized vector zi =
+√
+d ei/∥ei∥2.
+For </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To encode the Gaussian source, we instantiate the
+shared reconstruction rule using trellis-coded quan-
+tization (TCQ) (Marcellin and Fischer, 1990; Mao
+and Gray, 2010). TCQ represents a sequence of
+3
+values through a path of state transitions, allowing
+reconstruction values to be selected jointly rather
+than quantizing each coordinate independently. We
+use a Gaussian HYB bitshift trellis with tail-biting.
+For each row, the encoder searches for a low-error
+path through the shared trellis and stores its transi-
+tion symbols as ci. The reconstruction function f
+recovers the corresponding vector from these sym-
+bols using a small shared lookup table and arith-
+metic operations. All rows use the same coding rule
+and code rate, without an additional coordinate ro-
+tation.
+Although the shared source model describes nor-
+malized row contents, the magnitude of each em-
+bedding also affects the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>signal passed to the model.
+A least-squares reconstruction scale can shrink the
+decoded vector when its direction differs from the
+original row. CP instead restores the original row
+norm by setting αi =∥e i∥2/∥f(c i)∥2. This pre-
+serves the magnitude of the learned representation,
+even when doing so increases coordinate recon-
+struction error. The scale is computed once during
+encoding and stored with the corresponding row.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Execution
+CP stores each row as an independently address-
+able record containing its compressed code and
+local scale. For a row of dimension d encoded at b
+bits per coordinate, storing one 16-bit scale gives
+a rate of b+ 16/d bits per parameter before align-
+ment. The shared reconstruction rule incurs only a
+table-wide storage cost. Because each record can
+be addressed independently, compressed rows can
+be fetched and cached without accessing unrelated
+entries.
+At inference time, the original address function
+determines the requested rows A(x). For each ad-
+dress i∈A(x) , CP fetches the corresponding code
+and scale, reconstructs the embedding using Equa-
+tion 6, and passes it to the existing readout in the
+original lookup order. A fused kernel performs
+fetching and reconstruction for the selected records
+without decoding unrelated rows. The address func-
+tion, backbone parameters, and </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark Performance.We first examine
+whether CP can substantially reduce lookup-table
+storage while preserving model performance. As
+shown in Table 1, CP compresses the original ta-
+bles by approximately 4 to 8 times while retaining
+most of their benchmark performance. In particular,
+CP largely preserves performance on knowledge-
+intensive tasks where removing the lookup table
+causes substantial degradation. Compared with ex-
+isting quantization methods, CP outperforms RTN
+on the knowledge benchmarks for Qwen and Long-
+Cat, while achieving comparable performance to
+QTIP in the paired evaluations. Reducing the rate
+4
+Table 1:Lookup-table storage and downstream performance.Bits denotes code bits per value; table GB includes
+scales and offsets. Scores are on a 0–100 scale; Belebele averages eight languages. Overall equally weights the five
+task-group means. Evaluation details and all 40 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks appear in Appendices A and B.
+Task score↑
+Method Bits Table GB↓PopQA TriviaQA NQ MMLU Belebele GSM8K HumanEvalOverall
+DeepSeek-V4.1-Flash
+Original — 202.7 44.2 87.9 43.2 88.2 93.9 96.4 97.6 79.8
+w/o memory — 0.0 20.9 75.0 30.4 82.2 89.1 95.8 90.2 73.5
+RTN 3 86.0 43.9 87.9 43.5 88.3 93.9 96.8 98.2 79.92 61.4 43.1 87.8 43.1 88.7 94.1 97.0 96.3 79.7
+QTIP 2 49.2 43.8 88.2 42.9 89.5 94.0 97.6 96.3 79.8
+2 50.7 43.7 87.7 43.3 88.5 94.1 96.4 97.6 79.9CP 1.5 38.4 42.3 87.9 42.9 88.4 94.2 97.0 95.7 79.5
+Qwen3.8-Flash-Next
+Original — 102.4 36.3 82.3 42.4 86.8 93.9 87.6 95.7 75.6
+w/o memory — 0.0 26.6 73.4 37.6 85.9 91.9 83.0 94.5 72.4
+RTN 3 21.8 36.4 82.0 41.9 87.2 93.8 87.4 95.7 75.52 15.4 35.1 82.0 41.7 86.3 93.9 86.4 95.7 75.4
+QTIP 2 12.8 36.1 82.4 42.1 87.3 93.9 86.6 95.1 75.4
+2 13.4 36.4 82.2 42.1 86.8 94.0 86.8 95.7 75.5CP 1.5 10.2 35.4 82.2 42.6 86.2 94.0 86.0 95.7 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mean to weight each do-
+main equally on the logarithmic scale. As shown
+in Figure 2, at two bits, CP reduces KL divergence
+by 41 to 63% compared with RTN and achieves a
+further 3 to 9% reduction over QTIP, with the lat-
+ter improvement requiring an additional bf16 scale
+per row. The storage efficiency of CP also extends
+to higher bit rates. At 2.5 bits, CP approaches the
+fidelity of RTN 3-bit with less storage, while CP
+3-bit further improves fidelity. At higher rates, CP
+also achieves lower KL divergence than four-bit
+Table 2:Shared directions in frequently read rows.
+Energy captured by 16 fitted directions on the 4,096
+most-read held-out rows. The Gaussian reference is
+16/d.
+2-gram table Energy (%) Gaussian ref.
+DeepSeek, layer 1 19.1% 6.25%
+DeepSeek, layer 14 21.1% 6.25%
+Qwen 33.3% 10.0%
+LongCat 10.3% 6.25%
+floating-point formats while requiring less storage.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Global 0.0416 0.0346 0.0473
+No Row LS 0.0404 0.0349 0.0462
+No Row norm 0.0401 0.0327 0.0426
+Row LS and row norm use identical codes and storage.
+Global: 2.00 bpp; row: 2.06/2.10/2.06 bpp. See Appendix E.
+stores the original norm. The latter two use identi-
+cal trellis codes and storage budgets, differing only
+in their scale values. As shown in Table 4, norm
+restoration consistently achieves lower output KL
+divergence across all three models, indicating that
+minimizing row reconstruction error does not nec-
+essarily preserve model behavior most effectively.
+We also find no statistically resolved benefit from
+within-row rotation, while frequency-based bit allo-
+cation does not consistently generalize across text
+domains. These results support CP&#x27;s use of norm
+restoration, without rotation, and uniform bit allo-
+cation.
+Additional experimental protocols, complete
+benchmark results, and </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the benefits of Conditional Programs
+(CPs) for model serving. We first measure the cost
+of reconstructing selectively requested rows, then
+examine how the reduced memory footprint affects
+serving performance and workload capacity.
+6
+Table 5:Memory and workload capacity on DeepSeek.Backbone and lookup tables reside on H200 GPUs.
+Four-GPU timings report mean±standard deviation over three runs.
+(a) Four GPUs: memory and latency↓
+Metric / workload FP8 NVFP4CP 2-bit
+Table memory (GB/GPU) 50.7 27.6 12.7
+Prefill,8×4k (s) 64.66±2.49 13.26±0.28 13.27±0.22
+Decode, batch 8 (ms/step) 795.7±11.1 788.9±10.0 792.9±6.3
+Decode, batch 512 (s/step) OOM 4.03±0.03 4.05±0.06
+Prefill, 64k tokens (s) OOM 59.81±4.75 18.23±0.01
+(b) Eight GPUs: largest successful tested workloads
+Format Table GB/GPU↓Decode batch↑Prefill tokens↑
+FP8 25.3 1,024 96k
+CP 2-bit 6.3 ≥2,048 ≥128k
+(a) OOM: all three runs </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Engram layers. With tables stored in
+GPU high-bandwidth memory (HBM), CP com-
+pletes the requests in 0.190 ms, compared with
+0.221 ms for the tile-window decoder. When ac-
+cessing pinned host DRAM over PCIe, the corre-
+sponding times are 6.54 ms and 10.78 ms. These
+results demonstrate that CP&#x27;s row-wise representa-
+tion supports efficient selective lookup, with partic-
+ularly large benefits when accessing tables across
+PCIe. We report the mean of five independent
+run medians, each measured over 100 timed calls
+after 20 warm-up calls. Additional comparisons
+and memory-access analyses are provided in Ap-
+pendix G.1.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coverage.Our conclusions concern post-
+training compression of three models with hashed
+lookup tables; they need not extend to other mem-
+ory architectures, including token-indexed tables
+(Appendix H). Most downstream comparisons use
+the two primary code rates, with less task coverage
+at higher rates than in the KL sweep. Small
+task-score differences do not establish equivalence.
+Analysis.The fitted-codebook and structured-
+residual comparisons evaluate output KL only
+on Qwen, limiting their generality across models.
+Some equal-budget comparisons use interpolated
+trellis values without uncertainty estimates. The
+Gaussian source approximation does not establish
+how training produces the observed row statistics.
+Deployment.Serving measurements use a single
+node and eager inference; optimized engines may
+spend a different fraction of time on lookup. Some
+configurations have only one </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each domain is tokenized with the model&#x27;s own
+tokenizer and cut into 2,047-token chunks: 128
+per domain for web, code, math, chat and multi5
+(262,016 tokens), and 16 per language for the 15
+languages of multi15 (491,280 tokens), 880 chunks
+per setting. Documents are normally truncated to
+4,000 characters, and those under 200 characters
+are dropped; short multi15 language sets fall back
+to untruncated documents.
+Statistics.All intervals are 95% percentile boot-
+strap intervals with seed 0. Task scores and ben-
+efit retained use 2,000 item-bootstrap replicates;
+KL uses 2,000 replicates over 2,047-token chunks,
+paired across settings for ratios; paired task differ-
+ences use 10,000 item replicates.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 10–12 give per-task score differences in per-
+centage points. All methods in a pair use the same
+sampled items in each bootstrap replicate. Inter-
+vals describe individual comparisons and are not
+adjusted for testing many tasks. A confidence in-
+terval containing zero does not establish that two
+methods are equivalent.
+For the seven-task knowledge group, the two-
+bit representation improves on RTN by 0.67 [0.27,
+1.06] points on Qwen and 0.82 [0.23, 1.41] on
+LongCat; DeepSeek gives 0.40 [ −0.04, 0.84].
+The corresponding comparisons with QTIP in-
+clude zero, as do the PopQA and combined
+GSM8K/HumanEval comparisons in every model.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.0087 .0145 .971
+CP, 3.5-bit code 3.56 87.6 .0201 .0306 .954 3.60 23.0 .0167 .0274 .955 3.56 14.0 .0116 .0184 .967
+CP, 3-bit code 3.06 75.3 .0235 .0401 .951 3.10 19.8 .0197 .0291 .952 3.06 12.0 .0170 .0244 .961
+CP, 2.5-bit code 2.56 63.0 .0295 .0573 .947 2.60 16.6 .0250 .0324 .947 2.56 10.1 .0264 .0360 .953
+CP, 2-bit code2.06 50.7 .0401 .0884 .941 2.10 13.4 .0327 .0438 .940 2.06 8.1 .0426 .0591 .941
+CP, 1.5-bit code 1.56 38.4 .0593 .144 .930 1.60 10.2 .0477 .0718 .930 1.56 6.1 .0692 .0992 .926
+Paired KL ratio, geometric mean over domains [95% CI]
+CP 1.5 / RTN 2-bit .863 [.856, .871] .812 [.797, .829] .596 [.587, .604]
+CP 2 / RTN 2-bit .585 [.579, .592] .556 [.546, .567] .366 [.360, .372]
+CP 2 / QTIP 2.0 .968 [.959, .977] .943 [.917, .969] .910 [.900, .919]
+CP 2 / RTN 3-bit 1.368 [1.352, 1.383] 1.281 [1.242, 1.319] 1.541 [1.521, 1.561]
+CP 2.5 / RTN 3-bit 1.009 [1.000, 1.017] .977 [.950, </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 15 compares trained rows with dimension-
+matched Gaussian references. Read counts come
+from a sample of 726,000 fineweb-edu documents.
+We tokenize the sample with each model&#x27;s tok-
+enizer, which gives 727M–755M tokens. For each
+token we compute the rows it reads with our reim-
+plementation of the model&#x27;s address computation.
+The reimplementation uses each model&#x27;s per-head
+row offsets and table sizes, and it matches the orig-
+inal addresses bit for bit. We then count the reads
+of every row. Rows read per token is the total count
+divided by the number of tokens, which gives the
+48, 16 and 12 of Table 6. These counts set the
+access skew and the read-weighted statistics of Sec-
+tion 4.3. They also set the frequency tiers of Ta-
+bles 21 and 22 and the hot-row cache of Section 5.
+The sample is English web text only.
+Statistic DeepSeek Qwen LongCat Gaussian
+d256 160 256 256/160
+Kurtosis </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.0285]
+Fitted VQ,65,536×82.1 .0226 [.0184, .0269]
+Mean + trellis 2.1 .0193 [.0160, .0229]
+Mean + 4 PCs + trellis 2.5 .0188 [.0156, .0220]
+Shared trellis curve 2.5 .0144
+Table 16: Source-code comparisons on held-out Qwen
+text. Rates include per-row gains and structural coeffi-
+cients. The final row interpolates the trellis curve in log
+KL; its uncertainty is not reported. The fitted codebooks
+and structural variants use the protocol in Appendix D.2.
+and .091 for the 65,536×8 codebook. Table 16
+gives the corresponding Qwen KL comparisons.
+The mean-and-PC representation improves on the
+2-bit trellis only by using more storage; at its rate,
+the interpolated trellis-only curve predicts lower
+KL. This matched-rate value was not measured
+in a separate run. Mean subtraction alone gives a
+smaller improvement of 2.4% [0.1, 4.5].
+Synthetic rank sweep.To test whether low rank
+alone favors fitted </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 17 compares the chosen trellis with other
+published codes. It compares the E8P lattice code
+of QuIP#, AQLM and HIGGS with the trellis code
+on Qwen in the shared benchmark. The comparison
+includes baseline configurations and variants with
+per-row norm restoration. With norm restoration
+on every code, the trellis code has lower KL than
+E8P, AQLM and HIGGS (paired ratios .877, .875
+and .836).
+E Scale, Rotation, and Allocation</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>not
+statistics treating all 500 calls as independent runs.
+At 4,096 tokens, CP and tile windows take
+0.1905±0.0034 and 0.2210±0.0034 ms in HBM,
+and 6.544±0.022 and 10.781±0.091 ms from host
+DRAM. The per-run tile-window/CP time ratios
+average 1.160±0.003 and 1.648±0.017 , respec-
+tively. Randomizing the CP code payload while
+preserving scales gives ratios of 1.163±0.003 and
+1.674±0.031 under the same protocol, retaining
+the direction and approximate size of the prefill
+advantage. All 20 processes across both payload
+conditions and placements pass correctness checks,
+with 20,000 timed calls in total. HBM decode differ-
+ences are small, and the batch-64 ordering reverses
+in one of five runs with real CP codes; we do not
+claim a consistent HBM decode advantage.
+The unfused controls in the top block use sepa-
+rate gather and decode kernels on the eight-GPU
+node described above; compare </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>test for the results on hashed memories.
+Sensitive rows.Most PLE rows have per-row
+kurtosis 3.3–3.5, moderately above the Gaussian
+value of 3. The BOS row and the rows of about 100
+frequent tokens have heavy tails. These rows are
+read in a few sensitive layers, and they dominate
+the loss. At 2.0 bpp without rotation, QTIP gives a
+worst-domain KL of .106 on E2B and .162 on E4B
+(Table 26). Keeping the BOS row and the top-100
+rows in bf16 costs 0.006 bpp and lowers these to
+.027 and .028. This gives similar worst-domain KL
+to QTIP with rotation (.033 and .029). On E2B-it,
+rotation is better (.126 against .140). These token-
+indexed tables therefore require a different treat-
+ment of sensitive rows from the uniform, unrotated
+representation in Section 3. In the tested hashed ta-
+bles, protecting sequence-start rows changes aggre-
+gate KL by at most 1% on DeepSeek and LongCat
+(Table 20 in </blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
@@ -107,7 +472,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../deep-research/index.html">Deep Research</a> <a href="../engram/index.html">Engram</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Advantage Matching: A General Reinforcement Learning Framework for LLM Reasoning</h1>
           <p class="hero-copy">Kien Do, Tu Nguyen, Vu-An Hoang, Cuong Pham, Trung Le, Khoat Than, Dieu Hoang Vu, Tuc Nguyen</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,263 @@
             <p>Reinforcement learning (RL) has emerged as a promising paradigm for improving reasoning in large language models (LLMs), enabling models to optimize full reasoning trajectories using task-level feedback. However, existing RL-based approaches suffer from several limitations, including reliance on surrogate objectives...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a theoretically motivated, well-formulated reinforcement learning approach with rigorous mathematical justifications and extensive experimental benchmarks across multiple model backbones and domains, demonstrating solid performance improvements over standard baselines.</p>
+      <p>The authors explicitly acknowledge limitations including restricting experiments to math and code tasks rather than broader modalities, preliminary treatment of distribution shifts in hybrid online-offline learning, and leaving deeper theoretical links to variational control/score matching to future work.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:43:52.796404+00:00.</p>
+        <p>Coverage: 86461 of 86461 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that the
+optimal policy emerges as a fixed point when these two quantities are matched, yielding a principled
+optimization objective without relying on conventional surrogate objectives. For LLM reasoning,
+this formulation naturally enables trajectory-level optimization, supports critic-free estimation of
+soft advantages, and extends seamlessly to off-policy and offline settings, allowing it to accomodates
+diverse data sources while controlling the bias–variance trade-off. Extensive experiments across
+diverse mathematical reasoning and code generation benchmarks and model families demonstrate
+that AM consistently outperforms existing RL-based approaches, validating its effectiveness and
+generalizability.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Although the identity in Eq. 7 does not directly yield the optimal policy π∗, as it depends on the
+unknown A∗,β, it nevertheless provides a useful characterization that can guide policy optimization.
+This insight is formalized in the following theorem.
+Theorem 1.For the KL-regularized RL objective described in Eq. 1, the identity π(a|s) =
+πref (a|s) exp
 
-        <ul></ul>
+Aπ,β (s,a)
+β
+
+holds for all(s, a)if and only ifπisπ ∗.
+Proof.See Appendix A.3.
+Theorem 1 leverages the γ-contraction property of the soft Bellman optimality operator (Eq. []) to
+establish that is π∗ the unique fixed point of the pointwise matching condition between π(a|s) and
+πref (a|s) exp
+
+Aπ,β (s,a)
+β
+
+. This characterization motivates ourAdvantage Matching(AM)objective,
+defined as follows:
+LAM (θ) :=E p(s,a)
+&quot;
+1
+2β
+
+βlog πθ (a|s)πref (a|s) −A π ¯θ,β (s, a)2# (10)
+Ep(s,a)
+&quot;
+1
+2
+
+log πθ (a|s)πref (a|s) − Aπ ¯θ,β (s, a)β </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Consider an episodic setting in which a trajectory τ= (a 0, s1, a1, ..., sT ) of horizon T is generated
+by a policy π from an initial state s0. We reinterpret this episode as asingle-step macro-transitionby
+defining the initial macro states 0 =s 0, the macro actiona 0 = (a0, s1, a1, ..., sT−1 , aT−1 ), and the
+terminal macro states 1 =s T reached froms 0 after executinga 0.
+To estimate Aπ,β (s0, τ)≡A π,β (s0,a 0), we samples M trajectories
+
+τ (i)	Mi=1 independently from
+π(·|s 0)and apply a leave-one-out (LOO) Monte Carlo estimator [18, 1] as follows:
+Aπ,β
+
+s0, τ(i)
+
+≈ R
+
+τ (i)
+
+− 1M−1 Xj̸=i
+
+R
+
+τ (j)
+
+−βlog π
+
+τ (j)|s0
+πref
+
+τ (j)|s0
+!
+=R
+
+τ (i)
+
+−Bπ ¯θ (s0)
+(15)
+whereB π ¯θ (s0)is an action-independent baseline defined by the LOO average.
+Based on the above estimator of Aπ,β
+
+s0, τ(i), we propose anunbiased critic-free trajectory-level
+Advantage Matching (AM-Traj) </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loss:
+Lon-policyAM-Traj (θ) =E p(s0)Eτ∼π ¯θ(·|s0)
+&quot;
+1
+2β
+
+βlog πθ (τ|s 0)πref (τ|s 0) −A π ¯θ,β (s0, τ)2# (16)
+=E p(s0)E{τ (i)}Mi=1∼π ¯θ(·|s0)
+
+ 1
+2β
+
+βlog πθ
+
+τ (i)|s0
+πref
+
+τ (i)|s0 − R
+
+τ (i)
+
++B π ¯θ (s0)
+!2
+
+(17)
+One can instead trade variance for simplicity by adopting baselines that do not depend on π¯θ such
+as B1 (s0) = 0 or B2 (s0) = 1M−1 Pj̸=i R τ (j). The former corresponds to directly matching
+βlog πθ(τ|s 0)πref(τ|s 0) to the soft Q-value.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In theoff-policysetting, trajectories τ are sampled from asamplingpolicy πs instead of the current
+policy π¯θ, yielding advantages Aπs,β (τ|s 0) rather than Aπ ¯θ,β (τ|s 0). A straightforward way to
+4
+mitigate sampling bias is to incorporate importance weights w¯θ (s0, τ) =π ¯θ(τ|s 0)πs(τ|s 0) into the objective:
+˜Loff-policyAM-Traj (θ) =E p(s0)Eτ∼π s(·|s0)
+&quot;
+1
+2β w¯θ (s0, τ)
+
+βlog πθ (τ|s 0)πref (τ|s 0) −A πs,β (s0, τ)2# (18)
+However, this formulation only compensates for the mismatch in the sampling distribution τ∼
+πs (·|s0) while the advantage target Aπs,β itself remains biased. To better balance bias and variance,
+we introduce several alternative off-policy objectives, described in Appendix A.8. Among these
+variants, we find that thetrajectory-level Hard Advantage Matching (HAM-Traj)objective performs
+particularly well in practice:
+Loff-policyAM-Traj (θ) =E p(s0)Eτ∼π s(·|s0)
+&quot;
+1
+2β </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>w¯θ (s0, τ)
+
+βlog πθ (τ|s 0)πref (τ|s 0) − R(τ)−E τ ′∼πs(·|s0) [R(τ ′)]2#
+(19)
+Notably, the trajectory-level importance weight w¯θ (s0, τ) = π ¯θ(τ|s 0)πs(τ|s 0) = QT−1t=0 π ¯θ(at|st)πs(at|st) typically
+decreases with trajectory length, since π ¯θ(at|st)πs(at|st) &lt;1for most state-action pairs(s t, at)in the trajec-
+tory τ sampled from πs. Consequently, the importance weights naturally downweight excessively
+long trajectories. This behavior implicitly regularizes the policy toward generating more concise
+reasoning chains while still producing correct final answers. (see Appendix C.3)
+Our AM framework also naturally extends toofflineRL. Let D∗ ={(s 0, τ)}denote a dataset of
+expert demonstrations, where trajectories τ are assumed to be sampled from the optimal policy π∗.
+We define the offline trajectory-level AM loss (see Appendix A.5 for motivation) as:
+LofflineAM-Traj (θ) :=E </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>20.6
++ GSPO 5.4 2.3 22.3 42.8 22.1 13.9 18.1
++ Dr. GRPO 6.0 1.7 30.0 48.925.917.4 21.7
++ AM (ours) 7.5 2.5 29.1 52.7 25.8 19.1 22.8
++ AM-hybrid (ours) 8.1 2.3 30.8 52.8 25.3 19.9 23.2
+Qwen2.5-7B-Instruct11.5 6.9 53.0 75.8 34.0 33.2 35.7
++ GRPO 14.4 11.5 53.6 77.0 36.6 39.8 38.8
++ GSPO 14.0 9.8 52.0 77.0 37.3 39.5 38.3
++ Dr. GRPO 13.1 10.2 54.8 76.837.539.7 38.7
++ AM (ours) 14.8 13.3 57.5 78.1 37.5 42.1 40.6
++ AM-hybrid (ours) 13.8 12.1 58.6 77.8 36.2 41.2 40.0
+Qwen2.5-Math-7B18.1 7.7 49.5 65.2 28.0 33.2 33.6
++ GRPO 18.3 10.8 58.1 80.1 34.7 39.6 40.2
++ GSPO 20.0 11.5 58.8 79.0 33.8 39.6 40.5
++ Dr. GRPO 19.8 11.9 60.3 80.3 34.6 40.4 41.2
++ TBRM (offline) 16.2 12.5 55.9 76.4 33.3 40.3 39.1
++ TBRM (online)23.810.8 64.5 77.3 34.1 39.6 41.0
++ AM (ours) 22.3 16.2 63.0 81.1 35.5 41.1 43.2
++ AM-hybrid (ours) 19.8 16.7 67.3 84.1 38.2 45.5 45.3
+Table 1: Pass@1 performance of different models </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We follow prior work [33, 38, 12] and evaluate our method on six standard mathematical reasoning
+benchmarks: AIME24, AIME25, AMC23, MATH-500 [13], Minerva Math [19], and OlympiadBench
+[11]. For code generation, we evaluate on five benchmarks: HumanEval [ 6], HumanEval+ [24],
+MBPP [2], MBPP+ [24], and LiveCodeBench [17]. HumanEval+ and MBPP+ extend their original
+counterparts with substantially more test cases, enabling a more rigorous assessment of functional
+correctness. LiveCodeBench collects problems from recent programming contests, which reduces the
+risk of data contamination.
+Performance is assessed using the Pass@k metric, which measures the probability that at least one of
+k sampled solutions is correct. An unbiased, numerically stable estimate of Pass@k [6] is given by:
+Pass@k = Eproblem
+h
+1− C(n−c,k)C(n,k)
+i
+where n≥k denotes the number of generated samples and c the
+number of </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correct ones.nis set to 16 by default.
+We compare our method with current critic-free online RL methods for LLM reasoning including
+GRPO [33], Dr.GRPO [25], GSPO [40], and TBRM [39].</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2000 2500 3000 3500 4000
+30
+35
+40
+45
+Olympiad-Bench
+Steps
+Pass@1
+AM_online AM_hybrid GSPO GRPO Dr-GRPO
+Figure 1: Pass@1 performance curves of Qwen2.5-Math-7B finetuned with our method and other RL
+baselines across multiple benchmarks over the course of training.
+described in Eq. 19 for training. A detailed comparison with alternative off-policy objectives is
+presented in Section. 5.3.1.
+Following prior work [ 33], we train with two reward components: a format reward and an ac-
+curacy reward. The format reward is set to 1 if the generated output adheres to the structure
+&lt;think&gt;[Solution]&lt;/think&gt;&lt;answer&gt;\boxed{[Final answer]}&lt;/answer&gt; , and 0 otherwise. The for-
+mat and accuracy rewards are combined with weights of 1/3 and 2/3, respectively.
+For mathematical reasoning experiments, the accuracy reward is assigned a value of 1 when a
+valid answer can be extracted from the output and matches </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the ground-truth answer. The answer-
+matching function is adapted from the official implementation of the DeepMath-103k paper. For
+code generation experiments, the system prompt instructs the model to place its final solution in a
+self-contained def solution() function within a python code block. The accuracy reward is set
+to 1 if the code block can be successfully extracted and the resulting solution passes all test cases, and
+0 otherwise. To evaluate correctness, the extracted solution is embedded in a test script and executed
+against the test inputs and expected outputs provided with each problem.
+Unless otherwise specified, we employ LoRA [ 14] with rank 64, scaling factor α = 128, and
+dropout rate 0.05. Models are finetuned on either DeepMath-103k (math reasoning) or TACO (code
+generation) for 4,000 iterations using the AdamW optimizer. We use a learning rate of 2e-5 and a
+warmup </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method HumanEval HumanEval+ MBPP MBPP+ LiveCodeBench Avg.
+Qwen2.5-7B-Instruct75.3 69.2 69.4 65.5 24.2 60.7
++ GRPO 80.6 74.5 74,.9 71.1 39.6 68.1
++ GSPO 80.1 75.1 73.8 70.0 40.2 67.8
++ Dr. GRPO 81.1 75.475.8 71.239.7 68.6
++ AM (ours) 83.7 77.6 74.9 71.1 41.4 69.7
++ AM-hybrid (ours) 84.9 78.8 75.1 71.2 40.9 70.2
+Qwen2.5-Coder-7B-Instruct81.6 75.4 70.2 65.2 26.3 63.7
++ GRPO 88.083.4 77.4 72.9 42.5 72.8
++ GSPO 86.8 82.2 76.8 71.6 43.3 72.1
++ Dr. GRPO 88.0 81.6 76.9 72.2 43.3 72.4
++ AM (ours) 87.9 83.0 78.1 73.8 45.6 73.7
++ AM-hybrid (ours) 88.3 82.4 77.3 72.3 46.2 73.3
+Table 2: Pass@1 performance of different models finetuned using our method and baseline online
+RL approaches across various code generation benchmarks. The best and second best results are
+highlighted inboldand underlined, respectively.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Math reasoningAs shown in Table 1, AM consistently outperforms competing baselines across
+most mathematical reasoning benchmarks. Specifically, with Qwen2.5-7B-Instruct as the back-
+bone, AM improves Pass@1 by 1.8% over GRPO. In the case the backbone is Qwen2.5-Math-7B,
+our method achieves approximately 2% higher Pass@1 than both Dr. GRPO and TBRM. These
+improvements are also consistent across Pass@kwithk∈ {2,4,8}(see Appendix C.1).
+Incorporating additional offline data further improves the performance of Advantage Matching (AM)
+when training Qwen2.5-Math-7B, yielding approximately a 2% increase in Pass@1 relative to the
+purely online variant. In contrast, for Llama3.1-8B-Instruct and Qwen2.5-7B-Instruct, the perfor-
+mance gap between AM and AM-hybrid is marginal, with AM-hybrid even underperforming AM
+on several benchmarks. We conjecture that the reasoning trajectories produced by </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prioritizing
+alignment with offline solutions before effectively learning to optimize rewards on online samples.
+Once the model adapts to the offline data distribution and successfully extracts useful reasoning
+patterns – particularly for math-specialized models – its performance improves substantially and
+eventually surpasses all baseline methods.
+Code generationBeyond mathematical reasoning, our method also demonstrates effectiveness
+in code generation, achieving Pass@1 improvements of approximately 1%–4% across different
+experimental settings. For instance, with Qwen2.5-Coder-7B-Instruct as the backbone, AM and AM-
+hybrid outperform Dr. GRPO by 2.3% and 2.9%, respectively, on the challenging LiveCodeBench
+benchmark.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced Advantage Matching (AM), a general KL-regularized RL framework for LLM rea-
+soning that learns the optimal policy through a principled relationship between policy ratios and
+soft advantages. We further derived trajectory-level, off-policy, and offline extensions of AM, and
+demonstrated both the effectiveness and soundness of our approach through consistent improvements
+over existing RL-based reasoning baselines on challenging reasoning benchmarks.
+Our work nevertheless has several limitations. First, our experiments are restricted to mathematical
+reasoning with LLMs, and it remains an important direction to extend AM to broader settings
+such as VLM, VLA, and general control problems. Second, although AM is closely connected to
+broader variational optimization frameworks, including stochastic optimal control and score matching
+in diffusion models, we leave a detailed </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>theoretical analysis of these connections to future work.
+Finally, our investigation of hybrid online–offline learning remains preliminary, relying on a simple
+combination of online and offline objectives and comparisons only against the online variant of our
+method. Developing more principled strategies for integrating online and offline RL under distribution
+mismatch remains an important direction for future research.
+10</blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
@@ -107,7 +345,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

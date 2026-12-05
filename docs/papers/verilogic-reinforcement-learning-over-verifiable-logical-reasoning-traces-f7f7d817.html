@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../deep-research/index.html">Deep Research</a> <a href="../engram/index.html">Engram</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>VeriLogic: Reinforcement Learning over Verifiable Logical Reasoning Traces</h1>
           <p class="hero-copy">ZeLiang Chen, Yunyao Zhang, Xinglang Zhang, Wenbing Li, Junqing Yu, Zikai Song</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,175 @@
             <p>Logical reasoning derives conclusions from premises through explicit intermediate inference steps, providing a natural basis for process-level verification and supervision. However, existing learning methods often rely on response-level outcome signals, which overlook heterogeneous correctness within the reasoning t...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper provides an exceptionally well-specified neuro-symbolic reinforcement learning pipeline. Methodological mechanisms, mathematical formulations of advantage routing, formal environment setups, and baseline comparisons are clearly delineated and validated across multiple benchmarks.</p>
+      <p>The authors acknowledge that verification depends on translation fidelity to Lean4, that two failed proofs do not formally certify the Unknown label, and that Non-CoT improvements are smaller than in full structured reasoning mode.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:44:35.192522+00:00.</p>
+        <p>Coverage: 72379 of 72379 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(1)Verification-Grounded Reasoning
+Environment Constructiongrounds logical reasoning into explicit intermediate states and formally checkable proof obligations,
+making the internal reasoning process accessible to verification and learning; (2)Logical Structured Policy Optimizationlearns
+from verifier feedback through complementary global and local rewards, jointly optimizing the overall reasoning outcome while
+providing targeted optimization signals to different intermediate reasoning paths; and (3)Verifier-Guided Iterative Refinementacts
+on verifier feedback by leveraging proof states and error messages to iteratively diagnose and repair failed reasoning. Experiments on
+six logical reasoning benchmarks show consistent gains over strong baselines, with average improvements of 6.39% and 5.00% on
+Qwen3 and Llama-3.1. These results highlight the value of making logical reasoning traces </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VeriLogic turns internal logical reasoning into explicit and verifiable learning objects and organizes the overall process into a
+unified &quot;Grounding–Optimization–Refinement&quot; framework.Verifiable Reasoning Environment Constructionexposes
+distinct reasoning paths and their proof targets, establishing a formally checkable reasoning space.Logical Structured Reasoning
+OptimizationemploysPath-Specific Advantage Routing GRPO (PSAR-GRPO)to combine the global outcome advantage
+with local advantages associated with different reasoning traces, allowing distinct correctness states within the reasoning process
+to receive corresponding fine-grained optimization signals.Verifier-Guided Iterative Refinementleverages proof states and error
+messages to diagnose and repair failed reasoning. Figure 2 illustrates the overall VeriLogic pipeline, while Algorithm 1 summarizes
+the complete procedure.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is insufficient to support either provable conclusion and therefore does not require a formal proof target.
+This construction decomposes an otherwise implicit logical judgment into multiple reasoning paths with explicit semantics and
+proof targets, allowing different paths to be verified independently and providing the basis for subsequent fine-grained policy
+optimization over different reasoning states. The complete definition is provided in Appendix A.1.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the response-level rewards within the group to obtain the global advantage:
+𝑅G𝑖 =𝜆𝑎𝑅ans(𝑜𝑖,𝑦)+𝜆 𝑓𝑅fmt(𝑜𝑖), 𝐴 G𝑖 = 𝑅G𝑖 −𝜇𝑢,𝐺𝜎𝑢,𝐺+𝜖 .(2)
+Here,𝑅ans measures whether the final three-way answer matches the target label, while 𝑅fmt measures whether the complete
+response satisfies the predefined structured-output constraints.𝜇𝑢,𝐺 and𝜎𝑢,𝐺 denote the mean and standard deviation of the global
+rewards within the rollout group, respectively. The resulting global advantage is broadcast to all valid tokens in the response,
+providing a unified task-level optimization signal for the complete reasoning process. Since this shared signal captures only the
+HUST Media Lab·media.hust.edu.cn 4
+VeriLogic: Reinforcement Learning over Verifiable Logical Reasoning Traces
+overall outcome and cannot distinguish correctness differences among the three reasoning paths, we further introduce path-level
+local advantages </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for fine-grained optimization.
+Path-specific local advantage.While the global advantage supervises the overall outcome of a response, it cannot distinguish
+correctness differences among the reasoning paths within the same response. We therefore introducePath-Specific Advantage
+Routing GRPO (PSAR-GRPO), which augments the global advantage with an independently constructed local advantage for
+each reasoning path. Let
+R={pos,neg,unk}
+denote the Positive, Negative, and Unknown Paths, respectively. For path𝑟 in response𝑖, we define the path-level local reward as
+𝑅L𝑖,𝑟 =𝜆𝑝𝑅path(𝑜(𝑟)𝑖 ,𝑦)+I[𝑟∈{pos,neg}]𝜆 𝑣𝑅ver(𝑜(𝑟)𝑖 )+𝜆 𝑐𝑅cons(𝑜(𝑟)𝑖 ,𝑜𝑖),(3)
+where𝑅path measures the correctness of the reasoning state expressed by the current path, 𝑅ver evaluates the validity of the
+corresponding proof in the Positive and Negative Paths according to Lean4 verification, and𝑅cons measures consistency among </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>global
+advantage and route them to their corresponding reasoning regions for policy optimization.
+Policy objective.Finally, we combine the global advantage with the path-specific local advantages to construct the token-level
+advantage used for policy optimization. Let𝑀𝑖,𝑡,𝑟 = 1if and only if token 𝑡 belongs to the content span of path𝑟 in response𝑖. We
+define
+𝐴PSAR𝑖,𝑡 =𝐴 G𝑖 +𝜆 ∑︁
+𝑟∈R
+𝑀𝑖,𝑡,𝑟𝐴L𝑖,𝑟,(5)
+where𝐴G𝑖 is broadcast over the complete response, whereas the path-specific advantage𝐴L𝑖,𝑟 acts only on its corresponding reasoning
+region through the path mask. The complete response therefore remains supervised by the global task outcome, while individual
+reasoning paths receive distinct local corrections according to their own correctness states.
+We then use the resulting token-level advantages in the clipped GRPO objective with KL regularization:
+LPSAR-GRPO(𝜃)=− 1𝐾 𝐾∑︁𝑖=1 1|T𝑖| ∑︁𝑡∈T𝑖 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>𝑡∈{Prove(𝑃),Prove(¬𝑃),NoProof}.(8)
+For proof actions, let𝐺(𝑎𝑡)=𝑃 when𝑎𝑡 =Prove(𝑃) and𝐺(𝑎𝑡)=¬𝑃 when𝑎𝑡 =Prove(¬𝑃) . Lean4 verifies the current proof
+attempt and returns
+𝐹𝑡 =V(Γ,𝐺(𝑎 𝑡),𝑎𝑡)∈{Success,Progress,Error}, 𝑎 𝑡 ≠NoProof.(9)
+Here,Successindicates that the proof is accepted,Progressdenotes an incomplete proof with a proof state that can support
+further refinement, andErrorindicates a formal error. For an unsuccessful proof attempt, the model updates its reasoning context
+using𝐹𝑡 and continues refinement, allowing up to three additional repairs after the initial attempt. If the model selectsNoProof,
+or no valid proof is obtained within the given budget, the system falls back to the final three-way prediction generated from the
+current three reasoning paths.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Table 1, VeriLogic achieves the highest average accuracy across all three backbones, outperforming the strongest
+corresponding baselines by 1.83, 6.39, and 5.00 percentage points on Qwen3-8B, Qwen3-4B, and Llama-3.1-8B, respectively. These
+HUST Media Lab·media.hust.edu.cn 6
+VeriLogic: Reinforcement Learning over Verifiable Logical Reasoning Traces
+Table 1.Main results under the Lean4-formalized setting.Accuracy is reported for each dataset, and Avg. denotes the average over six
+benchmarks.↑ indicates higher is better. Δ reports VeriLogic minus the strongest corresponding baseline in each column. Averages and differences
+are computed before rounding.
+Model Method MultiLogic Proof Writer FOLIO ProverQA LogiQA e-SNLI Avg.↑
+Qwen3-8B
+Base 92.67 85.33 88.00 89.33 91.67 93.00 90.00
+GRPO 94.67 88.00 90.50 91.00 95.67 96.33 92.70
+LogicReward 95.67 92.67 92.50 94.33 96.00 97.00 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>94.70
+LPT 96.00 89.33 90.50 90.67 96.33 98.00 93.47
+VeriLogic (ours) 96.67 96.67 94.50 95.33 96.67 99.33 96.53
+Δ+0.67 +4.00 +2.00 +1.00 +0.34 +1.33 +1.83
+Llama-3.1
+8B
+Base 55.33 45.67 57.00 48.33 58.67 74.00 56.50
+GRPO 59.67 49.33 61.00 52.67 63.33 80.33 61.06
+LogicReward 56.33 52.33 64.00 60.67 60.00 81.00 62.39
+LPT 60.33 51.67 60.50 57.67 61.33 77.67 61.53
+VeriLogic (ours) 61.00 60.67 68.00 62.67 64.67 87.33 67.39
+Δ+0.67 +8.33 +4.00 +2.00 +1.33 +6.33 +5.00
+Qwen3-4B
+Base 81.67 69.67 73.50 69.33 83.67 82.33 76.70
+GRPO 85.67 74.33 77.50 74.33 88.00 86.33 81.03
+LPT 88.00 79.67 80.00 78.00 90.00 88.67 84.06
+VeriLogic (ours) 92.33 94.00 88.00 82.67 93.67 92.00 90.44
+Δ+4.33 +14.33 +8.00 +4.67 +3.67 +3.33 +6.39
+Figure 3.Component ablation of VeriLogic on Qwen3-8B.Macro-averaged accuracy over six logical reasoning datasets under formalization,
+GRPO, PSAR-GRPO, verifier-guided refinement, and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ablation setup.We isolate the contributions of verifiable formalization, PSAR-GRPO, and verifier-guided iterative refinement
+on Qwen3-8B. The ablation follows the dependency structure of the framework, with test-time refinement evaluated only on
+formalized inputs. All settings use the same 1,700-example evaluation set as the main experiments: 300 examples per dataset, except
+FOLIO with 200. We report macro-averaged accuracy over the six datasets.
+Component analysis.Figure 3 summarizes the results on Qwen3-8B.Formalizationprovides the largest single-component
+gain, increasing average accuracy from 80.70% to 90.00%.Formalization + GRPOreaches 92.70% with the same formalized
+inputs and global response-level reward, whereas the matched random-reward control reaches 91.94%.PSAR-GRPOfurther
+HUST Media Lab·media.hust.edu.cn 7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>72.75−19.95
+Full-response 90.76−1.94
+Random-region 86.86−5.84
+Correct routing (ours) 93.67 +0.97
+Q3: Path-specific advantage routing.We compare the correct path-specific
+advantage routing in VeriLogic with several alternative assignments. Figure 3 places
+the routing result within the overall component ablation, while Table 2 further
+compares different routing strategies. All settings share the same structured outputs,
+reward definitions, and training budget.Correct routingapplies the local advantages
+of the Positive, Negative, and Unknown Paths to their corresponding reasoning paths.
+Swapped routingexchanges the local advantages of the Positive and Negative
+Paths,full-response broadcastapplies each path-level local advantage to the entire
+response, andrandom-region routingassigns each local advantage to a random
+token span with the same length as its intended path.
+As shown in Table 2, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correct routing achieves 93.67% average accuracy, compared with 90.76% for full-response broadcast, 86.86%
+for random-region routing, and 72.75% for swapped routing. These results indicate that local advantages must not only provide
+finer-grained supervision, but also be correctly aligned with their corresponding reasoning paths.
+Figure 5.Verifier feedback by repair round.
+Q4: Iterative verifier feedback.As shown in Figure 5, the formalization pass
+rate increases from 58.0% to 99.6% across verifier-guided repair rounds, while the
+proof pass rate rises from 42.3% to 76.4%. The two curves measure formalization
+validity and successful proof construction, respectively. Lean4 error messages and
+proof states are fed back to guide subsequent repairs, yielding consistent gains
+at both stages. Formalization mainly requires correcting declarations, types, and
+target statements, and therefore </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The mapping𝜏(𝐶,𝑞)=(Γ,𝑃) in Eq. equation 1 represents the natural-language premises and query in Lean4. The template specifies
+entities, predicates, facts, and rules; auxiliary declarations supply the types and definitions required for elaboration. The Positive
+and Negative Paths share this premise context and use the respective proof targets𝑃 and¬𝑃. The Unknown Path reasons about
+insufficient support for either conclusion and has no formal proof target.
+Under the consistent-premise convention, the intended label semantics are
+𝑦=
+ 
+
+True,Γ⊢𝑃,
+False,Γ⊢¬𝑃,
+Unknown,Γ⊬𝑃∧Γ⊬¬𝑃.
+(10)
+These semantics distinguish a logical state from the outcome of a particular proof attempt. Lean4 acceptance certifies the submitted
+proposition under Γ; a rejected or incomplete proof does not establish non-derivability. In particular, two unsuccessful proof
+attempts do not certify Unknown. </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Verification also depends on the fidelity of𝜏: checking a formal proof alone does not establish that
+the premises faithfully translate the natural-language input.
+Structured-output contract.A response contains exactly one Positive, Negative, and Unknown Path, in that order, followed
+by one final answer ˆ𝑦𝑖∈{True,False,Unknown} . Each path contains its reasoning and an explicit binary verdict𝑧𝑖,𝑟 indicating
+whether it endorses its associated label, with𝑦pos =True ,𝑦neg =False , and𝑦unk =Unknown . Positive and Negative Paths each
+contain a separately extractable proof field, which may be empty when that path does not claim derivability; a claim of derivability
+requires a nonempty proof field. The Unknown Path has no proof field. Path boundaries must be unambiguous and nonoverlapping.
+Missing, duplicated, out-of-order, or unparseable required fields make the format invalid. These </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and evaluation, with randomly sampled training and evaluation
+subsets constructed from each dataset. Dataset statistics after preprocessing are shown in Table 3.
+Training and evaluation use the same retention criteria: all instances must pass Lean4 formalization checks; True and False
+instances additionally require an accepted proof of𝑃 and¬𝑃, respectively, while Unknown instances are retained after formalization.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+0.33 -2.00 -0.67 +0.78
+Llama-3.1
+8B
+Base 29.67 46.33 39.50 40.67 33.00 51.67 40.14
+GRPO 32.33 50.67 43.00 44.67 36.33 55.00 43.67
+LogicReward 39.67 57.33 50.50 48.3337.00 66.67 49.92
+LPT 40.33 54.00 44.50 45.33 33.00 63.67 46.81
+VeriLogic (ours) 40.67 58.00 49.50 46.67 38.67 68.00 50.25
+Δ+0.33 +0.67 -1.00 -1.67 +1.67 +1.33 +0.33
+Qwen3-4B
+Base 62.33 59.67 60.50 53.33 72.33 84.67 65.47
+GRPO 66.67 63.67 64.50 57.3377.00 88.0069.53
+LPT67.3363.67 65.50 58.67 75.33 87.67 69.69
+VeriLogic (ours) 66.00 67.00 67.00 59.67 75.33 87.67 70.44
+Δ-1.33 +3.33 +1.50 +1.00 -1.67 -0.33 +0.75
+As shown in Table 4, VeriLogic achieves the best average accuracy for all three backbones in the Non-CoT setting, improving
+over the strongest corresponding baselines by 0.78, 0.33, and 0.75 points for Qwen3-8B, Llama-3.1-8B, and Qwen3-4B, respectively.
+These results show small average gains under answer-only </blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
@@ -107,7 +257,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

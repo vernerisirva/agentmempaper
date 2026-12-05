@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../deep-research/index.html">Deep Research</a> <a href="../engram/index.html">Engram</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning</h1>
           <p class="hero-copy">Junwei Yu, Tsung-Han Wu, Zirui Wang, Fangzhou Zhao, Guanyou Li, Joseph E. Gonzalez, Adam Yala, David M. Chan, XuDong Wang, Trevor Darrell</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,300 @@
             <p>Combining System 2 VLM planners with System 1 low-level policies is a powerful approach to agentic robotics. However, existing VLM planners often fail to track the outcomes of System 1 action execution, leading to commands that conflict with the current world state. To address this issue, we introduce InSync, the fi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a clear, well-motivated algorithmic contribution for multi-turn agentic robot planning. Its evaluation combines objective task completion metrics across established benchmarks with rigorous cross-task, cross-environment, and cross-policy transfer experiments.</p>
+      <p>The authors document key limitations, including the rule-based verifier&#x27;s bounded error coverage, reliance on privileged simulator ground truth during training, potential ambiguity in natural-language commands, and lack of real-world hardware deployment.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:53:37.045941+00:00.</p>
+        <p>Coverage: 91199 of 91199 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Combining System 2 VLM planners with System 1 low-level
+policies is a powerful approach to agentic robotics. How-
+ever, existing VLM planners often fail to track the outcomes
+of System 1 action execution, leading to commands that
+conflict with the current world state. To address this is-
+sue, we introduceINSYNC, the first reinforcement learn-
+ing (RL) framework for agentic robotics to explicitly align
+System 2 planning with System 1 execution through turn-
+level feedback.INSYNCextends GRPO with a world-state
+verifier that provides rewards at two stages. Before execu-
+tion, the verifier checks whether proposed commands ac-
+count for expected state changes; after execution, it checks
+whether subsequent plans adapt to actual execution out-
+comes. The verifier is used only during training, so the
+planner requires no privileged world-state information at
+inference. Our framework supports a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>after ex-
+ecution.Before execution, the verifier checks if each pro-
+posed command accounts for the expected effects of earlier
+commands in the same plan.After execution, it checks if
+subsequent plans adapt to actual execution outcomes. As
+shown in Figure 2 (b), the verifier uses training-time world-
+state information, like object locations and the robot&#x27;s hold-
+ing state, to identify planning errors and assign credit to
+individual turns. The trained planner requires neither the
+verifier nor privileged state information at inference time.
+We evaluate INSYNCacross two agentic robotic con-
+trol settings: EB-ALFRED with predefined robotic skills
+and RoboLab-120 with frozen pretrained VLA (π 0.5) and
+W AM (Cosmos3) policies. On EB-ALFRED, INSYNCim-
+proves task success with two System 2 VLMs (Qwen3.5-4B
+and Gemma-4-E4B-it), outperforming GRPO by up to 11.0
+percentage points and the strongest </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed
+set, such as &quot;pick up the apple&quot; or &quot;open the fridge&quot;. The
+simulator executes each skill and rejects invalid ones. Here,
+the verifier tracks object states, such as whether the fridge
+is open or the hand is occupied. It flags commands such as
+opening a fridge that is already open, picking up an object
+with an occupied hand, or repeating a rejected command
+when nothing has changed. With a low-level policy such as
+π0.5, the planner issues free-form language commands, and
+the policy does not report failures. Here, the verifier tracks
+object poses and the gripper state. It identifies the target ob-
+ject and the gripper state that each command requires, e.g.,
+&quot;drop the bottle into the pail&quot; requires a bottle in the grip-
+per. The verifier is rule-based and does not use a learned
+model or an LLM judge. Among 152 manually inspected
+commands flagged with learned policies, 144 are true </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for effective alignment of 2 systems.
+Reward design.Each rollout is rewarded for task suc-
+cess and penalized for each verified inconsistency. For a
+rollout containingKturns, letS∈ {0,1}indicate whether
+the task succeeds, and letv t denote the number of inconsis-
+tencies introduced at turnt. The total inconsistency count is
+V= PKt=1 vt. We define the trajectory-level total reward as
+R=S−λV,whereλ≥0controls the penalty for each ver-
+3
+Algorithm 1INSYNCRL training.
+Require:plannerπ θ, planner initializationπ ref, world-state verifierV, start contextsD, group sizeG, batch sizeB
+1:B ← ∅
+2:while|B|&lt; Bdo▷dynamic sampling
+3:sample a start context(g, h 0, o0)∼ Dfrom training data
+4:forrollouti= 1, . . . , Gdo
+5:forturnt= 1,2, . . .until the episode endsdo
+6:the planner samples a plany i,t ∼π θ(· |g, ht, ot); the low-level runs it and updateV
+7:v i,t ←number of new inconsistenciesVidentifies in </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>world-state verifier flags (Figure 2b). Thus, a suc-
+cessful rollout can still penalize its inconsistent turn while
+reinforcing the rest. To this end, we distribute the rollout&#x27;s
+total inconsistency penalty across its turns in proportion to
+the inconsistencies each turn introduces:
+wi,t =
+(
+vi,t/Vi, V i &gt;0,
+1/Ki, V i = 0. (3)
+Let ¯S, ¯R, and ¯Kdenote the group means of task success,
+final reward, and number of turns. We assign turntthe
+advantage
+Ai,t = ¯K
+ Si − ¯S
+Ki
+−(S i −R i)wi,t +
+¯S− ¯R
+Ki
 
-        <ul></ul>
+,(4)
+The first term spreads the group-relative success sig-
+nal evenly over the turns following standard agentic RL
+pipeline. The second term is introduced by INSYNC, which
+applies the rollout&#x27;s penaltyS i −R i to its flagged turns
+according tow i,t. The third adds back the group&#x27;s mean
+penalty, so the advantages stay centered. Each turn&#x27;s ad-
+vantage is applied to all tokens of its </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate INSYNCin two System 1 settings: Embodied-
+Bench [52] with predefined symbolic skills and RoboLab-
+120 [51] with pretrained vision-language-action models
+4
+Table 1.Results on EB-ALFRED.We report model perfor-
+mances on official 300 validation episodes. We report task suc-
+cess rate (SR) and planning inconsistency rate. INSYNCsurpasses
+all previous embodied VLMs and agentic RL methods, achieving
+state-of-the-art results on open-weight models on EB-ALFRED.
+Model SR (%)↑Inconsistency(%)↓
+Proprietary models (reference)
+GPT-6-Astra 89.0 0.16
+GPT-5.6 78.3 0.54
+Prior work: Qwen2.5-VL
+RoboGPT-R1-3B [26] 55.3 –</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>base Qwen model. We set the
+learning rate to 1e-6 and the batch size to 32 with group size
+8, and conduct INSYNCRL training for 50 steps. For the
+W AM rows of Table 2, the planner is trained with Cosmos3-
+Nano-Policy as the frozen System 1 on the same 23 training
+5
+Table 2.RoboLab-120 results under vague task instructions.
+We report success rate evaluated on all 120 RoboLab tasks.
+INSYNCoutperforms standalone low-level policy and significantly
+improves from base VLM planner, demonstrating the effectiveness
+of aligning VLM planners with VLAs/W AMs.
+Method SR (%)↑
+VLA-based policy
+π0.5 [17] 17.8
+V oLo [8] 29.5
+Qwen3.5-4B planner onπ 0.5
+Zero-shot 13.9
+GRPO 25.6
+GiGPO 26.9
+INSYNC(ours) 30.3
+W AM-based policy
+DreamZero [53] 14.9
+Cosmos3-Nano-Policy [1] 20.6
++ native Cosmos3 reasoner 28.6
+Atomic-W AM [36] 31.6
+Qwen3.5-4B planner on Cosmos3-Nano-Policy
+GRPO 34.2
+INSYNC(ours) 40.8
+Table </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.Ablations on INSYNCRL components.We report task
+success rate (SR) and planning inconsistency rate on EB-ALFRED
+with Qwen3.5-4B. Simply adding the inconsistency penalty to the
+episode-level reward brings little gain, while turn-level credit as-
+signment yields the largest improvement on both metrics.
+Components SR (%)↑Inconsistency (%)↓
+Zero-shot 13.3 19.81
+SFT 63.3 12.57
+SFT+GRPO 72.7 7.65
++ inconsistency penalty 75.7 7.85
++ turn-level credit (INSYNC) 83.7 2.18
+tasks (Section C.2.2).
+Baselines.Our baselines include (1) standalone low-level
+System 1 policies [1, 3, 17], (2) existing System 1–System
+2 agentic robotics frameworks [8, 36], and (3) agentic RL
+methods [9]. All baseline results are reported with official
+numbers or reimplemented with same training settings as
+INSYNC. We provide more details in Appendix.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Gemma-4
+0
+10
+20
+30
+40
+50
+60Success (%) ↑
+32.3
+43.3 41.7
+56.3
+38.3 39.3 39.7
+53.7
+Qwen3.5-4B Gemma-4
+0
+2
+4
+6
+8Inconsistency (%) ↓ 6.48
+2.16
+2.74
+0.69
+1.59 1.79
+1.18
+0.29
+RoboLab unseen LIBERO-PRO
+0
+10
+20
+30Success (%) ↑
+13.1
+23.0 22.0
+27.1
+25.1 25.5 26.8 27.9
+RoboLab unseen LIBERO-PRO
+0
+5
+10
+15
+20Inconsistency (%) ↓
+7.8
+10.8
+6.0
+3.2
+18.6
+8.2 8.6
+5.9
+(a) EB-Habitat (b) RoboLab / LIBERO-PRO
+Base GRPO GiGPO InSync
+Figure 5.Zero-shot transfer to out-of-distribution environments and tasks.We report task success rate and planning inconsistency
+without further planner training.(a)EB-ALFRED-trained planners transfer to EB-Habitat with symbolic skills.(b)The Qwen3.5-4B
+planner trained on 23 RoboLab tasks is evaluated on the 97 held-out tasks and on LIBERO-PRO Task/Position perturbation. Across these
+settings, INSYNCis the only method that consistently improves success rates and reduces planning </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Verifier coverage and generalization.Our world-state
+verifiers check a predefined set of inconsistency types for
+symbolic skills (Table B.1) and for learned VLA and W AM
+policies (Table C.1). Planning errors outside these types
+(e.g., choosing the wrong object for a vaguely specified
+goal) receive supervision only through the task reward, and
+Table A.1.Third-party assets and their licenses.Licenses are
+reported based on official repositories and model cards.
+Asset Use in this work License
+EB-ALFRED
+EmbodiedBench [52] benchmark Not stated
+ALFRED [38] SFT and RL data MIT
+AI2-THOR simulator Apache-2.0
+EB-Habitat
+EmbodiedBench [52] benchmark Not stated
+Habitat-Sim, Habitat-Lab simulator MIT
+RoboLab-120
+RoboLab [51] benchmark Apache-2.0
+Isaac Lab simulation framework BSD-3-Clause
+Isaac Sim simulator Apache-2.0
+LIBERO-PRO
+LIBERO [25] base suites MIT
+LIBERO-PRO [60] benchmark MIT
+robosuite, </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table B.4 reports the results shown in Figure 5a, together
+with the in-domain EB-ALFRED results of the same check-
+points (see Section B.1.5 for the protocol). On both back-
+bones, INSYNCachieves the highest SR and the lowest in-
+consistency rate on EB-Habitat. In contrast, the in-domain
+gains of the baselines transfer only partially. On Gemma,
+GRPO and GiGPO improve EB-ALFRED SR over SFT by
+18.6 and 14.0 points, respectively, but by only 1.0 and 1.4
+points on EB-Habitat, whereas INSYNCretains a 15.4-point
+gain. On Qwen, INSYNCimproves EB-Habitat SR from
+32.3% (SFT) to 56.3%. On both backbones, the EB-Habitat
+SR of INSYNClies above the 95% bootstrap intervals of
+SFT and GRPO.
+15
+Table B.4.In-domain (EB-ALFRED) and OOD (EB-Habitat)
+resultsof planners trained only on EB-ALFRED, corresponding
+to Figure 5a. EB-ALFRED columns follow Table 1 (% of actions),
+and Habitat Inc. denotes violations </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RoboLab-120.Each checkpoint is evaluated on all 120
+tasks with vague instructions at the fixed layouts, with three
+episodes per task (360 episodes in total), using RoboLab&#x27;s
+success and Score (partial-completion) evaluators. The
+planning inconsistency rate is defined as the percentage of
+planner decisions whose instructions are flagged by the ver-
+ifier. Standalone policies do not involve a planner and there-
+fore have no inconsistency rate.
+LIBERO-PRO (OOD).Following [59], we evaluate the
+Table C.4.Full RoboLab-120 results with vague instructions.
+Method SR↑Score↑Inconsist.↓
+VLA-based policy
+π0.5 [17] 17.8 29.3 –
+V oLo [8] 29.5 45.4 –
+Qwen3.5-4B planner onπ 0.5
+Zero-shot 13.9 28.2 7.9
+GRPO 25.6 40.4 10.8
+GiGPO 26.9 42.1 5.8
+INSYNC 30.3 43.4 2.9
+W AM-based policy
+DreamZero [53] 14.9 27.0 –
+Cosmos3-Nano-Policy [1] 20.6 33.2 –
++ native Cosmos3 reasoner 28.6 45.4 –
+Atomic-W AM [36] 31.6 </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 6 shows that theπ 0.5-trained INSYNCplanner im-
+proves the SR of Cosmos3-Nano-Policy from 20.6% (di-
+rectly executing the vague instruction) to 35.8%. This
+exceeds the GRPO (30.8%) and GiGPO (30.6%) plan-
+ners as well as the native Cosmos3 reasoner (28.6%),
+with a much lower inconsistency rate than GRPO (4.3%
+Table C.6.Transfer to LIBERO-PRO, corresponding to Fig-
+ure 5b. Planners are trained only on RoboLab and evaluated with
+the frozenπ 0.5 fine-tuned on LIBERO, using 40 tasks per pertur-
+bation and 10 initial states per task.
+Position (40) Task (40) Overall (80)
+Method SR↑Inc.↓SR↑Inc.↓SR↑Inc.↓
+π0.5 26.0 –24.8– 25.4 –
+Qwen3.5-4B planner onπ 0.5
+Zero-shot 30.0 16.5 20.3 20.7 25.1 18.6
+GRPO 27.8 6.6 23.3 9.9 25.5 8.2
+GiGPO 30.3 7.8 23.3 9.4 26.8 8.6
+INSYNC 31.5 5.0 24.3 6.7 27.9 5.9
+vs. 12.2%) and GiGPO (7.2%) (Table C.4). Paired by
+task and episode, INSYNCsucceeds on 55 episodes </blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
@@ -107,7 +382,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -123,7 +398,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:12</li><li>Last seen by Paper Scout: 2026-12-04 14:16:39</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:12</li><li>Last seen by Paper Scout: 2026-12-05 21:35:51</li></ul>
             <ul><li>arXiv: 2612.04415</li><li>Hugging Face Daily Papers IDs: 2612.04415</li><li>arXiv IDs: 2612.04415</li></ul>
           </section>
           <section class="detail-panel">

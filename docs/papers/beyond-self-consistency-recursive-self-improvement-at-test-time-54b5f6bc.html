@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../deep-research/index.html">Deep Research</a> <a href="../engram/index.html">Engram</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Beyond Self-Consistency: Recursive Self-Improvement at Test Time</h1>
           <p class="hero-copy">Jianyu Wu, Yizhou Wang, Encheng Su, Jinouwen Zhang, Pengze Li, Lintao Wang, Chen Tang, Aoran Wang, Wanli Ouyang, Shixiang Tang</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,272 @@
             <p>Large language models (LLMs) that continue improving after deployment (e.g., recursive self-improvement) offer a promising path toward general intelligence. Current test-time methods pursue this goal on unlabeled questions, primarily relying on self-consistency: they generate independent solutions and use majority v...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a clear, theoretically sound, and extensively validated framework that addresses known failure modes of majority-voting self-consistency in test-time adaptation. The experimental design is rigorous with solid baseline comparisons and clean ablations.</p>
+      <p>The authors explicitly acknowledge scope boundaries, noting that experiments focus on mathematical problem solving and models up to 8B parameters, leaving open-ended reasoning and tool-augmented settings for future work.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:56:07.294578+00:00.</p>
+        <p>Coverage: 66471 of 66471 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language models (LLMs) that continue
+improving after deployment (e.g., recursive
+self-improvement) offer a promising path to-
+ward general intelligence. Current test-time
+methods pursue this goal on unlabeled ques-
+tions, primarily relying on self-consistency:
+they generate independent solutions and use
+majority voting to select an answer or construct
+training targets. This leaves earlier reasoning
+unused at inference and can reinforce an in-
+correct majority during training. Humans in-
+stead build on earlier attempts to preserve use-
+ful reasoning, correct mistakes and improve
+their problem-solving strategies. Following
+this principle, we propose Test-Time Recur-
+sive Self-Improvement (TT-RSI), a label-free
+framework for improving LLMs at test time
+through two mutually reinforcing components:
+(1) In-Context RSIrepeatedly re-solves each
+question using the full previous solution as </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a
+reference, letting the model decide whether and
+how to use it so that inference compute builds
+on earlier reasoning.(2) In-Weight RSIdis-
+tills successive refinements into the model&#x27;s
+weights, enabling progress beyond an initially
+wrong majority and theoretically bringing the
+first attempt toward the model&#x27;s infinite-step re-
+finement limit. The updated model answers
+better and refines more effectively, generat-
+ing stronger references for subsequent training.
+Extensive experiments show that TT-RSI im-
+proves average accuracy by+13.89%over the
+base model and outperforms the strongest self-
+consistency-based method by+4.79%under
+the same test-time scaling budget.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>majority-based training while preserving the
+gains from further test-time scaling.
+TT-RSI realizes the improvement step through
+two complementary components. At inference, we
+introduceIn-Context RSI, a training-free test-time
+scaling strategy that turns additional compute into
+successive refinements. Given a question, the LLM
+first generates an initial solution, then repeatedly
+re-solves the question with its latest solution as
+context, and returns the final answer of the last at-
+tempt. However, simply conditioning on previous
+solutions can restrict exploration and cause repe-
+tition (Gu et al., 2026; Rance et al., 2026). We
+therefore present the full solution neutrally, pre-
+serving its intermediate reasoning while letting the
+LLM decide whether and how to use it. With the
+previous solution in view, the LLM need not re-
+derive every step: it can keep verified steps, focus
+on </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>questionable ones, and avoid repeating earlier
+dead ends. As a result, In-Context RSI surpasses
+self-consistency while reducing generated tokens
+by a relative68.6%(Figure 3). These successive
+solutions also serve as training signals.
+During training, we introduceIn-Weight RSI, a
+label-free test-time training method thatdistillsthe
+gains of In-Context RSI into the model&#x27;s weights.
+In-Weight RSI uses the first attempt and its im-
+mediate refinement, a pair of adjacent solutions
+from an In-Context RSI chain generated by the
+current policy, as references, strengthening both
+answering and refinement while transferring later
+improvements into the first attempt. Concretely, it
+learns from these references through on-policy self-
+distillation (OPSD; Zhao et al., 2026a), which turns
+them into token-level guidance on the model&#x27;s own
+rollouts. Because each refinement re-examines the
+full previous </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are costly to
+generate, and their late solutions can differ substan-
+tially from the student&#x27;s early attempts, making the
+teacher&#x27;s guidance on the student&#x27;s own rollouts
+less reliable. This raises a question: is it possible to
+supervise only local relationships along the chain
+and thereby avoid these issues?
+Fortunately, the chain involves only two behav-
+iors: answering the question and refining the previ-
+ous attempt. Every later step reuses the refinement
+operation, so training these two behaviors covers
+4
+the recurring roles along the chain. For each behav-
+ior, we sample a student rollout: y0 ∼π θ(· |q)for
+answering and y1 ∼π θ(· |q, a1) for refinement.
+The teacher receives a1 for answering and a2 in
+place ofa 1 for refinement:
+Lans =D
 
-        <ul></ul>
+sg[πθ0(· |q, a1)]∥π θ(· |q)
+
+,
+Lref =D
+
+sg[πθ0(· |q, a2)]∥π θ(· |q, a1)
+
+. (2)
+The losses are evaluated on y0 and y1, respectively.
+We call </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>receive
+direct supervision from the later reference a2. Ac-
+celerated Distillation connects them by supervising
+the first-attempt rollout y0 with the a2-conditioned
+teacher of refinement distillation:
+LAcc =D ω
+
+sg[πθ0(· |q, a2)]∥π θ(· |q)
+
+.(4)
+Because Lans already supplies a1-conditioned guid-
+ance, we emphasize what changes when the refer-
+ence is refined to a2. We compare the teacher&#x27;s
+next-token distributions under a1 and a2 at the
+same prefix y0,&lt;t, and define theguidance shift
+dt from a1 to a2 as the total-variation distance be-
+tween them. It determines thetoken weight
+ωt = 1−α+ 2α dtdt +τ ,(5)
+where 0&lt; α &lt;1 controls the weighting strength
+and τ &gt;0 sets the change scale. Dω multiplies
+each token&#x27;s distillation loss on y0 by ωt. Larger
+shifts strengthen the a2-conditioned supervision at
+positions affected by refinement.
+In total, In-Weight RSI minimizes
+L=L Rec +w </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AccLAcc,(6)
+wherew Acc weights Accelerated Distillation.
+Theoretical analysis.To understand how the two
+local distillation terms recover longer refinement
+chains, we model sequence-level distillation with
+exact distributional backups, following the one-step
+bootstrap structure of temporal-difference learning
+(Bellman, 1957; Sutton, 1988).
+Theorem 1(Compression and amplification).After
+n exact distributional backups of Recursive Distil-
+lation, the model&#x27;s k-th attempt matches the initial
+model&#x27;s (n+1)k-th attempt in distribution. Answer
+distillation compresses later attempts into the first,
+while refinement distillation makes each refinement
+step equivalent ton+1initial-model steps.
+Accelerated Distillation lets the first attempt use
+this strengthened refinement operation directly, ac-
+cumulating its gains across updates.
+Proposition 2(Accelerated Distillation).Acceler-
+ated </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and benchmarks.We evaluate Qwen3-
+1.7B, 4B and 8B (Yang et al., 2025a) on five com-
+petition mathematics benchmarks: AIME 2025
+and 2026, HMMT February 2025 and 2026, and
+BRUMO 2025 (Balunovi´c et al., 2025; Dekoninck
+et al., 2026). Following prior label-free test-time
+5
+Method AIME25 HMMT25 AIME26 HMMT26 BRUMO25 Avg.
+Qwen3-1.7B
+Base 37.78 21.67 39.17 27.27 48.33 34.84
+TTRL (Zuo et al., 2025) 36.39 25.56 41.67 28.54 48.61 36.15
+TTPO (Wang et al., 2026) 41.94 27.22 46.67 31.82 52.22 39.97
+OPSD-TTT (Wang et al., 2026) 40.83 28.89 45.28 32.58 51.67 39.85
+CANON (Gkountouras et al., 2026) 33.61 21.94 31.67 27.78 49.72 32.94
+U-OPSD (Li et al., 2026) 40.00 25.00 43.06 29.80 48.33 37.24
+In-Weight RSI (ours) 44.72 29.17 48.61 33.84 53.61 41.99(+7.15%)
+Base + In-Context RSI 36.67 30.00 50.00 30.30 51.67 39.73
+TTPO (Wang et al., 2026) + SC 43.33 30.00 56.67 33.33 60.0044.67
+TT-RSI (ours) </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Gkountouras et al., 2026) 66.39 43.89 67.78 44.95 70.28 58.66
+U-OPSD (Li et al., 2026) 69.7249.1770.56 47.22 70.56 61.45
+In-Weight RSI (ours) 74.44 49.17 74.44 49.49 73.33 64.17(+4.07%)
+Base + In-Context RSI 76.67 50.00 76.67 51.52 76.67 66.31
+TTPO (Wang et al., 2026) + SC83.3350.00 73.3354.5576.67 67.58
+TT-RSI (ours) 80.00 56.67 86.67 54.55 83.33 72.24(+12.14%)
+Table 1:Main results.We report accuracy (%) across three model scales and five mathematics benchmarks. For
+test-time scaling, TT-RSI applies In-Context RSI to the In-Weight RSI model and reports the final attempt, while
+TTPO + SC applies Self-Consistency (Wang et al., 2023) to the TTPO model with the same budget. Avg. averages
+the benchmarks, and blue parentheses give accuracy gains over Base. Performances are illustrated withbestand
+second best within each group, including ties.
+training (Zuo et al., 2025; Wang et al., 2026), </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>First, under the same test-time scaling budget, TT-
+RSI outperforms self-consistency-based test-time
+training at every model scale (see Table 1). On
+average, it exceeds TTPO + SC by+4.79%, with
+wins in 11 of the 15 settings and ties in two. On
+AIME26 at 8B, for example, accuracy is86.67%,
+compared with 73.33% for TTPO + SC (+13.34%).
+Self-consistency-based training can reinforce an
+incorrect majority, so further sampling tends to
+6
+Setting Acc. Fix Break f /(f+b)
+Base 53.84 – – –
+Final answer only 59.31 7.01 3.95 60.55
+Directed reference use 60.43 2.12 1.24 59.97
+Unrelated reference 50.61 14.43 13.80 49.57
+In-Context RSI (ours) 63.59 3.84 1.96 65.42
+Table 2:In-Context RSI design ablations. Qwen3-4B
+accuracy, fix/break rates and balance points (%), aver-
+aged over AIME26 and HMMT26. Balance points are
+computed per benchmark before averaging. Thebest
+accuracy and balance point are in </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We consider each component in turn, first the re-
+finement design of In-Context RSI and then the
+distillation design of In-Weight RSI.
+In-Context RSI design.To examine how the two
+design choices of In-Context RSI (see Section 3.2)
+affect refinement, we compare it with three vari-
+ants (Table 2).Final answer onlyretains just the
+final answer of ak,directed reference useinstructs
+the policy to check and correct ak, andunrelated
+referencereplaces ak with a solution to a differ-
+Variant AIME26 HMMT26
+(a) Distillation objective
+Answer distillation (Lans) only 68.61 44.19
+Refinement distillation (Lref) only 69.44 44.95
+Recursive Distillation 71.39 45.96
++ Accelerated Distillation(ours) 72.50 46.72
+In-Weight RSI + third pair(a 2, a3)72.78 46.72
+(b) Reference policy (a1 →a 11)
+Fixed initial70.83 →74.44 42.93 →47.73
+Current (ours) 72.50→83.33 46.72→51.52
+Table 3:In-Weight RSI design </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Train on AIME26
+Method HMMT25 HMMT26 BRUMO25 Avg.
+Base 40.28 42.68 62.78 48.58
+TTRL (Zuo et al., 2025) 40.83 40.15 62.22 47.73
+TTPO (Wang et al., 2026) 43.33 42.68 64.44 50.15
+OPSD-TTT (Wang et al., 2026) 43.33 42.93 65.28 50.51
+CANON (Gkountouras et al., 2026) 38.61 39.65 64.72 47.66
+U-OPSD (Li et al., 2026) 42.22 40.91 64.17 49.10
+In-Weight RSI (ours) 43.61 43.69 65.56 50.95
+Train on HMMT26
+Method AIME25 AIME26 BRUMO25 Avg.
+Base 68.06 65.00 62.78 65.28
+TTRL (Zuo et al., 2025) 68.33 63.06 63.61 65.00
+TTPO (Wang et al., 2026) 69.17 66.67 66.67 67.50
+OPSD-TTT (Wang et al., 2026) 69.17 68.06 65.83 67.69
+CANON (Gkountouras et al., 2026) 60.83 61.11 59.17 60.37
+U-OPSD (Li et al., 2026) 66.67 66.11 65.83 66.20
+In-Weight RSI (ours) 69.44 68.33 67.22 68.33
+Table 4:Cross-task transfer.Qwen3-4B accuracy (%)
+on target benchmarks after adaptation to AIME26 or
+HMMT26. Performances are illustrated </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>overcome an
+initially wrong majority, we evaluate the In-Weight
+RSI model and the baselines with 64 independent
+answers per question on AIME26, focusing on the
+six questions whose Base majority is wrong (Ta-
+ble 5a), where avg@64 averages the 64 answers
+and SC@64 is their majority vote. Several self-
+consistency-based baselines perform below Base
+on this subset, illustrating how training on agree-
+ment can reinforce an initially wrong answer. On
+these questions, In-Weight RSI raises avg@64 from
+5.73% to12.76%(+7.03%), exceeding OPSD-
+TTT&#x27;s 8.33% by+4.43%. Self-consistency also
+becomes correct on two of these questions, com-
+pared with one for OPSD-TTT. Overall avg@64
+improves by+4.79%over Base and+3.69%over
+OPSD-TTT, the strongest baseline in this compar-
+ison. This demonstrates that training on refine-
+ments raises accuracy on questions whose majority
+is wrong, not only on those the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our evaluation covers mathematical reasoning and
+the Qwen3 family up to 8B parameters. A broader
+direction is to extend TT-RSI to open-ended tasks
+and tool-using agents, where improvement unfolds
+over interactions and must be retained across tasks.
+10</blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
@@ -107,7 +354,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../deep-research/index.html">Deep Research</a> <a href="../engram/index.html">Engram</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Game408: Deep Reasoning from Clues to Actions in Long-Horizon Narrative Game Worlds</h1>
           <p class="hero-copy">Jing Wang, Modi Jin, Shichao Chen</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,233 @@
             <p>Long-horizon narrative reasoning games require agents to integrate clues, retrieve memories, acquire evidence and advance the story through concrete actions. Reasoning and execution are interdependent during interaction, while a shared outcome signal makes it difficult to distinguish errors in intent from failures i...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper provides a substantive, novel benchmark and a well-engineered training methodology addressing credit assignment in long-horizon reasoning games. The empirical validation is comprehensive, supported by human agreement checks and detailed ablations.</p>
+      <p>The work notes remaining performance gaps behind human gameplay in execution precision, sustained recovery across complex stages, and reliance on teacher models for staged supervision.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:53:16.966085+00:00.</p>
+        <p>Coverage: 101617 of 101617 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-horizon narrative reasoning games require agents to
+integrate clues, retrieve memories, acquire evidence and
+advance the story through concrete actions. Reasoning
+and execution are interdependent during interaction, while
+a shared outcome signal makes it difficult to distinguish
+errors in intent from failures in execution. To address
+this problem, we construct Game408, a dataset for game
+reasoning that provides fine-grained supervision across 54
+games, 408 checkpoints, and over 24K human reasoning
+and action records. Building on Game408, we introduce
+GameHunter. Supervised fine-tuning establishes reason-
+ing and action generation, followed by stage-wise decou-
+pling through action bootstrapping to focus on execution.
+Local distillation on autonomous trajectories then jointly
+trains reasoning and actions for sustained coordination.
+Experiments show that GameHunter outperforms </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>errors
+from execution errors under a shared outcome signal, we
+propose a strategy that decouples reasoning and execution
+across training stages. GameHunter first learns to gener-
+ate reasoning and actions from observations through super-
+vised fine-tuning, then performs action bootstrapping con-
+ditioned on teacher reasoning. At this stage, teacher reason-
+ing fixes the current action intent, and the student focuses on
+translating it into concrete operations, concentrating train-
+ing feedback on execution quality. We evaluate whether
+action functions, targets, and control parameters match the
+intent, retain functionally equivalent implementations, and
+use advantage truncation to prevent incorrect actions from
+receiving positive training weight.
+Reliable execution must then be integrated into the stu-
+dent&#x27;s own reasoning process. In the third training stage,
+GameHunter interacts </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>autonomously and triggers local on-
+policy distillation based on recent decision quality, jointly
+supervising reasoning and actions on its actual trajectories.
+The student can follow reasonable alternative exploration
+orders and receives corrections for the current context when
+quality declines. Game state and history are retained af-
+ter parameter updates, so that previously acquired evidence
+continues to support subsequent decisions. Evaluation at
+story checkpoints further examines whether reasoning and
+operations can consistently support task completion, mem-
+ory use, and error recovery. Our contributions are:
+• We construct the Game408 dataset and benchmark, pro-
+viding over 24K human annotations across games that
+link evidence, intent, operations, and recovery, together
+with evaluation at story checkpoints.
+• We introduce GameHunter with a training strategy for
+long-horizon </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the eval-
+uation set, forming Game408-Val. Both the data split and
+the evaluation data undergo manual verification to confirm
+that training and evaluation data do not overlap. Evalua-
+tion is organized around the stage objectives associated with
+these checkpoints. It assesses whether the model can com-
+plete tasks and sustain progress using clues and interaction
+feedback independently, and reports metrics including task
+completion rate, action quality, and reasoning quality.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decision
+conditions. An intent can be fulfilled by multiple valid op-
+erations, so we evaluate candidates by action function and
+key parameters. Letℓ t(a)∈ {0,1}indicate call validity
+and functional compatibility. Lets t,k(a)∈[0,1]be the soft
+match score for key parameterk. The reward is:
+Rt(a) =ℓt(a) mink∈Kt st,k(a).(4)
+whereK t contains the required targets, content items, and
+control parameters. Taking the minimum emphasizes the
+weakest-matching key parameter and prevents high scores
+on other attributes from compensating for it. Correctness
+is checked separately byc t(a)∈ {0,1}. It determines
+whether all operational requirements are met and does not
+require a soft reward of 1. The teacher reference receives
+the full score, while student scores retain differences be-
+tween implementations.
+Advantage Truncation Constraint.After fixing the in-
+tent, group preferences must also respect </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM as a Judge.Full Bootstrapping starts from au-
+tonomous student trajectories: the teacher covers limited
+story paths, while the student may collect evidence in dif-
+ferent orders. GPT-5.6-Sol scores reasoning support, ac-
+tion selection, and execution consistency to guide interven-
+tion [45, 79, 94].
+Qi =
+X
+d∈D
+q(d)i , s i =N(Q i)∈[0,1],(8)
+whereq (d)i denotes the score for each criterion, andNis
+the normalization function. A highers i indicates better de-
+cision quality. Human checks for GPT scoring and detailed
+rubrics appear in the supplementary material.
+Sliding Window Scoring.Single-step scores are sensi-
+tive to incidental actions, while full-trajectory evaluation
+retains the influence of earlier behavior. We therefore use
+the product of scores over the latest 16 steps to measure
+recent quality, allowing reasonable exploration while trig-
+gering intervention after consecutive </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>low-quality decisions.
+Letn t = min(16, t)and define:
+τ ⋆ = minnτend,inf nt≥1 : tY
+i=t−nt+1
+si &lt;0.32
+oo
+,(9)
+whereτ end denotes the time when the task terminates, or
+the budget is exhausted. Correction begins when the prod-
+uct falls below 0.32. Earlier steps are left as the window
+advances.
+Local Distillation on Autonomous Trajectories.Training
+enters local distillation when the window identifies a recent
+decline in quality. The training window comprises the cur-
+rent rollout&#x27;s last 16 steps, or all available steps if fewer than</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>W ⋆ = (xi, yi)τ ⋆i=b⋆ , q Ti,ℓ =q ϕκi (· |xTi , yi,&lt;ℓ),(10)
+wherey i contains reasoning and actions. The teacher
+switches with the game stageκ i, takesx Ti as input, and
+supervises both correct and erroneous steps conditioned on
+Table 2.Model comparison on Game408.Score measures task completion. Efficiency is the ratio of effective to total action steps. Time
+reports average end-to-end action latency. Action performance assesses action selection and target grounding. Reasoning quality assesses
+logical validity, trajectory consistency, clue use, memory recall, and action assessment.-denotes unavailable values.
+Models Size Score Efficiency Time(s)↓ Action Performance (%) Reasoning Quality (%)
+Action
+Selection
+Target
+Grounding
+Logic
+Valid
+Traj.
+Consist
+Clue
+Use
+Mem.
+Recall
+Action
+Judge
+Qwen2.5-VL [8] 7B 2.49 7.98 7.47 19.82 62.47 6.83 4.67 3.84 5.29 7.16
+Qwen3-VL-Instruct [7] 32B 19.07 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>16.11 12.11 32.68 79.63 19.42 16.87 15.63 18.74 21.36
+Qwen3.5 [63] 9B 14.62 13.76 14.11 25.68 69.65 9.45 6.49 7.71 13.43 12.62
+GPT-4o [53] – 31.08 24.27 14.27 62.74 86.16 45.26 25.87 32.46 35.74 27.63
+GPT-5.6-Terra [54] – 53.48 45.57 14.53 82.13 90.42 59.73 46.82 53.16 57.34 48.67
+Claude-Haiku-4.5 [4] – 37.78 62.55 9.29 71.84 87.12 53.46 31.84 36.72 40.63 33.27
+Claude-Sonnet-4.6 [5] – 52.09 76.58 15.42 85.36 92.08 64.37 49.18 53.72 57.86 60.74
+Gemini-3.7-Flash [18] – 39.16 65.55 9.94 73.86 89.73 60.84 31.67 37.84 58.73 33.46
+GameScaling-S3 [91] 9B 6.85 18.63 4.37 38.76 – – – – – –
+GameScaling-S3 [91] 27B 14.55 29.10 5.88 45.82 – – – – – –
+Game2Player [30] 9B 8.27 7.29 21.40 42.38 76.91 13.48 10.62 8.37 – 11.94
+Open Pixel2Play [89] 1.2B 2.07 27.933.35– – – – – – –
+UI-TARS-1.5 [12] 7B 10.58 25.96 11.07 48.73 78.46 15.83 12.46 9.72 – 13.28
+Human Players – 64.07 84.72 26.45 97.55 98.00 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>81.46 76.39 69.00 81.00 93.46
+GameHunter-GRPO 9B 32.01 39.86 12.27 74.79 85.73 29.62 32.52 33.65 29.57 34.49
+GameHunter (Ours) 9B 60.93 80.49 14.68 92.37 94.18 69.42 55.27 69.38 70.14 64.26
+student-generated prefixes [1]. Valid windows from differ-
+ent games jointly contribute to training:
+Lfull = 1K
+KX
+g=1
+1
+|Ig|
+X
+i∈Ig
+1
+|yi|
+|yi|X
+ℓ=1
+Di,ℓ,(11)
+whereKis the number of valid games,I g contains deci-
+sions with reliable teacher supervision in gameg&#x27;s window,
+andD i,ℓ is the grouped forward KL loss for the correspond-
+ing token. This objective jointly supervises reasoning and
+actions on the student&#x27;s actual prefixes, allowing collected
+evidence to support subsequent intentions and operations.
+After updates, we retain game state and history so that au-
+tonomous exploration resumes from the current state.
+Discussion.As shown in Fig. 4, the student&#x27;s free-
+exploration steps gradually </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Implementation Details.GameHunter is fine-tuned from
+Qwen3.5-9B [64] and the teacher models are fine-tuned
+from Qwen3.5-4B.
+Evaluation Settings.We evaluate on Game408-Val
+and score averages each game&#x27;s completion rate over
+checkpoint-stage objectives and achievement goals. Effi-
+ciency is the ratio of effective to total actions. Time is the
+latency from model input to action completion. Action se-
+lection and target grounding assess agreement with the cur-
+rent intent. Reasoning quality covers logical validity, tra-
+jectory consistency, clue use, memory recall, and action as-
+sessment. Details are in the supplementary material.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>action metrics. Reasoning is the mean of five reasoning metrics. Avg.Time reports average end-to-end action latency in seconds.
+Models Train Metrics
+SFT GRPO OPD Score Efficiency Avg.Time(s)↓Action Reasoning
+GameHunter w/o CoT✓– – 16.21 34.76 20.18 49.26 16.36
+GameHunter - SFT only✓– – 18.74 38.23 24.46 53.47 27.74
+GameHunter w/o Warm-up✓–✓42.63 54.27 18.53 78.46 42.36
+GameHunter w/o Reasoning✓ Z✓ ✓54.18 63.42 17.26 82.24 52.72
+GameHunter w/o Distill✓ ✓– 32.01 39.8612.2780.26 31.97
+GameHunter + Full Distill.✓ ✓ ✓58.47 74.83 17.18 89.72 61.26
+GameHunter + Stepwise Distill.✓ ✓ ✓55.62 69.17 18.68 88.94 60.42
+GameHunter (Ours) ✓ ✓ ✓ 60.93 80.49 14.68 93.28 65.70
+Table 4.Ablation of teacher size and supervision scope.Score
+measures task completion. Action and Reasoning follow Tab. 3.
+Each checkpoint-stage teacher covers 3 checkpoints on average.
+Teacher model Scope Student metrics (9B)
+Score </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On Game408-Val, we compute each game&#x27;s completion rate
+over its checkpoint-stage objectives and achievement goals,
+then take the arithmetic mean of these rates across games to
+obtain the task completion score (Score).Efficiencyis the
+fraction of model actions that are effective, including nec-
+essary navigation, evidence collection, and tests supported
+by the available evidence.Timeis the mean latency from
+model input to action completion. An LLM judge [45, 94]
+scores each decision on our two action and five reasoning
+criteria (Tab. D.1). It checks the reasoning and semantic
+tool call against the frame, task state, history, and memories
+available before the action.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The volunteers and GPT-5.6-Sol use the same single-step
+decision record as shown in Fig. E.2. The volunteers first in-
+dependently score the seven criteria in Sec. D.1, then com-
+pare their ratings and cited evidence with the GPT judge&#x27;s
+for each criterion. For disagreements, they use evidence IDs
+to revisit the pre-action frame, earlier clues, or semantic tool
+call and record the affected criteria. For each criterion, ex-
+act agreement is the number of matching score pairs before
+adjudication divided by the number of pairs for which both
+raters provide a valid score. Overall agreement is the total
+number of matching pairs across the seven criteria divided
+by the total number of valid pairs. We sampled 50% of the
+trajectories for review, achieving 85% overall agreement.</blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
@@ -107,7 +315,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -123,7 +331,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-11-26</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-11-30 14:51:18</li><li>Last seen by Paper Scout: 2026-12-04 14:18:11</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-11-26</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-11-30 14:51:18</li><li>Last seen by Paper Scout: 2026-12-05 21:38:15</li></ul>
             <ul><li>arXiv: 2611.35460</li><li>arXiv IDs: 2611.35460</li><li>Hugging Face Daily Papers IDs: 2611.35460</li></ul>
           </section>
           <section class="detail-panel">

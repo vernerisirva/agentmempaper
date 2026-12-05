@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../../index.html">Research feed</a> <a href="../../deep-research/index.html">Deep Research</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Dynamic Engram: Answering from an Exact n-gram Memory Injected at Inference Time</h1>
           <p class="hero-copy">Marcello Violini, Lorenzo Nargiso</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,184 @@
             <p>Instead of writing particular memories into a language model (by fine-tuning, model editing or optimized rows of an n-gram table), we train the model once to handle memories in general, and then inject any new memory on demand, with no training, no optimization and no change to the weights. Conditional memory throug...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Independent scientific assessments have not been performed.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Quality screened</h2>
+      <p>The paper demonstrates strong empirical discipline, thoroughly ablating components and transparently reporting negative results alongside positive ones while releasing code and model checkpoints.</p>
+      <p>The authors clearly delineate critical limitations, including the inability to abstain on unsupported questions amidst distractor items, weak performance on general encyclopedic QA, sensitivity to phrasing, and negative transfer in hybrid mode on the second architecture tested.</p>
       <p>Publication: repository only. Zenodo deposit; no external journal/conference publication evidence in supplied metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-11-02T12:03:12.371727+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:55:35.107794+00:00.</p>
+        <p>Coverage: 76379 of 76379 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Conditional memory through n-gram lookup—Engram, and the n-gram embeddings of recent
+open models—adds a cheap knowledge axis to transformers; its tables are learned in pre-training,
+and recent work writes into them afterwards. We study another way to make such a memory
+injectable at inference time , with no table at all. An unbounded store keeps every injected item
+as text and recalls the relevant ones by exact n-grams and by meaning; for each question, an
+exact count memory is built from the recalled items—what follows every n-gram, which words
+occur near the question&#x27;s cues—and reaches an off-the-shelf 350M-parameter multilingual model
+in two ways: as its own token embeddings, read through Engram-style gates inside the network,
+and as candidates that a pointer copies at the output. In this Engram-only mode the prompt
+holds the question alone (with today&#x27;s date). The same network </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>use it. Writing a memory therefore costs no training and
+no optimization, needs no Engram-pretrained backbone, and the memory offers the model exact
+tokens it can copy.
+The thesis of this paper is that a model can be trained once to handle memories in general,
+instead of having particular memories written into it—by fine-tuning, by model editing, or as
+optimized rows of an n-gram table [ 24]—and then answer from memories injected on demand. The
+division of labour follows from it. The facts stay in the memory, outside the weights; the model
+is trained only to use it—to search it by meaning with its own vectors, to read what it proposes,
+to choose which word to copy and to stay silent when nothing supports an answer. Exact lookup
+and counting need no learning and are left to a fixed rule. Training therefore teaches a skill rather
+than facts. We test the thesis on memories the model has </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>never seen, from a new life, and with
+controls that rule out knowledge in the weights: without a memory, or with the memory emptied,
+the same model has nothing right to say. It holds for new memories of the kinds seen in training;
+new phrasings and other languages are where it is weakest.
+This paper is a demonstration of feasibility on one small model, and it reports where the
+approach falls short as carefully as where it works. With the question alone in the prompt, a 350M-
+parameter model answers associative questions about a new life from the memory alone, about ten
+points below retrieval-augmented generation reading the same memories, and faster on a CPU. It
+does not yet abstain when the memory lacks the answer but holds similar items, it barely answers
+encyclopedic questions in this mode, and the same recipe transfers only in part to a second base
+model. Our contributions:</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>through an Engram-style gate (layers 2 and 13) and as a pointer at the output that chooses
+among them with the counts as a prior. Ablations show that the pointer carries the facts and
+the readers add little.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2
+that search the memory by meaning, distilled from a multilingual embedding model; questions
+in another language reach their memory far more often than by words alone, and more so on
+a stronger base model.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>knows—emptied memory, the same fine-tuning without memory, component ablations, a
+second base model—and a probe of abstention with the supporting memory removed, which
+exposes the main failure, which we attribute to a gap in the training data.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with the counts as a prior, as in
+a pointer network:
+sqt (i) = softmax i ( log pq(i) +⟨Wqht, ˆEqi⟩), (2)
+over the candidates with pq(i) &gt; 0, and likewise scontt with Wc; Wq, Wc start at zero, so that the
+untrained choice is the counts. The next-token distribution is a mixture
+p(yt) = (1− λt) pLM(yt) + λt
+(
+αt scontt (yt) + (1− αt) sqt (yt)), (3)
+with λt, αt predicted by two linear maps from the last hidden state and the features ( λ&#x27;s bias starts
+at−3: the model first trusts itself). Training minimizes the negative log-likelihood of the mixture.
+Copying a fact from memory is one decision ( λ→ 1); an empty answer needs no memory mass
+(λ→ 0).
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The vector of a text is the mean of the hidden states after layer 8 (of 26), through a two-layer head,
+normalized; questions and memories carry the prefixes &quot; query:&quot; and &quot; memory:&quot; . The memory
+readers are not active on this path. The head and layers 0–8 are trained by distillation from a
+multilingual embedding model, granite-embedding-97m-multilingual-r2 [ 2] (97M parameters, 384
+dimensions, Apache-2.0), the teacher, which the model does not need at inference:
+Lmean = 1|B| ∑
+x∈B
+(
+1−⟨s(x), t(x)⟩
+)
++KL
+(
+softmax(TQD/τ )∥ softmax(SQD/τ )
+)
++0.1 CE(SQD/τ, gold),
+(4)
+over questions, their gold memories and one hard negative each ( S, T : student and teacher similarity
+matrices, τ = 0 .05). A warm-up of 2000 steps trains this loss alone, with the token embeddings
+frozen (they are tied to the output layer); afterwards it is added to the language-model loss (weight
+0.5) on 8 pairs per </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>own
+ranking. Engram-only: the memory alone, the prompt holds only the question. An Engram-only
+answer is trained only where the memory can surface it: the first token of the answer&#x27;s first content
+word (after leading articles and prepositions: &#x27;in Tarnovo&#x27;, French à Tarnovo→ Tarnovo) is among
+8
+the question candidates, computed with the teacher&#x27;s ranking, a reference independent of the model
+being evaluated; elsewhere the target is silence. Evaluation applies the same rule, so Engram-
+only scores are conditional on reachability; we also report the share of answerable questions that
+are unreachable—the ceiling of the method—and scores over all of them. On personal memories,
+Engram-only answers are trained only for associative questions (who gave, with whom), since counts
+do not order events in time.
+Data. SQuAD v2 (en) [ 37], SQuAD-it [ 10], PIAF (fr) [ 20], GermanQuAD [ 30], SQAC (es) [ </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All numbers in the tables are recomputed from the saved answers by analysis/tables.py.
+Engram-only . With the question alone in the prompt (Table 1), EngramLM answers 73.8% of the
+personal-memory questions whose answer the memory can surface (95% interval 66.4–80.5, n = 149).
+Over every question with an answer in the memory (82.8% of them reachable) it is correct on 61.7%,
+wrong on 3.9% and silent on the rest. The average hides two groups. Associative questions with a
+unique cue—the object and colour of a gift, the title of a film—asked in the memories&#x27; language, in
+the training templates but about the new life, are answered correctly 95.5% of the time ( n = 110);
+questions of the same kind asked in English, all with a held-out phrasing, only 12.8% of the 39
+reachable ones (8.6% of all 70), the model staying silent on most of the others. Questions in another
+language and with an unseen </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>says little about personal memories: almost all of those questions are QA,
+where the model rarely answers anything, and 17 of the n = 19 unsupported personal questions
+use templates that training shows only as silence in this mode ( where does Roberto live now? , with
+whom did I dine on 16 July? ), so the question alone predicts the silence; the other two, a gift in a
+colour that no memory mentions, are both answered with a name. We therefore probe the hard case
+directly ( analysis/unsupported_probe.py): the 110 associative questions asked in the memories&#x27;
+language, once as evaluated and once with their supporting memories removed, the other recalled
+items—many of them gifts and films as well—left in place. With its memory the model answers
+all of them, 95.5% correctly. Without it, it still answers 100.0% of them, usually with the giver of
+another gift: asked who gave the purple mug, it </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>says Sara when that memory is there and Valentina
+when it is not. Questions in English are answered 17.9% of the time with their memory and 12.8%
+without it ( n = 39). The trained silence therefore does not cover the case that matters most for a
+personal memory, and the output check of our interface, which requires the answer to occur in the
+recalled items, would let 100.0% of these wrong answers through. We attribute this to the training
+10
+Reachable All answerable Unsupported
+System EM Correct Wrong Silent
+Personal memories (82.8% of the answerable questions reachable)
+EngramLM 73.8 [66.4, 80.5] 61.7 [54.4, 68.3] 3.9 [1.7, 6.7] 89.5 [73.7, 100.0]
+No memory 2.0 [0.0, 4.7] 1.7 [0.0, 3.9] 59.4 [52.8, 66.7] 94.7 [84.2, 100.0]
+QA, 6 fine-tuning languages (54.9% of the answerable questions reachable)
+EngramLM 3.9 [2.9, 5.3] 2.2 [1.5, 3.0] 2.9 [2.1, 3.7] 98.2 [97.6, 98.9]
+No memory 0.1 [0.0, </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>untouched
+base model writes full sentences rather than short answers (EM 0.0%) and never stays silent: it
+answers 100.0% of the unsupported questions ( n = 418).
+Against retrieval-augmented generation. Table 3 drops the reachability condition: every
+question with an answer in the memory counts, and sources come from realistic retrieval rather
+than from the gold item. The baseline is the no-memory fine-tuning reading the top k items,
+ranked for QA by the teacher embedder, which retrieves better than EngramLM&#x27;s own vectors
+(Table 5). On personal memories, the Engram-only mode answers 61.7% correctly, against 71.7%
+for RAG@1 and 72.8% for RAG@3: it gives up about ten points (paired over the same questions,
+10.0 points, 5.6–14.4, and 11.1, 6.1–16.1), mostly on the questions asked in another language: in
+the memories&#x27; language it answers 95.5% against 100.0% and 100.0%, in English 8.6% </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval—the answer is in its source 67.7% of the time,
+in the baseline&#x27;s 75.4%—and is within the intervals with three (31.7% and 32.6%). Unsupported
+personal questions are too few ( n = 19) to compare hallucination there.
+Ablations. The facts come from the memory: with the memory emptied at inference, EngramLM
+answers no Engram-only question correctly (Table 4). The pointer carries them. Trained with the
+readers alone, the model reaches 6.7% Engram-only EM on personal memories (73.8% with the
+pointer) and is wrong on 53.3% of them, close to the no-memory fine-tuning (59.4%; EngramLM:
+12</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Engram-only Hybrid
+System EM memory EM QA Wrong Silent EM
+EngramLM (readers + pointer) 73.8 [66.4, 80.5] 3.9 [2.9, 5.3] 2.4 [1.8, 3.0] 98.5 [98.0, 99.0] 48.0 [46.0, 50.0]
+− meaning channel † 43.0 [35.3, 51.0] 3.1 [2.2, 4.5] – – –
+Memory emptied † 0.0 [0.0, 2.5] 0.0 [0.0, 0.4] – – –
+Readers only 6.7 [2.7, 11.4] 0.1 [0.0, 0.4] 4.8 [3.9, 5.7] 99.8 [99.5, 100.0] 48.0 [46.1, 50.1]
+Pointer only 71.8 [64.4, 78.5] 3.0 [2.0, 4.2] 2.0 [1.5, 2.6] 98.7 [98.2, 99.2] 48.9 [46.9, 51.0]
+No memory 2.0 [0.0, 4.7] 0.1 [0.0, 0.4] 5.1 [4.2, 6.1] 99.3 [98.9, 99.7] 47.9 [45.8, 50.1]
+Table 4: Ablations. Engram-only EM on reachable questions (personal memories; QA in the fine-
+tuning languages), wrong answers over all answerable Engram-only questions, silence on unsup-
+ported ones, and hybrid EM, all languages pooled. †The same weights with a component switched
+off at inference, scored on Engram-only rows only </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for the 350M model, 32.9% for
+the teacher and 25.7% for words alone. The memory still brings facts into the model: in Engram-
+only mode, associative questions in the memories&#x27; language are answered correctly 19.1% of the
+time, against 3.6% for Qwen fine-tuned without memory. Reading, however, is far weaker than
+with Pleias-RAG: the model answers every such question and 80.9% of them wrongly, somewhat
+below the guesses of its no-memory counterpart (93.6%). In hybrid mode the memory hurts: QA
+EM falls from 58.7% without memory to 25.2%, with 20.1% of the answerable QA questions left
+silent (3.5% without memory; for the 350M model, 4.6% and 4.8%) and some copies taken from the
+wrong candidate ( combrows for ctenes). The training loss fell as for the 350M model, which suggests
+that the failure lies in how this base model uses the pointer&#x27;s candidates; we have not diagnosed
+it. </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>proposed and verified in one forward pass,
+keeping the longest prefix the model&#x27;s own mixture choice agrees with, so greedy outputs are
+unchanged up to floating-point ties.
+Table 9 checks this on the final weights with 2 CPU threads and 40 held-out questions, against
+PyTorch greedy decoding without drafting. ONNX fp32 and int8, drafting included, give the same
+answers as PyTorch on all of them; 4-bit weights change 5 of the 40 answers and lower exact match.
+An answer, count memory included, takes about one second on these questions, Engram-only and
+hybrid mixed (1082 ms with int8 weights); with the question alone it takes 396 ms on personal
+memories, with three memories in the prompt 829 ms and with three QA passages 2,473 ms (§ 5).
+4-bit weights generate 65.3 tokens per second against 27.4 with fp32, yet shorten an answer only
+to 973 ms (fp32: 1055 ms): answers are a few tokens long, </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Abstention. When the memory lacks the answer but holds similar items, the model answers with
+a name from another memory instead of staying silent, and the interface&#x27;s support check does not
+catch it; the training data lacks this case (§ 5). Scope of the Engram-only mode. Its answers are short
+facts that the memory associates with the question&#x27;s words or meaning; multi-sentence answers,
+reasoning across items and questions about time ( where does Giorgio live now? ) need the hybrid
+mode. On encyclopedic QA only 54.9% of the answerable questions are reachable and EngramLM
+answers 3.9% of those; a memory asked about in another language, with an unseen phrasing, is
+answered correctly 8.6% of the time. Hybrid mode. With the supporting text in the prompt, the
+memory neither improves accuracy nor reduces hallucination: the hybrid mode answers about 27.7%
+of unsupported questions, like the </blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
@@ -107,7 +266,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

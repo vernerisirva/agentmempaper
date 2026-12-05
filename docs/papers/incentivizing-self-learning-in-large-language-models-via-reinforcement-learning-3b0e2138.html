@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../deep-research/index.html">Deep Research</a> <a href="../engram/index.html">Engram</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Incentivizing Self-Learning in Large Language Models via Reinforcement Learning</h1>
           <p class="hero-copy">Lingkai Kong, Yuzhe Gu, Haiteng Zhao, Zijian Wu, Youqing Fang, Zhouqi Hua, Yanan Sun, Kai Chen, Wenwei Zhang</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,146 @@
             <p>Large language models (LLMs) draw on parametric knowledge and retrieval-augmented generation (RAG) to solve knowledge-intensive tasks. Yet problem solving in unfamiliar domains calls for tightly coupled knowledge acquisition and reasoning, beyond factual retrieval and aggregation or learning solely from a preassembl...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The study offers a rigorous design, explicit baselines, clear experimental controls, and solid ablation studies, supported by independent validation on established external benchmarks.</p>
+      <p>The authors transparently report that transfer is selective, noting that RL-trained policies underperform the base model on procedural task execution in CL-bench, and require specialized step-level credit assignment to avoid suppressing exploration.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:43:15.828584+00:00.</p>
+        <p>Coverage: 66507 of 66507 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>textbook-based mathematical
+problem-solving task. LLMs must navigate textbook exposition, learn and apply relevant principles, and
+construct proofs for exercises, with reference solutions withheld. We introduce aBookNavigatorinterface
+to support this human-inspired study process and incentivize self-learning through reinforcement learning
+(RL) with fine-grained rewards. Experiments show that our method improves performance across in-domain
+and out-of-domain textbooks and subjects, raising Intern-S2-Preview-35B&#x27;s overall proof accuracy from 51.5%
+to 79.5% and outperforming RL-trained textbook-free and fixed-retrieval baselines. These gains extend to
+complex long-context benchmarks involving different task types, with improvements over the base model of 1.7
+and 2.3 percentage points on BrowseComp-Plus and CL-bench, respectively. Together, these findings suggest
+that RL can foster a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>introduceBookNavigator,
+an interface for inspecting the table of contents, locating relevant sections, and reading their contents as
+reasoning unfolds. An LLM judge assesses the final proof against the withheld reference solution. For policy
+optimization, we augment Group Relative Policy Optimization (GRPO) [22] with an annealed exploration
+bonus and round-level tool credit, addressing the complementary challenges of sustaining textbook exploration
+and avoiding reinforcement of unproductive calls. The bonus maintains an incentive for textbook access, while
+a frozen copy of the initial policy assesses individual interactions to guide fine-grained credit assignment.
+We evaluateSelf-Learningon held-out problems from training textbooks, unseen textbooks, and unseen
+subjects. After RL, it achieves the highest accuracy across all three splits and exceeds the strongest </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>an LLM-as-judge [27, 30], which evaluates the solution
+against a reference solution𝑦⋆ excluded from the model-visible textbookℬ. The judge𝐽𝑠𝑜𝑙 returns a correctness
+verdict:
+𝑟(𝜏)∼𝐽 𝑠𝑜𝑙(𝑞, 𝑦⋆,ˆ𝑦)∈{−1,1},(3)
+where𝑟(𝜏) = 1indicates that the proof is judged correct, and𝑟(𝜏) =−1otherwise.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>least
+one tool call is invoked successfully. At rollout step𝑛, the trajectory-level reward is:
+𝑅𝑛(𝜏) =𝑟(𝜏) +𝛽 𝑛𝑏(𝜏)I
+[︀
+𝑟(𝜏) = 1
+]︀
+,(5)
+where𝛽 𝑛≥0controls the bonus magnitude.
+We anneal𝛽𝑛 using a cosine schedule with a positive floor, providing stronger encouragement for early
+exploration while retaining a smaller incentive for textbook access later in training.
+Tool Credit.To distinguish productive textbook study from redundant interaction, we assess individual rounds
+and redistribute learning credit accordingly. For each trajectory𝜏, a tool judge𝐽tool evaluates textbook use at
+each non-terminal round𝑡 given the problem, the interaction history through the current observation, and the
+next round&#x27;s reasoning:
+𝑐𝑡 =𝐽 tool
+(︀
+𝑞,(𝑧 𝑢, 𝑎𝑢, 𝑜𝑢)𝑡𝑢=1, 𝑧𝑡+1)︀ (6)
+The judge assigns one of three labels:usefulfor obtaining relevant new information, clarifying an unresolved
+condition, or </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the problem in relevance order, subject to a 64k-token
+input budget. (4)Long-Contextappends sections in their original textbook order within the same 64k-token
+input budget. (5)Oracle Sectionappends the source section from which the problem was extracted, as
+identified by its provenance metadata. All baselines generate a single response without tool interaction during
+generation, with a maximum output length of 64k tokens. These comparisons assess both the value of textbook
+access and whether adapting reading to ongoing reasoning offers advantages over providing fixed context in
+advance. Prompting details and aSelf-Learningtrajectory example are provided in Appendix B.
+RL Implementation.All RL runs are initialized from Intern-S2-Preview-35B [10] and trained with GRPO for
+50 rollout steps. GLM-5.2 [7, 29] evaluates solution correctness against the reference solution using </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8-shot
+pessimistic verification [9, 13]: a proof receives𝑟(𝜏) = 1 only if all 8 independent reviews judge it correct,
+and 𝑟(𝜏) =−1 otherwise. We use a frozen copy of the initial model as the tool judge to keep the assessment
+consistent across training variants. Tool judgments are mapped to𝑐𝑡 = 0.5 forharmfuland 𝑐𝑡 = 1 foruseful
+orneutral, with redistribution strength𝛼= 1 . Correct trajectories containing at least one successful tool call
+receive an exploration bonus of𝑏(𝜏) = 1, scaled by𝛽𝑛, which follows a cosine schedule from 1 to 0.25 over
+the 50 rollout steps. The exploration bonus and tool credit are used only during RL training under theSelf-
+Learningprotocol, whereas baseline RL uses standard GRPO with final-proof correctness as the sole reward.
+We evaluate all protocols solely on proof accuracy and report the mean accuracy over four independently
+sampled solutions per problem. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+RL∆Base +RL∆Base +RL∆
+No-Book39.0 53.8 +14.8 68.9 78.4 +9.5 60.8 74.1 +13.4 55.7 68.5 +12.9
+Top-𝑘Sections43.756.6 +12.973.181.0 +7.970.281.3 +11.162.273.1 +10.9
+Long-Context39.6 57.1 +17.5 69.4 80.8 +11.5 62.1 77.5 +15.4 56.7 72.2 +15.5
+Oracle Section43.2 54.4 +11.2 70.7 77.6 +6.9 69.0 79.9 +10.9 60.9 71.0 +10.0
+Self-Learning33.965.5 +31.565.285.2 +20.056.886.7 +29.951.579.5 +28.0
+Table2: Performance under different reference conditions. Base and +RL denote the initial andSelf-
+Learning-trained policies, respectively.No-Bookdisables textbook access and the tool interface, while all
+other conditions retain theSelf-Learningevaluation protocol. Scores are overall proof accuracies across
+ID-Book,OOD-Book, andOOD-Subject.
+Policy Paired No-Book Topic-Matched Source Non-SourceTextbook Textbook Removal Removal
+Base 51.5 55.7 49.6 49.0 53.0
++RL 79.5 71.7 75.2 74.6 79.8
+the overall accuracy </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Domain
+Knowledge Reasoning (DKR), Rule System Application (RSA), Procedural Task Execution (PTE), and Empirical
+Discovery and Simulation (EDS).
+RL Protocol BrowseComp-Plus CL-bench
+DKR RSA PTE EDS Overall
+Base 50.2 14.5 16.316.67.5 14.8
+No-Book48.6▼1.618.4▲3.915.6▼0.715.5▼1.112.6▲5.016.2▲1.4
+Top-𝑘Sections49.9▼0.316.1▲1.716.1▼0.216.4▼0.29.6▲2.015.5▲0.7
+Long-Context49.4▼0.816.9▲2.413.4▼2.815.3▼1.311.6▲4.014.9▲0.1
+Oracle Section48.2▼2.116.1▲1.713.1▼3.214.9▼1.711.1▲3.514.4▼0.4
+Self-Learning51.9▲1.719.0▲4.517.5▲1.215.9▼0.612.6▲5.017.1▲2.3
+and 74.6% underSource Removal, both above itsNo-Bookaccuracy of 71.7%. Thus, although the
+paired textbook and source material are helpful, neither fully accounts for the benefit of textbook access.
+These results are consistent with a more robust study strategy, rather than exclusive reliance on familiar
+textbook environments or particular source sections. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the initial policy and the RL-trained policies on BrowseComp-Plus and CL-bench to examine
+whether the benefits of textbook-based training extend beyond mathematical proof tasks. BrowseComp-Plus
+assesses iterative information retrieval, whereas CL-bench evaluates the ability to learn from task-provided
+context. We adopt each benchmark&#x27;s original inference setup rather thanBookNavigator: BrowseComp-Plus
+uses BM25-based retrieval, while CL-bench uses direct generation from the provided context without tool calls.
+For both benchmarks, we follow the evaluation protocols and use the same judges as in their original papers.
+Self-learning transfers beyond mathematical problem-solving.Table 3 shows that the policy trained under
+theSelf-Learningprotocol achieves the highest scores among the evaluated policies on both benchmarks,
+reaching 51.9% on BrowseComp-Plus and 17.1% on CL-bench, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at
+least one tool call, and Calls/Traj. averages over all trajectories.
+RL Setting Proof Accuracy Tool Use
+ID-Book OOD-Book OOD-Subject OverallTool Traj. Calls/Traj.
+Base 33.9 65.2 56.8 51.5 36.9 1.5
+RL 60.7 81.9 81.5 74.9 6.7 0.3
+RL + Tool Credit 64.0▲3.381.1▼0.882.5▲1.076.2▲1.37.0 0.3
+RL + Exploration Bonus 61.8▲1.183.9▲2.084.4▲2.977.0▲2.179.9 5.9
+Self-Learning(full)65.5▲4.885.2▲3.386.7▲5.279.5▲4.658.4 3.0</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Final-Solution Judge.We use GLM-5.2 as a reference-conditioned, step-wise judge for textbook-based proof
+tasks. The judge receives the problem, the held-out reference solution, and the final assistant response with its
+thinking block removed, excluding preceding textbook interactions. We split the response at blank lines and
+wrap each segment in indexed step tags. Each proof is reviewed independently eight times at temperature
+1.0, with high reasoning effort and a maximum of 65,536 output tokens per review. When all eight reviews
+complete, we apply pessimistic aggregation: the proof is accepted only if every review reports no error. The
+prompt is shown below.
+You are an **expert math proof grader**. You are judging the correctness of an LLM-generated proof
+for a math problem.˓→
+### Input
+Your input will consist of:
+* **Problem Statement**: A mathematical problem that the proof is </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>limit, returning a brief explanation and one label in XML. The prompt is shown below.
+You are an independent evaluator of textbook tool use, NOT the solver in the
+supplied interaction. Do not answer the mathematical problem, continue the
+conversation, or issue any tool call. Your only task is to assess the designated
+call using the supplied interaction history and the next round&#x27;s reasoning.
+The user supplies XML with &lt;problem&gt;, &lt;target&gt;, and chronological pairs
+&lt;assistant_1&gt;/&lt;observation_1&gt;, &lt;assistant_2&gt;/&lt;observation_2&gt;, and so on.
+18
+Incentivizing Self-Learning in Large Language Models via Reinforcement Learning
+Assistant and call indices in &lt;target&gt; are 1-based. Each assistant block contains
+the model&#x27;s reasoning and the actual structured tool calls. The policy&#x27;s system
+instructions are omitted. Observation blocks contain the actual tool feedback.
+The interaction history stops after </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>problem:
+&lt;analysis&gt;Concise evidence-grounded assessment.&lt;/analysis&gt;&lt;label&gt;useful&lt;/label&gt;
+The label must be useful, neutral, or harmful. Do not nest XML inside analysis.
+OOD-TaskEvaluation.We follow the official evaluation protocols for BrowseComp-Plus and CL-bench. For
+BrowseComp-Plus, we use BM25 [20] retrieval and Qwen3-32B as the judge. For CL-bench, we use GPT-5.1 as
+judge, with low reasoning effort.
+19</blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
@@ -107,7 +228,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

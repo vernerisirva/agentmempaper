@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../deep-research/index.html">Deep Research</a> <a href="../engram/index.html">Engram</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>MemOnce: A Scalable Memory Architecture for Large Language Models</h1>
           <p class="hero-copy">Chang Nie, Chaoyou Fu, Songlin Liu, Yiqing Hu, Caifeng Shan</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,238 @@
             <p>Deploying large language models (LLMs) in long-horizon and continual interactions requires maintaining reusable memory states for future inference, posing challenges for existing architectures. Standard Transformers accumulate layer-wise, token-level KV caches, incurring linear GPU memory growth and quadratic comput...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Daily spending allowance unavailable before the next request.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a rigorous architectural contribution with clear mathematical modeling, extensive pre-training and adaptation experiments, extensive baseline comparisons, and careful efficiency benchmarking.</p>
+      <p>The authors clearly acknowledge key limitations, including scaling pre-training from scratch only up to the 1B parameter tier and the lack of validation on complex downstream agent tasks like interactive coding and multi-step tool use.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-12-04T13:49:28.674969+00:00.</p>
+        <p>Assessed: 2026-12-05T21:42:51.612361+00:00.</p>
         <p>Coverage: 101485 of 101485 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MemOnce: A Scalable Memory Architecture for
+Large Language Models
+Chang Nie1,Chaoyou Fu 1,Songlin Liu 2,Yiqing Hu 2,Caifeng Shan 1
+1Nanjing University, 2University of Science and Technology of China
+Deploying large language models (LLMs) in long-horizon and continual interactions requires maintain-
+ing reusablememory statesfor future inference, posing challenges for existing architectures. Standard
+Transformers accumulate layer-wise, token-level KV caches, incurring linear GPU memory growth and
+quadratic computational complexity as the context expands. In contrast, linear-time architectures com-
+press history into fixed-size states, but struggle to retain fine-grained details. We introduceMemOnce,
+a foundation architecture that learnsscalablememory states for language models. MemOnce is based
+on two core designs: (a)Memory encoder-decoder: it caches only a small subset of final-layer </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hidden
+states as compact memory representations and dynamically decodes them back into KV caches for
+attention layers; (b)Memory sparse attention: for each continual input, MemOnce adaptively retrieves
+relevant memory representations, with the sparse indices computed only once across layers. Coupling
+these two designs enables efficient on-the-fly memory loading and KV cache decoding, drastically
+reducing the GPU memory footprint and achieving linear-time complexity. We conduct extensive
+experiments to show that MemOnce outperforms Transformers and other architectures across varying
+model sizes, context lengths, and training paradigms (pretraining and post-training adaptation). In
+particular, adapting Qwen3.5-4B with MemOnce reduces memory state cache by1313× and prefill
+latency by6.9 × at 1M context, and improves throughput by3.5× and overall memory performance
+by+5.77%. Finally, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory architecture
+(or adapt an existing one) to simultaneously achieve accurate recall, linear-time inference, and bounded GPU
+memory cache overhead for continual inference?In this paper, we proposeMemOnce, an expressive yet scalable
+architecture that learns reusable memory states for language models. The core idea of MemOnce is to
+maintain a single compact global cache and retrieve relevant memory only once during continual inference to
+decode layer-wise KV caches, thereby enabling memory on-demand loading and decoding. Specifically, we
+first develop amemory encoder-decoderthat caches a small subset (e.g.,1 /8) of final-layer hidden states
+as compact memory representations, dynamically decoding them via lightweight MLPs into KV caches for
+attention layers. This design achieves cache recurrence and anLr× compression across both depth and time
+dimensions. Second, we introducememory </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sparse attention, which adaptively selects the top-K task-relevant
+states for each input and shares the sparse routing indices across all attention layers and decoding steps. By
+coupling these two designs, MemOnce achieves strong expressiveness, linear-time complexity, and a constant
+active memory state (see Figure 1).
+We conduct extensive experiments across diverse tasks, model sizes, and context scales to demonstrate the
+superiority of MemOnce. Specifically, we highlight three key results:(1) MemOnce as a foundation architecture:
+We train MemOnce and other foundation architectures from scratch across model sizes ranging from 150M
+to 1B parameters. MemOnce consistently achieves lower or comparable perplexity on validation data and
+performs well on downstream benchmarks compared to evaluated baselines (e.g., Transformer, GDN, and
+YOCO (Vaswani et al., 2017; Yang et al., 2025; Sun et </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduceMemOnce, a foundation architecture that learns scalable memory statesMt in Eq. (1) for
+efficient continual inference. Formally, MemOnce constructs and utilizes the active memory stateMt through
+three functions:
+Gt =g θ(x1:t−1), M t =i θ(xt, Gt), C t =u θ(Mt),(5)
+where gθ, iθ, anduθ denote the memory writing, indexing, and reading operations, respectively. We instantiate
+Eq. (5) through two core designs: (1) thememory encoder-decoder(gθ and uθ), which caches partial final-layer
+4
+states into a persistent memory bankGt and decodes the active memory stateMt into multi-layer KV caches
+Ct on demand; and (2)memory sparse attention, which retrieves the relevant memory stateMt via iθ only
+once and restricts historical attention exclusively to the decoded KV cachesCt.
+MemOnce is applicable to various attention-based models. In practice, as shown in Figure 2, MemOnce adopts
+an L-stage </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Leveraging this property, the memory encodergθ retains only the last1/r fraction of
+token states (denoted ashLi,−n i/r:) from eachhLi with compression ratior (e.g., r = 8), writing a total of
+k=⌊ Nr ⌋compact memory representations into the global cache:
+Gt = Concat
+
+hLi,−n i/r:	t−1i=1
+= [m1, m2, . . . , mk]⊤ ∈R k×D. (6)
+This step reduces the persistent memory byLr×, eliminating the layer multiplierL and compressing the
+sequence dimension byr. In practice, multiple segments are processed in parallel to accelerate prefilling.
+Decode KV Caches on Demand (uθ).Directly sharing identical KV states across layers restricts the
+representational capacity of attention blocks at different depths. Instead, given the retrieved active memory
+state Mt ∈R |Mt|×D, the memory decoderuθ applies lightweight layer-specific MLP projectionsK lProj and
+V lProj to decodeM t into KV caches for allLattention </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layers on demand:
+K l =K lProj(Mt), V l =V lProj(Mt), l∈ {1, . . . , L}.(7)
+By projecting final-layer semantic representations back to all attention blocks through layer-specific decoders,
+MemOnce establishes looped memory generation and utilization. As shown in Figure 3, across different
+compression ratios r (even at r = 8) and model scales, MemOnce achieves comparable or lower validation
+perplexity compared to the Transformer and strong baselines (Vaswani et al., 2017; Sun et al., 2024b; Yang
+et al., 2025).</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>historical states that
+5
+Figure 3 Training and scaling curves of MemOnce as a foundation architecture. (Left)Validation perplexity vs. training
+tokens under different compression ratios. Even atr = 8, MemOnce remains competitive with the Transformer and
+strong baselines.(Right)Validation perplexity vs. model scale (0.15B to 1.0B), where MemOnce delivers the best
+scaling performance.
+are accessed sparsely. Given the final-layer representationhLt of the continual inputxt, the indexing function
+iθ selects the top-Ktask-relevant memory states fromGlongt only once:
+M longt = Top-Kmi∈Glongt
+
+Sim
+
+ϕ(hLt ), ϕ(mi),(8)
+where ϕ(·)extracts the last-token representation and projects it via an MLP layer followed byℓ2-normalization,
+Sim(·,· )computes cosine similarity, andTop-K(·)selects the K most relevant memory representations to bound
+the active memory budget. The retrieved long-term </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation and Benchmarks.We conduct extensive experiments to evaluate MemOnce across diverse
+tasks, model scales, and context lengths. Our evaluation is organized into four primary tracks:(1) Foundational
+Capability:We evaluate language modeling performance using perplexity (PPL) on WikiText (Merity et al.,
+2017) and LAMBADA (Paperno et al., 2016). We further report zero-shot accuracy across eight downstream
+tasks using the LM-Evaluation-Harness (Gao et al., 2021) to assess general knowledge and reasoning capabilities.
+(2) Long-Context Memory Capability:We evaluate continual and long-horizon memory recall across context
+lengths spanning 4K to 1M tokens on standard memory benchmarks, including MemBench (Tan et al., 2025),
+LoCoMo (Maharana et al., 2024), LongMemEval (Wu et al., 2025), and PersonaMem (Jiang et al., 2025).
+(3) General Capability Retention:To measure general capability </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>50.5 50.9 27.8 81.5 58.8 51.09
+Memory Caching (Behrouz et al., 2026) 29.84 42.47 17.6 62.6 33.5 49.9 47.5 25.7 72.8 56.6 45.78
+MemOncer=8 (Ours) 21.08 32.45 34.0 67.8 41.9 51.8 52.3 27.7 81.7 61.6 52.35
+MemOncer=1 (Ours) 19.28 32.69 35.2 67.6 42.2 49.6 52.4 27.5 84.7 61.9 52.63
+embedding and reranking models, including BGE-M3 (Chen et al., 2024), as well as Qwen3-Embedding-4B
+and Qwen3-Reranker-4B (Zhang et al., 2025).
+Implementation Details.For foundational capability evaluation, all architectures are trained from scratch
+on the FineWeb-Edu dataset (Lozhkov et al., 2024) under unified training configurations and token budgets.
+For long-context memory evaluation, we adopt Qwen3.5 (Qwen Team, 2026) as the base backbone for
+lightweight LoRA post-training adaptation, and employ DeepSeek-V4.1-Flash (Xu et al., 2026a) as a strict
+judge to report final response accuracy across all methods. </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>forgetting.Table 3 reports
+evaluation results across five long-context memory benchmarks spanning 4K to 1M tokens. Across both
+2B and 4B scales, MemOnce surpasses its full-context Qwen3.5 counterparts with average scores of51.17%
+8
+Table 3 Performance on five memory benchmarks across varying context lengths.MemOnce is the first native memory
+model to surpass the full-context baseline. Best results are inboldand second-best areunderlined. † denotes re-trained
+models for fair comparison.
+Model Size MemBench LoCoMo LongMemEval PersonaMem-128 PersonaMem-1M Mem. Avg.(∼4K)↑(∼21K)↑(∼115K)↑(∼128K)↑(∼1M)↑ ↑
+Full Context Baselines
+Qwen3.5-2B 2B 72.69 64.35 41.00 45.00 23.60 49.33
+Qwen3.5-4B 4B 82.64 69.5542.20 43.50 33.60 54.30
+Native Memory Models
+δ-Mem (Lei et al., 2026) 4B 46.72 16.88 11.20 40.00 31.60 29.28
+EvoEmbedding (Nie et al., 2026a) 4B 67.08 25.97 16.40 47.30 39.00 39.15
+Metis (Zhang et </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2026) 4B 47.45 9.35 7.40 37.60 37.20 27.80
+M+ (Wang et al., 2025a) 8B 66.93 46.43 27.40 38.40 27.80 41.39
+δ-Mem† (Lei et al., 2026) 4B 55.53 15.00 13.00 34.00 32.20 29.95
+EvoEmbedding† (Nie et al., 2026a) 4B 69.13 24.68 18.60 42.50 38.80 38.74
+Metis† (Zhang et al., 2026) 4B 50.03 25.06 8.80 38.90 36.00 31.76
+MemOnce (Ours) 2B 73.54 59.03 35.40 48.50 39.40 51.17+1.84
+MemOnce (Ours) 4B 84.34 67.01 47.40 53.60 48.00 60.07+5.77
+Table 4 General reasoning performance under a 32K memory load across different memory paradigms.Best results are inbold
+and second-best are underlined. Subscripts indicate changes relative to the Qwen3.5-4B base model.
+Model Mechanism MMLU GSM8K GPQA Gen. Avg.
+Qwen3.5-4B Full Context 72.81 92.0032.83 65.88
+Qwen3.5-4Bfull sft Model Weight 51.97 40.50 22.73 38.40−27.48
+EvoEmbedding (Nie et al., 2026a) Soft Prompt 68.64 39.5034.85 47.66−18.22
+Metis (Zhang et al., </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2026) Linear State 71.71 23.5034.85 43.35−22.53
+δ-Mem (Lei et al., 2026) Linear State 73.4691.00 33.33 65.93+0.05
+MemOnce (Ours) KV Cache 72.59 91.00 34.34 65.98+0.10
+(+1.84%) and60 .07%(+5 .77%), respectively, as query-conditioned sparse retrieval filters out irrelevant
+historical context and mitigates the attention dilution inherent to ultra-long sequences. Moreover, MemOnce
+substantially outperforms both official and re-trained (†) native memory baselines, including M+ (41.39%),
+EvoEmbedding (39.15%), Metis† (31.76%), and δ-Mem† (29.95%). Existing fixed-state memory methods
+suffer from severe representational bottlenecks when compressing long histories, losing fine-grained details
+required by multi-session benchmarks such as LoCoMo and LongMemEval. In contrast, our post-training
+adaptation maintains an expandable state pool and decodes retrieved representations into multi-layer </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MemOnce offloads the historical
+pool and bounds the active GPU cache to a near-constant25MB footprint across all scales (Figure 4(b)).
+9
+Figure 4 Inference scalability across context lengths from 32K to 1M tokens.
+Table 5 Retrieval performance across diverse long-context and conversational benchmarks.We report Recall@10 (R@10)
+and NDCG@10 (N@10). Best results within each metric block are inboldand second-best are underlined.
+Model Size Dim Metric ESG-Reports LoCoMo LongMemEval REAL TALK QASPER PeerQA CovidQA MLDR Overall
+BGE-M3 1.2B 1024 R@10 51.0055.7077.8052.4066.4037.3087.20 97.00 65.60
+Qwen3-Embedding-4B 4B 2560 R@10 57.90 41.30 58.70 42.70 72.90 36.00 93.2096.00 62.30
+MemOnce (Ours) 4B 1024 R@10 72.55 52.54 86.18 44.14 76.47 35.38 88.39 98.00 69.21
+BGE-M3 1.2B 1024 N@10 35.9041.8065.6042.0044.2028.2065.10 77.00 50.00
+Qwen3-Embedding-4B 4B 2560 N@10 40.80 29.90 47.10 34.50 50.20 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>27.20 76.7077.80 48.10
+MemOnce (Ours) 4B 1024 N@10 55.82 38.68 72.75 31.78 53.64 25.05 64.68 82.09 53.06
+Table 6 Context reranking performance across agent memory systems on the LoCoMo benchmark.All methods use All-
+MiniLM-L6-v2 to retrieve 256 candidate segments and restrict the final generator context to Top-20. Best results
+within each system are inboldand second-best are underlined.
+System Method Single-hop Multi-hop Temporal Open Overall
+A-MEM
+Original 42.91 13.71 32.29 56.48 43.57
++ Reasoning 43.26 15.26 35.42 58.98 45.52+2.0
++ Qwen3-Reranker-4B 61.70 22.12 43.75 76.46 60.39+16.8
++ MemOnce (Ours) 66.31 33.96 46.88 70.75 60.78+17.2
+LightMem
+Original 41.13 23.36 41.67 46.85 40.58
++ Reasoning 48.23 24.92 39.58 49.94 43.77+3.2
++ Qwen3-Reranker-4B 55.32 29.28 44.79 61.12 52.40+11.8
++ MemOnce (Ours) 67.02 27.10 41.67 61.12 53.90+13.3
+Consequently, while surging KV cache traffic severely </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Several limitations of MemOnce offer valuable directions for future research. First, constrained by available
+computing resources, our pre-training from scratch is conducted up to the 1B parameter scale; validating
+the foundational scaling behavior of MemOnce via full pre-training at larger scales (e.g., 7B or beyond)
+remains future work. Second, while MemOnce demonstrates strong memory capabilities, its performance in
+downstream agent tasks remains to be fully validated, particularly in complex scenarios such as long-horizon
+interactive coding and multi-step tool use. In future work, we plan to pre-train MemOnce at larger parameter
+scales and explore its potential across broader continual interactive scenarios.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decode layer-specific KV caches:{Kl, Vl}Ll=1 =u θ(Mt).
+10:Generate responseˆy t via frozen backbone with memory-conditioned sparse attention (Eq. (10)).
+11:returnˆy t
+m+ ∈G longt :
+L=−logπ θ(yt |x t, Mt)−λlog exp
+
+Sim(ϕ(hLt ), ϕ(m+))/τ P
+mi∈Glongt exp
+
+Sim(ϕ(hLt ), ϕ(mi))/τ  ,(11)
+whereτis the temperature hyperparameter andλbalances retrieval supervision.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To jointly optimize MemOnce&#x27;s memory encoder-decoder and single-shot sparse retrieval, we construct a large-
+scale multi-turn training corpus,MemOnce-1M(1M samples). Every training instance is standardized into a
+multi-turn conversational sequenceH = {x1, x2, . . . , xt−1, xt}, consisting ofh = t− 1historical interaction
+rounds followed by a target query turnxt. To obtain high-fidelity supervision for both language modeling
+and memory retrieval without costly manual annotation, we employQwen3.5-35B-A3Bas a teacher model
+for the final user queryxt. Conditioned on the complete dialogue history, the teacher model simultaneously
+generates: (i) a grounded reference responseyt to supervise the language modeling objective, and (ii) the
+exact indices of historical evidence turnsE + ⊂ {1, . . . , h}containing the supporting facts required to answer
+the query. These distilled evidence annotations </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For multiple-choice benchmarks (MemBench,PersonaMem-128, andPersonaMem-1M), we report exact
+accuracy. For open-ended QA and conversational benchmarks (LoCoMo,LongMemEval, andHotpotQA♣-1M),
+we follow the official LLM-as-a-Judge protocols specified by each benchmark to ensure fair comparison.
+Specifically, we adopt benchmark-native binary grading prompts (e.g., tailored prompt (Nie et al., 2026a)
+templates for LongMemEval and LoCoMo) to evaluate whether the generated response entails the ground-
+truth answer. Empirical verification confirms that employing these official benchmark-aligned prompts yields
+consistent relative performance trends without affecting the core conclusions. The standard binary evaluation
+prompt is shown below:
+I will give you a question, a correct answer, and a response from a model. Please answer yes if the
+response contains the correct answer. Otherwise, answer </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BoolQ LAMB. Avg.↑
+∼150M Scale
+Transformer 146M 12.65 16.55 25.64 36.49 171.91 0.642 0.362 0.519 0.4750.253 0.7990.579 0.294 0.4904
+GDN (Yang et al., 2025) 174M 12.82 17.26 31.22 37.40 246.51 0.642 0.355 0.516 0.4700.2590.786 0.569 0.283 0.4850
+YOCO (Sun et al., 2024b) 152M 12.63 16.39 29.35 36.98 225.30 0.632 0.3300.5300.460 0.249 0.7870.6000.250 0.4798
+MemOnce (r= 8) 158M 12.64 16.77 25.81 36.17 166.99 0.648 0.355 0.514 0.469 0.250 0.791 0.581 0.306 0.4893
+MemOnce (r= 1) 158M 12.46 16.14 23.40 36.55 171.67 0.646 0.364 0.506 0.474 0.253 0.791 0.548 0.311 0.4866
+∼400M Scale
+Transformer 365M 10.97 13.68 20.90 33.24134.34 0.657 0.404 0.515 0.524 0.2820.832 0.582 0.352 0.5185
+GDN (Yang et al., 2025) 410M 11.11 14.24 26.03 33.37 223.14 0.676 0.406 0.5030.5410.272 0.842 0.606 0.340 0.5231
+YOCO (Sun et al., 2024b) 387M 10.97 13.63 24.38 35.18 346.33 0.674 0.407 0.511 0.516 0.265 0.826 </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 14 benchmarks prefill latency, computational FLOPs, decoding throughput, and active versus offloaded
+memory footprints from32K to1M tokens. Crucially, these performance disparities stem from fundamental
+architectural designs rather than engineering or implementation artifacts. The full-context Qwen3.5 baseline
+10
+Table 13 Memory capability evaluation on HotpotQA ♣-1M.We report accuracy (%) with memory (With Mem.), without
+memory (No Mem.), and net memory gain (∆). Best results are inboldand second-best are underlined.
+Model Size With Mem. (ctx)↑No Mem. (noctx) Gain (∆)↑
+Full Context &amp; Retrieval Baselines
+Qwen3.5-2B 2B 23.80 8.60 +15.20
+Qwen3.5-4B 4B 26.60 10.60 +16.00
+RAG (Lewis et al., 2020) 4B 52.20 15.60 +36.60
+Native Memory Models
+δ-Mem (Lei et al., 2026) 4B 21.60 10.60 +11.00
+EvoEmbedding (Nie et al., 2026a) 4B 21.40 11.00 +10.40
+Metis (Zhang et al., 2026) 4B 18.20 10.60 </blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>

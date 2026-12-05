@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../../index.html">Research feed</a> <a href="../../deep-research/index.html">Deep Research</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Scaling Engram Inference with Tiered CXL Memory and Cross-Block Execution</h1>
           <p class="hero-copy">Haojia Zhang, Hanzhi Xun, Yang Ou, Jiaqing Xu, Fangxu Lv, Zicong Wang, Wei Chen, Lizhou Wu, 明澈 赖</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,385 @@
             <p>Engram replaces part of knowledge retrieval in large language models with sparse lookup, reserving more Transformer blocks for compositional reasoning. However, scaling its embeddings poses two challenges: balancing memory capacity, cost, and access latency across Engram blocks, and hiding hidden-state-dependent Gat...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Independent scientific assessments have not been performed.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Quality screened</h2>
+      <p>FlexEngram presents an engineered systems contribution with clear architectural insights, rigorous empirical characterization on physical CXL testbeds, reproducible analytical scheduling formulas, and transparent disclosure of evaluation constraints.</p>
+      <p>The authors acknowledge that actual pretrained Engram model weights were unavailable, requiring randomly initialized weights and a residual proxy for consistency and accuracy evaluations, and that overall speedup gains on two-module configurations are modest due to Engram&#x27;s limited share of total inference time.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-12-01T22:20:16.793240+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:46:28.586736+00:00.</p>
+        <p>Coverage: 64392 of 64392 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Embedding outputs,
+CXL-DRAM for early Engram blocks&#x27; embeddings, and CXL-PCM
+for the rest. Sharing, batched reads, and reusable pinned buffers
+reduce delivery costs. Second, dependency-aware heterogeneous
+execution uses earlier hidden states to overlap Gate and Conv with
+the backbone through CPU-accelerated, GPU-accelerated, or ASIC-
+accelerated. At the target, the backbone adds their output delta
+to the backbone hidden state; CUDA fusion reduces residual GPU
+overhead. Third, an adaptive minimum lookahead distance sched-
+uler predicts the minimum CPU-accelerated lookahead distance
+from Gate–Conv and transfer costs and observed block times. GPU-
+accelerated and ASIC-accelerated use one-block lookahead. On
+Qwen3-4B and Llama-3.1-8B-Instruct, FlexEngram improves aver-
+age decode throughput by 3.15% over VanillaEngram and 3.23% over
+PoolingEngram. The scheduler achieves a 100% match between </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on hidden states. Waiting for the target state places
+their execution and transfers on the critical path; earlier states
+enable overlap but change Gate&#x27;s input and may affect output.
+Gate–Conv, transfer, and block times also vary with workload and
+execution path. Fixed lookahead can therefore provide insufficient
+overlap or use an unnecessarily distant hidden state.
+FlexEngram coordinates placement of embeddings by Engram
+block with early execution. Backbone weights, key and value caches,
+and working states remain in GPU high-bandwidth memory (HBM);
+host DRAM supplies reusable staging buffers. Early Engram blocks&#x27;
+embeddings use low-latency CXL-DRAM; the remaining embed-
+dings use denser CXL-PCM; CXL sharing lets instances reuse static
+embeddings without replicas. Batched Embedding reads and con-
+tiguous pinned buffers reduce entry delivery costs. Once Hash,
+Embedding, Concat, and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Linear have produced key and value, an
+earlier hidden state launches Gate–Conv alongside subsequent
+Transformer computation. When the backbone reaches the target
+block, it adds the delta produced by early Gate–Conv execution to
+the backbone hidden state, before that block&#x27;s attention and FFN
+computation. To support this early Gate–Conv execution, FlexEn-
+gram provides three paths: CPU-accelerated with fused CPU ker-
+nels, GPU-accelerated with an independent GPU stream, and ASIC-
+accelerated with a dedicated Engram accelerator. FlexScheduler pre-
+dicts the minimum CPU-accelerated lookahead distance from Gate–
+Conv and transfer costs and completed-block timings, whereas
+GPU-accelerated and ASIC-accelerated run one block ahead. Across
+Qwen3-4B and Llama-3.1-8B-Instruct, these paths improve average
+decode throughput by 3.15% over VanillaEngram and 3.23% over
+PoolingEngram. In Qwen&#x27;s scaling </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>experiment, average throughput
+loss per added Engram is 0.24%, 83.46% below VanillaEngram&#x27;s de-
+cline. To our knowledge, this is the first system combining Engram
+block-wise CXL-DRAM/CXL-PCM tiering by Embedding access
+window with workload-adaptive CPU-accelerated lookahead.
+In summary, this paper makes the following contributions:
+• Block-wise disaggregated Engram placement mecha-
+nism. We place embeddings of early Engram blocks in CXL-
+DRAM and all remaining embeddings in CXL-PCM. HBM
+retains backbone weights, key/value caches, and working
+states; host DRAM stages Embedding outputs. Batched Em-
+bedding reads, shared access, and reusable pinned buffers
+support efficient delivery.
+• Dependency-aware heterogeneous Engram execution.
+We advance hidden-state-dependent Gate–Conv using an
+earlier hidden state, executing it through CPU-accelerated,
+GPU-accelerated, or ASIC-accelerated </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alongside the back-
+bone. Common CUDA fusion reduces residual GPU over-
+head, and the target adds the completed delta to the back-
+bone hidden state.
+• Adaptive minimum lookahead distance scheduler. We
+introduce this scheduler, named FlexScheduler, to predict
+the minimum CPU-accelerated lookahead distance for each
+workload from Gate–Conv and transfer costs and observed
+block times.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Embedding placement and data layout.FlexEngram places em-
+beddings of early Engram blocks in CXL-DRAM and those of all
+remaining Engram blocks in CXL-PCM (Fig. 5). HBM holds back-
+bone weights, key and value caches, and activations, while host
+One head table
+Page p
+Page p+1
+≈40.4K pages
+One page: 4 KiB
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+consecutive
+entries
+One entry: 256 B
+x0 x1 x63</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Execution
+Dependency-aware early execution.Hash, Embedding, Concat,
+and Linear produce key and value from token IDs before consump-
+tion. Gate compares the earlier block&#x27;s hidden state with key and
+uses their match to weight value; Conv uses Gate&#x27;s output. Using
+this earlier hidden state lets Gate–Conv overlap subsequent blocks.
+The target adds only delta to the backbone hidden state, preserving
+the backbone&#x27;s in-order computation.
+Fig. 6(a)–(c) show VanillaEngram [1], PoolingEngram [17], and
+prefill. Their embeddings reside in host DRAM, shared CXL, and
+CXL-DRAM/CXL-PCM, respectively. The CPU executes Hash and
+initiates Embedding access, while Concat, Linear, Gate, and Conv
+execute on the GPU at the target block. Fig. 6(d)–(f) show CPU-
+accelerated, ASIC-accelerated, and GPU-accelerated decode, respec-
+tively. After Engram block 2 completes, Hash, Embedding, Concat,
+and Linear execute </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>early for Engram block 15 to produce key and
+value. Gate and Conv then use an earlier block&#x27;s hidden state and
+run in fused CPU kernels, on the dedicated Engram accelerator, or
+on the Engram Stream while subsequent blocks run on the backbone.
+FlexScheduler predicts the minimum CPU-accelerated lookahead
+distance, whereas ASIC-accelerated and GPU-accelerated use fixed
+one-block lookahead. CPU-accelerated and ASIC-accelerated return
+delta to the GPU, and GPU-accelerated joins the two streams. At
+the target block, all three add delta to the backbone hidden state.
+Red arrows compare completion with PoolingEngram.
+CUDA kernel fusion.For Engram operations retained on the
+GPU, we fuse two groups of operations: Gate postprocessing and
+Conv. The first combines the nonlinear transformation of Gate
+scores with value modulation, applying the weights directly to the
+corresponding token channels. The </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FlexScheduler predicts the minimum CPU-accelerated lookahead
+distance from Gate–Conv and transfer costs and completed-block
+timings (Fig. 8). In CPU-accelerated, AMX accelerates Linear driven
+by token IDs, while Gate and Conv execute in fused CPU kernels.
+The scheduler predicts this path&#x27;s total latency and compares it
+with the GPU compute time available within the lookahead win-
+dow. Workload configuration determines the amount of work, and
+calibration supplies startup costs and effective service rates. The
+scheduler uses completed-block timings to predict the overlap time
+available from each subsequent block.
+Critical-path latency.The budget b𝑇 CPUcritical,15 sums predicted GPU-
+to-CPU transfer of the earlier hidden state, Gate, Conv, and delta
+CPU-to-GPU return, in order (Equation(1)). Hash, Embedding, Con-
+cat, and Linear depend only on token IDs and must supply key/value
+before </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Platforms and workloads.To measure decode performance, we
+evaluate Qwen3-4B [28] and Llama-3.1-8B-Instruct on WikiText-
+103 [21]: fifteen valid loads each, B=8–256, S=128–512 (Table 1).
+Baselines and comparison schemes.Two-module runs use En-
+gram blocks 2/15. Complete FlexEngram uses CXL-DRAM/CXL-
+PCM and CUDA fusion, with FlexScheduler for CPU-accelerated
+and fixed one-block lookahead for GPU-accelerated and ASIC-
+accelerated.
+• VanillaEngram[ 1] /PoolingEngram[ 17]: GPU execu-
+tion with host-DRAM / GPU-direct CXL embeddings.
+• KernelEngram: Kernel-Smith weight precomputation and
+fused Triton operators in VanillaEngram [5, 25].
+• CXL + GPU/CXL + fixed CPU: GPU execution / conven-
+tional CPU Gate–Conv one block early.
+• FlexEngram: Section 4&#x27;s three execution paths.No En-
+gramremoves modules and embeddings.
+Table 1: Hardware and memory configuration.
+Item Configuration
+CPU 2 × Xeon </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Platinum 8468V (SPR); 48
+cores/socket,2.9 GHz; SMT, AMX-BF16
+Caches Per socket:96 MiBL2,97.5 MiBLLC
+OS Linux v6.6.0vtism-patch+
+GPU 1× NVIDIA A100-SXM4,80 GB HBM2e;
+2039 GB s−1; PCIe 4.0×16
+ASIC link28 GB s −1/direction, aggregate shared
+Host DRAM DDR5;220 GiB total (189 GiB on node 1);
+NUMA 0, 1; integrated controller
+CXL-DRAM CXL 2.x; 63.0 +59.0 GiB; NUMA 3, 4; Mon-
+tage M88MX5891
+CXL-PCM CXL 2.x / PCIe 5.0 ×8;42 .6 GiB; NUMA 2;
+PCI ID 2042:0ddb
+Metrics.Throughput measures generated tokens/s; relative gains
+equally weight matched loads, models, and paths. For each target
+Engram block, we measure consumption latency as the GPU idle
+time between the end of Transformer computation in the preceding
+block and the start of Transformer computation in the target block.
+Because the required pretrained Engram weights are unavail-
+able, we use randomly initialized Engram to evaluate </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lookahead
+consistency. We report the following metrics:
+•Recall@32.With identical token IDs and parameters, we
+compare the LLM&#x27;s end-to-end outputs under original (𝑑=
+0) and advance-𝑑 execution. At each position, we take the
+intersection of the two top-32 candidate-token sets, divide
+its size by 32, and average across all positions. Identical sets
+at every position give 100%.
+• GSM8K accuracy.We use GSM8K [ 3] to evaluate the ac-
+curacy loss from early execution separately from the accu-
+racy gains of incorporating Engram. Early execution affects
+7
+Zhang et al.
+98.5%
+99.0%
+99.5%
+100.0%Recall@32 (%)
+100.00
+99.65
+99.54
+99.48
+99.39
+99.16
+99.42
+99.30
+WikiT ext-103
+0 1 2 3 4 5 6 7
+Minimum lookahead distance
+0
+98.5%
+99.0%
+99.5%
+100.0%Recall@32 (%)
+d=0
+WikiT ext-103
+d=1
+d=2
+d=3
+d=6
+d=4
+d=7
+d=5
+0
+0
+0.94 0.96 0.98 1.00
+98.5%
+99.0%
+99.5%
+100.0%Recall@32 (%)
+d=0
+WikiT </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2/2
+32×128 .08/.08 1.60/1.68 1.68/1.76 .77/.80 3/3
+32×256 .08/.08 1.60/1.70 1.68/1.78 .84/.87 3/3
+32×512 .08/.08 1.60/1.59 1.68/1.67 .98/1.00 2/2
+64×128 .10/.11 .96/.98 1.06/1.08 1.02/1.04 2/2
+64×256 .10/.10 .96/.97 1.06/1.08 1.16/1.16 1/1
+64×512 .10/.10 .96/.94 1.06/1.04 1.44/1.43 1/1
+128×128 .15/.15 1.83/1.77 1.98/1.92 1.65/1.65 2/2
+128×256 .15/.15 1.83/1.81 1.98/1.96 1.93/1.93 2/2
+256×128 .24/.24 3.57/3.58 3.81/3.82 2.91/2.90 2/2
+only Gate&#x27;s query. Following Engram&#x27;s weighted update
+[1], our residual proxy changes the pretrained block out-
+put from ℎ+Δ toℎ+𝛼 𝑑 Δ, where Δ is the value added
+by the Transformer block to the backbone hidden state.
+We compute𝛼𝑑 =clip(cos(𝑞 𝑑,ℎ), 0, 1). Hereℎ is the tar-
+get input hidden state and 𝑞𝑑 is the hidden state from
+𝑑 blocks earlier. At 𝑑= 0, 𝛼0 = 1restores the original
+output. Each configuration maintains independent hidden-
+state and key/value </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Workload-adaptive lookahead.We first compare the predicted
+minimum lookahead distance with the minimum distance measured
+for each workload. At B=32, increasing S from 128 to 512 leaves the
+predicted critical path near1.685 ms but raises predicted block time
+from 0.772 to0.976 ms. Each block therefore provides more time
+to cover the same critical path, reducing the minimum lookahead
+from three blocks to two. To track this workload-dependent overlap
+requirement, FlexScheduler combines predicted Gate–Conv and
+transfer costs for CPU-accelerated with completed GPU-block tim-
+ings to predict the minimum lookahead distance. Due to space limi-
+tations, Table 2 shows validation results for Llama-3.1-8B-Instruct
+only; predicted and measured minimum distances agree across all
+fifteen loads (100%).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Decode throughput.We compare complete FlexEngram with
+prior systems, obtaining mean gains across both models and the
+CPU-accelerated, GPU-accelerated, and ASIC-accelerated paths of
+3.15%, 3.23%, and 2.67% over VanillaEngram, PoolingEngram, and
+KernelEngram (Fig. 11). With only two Engram blocks, Engram
+occupies a small fraction of total LLM inference time, limiting
+end-to-end gains. KernelEngram&#x27;s larger gains are concentrated in
+Qwen3-4B at small batch sizes, whereas all three FlexEngram paths
+improve throughput over both VanillaEngram and PoolingEngram
+across every evaluated non-OOM configuration on both models.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-Engram consumption latency.Across seven layouts with
+two to eight Engrams, the mean aggregate consumption latency of
+later Engram blocks is0.030 ms and0.052 ms for CPU-accelerated
+and GPU-accelerated, respectively. Mean per-layout reductions rela-
+tive to VanillaEngram are 97.57% and 95.90%, respectively (Fig. 12(a)).
+Including Engram block 2, total consumption averages0 .279 ms,
+0.375 ms, and0.249 ms for CPU-accelerated, GPU-accelerated, and
+ASIC-accelerated, respectively, versus1.803 ms for VanillaEngram.
+Fusion, concurrency, and dedicated Engram accelerator pipelin-
+ing overlap Gate–Conv with backbone work, limiting accumulated
+consumption.
+Multi-Engram scaling overhead.To test scalability, we increase
+the number of Engrams from two to eight. With two-Engram
+throughput as the reference, total loss over these six additions
+is divided by six, giving a mean per-addition decline of </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.44% for
+VanillaEngram versus 0.19%, 0.35%, and 0.18% in the same path
+order (Fig. 12(b)). Averaging the three accelerated paths gives 0.24%,
+an 83.46% smaller decline. Losses with eight Engram blocks rela-
+tive to No Engram are 3.20%/4.27%/3.10% in that order, all below
+the 4.54% loss of VanillaEngram with two Engram blocks. Overlap
+thus limits accumulated decode overhead as embedding capacity
+expands.
+GSM8K accuracy.Across seven layouts, mean residual-proxy
+accuracy decreases overall from 92.46% to 92.12% and 91.87% at
+𝑑= 1, 2, 3, versus the 92.34% reference (Fig. 12(c)). At 𝑑= 1, the
+mean residual-proxy accuracy is close to the original model, with
+no observed mean accuracy decrease. Within this proxy evaluation,
+this supports negligible mean accuracy loss for ASIC-accelerated
+with fixed one-block lookahead and CPU-accelerated configured
+with𝑑= 1. Even with eight simulated Engrams </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To quantify dedicated Engram accelerator overhead, we synthesize
+Gate–Conv RTL with Yosys for 7-nm ASAP7 and use OpenSTA to
+analyze post-synthesis timing and estimate power from Qwen3-4B
+9
+Zhang et al.
+0.9
+1.0
+1.1
+Normalized decode
+throughput
+S = 128
+8 16 32 64 128 256
+Batch size
+0
+S = 256
+8 16 32 64 128 256
+Batch size
+OOM
+S = 512
+8 16 32 64 128 256
+Batch size
+OOM
+OOM
+0.9
+1.0
+1.1
+Normalized decode
+throughput
+S = 128
+8 16 32 64 128 256
+Batch size
+0
+S = 256
+8 16 32 64 128 256
+Batch size
+OOM
+S = 512
+8 16 32 64 128 256
+Batch size
+OOM
+OOM
+(a) Qwen3-4B
+(b) Llama-3.1-8B-Instruct
+VanillaEngram
+FlexEngram (CPU-accelerated)
+PoolingEngram
+FlexEngram (GPU-accelerated)
+KernelEngram
+FlexEngram (ASIC-accelerated)
+Figure 11: Decode throughput comparison, normalized to VanillaEngram (1, dashed). OOM denotes unavailable loads.
+Table 3: Post-synthesis PPA per unit: ASAP7 RVT TT [ 2],
+0.7 V,25 ◦C,5.1 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ns(196.08 MHz).
+Module Power (mW) Area (mm 2)
+Gate 1073.13 4.054
+ShortConv 967.14 4.553
+Control/stream 553.69 2.323
+Logic subtotal 2593.96 10.930
+History SRAM 756.24 3.864
+Total 3350.20 14.794
+Table 4: Component price assumptions (USD) [10, 17].
+Component Unit Price
+DRAM / CXL-DRAM GB 15.00
+CXL-PCM GB 9.00
+CXL switch Switch 5,800
+Host adapter Adapter 210
+Memory controller Chip 300
+B8 decode SAIF activity. History SRAM uses abstract FakeRAM
+macros (Table 3).
+Area.The14 .794 mm2 unit comprises 58.18% Gate–Conv, 26.12%
+SRAM, and 15.70% control/interfaces (Table 3). Thus, 84.30% of
+its area serves Gate–Conv and history maintenance, keeping con-
+trol/interface overhead limited. Its 64 contexts allocate10.97 MiB
+for6.75 MiB effective history. One later Engram block at B=256 re-
+quires four units (59.176 mm2); seven later Engram blocks at B=64
+require 448 contexts/seven units (103.558 </blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
@@ -107,7 +467,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -123,7 +483,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-11-30 14:53:09</li><li>Last seen by Paper Scout: 2026-12-04 14:19:24</li></ul>
+            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-11-30 14:53:09</li><li>Last seen by Paper Scout: 2026-12-05 21:40:03</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2611.37738</li><li>arXiv: 2611.37738</li><li>OpenAlex: W7241637507</li><li>OpenAlex IDs: W7241637507</li><li>arXiv IDs: 2611.37738</li></ul>
           </section>
           <section class="detail-panel">

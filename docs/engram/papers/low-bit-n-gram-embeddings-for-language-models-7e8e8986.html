@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../../index.html">Research feed</a> <a href="../../deep-research/index.html">Deep Research</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Low-Bit N-Gram Embeddings for Language Models</h1>
           <p class="hero-copy">Stephen Chung, Wenyu Du</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,169 @@
             <p>Many recent open-weight language models use n-gram embedding tables to improve performance. These tables store learned representations of short token sequences, such as pairs or triples of consecutive tokens, which the model retrieves during processing. However, they can require substantial memory: DeepSeek-V4.1-Fla...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Independent scientific assessments have not been performed.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Quality screened</h2>
+      <p>The study offers sound experimental validation across varied model scales, pre-training regimes, and existing open-weight architectures, demonstrating clear reproducibility and practical relevance for model compression.</p>
+      <p>The work notes that compression without fine-tuning degrades significantly at 1-2 bits unless recovered via further training or pre-training quantization, and memory savings refer specifically to n-gram embedding tables rather than overall model footprint.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-10-26T09:41:18.098161+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:52:28.846438+00:00.</p>
+        <p>Coverage: 59708 of 59708 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>full-precision tables. To test whether these savings extend to large existing models, we also
+compress the tables in DeepSeek-V4.1-Flash and Qwen3.8-Flash-Next, saving 47–55% of table memory while
+largely preserving performance on downstream tasks.
+Our main contributions are:
+•Substantial table memory savings with little loss of performance.Across three model architec-
+tures, three-bit n-gram tables save 80% of table memory while retaining approximately 97% of the
+validation-loss improvement from adding the tables. We also demonstrate substantial table memory
+savings in DeepSeek-V4.1-Flash and Qwen3.8-Flash-Next.
+•Practical guidance on quantization and precision allocation.We systematically compare codebook
+construction, scale fitting, and precision allocation across bigram and trigram tables.
+•Performance recovery through fine-tuning.A short fine-tuning phase substantially reduces </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>These
+retrieved embeddings each have dimensiond/4, so concatenating all four gives the same dimension asE[xt].
+Low-bit embeddings.We propose reducing the memory cost of these trained tables by storing their embed-
+dings at low precision. To do this, we give each table a set of up to2b representative values, commonly called
+acodebook, and represent each embedding component by ab-bit index into these shared codebook values.
+To account for differences in magnitude between embeddings, we also store one 16-bit scale per embedding.
+During reconstruction, the index selects a codebook value, which is then multiplied by the embedding&#x27;s scale.
+Thus, the original componentwri at positioniof embeddingris reconstructed as
+ˆwri =s rcqri, q ri∈{0,...,2 b−1},(2)
+wheres r is the scale,ck is codebook valuek, andq ri is the stored index (Figure 1b).
+This low-bit representation substantially reduces table </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>take values from quantiles of a standard normal distribution, placing more of them near zero. Third,
+we learn the codebook values from each table&#x27;s trained embeddings usingLloyd–Max quantization[4, 5].
+To learn the Lloyd–Max codebook, we first normalize each embedding by its root mean square, allowing
+embeddings of different magnitudes to share a codebook. We initialize the codebook values at quantiles of
+the normalized components, then repeatedly assign components to their nearest codebook value and replace
+each value with the mean of its assigned components. This fitting runs once during compression, using only
+the trained embeddings. Appendix A.2 gives the implementation details.
+Choosing the embedding scales.Once the codebook values are fixed, we consider three ways to choose each
+embedding&#x27;s scales r. First, maximum-based scaling matches the largest absolute codebook value to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and data.We train five language models from scratch: nanochat with 26M and 50M parameters,
+a GPT-2-family model with 30M parameters, and Llama-family models with 31M and 322M parameters.
+By default, each model uses four n-gram tables, comprising two bigram and two trigram tables, with ap-
+proximately 262k embeddings per table. We train on ClimbMix [10] and repeat each experiment with three
+random seeds. Appendix B.1 gives the model configurations and training settings.
+Evaluation.For each model, we first train two versions using the same experimental setup, one with full-
+precision (16-bit) n-gram tables and one without tables. We evaluate both on a held-out validation dataset,
+and their difference in validation loss measures the improvement from adding the tables. We then reduce
+the precision of the trained tables and evaluate the model again to measure how much of this </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first ask how much table memory can be removed before the model loses the benefit of n-gram embeddings.
+We compress the trained tables to one through four bits using Lloyd–Max codebooks with fitted scales. To
+test whether larger tables can tolerate the same compression, we also increase the number of embeddings
+per table from the default 262k to 1M in the 26M nanochat model and both Llama-family models.
+The results are shown in Figure 2. We find that low-bit compression retains most of the improvement at
+three or four bits. For example, four-bit tables save 74–75% of table memory while retaining more than 99%
+of the original improvement. However, reducing precision further hurts performance. Two-bit tables save
+86–87% of table memory but retain only 85.9–91.0% of the original improvement. Appendix C gives the full
+results, including one-bit compression.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Codebook values and embedding scales.To understand how best to choose codebook values and embedding
+scales, we compare the three codebook families and scale choices described in Section 2. We compare these
+choices using two-bit tables in the 31M Llama-family model.
+The results are shown in Figure 3a. We observe that choosing an appropriate embedding scale matters
+more than the choice of codebook. With error-fitted scales, the three codebooks retain a similar share of
+the tables&#x27; improvement (86.36–86.52%), whereas uniform codebooks with maximum-based scaling retain
+only 58.04%. Lloyd–Max also performs well with simple RMS scaling, retaining 86.19%. Among the three
+fitted codebooks, Lloyd–Max provides a small additional gain, so we use it as the default in the remaining
+experiments.
+Mixed precision.Since bigram and trigram tables may require different precision, we also test all </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next test whether low-bit compression can reduce the memory used by n-gram embedding tables in
+large open-weight language models. We evaluate DeepSeek-V4.1-Flash [3] and Qwen3.8-Flash-Next [11],
+compressing their n-gram tables while keeping the rest of each model unchanged.
+Uniform precision.We first test whether using one low precision for all n-gram embedding tables can save
+substantial table memory without noticeably changing model performance. We compare two- to five-bit
+tables with the original tables using perplexity on WikiText-2 validation data [12]. The results are shown
+in Figure 4a. Four-bit tables save about half of the table memory, with a 1.26% perplexity increase for
+DeepSeek and almost unchanged perplexity for Qwen. Stronger compression affects the models differently:
+at three bits, Qwen&#x27;s perplexity increases by only 0.52%, compared with 5.06% for DeepSeek.
+40 50 60 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 4b shows that the precision assignment
+matters even at the same memory cost. For DeepSeek, giving an extra bit to trigrams or four-grams (4/5/4
+or 4/4/5) preserves perplexity better than giving it to bigrams (5/4/4). In Qwen, the extra bit is more useful
+for bigrams: 4/3 performs better than 3/4. The better assignment therefore differs between the two models.
+Besides WikiText-2, we further evaluate DeepSeek with 4/5/4-bit tables and Qwen with 4/3-bit tables on
+Penn Treebank and C4 [13, 14]. Across all three held-out datasets, these settings keep perplexity changes to
+less than 1.2% while saving 47–55% of table memory.
+Downstream performance.In addition to perplexity, which measures next-token prediction, we examine
+how low-bit tables affect downstream task performance. We evaluate DeepSeek with 4/5/4-bit tables and
+Qwen with 4/3-bit tables on HellaSwag, ARC-Challenge, and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WinoGrande [15–17]. Average accuracy across
+these tasks decreases by only 0.93% for DeepSeek and 0.27% for Qwen (Figure 5). These results show that
+the table memory savings also come with little change in downstream performance.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Low-Bit N-Gram Embeddings for Language Models
+−4 −2 0 2
+Accuracy change (%)
+HellaSwag
+ARC-Challenge
+WinoGrande
+DeepSeek 4/5/4 Qwen 4/3
+Figure 5: Downstream evaluation of the selected mixed-precision settings.Change in accuracy (%) for
+DeepSeek 4/5/4 and Qwen 4/3, computed as low-bit accuracy minus original accuracy. Error bars show
+paired 95% bootstrap confidence intervals. The settings save 46.7% and 55.0% of table memory, respectively.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finally, weaskwhetherthememorysavedbycompressioncansupportlargertablesandimproveperformance.
+We use tables with 262k embeddings stored at 16-bit precision as the baseline. We then increase each table
+to 1M embeddings and test lower precisions to see whether the larger tables can improve performance while
+using less memory than the baseline. We measure performance relative to the improvement that the baseline
+tables provide over the model without n-gram embeddings.
+The results are shown in Figure 7. We observe that reinvesting the memory saved by compression in more
+embeddings can improve performance while still reducing total table memory. For example, increasing each
+table from 262k to 1M embeddings at two-bit precision uses only 52–54% of the original table memory while
+providing 22–26% more improvement than the original 16-bit tables. Three-bit tables improve performance
+further </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training uses the shuffled ClimbMix release [10], tokenized with an 8,192-token byte-pair encoding tokenizer.
+We pack documents into sequences of 2,049 tokens, providing 2,048 prediction targets per sequence. The
+small models train on approximately 500M prediction targets, and the 322M model trains on approximately
+1B prediction targets.
+We use separate validation datasets to measure final performance. These datasets come from held-out
+portions of ClimbMix. We remove duplicate validation documents and any documents also present in training
+or development. The validation set contains 10,240 packed sequences, totaling 20.97M prediction targets.
+All compared models are scored on the same sequences.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For DeepSeek-V4.1-Flash and Qwen3.8-Flash-Next, we compress the n-gram tables while keeping the rest
+of each model fixed. Their original tables are stored at eight-bit floating-point (FP8) precision, which we
+use as the baseline when measuring table memory savings. We use WikiText-2 validation data to compare
+precision allocations. DeepSeek has bigram, trigram, and four-gram tables, while Qwen has bigram and
+trigram tables. For both models, we use Lloyd–Max codebooks with error-fitted embedding scales as the
+default for evaluation.
+To test whether promising allocations transfer beyond the selection data, we evaluate them on held-out
+WikiText-2, Penn Treebank, and C4. Each corpus contributes 64 windows and 32,768 scored target tokens,
+with identical windows for the original and compressed models.
+We evaluate the models on HellaSwag, ARC-Challenge, and WinoGrande. HellaSwag and </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Here we present the full compression results for Section 3.2 (Figure 2) and the table-size comparison in
+Section 3.6 (Figure 7). Tables 3 and 4 report results for 262k and 1M embeddings per table, respectively.
+Both use each model&#x27;s 262k-embedding, 16-bit tables as the reference for computing Loss Change and
+Improvement.
+Table 3:Compression with 262k embeddings per table, using Lloyd–Max codebooks and error-fitted scales.
+Validation loss, loss change, and improvement are means±sample standard deviations over three seeds.
+Precision
+(bits)
+Memory used
+(%)
+Validation loss
+(bits/byte)
+Loss change
+(%)
+Improvement
+(%)
+nanochat 26M
+1 7.3 1.03963±0.00032 2.132±0.049 29.0±2.8
+2 13.5 1.02164±0.00066 0.365±0.004 87.9±0.6
+3 19.8 1.01876±0.00070 0.082±0.001 97.3±0.2
+4 26.0 1.01812±0.00070 0.018±0.000 99.4±0.0
+16 100.0 1.01793±0.00070 0.000±0.000 100.0±0.0
+No table 0.0 1.04855±0.00139 3.008±0.178 </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Low-Bit N-Gram Embeddings for Language Models
+Table 6:Perplexity before and after compression with DeepSeek 4/5/4-bit tables and Qwen 4/3-bit tables.
+Confidence intervals for perplexity change are computed by paired bootstrap resampling of evaluation win-
+dows.
+Model / dataset Original Low-bit Change (%) 95% interval
+DeepSeek / WikiText-2 2.7564 2.7870 +1.110 [ 0.689, 1.540]
+DeepSeek / PTB 7.7730 7.7794 +0.082 [−0.145, 0.322]
+DeepSeek / C4 7.9679 7.9584−0.119 [−0.357, 0.101]
+Qwen / WikiText-2 4.2270 4.2671 +0.949 [ 0.443, 1.479]
+Qwen / PTB 4.0633 4.0558−0.183 [−0.656, 0.282]
+Qwen / C4 9.2329 9.2354 +0.027 [−0.232, 0.332]
+Table 7:Downstream accuracy (%), with low-bit minus original accuracy and paired 95% bootstrap confi-
+dence intervals.
+Model / task Original Low-bit Difference 95% interval
+DeepSeek / HellaSwag 82.48 82.44−0.04 [−0.38, +0.29]
+DeepSeek / ARC-Challenge 61.60 60.58−1.02 </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[−2.65, +0.60]
+DeepSeek / WinoGrande 64.48 62.75−1.74 [−4.18, +0.71]
+Qwen / HellaSwag 87.72 87.57−0.15 [−0.39, +0.09]
+Qwen / ARC-Challenge 62.88 63.65 +0.77 [−0.68, +2.22]
+Qwen / WinoGrande 72.77 71.35−1.42 [−3.24, +0.39]
+22
+Low-Bit N-Gram Embeddings for Language Models</blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
@@ -107,7 +251,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rethinking Text Simplification Evaluation as Preference Learning</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
+          <h1>Rethinking Text Simplification Evaluation as Preference Learning</h1>
+          <p class="hero-copy">Michele Papucci, Felice Dell&#x27;Orletta, Giulia Venturi</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.06254v1">Open paper</a>
+            <a class="paper-detail-link" href="rethinking-text-simplification-evaluation-as-preference-learning-34cbdd65.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Michele Papucci, Felice Dell&#x27;Orletta, Giulia Venturi</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-03</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-03</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.06254">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: LLM training and reasoning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Learned evaluation metrics have recently become a promising direction for Text Simplification, yet they formulate evaluation as the prediction of absolute targets, such as human quality ratings, reading levels, or edit quality. We instead formulate simplification evaluation as a preference learning problem and intro...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Quality screened</h2>
+      <p>The work provides a well-motivated formulation shift from absolute rating regression to preference learning for simplification evaluation, paired with rigorous benchmarking against extensive baselines and thorough ablations.</p>
+      <p>The authors explicitly discuss constraints regarding sentence-level scope, dependence on the training distribution, degradation on expansion/elaboration operations, and temperature calibration requirements for uncertainty.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:49:15.618345+00:00.</p>
+        <p>Coverage: 70791 of 70791 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The SIMPLE Score is a reference-free metric that
+evaluates a candidate simplification by jointly pre-
+dicting its quality and the confidence of that predic-
+tion. Specifically, given a complex source sentence
+o and a candidate simplification s, SIMPLE pro-
+ducesi)a scalar quality score µ(o, s)∈(−1,1) ,
+reflecting how well s simplifies o according to hu-
+man preference, andii)an uncertainty estimate σ,
+reflecting the model&#x27;s confidence in that prediction.
+The quality score µ is defined on an interpretable
+scale, where +1 denotes a maximally successful
+simplification, 0 a verbatim copy of the source, and
+−1 an adversarial or semantically unrelated sen-
+tence. To predict the score, SIMPLE relies on a
+DeBERTa-v3 cross-encoder (§3.1) trained with two
+complementary objectives: a distributional prefer-
+ence learning objective that learns to rank alterna-
+tive simplifications according to human </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>characterized according to three dimensions.
+concatenated as [CLS]o[SEP]s[SEP] , so that
+the [CLS] representation encodes cross-attention
+between source and candidate before being pro-
+jected into a score. Two linear heads produce a
+distributionalscore from the [CLS] token represen-
+tationh:
+µ= tanh(W µ h)∈(−1,1),(1)
+σ= softplus(W σ h) +ϵ &gt;0,(2)
+where µ is the predicted quality mean and σ its un-
+certainty. Both heads are trained jointly (§3.2–3.4):
+at inference time SIMPLE reports µ as its primary
+scalar score, so it remains a drop-in replacement
+for any metric expecting a single value, while σ
+provides a per-instance confidence estimate that
+we show in Section 5 is predictive of how strongly
+SIMPLE agrees with human judgements.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We model each simplification score as a latent
+Gaussian score(o, s)∼ N(µ, σ2), following Thur-
+stone&#x27;s Case III model (Thurstone, 1927). Under
+this assumption, the probability that simplification
+iis preferred overjis:
+P(i≻j) = Φ
+
+ µi −µ jq
+σ2i +σ 2j
+
+ ,(3)
+where Φ is the standard normal cumulative dis-
+tribution function (CDF). We train SIMPLE to
+maximise the log-probability of observed prefer-
+ences, which yields the preference loss LT =
+−logP(pos≻neg) . When a pair also carries
+a human rating margin m &gt;0, we subtract m from
+the numerator before passing it to Φ, so the loss
+becomes:
+LT =−log Φ
+
+ µpos −µ neg −mq
+σ2pos +σ 2neg
+
+ .(4)
+Subtracting m from the numerator means the loss
+reaches zero only when µpos −µ neg ≥m , directly
+encouraging score differences to be proportional
+to human rating differences. For pairs without an
+annotated margin, m= 0 and the equation reduces
+to </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To align the predicted mean µ with absolute hu-
+man quality judgements, we additionally supervise
+the model on human-rated (source, simplification)
+pairs. We minimise the negative log-likelihood of
+N(µ, σ2)at the rating targety:
+LNLL = 12 log(2πσ 2) + (y−µ) 22σ2 .(5)
+This jointly pulls µ toward the human rating and
+teaches σ to reflect actual prediction uncertainty,
+without requiring explicit uncertainty labels. The
+combined objective2 is:
+L=L T +λL NLL.(6)</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To support the two training objectives introduced
+in §3, we constructed two training sets. The first
+is designed for pairwise ranking, and it&#x27;s built by
+triplets composed of an original sentence and two
+candidate simplifications. The second supports
+regression calibration and relies on absolute human
+ratings augmented with adversarial examples.
+Pairwise ranking supervision.Our preference su-
+pervision combines direct human judgments with
+automatically constructed preferences. We con-
+struct preference triplets by exploiting dataset struc-
+ture and heuristic assumptions, including the de-
+gree of simplification in professionally written al-
+ternatives5. The final training dataset consists of
+507,940 preference triplets we built from four dif-
+ferent resources: Newsela (Xu et al., 2015), which
+provides expert-written simplifications of newspa-
+3We empirically validate this interpretation </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>word-shuffled
+6We exclude the 296 ASSET source sentences that also
+occur in our evaluation benchmarks, to avoid any overlap
+between training and evaluation data.
+(y=−0.8 ), word-dropout (y=−0.5 ), truncation
+(y=−0.4 ), and 5,000 extra copy anchors from the
+training corpus. These negative targets are heuristic
+rather than human-calibrated, as a human-validated
+resource that provides this kind of judgment, to the
+best of our knowledge, doesn&#x27;t exist.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluated SIMPLE and the baseline metrics
+from five complementary perspectives, each cap-
+turing a different aspect of simplification. To do
+so, we relied on evaluation benchmarks that pro-
+vide the appropriate data. All benchmark data were
+fully held out from the training of SIMPLE7.
+Agreement with human judgmentsis evaluated
+in two ways: (i) we assess whether a metric ranks
+7For the reference-based metrics, we used all human-
+written references available for each benchmark, excluding
+any candidate that coincides with one of its own references.
+alternative simplifications of the same source sen-
+tence consistently with human preferences. We
+use SimpEval 2022 (Maddela et al., 2023) (484
+pairwise comparisons) and report pairwise accu-
+racy as the proportion of correctly ranked pairs
+among all available comparisons8. (ii) We measure
+the Pearson correlation between metric scores </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+pointwise human judgments on SimpEval 2022.
+Analysis of the captured simplicity dimensionsis
+performed using Simplicity-DA (Alva-Manchego
+et al. (2021), 600 human-rated o, spairs) and
+Structural Simplicity (Sulem et al. (2018b), 1,750
+human-rated o, spairs). Together, the two bench-
+marks provide human ratings for fluency, gram-
+maticality, meaning preservation, simplicity, and
+structural simplicity. We report Pearson correla-
+tion between metric scores and the corresponding
+human ratings for each dimension.
+Score distribution interpretabilityis evaluated
+by analysing the score distributions produced by
+each metric across three scenarios: (i) genuine
+simplifications, (ii) complexifications (obtained by
+swapping the roles of the original sentence and
+the candidate simplification), and (iii) degenerate
+simplifications generated from the 360 SimpEval
+2022 source sentences by: copying </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>work
+SIMPLE-small 0.738+0.475+0.414 +0.4070.994
+SIMPLE-base 0.781 +0.562 +0.427+0.448 0.989
+SIMPLE-large0.814+0.628+0.391+0.4540.989
+Table 2: Pairwise preference accuracy and Kendall&#x27;s τall, together with sentence-level Pearson and Spearman
+correlation with human ratings, on SimpEval 2022. We also report the adversarial beat-rate: the fraction of genuine
+simplifications scored above their adversarial counterpart, averaged over five adversarial types (copy, truncation,
+shuffle, random replacement, over-deletion) as defined in 4.4.Bold: best result per column; underline: second-best
+result per column; ∗p &gt;0.05(not statistically significant).
+and the other reference-free metrics directionally:
+whether they can score the genuine simplification
+pair (o= expert, s= lay) higher then the reversed
+pair. We also test their adversarial robustness (as in
+the define above) transfers to this unseen </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LENS† — — — — — — —
+Reference-free baselines
+SAMSA .106 .148 .056 ∗ .183 .460−.321−.284
+∆SLE−.111−.311−.011 ∗ −.205−.680 .595 .577
+LENS-SALSA .657 .567 .573.678.403 .198 .170
+Word length−.013 * −.084−.016 * −.232 .214−.432−.456
+Sent. length gain−.182−.380−.038 ∗ −.007∗ −.621.679 .726
+FKGL−.147−.251−.033 ∗ −.292−.562 .412 .407
+FRE−.070 ∗ −.116 .012 ∗ −.251−.475 .298 .261
+This work
+SIMPLE-small .576 .501 .606 .296−.142 .537 .467
+SIMPLE-base .624 .584 .680 .439 .009 ∗ .483 .396
+SIMPLE-large.665.588.695.374−.069 .531 .461
+Table 3: Pearson correlation with human quality ratings on Simplicity-DA and Structural Simplicity.†LENS requires
+reference simplifications that are not distributed with this dataset.Bold: best per column; underline: second-best;
+∗p &gt;0.05(not statistically significant).
+confirming that readability formulas broadly cap-
+ture a length-correlated notion of simplicity at </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>calibration error
+of ECE = 0.095 . Compared against a Monte-
+Carlo null of a perfectly calibrated model with
+SIMPLE&#x27;s own confidence distribution (expected
+floor ECE = 0.027, 95% interval [0.014,0.042] ),
+we find that raw σ is overconfident (p &lt;0.001 ).
+A single temperature parameter ( T≈1.96 ), fit-
+ted by five-fold cross-validation, roughly halves
+the error to ECE = 0.050 . However, this is sen-
+sitive to binning resolution: against a null recom-
+puted for the temperature-scaled confidences, it is
+indistinguishable from perfect calibration at 8 bins
+([0.018,0.055] , p= 0.058 ) but significant at 15
+(p= 0.003 ). We therefore conclude that temper-
+ature scaling substantially reduces, but does not
+fully remove, SIMPLE&#x27;s miscalibration.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Med-EASi
+Table 4 reports pairwise ranking accuracy on Med-
+EASi. SIMPLE-large achieves the highest over-
+all accuracy ( 0.796), above ∆SLE ( 0.773) and
+Pairwise ranking accuracy↑
+Metric Expansion Subst./Del. Overall Beat-rate↑
+SIMPLE-large 0.5360.876 0.796 0.897
+FKGL 0.466 0.761 0.692 0.473
+FRE 0.610 0.739 0.709 0.521
+Word length0.6620.635 0.641 0.551
+Sent. length 0.081 0.614 0.489 0.322
+SAMSA† 0.454 0.246 0.313 0.405
+∆SLE 0.554 0.840 0.773 0.515
+LENS-SALSA 0.520 0.738 0.687 0.852
+Table 4: Pairwise ranking accuracy on Med-EASi. These are stratified by simplification edit type: &quot;Expansion&quot; pairs
+(n= 444 ) are insertion/elaboration-dominant; &quot;Subst./Del.&quot; pairs (n= 1,449 ) are replacement/deletion-dominant
+or length-preserving.Bold: best result per column; underline : second-best result per column.
+Metric Genuine Complex. Adversarial Beat-rate↑
+Reference-based baselines
+BLEU+.30 (.17)+.43 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Although SIMPLE consistently outperforms exist-
+ing metrics across the evaluated benchmarks, some
+limitations should be acknowledged. First, the
+model is trained on existing simplification datasets
+and therefore inherits the notion of simplification
+quality reflected in those resources. Its behavior
+may differ in domains or user populations with sub-
+stantially different simplification preferences. Sec-
+ond, our experiments focus exclusively on sentence-
+level simplification; extending the proposed frame-
+work to document-level evaluation remains future
+work. Third, while SIMPLE predicts an uncer-
+tainty estimate together with each quality score,
+this value reflects a reasonably calibrated model&#x27;s
+confidence rather than a direct estimate of eval-
+uation error. Out-of-domain evaluation has been
+performed; however, we only explored a single do-
+main and only directionally. This is partly </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: LLM training and reasoning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Method / system type</dt>
+              <dd>Benchmark / evaluation</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: abstract</dd>
+            </div>
+
+            <div>
+              <dt>Key contribution</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Evidence / evaluation</dt>
+              <dd>Abstract-level signal: benchmark or evaluation evidence is mentioned in title, abstract, tags, or screening metadata.</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: abstract</dd>
+            </div>
+
+            <div>
+              <dt>Relation to agentic memory</dt>
+              <dd>Evaluates memory behavior, safety, or retrieval in LLM agents</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: abstract</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 56/100</li>
+              <li>Screening category: LLM training and reasoning</li>
+              <li>Tags: LLM training and reasoning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-03</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:53:40</li><li>Last seen by Paper Scout: 2026-12-05 21:38:22</li></ul>
+            <ul><li>arXiv: 2612.06254</li><li>arXiv IDs: 2612.06254</li><li>Hugging Face Daily Papers IDs: 2612.06254</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="rethinking-text-simplification-evaluation-as-preference-learning-34cbdd65.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Rethinking Text Simplification Evaluation as Preference Learning. Michele Papucci, Felice Dell&#x27;Orletta, Giulia Venturi. 2026-12-03. https://arxiv.org/abs/2612.06254v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

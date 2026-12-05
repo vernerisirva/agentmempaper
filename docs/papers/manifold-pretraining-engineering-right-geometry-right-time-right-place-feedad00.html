@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manifold Pretraining Engineering: Right Geometry, Right Time, Right Place</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
+          <h1>Manifold Pretraining Engineering: Right Geometry, Right Time, Right Place</h1>
+          <p class="hero-copy">Yihuai Hong, Hanxi Ma, Chen Zhao</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2611.38504">Open paper</a>
+            <a class="paper-detail-link" href="manifold-pretraining-engineering-right-geometry-right-time-right-place-feedad00.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Yihuai Hong, Hanxi Ma, Chen Zhao</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-11-28</dd></div>
+              <div><dt>Publication date</dt><dd>2026-11-28</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <p class="muted">No alternate source links recorded.</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: LLM training and reasoning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Interpretability has catalogued the manifolds on which language models represent concepts, such as a helix for numbers, but mostly to describe trained models. We turn them into a training technique, manifold pretraining engineering: an auxiliary loss that pulls each item&#x27;s representation towards its own point on a t...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Quality screened</h2>
+      <p>The paper presents an exceptionally thorough, well-controlled experimental investigation of representational inductive biases in language models. The extensive controls (including shuffled twins, per-arm learning rate tuning, and held-back seeds) and explicit characterization of failure modes and boundaries support a confident pass.</p>
+      <p>The manuscript comprehensively documents limitations, noting that tasks are synthetic, tokenization choices heavily moderate the magnitude of benefits (with digit-level tokenizers diminishing the advantage), intermediate checkpoints were tested rather than fully trained commercial LLMs, and linear CKA captures only linearly accessible representation structures.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:59:23.365283+00:00.</p>
+        <p>Coverage: 152987 of 152987 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Interpretability has catalogued the manifolds on
+which language models represent concepts, such
+as a helix for numbers, but mostly to describe
+trained models. We turn them into a training tech-
+nique, manifold pretraining engineering: an aux-
+iliary loss that pulls each item&#x27;s representation
+towards its own point on a target manifold. A he-
+lix prior raises the held-out addition accuracy of a
+53M model pretrained on scarce arithmetic data
+from 18% to 70% (averaged over training, each
+model at its best learning rate); the gain holds at
+every size up to 1.07B parameters and, with the
+amount of data fixed, grows with model size. Six
+priors used together, five with targets that encode
+the answers, raise held-out accuracy, averaged
+over training, on all six concepts without detected
+interference; with them, a model reaches the final
+accuracy of the best model without priors after
+only 8–30% </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prior
+0 50 100 150 200 250 300
+training tokens (M)
+0
+50
+100
+accuracy on
+unseen problems (%)
+(d) learning
+(e) target helix
+ (f) model&#x27;s own manifold
+ (g) with helix prior
+0 1 2 3 4
+fine-tuning steps (k)
+0
+50
+100
+accuracy on
+unseen problems (%)
+(h) learning
+pretraining from scratch
+53M, numbers 0–999
+fine-tuning OLMo-2-7B
+numbers 10–99
+helix prior no prior shuffled helix
+Figure 1.A helix manifold prior shapes how a model represents numbers, and the model learns addition faster. Top: pretraining from
+scratch with 2% arithmetic tokens, each arm except the shuffled helix at its own best learning rate. Bottom: fine-tuning OLMo-2-7B at its
+9B-token checkpoint on 7,000 addition pairs. (b, c, f, g) Representations, in axes computed with the help of the number labels (seed 0;
+CKA of the whole representation with the target: 0.62 in b, 0.94 in c). (d, h) Held-out accuracy (8 and 3 seeds; mean and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>min–max).
+Details: Appendix K.
+out accuracy about five times sooner with the prior (§5.1).
+Whether a prior helps depends on three conditions:
+• Right geometry(§4.1 and §5.2). The manifold must
+be complete, regular and matched to the computation:
+the helix helps addition and hurts multiplication, and a
+shuffled helix with the same weight hurts. A prior on
+numbers supplies the place-value structure that a whole-
+number tokenizer leaves the model to discover (§4.1), and
+it places numbers rather than passing information about
+answers (§5.2).
+• Right time(§4.2 and §5.1). The gain is largest while the
+model is learning the task and negative once it has learned
+it. In pretraining, a prior in a window from 5% to 40%
+of training beats one from the first step, which also costs
+about eight times as much language-modelling quality as
+the window.
+• Right place(§4.3). The prior acts on the concept&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A manifold prior is an auxiliary loss that pulls a model&#x27;s
+representations of a concept (such as numbers, weekdays or
+the elements of a group) towards a target manifold during
+training, each item towards its own point on it. We compare
+training with each prior against training without the prior
+(NONE) and, in the main comparisons, also against a shuffled
+target, defined below. We judge a prior by how fast a model
+learns a task whose structure the target describes. The main
+task is addition, because the right geometry for numbers is
+known (Zhou et al., 2024; Kantamneni &amp; Tegmark, 2025).
+In pretraining from scratch, addition problems make up
+a small share of the training text (§4); in fine-tuning, a
+pretrained checkpoint learns them from a small training set
+(§5). In both, we measure accuracy on held-out problems
+that never occur in training, averaged over training or as
+the time a model </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>needs to reach 90%. Other operations,
+concept domains such as months and weekdays, and, in
+pretraining, six concepts at once are tested in the same way
+(§4.4, Appendices A and J).
+The loss.Let X be the items of a concept, for example
+the numbers 0, . . . ,999in pretraining, or 10, . . . ,99in fine-
+tuning, and let HL ∈R n×d collect the residual-stream
+states of the n items after layer L, where d is the width
+of the model. A target G assigns each item x∈X ideal
+coordinates FG(x)∈R m, standardised per coordinate, and
+FG ∈R n×m stacks them for thenitems. The prior is
+Lgeo = 1|S| XL∈S1−CKA(H L, FG),(1)
+added to the task loss Ltask (the cross-entropy of the answer,
+or the language-modelling loss in pretraining) with weight
+λ, where S is the set of layers at which the prior acts and
+CKAis linear CKA (Kornblith et al., 2019),
+CKA(H, F) = ⟨KH , KF ⟩F
+∥KH ∥F ∥KF ∥F
+,(2)
+with the Frobenius </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Biderman et al., 2023)
+(160M–12B parameters, 2B–286B tokens). Unless stated
+otherwise, the prior uses λ= 20 and acts at the layers at
+1/8, 1/4, 3/8 and 1/2 of the depth. The main task is two-
+digit addition, &quot;Q:a+b= &quot; with a, b∈[10,99] . We
+train on 1,500 pairs, andaccuracyis the share of 1,000
+disjoint test pairs for which the model&#x27;s most likely next
+token is the sum. We also train on subtraction, a new op-
+erator a#b= (a+b) mod 100 , multiplication, a mixture
+of addition, subtraction and multiplication, and five con-
+cept domains, and test transfer to unseen prompt formats
+(Appendix A). We report the gain over training without the
+prior, ∆G = acc(G)−acc(NONE) , in accuracy points with
+paired t-tests over 3 or 5 seeds. We call acc(NONE) at a
+checkpoint the model&#x27;scapabilityat that checkpoint.
+Pretraining setup.We pretrain OLMo-2-style models
+from scratch, from 53M up to 1.07B </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameters and from
+300M up to 1.2B tokens of FineWeb-Edu (Penedo et al.,
+2024), with the OLMo-2 tokenizer; by default, a model has
+53M parameters and trains on 300M tokens (Appendix E).
+In the main setting, every training sequence ends with one
+addition problem with operands up to 999 (2% of the tokens).
+A setting with more arithmetic has four such problems (7%).
+Held-out problems, which do not occur in training in either
+operand order, are evaluated in training position, after about
+500 tokens of text (Appendix E). We report held-out accu-
+racy averaged over training and over the six combinations of
+operand lengths (thecurve average), and the tokens needed
+to reach 90% (median over 8 seeds). The prior (HELIX3,
+λ= 5 , layers 2 and 4) acts in the window [0.05,0.4) on
+separate &quot;Q:x &quot; prompts, on the operands of the problems
+in context, or on numbers that occur in the web text. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rate
+Scarce arithmetic data.In the main setting, with 2%
+arithmetic tokens, the helix prior on the operands in the
+window [0.05,0.4) raises held-out accuracy averaged over
+training from 18.4% to 69.9% at 53M parameters, from
+29.1% to 78.5% at 190M and from 24.4% to 77.4% at
+505M (means over 8 seeds). At each size the curve average
+is higher with the prior in all eight paired comparisons,
+including the four held-back seeds, and the best run without
+the prior is below the worst run with it (Figure 1d; Figure 6a
+in Appendix G). Without the prior, 0 of 8 seeds reach 90%
+within 300M tokens at 53M, 2 of 8 at 190M, near the end
+of training, and 0 of 8 at 505M at the selected learning rate;
+with the prior, 8 of 8 reach it at 505M. With four times as
+many tokens, every seed without the prior reaches this level
+at 53M, but the prior keeps a lead of 16.5 points in curve
+average (85.1% against </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>results fit together because the gain
+varies mainly with the number of training tokens: within
+one size it first rises and then falls (at 190M: 33.1, 64.4
+and 23.5 points at 36M, 84M and 300M tokens), peaking
+roughly between 70M and 130M tokens with 7% arithmetic,
+and with more tokens the model without a prior catches
+up (at 1.07B and 703M tokens, 79.3% against 92.3% with
+the prior). At a fixed ratio the larger models train on more
+tokens and lie further down the falling side (Appendix G).
+The number of tokens varies together with the amount of
+arithmetic seen, the timing of the window and the prior&#x27;s
+share of the gradient, and this design does not separate these
+factors.
+The geometry, not just an auxiliary loss.In pretraining,
+we ran the shuffled helix (§3) only at 53M parameters. With
+2% arithmetic, in the same window and for the same steps,
+it gives no gain (−1.8 points on the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>operands and −0.9 in
+web text, against +62.0 and +56.1 for the correct helix).
+With 7% arithmetic it lowers the curve average by 23.6
+points on the operands. The gain therefore requires the
+correct mapping from values to the geometry, and a wrong
+geometry can lower the curve average.
+What the helix supplies.Because every number up to
+999 is one OLMo-2 token, the model must learn that 47
+is 4 tens and 7 units. Digit tokens alone make the model
+reach 90% 6.6 times sooner (operands 10–99, learning rate
+10−3), about as fast as with the best prior on whole-number
+tokens, and with digit tokens the prior adds little. Other
+place-value targets also help: one circle per digit almost as
+much as the helix (84.9% vs. 88.2%) and, with operands
+10–99, the number geometry read out of OLMo-2-7B, a
+noisy helix or a units-plus-tens code 75–85% as much as
+the helix; targets that encode only the number of </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gain together.With the six priors, every
+manifold is learned better and sooner. In 8 of 8 seeds, each
+of the six is above the model without priors at every one of
+the six learning rates we tried, from 2×10 −3 to 6.4×10 −2
+(7 of 8 for the grid at the highest rate). Against the best of
+7
+Manifold Pretraining Engineering: Right Geometry, Right Time, Right Place
+Accuracy (%) Six−none Six−one
+Manifold None Six Gain95% CIEnd Faster Lift95% CI
+Numbers 23.6 70.5+46.9[42.4, 51.5]+33.93.9× −0.5[−1.1, 0.1]
+Dimensions 47.3 81.2+33.9[26.3, 41.6]+30.74.4×+13.5[ 7.4, 19.6]
+Cities 86.3 92.6+6.3[ 2.7, 10.0]+3.72.6×+1.7[−0.3, 3.7]
+Countries 89.3 95.1+5.8[ 3.4, 8.1]+3.72.1×+1.2[ 0.0, 2.4]
+Torus 63.0 85.0+22.0[15.2, 28.8]−3.04.1×+4.4[ 0.6, 8.2]
+Grid 41.0 60.6+19.7[12.6, 26.7]−1.65.0×+7.4[−2.0, 16.7]
+Table 1.Six priors pretrained together (53M, 8 fresh seeds): curve-
+average held-out accuracy (%) without </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>priors, at the best of six
+learning rates for that manifold, and with the six (at 10−3); the
+paired gain with its 95% interval over seeds (positive in 8 of 8
+seeds on every manifold), the gain at the end of training (End) and
+how many times sooner the six get 90% of the way from chance
+to the final accuracy without priors (Faster). Six − one: the six
+priors minus that manifold&#x27;s prior alone, both at 2×10 −3 (95%
+interval). Dimensions: the strict held-out set. Except for numbers,
+the targets encode the answers. Details: Appendix J.
+these rates, which lies inside the range for every manifold,
+the curve average rises by 46.9 points on numbers, 33.9
+on dimensions, 6.3 on cities, 5.8 on countries, 22.0 on the
+torus and 19.7 on the grid (Holm p≤0.0023 ; Table 1).
+The model reaches the end-of-training accuracy of that best
+model after only 8–30% of training, on every manifold and
+in every </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>torus (20.4,
+18.2, 17.4). Every one of the 21 models with the six priors,
+in the window or kept on until the end, is above every one of
+the 63 models without priors, at any learning rate and seed,
+8
+Manifold Pretraining Engineering: Right Geometry, Right Time, Right Place
+on numbers, dimensions, the torus and the grid: averaged
+over training, at least 75.3, 80.0, 86.0 and 68.5% against
+at most 32.3, 64.6, 76.5 and 49.1%. In all 54 comparisons
+(3 sizes × 3 seeds × 6 concepts) the model with priors is
+higher, and in every seed it also ends higher on numbers,
+dimensions, the torus and the grid. At 1.07B this comes
+at no language-modelling cost: at the same learning rate
+the bits per byte are equal on average (0.0%; higher in 3
+of 4 seeds), while at 190M and 505M the six cost a little
+(+0.3% and +1.4%, 4 of 4 seeds each), and at no size does
+any of five zero-shot benchmarks move by more than </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Representations come before abilities.In OLMo-2-7B,
+the geometry of numbers, number words, ordinals, months
+and hours reaches half its final strength by 21B tokens, but
+the ability to step through them (&quot;three months after March&quot;)
+does so only after 84B or 630B tokens, depending on the
+domain (Appendix D). A prior can act after the geometry
+has formed and before the ability has.
+Faster learning.At the 9B-token checkpoint of OLMo-
+2-7B, fine-tuned on 7,000 pairs, the model with the prior
+reaches 50% held-out accuracy after 900 steps (4,150 with-
+out it) and 90% after 1,400, and ends at 99.9% after 10
+epochs, against 61.9% without it (Figure 1h). The earlier
+the checkpoint, the larger and the longer-lasting the advan-
+tage: at 21B tokens, the model without a prior catches up
+within 10 epochs (Appendix A). Given enough steps, task-
+only fine-tuning comes close, reaching 90% about five </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the second operand of
+addition and subtraction problems, the helix raises both
+more than a shared helix in the same experiment and leaves
+multiplication almost unharmed, and a shuffled helix there
+gives no gain (Appendix D).
+Inputs and outputs.When 15 operand values never occur
+in fine-tuning, most of the gain on problems that contain
+them remains even if the prior never sees these values (+8.4
+of +13.1 points at 42B tokens; Appendix D), so the prior
+places numbers rather than passing information about an-
+swers. In short, for addition the prior helps on the operands.
+In pretraining, a helix of the sum on the token that predicts
+the answer hurts addition (§4.3), whereas in fine-tuning
+on weekdays and months a circle on that token helps (Ap-
+pendix D).</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our tasks are synthetic (arithmetic on numbers up to 999
+and simple concept arithmetic in fixed prompt formats),
+and arithmetic is the only skill for which we show the full
+technique. Pretraining uses small models (53M to 1.07B
+parameters) trained on at most 1.2B tokens, at most about 23
+tokens per parameter, far below the hundreds to thousands
+of current LLMs, with only the learning rate tuned, and fine-
+tuning uses intermediate checkpoints rather than finished
+models. Whether gains in final accuracy hold at such ratios
+is open: on numbers, at a fixed model size, the gain shrinks
+once training is long enough for the model without a prior
+to catch up, and in fine-tuning the prior helps only while a
+model is still learning the concept, whereas on dimensions
+and the grid the six priors kept on until the end stay above
+the model without priors trained four times as long (§4.4).
+All our </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>was checked only at 1.07B, with one seed. At
+the same learning rate, the six priors cost a little language-
+modelling loss at 190M and 505M (0.3 and 1.4% bits per
+byte, 4 of 4 seeds each), and none on average at 1.07B. In
+fine-tuning, the weekday and month tests measure transfer
+across equivalent shifts. With a strict split, the month gain
+remains, but the weekday test is at the floor (Appendix A).
+Targets are hand-designed or read out of trained models,
+and linear CKA sees only the linearly accessible part of a
+representation. To use the prior, one must also identify the
+items of a concept, as tokens or prompts, and, for the in-
+context and web-text sites, where they occur in the training
+data. The main open question is whether the conditions
+we find, a regular target on the concept&#x27;s own tokens in
+a window early in training, carry over to pretraining on
+trillions of tokens and to </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a shuffled helix on the operands, matched in steps,
+gradient norm and language-modelling cost lowers the curve
+average by 23.6 points (0 of 8 seeds), while the correct one
+raises it by 32.4 (8 of 8).
+Shuffled control with 2% arithmetic.In the window,
+the correct helix beats the shuffled one by +63.7 points on
+the operands and +57.0 in web text (8 of 8 seeds). On the
+operands, the shuffled and the correct prior are on for the
+same steps and are matched in fit, gradient and language-
+modelling cost. In web text only the steps match, because
+the shuffled target is fitted more closely but pulls less. With
+four times as many tokens, the shuffled helix lowers the
+curve average by 41.4 points, while the correct helix raises
+it by 18.1.
+Each arm at its own learning rate.For the main setting
+we chose each arm&#x27;s learning rate by curve-average accuracy
+on seeds 0–3 and repeated the chosen pair on </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Manifold Pretraining Engineering: Right Geometry, Right Time, Right Place
+Size No prior: lr, avg. Prior: lr, avg.∆seeds 0–3 [95% CI]∆8 seeds 50% 90% (first / stays) stays 95%
+53M8×10 −3, 65.82×10 −3, 89.1+23.4[+16.9,+29.8]+22.8(8/8) 4.75×3.13 / 3.11×1.53×
+190M4.8×10 −3, 64.31.2×10 −3, 89.8+25.4[+12.6,+38.2]+23.5(8/8) 4.56×4.05 / 4.40×2.89×
+Table 10.7% arithmetic, operands 0–999, each arm at its own best learning rate (only the learning rate was tuned): curve-average held-out
+accuracy (%, seeds 0–3), paired differences, and how many times sooner the prior reaches 50% and 90% (first crossing; &quot;stays&quot;: from
+when accuracy stays above the threshold; seeds 0–3). Held-back seeds 4–7:+22.2and+21.6, 4 of 4 each.
+Comparison (same learning rate, four paired seeds) BLiMP LAMBADA HellaSwag ARC-Easy PIQA
+Number prior, 505M,1.2×10 −3 −0.72 [−2.39,+0.94]U−0.63 [−0.92,−0.34]N ∗ −0.11 [−0.90,+0.67]N−0.46 </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[−2.48,+1.56]U+0.46 [−0.32,+1.24]N
+Number prior, 505M,3×10 −4 +0.30 [−0.55,+1.15]N−0.20 [−0.80,+0.40]N−0.10 [−0.52,+0.31]N+0.01 [−1.51,+1.53]U+0.08 [−1.20,+1.36]U
+Six priors, 190M,6×10 −4 +0.14 [−0.61,+0.89]N−0.27 [−0.76,+0.21]N−0.24 [−0.72,+0.24]N+0.08 [−0.80,+0.97]N−0.27 [−0.95,+0.40]N
+Six priors, 505M,6×10 −4 +0.04 [−0.56,+0.63]N−0.04 [−1.13,+1.05]U−0.16 [−0.83,+0.50]N+0.07 [−1.43,+1.58]U+0.04 [−0.33,+0.41]N
+Six priors, 1.07B,6×10 −4 −0.31 [−1.88,+1.27]U−0.24 [−1.30,+0.82]U+0.22 [−0.12,+0.56]N+0.56 [−2.25,+3.36]U−0.45 [−2.01,+1.11]U
+Table 11.Zero-shot benchmarks after pretraining with priors in the window: the number prior at 505M (7% arithmetic, seeds 0–3) and
+the six priors at 190M–1.07B (seeds 16–19), minus no prior at the same learning rate and seeds; mean with 95% t-interval (points). N:
+non-inferior with a margin of one point; U: undetermined with 4 seeds (not a difference </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: LLM training and reasoning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Method / system type</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Key contribution</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Evidence / evaluation</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Relation to agentic memory</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 53/100</li>
+              <li>Screening category: LLM training and reasoning</li>
+              <li>Tags: LLM training and reasoning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-05 21:36:10</li><li>Last seen by Paper Scout: 2026-12-05 21:36:10</li></ul>
+            <ul><li>arXiv: 2611.38504</li><li>Hugging Face Daily Papers IDs: 2611.38504</li><li>arXiv IDs: 2611.38504</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="manifold-pretraining-engineering-right-geometry-right-time-right-place-feedad00.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Manifold Pretraining Engineering: Right Geometry, Right Time, Right Place. Yihuai Hong, Hanxi Ma, Chen Zhao. 2026-11-28. https://arxiv.org/abs/2611.38504</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

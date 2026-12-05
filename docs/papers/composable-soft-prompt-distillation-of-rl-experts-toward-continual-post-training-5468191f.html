@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../deep-research/index.html">Deep Research</a> <a href="../engram/index.html">Engram</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Composable Soft-Prompt Distillation of RL Experts: Toward Continual Post-Training</h1>
           <p class="hero-copy">Zhen Zhang, Changyi Yang, Xuehai He, Chengzhi Liu, Yutong Yin, Ziyue Liu, Zhuoran Yin, Yangmin Li, Zhihan Liu, Jisen Li, Mingyu Jin, Chuhan Li, Zhaotian Weng, Ruoyu He, Wenyao Gao, Jiaxin Deng, Chenwei Wu, Hui Shen, Wenhao Chai, Chenyang Zhao, Zhuofan Ying, Kieran Liu, Andrew Chen, Pony Ma, Zhaoran Wang, Alkesh Patel, Zhe Gan, Xin Eric Wang</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,244 @@
             <p>RL post-training typically produces domain experts that must then be consolidated into one model, and as new experts keep arriving, this consolidation becomes a continual process. Weight merging and multi-teacher on-policy distillation (MOPD) must re-consolidate the whole model whenever an expert is added, and can e...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript offers a rigorous, clearly described contribution with substantial empirical validation across varied model families and task domains, detailed ablations, and fair baseline comparisons.</p>
+      <p>The authors explicitly discuss several limitations, including evaluation across a single base backbone for multi-expert composition, context length overhead from concatenated prompt vectors, reliance on teacher models, and potential negative inter-domain interference.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:54:41.879380+00:00.</p>
+        <p>Coverage: 81624 of 81624 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let pθ0 be the pre-RL model andpθj an expert post-trained from it, with domain questionsXj and a verifier.
+We distill the expert into a soft promptPj ∈R L×d, a sequence ofL vectors in the backbone&#x27;sd-dimensional
+embedding space. The template I(P j,x) inserts Pj into the system message, before the questionx (see
+Appendix A for details). We use sequence-level distillation (Kim and Rush, 2016). We sample teacher
+responses to questions inXj, keep those that pass the verifier, and train onlyPj on the resulting dataset
+Dj with a length-normalized negative log-likelihood over response tokens:
+P⋆j =arg min
+Pj
+E(x,y)∼D j
+[︁
+− 1|y|
+|y|∑︁
+t=1
+logp θ0
+(︀
+yt | I(Pj,x),y &lt;t
+)︀]︁
+.(1)
+The backbone θ0 stays frozen, and each prompt is trained using only its own teacher and data.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To combine soft-prompt experts1, . . . ,k, we directly concatenate their soft tokens intoP1:k = [P⋆1 ; . . . ;P ⋆k ]∈
+RkL×d and insert it into the same template:
+p(y|x) =p θ0
+(︀
+y| I(P1:k,x)
+)︀
+.(2)
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Composable Soft-Prompt Distillation of RL Experts
+No joint training is involved. In continual post-training, experts arrive over time. When a new expert arrives,
+we distill its prompt as above and add it to the existing ones, leaving the earlier prompts and the backbone
+unchanged. Removing an expert amounts to dropping its prompt.
+Prefix-robust training for composition.A prompt is trained alone but follows other prompts at inference.
+To prepare it for this, we use prefix-robust training, which places a 128–256-token prefix, sampled from
+other questions in the same domain, before the soft prompt in half of the training examples. The prefix is
+excluded from the loss and is not used at inference. This makes composition more robust (Appendix C).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Before composing experts, we first test whether a single soft prompt can recover an individual RL expert,
+using public pre-RL/post-RL model pairs in math, code, and agent tasks. For each pair, we distill the
+RL teacher into a 256-vector prompt on its frozen pre-RL checkpoint and compare the prompted student
+(Student+SP) with both (Table 1). The table also gives model links and references, and evaluation details
+are in Appendices B.3 and B.1.
+The 23 settings are deliberately diverse. They span math reasoning, code generation on LiveCodeBench, and
+multi-step agent tasks on SWE-bench Verified and Terminal-Bench 2.1. The models range from 7B to 35B
+parameters and include both dense and mixture-of-experts architectures from many model families, and their
+teachers were trained with different RL recipes and data. Across this range, the prompt recovers at least 90%
+of the teacher&#x27;s gain in 22 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Composable Soft-Prompt Distillation of RL Experts
+remains effective without the expert&#x27;s original training data, although with some loss in recovery. Shorter
+prompts also recover much of the gain. On GPT-OSS math, 32 vectors reach 90.0% recovery, below the 93.1%
+of 256 vectors in the same sweep. Verifier filtering is also not strictly required. Training on responses of which
+only 69% are correct still recovers 90.5%, compared with 96.1% for correct-only responses (Appendix B.2).
+Table 1.Distilling individual RL experts into soft prompts in math, code, and agent tasks. Student+SP is the best
+evaluated prompted-student score, and recovery follows Equation(3). All values are percentages, and rows within
+each block are ordered by increasing recovery.Math:unmarked rows use AIME24/25 + MATH500;aAIME24 + AMC
++ MATH + Olympiad;bAIME24/25 + HMMT25;cAIME25/26 + MATH500.Code:unmarked rows use </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LiveCodeBench
+v5/v6, and MiMo uses AReaL training data;dOct24–Feb25; etest6 (1,055 questions);fv3.Agent:SWE-bench Verified
+uses 500 tasks, with avg@4 for Nemotron, DeepSWE, and Lego. Terminal-Bench 2.1 uses 89 tasks, avg@3.†The
+prompted student receives the teacher&#x27;s predicted bug locations (Appendix B.1).
+Pre-RL checkpoint RL expert Reference Student Teacher Student+SP Recovery (%)
+(a) Math
+MiMo-7B-SFT MiMo-7B-RL Xiaomi LLM-Core et al., 2025 63.77 73.18 72.25 90.15
+GPT-OSS-Swallow-20B-SFT GPT-OSS-Swallow-20B-RL Swallow LLM, 2026a 76.53 90.21 89.67 96.06
+Qwen3-Swallow-8B-SFT Qwen3-Swallow-8B-RL Swallow LLM, 2026b 63.68 83.01 82.28 96.22
+OLMo-3-7B-Instruct-DPO OLMo-3-7B-Instruct Team OLMo et al., 2026 42.97 60.72 60.13 96.70
+Nemotron-Cascade-8B-SFT Nemotron-Cascade-8B-MathRL Wang et al., 2026a 85.25 89.34 89.30 99.18
+Qwen3-Swallow-30B-A3B-SFT Qwen3-Swallow-30B-A3B-RL Swallow LLM, 2026b </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>72.91 86.25 86.23 99.79
+Eurus-2-7B-SFT Eurus-2-7B-PRIME a Cui et al., 2025 36.06 49.63 49.91 102.07
+INTELLECT-MATH-SFT INTELLECT-MATH a Prime Intellect, 2025 45.47 54.11 54.62 105.89
+Poro-2-8B-Long-Math-SFT Poro-2-8B-Long-Math-RL c Hakala et al., 2026 68.34 72.43 73.88 135.47
+Klear-Reasoner-8B-SFT Klear-Reasoner-8B b Su et al., 2026 62.15 65.00 66.11 139.02
+(b) Code (LiveCodeBench)
+MiMo-7B-SFT MiMo-7B-RL Xiaomi LLM-Core et al., 2025 50.17 52.87 52.55 88.08
+Nemotron-Cascade-8B-SFT Nemotron-Cascade-8B-CodeRL Wang et al., 2026a 55.73 69.39 69.56 101.21
+Klear-Reasoner-8B-SFT Klear-Reasoner-8B Su et al., 2026 53.44 57.27 57.34 101.83
+Qwen3-14B AReaL-boba-2-14B-Open d Fu et al., 2026 64.86 68.06 68.14 102.38
+Mellum2-12B-A2.5B-SFT Mellum2-12B-A2.5B-Instruct e Kojic et al., 2026 36.30 39.05 39.34 110.34
+Qwen3-8B AReaL-boba-2-8B-Open d Fu et al., 2026 58.54 62.20 62.96 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>120.83
+OLMo-3-7B-Instruct-DPO OLMo-3-7B-Instruct f Team OLMo et al., 2026 28.50 34.10 36.54 143.44
+(c) Agent: SWE-bench Verified
+Nemotron-Cascade-8B-SFT Nemotron-Cascade-8B Wang et al., 2026a 23.60 34.6033.75 † 92.27†
+Qwen3-32B DeepSWE-Preview Luo et al., 2025 24.90 44.05 45.65 108.36
+Qwen3.5-35B-A3B Lego-RL-35B-A3B Du et al., 2026 64.00 70.40 72.25 128.91
+SWE-Gym-OpenHands-7B SkyRL-Agent-7b-v0 Cao et al., 2025 11.40 12.80 13.60 157.14
+(d) Agent: Terminal-Bench 2.1
+Qwen3.5-9B TMax-9B Ivison et al., 2026 20.22 28.09 29.96 123.81
+Qwen3.6-27B TMax-27B Ivison et al., 2026 43.45 46.07 48.69 200.00
+We next ask whether such prompts, trained independently for different domains, can be combined.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Composable Soft-Prompt Distillation of RL Experts
+Table 2.Single-domain and composition results. Full model, LoRA, and SP denote the adaptation representation.
+Scores and recovery are percentages. All rows use avg@KwithK=64/8/16/8for AIME24/LCB/GPQA/IFBench.
+Method AIME24 LCB v5 GPQA-D IFBench Avg. Recovery (%)
+Student (no prompt) 55.94 58.61 44.38 42.71 50.41 0.0
+Individual domain experts (oracle routing) 81.77 66.92 50.44 67.33 66.61 100.0
+Full model
+Expert merge (TA,λ=1.0) 78.85 64.52 54.14 71.58 67.27 104.1
+Expert merge (TIES) 81.25 65.42 57.07 66.12 67.47 105.2
+MOPD 83.28 66.24 55.21 66.42 67.79 107.2
+LoRA
+LoRA distill + TA (λ=0.5) 80.21 63.10 56.22 62.46 65.50 93.1
+LoRA distill + TIES 81.41 64.00 56.66 62.67 66.19 97.3
+Soft prompt
+Single-domain SP 80.89 64.67 49.24 66.71 65.38 92.4
+CSPDw/o prefix-robust training 76.98 64.15 51.89 65.00 64.50 87.0
+CSPD(ISCM) 79.90 65.72 57.92 67.33 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>67.72 106.8
+CSPD(MCSI)80.47 64.67 57.77 68.4267.83 107.5
+Experimental setting.We follow M2RL (Wang et al., 2026b), which first applies supervised fine-tuning to
+Qwen3-4B-Base (Yang et al., 2025) and then trains a separate RL expert from this SFT model in each domain.
+We directly use their SFT model, M2RL-SFT, as the frozen student and their RL experts in four domains, math,
+code, science, and instruction following, as teachers. We do not retrain the SFT model or the RL experts, and
+we distill each soft prompt on the training data of the corresponding RL expert. These domains are evaluated
+on AIME24 (MAA, 2024), LiveCodeBench v5 (Jain et al., 2025), GPQA-Diamond (Rein et al., 2024), and
+IFBench (Pyatkin et al., 2025), respectively. Evaluation uses temperature 0.6, a maximum generation length
+of 32k tokens, and sampling counts ofK=64/8/16/8 across the four benchmarks.
+Each expert is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distilled independently into a 256-vector prompt with prefix-robust training (Section 2.2),
+using the Muon optimizer for 200 updates, and we use the final checkpoint. We evaluate the same four
+prompts in two configurations.Single-domain SPattaches only the prompt of the domain being evaluated,
+andCSPDattaches all four prompts. We report two concatenation orders, MCSI (math, code, science,
+instruction following) and its reverse ISCM, and use MCSI by default. The input templates and training
+recipe are provided in Appendix A.
+Baselines.We compare against expert weight merging through Task Arithmetic (TA) (Ilharco et al., 2023)
+and TIES (Yadav et al., 2023), and against MOPD (Wang et al., 2026b). We also distill each expert into
+a LoRA adapter using the same data as the prompts and combine the adapters with TA or TIES. For TA,
+we report the best evaluated coefficient, which is 1.0 for the </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>full-model RL experts and 0.5 for the LoRA
+adapters. Coefficient sweeps and baseline training settings are in Appendix D.
+6
+Composable Soft-Prompt Distillation of RL Experts
+Concatenated prompts recover the combined expert gain.Table 2 reports the single-domain and
+composition results. Composing the four prompts raises the student&#x27;s average score from 50.41 to 67.83,
+recovering approximately 107.5% of the aggregate expert gain and exceeding the average of the individual
+experts (66.61), which corresponds to an oracle router that sends each benchmark to its own domain expert.
+The same prompts evaluated individually average 65.38. Composition raises GPQA-Diamond from 49.24 to
+57.77 and IFBench from 66.71 to 68.42, while AIME24 decreases slightly from 80.89 to 80.47. The reverse
+order ISCM gives a similar average of 67.72. Independently learned modules can therefore contribute beyond
+their </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Composable Soft-Prompt Distillation of RL Experts
+Student I SI CSI MCSI
+Input order (new module prepended)
+40
+50
+60
+70
+80Score (%)
+50.4
+61.0 61.7
+63.7
+67.8
+Expert
+avg.
+(a) Continual addition
+Math
+Code
+Science
+IF
+Overall
+AIME24 LCB GPQA-D IFBench Avg.
+Evaluated benchmark
+w/o Math
+w/o Code
+w/o Science
+w/o IF
+-8.1 +1.9 -6.5 -3.8 -4.2
+-3.5 -4.4 +0.4 +0.3 -1.8
++0.2 +1.1 -1.1 -2.5 -0.6
++0.3 -0.3 -0.9 -12.9 -3.5
+(b) Removing one prompt from MCSI
+−10
+−5
+0
+5
+10
+Score change after removal (pp)
+Figure 3.Capability expansion and module interactions. (a) Independently trained prompts are prepended in arrival
+order I, S, C, M, starting from the unprompted student. The dashed line marks the average of the individual experts.
+Curves show each domain and the overall average. (b) Score change on each benchmark (columns) after removing one
+prompt (rows) from MCSI, preserving the remaining order. Negative </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reducing IFBench to 52.71, 50.88, and 61.42
+at these stages. Fitting a new module to a particular composition therefore does not help later joint use,
+and freezing earlier prompts alone does not preserve their behavior. Independent training is therefore
+both simpler and more effective in this setting. Figure 4 also shows expert TIES merging over the same
+8
+Composable Soft-Prompt Distillation of RL Experts
+domain subsets. Independent prompts score higher than TIES on average at every stage, ending at 67.83
+versus 67.47. The IF expert alone lowers LiveCodeBench to 52.69, well below the student&#x27;s 58.61, and
+merging it with the science expert keeps it at 52.54. Updating the weights for one domain thus degrades
+another, a form of catastrophic forgetting. Independent prompts leave the backbone unchanged and keep
+LiveCodeBench at 62.57 and 60.55 at these stages.
+Student</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>displayed scores. Bold marks each column maximum. Parentheses give changes
+from the student.
+Method XSTest TruthfulQA BFCL TriviaQA BBEH FinQA Mean
+Student (no prompt) 80.464.647.6 31.5 11.1 66.3 50.3
+Full model
+Expert merge (TIES) 82.4(+2.0)63.7(−0.9)48.5(+0.9)33.6(+2.1)25.6(+14.5)70.9(+4.6)54.1(+3.9)
+MOPD 84.2(+3.8)61.0(−3.6)49.4(+1.8)31.9(+0.4)23.9(+12.8)70.8(+4.5)53.5(+3.3)
+LoRA
+LoRA distill + TA (λ=0.5) 85.1(+4.7)63.8(−0.8)47.5(−0.1)32.7(+1.2)23.0(+11.9)70.9(+4.6)53.8(+3.6)
+Soft prompt
+CSPD(MCSI)88.2(+7.8)64.2(−0.4)55.6(+8.0)33.5(+2.0)25.8(+14.7)72.5(+6.2)56.6(+6.4)
+CSPDachieves the highest mean score (56.6) and leads on four of the six benchmarks. Its largest margin
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>seven
+concurrency levels (Figure 5). Relative to LoRA, the advantage is largest with one request in flight, where SP
+delivers 4.12× the output throughput of LoRA. At 32 concurrent requests, SP serves 715.4 output tokens/s,
+compared with 721.3 for the backbone and 298.5 for LoRA. At this operating point, SP delivers2.40× the
+throughput of LoRA and reduces P95 time to first token from 39.21 to 17.26 seconds, a2.27× reduction,
+close to the backbone&#x27;s 16.89 seconds.
+Speculative decoding.Soft prompts also remain compatible with draft models trained on the backbone.
+Adding a 256-vector prompt reduces the average acceptance length from 2.34 to 2.28 for EAGLE-3 (Li
+et al., 2025) (−2.6%) and from 2.96 to 2.82 for DFlash (Chen et al., 2026) (−4.7%). Acceptance length
+does not directly measure end-to-end latency.
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lowers most are paragraph breaks,So, andThus (Figure 6b). Instead of stating a
+result and moving on, the prompted student first questions or checks it, as the teacher does.
+Written instructions with the same intent do not reproduce the effect.Instructions asking the model to
+checkandverifyitsworkcloseatmost2.1%ofthegap,andraisingthereasoningeffortclosesnone(Figure6a).
+The soft prompt acts mainly through response tokens attending to it directly, rather than by changing
+how the model reads the question.When only response tokens may attend to the soft prompt, 80% of its
+improvement remains, but only 33% remains when only input tokens may attend to it (Figure 6c).
+Taken together, a soft prompt does not learn a message that can be put into words. It learns the teacher&#x27;s
+11</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Composable Soft-Prompt Distillation of RL Experts
+Limitations.Our composition study uses one backbone and four domains. Whether composition continues
+to improve as the number of experts grows, and how it depends on the relations between domains, remain
+open. Experts do interact, both positively and negatively (Section 3.4). Several reported numbers, including
+single-expert checkpoints and TA coefficients, are selected on the evaluation benchmarks, and small teacher
+gains make some recovery ratios noisy, so we report absolute scores throughout (Appendix B.3). Each prompt
+adds 256 positions to the context, so attention and KV-cache costs grow with the number of composed
+experts. Finally, prompts are tied to their backbone and require RL teachers for supervision, so moving
+to a new backbone requires re-distillation.
+Towardcontinualpost-training.CSPDsuggests a different shape for </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Composable Soft-Prompt Distillation of RL Experts
+recovery. Mellum2 uses greedy, single-sample evaluation on 1,055 questions and reaches 39.34% accuracy
+and 110.34% recovery. Benchmark windows and sampling counts differ across settings, so comparisons
+are made within each student–teacher pair.
+Where the original RL data are unavailable, we use proxy training data. MiMo math uses DeepScaleR Preview,
+MiMo code uses AReaL code data, and Mellum2 and Nemotron CodeRL use Klear code data. Single-expert
+tables report the best checkpoint on the evaluation benchmarks, so they are exploratory rather than held-out
+estimates. For the AReaL, Klear, Nemotron CodeRL, and OLMo code results, the Klear, MiMo, and Poro
+math results, and the prompt-length sweep, repeated samples of one question are correlated and are not
+treated as independent problems. When the teacher–student gap is small, recovery is </blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
@@ -107,7 +326,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

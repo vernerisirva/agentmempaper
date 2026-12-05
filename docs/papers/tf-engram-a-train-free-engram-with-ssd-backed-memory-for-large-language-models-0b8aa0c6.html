@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../deep-research/index.html">Deep Research</a> <a href="../engram/index.html">Engram</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>TF-Engram: A Train-Free Engram with SSD-Backed Memory for Large Language Models</h1>
           <p class="hero-copy">Yutang Ma, Kecheng Huang, X. Jiang, Zili Shao</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,261 @@
             <p>Large Language Models (LLMs) store factual knowledge and domain-specific patterns implicitly in dense Transformer parameters, making knowledge expansion costly through pretraining, fine-tuning, retrieval augmentation, or longer contexts. Engram-style memory offers a compact hidden-state injection pathway, but existi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper presents a clearly framed systems and architecture contribution with well-executed empirical validation spanning both task quality benchmarks and systems overhead measurements (throughput, latency, storage).</p>
+      <p>The manuscript notes that performance improvements do not apply uniformly across tasks, observing minor regressions on commonsense disambiguation tasks like HellaSwag and WinoGrande, and is evaluated primarily on a single 0.6B model architecture and single-node workstation hardware.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:46:50.748739+00:00.</p>
+        <p>Coverage: 78777 of 78777 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large Language Models (LLMs) store factual knowledge and domain-
+specific patterns implicitly in dense Transformer parameters, mak-
+ing knowledge expansion costly through pretraining, fine-tuning,
+retrieval augmentation, or longer contexts. Engram-style memory
+offers a compact hidden-state injection pathway, but existing GPU-
+resident designs often rely on hash-based compression, causing un-
+related phrases to collide in shared slots and weakening phrase-level
+semantic fidelity. We present TF-Engram, a train-free Engram sys-
+tem that constructs phrase-specific semantic memory offline from
+external corpora, stores large memory tables across a GPU–DRAM–
+SSD hierarchy, and uses Early-Exit Guided Predictive Prefetching
+to hide external-memory latency during autoregressive decoding.
+On Qwen3-0.6B, TF-Engram improves the average downstream
+score from 57.6 to 59.4, outperforming both the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>near the end of the LLM, such as layer𝐿−𝑟 . This early-exit
+head produces an approximate next-token distribution before the
+full forward pass finishes. TF-Engram expands the predicted top-
+𝐾 tokens into likely future phrase accesses and asynchronously
+prefetches their memory entries from SSD or host DRAM while the
+remaining Transformer layers continue computation. By using the
+remaining layers as a latency-hiding window, TF-Engram reduces
+blocking external memory accesses and makes SSD-backed phrase
+memory practical for autoregressive inference.
+Our evaluation on Qwen3-0.6B shows that TF-Engram improves
+end-to-end model quality while keeping the backbone frozen. Across
+ten downstream benchmarks, TF-Engram increases the average
+score from 57.6 to 59.4, outperforming both the original backbone
+and a parameter-matched LoRA baseline. The system analysis fur-
+ther shows that large TF-Engram </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 1 presents the overall design of TF-Engram. TF-Engram
+transforms Engram-style memory from a compact hash-compressed
+GPU table into a train-free, SSD-backed external memory system.
+Its main goal is to preserve phrase-specific static memory entries
+while scaling memory capacity beyond accelerator memory and
+hiding the latency of external memory access during autoregressive
+decoding.
+As shown in Figure 1, TF-Engram consists of three components.
+The first component,Train-Free Semantic Memory Construction, is
+performed offline. Starting from large-scale corpora such as web
+text, Wikipedia, and scientific text, TF-Engram mines reusable
+phrase candidates, such as bigrams, trigrams, and other phrase-
+level semantic units. These phrases are then organized into a phrase
+memory table, where each entry maps a token prefix to a phrase
+identifier and a phrase embedding. Unlike conventional </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>corpus-specific filters.
+The objective is not to enumerate every possible token sequence,
+but to select phrases that correspond to reusable semantic units.
+After phrase extraction, each phrase is tokenized using the target
+LLM tokenizer:
+𝜏𝑖 =Tokenizer(𝜙𝑖).(8)
+The tokenized form𝜏𝑖 is used for inference-time matching, while
+the original phrase string𝜙𝑖 is used for semantic encoding and meta-
+data management. TF-Engram can filter out phrases with unstable
+tokenization, excessive length, or low corpus support. This step en-
+sures that the phrase memory table remains useful for token-stream
+lookup during LLM inference.
+TF-Engram then encodes each phrase using a frozen semantic
+encoder, instantiated with Qwen3-Embedding in our implementa-
+tion [33]:
+𝑒𝑖 =𝐸(𝜙 𝑖),(9)
+where𝐸(·) is an external embedding model and𝑒𝑖 is the semantic
+memory vector. This is the central difference from </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The second component of TF-Engram is an SSD-backed memory
+hierarchy. The purpose of this hierarchy is to preserve phrase-
+specific memory entries without requiring the entire table to fit in
+GPU memory. Instead of using hash compression to force a large
+phrase space into a small GPU-resident table, TF-Engram keeps
+precise logical entries and uses storage hierarchy to absorb the
+capacity demand.
+TF-Engram organizes memory into three tiers:
+M=M∗𝑔𝑝𝑢∪M∗𝑑𝑟𝑎𝑚∪M∗𝑠𝑠𝑑,(12)
+whereM∗𝑔𝑝𝑢 stores hot entries,M∗𝑑𝑟𝑎𝑚 stores warm entries,
+andM∗𝑠𝑠𝑑 stores cold entries. The GPU tier provides the lowest
+latency and is reserved for the most frequently accessed entries.
+The DRAM tier provides a larger staging cache and metadata store.
+The SSD tier stores the full memory table and absorbs the long tail
+of phrase entries.
+A memory lookup proceeds through the hierarchy. When a
+phrase is matched, TF-Engram first </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>while the final generated token
+is still produced by the original LM head after the full forward pass.
+For an LLM with 𝐿 Transformer layers, TF-Engram places an
+auxiliary early-exit prefetch head at layer 𝐿−𝑟 , where 𝑟 is the
+number of remaining layers. Given the intermediate hidden state
+ℎ𝐿−𝑟𝑡 at decoding step𝑡, the early-exit head produces an approximate
+next-token distribution:
+𝑝early(𝑥𝑡+1|𝑥 ≤𝑡)=softmax
 
-        <ul></ul>
+𝑊prefℎ𝐿−𝑟𝑡
+
+.(13)
+Here,𝑊pref denotes the projection used by the prefetch head. The re-
+sulting distribution is not used for generation. It only predicts likely
+future memory accesses. The final output token is still computed
+by the original LM head after all𝐿Transformer layers finish.
+TF-Engram then selects the top-𝐾 likely future tokens from the
+early distribution:
+T early𝑡 =TopK 𝑝early(𝑥𝑡+1|𝑥 ≤𝑡).(14)
+These candidate tokens are combined with the recent token history
+to infer </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate TF-Engram on a single-node workstation. Table 2
+summarizes the hardware configuration. The machine contains
+a high-end desktop CPU, a single NVIDIA RTX 5090 GPU, host
+DRAM, and a local NVMe SSD. This setup allows us to evaluate
+whether TF-Engram can support large external phrase memory
+under limited accelerator memory, without relying on a multi-GPU
+server.
+Unless otherwise stated, we use Qwen3-0.6B[31] as the backbone
+model. The original Qwen3-0.6B without external memory is used
+as the backbone baseline. For end-to-end model-quality comparison,
+we additionally include a parameter-matched LoRA baseline. The
+LoRA baseline represents a lightweight trainable adaptation method
+with a comparable additional trainable-parameter budget, while
+TF-Engram keeps the backbone model frozen and introduces an
+external phrase-level memory pathway.
+TF-Engram constructs phrase memory offline </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from a mixture of
+FineWeb-Edu, Wikipedia, C4 English, arXiv, and PubMed. These
+corpora cover general web text, encyclopedic factual knowledge,
+commonsense text, scientific terminology, and biomedical terminol-
+ogy. The constructed phrase entries are stored in a GPU–DRAM–
+SSD hierarchy: GPU memory caches hot entries, host DRAM caches
+Table 3: End-to-end performance comparison across down-
+stream benchmarks.
+Benchmark Qwen3-0.6B Parameter-Matched LoRA TF-Engram
+MMLU 53.7 55.3 56.2
+ARC-Challenge 42.0 44.1 45.3
+HellaSwag 51.0 52.9 50.6
+PIQA 70.0 69.5 72.1
+WinoGrande 63.0 64.3 62.8
+BoolQ 76.0 75.6 78.4
+OpenBookQA 32.0 34.3 35.1
+SciQ 95.0 94.8 95.4
+TruthfulQA-MC2 45.0 46.5 48.2
+LAMBADA 48.0 49.6 50.3
+Average 57.6 58.7 59.4
+warm entries, and NVMe SSD stores the full phrase table. The mem-
+ory size, prefetch budget, and early-exit layer position are specified
+in the corresponding </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>experiments.
+For end-to-end effectiveness, we evaluate downstream accuracy
+on MMLU, ARC-Challenge, HellaSwag, PIQA, WinoGrande, BoolQ,
+OpenBookQA, SciQ, TruthfulQA-MC2, and LAMBADA. For over-
+head analysis, we report offline construction time, storage foot-
+print, GPU memory usage, throughput, and per-token latency. For
+sensitivity analysis, we vary memory injection scale, early-exit
+layer position, and top-𝐾 prefetch budget. For ablation studies, we
+compare TF-Engram variants that remove or replace individual
+components, including SSD-backed memory without prefetching,
+final-head-guided prefetching, and the full early-exit-guided design.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first evaluate whether TF-Engram improves end-to-end model
+quality on representative knowledge, reasoning, and language un-
+derstanding benchmarks. We compare three settings: the original
+Qwen3-0.6B backbone, a parameter-matched LoRA baseline, and TF-
+Engram. The LoRA baseline uses a comparable trainable-parameter
+budget and represents a lightweight trainable adaptation method.
+In contrast, TF-Engram keeps the backbone model frozen and in-
+troduces external phrase-level memory. Table 3 reports the detailed
+results.
+Overall, TF-Engram achieves the best average performance among
+the three methods. The average score improves from 57.6 for the
+original Qwen3-0.6B backbone to 58.7 for the parameter-matched
+LoRA baseline and further to 59.4 for TF-Engram. This corresponds
+to an absolute improvement of 1.8 points over the backbone and
+0.7 points over LoRA.
+TF-Engram improves over the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TF-Engram: A Train-Free Engram with SSD-Backed Memory for Large Language Models
+Figure 3: Offline construction cost of TF-Engram.
+and LAMBADA. This result indicates that external phrase-level
+memory can provide a complementary and effective alternative to
+lightweight trainable adaptation. In particular, the gains on MMLU,
+ARC-Challenge, and TruthfulQA-MC2 suggest that TF-Engram
+is better aligned with knowledge-intensive tasks where reusable
+phrase-level memory can provide useful semantic signals.
+TF-Engram underperforms LoRA on HellaSwag and WinoGrande,
+and slightly underperforms the original backbone on these two
+benchmarks. This suggests that static phrase memory does not
+benefit all task types equally. Tasks that rely more heavily on con-
+textual commonsense completion or sentence-level disambiguation
+may be less aligned with phrase-level memory retrieval. Neverthe-
+less, these drops </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further evaluate the cost of TF-Engram from three perspectives:
+offline construction cost, runtime resource overhead, and decode
+latency overhead.
+Offline construction cost.Figure 3 shows the offline construc-
+tion cost when building TF-Engram tables with 1M to 100M entries.
+The construction process is dominated by tokenizer-level n-gram
+extraction, while embedding generation and index construction
+contribute only a small fraction of the total time. For a 100M-entry
+table, the total construction time is approximately 2.0 hours, among
+which n-gram extraction accounts for 1.612 hours. Embedding gen-
+eration and index construction take only 0.231 hours and 0.157
+hours, respectively. This indicates that TF-Engram can be con-
+structed with moderate offline cost, and that the main bottleneck is
+corpus-level n-gram processing rather than vector generation or in-
+dex building. The storage </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cost scales nearly linearly with table size,
+reaching 215.86 GB for a 100M-entry table with 1024-dimensional
+FP16 vectors.
+Runtime resource overhead.Figure 4 reports the runtime
+memory usage and throughput of different TF-Engram configura-
+tions. A GPU-resident 10M-entry table incurs a large GPU memory
+Figure 4: Runtime resource overhead of TF-Engram.
+Figure 5: Decode latency overhead of TF-Engram.
+footprint, increasing GPU memory usage to 24.03 GB. In contrast,
+the SSD-backed 100M-entry table reduces GPU memory usage to</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SSD-backed access. This demonstrates the main benefit of the SSD-
+backed design: TF-Engram can support a much larger memory table
+without keeping the full table in GPU memory.
+The SSD-backed configuration without prefetching reduces through-
+put from 481.2 tokens/s to 439.2 tokens/s. With prediction-guided
+prefetching, throughput is gradually recovered. Prefetching with
+Top-64 improves throughput to 460.3 tokens/s, and Top-128 fur-
+ther improves it to 462.4 tokens/s. This shows that prefetching
+effectively hides part of the SSD access overhead, while the remain-
+ing throughput gap mainly comes from memory lookup and data
+movement during decoding.
+Decode latency overhead.Figure 5 further breaks down the
+decode latency overhead. The baseline Qwen3-0.6B model achieves
+2.08 ms/token. A GPU-resident 10M-entry TF-Engram table in-
+creases the latency to 2.16 ms/token, corresponding to a </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.83
+Prediction-guided prefetching substantially reduces this over-
+head. With Top-16 prefetching, the latency decreases to 2.24 ms/token.
+Increasing the prefetch budget to Top-64 further reduces the latency
+to 2.17 ms/token, and Top-128 achieves 2.16 ms/token. The latency
+overhead is therefore reduced from 9.57
+Yutang MA, Kecheng HUANG, Xikun JIANG, and Zili SHAO
+Figure 6: Sensitivity analysis of TF-Engram.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further conduct a sensitivity analysis to understand how TF-
+Engram behaves under different memory scales and early-exit layer
+positions. The results are shown in Figure 6.
+Impact of memory scale.We first vary the memory table
+size from 1M to 100M entries. As the memory scale increases, the
+average score improves consistently from 58.2145 to 59.4092, corre-
+sponding to an improvement from 1.12
+The benefit, however, comes with moderate runtime overhead.
+Decode latency increases from 2.108 ms/token at 1M entries to 2.175
+ms/token at 100M entries, while throughput decreases from 474.6
+tokens/s to 459.8 tokens/s. This trend reflects the expected trade-off
+between memory coverage and runtime cost. Even at 100M entries,
+the throughput degradation remains moderate, suggesting that
+TF-Engram can scale to large memory tables while maintaining
+practical decoding efficiency.
+Impact of </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>early-exit layer position.We then evaluate different
+early-exit layer positions while fixing the memory scale to 100M
+entries and the prefetch budget to Top-64. The best result is obtained
+at Layer 8, achieving an average score of 59.4092 and a 3.20
+This shows that the early-exit layer position affects both predic-
+tion quality and runtime efficiency. A shallow exit layer has lower
+latency but provides weaker predictive signals for prefetching. A
+deeper exit layer may produce more accurate predictions, but it
+introduces additional computation and reduces throughput. Layer 8
+provides the best balance between prediction quality and overhead,
+achieving the highest average score while keeping decode latency
+at 2.177 ms/token.
+Overall, the sensitivity analysis shows that TF-Engram benefits
+from larger memory scales and requires a moderate early-exit layer
+for effective prefetching. The </blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
@@ -107,7 +343,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

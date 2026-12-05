@@ -12,15 +12,8 @@
   <main class="page" id="main-content">
 
         <header class="archive-hero paper-detail-hero">
-          <nav class="top-nav" aria-label="Primary">
-            <a class="brand" href="../index.html">Library</a>
-            <span class="nav-links"><a href="../deep-research/index.html">Deep Research</a> <a href="../engram/index.html">Engram</a>
-              <a href="../index.html">All papers</a>
-              <a href="../about.html">About</a>
-              <a href="../archive.html">Archive</a>
-            </span>
-          </nav>
-          <p class="eyebrow">Structured paper detail</p>
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Training Vision Models for LLM-Driven Weight-Space Programming</h1>
           <p class="hero-copy">Timo Ropinski, Sebastian Kranz</p>
           <div class="paper-detail-actions">
@@ -59,18 +52,257 @@
             <p>It has been demonstrated that, in certain settings, large language models can perform weight-space programming to directly modify the weights of neural networks. However, it is unknown how dedicated training of these networks can contribute to the successes of weight-space programming. We present a benchmark of LLM-...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Awaiting AI assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The study provides an extensive, well-controlled empirical evaluation of direct neural network weight editing by LLMs. Methods, protocol constraints, prompt templates, baseline selections, and ablations are systematically presented with appropriate paired statistical testing.</p>
+      <p>The manuscript documents several limitations, including side-effect accuracy drops on full test sets across all methods, evaluation confined to classification backbones, baseline tuning conducted via scripted surrogates rather than LLMs, and sample size constraints per cell.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-05T21:56:26.415319+00:00.</p>
+        <p>Coverage: 93343 of 93343 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>It has been demonstrated that, in certain settings, large lan-
+guage models can perform weight-space programming to
+directly modify the weights of neural networks. However, it
+is unknown how dedicated training of these networks can
+contribute to the successes of weight-space programming.
+We present a benchmark of LLM-driven weight-space pro-
+gramming on vision models, in which five LLMs edit convo-
+lutional networks and vision transformers on relabeling and
+error-correction tasks on Waterbirds, CIFAR-100, PACS and
+Entity-30. We report more than 2,600 such edit processes,
+whereby each edit is scored on held-out images for success,
+side effects and accuracy loss. We compare standard train-
+ing with label smoothing, gradient-based editable training,
+and our Edit-Ready Training (ERT), a novel method that
+rehearses the direct, closed-form weight edits LLMs perform.
+We show that preparing </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>short, targeted edit can isolate.
+It is therefore unknown how well LLM agents edit standard
+vision models, and whether training can make networks
+easier for them to edit.
+We study both questions for image classification (see
+Fig. 1). Blinded LLM agents receive an edit request with a
+few support images, edit any weight of the network through a
+tool interface, without gradients, under a fixed budget of for-
+ward passes, weight reads and weight edits, and are scored
+on held-out test images for success and side effects. Dur-
+ing these edit processes, they relabel a fine-grained concept,
+fix a confusion between two classes, or fix a misclassified
+subgroup, on Waterbirds [30], CIFAR-100 [19], PACS [20]
+and Entity-30 [ 32], with ResNet-18, ResNet-50 [ 12] and
+ViT-B/16 [6] classifiers. Five LLMs act as editors, led by
+GPT-6 Astra and Claude Opus 5.5, to edit networks that are
+trained in four </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ways: standard empirical risk minimization
+(ERM), label smoothing (LS), gradient-based editable train-
+ing (ENN) [36], and Edit-Ready Training (ERT), which we
+introduce. Our pre-study revealed that agents mostly change
+the classifier head along the contrast between support and
+other images, and ERT rehearses such edits during training,
+so that the features become easy to edit this way.
+On four of the nine tested settings formed by dataset, task
+and backbone, standard networks are already easy to edit,
+and dedicated training adds little on average. Where they are
+hard to edit, ERT helps substantially for both main editors.
+On the Entity-30 confusion fix it raises the net score from
+0.46 to 0.79 for Astra and from 0.44 to 0.74 for Opus, and
+on Waterbirds with ViT-B/16 from 0.50 to 0.74 and from
+0.33 to 0.76. While none of the compared training methods
+is best across the board, ERT has the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To systematically investigate weight-space programming
+of vision models, an LLM edits a trained network through
+WeightLab, our sandbox environment that exposes the net-
+work and enforces a fixed editing protocol (Fig. 1, center).
+The protocol serves five purposes. It keeps the edits direct,
+such that the agent has no gradients, cannot train the network
+and cannot add layers or adapters, so it cannot fall back on
+fine-tuning, which would make it a gradient-based editor. It
+further makes editors and training methods comparable, as
+every editor uses the same tools, budget and system prompt
+(Sec. A). Blinding keeps an editor from recognizing how a
+network was trained. We record every edit by logging all
+calls and changes, which makes the edits analyzable (see
+Sec. 5.3). Finally, a budget limits trial and error on the few
+support images, which would otherwise lead to overfitting.
+For our </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Standard training minimizes the cross-entropy LCE on the
+training labels and does not enforce editability. Edit-Ready
+Training (ERT) in contrast rehearses during training the edits
+that LLM agents make. To enable an agent to edit any param-
+eter of the head or the backbone, our editing protocol does
+not constrain these edits during weight-space programming.
+However, during training the rehearsed edits are meant to
+simulate real Opus edits. Therefore, during a small pre-
+study, we have tasked Opus to edit ERM-trained networks.
+We found that Opus mainly (&gt;90%) changes head weights,
+an observation which we could also confirm later during our
+full edit analysis (see Sec. 5.3). Furthermore, the performed
+edits were mostly in a rank-one manner, i.e., confined to the
+rows of the source and the target class, and concentrated on
+the few features that differ most between the support and
+the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference images. To simulate such edits during training,
+each training step draws a fewedit episodesthat simulate an
+edit request to move a concept s of class y to a target class t.
+During these episodes, foursupportimages of s define the
+edit, four unseenqueryimages of s check that it generalizes,
+andreferenceimages of other concepts from the batch check
+that their predictions stay unchanged. Edit episodes draw
+s only from training concepts, concepts that editors later
+changed during testing are never used. During the training
+process, all edit episodes pass through the three ERT steps
+(see Fig. 1 (a)), which we describe below.
+Edit simulation.For each episode, ERT computes a tem-
+porary head W ′ that contains a simulated edit of the current
+head W . The edit is built from the mean backbone features,
+3
+i.e., the inputs of the head, of the support images S and the
+reference imagesR,
+µS </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>= 1|S| Xx∈S f(x), µ R = 1|R| Xx∈R f(x).(1)
+Their contrast µS −µ R is large in the feature units that
+respond to the support images but not to the reference images.
+From this contrast, ERT derives an edit vector d in feature
+space, by one of the two pre-study-identified rules, given
+below, and writes it into the rows of the source classy and
+the target classt:
+W ′ =W 0 +β(e t −e y)d ⊤,(2)
+where W0 is the head the edit starts from (defined per rule
+below), β≥0 is the step size, and et, ey are the one-hot
+vectors that select the rows of t and y. Relative to W0,
+the edit adds βd to the target row and subtracts it from the
+source row, and leaves all other rows unchanged. For an
+image x, the logit of t therefore changes by β d⊤f(x) and
+the logit of y by −β d⊤f(x). Images whose features align
+with d (d⊤f(x)&gt;0 ), as the support images typically do,
+gain evidence for t and lose it for y, while </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The edit shifts this margin by 2β µ⊤S d in
+favor of t, which gives the fraction. The floor of 0.1 and the
+clipping to [0,10] keep β bounded when the support images
+barely align with d. This mirrors an agent that scales its edit
+until the probes show the support images flipped.
+Edit loss.The edited network is judged on two sets of
+images. Thequeryloss asks that the query images, held-out
+images of the concept that the edit has not seen, are now
+predicted as the target class, and thereferenceloss asks that
+the predictions on the reference images match those of the
+original network:
+L=L CE +λ e EQ CE
 
-        <ul></ul>
+W ′f(x) +b, t
++λ l ER KL
+
+p(x)∥p ′(x), (4)
+where LCE is the standard cross-entropy on the training
+batch, and p and p′ are the predictions before and after the
+simulated edit, withptreated as a constant.
+Edit backpropagation.The simulated edits are a fixed,
+closed-form function of the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with
+more than 75,000 tool calls, and the median edit process
+takes about three minutes for Astra and Opus (Sec. H).
+Metrics.The reported scores are computed on held-out
+test images that no editor sees. For relabeling,successis the
+fraction of test images of the concept predicted as t, and the
+side effectis the fraction of test images of all other concepts
+whose prediction flips. For the two fix tasks, success is the
+fraction of the targeted test errors that the edit corrects, and
+the side effect is the fraction of originally correct test images
+outside the target group that become wrong. Thenet score
+as our primary measure reports success minus side effect, as
+also reported by Sinitsin et al. [36].</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Baseline comparison.Tab. 1 shows the net scores of the
+two main editors (details on open-weight editors are found
+in Sec. E). ERT has the highest mean net score for both
+editors (Astra: 0.74, against 0.71 for ENN, 0.63 for LS and
+0.63 for ERM; Opus: 0.72, against 0.68, 0.65 and 0.60).
+ERT&#x27;s gain over ERM is+0.12 for both (p &lt;0.001 over the
+paired edit processes), and for Opus it is the only gain that
+stays significant when each of the nine settings counts as one
+observation (p= 0.047 ; ENN p= 0.17 ), as each method
+helps strongly on only a few settings. ERT is ahead of ENN
+5
+Table 1.Main Results.Net score ( ↑) with 95% bootstrap confidence of Astra &amp; Opus edits. WB=Waterbirds, C100=CIFAR-100,
+E30=Entity-30; R18/R50=ResNet-18/50; LS=label smoothing. On CIFAR-100 and PACS, ENN and ERT include label smoothing. ∆ rows
+show difference of ERT vs. ERM and ERT vs. best other baseline withp </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WB WB C100 C100 C100 C100 E30 PACS PACS
+Method R18 ViT R18 ViT R18 ViT R50 R18 ViT Mean
+GPT-6 Astra
+ERM(standard).40[.32, .48].50[.37, .64].64[.52, .74].77[.68, .85].60[.50, .72].67[.49, .80].46[.37, .55].77 [.66, .86].82[.78, .87].63[.59, .66]
+LS .42[.34, .50].57 [.44, .70].68 [.50, .80].80[.71, .89].50[.43, .58].74 [.61, .86].53[.43, .62].71[.57, .83].72[.60, .81].63[.59, .67]
+ENN .47 [.42, .52].74[.68, .81].58[.45, .73].85[.76, .92].73[.60, .85].68[.54, .81].81[.72, .89].74[.60, .84].78[.74, .82].71 [.68, .74]
+ERT(ours).63[.54, .71].74[.65, .82].71[.53, .84].81 [.70, .91].65 [.42, .84].75[.69, .80].79 [.71, .87].81[.71, .88].81 [.77, .84].74[.70, .78]
+∆vs. std.+.23 +.24+.07 +.05 +.04 +.08+.33+.03−.02+.12
+∆vs. best+.16.00+.03−.04−.08 +.01−.02 +.03−.02 +.03
+Claude Opus 5.5
+ERM(standard).41[.29, .52].33[.21, .46].68 [.57, .77].81[.69, .89].59[.51, .67].61[.49, .75].44[.32, .56].72 [.59, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.83].81[.77, .84].60[.56, .64]
+LS .48[.34, .60].62[.43, .77].80[.77, .85].81[.59, .94].48[.36, .60].64[.58, .70].51[.39, .62].74[.62, .84].77[.71, .83].65[.61, .69]
+ENN .52 [.41, .63].79[.71, .86].66[.59, .73].91[.90, .93].60 [.47, .72].71 [.59, .84].60 [.50, .71].72 [.57, .84].65[.45, .79].68 [.65, .72]
+ERT(ours).63[.54, .71].76 [.68, .83].67[.52, .80].86 [.81, .90].61[.46, .73].74[.65, .82].74[.63, .83].70[.55, .83].80 [.77, .84].72[.69, .76]
+∆vs. std.+.16+.44.00+.05 +.02+.12 +.30−.02−.01+.12
+∆vs. best+.10−.02−.13−.05 +.01 +.03 +.14−.04−.01 +.04
+by +0.03 (Astra) and +0.04 (Opus) on average, which is
+not significant (p= 0.10 and p= 0.07 ). It is also never far
+below ERM: its largest loss is 0.02 for both editors, and its
+weakest setting with Opus still reaches 0.61, against 0.33 for
+ERM, 0.48 for LS and 0.52 for ENN.
+Per setting, ERT is the best or second-best method for As-
+tra </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We have run four main ablations to investigate ERT&#x27;s depen-
+dence on type, location and number of edits, as well as seed
+used during training.
+Edit rule ablation.To obtain insights on the effect of edit
+rules used during training, we retrained ERT on Waterbirds
+with ResNet-18 with seven edit variants: more units, larger
+steps, a bias shift or sparse edits of the size of Opus&#x27;s own
+(see Sec. 5.3), ENN&#x27;s gradient step as additional rule, and
+stronger rehearsal. No variant differs reliably from the ref-
+erence for Opus (differences from −0.06 to +0.06, none
+significant), and stronger rehearsal, trained for eight of the
+nine settings (all but the Entity-30 confusion fix), is ahead in
+three and behind in five. The benefit of ERT thus does not
+seem to depend on matching the editor&#x27;s edit closely (details
+in Sec. F.1).
+Backbone edit ablation.All of the tested rules edit only
+the final layer, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>methods.
+Edit progression.To obtain insights on the progress dur-
+ing an edit process, we rebuilt the weights after every edit
+call from the logged tool calls and scored them like a sub-
+mission (all 308 edit processes of Opus and 292 of Astra).
+Both editors reach most of their final net score with the first
+edit, which also costs the most accuracy on the full test sets
+(about −10 points for Opus, −5 to −10 for Astra). The later
+edits repair a substantial share of this side effect (see Fig. 5).
+Astra trades some success for fewer side effects after the
+first edit (ERT from 0.77 to 0.73, ERM from 0.69 to 0.63),
+whereas Opus passes through clearly worse intermediate
+states (0.50 to 0.58) before it recovers. ERT is ahead of
+ERM after every edit, by 0.04 to 0.13 for Opus and 0.03 to
+0.12 for Astra, so the comparison does not depend on when
+an edit process is stopped.
+For all training </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented the first systematic study of weight-space pro-
+gramming for vision models, with a benchmark of LLM
+agents that edit trained classifiers and with Edit-Ready Train-
+ing (ERT), which rehearses the head edits these agents write.
+Over more than 2,600 scored edit processes, ERT has the
+highest mean net score for both GPT-6 Astra and Claude
+Opus 5.5. Further, standard networks already support tar-
+geted edits in easy settings, and preparation pays off where
+they resist.
+Our study also leaves several directions open. It covers
+image classification with three backbones and four datasets.
+Other vision tasks, larger backbones and generative mod-
+els remain to be tested. With 8 to 16 paired edit processes
+per cell, only large differences between methods are de-
+tectable. Hyperparameters were tuned and baselines selected
+with scripted editors on ResNet-18 rather than with </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All methods were tuned with the same protocol, fixed in
+advance, with ResNet-18 on Waterbirds and on CIFAR-100.
+Table 3 lists the search spaces. Every combination was
+trained on two training seeds (5 and 6) that appear in no
+reported result, and was scored on validation data with three
+scripted editors: the two ERT edit rules and a single gradient
+step on the head. The selection score is the mean success
+minus side effect of these editors on validation concepts.
+Among the settings whose validation accuracy is within two
+points of ERM, the one with the highest score was selected.
+No LLM was involved in tuning.
+Table 4 lists the selected values. On CIFAR-100, both
+ERT and ENN are combined with LS, since this improved
+both in the same protocol. For ENN on Waterbirds, the
+initially selected λl = 1 lay at the upper end of its range.
+We therefore extended the range to {5,20} , which </blockquote></details></li></ul>
       </details>
-      <p>Quality screening does not prove scientific correctness.</p>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
           <section class="detail-panel wide structured-card-panel">
             <p class="section-kicker">Structured research card</p>
@@ -107,7 +339,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

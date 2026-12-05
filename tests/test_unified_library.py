@@ -86,6 +86,10 @@ class UnifiedLibraryTests(unittest.TestCase):
                             "A language model learns a stronger teacher's reasoning policy from feedback on its own sampled outputs, improving held-out mathematical reasoning.")
         vision = candidate("2607.01232", "High-resolution tracking and segmentation of road users",
                            "Our visual detector improves bounding-box and pixel mask precision in vehicle imagery.")
+        classroom = candidate("education", "Language model assisted training for second-language learners",
+                              "University students practice English through chatbot tutoring. We evaluate a teaching curriculum and student learning outcomes.")
+        self.assertFalse(screen.classify(classroom).tags)
+        self.assertFalse(screen.broad_ai(classroom))
         self.assertFalse(screen.classify(broad).tags)
         self.assertIn("LLM training and reasoning", screen.classify(training).tags)
         self.assertTrue({"Reinforcement learning","LLM training and reasoning"} <= set(screen.classify(distill).tags))

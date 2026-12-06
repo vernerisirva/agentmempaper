@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>AdMem: Advanced Memory for Task-solving Agents</h1>
           <p class="hero-copy">Runzhe Wang, Huilin Lu, Shengjie Liu, Li Dong, Jason Zhu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,209 @@
             <p>Large Language Models (LLMs) show promise as tool-using agents but remain limited in long-horizon tasks that require remembering, organizing, and reusing knowledge. Prior memory approaches aim to resolve the situation, but mainly focus on storing factual information. Recent work on procedural memory improves task re...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript provides a coherent and well-scoped architectural contribution addressing practical limitations of procedural memory in autonomous agents, supported by rigorous empirical validation on standardized multi-turn benchmark suites and systematic component ablations.</p>
+      <p>The authors transparently report computational overheads, specifically noting that AdMem incurs additional background LLM calls and increases per-step execution latency compared to vanilla single-pass LLM baselines [Ed61cec58056c6a1d-B0037].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:10:20.756954+00:00.</p>
+        <p>Coverage: 49326 of 49326 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we introduce AdMem, a unified framework of
+• A comprehensive memory system that supports the generation, storage, manage-
+ment, and retrieval of procedural, semantic, and episodic memories. A bi-level
+memory architecture is established, from short-term memory designed for context
+compaction, to scalable long-term memory with automatic memory evaluation,
+consolidation and pruning, and adaptive memory retrieval.
+• An agent planning paradigm designed for effective memory generation, incorporat-
+ing adaptive task planning, expectation commenting, and automatic reflections.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Environment Actor Agent
+Critic
+Agent
+Long-T erm
+Memory Agent
+&lt;Task instructions&gt;
+&lt;Task tools&gt;
+&lt;Memory tools&gt;
+&lt;Task STM&gt;
+&lt;Retrieved LTM&gt;
+Semantic Heap
+Episodic Stack
+Observation
+Action
+Task STM
+Action
+Expectation
+Observation
+ProceduralsSemantics
+&amp; episodics
+Retrieved
+LTM
+Figure 1: Interaction diagram between the external environment, actor, critic, and memory
+agents. The actor agent maintains short-term memories (STM) to get all the necessary
+information about the task, and is provided with long-term memories (LTM) to utilize past
+experiences.
+In our memory framework, we incorporate both short-term memory and long-term memory
+as our agentic memory. Specifically, our agent stateS=S short ×S long comprises the short
+term memory part Sshort and the long term memory part Slong. To enable efficient memory
+management, we build our system as a multi-agent framework that incorporates </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three
+important parts, an actor agent, a memory agent, and a critic agent.
+• Actor agent:an LLM-based agent that utilizes memory to interact with the envi-
+ronment to solve tasks. The agent maintains a short-term memory state st ∈S short
+in itself that is updated per turn and is cleared at the end of each task, where the
+information is encoded into the long term memory. We will refer this short term
+memory as state in this paper.
+• Long-term memory agent:a retrieval-based agent that maintains the long-term
+memory store M∈S long. It stores three types of memory: semantic, episodic and
+procedural memory that are used across turns and tasks.
+• Critic agent:an LLM-based agent that helps the memory generation process. It
+aims to compress the raw memory material, annotate the procedural memories
+with guidance and reward signals so that the memories can help the actor agent to
+improve its </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm 1Actor Agent Pipeline
+Initial agent states 0. Round numbert←0.
+whileactivedo
+t←t+1. Receive observationo t from the user / environment.
+Reporto t to the critic agent.
+Report the context ct = (st−1, ot) to the memory agent to generate semantic and
+episodic memory.
+Call the memory agent to retrieve procedural memory Mt = [m(1)t , m(1)t . . .m (n)t ], as
+well as semantic and episodic memoriesM ′t, given the contextc t.
+Choose action at based on (ct, Mt, M′t), and set up an expected outcome ˆot+1 for the
+action. Transit to states t ←p(s t−1,o t,a t)(namely update the short term memory).
+Report the half-baked memoryk= (c t,a t, ˆot+1,M t)to the critic.
+end while
+Algorithm 2Critic Agent Pipeline
+Memory QueueQ←[].
+whileactivedo
+ifreceived half-bakedkfrom the actorthen
+putkintoQ.
+end if
+ifreceived observationofrom the actorthen
+forevery half-baked memoryk= (c k,a k, ˆok,M k)in </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qdo
+ifois relevant tokthen
+Appendoto the entryk.
+ifkhas received all the observations for criticismthen
+Generate rewardr k ∈[0, 1]and reflectionf k fork.
+Report a new procedural memory entry (ck, ak, fk) to the memory agent
+(to be inserted into the memory store).
+Report reward for the retrieved memories (Mk, rk) to the memory agent
+(to be used to update the memory evaluation scores).
+end if
+end if
+end for
+end if
+end while
+Figure 1 provides an overview of the information passing pipeline in the operation of the
+agent. The critic and memory agent backup the actor agent by supporting a long-term
+memory for the actor agent to refer to, and they work in parallel to solve tasks. Algorithm 1
+and 2 provide a detailed description of the agent execution pipelines.
+In the execution pipelines, the actor agent is responsible for handling communication with
+the user and the environment, when </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frequency above 1−ϵ , the
+agent will merge the two memory entry into one, enabling a more effective retrieval
+process.
+As we can see from above, the retrieval process is central to the memory management as the
+managements are built upon the retrieving statistics. Therefore, to enabling a more effective
+retrieval process, we wish to incorporate a bandit-type evaluation of the memory entries
+especially for procedural memories that directly link with reward information. Therefore,
+6
+Preprint. Under review.
+we build a simple model to estimate the effectiveness of each procedural memory recipe in
+guiding downstream tasks.
+For each procedural memory entry m∈M P in the store, we set up an adaptive parameter
+vm ∈[ 0, 1] indicating whether the suggestion in the entry is effective. In an actor step, the
+actor agent makes the decision in the face of context ct, as well as retrieved </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>procedural
+memories Mt = [m(1)t , m(1)t . . .m (n)t ], as illustrated in Algorithm 1. Then after the actorreceives reward rt ∈ {0, 1}, we build a lightweight model by assuming that the reward
+is produced through a binary stochastic process : rt|ct =l (1)t ∨l (2)t ∨ · · · ∨l(n)t ∨l t. Here
+l(i)t ∈ {0, 1} is a random variable indicating whether memory entry i helps the action givencontext, and lt ∈ {0, 1} indicates whether the action is successful without the help of any
+memory. For a memory entry to be helpful, we assume that the its content should be
+effective in its own context, and also the context in the memory entry and the current task
+context should be similar. Therefore we have model:
+l(i)t ∼ B(vm(i)t ψ(ct)⊤ψ(c(i) )).
+Here B(p) is the Bernoulli distribution with mean p, ψ is the normalized dense retrieval
+embedding map used in our memory retriever, and c(i) is the context of the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>action in
+memory entry m(i)t . Therefore, each time we observe a reward rt, we can infer an updateto the estimation of vm(1)t · · ·vm(n)t in our model, and given the estimations of vm, we can
+retrieve the most helpful memory entries greedily by selecting those with top- n scores
+vmψ(ct)⊤ψ(cm).
+In practice we use an Expectation-Maximization (EM) algorithm to update our estimate of
+the vm parameters. In the spirit of optimism in the face of uncertainty, we set the initial vm
+values to 1.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluates our memory mechanisms under streaming multi-task conditions that simulates
+real task-solving agent environments. AdMem is tested on a variety of task domains bundled
+by the implementation of AgentBoard environment (Ma et al., 2024). The benchmark
+provides a variety of tasks over several domains ranging from embodied AIs, text games,
+web research and tool calling. In each domain, we set up the agent with the same system
+prompts (Section A) and the vanilla task instructions in AgentBoard, and launch a life-long
+run over the set of all tasks once, while accumulating and using memory in an online sense.
+We tested the task completion over the run.
+In building our agent, we adopted Claude Haiku 4.5 model as our LLM backbone. We
+baseline our methodology against existing memory frameworks including Agent pipelines
+without across-task memory (ReAct, Yao et al. (2022)) and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory-based agents for procedu-
+ral knowledge (AWM, Wang et al. (2024)). Our current baseline selection (AWM) is intended
+to represent agents with lifelong memory accumulation in multi-turn task settings, while
+many existing memory systems (e.g., Mem0, MemGPT, MIRIX) primarily focus on retrieval
+optimization over static knowledge bases, which are well-suited for question-answering
+tasks but not directly designed for interactive tool-use or long-horizon decision-making
+environments. The result is exhibited in Table 1 with both task completeness (the percentage
+of task completed) and the average progress (pi ∈[ 0, 1] for each task i, pi = 0 for no progress
+and pi = 1 for completion). AdMem has been shown to boost the model performance in
+most domains while maintaining on-par best performances in the others.
+The benefit of memory usually depends on the domain and the task sets because </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>they vary
+with the amount of transferable knowledge and experience across different tasks. For previ-
+ous procedural memory implementations (AWM in Table 1) or our naive implementation of
+procedural memory (LLM + LTP in Table 2), we often observe that adding memory harms
+7
+Preprint. Under review.
+Domain AlfWorld Babyai Jericho PDDL
+Number of tasks 134 112 20 60
+Metric C P C P C P C P
+ReAct 49.3% 0.6586 97.3% 0.9732 40.0% 0.4002 33.3% 0.5537
+AWM 47.0% 0.5467 93.7% 0.93682 10.0% 0.2227 43.3% 0.6407
+AdMem 63.4% 0.7755 100.0% 1.0000 50.0% 0.5325 76.7% 0.9069
+Domain
+Tool-query
+Academic
+Tool-query
+Weather WebShop Science World
+Number of tasks 20 20 251 90
+Metric C P C P C P C P
+ReAct 70.0% 0.8365 60.0% 0.8565 42.2%0.7507 58.9%0.8258
+AWM 55.0% 0.8185 25.0% 0.7529 29.2% 0.7012 31.1% 0.6324
+AdMem 94.7% 0.9671 75.0% 0.9036 41.4%0.7645 56.7%0.8447
+Table 1: Task completeness (C) and average progress </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(P) on AgentBoard, using Claude
+Haiku 4.5.
+Domain Jericho
+Jericho
+Second epoch
+Jericho
+Third epoch
+Metric C P C P C P
+LLM + React 40.0% 0.4002 - - - -
+LLM + STP 40.0% 0.4553 - - - -
+LLM + LTP 20.0% 0.4257 25.0% 0.4775 30.0% 0.4743
+LLM + AdMem 45.0% 0.5569 50.0% 0.6578 60.0% 0.6820
+Table 2: Task completeness (C) and average progress (P) on AgentBoard, using Claude
+Haiku 4.5. For the ablation tests, 1. we remove long-term memory recalls and tested only
+short-term planning (STP); 2. We remove short-term planning and context management,
+and tested vanilla LLM with per-step long-term procedural memory (LTP). 3. We keep all
+the elements in AdMem. For part 2 and 3, we further ask the agent to re-test all the tasks in
+each additional epoch without resetting the long-term memory.
+the performance when the transferred information causes more confusion than assistance
+across tasks. This actually </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>if the memory incur benefits over longer horizons.
+The result is captured in Table 2. Short-term planning, supported by memory planning
+tools and context management, contributes to the task progress but does not scale with the
+horizon as no information is shared across tasks. Long-term memory, on the other hand,
+genuinely improves task-performance over long horizons when similar situations and tasks
+are revisited, and thus is central to the self-evolution of the agent itself. However, when
+added alone, it burns-in with early performance degradation.
+Our design intentionally prioritizes task performance, learning capability and robustness
+in long-horizon settings over minimal per-step cost. Meanwhile, in the implementation of
+8
+Preprint. Under review.
+AdMem, the actor, critic, and memory agent work in parallel through multi-threading, so
+memory encoding and management do not incur much </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>time delay to the whole pipeline.
+It is still a limitation for the current pipeline to incur extra prompts, planning steps, and a
+number of extra background LLM callings in solving the tasks. For the worst case in the
+above environments, per-step time cost is 2 times that for vanilla LLM with 3 times LLM
+calling, which happens when the task is simple so vanilla LLM is extremely fast.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +293,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

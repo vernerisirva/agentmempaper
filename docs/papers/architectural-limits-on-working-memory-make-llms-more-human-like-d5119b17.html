@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Architectural Limits on Working Memory Make LLMs More Human-Like</h1>
           <p class="hero-copy">Samuel Joseph Amouyal, Aya Meltzer‐Asscher, Jonathan Berant</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,331 @@
             <p>Large language models (LLMs) consistently outperform humans on tasks that strain working memory, a gap commonly attributed to their far larger working memory capacity. To test this hypothesis, we apply interventions to components of the LLM architecture that target working memory: reducing the hidden dimension to li...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The study is conceptually well-motivated, meticulously executed with rigorous controls (FFN dropout and per-nat NLL normalization), and supported by strong empirical alignment and honest reporting of both positive and negative findings across multiple model families.</p>
+      <p>The manuscript acknowledges limitations clearly, noting that the interventions fail to align surprisal with human reading times, that condition-level correlations are based on 21 points and become unstable near ceiling, and that base models did not undergo continued pretraining [Ea76ecf34cc8d341f-B0050, Ea76ecf34cc8d341f-B0052, Ea76ecf34cc8d341f-B0125, Ea76ecf34cc8d341f-B0127].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:14:25.748232+00:00.</p>
+        <p>Coverage: 99131 of 99131 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language models (LLMs) consistently
+outperform humans on tasks that strain work-
+ing memory, a gap commonly attributed to
+their far larger working memory capacity. To
+test this hypothesis, we apply interventions to
+components of the LLM architecture that tar-
+get working memory: reducing the hidden di-
+mension to limit storage, and pruning attention
+heads to limit processing. On classic work-
+ing memory tasks, both interventions reduce
+performance significantly, compared to a con-
+trol intervention. Onsentence comprehension
+tasks, attention head pruning selectively im-
+pairs comprehension of sentences that strain
+working memory, relative to sentences that
+are difficult for reasons unrelated to working
+memory, and relative to reducing the hidden
+dimension and our control intervention. We
+collect new human comprehension data and
+show that head pruning brings model compre-
+hension </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experiments follow a two-step setup. First, we
+take a pretrained base LM and apply aninterven-
+tion: a structural modification that limits a specific
+computational resource. Each intervention has a
+strength parameter,s, controlling the extent of the
+modification. Second, we performcontinued pre-
+trainingon the SlimPajama dataset (Shen et al.,
+2024), allowing the network to adapt to the modi-
+fication (which we termrecovery).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Working memory is the component of the human
+cognitive system responsible for holding informa-
+tion in the short term, processing it, and making it
+available to other cognitive processes. To do so, it
+must store information faithfully, integrate differ-
+ent pieces of information, and retrieve them when
+needed. Our interventions target these functions
+separately. To limit the amount of information
+that can be stored, we reduce thehidden dimen-
+sionof the residual stream. To constrain the abil-
+ity to retrieve and integrate over that information,
+weprune attention heads. We additionally intro-
+duce a control intervention, dropping outrandom
+FFN-neurons, which does not target a specific role
+of the working memory.
+All interventions follow the same procedure:
+they are applied uniformly across layers, use the
+same parameter strengths, and are active dur-
+ing recovery training and evaluation. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This intervention prunes attention heads from the
+transformer attention layer. Thestrengthparam-
+etersdefines the fraction of attention heads we
+keep,s∈ {0.9.0.75, 0.5, 0.25}. The original num-
+ber of attention heads is defined as the number
+of query heads both in multi-head attention and
+grouped query attention models. We decide which
+head to prune following the structured magnitude
+criterion of LLM-Pruner (Ma et al., 2023). Each
+head importance is measured using the Frobenius
+norm of its weight matrices, and then we the most
+important attention heads, using the parameters.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We reduce the hidden dimension of the resid-
+ual stream by adding a bottleneck at every inter-
+nal residual-stream boundaryℓ= 1,. . .,L−1.
+For a model with hidden dimensiond, the re-
+duced hidden dimension size iss·d, fors∈
+{0.9.0.75, 0.5, 0.25}. The embedding output and
+final-layer output remain unconstrained. The bot-
+tleneck is enforced using a down- and then up- lin-
+ear projection at every layer boundary. For each
+layer, we initialize these matrices to minimize the
+reconstruction loss of the average activation on
+10K tokens. This intervention adds2(L−1)d 2s
+trainable parameters. The full mathematical for-
+mulation and initialization procedure are provided
+in Appendix A.2.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As a control intervention, we randomly remove
+a fraction of the hidden units in each layer&#x27;s
+SwiGLU feed-forward layer. Specifically, se-
+lected units are zeroed before the down projection.
+Thestrengthparametersdefines the fraction of
+hidden units we keep,s∈ {0.9.0.75, 0.5, 0.25}.
+Masks are sampled independently across layers
+and remain fixed throughout recovery and evalu-
+ation. The corresponding mathematical formula-base 1 2 3 4
+0
+0.5</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All models are recovered on the same 6B tokens
+from SlimPajama (Shen et al., 2024) using next-
+token prediction with cross-entropy loss. For all
+interventions, we define strength levels1, 2, 3, 4
+based on the keep ratios of each intervention:
+90%, 75%, 50%, 25%. For full training details, see
+Appendix A.4</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 2 reports the resulting NLL increases.
+Across the evaluated models, the largest increase
+is 1.14 nats (OLMo-2 13B, FFN lesion atρ=
+0.25), while the average increase is 0.27 nats. The
+mean increase ranges from 0.23 nats for Qwen3
+4B and 8B to 0.36 nats for OLMo-2 13B. Across
+interventions, FFN dropout and the hidden di-
+mension reduction produce the largest average in-
+creases (0.41 and 0.39 nats, respectively), whereas
+head pruning ledas to the smallest average in-
+crease (0.23 nats).
+A challenge in comparing different interven-
+tions is that we want to compare the effect of an
+intervention for two interventions that damage the
+model similarly overall. However, Figure 2 shows
+that different interventions lead to different over-
+all damage. In that scenario, how can we prop-
+erly compare two interventions? Our solution is
+to quantify the impact of the different interven-
+tions by </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory
+As mentioned in Section 2.4, to compare interven-
+tions while accounting for their different effects
+on general LM competence, we measure task per-
+formance and increase in NLL for different val-
+ues of the strength parameter. We then fit a lin-
+ear regression model to compute the degradation
+in WM-related tasks per nat of NLL increase. Fig-
+ure 3 shows the decline in working memory per
+nat of NLL increase. The results indicate that
+WM-targeting interventions produce larger im-
+pairments than the FFN-dropout control. In par-
+ticular, attention head pruning appears more dam-
+aging than reducing the hidden dimension. The
+scores of every model and run on each task are
+listed in Appendix C (Table 3).
+Across model-task pairs after normalising for
+language modelling damage, head pruning pro-
+duces a larger working memory cost than FFN
+dropout in 28 of 30 pairs, while the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>was the salmon.
+Passive The dog bit the man. The man was bitten by the dog.
+Rare words The scholar annotated the old manuscript. The philologist annotated the palimpsest.
+Table 1: Experimental sets, WM at the top and non-WM at the bottom. For WM sentences, we present only the
+easiest and hardest levels of strain put on the WM within a set type. For the non-WM sentences, each hard sentence
+is matched to a control with the same meaning.
+Head pruning Down-projection FFN dropout
+WM non-WM WM non-WM WM non-WM
+OLMo-2 7B25.211.1 23.4 22.3 16.3 12.6
+OLMo-2 13B 12.3 3.3 15.7 6.016.56.4
+Qwen3 4B 15.7 6.916.711.9 11.3 5.2
+Qwen3 8B 18.2 16.1 18.3 14.419.116.1
+Qwen3 14B 19.2 11.1 16.8 12.326.023.1
+Average 18.1 9.7 18.2 13.4 17.8 12.7
+Table 2: Accuracy drop (percentage points) from the base model on WM and non-WM sentences, for each model
+and intervention, averaged over the four values of the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Having established that our interventions harm
+sentence comprehension, we ask how selective
+this damage is. If our interventions selectively
+harm working memory, then the difference in ac-
+curacy drop between WM and non-WM sentences
+should be larger for our WM-interventions than
+for our control intervention. We test this using the
+methodology presented in Section 2.4.
+Figure 5 shows thatfor all modelshead prun-
+ing produces the most WM-selective damage. Per
+0.1 nat of NLL drop, accuracy on WM sentences
+drops 4.9–10.8 points more than on non-WM,
+compared to 1.8–5.4 for the hidden dimension re-
+duction and 0.7–4.7 for FFN dropout.
+Statistical test.For each model and interven-
+tion, we define two quantities. TheWM costis
+the drop in accuracy on WM sentences per nat
+of NLL rise (the slope of the fit). Theselectiv-
+ityis the WM cost minus the same slope on non-
+WM sentences, i.e. how much </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>more the WM sen-
+tences lose than the non-WM sentences for the
+same damage. The first one looks only at the drop
+on WM sentences whereas the second looks mea-
+sures how much of the drop is specific to WM sen-
+tences. We test whether interventionAhas a larger
+OLMo-2 7B OLMo-2 13B Qwen3 4B Qwen3 8B Qwen3 14B
+−0.2
+0
+0.2
+0.4
+0.6
+Gap closed
+Gap to humans closed (RMSE)
+OLMo-2 7B OLMo-2 13B Qwen3 4B Qwen3 8B Qwen3 14B
+−0.2
+0
+0.2
+0.4
+0.6
+Change in Pearsonr
+Predicting condition difficulty
+Head pruning Down-projection FFN dropout
+Figure 6: Effect of each intervention on the similarity to human comprehension. Left: share of the distance between
+the base model and humans that is closed. Right: change in the Pearson correlation between the model&#x27;s and the
+humans&#x27; condition accuracies.
+WM cost and whether it has a stronger selectivity
+than interventionBwith a one-sided exact sign
+test. We find that </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We apply the same procedure to humans as we
+did to LLMs and measure their accuracy on com-
+prehension questions about our experimental sen-
+tences. For each phenomenon, 1 we collect com-
+prehension results for a single question type. For
+a full overview of the human experimental setup
+and results, see Appendix H.1.
+1Except passive, which we did not add because strong se-
+mantic bias allows answering both questions
+The base model is far more accurate than hu-
+mans on both WM and non-WM sentences (81–
+93% vs. 61% on the 13 WM conditions, 95–
+98% vs. 81% on the 8 non-WM conditions; Ta-
+ble 17). One possible contributor to this pattern is
+WM: even sentences not designed to tax WM re-
+quire holding and integrating material in memory.
+Moreover, humans are 20 points less accurate on
+WM than on non-WM sentences, whereas the base
+models lose only 4–14 points.
+If WM differences explain part of </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>this basic
+result, limiting the model&#x27;s WM should make it
+more human-like in two ways: (1) the WM inter-
+ventions should close more of the accuracy gap
+between humans and LLMs than the control in-
+tervention, and (2) the WM interventions should
+reduce accuracy more on WM than on non-WM
+sentences, recovering the human relative difficulty
+pattern.
+Accuracy gapWe measure the reduction in the
+accuracy gap to humans between a base model
+and an intervened model withgap closed(m,b) =
+1− RMSEmRMSEb ,whereRM SE m is the Root MeanSquared Error (RMSE) of the intervened modelm
+compared to humans, andRM SEb is the RMSE
+of the base modelbcompared to humans. First,
+from Figure 6, we see that with per-nat normal-
+ization (across different values of the strength pa-
+rameter), attention pruning brings the models clos-
+est to humans. Additionally, without normalisa-
+tion, when looking at each strength </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(2016).n: number of contrasts.
+Condition difficulty predictionWe measure
+how well a model predicts the relative difficulty of
+each condition by calculating the Pearson correla-
+tion between the average accuracy of the 21 condi-
+tions for humans and models. From Figure 6, we
+see that with per-nat normalization, attention prun-
+ing makes models closest to humans for all models
+but Qwen3-8b (where hidden dimension reduction
+performs best). Additionally, across all 12 config-
+urations (3 interventions×4 strengths), the single
+configuration that brings each model closest to hu-
+mans always uses attention head pruning. For the
+full details and results, see Appendix H.3.
+Overall, models after attention head pruning
+better predict the accuracy and relative difficulty
+of different sentence types in human sentence
+comprehension. This suggests that the gap in WM
+capacity is a key driver of the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2021; Vasishth et al., 2010, 2018; Wilcox
+et al., 2021, see Table 20). The studies test three
+types of WM sentences (centre embedding, in-
+terference and long-dependency) and two types
+of non-WM sentences (garden path and gram-
+maticality violations). For each model, we com-
+pute the surprisal difference between each experi-
+mental sentence and its matched baseline, convert
+that difference into a predicted reading-time slow-
+down, and report this prediction as apercentage of
+the slowdown observed in humans.
+Results.The base models predict 12–16% of the
+slowdown on the non-WM sentences, but only
+about−2to+2%on the WM sentences. This
+is in line with previous results from Huang et al.
+(2024). The interventions barely change the per-
+centage of human slowdown predicted (Figure 7).
+On the WM sentences, the base models predict
+between−2%and2%of the human slowdown,
+while the intervened </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>models raise this share by be-
+tween−0.4%and2.0%. On the non-WM sen-
+tences, the percentage of slowdown predicted falls
+by 2 to 3 points at the strongest level with all three
+interventions. The one change that is specific to
+the WM interventions is on the embedding-depth
+contrasts of Hahn et al. (2022). There, per nat of
+NLL the percentage of human slowdown predicted
+rises by 7.8 points with head pruning and 5.1 with
+down-projection, in all five models, against 0.5
+with FFN dropout. However, the effect is small
+and uneven: head pruning moves the share from
+−3.7%to about0%at the strongest level, with a
+gain of 12.5 points in Qwen3 4B and 0.9 to 3.1
+in the other models. The other center-embedding
+contrasts do not move.
+To summarize, unlike sentence comprehension,
+head pruning does not make models more similar
+to humans in terms of explaining reading times.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sentence types. How-
+ever, none of the interventions improved how well
+model surprisal predicts human reading times.
+Our results suggest that architectural interven-
+tions are a promising way to model human cog-
+nitive constraints in LLMs. Unlike methods that
+restrict the model&#x27;s input, they change how the
+model stores and processes information. Future
+work could combine the two interventions, apply
+them during pretraining from scratch rather than
+continued pretraining, and examine why compre-
+hension gains do not carry over to reading time
+prediction.</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2.2
+FFN 1.0 1.4 0.7 1.4 4.7
+Table 16: Accuracy drop (percentage points) per 0.1 nat of WikiText-2 NLL rise: least-squares slope through the
+base model over the usable strength levels. Bold: largest value of the three interventions for that model and row.
+models. Per nat (slope through the base model), it
+is ahead of FFN dropout in only 3 of 5 models, and
+at the same nominal strength in 4 of 5. Finally, the
+intervened models went through recovery training
+while the base models did not (Section 2.3), so part
+of any difference from the base model may come
+from recovery training itself.</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>since all items of a condi-
+tion share the same answer, a yes/no bias is a con-
+stant shift there and does not change the ranking.
+The base models reach rank correlations of 0.16–
+0.23 with human item accuracy, against a noise
+ceiling of 0.57 (split-half correlation of the human
+answers, corrected with Spearman–Brown, square
+root). No intervention reliably raises this corre-
+lation in any model. The interventions therefore
+improve the prediction of condition difficulty, not
+of item difficulty.
+The condition-level correlation rests on 21
+points and is unstable for near-ceiling models,
+whose condition accuracies barely vary.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +415,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +431,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:40</li><li>Last seen by Paper Scout: 2026-12-05 22:57:04</li></ul>
+            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:40</li><li>Last seen by Paper Scout: 2026-12-06 12:59:04</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2612.04579</li><li>arXiv: 2612.04579</li><li>OpenAlex: W7242543083</li><li>arXiv IDs: 2612.04579</li><li>OpenAlex IDs: W7242543083</li></ul>
           </section>
           <section class="detail-panel">

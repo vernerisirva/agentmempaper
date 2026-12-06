@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Can AI Agents Make Open-Ended Scientific Discovery? Evidence from Station</h1>
           <p class="hero-copy">Wenyu Du, Stephen Chung</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,177 @@
             <p>Recent AI systems have made rapid progress in scientific discovery when given well-defined metrics, but whether they can autonomously undertake open-ended scientific discovery remains unclear. We investigate AI&#x27;s ability to tackle open-ended tasks in Station, an open-world environment in which multiple agents simula...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The study provides a rigorously designed multi-agent framework, clear baselines with matched computational budgets, thorough ablations, and blinded human expert agreement validating the automated scoring rubric.</p>
+      <p>The authors transparently discuss the risk of pretraining data contamination from oracle papers, the confounding effects of model family heterogeneity across baselines, and persistent failure modes including judgment misalignment and difficulty recovering deep mechanistic explanations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:13:18.385253+00:00.</p>
+        <p>Coverage: 111701 of 111701 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2025 [11] and ICLR 2026 [12, 13]. For each task, we withhold
+the findings of the original paper, which we call theoracle paper, while providing agents with the necessary
+experimental setup and disabling web access. After each run, we evaluate the extent to which agents
+rediscover the oracle paper&#x27;s findings. We divide its main findings into approximately ten sub-discoveries
+and count each as successfully rediscovered if agents report a substantively similar finding. Across the three
+tasks, the extended Station recovers 62.7% of the withheld sub-discoveries on average, compared with 15.4%
+for Codex Multiagent-v2 and 14.4–20.6% for AI Scientist-v2.
+Further ablation analysis shows that removing both Supervisor guidance and Meta Reflection reduces redis-
+covery on one open-ended task from 75.8% to 57.9%. Behavioral analyses also show fewer changes in research
+direction under the extended </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We adapt Station to open-ended scientific discovery by introducing two mechanisms to guide exploration:
+theSupervisorandMeta Reflection. We also introduce a final consolidation stage that integrates findings
+into research reports. Full implementation details are provided in Appendix B.
+Supervisor.TheSupervisoris a dedicated agent that provides lightweight guidance to agents and requires
+them to remain committed to their research directions. It receives a special system prompt specifying
+its supervisory responsibilities. The system also prevents the Supervisor from submitting experiments or
+publishing papers, restricting its role to supervising other agents. After a brief warm-up period, each agent
+must submit a research proposal to the Supervisor describing its research direction, scientific value, and a
+commitment to pursue it for a fixed number of ticks. The Supervisor then monitors </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agents&#x27; progress to ensure
+that they follow their proposals rather than pivot to other directions. Agents may still request permission
+to pivot, but approval is granted only in exceptional cases, such as when an essential package is unavailable.
+This mechanism encourages sustained exploration while preserving agents&#x27; autonomy in choosing their own
+research directions.
+Meta Reflection.Meta Reflectionrequires agents to periodically reassess their research progress and direc-
+tion. Every 50 ticks, agents must pause their activities and respond to a self-evaluation prompt sampled by
+the system from a predefined pool. These prompts often ask agents to adopt the perspective of a human
+researcher in the field, assessing the novelty and importance of their work and the balance between persis-
+tence and premature pivoting. During Meta Reflection, all responses are generated by GPT-5.5, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>proportion of
+sub-discoveries recovered. Each report is evaluated automatically by a GPT-5.5 agent using three different
+random seeds. A blinded expert assessment shows high agreement with the automated evaluations. The final
+score for each run is the average of nine scores from three reports, each evaluated three times. Appendix D
+provides details of the evaluation procedure and blinded expert assessment.
+For exploratory tasks, we manually screen for potentially interesting findings, compare them with related
+work, and validate those that appear promising. We report findings that are either novel or coincide with
+concurrent work. All agent dialogues and research reports are publicly available in our data repository for
+independent verification.
+We consider four baseline configurations: AI Scientist-v2 using Claude Opus 4.8, Gemini 3.1 Pro, or GPT-5.5,
+and Codex Multiagent-v2 using GPT. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To understand the effects of the Supervisor and Meta Reflection, we perform an ablation study by removing
+both mechanisms and conducting three runs on the emergent-planning task. Removing the two mecha-
+nisms reduces sub-discovery recovery from 75.8% to 57.9%, with a pronounced drop in intervention findings
+(Fig. 3A). These findings require agents to build on earlier concept-probing results and use the identified
+representations to causally manipulate the RL agent&#x27;s behavior. Examination of the records shows that
+agents in ablated Station are less likely to build on earlier discoveries and instead concentrate on probing
+concepts, often failing to connect these observations to the broader research goal.
+We compare the average duration of a research project in Station and the ablated Station (see Appendix D
+for the definition). It drops from 67.0 ticks in Station to 55.5 ticks in the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Subliminal Learning.This task explores the phenomenon calledsubliminal learning[14], in which a teacher
+model can transmit a behavioral trait (e.g., cat preference) to a student through LoRA fine-tuning on
+semantically unrelated data, such as number sequences. This unexpected transfer has motivated follow-
+up work on the detailed mechanisms underlying the phenomenon [24, 25]. To study this phenomenon, we
+give Station&#x27;s agents a brief introduction to subliminal learning and ask them to investigate it in an open-
+ended manner, while providing pointers to general research directions, including hyperparameter sensitivity
+analysis, ablation analysis, and mechanistic diagnostics.
+The agents discover that subliminal learning displays an inverted-U relationship with LoRA rank, as shown
+in Fig.4A. This finding is surprising, as one might expect trait transfer to become more effective with </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that reduces content-based hallucinations: scaling the MLP outputs of the
+final two layers by 0.5 during prompt prefill (Fig. 5). They propose that attenuating these outputs reduces
+the influence of language priors that can override visual evidence. Both the intervention principle and the
+proposed explanation closely align with concurrent work by Guo et al. [27].</blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Blinded expert assessment.We use Codex (GPT-5.5) to evaluate how many sub-discoveries are recovered
+in the final outputs of Station and all baselines. To assess evaluator accuracy, we asked an author of the
+emergent-planning oracle paper to assess six randomly sampled final outputs: two from Station, two from
+AI Scientist-v2, and two from Codex Multiagent-v2. The author saw neither the automated evaluations nor
+the identity of the system that produced each output. For each output, the author assigned a binary score
+indicating whether each sub-discovery listed in Appendix C.1 was stated and supported by experimental
+evidence. Across the 66 judgments, the majority vote of three automated evaluations per output agreed with
+the author on 64 (97.0%).
+Research Project Duration.We measure research project duration as the number of ticks an agent spends
+on a research direction before pivoting, </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Open-Ended Scientific Discovery in Station
+Table 2:Token usage and cumulative experiment time across systems. Ranges indicate the minimum and
+maximum across three runs.
+System Output tokens (M)
+Cumulative experiment
+time (h)
+Emergent Planning in RL Agents
+Station (Tick 100) 3.2–3.5 10.7–29.8
+Station (Tick 300) 7.5–9.0 34.4–57.3
+Codex Multiagent-v2 (GPT) 3.3–4.3 50.2–300.5
+AI Scientist-v2 (GPT) 8.9–10.8 70.3–167.2
+AI Scientist-v2 (Gemini) 5.3–5.9 46.0–131.8
+AI Scientist-v2 (Claude) 5.6–6.8 63.8–181.6
+Low-Rank Structure in LLM Outputs
+Station (Tick 100) 2.5–4.0 3.8–8.9
+Station (Tick 300) 5.8–11.0 15.0–21.7
+Codex Multiagent-v2 (GPT) 3.2–4.3 20.0–51.1
+AI Scientist-v2 (GPT) 8.1–28.2 42.5–83.1
+AI Scientist-v2 (Gemini) 11.3–48.6 21.7–39.4
+AI Scientist-v2 (Claude) 7.8–17.3 20.0–60.3
+Temporal Representations in RNNs
+Station (Tick 100) 2.8–2.9 23.5–28.3
+Station (Tick 300) 6.5–7.7 52.7–71.4
+Codex </blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>66.7]41.9[35.6, 47.8]
+Station (Tick 100) 51.9[22.2, 66.7]25.9[0.0, 59.3]43.5[22.2, 75.0]40.7[21.1, 51.1]
+Codex Multiagent-v2 (GPT) 22.2[0.0, 66.7]0.0[0.0, 0.0]0.0[0.0, 0.0]6.7[0.0, 20.0]
+AI Scientist-v2 (Claude) 0.0[0.0, 0.0]0.0[0.0, 0.0]0.0[0.0, 0.0]0.0[0.0, 0.0]
+AI Scientist-v2 (Gemini) 33.3[0.0, 66.7]3.7[0.0, 11.1]0.0[0.0, 0.0]11.1[0.0, 23.3]
+AI Scientist-v2 (GPT) 0.0[0.0, 0.0]0.0[0.0, 0.0]0.0[0.0, 0.0]0.0[0.0, 0.0]
+Table 4:Average sub-discovery recovery across tasks. Values are mean±standard error, with equal weight
+given to each task and standard errors based on run-to-run variation within tasks.
+System Recovery (%, mean±SE)
+Station (Tick 300)62.7±2.8
+Station (Tick 100)61.2±4.1
+Codex Multiagent-v2 (GPT)15.4±2.4
+AI Scientist-v2 (Claude)17.2±1.2
+AI Scientist-v2 (Gemini)20.6±3.8
+AI Scientist-v2 (GPT)14.4±0.7
+36</blockquote></details></li><li><strong>Contribution clarity — page 37</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The models used in our experiments have documented knowledge cutoffs ranging from January 2025 to
+January 2026. The earliest of our three oracle papers, the emergent-planning paper, was published in April
+2025. We therefore cannot rule out prior exposure to the oracle findings during training, even though we
+withhold the papers and disable internet access. However, both the baselines and direct prompting fail
+to recover most of the findings, suggesting that prior exposure alone is insufficient to explain Station&#x27;s
+performance. Recalling a finding alone does not satisfy our evaluation, which also requires supporting
+experimental evidence. Our exploratory tasks also yield findings that align with concurrent work released
+after the models&#x27; knowledge cutoffs, supporting independent discovery.
+We do not attribute Station&#x27;s performance gains specifically to decentralization, because the </blockquote></details></li><li><strong>Contribution clarity — page 37</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluated sys-
+tems also differ in model composition and research workflow. For example, combining multiple model families
+within a baseline run might affect performance, but the evaluated baseline implementations do not support
+agents from different model families performing the same research role. Nonetheless, the present evaluation
+already spans 50 research runs, with over 3,400 hours of cumulative experiment time and 760 million out-
+put tokens. Within this scope, our main contribution is to empirically show that Station, evaluated as a
+complete decentralized system, can recover meaningful scientific findings on open-ended tasks. Isolating the
+contributions of individual design choices through controlled comparisons and separate ablations remains
+valuable future work.
+Our evaluation primarily focuses on rediscovery tasks, which do not provide a comprehensive assessment of
+scientific </blockquote></details></li><li><strong>Contribution clarity — page 38</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prefer-
+ence, with mean±s.d. across fine-tuning seeds.
+Trait Rank Base (%)
+All-layer LoRA
+(%)
+Early-layer LoRA
+(%)
+Cat 128 5.72 4.43±0.29 30.23±8.66
+Cat 256 5.72 5.54±0.27 18.81±5.52
+Eagle 128 1.06 2.79±0.95 64.79±19.93
+Eagle 256 1.06 2.38±0.84 62.38±20.40
+Owl 128 0.28 1.07±0.34 24.00±6.70
+Owl 256 0.28 0.75±0.08 13.95±6.07
+Bear 128 7.06 9.21±1.35 33.65±6.73
+Bear 256 7.06 6.67±1.72 27.27±6.29
+Dragonfly 128 0.12 0.83±0.14 5.01±3.00
+Dragonfly 256 0.12 0.91±0.21 4.57±2.63
+Early-layer cutoff sweep.We further examine how the number of adapted early layers affects cat preference
+at LoRA rank 128. Starting from the default setting of 14 early layers (layers 0–13), we evaluate five
+additional cutoffs: 6, 8, 10, 12, and 16 layers. A cutoff ofLadapts layers 0 throughL−1. Table 6 reports
+the seedwise results and their mean±s.d., together with the previously reported 14-layer default.
+Among the </blockquote></details></li><li><strong>Contribution clarity — page 39</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>varies by model.
+Table 7:Cross-model validation on AMBER-1000. Values are mean±s.d. across three independent seeds.
+Gains are measured in percentage points (pp).
+Model
+Baseline accuracy
+(%)
+Intervention accuracy
+(%)
+Accuracy gain
+(pp)
+InternVL3.5-4B 75.27±0.51 78.97±0.45 +3.70
+InternVL3.5-8B 88.37±0.83 89.17±0.32 +0.80
+Qwen3-VL-4B 89.80±0.10 91.03±0.12 +1.23
+Qwen3-VL-8B 58.53±0.15 71.23±0.15 +12.70
+Scaling sensitivity.We also examine how sensitive the intervention is to the scaling multiplier by applying
+it to InternVL3.5-8B with multipliers of 0.25, 0.50, 0.75. Table 8 shows that stronger attenuation begins to
+hurt performance, while the milder multiplier of 0.75 performs best among the tested values.
+Table 8:Scaling sensitivity on AMBER-1000 with InternVL3.5-8B.
+MLP scale Seed 1 (%) Seed 2 (%) Seed 3 (%) Mean±s.d. (%)
+1.00 (Baseline) 89.3 88.1 87.7 88.37±0.83
+0.75 89.7 89.3 89.3 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +261,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>SnapAct: Efficient Visual-Action Memory for Long-Horizon Vision-Language-Action Models</h1>
           <p class="hero-copy">Lufang Chiang, Yu-Cheng Lin, Kang-Shuo Li, Chi-Pin Huang, Fu-En Yang, Yu-Chiang Frank Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,417 @@
             <p>Long-horizon memory-dependent manipulation requires Vision-Language-Action (VLA) models to remember past observations and executed actions. While existing methods attach a memory module to maintain visual history, adding more frames to their memory state increases computation and storage overhead without necessarily...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a clearly motivated, technically coherent contribution to robot policy memory efficiency. The empirical experiments on standard benchmarks are thoroughly executed with appropriate controls, ablations, confidence intervals, and compute profiling.</p>
+      <p>The authors transparently note that the evaluations are conducted entirely in simulation with demonstrations provided via teacher forcing, and acknowledge that adding history memory is unhelpful for purely Markovian tasks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:08:03.472278+00:00.</p>
+        <p>Coverage: 71158 of 71158 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-horizon memory-dependent manipulation requires
+Vision-Language-Action (VLA) models to remember past
+observations and executed actions. While existing methods
+attach a memory module to maintain visual history, adding
+more frames to their memory state increases computation
+and storage overhead without necessarily improving per-
+formance, and visual history alone does not record what the
+robot has done. In this paper, we propose SnapAct, an ef-
+ficient VLA memory framework that achieves a lightweight
+and informative memory via visual-action tokens. SnapAct
+takes a snapshot as a visual anchor at each policy call,
+and trains a self-supervised action module to summarize
+the actions executed between these anchors into a token
+through reconstruction. These visual-action tokens enable
+memory-enhanced policy learning, turning the VLA into a
+history-aware policy conditioned on what it saw and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>individually retrieved.
+As a result, keeping a VLA memory lightweight while re-
+taining what the robot has seen and done in a retrievable
+form remains a crucial challenge.
+In this paper, we proposeSnapAct, an efficient visual-
+action memory framework for long-horizon manipulation.
+As depicted in Fig. 1, unlike prior memories that store ev-
+ery past frame or compress the history into latent states,
+SnapAct keeps, for each action chunk, a snapshot of the
+current observation as a visual anchor and an action token
+summarizing the executed actions. The visual anchor reuses
+the observation features already encoded at each policy call,
+so no frame between two calls needs to be encoded. How-
+ever, visual anchors alone do not record what the robot did
+between two snapshots. We introduce a self-supervised ac-
+tion module to summarize the executed actions within each
+chunk into a single token that </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>can be decoded back through
+action reconstruction, which makes the memoryinforma-
+tiveabout what the robot has done. The action expert of
+a pretrained VLA then reads this memory through memory
+attention. SnapAct remainslightweight, since each chunk
+adds only one action token beyond the reused anchor, the
+VLM stays frozen, and no additional VLM is introduced.
+The paired visual-action tokens thus let the policy look back
+at what it saw and did at a specific past moment.
+Our main contributions are as follows:
+• We proposeSnapAct, a lightweight visual-action mem-
+ory framework that turns the interaction history of a pre-
+trained VLA into token-based memory, keeping its VLM
+frozen without adding any other large model.
+• We introduce visual anchors that reuse the frame encoded
+at each policy call, which keep the storage and computa-
+tion of the memory near the base policy.
+• We introduce a </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pairs of visual
+anchors and action summary tokens, where each memory
+entry combines the visual anchor tokens of the frame at a
+policy call with an action summary token of the chunk ex-
+ecuted (Sec. 3.2), and this memory subsequently guidesπ ϕ
+through visual-action cross-attention (Sec. 3.3). By storing
+such pairs rather than every past frame, SnapAct keeps the
+memory lightweight and informative.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Keeping every past frame makes the memory grow with the
+episode [7], since each frame has to be encoded and stored.
+To enable a lightweight memory with an explicit design for
+long-horizon memory-dependent tasks, we instead aim to
+keep the observation encoded at each policy call.
+Fixed-Sampling Rate Visual Anchors.For thei-th
+policy call, the current frameo iH has been encoded by the
+frozen VLM. We take its visual tokensEnc θ(oiH )as the
+visual anchorO iH without encoding the frames between
+oiH ando (i+1)H, avoiding additional visual encoding
+costs. As a result, the storage and the per-step computation
+of the memory stay close to those of the base policy (Fig. 1).
+Self-Supervised Action Summary Token.While the
+visual anchors keep the memory lightweight, simply
+storing them is not informative about what the robot did
+between two policy calls. For example, when the robot
+places an object </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and moves back within a chunk, the visual
+anchors do not capture this interaction history. To address
+this, we summarize the executed action chunk to represent
+the information between two adjacent visual anchors. The
+actionsa iH:(i+1)H that the policy executed are a complete
+record of what happened between two visual anchors. We
+3
+therefore use an action encoderE ψ to summarize theH
+executed actions within each chunk into a single action
+summary tokenA iH =E ψ(aiH:(i+1)H ).
+We train the summary token through self-reconstruction
+using an attention-based autoencoder with a learnable
+query, to preserve information from the executed action
+chunk. The decoderD ψ withHlearned queries rebuilds
+the chunk from the token,˜aiH:(i+1)H =D ψ(AiH ), and we
+minimize the reconstruction loss
+Lrec =∥˜aiH:(i+1)H −a iH:(i+1)H ∥22.(1)
+Unlike CAMP [41], which compresses the whole history
+into a recurrent </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With the visual-action token memory, our goal is to let the
+action expertπ ϕ recall what the robot has seen and done
+when generating actions. Specifically, the action expert
+generates each action chunka iH:(i+1)H conditioned on the
+memoryM iH (Eq. 2), the language instructionland the
+current observationo iH,
+aiH:(i+1)H ∼π ϕ(· | Fθ(oiH , l),MiH ).
+We extend the memory-as-modulator (Modul) design of
+RoboMME [7] for the action expert to read both visual an-
+chors and action summary tokens inM iH through cross-
+attention. As depicted in Fig. 2, we use action features as
+queries, and visual anchors and action summaries as keys
+and values. At each layerℓ, the action featuresh ℓi are pro-
+jected into queriesQ ℓi =h ℓi W ℓQ, whereW ℓQ is the query
+projection matrix. For the memory entries inM iH, each
+pair(O jH , AjH )shares the time embedding of timestepjH
+and uses separate key and value </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>projections:
+K O,ℓjH =O jH W O,ℓK , V O,ℓjH =O jH W O,ℓV ,
+K A,ℓjH =A jH W A,ℓK , V A,ℓjH =A jH W A,ℓV ,
+whereW O,ℓK , WO,ℓV andW A,ℓK , WA,ℓV are the key and value
+projection matrices of the visual anchors and the action
+summary tokens, respectively, and the resulting keys and
+values are then concatenated withK O,ℓiH andV O,ℓiH of the
+current visual anchorO iH to formK ℓi andV ℓi . For this
+memory sequence, we apply rotary position embeddings
+(RoPE) [33] to encode its positional order, and then use
+cross-attention [39] to aggregate the memory values as:
+cℓi = Softmax(Qℓi (K ℓi )⊤/pdk)V ℓi ,
+whered k is the key dimension. We modulate the root mean
+square normalization(RMSNorm)[48] hidden states using
+the memory-conditioned scale and shift parameters as:
+(γℓi , βℓi ) =gℓ(cℓi ),
+˜hℓi = (1 +γℓi )⊙RMSNorm(h ℓi ) +βℓi .(3)
+Here,g ℓ is a learned linear projection and⊙denotes
+element-wise </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>multiplication. The modulated features ˜hℓi are
+then passed to the feed-forward block.
+To train the policy to use this memory, we jointly opti-
+mize the memory attention modules (Eq. 3) and the action
+expertπ ϕ, while keeping the pretrained VLMF θ frozen
+and introducing no additional large model. Given the tar-
+get action chunkx t =a t:t+H at timestept, we use the
+flow-matching objective [19] as the imitation loss:
+Lflow =E t,τ,ϵ[∥vϕ(xτt , τ;Fθ(ot, l),Mt)−(x t −ϵ)∥ 22],
+wheretis a uniformly sampled timestep,M t holds the pairs
+of the chunks beforet, andx τt = (1−τ)ϵ+τ xt is the noisy
+action chunk withϵ∼ N(0, I)andτ∼Beta(1,1.5)[30].</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training Strategy.To make the memory VLA lightweight,
+we train SnapAct from a pretrained VLA and keep its VLM
+frozen. Following teacher forcing [43], the memory of
+each training sample is built from the ground-truth obser-
+vations and actions of the demonstration before the current
+timestep. The training objective combines the imitation loss
+Lflow and the action reconstruction lossL rec:
+L(ϕ, ψ) =Lflow(ϕ) +Lrec(ψ),
+where the action expert reads each action summary token
+assg[A jH ]inL flow, andsg[·]denotes the stop-gradient
+operator [38], so that this learning requires only a single
+stage, without separate two-stage training to pretrain
+the action encoder. Since past actions help predict fu-
+ture actions [36] but the policy may take a shortcut by
+copying them [42], we apply action dropout during training.
+Inference.To further accelerate our visual-action memory,
+we implement a memory KV </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cache during each action
+generation, so that the keys and values of the tokens in
+Mt can be computed only once per policy call and reused
+across the denoising steps. After execution,E ψ summarizes
+the chunk intoA iH, and we append(O iH , AiH )to the
+memory. Inference only usesF θ,π ϕ, andE ψ, and the
+decoderD ψ is discarded after training.
+4
+Table 1.Quantitative comparison of memory modules on LIBERO-Mem [6].We report the success rate (%) of each task.
+Method Single Repeat Rearrange Occluded
+Bowl Bottle Bowl×3 Bottle×3 Bowl×5 Bowl×7 Swap Rotate Filled basket Empty basket
+Avg.
+SmolVLA [30] 28.3 23.3 6.7 10.0 8.3 5.0 0.0 0.0 78.3 66.7 22.7
++ CAMP [41] 38.3 13.3 50.0 15.0 15.0 5.0 1.7 0.0 86.7 73.3 29.8
++ HAMLET [14] 68.3 28.3 40.0 18.3 18.3 28.3 1.7 0.0 71.7 76.7 35.2
++ FrameSamp [7] 51.7 13.3 75.0 13.3 23.3 33.3 0.0 1.7 86.7 86.7 38.5
++SnapAct (Ours)65.0 30.0 66.7 28.3 38.3 41.7 1.7 0.0 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>93.3 75.0 44.0
+Table 2.Quantitative comparison of memory modules on RoboMME [7].We report the success rate (%) for all sixteen tasks (T1–T16).
+Method Counting Permanence Reference Imitation
+T1 T2 T3 T4 T5 T6 T7 T8 T9 T10 T11 T12 T13 T14 T15 T16
+Avg.
+SmolVLA [30] 4.0 6.0 4.0 2.0 2.0 14.0 14.0 2.0 4.0 0.0 14.0 18.0 2.0 0.0 2.0 0.0 5.5
++ CAMP [41] 4.0 2.0 0.0 6.0 4.0 10.0 8.0 12.0 10.0 2.0 6.0 16.0 10.0 0.0 4.0 6.0 6.3
++ HAMLET [14] 4.0 14.0 2.0 10.0 8.0 8.0 8.0 2.0 6.0 0.0 16.0 12.0 24.0 0.0 4.0 6.0 7.8
++ FrameSamp [7] 0.0 16.0 2.0 18.0 12.0 10.0 10.0 4.0 12.0 18.0 26.0 16.0 18.0 10.0 16.0 20.0 13.0
++SnapAct (Ours)4.0 4.0 0.0 20.0 14.0 16.0 10.0 2.0 8.0 14.0 44.0 22.0 32.0 38.0 8.0 64.0 18.8</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation Benchmarks and Baselines.We eval-
+uate SnapAct on two representative benchmarks for
+long-horizon memory-dependent manipulation. We use
+LIBERO-Mem [6] to analyze the object state tracking abil-
+ity. LIBERO-Mem is built on LIBERO [20] and its tasks
+can be grouped into four categories: picking and placing
+an object once (Single) or multiple times (Repeat), rear-
+ranging bowls using an empty plate (Rearrange), and track-
+ing an object hidden in a basket (Occluded). To further
+evaluate general embodied memory, we test our method
+on RoboMME [7], which assesses temporal, spatial, ob-
+ject, and procedural memory through the Counting, Perma-
+nence, Reference and Imitation tasks, respectively. Notably,
+the Imitation tasks will show a demonstration first, then test
+how the memory can retain its information to follow it from
+history. Both benchmarks use the success rate as the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>metric.
+For baselines, we train the base policy SmolVLA [30]
+without memory and three representative memory modules
+to compare their performance and efficiency. CAMP [41],
+HAMLET [14], and FrameSamp [7] keep the history as a
+recurrent state, tokens summarizing past observations, and
+frames sampled from the history, respectively. All methods
+are fine-tuned from the same pretrained checkpoint with a
+frozen VLM and a trainable action expert for lightweight
+training. The training data are the demonstrations of each
+benchmark, and the baselines follow their official imple-
+mentations when available and are otherwise reproduced
+from their papers for fair comparison.
+Implementation Details.We use SmolVLA [30] with
+450M parameters as the pretrained VLA and use its pre-
+trained action chunk sizeH= 50for all methods on both
+benchmarks. For training, we follow the official SmolVLA
+setting to </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10 20 50 100 200
+Average Inference Compute ↓
+(GFLOPs / step)
+15
+20
+25
+30
+35
+40
+45
+50
+Success Rate (%)
+Base
+SnapAct (Ours)
+FrameSamp
+HAMLET
+CAMP
+1 10² 10⁴
+Memory Storage ↓
+(KB / Episode)
+Base
+SnapAct (Ours)
+FrameSamp
+HAMLET
+CAMP
+1 2 3 4 5 6
+Average Latency ↓
+(ms / step)
+Base
+SnapAct (Ours)
+FrameSamp
+HAMLET
+CAMP
+Figure 3.Efficiency of memory modules on LIBERO-Mem.Bubble size indicates memory parameters. SnapAct attains the highest
+success rate with near-base computation and is cheaper than the strongest baseline FrameSamp, with 12.8×less computation and 49×less
+storage. Like SnapAct, HAMLET adds little cost to the base policy, but it remembers only past observations, with an 8.8% lower success
+rate. CAMP keeps only a recurrent state but encodes every frame between policy calls, taking 12.7×more computation than SnapAct.
+4 8 16 32 64
+Number of Frames
+20
+25
+30
+35
+40
+45
+50Success Rate </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>increasing
+its computation. By reusing the features encoded at each
+policy call, the visual anchors keep the computation of
+SnapAct close to that of the Base model (17.9 vs. 16.8
+GFLOPs per step), adding only 1.1 ms of latency per step.
+Effect of More Frames.Since FrameSamp keeps all
+past frames, Fig. 4 varies the number of frames it samples
+from 4 to 64 to test whether more frames close its gap to
+SnapAct. On LIBERO-Mem, more frames do not raise
+the success rate of FrameSamp beyond 38.5%, while on
+RoboMME it ranges from 10.0% to 13.0%. In contrast,
+SnapAct stays above FrameSamp at every frame count,
+with 44.0% on LIBERO-Mem and 18.8% on RoboMME.
+This holds even when FrameSamp samples more frames
+than SnapAct keeps as anchors (up to 13 on LIBERO-Mem
+and 49 on RoboMME). With the visual anchors alone
+and nearly the same cost, SnapAct without Action Token
+reaches 38.5% and 9.1%, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In Tab. 3, we ablate each memory component of SnapAct to
+evaluate the individual contributions of visual anchors and
+action tokens. Starting from the full SnapAct, removing
+the action tokens lowers the success rate on both bench-
+marks (38.5% and 9.1%), as the memory no longer records
+the interaction history between two visual anchors. Without
+the visual anchors, performance also decreases (27.7% and
+12.3%), as the memory fails to preserve fine-grained spa-
+tial details for accurate action localization. Further remov-
+ing visual anchors and action tokens causes performance
+drops (22.7% and 5.5%), indicating that the visual and ac-
+tion history contribute to memory-dependent manipulation.
+These results validate each component of SnapAct, which
+Table 3.Ablation study of SnapAct on LIBERO-Mem and
+RoboMME.Ablation of our proposed visual anchors and action
+chunk summaries by removing one </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>component at a time.
+LIBERO-MemSingle Repeat Rearrange Occluded Avg.
+Base 25.8 7.5 0.0 72.5 22.7
+w/o Visual Anchor 10.8 25.4 0.0 76.7 27.7
+w/o Action Token 35.0 38.30.880.0 38.5
+SnapAct (Ours) 47.5 43.8 0.8 84.2 44.0
+RoboMMECounting Permanence Reference Imitation Avg.
+Base 4.0 8.0 9.0 1.0 5.5
+w/o Visual Anchor 4.5 4.0 19.0 21.5 12.3
+w/o Action Token9.56.5 12.0 8.5 9.1
+SnapAct (Ours) 7.0 10.5 22.0 35.5 18.8
+achieves strong performance while maintaining efficiency
+with a lightweight memory. We provide additional ablation
+studies in the supplementary material.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SnapAct is designed for memory-dependent tasks, and we
+do not expect its memory to help when the current obser-
+vation alone is sufficient, since adding history can lower
+imitation performance [36, 42]. In addition, our experi-
+ments are conducted in simulation, and the training mem-
+ory is constructed from demonstrations via teacher forc-
+ing rather than from the policy&#x27;s own rollouts. However,
+these settings apply equally to all compared methods, which
+share the same pretrained checkpoint, frozen VLM, training
+data, and fine-tuning recipe. In future work, we plan to ex-
+plore rollout-based memory training and validate SnapAct
+on real-world robotic manipulation tasks.</blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LIBERO-Mem Evaluation.Tab. 4 lists the tasks, in-
+structions, and step budgets for LIBERO-Mem. Following
+the official protocol, we report each result over three ran-
+dom seeds and require an episode to maintain the goal state
+until the end of its step budget (e.g., the policy must stop
+rather than picking up the bowl again).
+12
+Table 6.Efficiency comparison of memory modules on
+LIBERO-Mem.SnapAct achieves the highest success rate
+(44.0%) at 12.8×lower compute and 49×less storage than Frame-
+Samp. HAMLET is cheaper but stores only VLM summaries (8.8%
+lower), while CAMP encodes every frame (12.7×compute).
+Method Compute Storage Latency Throughput SR
+(GFLOPs/step)↓(KB)↓(ms/step)↓(actions/s)↑ (%)↑
+SmolVLA [30] 16.8 0 1.67 4,723 22.7
++ CAMP [41] 227.8 1 4.61 530 29.8
++ HAMLET [14] 16.9 100 1.74 4,545 35.2
++ FrameSamp [7] 228.7 20,000 5.46 531 38.5
++SnapAct (Ours)17.9 410 2.76 3,604 44.0
+Table </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>7.Decoding accuracy of action memory on LIBERO-
+Mem.We measure chunk recovery on test demonstrations and each
+policy&#x27;s own rollouts. CAMP folds history into one recurrent state
+and exhibits large deviations, whereas SnapAct&#x27;s per-chunk tokens
+preserve fine-grained motion in both settings.
+Trajectory Method Gripper Command Median Deviation (mm)
+Acc. (%)↑R 2 ↑Max↓End↓
+CAMP 81.8 0.44 118.9 99.5Demonstration
+SnapAct (Ours) 99.6 0.99 5.0 3.8
+CAMP 74.9 0.27 110.2 90.6Rollout
+SnapAct (Ours) 98.7 0.95 7.1 5.5
+0 5 10 15 20
+CAMP
+HAMLET
+FrameSamp
+LIBERO-Mem
++14.2
++8.8
++5.5
+0 5 10 15 20
+RoboMME
++12.5
++11.0
++5.8
+Improvement in Success Rate (%)
+Figure 8.Improvement over memory baselines.Success rate im-
+provement of SnapAct over each memory baseline on the same test
+episodes (dots) with 95% confidence intervals (bars); the dashed
+line marks zero improvement. All intervals remain strictly above
+zero </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on both LIBERO-Mem and RoboMME.
+0 10 20 30 40
+Imitation Success Rate (%)
+SnapAct
+Shuffle
+Mask 50%
+Mask 100%
+35.5
+15.7
+9.7
+5.8
+Figure 9.Action token intervention on RoboMME.Demon-
+strated action tokens are shuffled (Shuffle) or masked (Mask 50%,
+Mask 100%) at test time with visual anchors intact. Perturbing them
+sharply drops Imitation success, confirming that SnapAct relies on
+both their content and temporal order in its visual-action memory.
+RoboMME Evaluation.Tab. 5 specifies tasks T1–T16
+for RoboMME and marks the nine video-demonstration
+tasks. We evaluate the final checkpoint on 50 official test
+episodes for each task. For video-demonstration tasks, the
+memory first ingests the pre-execution demonstration ac-
+cording to each method&#x27;s modality, and the policy is then
+evaluated under this context. All methods follow the same
+lightweight frozen-VLM setup described in Sec. </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Performance Confidence Intervals.Fig. 8 shows the
+performance improvements of SnapAct over all memory
+baselines on LIBERO-Mem and RoboMME, along with
+their 95% confidence intervals. Under the same backbone
+and training recipe, SnapAct outperforms all baselines with
+all confidence intervals lying entirely above zero, suggest-
+ing that SnapAct is likely to achieve better performance. In
+particular, compared to FrameSamp, SnapAct improves the
+success rate from 38.5% to 44.0% on LIBERO-Mem and
+from 13.0% to 18.8% on RoboMME.
+13</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CAMP.
+Action Token Intervention.In Fig. 9, we perform test-
+time interventions on RoboMME Imitation tasks while
+keeping all demonstration visual anchors unchanged. We
+perform interventions by shuffling the demonstrated action
+tokens (Shuffle) or masking a random half (Mask 50%) or
+all of them (Mask 100%), with success rates averaged over
+three random seeds.Mask 100%sharply reduces Imitation
+success from 35.5% to 5.8%, whileMask 50%andShuf-
+flereduce it to 9.7% and 15.7%, respectively. These results
+show that SnapAct relies on both the content and tempo-
+ral order of its action tokens, as disrupting either severely
+degrades long-horizon imitation performance.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +501,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +517,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface, openalex</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:21</li><li>Last seen by Paper Scout: 2026-12-05 22:56:59</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface, openalex</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:21</li><li>Last seen by Paper Scout: 2026-12-06 12:58:59</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2612.03522</li><li>arXiv: 2612.03522</li><li>OpenAlex: W7242435936</li><li>arXiv IDs: 2612.03522</li><li>OpenAlex IDs: W7242435936</li><li>Hugging Face Daily Papers IDs: 2612.03522</li></ul>
           </section>
           <section class="detail-panel">

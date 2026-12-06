@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>MobileLLM-R2: Advancing On-Device Language Models from Reasoning to Agents</h1>
           <p class="hero-copy">Changsheng Zhao, Ernie Chang, Zechun Liu, Dylan R. Ashley, Matteo Paltenghi, Vikas Chandra, Yangyang Shi, Raghuraman Krishnamoorthi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,281 @@
             <p>Recent advances in agentic models are expanding the role of language models from reasoning and responding to interacting with applications and acting on behalf of users. Bringing this transition to on-device intelligence requires developing reliable agentic capabilities within stringent memory and computational budg...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper provides an exceptionally thorough and reproducible end-to-end empirical study on training small agentic language models from scratch under constrained token budgets. Clear ablation studies isolate the contributions of each pipeline component, data decontamination is rigorously addressed, and performance gains are corroborated on established external benchmarks.</p>
+      <p>The authors transparently note that on-device measurements were evaluated on a laptop using llama.cpp and may not fully reflect thermal throttling and hardware limits of actual phones [E291171e0adeef746-B0103]. They also observe performance trade-offs during mid-training phase 2 on generic commonsense and language perplexity [E291171e0adeef746-B0105].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:21:57.799526+00:00.</p>
+        <p>Coverage: 90550 of 90550 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distillation, motivating chat protocol adaptation and teacher rewriting
+from both initial prompts and student-induced intermediate states. Together, these findings establish
+an end-to-end training recipe for compact agentic models. Trained from scratch with only 1.2T
+pre-training tokens, our 2.5B model achieves the best performance on AIME&#x27;24, LiveCodeBench, SWE-
+Bench Verified, Terminal-Bench, and Aider Polyglot among evaluated models up to 7.3B parameters,
+with a substantial 15.3-percentage-point lead on SWE-Bench Verified. Our training pipeline is built
+predominantly on publicly available data sources, as documented in this paper. We have also released
+our model checkpoints to facilitate reproducibility and further research.
+Correspondence:Zechun Liu atzechunliu@meta.com
+Author emails:{cszhao, erniecyc, zechunliu}@meta.com
+Project </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AIME&#x27;24
+MobileLLM-R2-2.5BMobileLLM-R1.5-950MQwen3.5-2B(2.3B)
+SmolLM3-3B
+Nemotron-3-Nano-4B
+Gemma-4-E2B
+OLMo-3-7B
+0
+1
+2
+3
+4
+5
+6
+7
+8
+Accuracy (%)
+6.50
+2.70
+3.70
+2.50
+5.00
+3.70
+2.10
+(d) Aider Polyglot
+MobileLLM-R2-2.5BMobileLLM-R1.5-950MQwen3.5-2B(2.3B)
+SmolLM3-3B
+Nemotron-3-Nano-4B
+Gemma-4-E2B
+OLMo-3-7B
+0
+10
+20
+30
+40
+50
+60
+70
+Accuracy (%)
+69.50
+11.60
+36.00
+54.30
+72.00
+67.10
+47.60
+(e) HumanEval
+MobileLLM-R2-2.5BMobileLLM-R1.5-950MQwen3.5-2B(2.3B)
+SmolLM3-3B
+Nemotron-3-Nano-4B
+Gemma-4-E2B
+OLMo-3-7B
+0
+20
+40
+60
+80
+Accuracy (%)
+91.90
+83.70
+76.20
+88.0087.2090.10 93.30
+(f) GSM8K
+Figure 1Performance comparison across reasoning, coding, and agentic benchmarks. With only 2.5B parameters
+and 1.2T pre-training tokens, MobileLLM-R2 outperforms OLMo-3-7B-Instruct (7.3B parameters, 5.9T pre-training
+tokens) on five of the six benchmarks shown, spanning mathematical reasoning, coding, and agentic tasks. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MobileLLM-R2
+Post-training
+GeneralSFT(2.4Msamples)
+Agentic Reasoning SFT (8.8Msamples)
+On-policyDistillation(812ksamples)
+Figure 2Overall training pipeline ofMobileLLM-R2.
+pre-training signals predict downstream learnability. We identify sampling lift,∆k = pass @k−pass @1(Brown
+et al., 2024; Chen et al., 2021), as a complementary signal to zero-shot accuracy that captures solvable capability
+beyond single-sample performance. We further find that pre-trained capabilities differ substantially in their
+predictive power for downstream agentic performance, motivating a readiness predictor that guides checkpoint
+selection and identifies diminishing returns during pre-training.
+Building on this foundation, we jointly train on long-horizon reasoning and multi-turn agentic trajectories
+during SFT, enabling a compact model to accommodate distinct reasoning patterns. We further find that
+effective </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>subsampled and others are repeated.
+The resulting data mixture, including the selected sources and their corresponding sampling weights, is
+3
+Data pool
+∼15T tokens
++ synthetic bridge data
+Automatic data mixing
+influence-based selection
+Mixture selection
+500M proxies, 50B tokens
+maximize ¯x, keep ∆16
+refine pool and filters; add bridge data
+Full-scale pre-training
+1.2T tokens on w⋆
+checkpoints t
+Readiness monitoring
+ˆBt = R(xt, ∆16,t)
+stop when ˆBt plateaus
+Readiness predictorR
+ridge, fit once on
+post-trained checkpoints
+w⋆
+fixed R
+Stage 1 Mixture selection
+Stage 2 Full-scale run with readiness monitoring
+Figure 3Data curation pipeline.Stage 1 (mixture selection):automatic data mixing derives candidate mixtures over the
+data pool, which includes synthetic bridge data, by influence-based sample selection in simulated runs; candidates are
+ranked by zero-shot scores averaged within and then </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contamination would bias both
+the mixture and the predictor. We decontaminate all pre-training, mid-training, and synthetic data against
+the 20 benchmarks of Table 1 and all evaluation sets, removing any document that shares a 13-gram with
+a benchmark item; this removes 2.3M documents (0.4% of pool tokens). The target set used for automatic
+mixing shares no items with any evaluation set.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by combining their content in a natural intermediate
+form. We use three bridge types: natural-language explanations of code, mathematical problems presented as
+factual or scientific text, and reasoning over encyclopedic content. We generate 92.4M bridge documents (108B
+unique tokens) with Llama-3 8B (Grattafiori et al., 2024) from seed documents drawn from mathematical
+(FineMath, OpenWebMath, MegaMath, Algebraic Stack), question-answering (StackExchange), encyclopedic
+(Wikipedia), and educational (SmolLM corpus) sources, using one fixed prompt template per bridge type.
+We sample at temperature 0.8 and filter outputs by length (200 to 4,000 tokens),n-gram repetition, and a
+model-judged fidelity check against the seed document. The generated documents are then deduplicated and
+5
+Table 2Pre-training datasets and mixture ratios. Dataset names link to their public sources.
+Dataset Subset </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Single-sample accuracy measures how reliably a model produces a correct solution. It does not capture
+whether correct solutions remain reachable under repeated sampling. To separate the two, we track the
+sampling liftat checkpointt:
+∆k,t = pass @k t −pass @1 t,(1)
+which is the additional success obtained fromk samples rather than one (Chen et al., 2021). We usek=16
+throughout. As shown in Figure 4, early checkpoints improve rapidly on bothpass @1and pass @16. Sampling
+lift is not a direct measure of behavioral diversity. It measures how much solvable capability lies outside the
+model&#x27;s most likely output, which is the capability post-training can draw on.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>post-training recipe to each, and measure BFCL, a direct measure of downstream tool-use
+capability. The resulting pairs form a calibration setK = {(xt, ∆16,t, Bt)}, where Bt is the post-trained BFCL
+score, and we fit thereadiness predictoronce:
+bBt =R(x t,∆ 16,t),(3)
+where R is a ridge regression. We fit it only on checkpoints before 500k steps and evaluate it on later
+checkpoints whose post-training scores are never used in fitting. Figure 5 shows that, on the held-out
+checkpoints of the baseline mixture, the prediction tracks measured post-training performance. Unlike the
+category average of Eq. 2,R learns its own weight for each benchmark, so it can register when the capabilities
+that matter for post-training stop improving even if the average keeps rising. Once fit,R costs one zero-shot
+evaluation pass pluspass @16sampling per checkpoint, with no post-training. We apply it to the </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+SWE-Bench Verified at the expense of substantial degradation in mathematical and coding benchmarks. In
+contrast, joint training achieves 91.2% on MATH500, 37.1% on AIME&#x27;25, and 29.3% on LCB, maintaining
+performance comparable to that of the model trained exclusively on long-horizon mathematical and coding
+reasoning data (90.8%, 38.3%, and 31.4%, respectively), while further improving SWE-Bench Verified accuracy
+to 27.0%. These results demonstrate that long-horizon reasoning and agentic supervision can be effectively
+integrated, substantially broadening the model&#x27;s capabilities with minimal interference between the two
+objectives.
+9
+Table 4Performance comparison under different training data mixtures.
+Training data MATH500 AIME&#x27;25 LCB SWE-Bench Verified
+Long-horizon reasoning data only 90.8% 38.3% 31.4% 0.0%
+Agentic multi-turn data only 30.0% 2.6% 12.0% 25.4%
+Joint reasoning + agentic </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Naive on-policy knowledge distillation (OPD) trains the student on sequences it generates itself, with the
+teacher&#x27;s next-token distribution as the target at every position. For each promptx we sample one rollouty
+from the studentπθ and minimize the forward KL divergence from the teacherπT to the student at each
+position:
+LOPD =E x, y∼πθ(·|x)
+|y|X
+t=1
+KL
 
-        <ul></ul>
+πT (· |x, y&lt;t)
+
+
+ πθ(· |x, y&lt;t).(4)
+Because OPD supervises student-generated trajectories, its effectiveness depends not only on the distillation
+objective but also on the compatibility of these trajectories with the teacher. We examine this compatibility
+along two dimensions: the structural alignment of chat templates and the distributional alignment of model
+behaviors.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>teacher-written solutions on
+subsequent OPD. Results report mean accuracy across AIME&#x27;24 and AIME&#x27;25 before and after distillation.
+SFT Stage 2 data format After SFT After OPD
+Original chat template 43.4 17.1
+Muse-Glimmer template49.036.8
++ 25% teacher-written solutions 43.954.9
+Table 7Post-training datasets and training configurations. Objective specifies the training loss used at each stage: cross-
+entropy (CE) for SFT and per-token Kullback–Leibler (KL) divergence for OPD. Rows indicate the number of examples
+before dataset-level upsampling, while stage totals reflect the effective mixture size after applying repeat factors. For
+OPD, they represent retained on-policy trajectories generated from prompts sampled from the corresponding source
+dataset. Repeat factors specify dataset-level upsampling before mixture construction, while epochs indicate training
+passes over the resulting </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in
+percent (%). Among models with fewer than 3.5B total parameters, bold denotes results within 1.0 percentage point
+of the best result in this size group. Underlining denotes the best result across all models.
+MobileLLM-R1.5- Qwen3.5- SmolLM3- Nemotron-3- Gemma-4- Olmo-3-MobileLLM-R2-
+950M 2B 3B Nano-4B E2B 7B 2.5B
+Category Benchmark 0.95B 2.27B 3.08B 3.97B 2.00B / 5.12B 7.30B 2.50B
+Math AIME24 (avg@16) 39.8 13.3 46.7 58.5 48.1 54.859.4
+AIME25 (avg@16) 31.0 16.5 37.7 56.5 36.0 42.349.0
+MATH500 86.6 67.891.891.4 77.4 92.0 91.0
+GSM8K 83.7 76.2 88.0 87.2 90.1 93.3 91.9
+Knowledge MMLU 37.465.9 63.2 65.8 58.1 63.4 56.5
+GPQA 29.351.541.4 61.1 44.4 41.9 45.2
+Coding HumanEval 11.6 36.0 54.3 72.0 67.1 47.669.5
+MBPP 5.6 23.250.0 45.8 47.4 39.249.6
+LiveCodeBench 29.1 12.6 28.8 45.3 44.8 21.847.3
+Agentic BFCL V4 10.2 48.9 25.7 53.8 41.9 31.850.6
+SWE-Bench Verified 0.0 15.6 0.0 7.3 1.1 0.630.9
+OOD </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The complete set of training hyperparameters is detailed in Table 11, with stage-specific configurations as
+follows:
+Pre-training.The model is optimized with Muon at a peak learning rate of1.2 × 10−3 and a weight decay
+coefficient of0 .1; its AdamW component usesβ1 = 0 .9, β2 = 0 .95, and ϵ = 10 −12. We employ a cosine
+learning-rate schedule with7,500warmup steps. Training further incorporatesonlineknowledge distillation
+from Muse-Glimmer-30B (Meta AI, 2026), using pure forward KL divergence with no hard-label loss.
+Mid-training.Starting from the pre-trained checkpoint, we perform two consecutive 50,000-step knowledge-
+distillation phases. We distill from Muse-Glimmer-30B using pure forward KL divergence, with no hard-label
+loss. The student adopts the teacher&#x27;s tokenizer, so the distillation loss covers the full 202,048-entry vocabulary,
+14</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark w/o Bridge w/ Bridge∆ abs ∆rel
+MMLU 36.88 38.47 +1.59 +4.31%
+MMLU-Redux 38.97 40.30 +1.33 +3.41%
+MMLU-Pro 15.92 16.53 +0.61 +3.83%
+ARC-Challenge 43.90 45.15 +1.25 +2.85%
+ARC-Easy 67.69 70.66 +2.97 +4.39%
+HellaSwag 63.97 66.30 +2.33 +3.64%
+PIQA 74.28 76.22 +1.94 +2.61%
+SIQA 46.02 47.39 +1.37 +2.98%
+WinoGrande 62.96 64.48 +1.52 +2.41%
+BoolQ 61.75 63.15 +1.40 +2.27%
+GSM8K 45.94 47.99 +2.05 +4.46%
+MATH 15.70 16.40 +0.70 +4.46%
+BBH 24.26 25.07 +0.81 +3.34%
+BBEH 3.34 3.43 +0.09 +2.69%
+GPQA 13.02 13.48 +0.46 +3.53%
+SuperGPQA 10.06 10.45 +0.39 +3.88%
+HumanEval+ 26.73 27.44 +0.71 +2.66%
+MBPP 42.96 44.44 +1.48 +3.45%
+CRUXEval 23.12 24.25 +1.13 +4.89%
+Mean37.76 39.03+1.27 +3.48%
+Table 13Memory footprint and inference efficiency measured usingllama.cpp on an Apple M4 Max laptop. All models
+use Q4_K_M weight quantization and an 8-bit KV cache, with a single concurrent request.
+Model Memory </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(32K context) Within 4 GiB budget TTFT (4K / 32K) Decode tokens/s (4K / 32K)
+MobileLLM-R2(2.5B) 3.0 GiB Yes 1.7 s / 32 s 137 / 84
+Qwen3.5-2B 2.0 GiB Yes 1.1 s / 11 s 190 / 159
+Qwen3.5-4B 3.8 GiB Yes 2.7 s / 31 s 101 / 81
+Qwen3.5-9B 6.1 GiB No 5.1 s / 52 s 66 / 56</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate all models under a unified inference and evaluation pipeline spanning mathematical reasoning,
+knowledge, coding, tool use, and agentic tasks. Unless otherwise specified, evaluations use zero-shot prompting
+with the model&#x27;s native chat template and enable thinking for reasoning-oriented benchmarks. All generative
+evaluations use a standardized decoding configuration of temperature0.6, top-p 0.95, and top-k 20, while
+benchmarks with deterministic evaluation use greedy decoding. We report the benchmark-native metric over
+the full evaluation set.
+For mathematical reasoning, we evaluate on AIME&#x27;24 (Jia, 2024), AIME&#x27;25 (MathArena, 2025), MATH500
+(Hendrycks et al., 2021), and GSM8K (Cobbe et al., 2021). AIME is evaluated with 16 sampled generations
+per problem and reported using the corresponding average accuracy across samples, while MATH500 and
+GSM8K use single-sample pass@1. We </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>use up to 30K generated tokens for long-horizon reasoning, subject
+to each model&#x27;s supported context length. For knowledge evaluation, we use 5-shot MMLU (Hendrycks
+et al., 2020) with log-probability scoring and report the macro-average across its four subject groups. GPQA
+Diamond (Rein et al., 2023) is evaluated zero-shot with shuffled answer options and four sampled generations
+per question, and we report accuracy averaged over the four samples.
+For code generation, we evaluate HumanEval (Chen et al., 2021) and MBPP (Austin et al., 2021), using
+pass@1, with 0-shot and 3-shot prompting, respectively. We additionally evaluate LiveCodeBench (v6) (Jain
+et al., 2025) using 16 samples per problem and report the mean pass rate over all graded samples. For agentic
+tool use, we evaluate BFCL v4 (Patil et al., 2025) using its full suite, and report the benchmark&#x27;s overall
+accuracy. SWE-Bench </blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Verified (Jimenez et al., 2024) is evaluated through a standardized terminal-agent
+scaffold with 4 independent attempts per task, and we report task-level mean pass@1.
+25
+We further assess out-of-distribution agentic capabilities on Terminal-Bench 2 (Merrill et al., 2026), Aider
+Polyglot (Aider, 2024), and BFCL-Parity. Each task is evaluated with three independent attempts under the
+same terminal-agent scaffold, and we report the mean success rate over all graded task attempts. BFCL-Parity
+is evaluated as a separate 123-task agentic benchmark with a standardized Terminus-based scaffold and task
+construction distinct from native BFCL V4, and is therefore reported independently rather than as a BFCL
+V4 result.
+Unless otherwise noted, agentic evaluations use a maximum of 4K generated tokens per turn and a 32K input-
+context budget, with automatic context summarization for long trajectories. </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +365,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +381,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: openalex, arxiv, huggingface</li><li>Latest revision / source update: 2026-12-04</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:08</li><li>Last seen by Paper Scout: 2026-12-05 22:57:01</li></ul>
+            <ul><li>Metadata sources: openalex, arxiv, huggingface</li><li>Latest revision / source update: 2026-12-04</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:08</li><li>Last seen by Paper Scout: 2026-12-06 12:59:01</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2611.39870</li><li>arXiv: 2611.39870</li><li>OpenAlex: W7242001248</li><li>OpenAlex IDs: W7242001248</li><li>arXiv IDs: 2611.39870</li><li>Hugging Face Daily Papers IDs: 2611.39870</li></ul>
           </section>
           <section class="detail-panel">

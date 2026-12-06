@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Infini Memory: Maintainable Topic Documents for Long-Term LLM Agent Memory</h1>
           <p class="hero-copy">Suozhao Ji, Baodong Wu, Zehao Wang, Lei Xia, Qingping Li, Ruisong Wang, Wenbo Ding, Zhenhua Zhu, Boxun Li, Guohao Dai, Yu Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,237 @@
             <p>Long-term LLM agents need persistent memory that can track changing facts and provide relevant evidence across sessions. Existing memory systems often store observations as isolated records, summaries, or indexed fragments, which makes evidence aggregation, fact revision, and memory maintenance difficult. We propose...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The work provides a well-defined conceptual and practical framework addressing long-term agent memory challenges without mandatory graph/vector database overhead, backed by clear algorithms, reproducible prompts, and rigorous comparative benchmarking.</p>
+      <p>The authors explicitly discuss key limitations, including structural limits on multi-hop selective forgetting due to document boundaries, increased test-time inference overhead from multi-round tool interactions, and consolidation costs.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:03:56.147762+00:00.</p>
+        <p>Coverage: 47400 of 47400 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-term LLM agents need persistent mem-
+ory that can track changing facts and provide
+relevant evidence across sessions. Existing
+memory systems often store observations as
+isolated records, summaries, or indexed frag-
+ments, which makes evidence aggregation, fact
+revision, and memory maintenance difficult.
+We proposeInfini Memory, a maintainable
+text-based persistent memory architecture that
+treats agent memory as topic-structured doc-
+uments. Each topic document serves as a se-
+mantic unit for collecting related evidence, pre-
+serving metadata, and revising facts over time.
+New observations are first staged in a buffer and
+periodically consolidated into coherent textual
+contexts. At inference time, an agentic retrieval
+procedure lets the LLM read memory through
+iterative tool calls rather than a single retrieval
+step. On MemoryAgentBench, Infini Memory
+achieves 64.7% overall score. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent retrieves from this document library and
+expands local context around matching evidence.
+Retrieval over this library can use lexical indexing
+over plain-text documents rather than a vector or
+graph database backend.
+The main contributions of this work are as fol-
+lows:
+• We introduce a document-based persistent
+memory architecture for long-term LLM
+agents. It organizes memory as topic docu-
+ments and maintains them through buffered
+writing and periodic consolidation, avoiding
+a mandatory dependency on vector or graph
+databases.
+• We present an agentic retrieval strategy in
+which the LLM controls a multi-step search
+process over structured memory tools. The
+strategy supports iterative evidence inspection,
+local context expansion, and answer-oriented
+evidence assembly.
+• We evaluate Infini Memory on MemoryA-
+gentBench, where its agentic retrieval variant
+achieves 64.7% overall, and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory Document Format
+Metadata
+●  doc_id
+●  summary
+●  token 、 create_time 、 update_log
+●  other metadata ...
+Content
+# Header (contains topic, short summary ...)
+- &lt;seq=1,time=2023-02-13_16:51:01,source=AI,...&gt; memory content
+- &lt;...&gt; memory content
+# Header
+- &lt;...&gt; memory content
+- &lt;...&gt; memory content
+...
+Figure 2: Topic document format used by Infini Mem-
+ory.
+a bounded unit that can preserve related entries and
+their metadata under local headings, while keep-
+ing each document focused enough for rewriting,
+splitting, and merging.
+Based on topic documents, Infini Memory or-
+ganizes its memory pipeline around representa-
+tion, writing, consolidation, and retrieval. Each
+topic document stores a summary, a hierarchical
+body, and entry-level metadata to organize related
+evidence within a bounded document scope (Sec-
+tion 3.2). New memories first enter a short-term
+buffer named CURRENT, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The writing and consolidation pipeline (Figure 3;
+full procedure in Algorithm 1) is designed around
+the mismatch between the frequency of memory
+extraction and the scope of memory maintenance.
+Memory extraction may happen after every inter-
+action, but consolidation should not. Updating the
+topic library after each extracted entry would re-
+quire repeated topic routing, contradiction check-
+ing, and document rewriting. Such eager main-
+tenance may also introduce unstable edits before
+enough related evidence is available. Infini Mem-
+ory therefore introduces CURRENT as a buffer for
+recent entries.
+TheCURRENT buffer collects extracted memories
+in append form. Appending to this buffer does not
+require scanning or rewriting existing topic docu-
+ments. More importantly, the buffer preserves the
+short-range coherence of recent interactions. Sev-
+eral adjacent turns often describe the same </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The retrieval module is responsible for turning the
+topic library into evidence for answer generation.
+Infini Memory supports two retrieval variants: a
+hybrid reader (Infini Memory-H) that combines
+LLM-based summary selection with BM25 par-
+tition retrieval (Figure 4), and an agentic reader
+(Infini Memory-A) in which the LLM controls a
+multi-step search process over memory tools (Fig-
+ure 5). In the agentic variant, the model selects
+which tool to call, inspects intermediate results,
+expands local context when needed, and decides
+when the collected evidence is sufficient. It is a
+tool-guided retrieval workflow built on top of topic
+documents.
+Long-term memory questions often require more
+than isolated snippets. They may depend on related
+events, updated facts, or surrounding context. A
+single-shot retrieval can miss these connections.
+With topic documents, a matched entry can be </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method AR TTL LRU SF Overall Score
+SH-QA MH-QA LME Event Avg. MCC Rec. Avg. Summ. DetQA Avg. FC-SH FC-MH Avg.
+Baselines
+RAPTOR 32.0 39.0 38.2 48.2 39.4 56.8 14.0 35.4 25.3 45.6 35.5 16.0 2.0 9.0 29.8
+MemoRAG 35.0 36.0 25.0 54.4 37.6 75.0 15.7 45.4 15.3 53.5 34.4 25.0 8.0 16.5 33.5
+HippoRAG-v2 78.0 70.0 54.7 72.2 68.7 65.2 12.3 38.8 32.1 54.3 43.2 58.0 5.0 31.5 45.5
+Mem0 28.0 36.0 42.0 35.5 35.4 35.2 11.2 23.2 12.4 42.3 27.4 25.0 3.0 14.0 25.0
+MemGPT 49.0 30.0 42.7 45.6 41.8 65.6 14.3 40.0 10.9 40.2 25.6 32.0 3.0 17.5 31.2
+LightMem 57.0 34.0 69.2 39.2 49.9 58.0 12.7 35.4 27.5 41.0 34.2 29.0 6.0 17.5 34.2
+REMem 62.0 42.0 62.3 41.2 51.9 80.0 13.2 46.6 23.4 47.6 35.5 32.0 9.0 20.5 38.6
+Infini Memory variants
+Infini Memory-H 77.0 76.0 76.0 83.0 78.0 81.0 15.8 48.4 57.278.467.8 80.0 22.0 51.0 61.3
+Infini Memory-A 83.0 79.0 79.3 83.6 81.2 84.0 18.0 51.0 59.977.268.6 81.0 35.0 58.0 64.7
+Note.AR </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>= Accurate Retrieval; TTL = Test-Time Learning; LRU = Long-Range Understanding; SF = Selective Forgetting.
+Sub-datasets (scores are accuracy unless otherwise noted): SH-QA / MH-QA = single-/multi-hop document QA; LME =
+LongMemEval (S⋆), a reconstructed multi-session dialogue variant; Event = EventQA, temporal-event reasoning over long
+narratives; MCC = multi-class classification; Rec. = movie recommendation (Recall@5); Summ. = novel summarization
+(Fluency × F1); DetQA = detective reasoning QA; FC-SH / FC-MH = FactConsolidation single-/multi-hop selective forgetting.
+Bold marks the best value in each column.
+Table 1: Full MemoryAgentBench results. All methods usegpt-5-mini as the backbone model with an input chunk
+size of 4096 tokens.
+(SF) for updating outdated information.
+We use gpt-5-mini as the base model. Sys-
+tem outputs are evaluated with an LLM-as-Judge
+protocol using gpt-5, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>where the judge assigns a
+binary correctness judgment based on the question,
+reference answer, and model output.
+Baselines.We compare Infini Memory against
+seven memory baselines. We use the official in-
+tegrations supplied with MemoryAgentBench for
+RAPTOR (Sarthi et al., 2024), MemoRAG (Qian
+et al., 2025), HippoRAG-v2 (Gutiérrez et al., 2025),
+Mem0 (Chhikara et al., 2025), MemGPT (Packer
+et al., 2023), LightMem (Fang et al., 2025), and
+REMem (Shu et al., 2026). All baselines follow the
+same 4096-token chunking strategy as the bench-
+mark&#x27;s standard configuration. Each baseline re-
+tains its own retrieval and indexing logic under its
+official integration.
+Memory and retrieval configuration.For mem-
+ory maintenance, Infini Memory triggers a
+CURRENT buffer rewrite upon reaching either 5000
+tokens or a time threshold; it splits topic documents
+exceeding 5000 tokens and merges documents </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Table 1,Infini Memory-Aachieves
+the highest overall score of 64.7%, improving over
+the strongest baseline by 19.2% points and leading
+on all four MemoryAgentBench capabilities, with
+gains of +12.5% on AR, +4.4% on TTL, +25.4%
+on LRU, and +26.5% on SF. Compared with the
+hybrid variant Infini Memory-H (61.3%), agentic
+retrieval adds 3.4% points on average; the largest
+gain falls on Selective Forgetting (+7.0%), where
+explicit temporal and source cues help the reader
+track revised facts.
+The pattern within Long-Range Understand-
+ing is more nuanced: the agentic reader leads
+on summary-oriented questions while the hybrid
+reader leads on detailed QA, reflecting a trade-off
+between targeted inspection and broader partition-
+level coverage.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We hold the read path fixed at the hybrid reader (In-
+fini Memory-H, Section 3.4) and disable structural
+maintenance: no plan-driven split/update and no
+small-document merging, while retaining append-
+only writes and the CURRENT rewrite. Accuracy on
+LongMemEval (S⋆) falls from 76.0% to 69.3%, a
+drop of 6.7 points (Table 2).
+Figure 6 breaks this gap down by question type.
+The shortfall concentrates on knowledge-update
+and multi-session questions, both of which depend
+on evidence drawn from distant turns and recon-
+ciled at read time. Without split and merge, related
+facts remain in whichever document they were first
+appended to, and superseded entries continue to
+coexist with their replacements, so the reader can
+no longer assemble a coherent and up-to-date an-
+swer across the relevant turns. Question types that
+resolve within a single session degrade much less,
+since the CURRENT rewrite </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare three read paths over the same main-
+tained memory. Single-shot summary selection
+reaches only 41.7%: document summaries alone
+miss fine-grained facts such as exact values, times-
+tamps, and entity mentions. Adding BM25 parti-
+tion retrieval (Infini Memory-H) lifts accuracy to
+76.0%, recovering most of the gap. The agentic
+reader (Infini Memory-A) reaches 79.3% (Figure 7)
+by issuing follow-up searches, inspecting local con-
+text, and combining complementary evidence spans
+before answering.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>topic
+rather than a count-based artefact: a small num-
+ber of oversized documents accumulate content
+8
+Variant Maint. Retrieval Acc.∆
+Infini Memory-A (full)✓Agentic79.3—
+Retrieval ablation (maintenance fixed)
+Infini Memory-H (hybrid)✓Summary+BM25 76.0−3.3
+Summary-only✓Summary 41.7−37.6
+Maintenance ablation (retrieval fixed at hybrid)
+w/o Split &amp; Merge Summary+BM25 69.3−10.0
+Table 2: Component ablation on LongMemEval (S⋆).Maint.: plan-
+driven split/update and small-document merging. ∆ is the absolute
+accuracy drop relative to Infini Memory-A.
+Threshold #Docs Acc.∆
+≥1000 762 74.0−2.0
+≥3000 319 74.3−1.7
+≥5000† 322 76.0 —
+≥7000 280 70.7−5.3
+≥9000 255 69.7−6.3
+Table 3: Split-threshold sensitivity (in to-
+kens) on LongMemEval (S⋆) with the read
+path fixed at Infini Memory-H.† denotes our
+default; ∆ is the accuracy gap to the default.
+Figure 8: Distribution of document token counts </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>6.7
+points (76.0→69.3), while holding the maintained
+memory fixed, upgrading from Infini Memory-H
+to Infini Memory-A adds 3.3 points (76.0→79.3).
+Structural maintenance therefore contributes more
+than the retrieval upgrade in this setting, and neither
+component is sufficient on its own.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +321,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

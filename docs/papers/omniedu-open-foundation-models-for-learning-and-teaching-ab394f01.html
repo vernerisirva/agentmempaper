@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>OmniEdu: Open Foundation Models for Learning and Teaching</h1>
           <p class="hero-copy">Hao Liang, Qihan Lin, Meiyi Qiang, Linzhuang Sun, Hengyi Feng, Mingrui Chen, Sizhe Qiu, Wentao Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,182 @@
             <p>Educational foundation models must solve problems, understand curriculum structure, diagnose learner difficulties, and provide appropriate instructional support. Existing educational language models often focus on either problem solving or tutoring, with training mixtures organized by source or task rather than capa...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The work presents a clear, well-structured, and rigorous data-centric approach to educational post-training. The pipeline design, decontamination procedures, extensive multi-benchmark evaluation across multiple scales, and detailed baseline comparisons provide strong scientific evidence supporting the claims.</p>
+      <p>The manuscript acknowledges that frontier proprietary models still outperform open models on certain exam-style evaluations, and notes modest performance in specialized tasks such as long-term student knowledge-state diagnosis.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:03:34.743721+00:00.</p>
+        <p>Coverage: 69001 of 69001 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>more than 100 educational resources and general
+instruction sources and organizes supervision around four complementary capabilities: subject
+competence, curriculum grounding, diagnostic reasoning, and pedagogical action and scaffolding.
+A multi-stage pipeline performs deterministic cleaning, semantic auditing and rewriting, task-
+specific quality scoring, token-budgeted diversity selection, and pedagogical instruction assignment,
+yielding 69,999 examples and 15.96M supervised response tokens, including 60,951 education-
+specific examples. We fine-tune 4B, 9B, and 27B models and evaluate them on curriculum-
+grounding, K–12 problem-solving, and pedagogical-tutoring benchmarks, with auxiliary tests of
+general capability. Across model scales, education-oriented tuning consistently improves all three
+educational capability groups. In particular,OmniEdu-27B reaches 63.12% EM / 76.69% F1 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>educational behavior explicit and provides
+a common language for both data construction and evaluation.
+We implement the taxonomy in a data-centric post-training pipeline. Starting from more than 100 datasets and
+educational resources, we combine deterministic cleaning and decontamination with LLM-assisted semantic
+auditing, task-specific quality scoring, and diversity-aware selection. The pipeline reduces an initial education-
+specific pool of approximately 1.34M examples to 60,951 high-quality examples containing about 12.0M
+supervised response tokens. We then add 9,048 general-purpose instruction examples and attach one of 20
+task-specific pedagogical system instructions to each selected example. The resulting mixture contains 69,999
+examples and 15.96M supervised response tokens, with provenance and audit metadata retained throughout.
+This construction separates the content of an </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first standardize the heterogeneous sources into a unified representation, remove exact duplicates, and dis-
+card examples with missing or malformed required fields. For examples whose answers can be deterministically
+verified, we additionally check the consistency between the provided answer and the corresponding reference
+or structured annotation. For mixed-domain sources, we retain only examples relevant to K–12 education and
+filter out unrelated content, such as finance or general encyclopedic knowledge. For multimodal examples,
+we additionally verify that referenced images are accessible and correctly aligned with the textual input.
+Source and license information is retained for provenance tracking, and data with unclear usage conditions
+are excluded. To prevent evaluation contamination, we remove any example that overlaps with our final
+evaluation set.
+After this stage, 870,711 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use Qwen3.5-122B-A10B-FP8 to perform semantic quality control that cannot be reliably handled by
+deterministic rules. Each example is evaluated using a task-specific auditing prompt and assigned a 0–100
+usability score together with one of three actions:keep,rewrite, orremove. Examples scoring 85–100 are
+retained, those scoring 50–84 are sent for repair, and those scoring below 50 are discarded.
+The auditing criteria are adapted to the supervision target. For subject competence, the auditor focuses on
+answer correctness, consistency between the answer and explanation, and grounding in the given problem or
+passage. Curriculum examples are checked for valid curriculum relations and sufficiently specific knowledge-
+point alignment. Diagnostic data are assessed according to whether the identified error is supported by the
+student&#x27;s work and whether the diagnostic explanation and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Before applying the more expensive quality scorer, we first reduce a small number of highly overrepresented
+sources whose candidate sizes substantially exceed their intended contributions to the final training mixture.
+For these sources, we use k-center greedy over BGE-M3 embeddings to select a semantically diverse subset
+rather than randomly subsampling the data. For example, RACE is reduced from 60,180 to 5,000 examples,
+AquilaEdu from 23,226 to 2,000, and CJEval from 17,178 to 2,000. Sources without substantial redundancy
+are retained without this preliminary compression.
+We then use GPT-5.6-Terra to perform fine-grained scoring. The scoring rubrics refine the criteria used in
+Section 3.3 into more detailed, task-specific dimensions. Each applicable dimension is scored on a 1–5 scale.
+For example, problem-solving data are evaluated separately for problem validity, answer correctness, </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The remaining data are high-quality but still unevenly distributed across tasks and sources. We therefore
+perform the final selection independently within the fine-grained task buckets defined in the supplementary
+data documentation, again using k-center greedy over BGE-M3 embeddings to maximize semantic coverage
+within each bucket.
+We allocate each bucket a budget in terms of supervised response tokens, since response lengths differ
+substantially across tasks: a long tutoring dialogue can contribute an order of magnitude more training tokens
+than a short answer or hint. Within each bucket, examples are selected greedily until the corresponding
+supervised-token budget is reached.
+OpenDCAI Technical Report 8
+This bucket-wise selection reduces the education-specific pool to60,951 examples, containing approximately
+12.0M supervised response tokens.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Different educational tasks require different response behaviors. For example, a problem-solving response
+should generally provide and justify the final answer, whereas a scaffolding response may deliberately withhold
+the answer and instead guide the student through intermediate reasoning. A single generic system instruction
+would therefore conflate distinct, and sometimes conflicting, behaviors.
+Following the idea ofpedagogical instruction followingin LearnLM [10], we associate each selected example
+with a task-specific system instruction that explicitly describes the desired response behavior. The instruction
+is determined by the example&#x27;s predefined task bucket. We use 20 system-instruction templates covering
+behaviors such as reasoned problem solving, reading comprehension, diagnosis and correction, Socratic
+questioning, and tutoring dialogue. This design allows the same model to </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models.We fine-tune three base models (Qwen3.5-4B-Base, Qwen3.5-9B-Base, and Qwen3.8-27B) with
+different scales of parameters using the education-oriented instruction corpus described in Section 3. We
+denote the resulting models as OmniEdu-4B, OmniEdu-9B, and OmniEdu-27B, respectively. Unless otherwise
+specified, all models are evaluated using the same prompting and decoding protocol. We use LlamaFactory,
+with a learning rate of5× 10−6, a maximum sequence length of 32,768, and train the models for 3 epochs.
+Additional training details are provided in the supplementary material.
+Baselines.We compare against two groups of baselines. First, we include representativeopen-weight
+educational LLMs, including Confucius3-Math, MuduoLLM, and multiple variants of EduChat. These models
+cover different education-oriented training paradigms, including domain-specific pretraining, supervised </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fine-
+tuning, preference optimization, and reinforcement learning. Second, we compare againstfrontier proprietary
+models, including GPT-5.4, GPT-5.6-Sol, Claude-Opus-5, GLM-5.3, and Kimi-K3. We additionally compare
+every fine-tuned model with its corresponding base model to isolate the effect of our education-oriented
+training. Since the five open-weight educational LLMs and GLM-5.3 do not support image inputs, they receive
+only the textual component for image-dependent examples.
+OpenDCAI Technical Report 9
+Table 1Curriculum-grounding results across all evaluated models. All values are percentages. Top-three values are
+shown inred,orange, andyellow, respectively.
+Model Size K12-Bench EM K12-Bench F1 MathFish Acc. EDUMATH MaC
+Open-weight Models
+Qwen3.5-4B-Base4B 42.72% 69.20% 80.33% 47.60%
+OmniEdu-4B(ours) 4B 54.25% 71.75% 83.19% 68.40%
+Qwen3.5-9B-Base9B 48.52% 71.99% 79.66% </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>58.60%
+OmniEdu-9B(ours) 9B55.46% 73.68%83.70% 74.00%
+Qwen3.8-27B27B 52.11% 73.48% 83.54% 70.60%
+OmniEdu-27B(ours) 27B63.12% 76.69% 85.89% 86.95%
+Confucius3-Math14B 5.23% 19.23% 0.00% 3.00%
+MuduoLLM14B 48.24% 70.46% 82.85% 57.20%
+EduChat-SFT-Qwen2.5-7B7B 45.20% 67.58% 78.23% 28.00%
+EduChat-R1-Qwen3-8B8B 25.25% 49.67% 19.49% 47.00%
+EduChat-R1-Qwen3-32B32B 49.42% 71.21% 83.71% 61.20%
+Proprietary Models
+GPT-5.4– 43.23% 67.80% 80.65% 80.50%
+GPT-5.6-Sol– 48.63% 71.03% 83.68%84.92%
+Claude-Opus-5– 48.48% 71.34% 83.52% 75.00%
+GLM-5.3– 43.38% 57.66%85.23%62.78%
+Kimi-K3–55.03% 74.71% 85.40% 90.00%
+Benchmarks.Forcurriculum grounding, we evaluate on K12-Bench [17], MathFish [15], and EDUMATH [3].
+K12-Bench evaluates curriculum cognition through graph-derived tasks involving concept grounding, pre-
+requisite relations, neighborhood relations, supporting evidence, and curriculum localization. </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>K12-Bench.As summarized in Table 1, instruction tuning substantially improves curriculum understanding
+across all model scales. OmniEdu-27B increases the overall EM from 52.11% to63.12%and F1 from 73.48%
+to76.69%, achieving the best overall performance among the evaluated models. The gains are consistent
+across all K12-Bench subtasks, showing improvements in both knowledge grounding and structural curriculum
+reasoning.
+MathFish and EDUMATH.On MathFish, OmniEdu-27B improves overall accuracy from 83.54% to85.89%,
+achieving the best overall performance, with a particularly large gain on positive alignment cases. On
+EDUMATH, the MaC scores of the 4B, 9B, and 27B models improve by 20.80, 15.40, and 16.35 points,
+OpenDCAI Technical Report 10
+Table 2K–12 problem-solving results across all evaluated models. All values are percentages. Top-three values are
+shown inred,orange, andyellow, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>respectively.
+Model Size GAOKAO-Bench Full EXAMS-V Overall MDK12-Bench Full
+Open-weight Models
+Qwen3.5-4B-Base4B 88.98% 44.69% 35.43%
+OmniEdu-4B(ours) 4B 90.46% 57.62% 46.36%
+Qwen3.5-9B-Base9B 92.94% 63.00% 44.50%
+OmniEdu-9B(ours) 9B 93.66% 66.40% 50.80%
+Qwen3.8-27B27B 91.55%68.65%46.04%
+OmniEdu-27B(ours) 27B94.87% 69.52% 57.76%
+Confucius3-Math14B 84.51% 21.95% 39.13%
+MuduoLLM14B 89.66% 21.95% 45.44%
+EduChat-SFT-Qwen2.5-7B7B 70.75% 21.95% 32.50%
+EduChat-R1-Qwen3-8B8B 76.08% 0.69% 41.29%
+EduChat-R1-Qwen3-32B32B 83.86% 21.95% 41.84%
+Proprietary Models
+GPT-5.4– 93.44% 35.66% 54.77%
+GPT-5.6-Sol–95.96%24.82% 54.67%
+Claude-Opus-5–97.22%64.34%57.46%
+GLM-5.3– 89.76% 22.29% 55.33%
+Kimi-K3– 94.86%87.29% 63.60%
+respectively, with OmniEdu-27B reaching86.95%, second only to Kimi-K3. Together, these results demonstrate
+consistent gains in both directions of curriculum alignment: mapping problems to </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MathTutorBench.As shown in Table 3, education-oriented tuning produces particularly large improvements
+in mathematical tutoring. For OmniEdu-27B, Scaffold and Scaffold-hard win rates increase from 57.16% and
+OpenDCAI Technical Report 11
+Table 3Pedagogical-tutoring results across all evaluated models. &#x27;MathTutor-S&#x27; and &#x27;MathTutor-SH&#x27; denote Scaffold
+and Scaffold-hard win rates; &#x27;LongTutor-E&#x27; and &#x27;LongTutor-T&#x27; denote Evidence and Teaching averages. Win rates and
+Evidence are percentages; Teaching is on the benchmark&#x27;s original scale. Top-three values are shown inred,orange,
+andyellow, respectively.
+Model Size MathTutor-S MathTutor-SH TutorBench LongTutor-E LongTutor-T
+Open-weight Models
+Qwen3.5-4B-Base4B 20.42% 18.36% 45.52% 25.67% 1.60
+OmniEdu-4B(ours) 4B 75.79%84.77%46.67% 65.88% 2.29
+Qwen3.5-9B-Base9B 14.00% 13.67% 45.38% 5.81% 1.48
+OmniEdu-9B(ours) 9B 75.26% 81.64% 48.16% 66.63% </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2.66
+Qwen3.8-27B27B 57.16% 55.86%58.58%36.80%2.74
+OmniEdu-27B(ours) 27B78.74% 83.59% 59.42% 78.20% 3.02
+Confucius3-Math14B 27.68% 20.70% 34.72% 23.07% 1.36
+MuduoLLM14B 30.42% 23.44% 35.98% 24.31% 1.28
+EduChat-SFT-Qwen2.5-7B7B 18.21% 22.66% 21.48% 26.55% 1.21
+EduChat-R1-Qwen3-8B8B 11.58% 7.42% 23.71% 33.75% 1.14
+EduChat-R1-Qwen3-32B32B 22.21% 16.80% 25.92% 52.03% 1.56
+Proprietary Models
+GPT-5.4– 6.32% 1.96% 46.34% 75.50% 1.62
+GPT-5.6-Sol– 10.53% 17.65% 50.97%77.50%1.89
+Claude-Opus-5–87.89% 84.31%54.01%84.17% 2.72
+GLM-5.3–77.89%76.92% 38.62% 77.42% 2.66
+Kimi-K3– 20.00% 15.38%63.65%74.73% 2.17
+55.86% to78.74%and83.59%, respectively. The effect is even more pronounced for the smaller models, with
+Scaffold win rate improving by 55.37 points for OmniEdu-4B and 61.26 points for OmniEdu-9B.
+TutorBench.All three tuned models improve in overall performance, with OmniEdu-9B showing the </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In addition to the above education domain benchmarks, we verify that specializing the models for K–12
+education does not come at the expense of their general capabilities. We evaluate the base and tuned models
+on IFEval, GPQA, and MMMU-Pro, covering instruction following, challenging knowledge-intensive reasoning,
+and multimodal general understanding. Complete results are reported in Appendix A.4. Across the three
+scales, tuning generally improves IFEval metrics and improves both GPQA Main and Diamond accuracy.
+MMMU-Pro overall accuracy increases from 50.46% to 52.60% for 4B, from 58.38% to 60.75% for 9B, and
+from 64.97% to 67.98% for 27B. These results indicate that the educational specialization gains do not require
+a broad loss of general capability, although changes vary by MMMU-Pro discipline.
+OpenDCAI Technical Report 12</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +266,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +282,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-05 22:55:56</li><li>Last seen by Paper Scout: 2026-12-05 22:55:56</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-05 22:55:56</li><li>Last seen by Paper Scout: 2026-12-06 12:58:07</li></ul>
             <ul><li>arXiv: 2609.23088</li><li>Hugging Face Daily Papers IDs: 2609.23088</li><li>arXiv IDs: 2609.23088</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Inhabitant: An Agent Framework for Long-Horizon Human-Scene Interaction with Spatial Control and Quantitative Feedback</h1>
           <p class="hero-copy">Yao Zhang, Zhuchenyang Liu, Yu Xiao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,296 @@
             <p>Recent work on human-scene interaction (HSI) generation moves from single interactions to long-horizon interaction, where a language-model agent plans and executes a sequence of interactions in a 3D scene under one instruction. However, existing agents struggle in challenging everyday scenarios (e.g., picking up a t...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The study offers a solid, well-scoped system and empirical contribution to embodied motion planning and agent-environment interaction. Experiments provide extensive ablations isolating individual mechanisms, and claims are supported by concrete objective metrics.</p>
+      <p>The authors clearly acknowledge limitations including reliance on half-physics simulation without balance/torque modeling during agent generation, simplified rule-based grasping, single-run execution budgets per task, and adaptation of baselines rather than using original baselines unmodified.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:09:56.787760+00:00.</p>
+        <p>Coverage: 101737 of 101737 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>precise positions, paths
+and poses. Second, thefeedbackis absent or qualitative:
+most agents plan the interaction once and never observe its
+outcome [43, 51, 52], including the few that write poses for
+a motion generator [1, 30]. Other agents observe only ren-
+dered frames [37, 60], which may show that an interaction
+failed but cannot indicate precisely how far the executed in-
+teraction deviates from its intent.
+We presentInhabitant, a training-free agent frame-
+work that turns long-horizon human-scene interaction into
+a closed-loop spatial control problem (Fig. 1b). The key
+novelty is to expose two interfaces that existing agents lack:
+spatially grounded controlover generated whole-body mo-
+tion andquantitative feedbackon its physical execution. For
+control, the agent directly writes the control specification of
+a pretrained motion generator, Kimodo [32], and specifies
+the motion by </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inhabit chains multiple interactions
+with movable objects under a single instruction, so the out-
+come of one interaction, including its errors, becomes the
+initial condition for the next. Second, embodied household
+benchmarks also contain long-horizon tasks, but agents usu-
+ally solve them by calling predefined skills such as navigat-
+ing, picking and placing [3, 56]. In Inhabit, every step must
+instead be realized through generated whole-body motion,
+excluding fingers, so the benchmark tests whether the body
+can reach, hold and move an object through physically exe-
+cuted motion. A success rule judges the physical outcome,
+while collisions, disturbed objects and foot skate measure
+the quality of the motion.
+On Inhabit, Inhabitant completes 74 of the 75 tasks
+(98.7%) with Claude Opus 5.5 as the agent, and 93.3% and
+82.7% of them with Claude Sonnet 5.5 and Gemini 4 Ar-
+gon, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>respectively. By comparison, the best of three exist-
+ing agents adapted to Inhabit completes only 26.7% with
+Claude Opus 5.5. Ablations show that without spatial con-
+trol the agent fails most tasks despite retaining all feedback,
+and without quantitative feedback its motion becomes less
+precise and the agent less reliably recognizes when a task
+has been completed.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Aninteraction sequenceis a fixed-frame-rate sequence of
+statesΣ = (s 0, . . . , sN ), where each states t comprises the
+poses of the body, all objects and the articulated furniture
+at framet. Here,Ndenotes the number of frames. The
+agent does not act frame by frame but throughsegments: a
+segmentτ k = (stk−1 , . . . , stk )is a contiguous, few-second
+portion of the sequence that is generated and executed as a
+unit. The full sequence is the concatenation ofKsegments,
+Σ = (τ1, . . . , τK).
+The input is a natural-language instructionIand the ini-
+tial states 0. Task completion is evaluated by a success rule
+G, which checks the states of the sequence and returns 1 for
+success and 0 otherwise. The rule is task-specific, defined
+together with its instruction (Sec. 4), and hidden from the
+agent. The objective is to produce a successful interaction
+sequenceΣsuch thatG(Σ) = 1.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The agentπis a language model that builds the interaction
+sequence segment by segment. The prompt of the agent
+contains the instructionI, the state descriptionϕ(s 0)of the
+initial state, the documentation of the generator, the dimen-
+sions of the simulated body, and the request for person-like
+motion that neither collides with the scene nor slides its feet
+(Supp. A.2). At each step it issues one tool calla[57],
+a=π
 
-        <ul></ul>
+I, ϕ(s), H
+
+∈ {TRY(c, e),MEASURE(q),
+COMMIT,ROLLBACK(j)}, (1)
+where thestate descriptionϕ(s)lists, in text, the positions
+and sizes of the body and of the objects in the stateswhere
+the preceding segment ended. The agent can re-read the
+ϕ(s)at any time.Hstores previous tool calls and their re-
+sults. The agent chooses both the call type and its argu-
+ments. The framework prescribes neither the order of the
+calls nor their content. Next we define the four call </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>types.
+•TRY(c, e)requests a motion for the next segment. The
+control specificationcstates what the body should do, for
+how long, and where specified joints should be at spec-
+ified frames; This is how the agent exertsspatial con-
+trol(Sec. 3.3). The interaction eventsestate which hand
+grasps or releases which object, and when. The simulator
+executes the generated motion from the state at the end
+of the last segment, and the call returns qualitative feed-
+backo(τ)on the resultingcandidate segmentτ, i.e., the
+sequence of states that the execution produces (Sec. 3.4).
+A candidate segment is not added to the sequence until it
+is committed; a subsequentTRYreplaces it, allowing the
+agent to revise a motion by trying again from the same
+state.
+•MEASURE(q)asks the simulator for a measurement and
+returns its valueM(q, τ). The agent chooses the queryq:
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>current state, are given in Sec. 3.4.
+•COMMITappends the candidate segment of the last try to
+the interaction sequence,τ k+1 =τ, and returns the state
+description of the new state.
+•ROLLBACK(j)restores the states tj at the end of an ear-
+lier segmentj, discards all later committed segments, and
+returns the state description of the restored state.
+These calls build the interaction sequence in a loop;
+pseudocode is given in the supplement (Algorithm 1). The
+loop ends when the success rule is satisfied after a commit,
+when the agent stops issuing calls, or when the budget of
+calls to the language model is used up. The sequenceΣ
+built up to that point is returned.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inhabit is built on the 31 furniture layouts of the Repli-
+caCAD apartment used in EB-Habitat [39, 56]. Its scene
+simulatorEuses half-physics [36, 37] (Fig. 3a): the body
+follows the generated motion kinematically but is stopped
+by furniture and walls, objects respond to the body under
+rigid-body physics, and grasping and releasing are decided
+by rules (Supp. B.1).
+Qualitative feedbacko(τ), after every try
+Check whether the success ruleGis satisfied by the se-
+quence extended by the candidate segment
+Frames eight frames of the candidate segment, each from
+two third-person cameras: one follows the body,
+one views the body and the target of the motion
+from the side
+Quantitative feedbackM(q, τ), on a query
+Body (i) position of a body part; (ii) distance from a
+body part to an object, a surface or a handle; (iii)
+contacts of the body; (iv) pose that the body exe-
+cuted at a frame
+Scene (v) </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is the
+conjunction of its conditions (Fig. 3d). All conditions are
+listed in Supp. B.2.
+Anepisodeis one run of an agent framework on one of
+these tasks. It ends as described in Sec. 3.2, with a budget
+of 150 calls to the language model, and counts as a success
+only if the final returned sequence satisfies the success rule.
+On the interaction sequence that an episode returns, we
+report eight metrics in three groups (Supp. B.3). For task
+completion,Successis the fraction of episodes whose final
+state satisfies the success rule, andSub-goalis the mean
+fraction of success-rule conditions satisfied at the end. For
+motion quality,Collisionscounts body contacts with fur-
+niture and walls, excluding feet on the floor and hands on
+a grasped object;Disturbedcounts non-target objects that
+end more than 5 cm from their initial positions; andSkate
+is the foot-skate ratio of the sequence [15]. For </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5.9 38.2 112 221k
+gpt-6-luna 30.7 40.0 25.0 6.7 50.0 41.4 45.3 1.5 5.4 46.4 122 143k
+Gemini 4 Argon 82.7100.085.0 46.7 80.0 84.34.0 0.55.812.573 107k
+Claude Sonnet 5.5 93.3 96.7 90.0 86.7100.094.9 17.9 1.4 6.2 23.6 69 127k
+Claude Opus 5.598.7 100.0 100.0 100.090.099.69.3 1.04.717.151 99k
+Table 2. Results on the 75 tasks of Inhabit. †: baseline adapted to Inhabit. Bold: best success rate; for motion quality and cost, best among
+the runs of Inhabitant only, since the baselines stop early and return shorter sequences.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>baselines:
+InteractAgent† [60], which controls a text-to-motion gen-
+erator with text prompts only; HumanCLAW † [37], which
+calls a fixed set of atomic skills; and GEMS † [1], which
+submits one plan and receives no execution feedback. To
+evaluate them on Inhabit, we adapt each baseline with min-
+imal changes: each baseline keeps its own control interface
+and loop, while sharing our language model (Claude Opus
+5.5), scene simulator, state description, interaction events,
+success rule and budget of calls (Supp. C.2).
+6
+Control specification Success Collisions Missed grasps Tries Calls
+Atomic skills 30.0 8.4 68 12.6 32
+Text prompts only 20.0 7.2 73 61.0 134
++ root waypoints 90.0 9.6 62 27.9 69
++ end-effector targets95.0 7.745 17.4 51
++ full-body keyframes (Inhabitant)95.07.840 14.8 47
+Table 3. Granularity of spatial control on the ablation set with
+Claude Opus 5.5.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To ablate feedback, Tab. 4 keeps the full control specifica-
+tion and removes parts of the feedback: first the two kinds of
+measurements (rows 1 to 4), then the success check (rows
+5 and 6). Without measurement (row 1), the agent solves
+only two tasks fewer than with all feedback (row 4), but it
+acts far less precisely: it needs about 50% more tries, and
+produces roughly twice as many body collisions. The ren-
+dered frames show that a try failed but not by how much, so
+the revisions are coarse.
+Body and scene measurements complement each other.
+Either kind alone (rows 2 and 3) is enough to reach the suc-
+cess rate of the full feedback, but only the two together re-
+duces the tries and the collisions. Missed grasps fall with
+the body measurements, which localizes the hand, but not
+with the scene measurements.
+The success check tells the agent after every try whether
+the task is solved. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>missed grasp is never corrected
+1 plan, both grasps missed
+Figure 4. Inhabitant and the three baselines on one task with the same language model; chips show which of our two interfaces each agent
+has and what it has in place of a missing one. Red dots: where the throws of InteractAgent † land; yellow circle: the 10 cm radius of the
+grasp rule; inset: a missed grasp of GEMS†. More examples are in the video on the project page.
+Setting Success Collisions Tries Calls
+Inhabitant95.0 7.814.8 47
+Single-Try 75.0 30.4 13.2 36
+Open-Loop 0.0 10.9 4.2 2
+Table 5. The execution loop on the ablation set with Claude Opus
+5.5.
+(rows 1 and 6). The typical failure is premature stopping
+before the task is actually solved. On all 75 tasks without
+the success check, Inhabitant still achieves 86.7% success,
+and nine of ten episodes in which it stops by itself are suc-
+cessful (Supp. D.4). Thus, quantitative </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scene simulator moves the body kinematically, with-
+out balance or torques. To test whether the interaction
+sequences are nevertheless physically plausible, we track
+those of Inhabitant with Claude Opus 5.5 with the pre-
+trained physics controller PHC+ [24] on a flat floor, in the
+parts where the body is not supported by furniture. The con-
+troller follows 94% of these parts without falling, and half
+of its failures are in tasks that end in a kneeling or lying
+posture (Supp. D.6).</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>best suited for offline uses such as animation
+and data generation; an online setting, where every executed
+motion is irreversible, are better reflected by the Single-Try
+results in Sec. 5.5. Second, the body is driven kinemati-
+cally, without balance, torques or fingers, and grasping is
+rule-based; a pretrained physics controller already follows
+8
+most of the interaction sequences (Sec. 5.5), and driving
+the body with such a controller is future work. Third, the
+agent is given the state description of the scene and a suc-
+cess check after each try; it still solves most tasks without
+the check (Sec. 5.4), and replacing the given state by per-
+ception is left for future work. Fourth, because of budget
+constraints, each task is run once and the ablations use a
+20-task subset. Moreover, the baselines are our adaptations.
+Future evaluations should include repeated runs and com-
+parisons with </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Successis the share of episodes whose final state satisfies
+the success rule, andsub-goalthe mean share of the con-
+ditions of the success rule that hold at the end, where a
+required order between two conditions counts as a condi-
+tion of its own.Collisionscount the contacts of the body
+with furniture, walls and pillars in the sequence, exclud-
+ing the feet on the floor and the hands on a grasped ob-
+ject.Disturbed objectsare objects that the task does not
+ask to move and that end more than 5 cm from their start.
+Skateis the foot-skate ratio of Karunratanakulet al. [15]. It
+partly reflects a backward drift of the body during execution
+(about 3 cm/s while standing), so we use it only as support-
+ing evidence.Triescount the tries of an episode,callsthe
+calls to the language model, andtokensthe size of the his-
+tory at the end of the episode, which is comparable across
+language models. In </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Without body measurements (Tab. 4) the agent estimates the
+hand from the joint rotations it wrote and, in one episode,
+needs 20 tries for a single grasp in the fridge. Without scene
+measurements it cannot follow a thrown object and must
+infer where it went from the final state. Tab. 19 gives the
+result of every task of the ablation set for the six settings.
+Without the check the agent fails on ten tasks. In seven of
+them it declared the task done although the success rule was
+not satisfied, most of them throws and final postures, and in
+the other three it used up the budget. Of the 72 episodes
+that it ended as done, 65 are successes. On the ablation set
+(Tab. 4), the two extra failures with all measurements are
+tasks the agent declared done: it sat on the front edge of a
+chair, and it carried a ball to the target by hand where the
+ball had to be kicked. With the rendered frames only, </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Per-task results of the six settings of Tab. 4 on the abla-
+tion set, numbered as its rows.✓marks a success.
+Success check All low mid high posture Sub-goal Collisions Disturbed Calls Tokens
+with 98.7 100.0 100.0 100.0 90.0 99.6 9.3 1.0 51 99k
+without 86.7 96.7 85.0 80.0 70.0 92.0 8.2 0.7 58 128k
+Table 20. Inhabitant with Claude Opus 5.5 and all measurements
+on the 75 tasks of Inhabit, with and without the success check.
+Success rates and sub-goals in %, the other columns are means per
+episode as in Tab. 2. Without the check the agent ends the episode
+itself, and the episode is judged on its final state.
+full loop it spends the budget on retrying seeds. With Hu-
+manCLAW&#x27;s skills both solve 6 tasks.
+Control specification Full loop Single-Try Open-Loop
+Full (Inhabitant)19(7.8) 15 (30.4) 0 (10.9)
+Text prompts only 4 (7.2) 8 (178.3) 0 (23.2)
+HumanCLAW skills 6 (8.4) 6 (23.9) 1 (20.4)
+Full, </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PHC.
+The controller follows 161 of the 171 windows without
+falling, at a mean joint error of 54 mm (Tab. 22). The ten
+failures fall in ten different tasks. Five of them are among
+the 13 windows of the tasks that end in a posture, where the
+body kneels or lies down, and low postures also have the
+largest error. In the tasks without a posture only 5 of 158
+windows fail. The test has limits. Without furniture and ob-
+jects it leaves out the supported parts of the motion and the
+weight of carried objects, the reference is the body as exe-
+22
+Windows (frames covered) 171 (73%)
+Tracked without failure 161 (94%)
+Global MPJPE 53.7 mm
+Root-relative MPJPE 40.5 mm
+Acceleration error 6.0 mm/frame 2
+Global MPJPE, walking 52.8 mm
+Global MPJPE, low postures 110.8 mm
+Global MPJPE, other 47.6 mm
+Table 22. PHC+ tracking of the interaction sequences of Claude
+Opus 5.5 on all 75 tasks, without furniture and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +380,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

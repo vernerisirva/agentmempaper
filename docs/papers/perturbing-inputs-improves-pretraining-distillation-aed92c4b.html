@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Perturbing Inputs Improves Pretraining Distillation</h1>
           <p class="hero-copy">Ziyang Cai, Yihe Dong, Dimitris Papailiopoulos, Shivam Garg</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,273 @@
             <p>Knowledge distillation trains a student language model to match a teacher&#x27;s predictions on the training text. We ask whether learning the teacher&#x27;s behavior beyond the training text can further improve the student. We investigate this using three input perturbations: additive token noise, blending two documents, and...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The study offers a well-controlled, technically rigorous investigation with strong baseline alignment, multi-seed validation, mechanistic ablation studies, and external zero-shot benchmarking.</p>
+      <p>The authors transparently acknowledge limitations regarding model scale (maximum 0.5B student parameters and 10B training tokens), the empirical necessity of hyperparameter tuning for perturbation intensity, and the lack of a predictive framework for optimal noise parameters.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:18:03.585818+00:00.</p>
+        <p>Coverage: 47808 of 47808 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Knowledge distillation trains a student language model to match a teacher&#x27;s pre-
+dictions on the training text. We ask whether learning the teacher&#x27;s behavior be-
+yond the training text can further improve the student. We investigate this us-
+ing three input perturbations: additive token noise, blending two documents, and
+blending neighboring tokens. Specifically, for an early part of pretraining we per-
+turb the inputs and train the student to match the teacher on them, and we spend
+the rest of the same token budget on ordinary distillation. When pretraining from
+scratch, the best method improves on standard distillation at both scales we tried,
+by 0.025 nats at 135M parameters and by 0.020 nats at 0.5B (mean of three seeds).
+At 135M this is 1.45 times the gain that distillation itself provides over next-token
+training. We also observe promising downstream transfer: at 0.5B, the best </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>clean inputs. All three perturbations improve on standard distillation at both student
+scales we study (Sections 3–4). Adjacent-token blending is the strongest variant, reducing valida-
+tion loss by 0.025 nats at 135M parameters and 0.020 nats at 0.5B, with the same number of training
+steps as standard distillation. To put this improvement in context, at 135M the additional gain is
+1.45 times the gain that distillation itself provides over next-token training.
+1
+arXiv:2611.11598v1  [cs.CL]  8 Nov 2026
+Standard distillation (all of training)
+the cat sat on
+clean input x
+(one-hot)
+teacher
+student
+pT( x)
+pS( x)
+KL(pT pS)
+Ours, early stage (then standard distillation)
+the cat sat on
+perturbed input x
+(noise or blend)
+teacher
+student
+pT( x)
+pS( x)
+KL(pT pS)
+(a) Standard distillation and our perturbed stage
+3.0
+3.5
+4.0
+4.5
+clean val loss
+perturbed
+stage
+standard distillation
+adjacent blend ( = </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One-hot perturbations (Fig. 2).Leto v ∈R |V| be the one-hot vector of vocabulary itemv, so
+positiontof a clean sequencexholdso xt. A perturbation replaceso xt by a sparse weighted com-
+bination˜ot = Pj wj ovj of a few vocabulary items. Each model computes its input embedding as
+E⊤˜ot with its own embedding matrixE. Teacher and student receive the same(v j, wj), so they see
+the same perturbation whatever their embedding width. The loss is the forward KL divergence from
+the teacher&#x27;s next-token distribution to the student&#x27;s at every position (temperature 1).
+Perturbation families.
+•Noise.˜o t =o xt +σu t, whereu t places independent Gaussian weightsN(0,1/k)on
+k=8tokens drawn uniformly from the vocabulary (with replacement, so the true token can
+occasionally be among them), resampled at every position; the weights are not normalized.
+σsets the size of the perturbation relative to the true </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>token.
+•Parallel blend.Two independent documentsa, bare mixed position by position,˜o t =
+λoat + (1−λ)o bt.
+•Adjacent blend.Consecutive token pairs of one document are merged into one position,
+˜ot =λo x2t + (1−λ)o x2t+1. Sequences are drawn twice as long, so inputs keep their full
+length.
+The blends also pack two corpus tokens into each model-input position during the perturbed stage,
+increasing text exposure without increasing the model sequence length or the number of training
+steps. Outside Section 6, all token budgets are sized so that no token is seen twice. We test whether
+the extra text matters in Section 5.
+Two-stage schedule.Training consists of a perturbed stage covering a fixed fraction of the run,
+followed by ordinary distillation on clean inputs for the remainder (Fig. 1b). The learning rate fol-
+lows a warmup–stable–decay schedule (Hu et al., 2024): 10% warmup, a constant </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>plateau spanning
+the stage boundary, and a 10% final decay, which therefore always takes place on clean inputs. The
+baseline is the identical run without the perturbed stage.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and data.135M scale:a SmolLM2-135M architecture trained from random initialization
+and distilled from SmolLM2-1.7B (Allal et al., 2025), for 8000 steps of512×1024tokens (4.2B
+tokens) on a 58.6B-token FineWeb-Edu corpus (Penedo et al., 2024).0.5B scale:a Qwen2.5-
+0.5B architecture trained from random initialization and distilled from Qwen2.5-1.5B (Qwen Team,
+2025), for 19073 steps of256×2048tokens (10B tokens) on a 65B-token FineWeb-Edu corpus. No
+data is repeated at either scale, except in the data-constrained experiments of Section 6.
+3
+0.5 1.0 1.5
+noise size
+0.02
+0.00
+0.02
+ val loss vs standard KD
+ next-token prediction
+(a) 135M: noise size
+token space
+embedding space
+0.5 0.6 0.7 0.8 0.9
+weight on first token
+0.02
+0.00
+0.02
+(b) 135M: blend weight
+parallel blend
+adjacent blend
+15 30 50 70
+% of training perturbed
+0.02
+0.00
+0.02
+0.04
+(c) 135M: perturbed length
+noise = </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>perturbed stage. (c) Length of the perturbed stage at each family&#x27;s best size. (d–f) 0.5B
+student with the Qwen2.5-1.5B teacher, 10B tokens, scored on the full validation split. Error bars
+are±2paired standard errors. (d) Noise size and (e) blend weight, with the same perturbed-stage
+lengths as in (a, b). (f) Length of the perturbed stage at each family&#x27;s best size.
+Paired comparisons.All runs at a scale read the same data in the same order and start from
+the same initialization, and differ only in the training objective. As a check, runs from the same
+seed agree on validation loss at the first evaluation to within 0.004 nats. The next-token-prediction
+reference uses the same data stream.
+Evaluation.At 0.5B every final model is scored on the full held-out validation split (2441 non-
+overlapping windows of 2048 tokens, identical for every run). We report the difference to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>standard
+distillation paired per window, with its standard error. At 135M we report the validation loss from
+the training run&#x27;s evaluation pass; differences below about 0.003 nats are within its resolution. Most
+configurations are trained once. The main 135M ablations, the data-constrained comparison and the
+best 0.5B configuration are repeated with two or three initialization seeds, always on the same data
+order. For configurations trained once, error bars reflect evaluation sampling rather than variation
+between training runs.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All three perturbations improve on standard distillation at 135M (Fig. 3a–b).For scale, dis-
+tillation itself improves on next-token prediction by 0.017 nats. Adjacent blending is the strongest
+variant. Atλ=0.8it lowers the loss by a further 0.025 nats, almost one and a half times what dis-
+tillation itself gains. Noise atσ=0.4and parallel blending atλ=0.7gain 0.019 and 0.018. Every
+family has a clear optimum, and going well past it hurts: large noise, and parallel blends heavier
+4
+thanλ=0.7, end worse than standard distillation. Gaussian noise added to the embeddings behaves
+the same way, with its optimum at a somewhat largerσin its own units.
+Length of the perturbed stage (Fig. 3c, f).For both blends at 135M, a perturbed stage of 30%
+of training works best. A shorter stage gives less of the gain, and when 70% of training is perturbed
+both blends end up worse than next-token prediction. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Noise is more forgiving. It does best with half
+of training perturbed and still helps at three quarters. Blended inputs are much further from natural
+text than small noise, which is presumably why less training on them is useful. The 0.5B runs show
+the same ordering. Adjacent blending is again best with a 30% stage, noise does about equally well
+with 30% or 50%, and parallel blending, the heaviest perturbation we use, does best with only 15%
+and is harmful at 50%.
+The gains hold at 0.5B (Fig. 3d–e).With the Qwen2.5-1.5B teacher, adjacent blending is again
+the strongest variant. An even blend of the two tokens works best and improves on standard distil-
+lation by 0.020 nats, with a paired standard error of 0.0003. Two more initialization seeds of this
+run and its baseline gave 0.021 and 0.019. The gain shrinks steadily as the blend becomes less even.
+Noise is best atσ=0.75, where it </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dots the individual seeds, and each seed is compared with standard distillation from the same
+seed. The gain from noise varies by up to 0.008 nats between seeds, which matters when reading
+the smaller differences below.
+Without a teacher (Fig. 4a).Running the same noise or parallel-blend schedule with ordinary
+next-token targets and no teacher improves on next-token prediction by only 0.003 nats, about a
+seventh of the gain with a teacher. For adjacent blending the contrast is starker. Without a teacher,
+training on the blended inputs ends 0.03 nats behind plain next-token prediction, although the same
+inputs give the largest gain of all when a teacher labels them.
+Teacher side and student side (Fig. 4b).Next we perturb only one model&#x27;s input. When only the
+teacher&#x27;s input is perturbed, the student sees clean text but is trained toward the teacher&#x27;s prediction
+on a perturbed version of </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it. Averaged over three seeds, this recovers about 90% of the gain. When
+only the student&#x27;s input is perturbed, with the teacher&#x27;s prediction on the clean text as the target,
+the gain falls to about a third, not much more than the same noise gives without any teacher. This
+5
+noise
+= 0.4
+parallel
+= 0.7
+adjacent
+= 0.8
+0.02
+0.00
+0.02
+ val loss vs own baseline
+(a) The teacher is needed
+with teacher
+no teacher
+both teacher
+only
+student
+only
+teacher only
++ student only
+0.02
+0.01
+0.00
+0.01
+ val loss vs standard KD
+.0153
+ .0137
+.0050
+.0187
+(b) Teacher and student gains stack
+noise
+= 0.4
+teacher
+= 1.15
+teacher
+= 1.3
+label
+smooth.
+0.02
+0.01
+0.00
+0.01
+ val loss vs standard KD
+.0153
+.0010
++.0005
+.0026
+(c) Not replicated by softer targets
+noise
+= 0.4
+1.7B
+step125k
+SmolLM2
+360M
+SmolLM2
+135M
+0.02
+0.01
+0.00
+0.01
+.0153
+.0005
++.0000
++.0031
+(d) Not explained by progressive distillation
+adjacent
+= 0.8
+same </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>default
+of 0.1 to 1.0, the best value for standard distillation, lowers that baseline&#x27;s loss by 0.033 nats. On
+this tuned baseline, distilling on perturbed inputs still gains 0.023 and 0.020 nats for the two seeds,
+while standard distillation itself differs by only 0.001 between them, and noise does not shift the
+best weight decay. The same noise without a teacher gains 0.008, so the teacher makes the gain
+about 2.6 times larger. At the default weight decay the gain from noise looks larger, 0.032, but
+much of that is regularization that a tuned weight decay also provides. On the tuned baseline the
+gain is about the same as without any repetition: with fresh data and the same weight decay of
+1.0, noise gains 0.020 nats. A weight decay of 1.0 also helps standard distillation on fresh data,
+by 0.005 nats, so our default baseline is slightly under-tuned, but the gains do not shrink on </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the final students, standard distillation and each family&#x27;s best setting, after post-training
+weight quantization at 0.5B (Table 1) and on zero-shot benchmarks at both scales (Table 2). Quanti-
+zation damage is the increase in validation loss on 512 fixed validation windows, paired across mod-
+els; all linear layers except the output head are quantized to int4 or int3 with groups of 128 weights.
+We compare round-to-nearest (RTN, symmetric absmax scale per group) with GPTQ (Frantar et al.,
+2023) (symmetric) and AWQ (Lin et al., 2024) (asymmetric) as implemented in llm-compressor
+0.14, both calibrated on 256 windows of 1024 tokens from each model&#x27;s own training data.
+The gains survive quantization.With GPTQ at int4, every perturbed student keeps its advan-
+tage over standard distillation quantized the same way. Adjacent blending&#x27;s advantage even grows
+slightly, from 0.020 to </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stage of 30% (0.5B parallel blend 15%, 135M noise 50%).∆Avg.:
+difference from standard distillation in the average over tasks,±paired bootstrap standard error
+over examples. Best value per scale in bold.
+HellaSwag ARC-E ARC-C PIQA Wino. LAMBADA SciQ Avg.∆Avg.
+0.5B
+standard KD 45.0 57.9 29.0 68.0 52.7 37.5 77.3 52.5 –
+noiseσ=0.7545.7 56.8 30.5 68.8 52.839.1 81.3 53.6+1.1±0.4
+parallelλ=0.545.558.130.3 68.354.136.7 77.5 52.9+0.5±0.3
+adjacentλ=0.545.958.030.6 69.753.4 36.3 80.9 53.5+1.1±0.3
+135M
+standard KD 30.1 44.4 25.2 60.152.321.3 64.0 42.5 –
+noiseσ=0.430.4 45.4 24.561.350.222.6 65.1 42.8+0.3±0.3
+parallelλ=0.730.546.1 25.1 60.3 50.0 22.1 62.6 42.4−0.1±0.4
+adjacentλ=0.830.446.8 25.360.9 50.8 22.365.1 43.1+0.6±0.3
+at matched full-precision loss, and it tracks the weight distribution. The mean excess kurtosis of
+the linear-layer weights is about 0.5 for standard distillation and for noise, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Distilling on perturbed inputs is a small change to standard distillation. Only the inputs of an early
+stage of training change, and the objective, the data and the token budget stay the same. It improved
+the student at both scales we tested, by 0.025 nats at 135M and 0.020 nats at 0.5B with the best
+variant, adjacent-token blending. In our experiments the perturbed stage worked best when it was
+short, 15–50% of training depending on how strongly the inputs are perturbed. For additive noise,
+the improvement comes mostly from the teacher&#x27;s predictions on the perturbed inputs. This is why
+it mostly disappears without a teacher, and why perturbing only the student&#x27;s input recovers only
+part of it.
+An important limitation is the scale of our experiments: whether these gains persist for larger models
+or with substantially more training data remains open. The perturbations studied here </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +357,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

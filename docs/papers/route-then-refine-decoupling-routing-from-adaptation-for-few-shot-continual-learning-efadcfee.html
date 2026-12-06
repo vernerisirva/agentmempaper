@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Route-then-Refine: Decoupling Routing from Adaptation for Few-Shot Continual Learning of Vision-Language Models</h1>
           <p class="hero-copy">Seil Jeon, Myeongjae Jeon</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,349 @@
             <p>Pre-trained vision-language models (VLMs), such as CLIP, can recognize classes from their names alone, but adapting them after deployment relies on labeled data that arrives sequentially and in small amounts. Few-shot continual learning (CL) of VLMs adapts the model to a sequence of tasks with a few labeled examples...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper presents an exceptionally well-structured and substantiated contribution with clear ablation studies, multi-seed statistical reporting, robust empirical findings, and deployment validations under edge constraints.</p>
+      <p>The authors clearly state constraints: class names must be known in advance, one frozen feature is cached per training example, and the scope is restricted to cross-domain streams with disjoint class spaces.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:15:23.522559+00:00.</p>
+        <p>Coverage: 91906 of 91906 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Pre-trained vision-language models (VLMs), such as CLIP ,
+can recognize classes from their names alone, but adapting
+them after deployment relies on labeled data that arrives se-
+quentially and in small amounts. Few-shot continual learn-
+ing (CL) of VLMs adapts the model to a sequence of tasks
+with a few labeled examples per class, while retaining what
+it already knows. When each task is learned in a separate
+module, prediction involves two roles:routing, which se-
+lects the appropriate module for an input, andrecognition,
+which separates the classes within it. We find that adapting
+the visual representation improved recognition, while the
+frozen representation routed as accurately as the adapted
+one. Within a task, the gain from an adapted representation
+depended on the classifier paired with it, and refitting the
+classifier to that representation improved recognition with
+the same </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whether a representation adapted for recognition yields a
+comparable gain in task selection. The second is how the
+recognition gain of an adapted representation depends on
+the classifier paired with it, since CLIP predicts from visual
+features and text prototypes jointly.
+Our empirical analysis (Sec. 3) yields two findings. First,
+the shared frozen representation already routed accurately,
+and a representation that improved recognition did not im-
+prove routing further. Second, with the same visual adapter,
+refitting the classifier in the adapted space improved recog-
+nition, and the gain from adaptation was larger with the re-
+fitted classifier than with the unchanged one. The benefit
+of an adapted representation thus depended on the role it
+served and on the classifier paired with it. In our design,
+routing keeps the shared frozen representation and updates
+only its selection </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>criterion, whereas recognition, when it
+adapts the representation, refits the classifier in that space.
+We refer to this division as decoupling routing from adapta-
+tion, since the selection criterion is updated independently
+of how the visual representation is adapted.
+We propose Route-then-Refine (RtR) based on this de-
+coupling. When a task arrives, RtR adapts the text proto-
+types of its class names to the training examples and learns
+two decision rules from the adapted prototypes, one for se-
+lection and one for recognition. For selection, the routing
+refit shifts the prototypes of all arrived classes within the
+shared frozen space, using the stored frozen features of past
+tasks and those of the new task. For recognition, RtR trains
+a visual adapter for the task and refits the classifier in the
+adapted space, and the adapter and classifier are stored as a
+pair and frozen. The </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Answering the first question requires measuring the two
+roles separately, since final accuracy mixes task-selection
+errors with within-task recognition errors.Oracle recogni-
+tion accuracyis the accuracy within the ground-truth task
+when that task is given,i.e., recognition with selection er-
+rors removed.Routing accuracyis the fraction of inputs
+whose ground-truth task is selected.
+We measure both roles in two visual representations.
+Frozenis the pre-trained visual encoder without any update.
+Jointadds a visual adapter to the frozen encoder and trains it
+for classification on the training examples of all ten X-TAIL
+tasks at once. This condition favors representation adapta-
+tion and serves as a diagnostic rather than as a method. In
+each representation we fit a classifier and a router with the
+Shot MeasureFrozen Joint</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1. Effect of representation adaptation on recognition and
+task selection. A classifier and a router are trained in each rep-
+resentation space. Oracle recognition and routing accuracy (%),
+mean±standard deviation over three runs.
+Cond. Repr. Refit 1-shot 16-shot
+AFrozen×67.72±0.86 82.30±0.04
+BFrozen✓69.68±0.78 82.68±0.21
+C Adapted×68.10±0.35 82.75±0.07
+D Adapted✓70.76±0.69 84.01±0.09
+Table 2. Recognition under different representations and classifier
+training. Repr. is the visual representation (Frozenkeeps the en-
+coder fixed) and Refit denotes classifier refit. Final accuracy (%)
+with the same router, mean±standard deviation over three runs.
+Differences in the text use unrounded means.
+same procedure, so neither representation is disadvantaged
+by a router fitted in the other.
+Jointimproved oracle recognition overFrozenin both
+settings but did not improve routing (Tab. 1). Both </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As adaptation affects the two roles differently, the second
+question concerns recognition and the classifier paired with
+the adapted representation. CLIP classifies by the cosine
+similarity between visual features and text prototypes, so
+recognition is determined by the representation and the clas-
+sifier together. For each task we train an independent visual
+adapter and form four conditions from two factors, visual
+adaptation andclassifier refit(Tab. 2). A and C keep the
+text prototypes adapted to the training images, and B and
+D refit the classifier in the frozen and in the adapted space,
+respectively. All four conditions share one router fitted in
+the frozen space, and C and D share the adapter.
+With the text-adapted prototypes held fixed, adaptation
+gained 0.39% and 0.45% (C−A) at 1 and 16 shots. When
+the classifier was instead refitted in each space, the same
+adaptation gained </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Routing operates on frozen features, which RtR stores for
+every training image of every arrived task. LetC ≤i =S
+k≤i Ck be the classes that have arrived up to stepiand
+A≤i ={(f 0(x), y) : (x, y)∈Sk≤i Sk}the stored features
+with labels. The text prototypes are kept fixed. Each arrived
+classchas a learnable shiftδ (i)c , and its routing prototype
+isr (i)c =p c +δ (i)c . Thisrouting refitadjusts the routing
+prototypes of all arrived classes jointly, so past and current
+classes compete under one selection criterion. Because fea-
+tures rather than images are stored, past images are never
+re-encoded and the refit optimizes only the shifts.
+Both refits in RtR minimize one objectiveJthat com-
+bines a cross-entropy term with two regularizers on the pro-
+totype shift. For a feature–label setZ, a candidate setC,
+prototypesP={p c}c∈C, and shiftsU={U c}c∈C,
+J(U;Z,C, P) = 1|Z| X(z,y)∈Z ℓ(z, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The recognition path refines the prediction of the current
+task in two steps. It first adapts the representation with
+a task-specific adapter and then refits the classifier in the
+adapted space. The adapterV i is trained with the backbone
+frozen. Withf i denoting the adapted encoder, the loss is
+Ladapt(Vi) = 1|Si| X(x,y)∈Si ℓfi(x), y;P,Ci,(2)
+with the current classesC i as candidates and the text-
+adapted prototypes, without routing shifts, as fixed classi-
+fier weights. The adapter is then frozen, and theclassifier
+refitminimizesJ(γ i;Z i,C i, P)in Eq. (1) fromγ i = 0on
+Zi ={(f i(x), y) : (x, y)∈ Si}, which yields the recogni-
+tion prototypesq c =p c +γ i,c forc∈ Ci.
+The two refits share Eq. (1) but differ in update scope,
+which decouples routing from adaptation. The routing refit
+updates the selection criterion over all arrived classes in the
+frozen space, and the classifier refit </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When taskiarrives, RtR runs text adaptation, the routing re-
+fit, adapter training, and the classifier refit in this order. The
+two refits use a fixed number of steps. Adapter training uses
+aconvergence-threshold per-task budget(CTPB), which as-
+signs each task a step budget from a reference budget for the
+whole sequence, with a fixed minimum per task. After the
+minimum number of steps, a plateau in training accuracy
+starts the final decay of the learning rate, so a task that fits
+quickly ends early and the steps saved remain available to
+later tasks. The appendix gives the rule and its constants.
+Inference first selects the task from the frozen feature
+f0(x). The candidates are all classesC all = STk=1 Ck. Tasks
+that have arrived up to stepi, and their classes, areSeen,
+and the rest, known by name only, areUnseen. Routing
+scores use the routing prototypes forSeenclasses and </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+zero-shot prototypes forUnseenclasses, so the classes of
+all tasks enter a single arg max:
+a(i)c (x) =
+
+
+
+s
+τ cos
 
-        <ul></ul>
+f0(x), r(i)c , c∈ C≤i,
+scos
+
+f0(x), pzsc , c∈ C all \ C≤i. (3)
+SinceSeenprototypes are refitted andUnseenones are not,
+5
+Method 1-shot 2-shot 4-shot 8-shot 16-shot
+Transfer Avg. Last Transfer Avg. Last Transfer Avg. Last Transfer Avg. Last Transfer Avg. Last
+Zero-shot CLIP [26] 63.5 59.5 59.5 63.5 59.5 59.5 63.5 59.5 59.563.559.5 59.563.559.5 59.5
+LwF [19] 56.4 52.1 48.5 54.2 52.4 52.0 52.0 52.7 55.6 49.8 53.0 59.2 47.7 53.2 62.8
+WiSE-FT [35] 63.1 51.2 52.0 60.4 51.8 53.5 57.7 52.6 55.0 55.0 53.4 56.5 52.3 54.2 58.0
+ZSCL [43] 62.1 57.2 58.1 61.3 57.9 59.4 60.5 58.6 60.7 59.8 59.3 62.0 59.0 60.0 63.4
+MoE-Adapters [39] 63.5 59.5 58.8 61.6 60.4 61.7 59.7 61.2 64.6 57.8 62.1 67.5 56.0 63.0 70.5
+DAC [4] 64.0 60.9 62.5 63.8 63.3 66.3 63.6 65.8 70.163.568.2 73.9 63.3 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>70.7 77.8
+Primal-RAIL [38] 61.5 61.3 64.6 61.5 63.7 68.8 61.5 66.2 73.0 61.5 68.6 77.2 61.5 71.1 81.4
+Dual-RAIL [38] 61.5 60.0 63.0 61.5 62.8 67.8 61.5 65.6 72.6 61.5 68.4 77.4 61.5 71.3 82.3
+S-Prompts [32] 60.8 58.4 60.4 60.8 59.8 63.0 60.8 61.3 65.6 60.8 62.7 68.2 60.8 64.2 70.8
+HiDe-Prompt [31] 60.8 58.5 59.1 60.8 61.1 64.1 60.8 63.8 69.1 60.8 66.5 74.1 60.8 69.2 79.2
+CLAP4CLIP [13] 60.8 58.2 58.5 60.8 59.3 61.6 60.8 60.4 64.7 60.8 61.5 67.8 60.8 62.6 71.0
+LADA [21] 62.4 60.9 64.6 62.2 63.8 69.2 62.0 66.8 73.8 61.8 69.7 78.4 61.5 72.7 83.1
+RtR (ours)64.5 65.1 70.0 64.0 68.0 74.2 64.2 70.9 78.562.572.2 81.161.673.6 84.1
+Table 3. Few-shot CL on X-TAIL, single runs. Transfer, Average, and Last accuracy (%). Bold marks the highest value per shot and metric.
+the temperatureτcalibrates the score scale between them.
+It is selected once on a separate benchmark (Sec. 5.1) and
+kept fixed </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and metrics.We evaluate on X-TAIL [38]
+withK∈ {1,2,4,8,16}and MTIL [43] withK∈
+{1,3,5}training examples per class. X-TAIL presents Air-
+craft [22], Caltech101 [5], DTD [2], EuroSAT [8], Flow-
+ers [24], Food101 [1], MNIST [18], Pets [25], Cars [16],
+and SUN397 [36] in this order, and MTIL inserts CI-
+FAR100 [17] after Caltech101 and evaluates each dataset
+with its own label space. Both protocols provide the class
+names and the task composition in advance and release the
+training images of a task only when it arrives, and all com-
+pared methods operate with the same information. Follow-
+ing [38, 43], we reportTransfer, the accuracy on tasks be-
+fore they are learned,Average, the mean over all evaluation
+stages, andLast, the final accuracy after the last task.
+Compared methods and implementation.We use Ope-
+nAI CLIP [26] with the ViT-B/16 [3] backbone as the pre-
+trained model </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference budget are
+fixed in advance for every shot setting and evaluation stage
+of both benchmarks. No hyperparameter of RtR was tuned
+on X-TAIL or MTIL. The baselines follow their published
+configurations with the few-shot adjustments described in
+the appendix, which also describes the inference protocol
+on MTIL.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>X-TAIL.At every shot, RtR obtains the highest Average
+and Last among the compared methods (Tab. 3). The Last
+margin is largest at 1 shot. Over the strongest baseline at
+each shot, the Last margin is 5.4, 5.0, 4.7, 2.7, and 1.0% for
+1/2/4/8/16 shots, and the 1-shot Last reaches 70.0%. Over
+three draws of the training examples at every shot of both
+benchmarks, the standard deviation of Last is at most 0.7%,
+and RtR keeps the highest Average and Last in the four set-
+tings where all compared methods are repeated over train-
+ing seeds (appendix). RtR has the highest Transfer at 1/2/4
+6
+Method 1-shot 3-shot 5-shot
+Transfer Avg. Last Transfer Avg. Last Transfer Avg. Last
+Zero-shot CLIP [26] 69.9 65.8 65.8 69.9 65.8 65.8 69.9 65.8 65.8
+WiSE-FT [35] 68.2 63.5 64.1 63.0 63.6 68.0 57.7 63.7 71.9
+ZSCL [43] 67.5 62.4 63.1 66.4 63.4 65.2 65.3 64.4 67.4
+MoE-Adapters [39] 69.0 66.1 65.5 69.0 68.7 70.8 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>68.9 71.4 76.1
+DAC [4] 68.8 66.6 66.6 68.4 69.8 72.2 67.9 73.0 77.9
+Primal-RAIL [38] 64.7 61.2 63.4 67.0 66.5 70.3 69.4 71.9 77.2
+Dual-RAIL [38] 64.7 60.3 62.2 67.0 66.3 70.0 69.4 72.3 77.9
+S-Prompts [32] 64.7 59.8 60.8 64.7 61.7 65.1 64.7 63.7 69.4
+HiDe-Prompt [31] 64.7 60.5 61.2 64.7 63.9 66.7 64.7 67.3 72.3
+CLAP4CLIP [13] 64.7 58.4 59.0 64.7 60.8 63.2 64.7 63.2 67.5
+LADA [21]70.064.3 63.0 70.0 67.9 69.7 70.0 71.6 76.4
+RtR (ours)70.0 67.7 68.6 70.2 71.7 76.1 70.1 73.2 79.1
+Table 4. Few-shot CL on MTIL, single runs. Transfer, Average, and Last accuracy (%). Bold marks the highest value per shot and metric.
+shots, while Zero-shot CLIP and DAC transfer better at 8
+and 16 shots.
+MTIL.RtR also obtains the highest Average and Last at
+1/3/5 shots (Tab. 4). The Last margin over the strongest
+baseline is 2.0, 3.9, and 1.2% at 1/3/5 shots, and the Average
+margin over DAC, the strongest baseline </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Removing any component of RtR lowers Last at both 1 and
+16 shots (Tab. 5). Removing Refine entirely,i.e., both the
+adapter and the classifier refit, costs 2.60% and 1.80% at 1
+and 16 shots. Removing only the classifier refit costs 2.21%
+and 1.28%, and removing only the adapter costs 1.02% and
+1.19%, so both parts of Refine contribute to the gain over
+the variant without it.
+Text
+adapt.
+Routing
+refit
+Visual
+adapter
+Classifier
+refit
+Last (%)
+1-shot 16-shot
+×✓ ✓ ✓69.75 83.82
+✓×✓ ✓69.08 83.68
+✓ ✓× ×67.39 82.29
+✓ ✓×✓68.97 82.90
+✓ ✓ ✓×67.78 82.81
+✓ ✓ ✓ ✓69.99 84.09
+Table 5. X-TAIL Last accuracy (%) with components of RtR re-
+moved. Removing text adaptation retrains the whole subsequent
+path, and removing the routing refit keeps the recognition mod-
+ules and applies no routing shift. Single runs. The last four rows
+share the router and text prototypes and correspond to conditions
+A to D of </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pre-trained model.With MetaCLIP [37]
+in place of OpenAI CLIP on the same ViT-B/16 archi-
+tecture (Tab. 10), RtR obtains the highest Transfer, Aver-
+age, and Last at both shots. The 1-shot Last margin over
+the strongest baseline grows to 5.8%, and the 16-shot Last
+reaches 85.6%, 0.8% above LADA, so the gains are not spe-
+cific to OpenAI CLIP.
+Method 1-shot 16-shot
+Transfer Avg. Last Transfer Avg. Last
+Zero-shot MetaCLIP 65.7 61.8 61.8 65.7 61.8 61.8
+Dual-RAIL [38] 65.0 64.3 67.7 65.0 74.8 84.5
+DAC [4] 66.5 66.7 68.2 65.8 73.1 79.6
+LADA [21] 66.3 64.1 66.8 65.7 76.0 84.8
+RtR (ours)67.0 68.4 74.0 65.9 76.9 85.6
+Table 10. Few-shot CL on X-TAIL with MetaCLIP ViT-B/16 as
+the pre-trained model. Transfer, Average, and Last accuracy (%).
+Bold marks the highest value per shot and metric.
+Task order.Under the second task order of ZSCL [43] on
+MTIL (Tab. 11), Last stays within 0.4% of the default </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A method can adapt on a device only if its peak memory
+fits [12], and peak memory usually grows withK. We
+therefore measure peak memory on X-TAIL as a function
+ofKon the RTX 3090 (24 GB) and the Jetson Orin NX
+(16 GB) for RtR, LADA, Dual-RAIL, MoE-Adapters, S-
+Prompts, and HiDe-Prompt, with batch size matched per
+shot. RtR uses the least memory in every setting on both de-
+vices, within 10.90–10.98 GB from 1 to 16 shots (Fig. 3; ap-
+pendix). On the Jetson Orin NX, LADA and HiDe-Prompt
+run out of memory from 8 shots, Dual-RAIL from 4 shots,
+and MoE-Adapters and S-Prompts in every setting, while
+RtR completes all five on both devices.
+1 2 4 8 16
+Shots per class
+10
+12
+14
+16
+18
+20
+22
+24Memory consumption (GB)</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We analyzed how representation adaptation serves each
+role in few-shot CL of VLMs and derived Route-then-
+Refine, which routes in a shared frozen space and refines
+each task in its own space. It reaches state-of-the-art
+final accuracy on X-TAIL and MTIL, and its low memory
+8
+usage allows adaptation on the evaluated edge device.
+RtR assumes known class names and stores one feature
+per training image, which future work may relax. Its
+scope is cross-domain streams with disjoint class sets,
+and same-domain tasks and longer streams are not eval-
+uated. The benefit of an update depends on which role it
+serves and which classifier uses the adapted representation.</blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>standard
+values of prior work on CL of VLMs. The temperature
+τ, the regularization coefficients, and the CTPB constants
+other than the reference budgetC, which follows the train-
+ing length of LADA (§G), were tuned on Split ImageNet-
+R [33], a benchmark independent of X-TAIL and MTIL,
+before evaluation on them. Split ImageNet-R divides the
+200 classes of ImageNet-R into ten tasks of 20 classes,
+each task with its own class names, and we used the same
+shot settings as on X-TAIL,K∈ {1,2,4,8,16}. Forτ,
+12
+the candidates{1.0,1.1,1.2,1.5}were compared by end-
+to-end top-1 accuracy on held-out validation examples of
+Split ImageNet-R, averaged over all incremental learning
+stages, and the best value,τ= 1.1, was fixed and applied
+unchanged to all evaluation stages and shot settings of both
+benchmarks. The sensitivity of the X-TAIL test results toτ
+and to the regularization coefficients is </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>wrong to correct after a change
+of condition is acorrection, and one that changes from
+correct to wrong is aloss. Each rate is computed over
+all test examples of a task and then averaged over tasks.
+Corrections and losses occur together in every comparison
+(Tab. A9). For example, A→B in the 1-shot setting corrects
+7.51% while losing 5.35%. The net gain of C→D is 2.86%
+in the 1-shot and 1.29% in the 16-shot setting.
+Repeated training-example draws.Table A10 reports the
+variability of the default configuration over three training-
+example draws. In the 1-shot X-TAIL setting, run 1 has
+the highest Average (65.15%) and the lowest Last (69.99%)
+of the three draws. Across all eight settings, the standard
+deviation of Last is at most 0.69% and that of Average at
+most 0.71%, both at 1 shot on X-TAIL, and below 0.6%
+15</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +433,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

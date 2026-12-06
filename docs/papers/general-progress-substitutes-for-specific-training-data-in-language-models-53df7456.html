@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>General progress substitutes for specific training data in language models</h1>
           <p class="hero-copy">Mark Marosi, Peter Antal</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,243 @@
             <p>Language models acquire their capabilities from training data, and developers withhold data during training to keep models from learning capabilities that could be misused. How long this delays a capability, and how much data is needed to acquire it later, is unknown. Here we show that the general progress a model m...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The work meets the highest standards of scientific rigor by combining formal derivations with vast, controlled experimental empirical evidence across five distinct domains and scaling up to 7B parameters. It features meticulous negative controls (e.g., permuted rules, random ablations) and objective execution benchmarks that rule out trivial confounders.</p>
+      <p>The manuscript transparently discusses limitations, including domain-specific differences in cost rates, the higher cost required for never-supervised models versus unlearned models, and single-run constraints for select larger 7B evaluations [E2404c4b116c55094-B0026, E2404c4b116c55094-B0037, E2404c4b116c55094-B0095].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:05:16.324791+00:00.</p>
+        <p>Coverage: 174718 of 174718 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>General progress substitutes for
+specific training data in language models
+Mark Marosi1, Peter Antal 1
+1Budapest University of Technology and Economics (BME), Budapest, Hungary
+Language models acquire their capabilities from training data, and developers withhold data during
+training to keep models from learning capabilities that could be misused. How long this delays a
+capability, and how much data is needed to acquire it later, is unknown. Here we show that the general
+progress a model makes on the rest of its training data substitutes for the data that was withheld. We
+withheld the training signal for individual skills in models of chess, Othello, molecular strings, bracket
+languages and web text. The delay of a withheld skill in larger models was predicted from smaller ones.
+A chess model never explicitly trained to respond to check ranked the legal responses almost as well
+as a </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>capability&#x27;s training data delays the capability by a predictable amount, that
+progress on the rest of the corpus substitutes for the withheld data, and that acquiring the capability once its
+data return becomes cheaper as models improve. We use target thinning, which removes a fixed fraction of a
+1
+arXiv:2611.24844v1  [cs.CL]  18 Nov 2026
+skill&#x27;s next-token targets from the training loss while every input token stays in the text, and then return the
+targets. Models are compared at matched background loss, the prediction error on held-out text outside the
+thinned targets. The experiments cover chess and Othello (Toshniwal et al., 2022; Li et al., 2023; Nanda et al.,
+2023b; Karvonen, 2024; McGrath et al., 2022), molecular SMILES strings (Weininger, 1988; Schwaller et al.,
+2019; Varadi et al., 2025), Dyck languages (Hewitt et al., 2020; Wen et al., 2023) and web text, in models of
+up to 7 </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>billion parameters.
+For king safety in chess, and for the capitals of countries in a 7-billion-parameter web-text model, the delay
+follows, with no fitted parameter, from a model that keeps all of the skill&#x27;s targets and one that keeps none;
+for the other skills the same form holds with fitted parameters. A model that never received the targets has
+learned much of the skill, and when the targets return it acquires the skill with a small fraction of the data
+needed from initialization. This cost falls as the model progresses: for each logit by which a supervised model
+at the same progress exceeds the acquisition level, about tenfold in chess and web text and fourfold in SMILES.
+These relations predict both trends reported by Rathi and Radford. The deficit that a filter leaves widens with
+progress, and the same progress makes the capability cheaper to acquire once its data return.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We asked by how much a skill is delayed when only a fraction of its examples is supervised. We trained
+decoder-only transformers whose hyperparameters transfer across scales (Dey et al., 2025; Yang et al., 2021)
+and kept a fraction𝑓 of the next-token targets selected by a skill-specific rule, the retained fraction, while
+every input token stayed in the sequence (Fig. 1a). In chess the rule is king safety, which applies when the
+side to move is in check, on about 7% of boards. King-safety competence𝑞 is the probability that the model
+assigns to legal escapes from check, relative to legal plus king-unsafe moves. Background loss𝐿 is the held-out
+prediction error on all positions outside the thinned targets. Comparing models at the same𝐿 separates the
+effect of a skill&#x27;s own targets from progress on the rest of the corpus (Fig. B1).
+We measured the delay as a shift of onset, the background </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loss at which competence reaches a fixed level.
+In 9.7M-parameter chess models, keeping 10% of in-check targets moved onset at a competence of 0.70 by
+0.40 nats towards lower background loss (Fig. 1e). Removing an equal density of random targets left onset
+unchanged, and giving every in-check target a loss weight of 0.1 produced the same competence as keeping
+10% at full weight (Fig. B2h,i).
+For king safety in chess, the delay can be derived from a model that keeps all of the targets and one that keeps
+none. If the prediction at a test position combines what the skill&#x27;s own targets teach, with weight𝑓, and what
+the rest of the corpus teaches, the odds of a legal escape are linear in the retained fraction,
+odds𝑥(𝐿, 𝑓)=𝑓odds 𝑥(𝐿,1)+(1−𝑓)odds 𝑥(𝐿,0).(1)
+The terms on the right are the odds at position𝑥 of a fully supervised and a never-supervised model at the same
+background loss. With </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>competence expressed as its log odds, thinning lowers the log odds at every position by
+logit𝑞𝑥(𝐿, 𝑓)−logit𝑞 𝑥(𝐿,1)=ln
+ 𝑓+𝜏 𝑥
+1+𝜏 𝑥
 
-        <ul></ul>
+, 𝜏𝑥
+1+𝜏 𝑥
+= odds𝑥(𝐿,0)odds𝑥(𝐿,1) .(2)
+Here𝑞𝑥 is the competence at position𝑥 and𝜏𝑥 is the corpus support, the contribution of the rest of the corpus
+in units of what the skill&#x27;s own targets add. The competence𝑞(𝐿, 𝑓) pools the positions. We use one corpus
+support𝜏(𝐿) for all positions, read from the never-supervised model as the value at which𝑓=0 reproduces its
+pooled competence. The ratio(𝑓+𝜏)/(1+𝜏)is the effective supervision.
+We tested the relation on thinned chess models. With the shift applied to every position of the fully supervised
+model and corpus support read from the never-supervised model, it gave the offsets of 15 thinned 9.7M models
+2
+In check Forced pass
+c 1 c c c c c 1 O
+Ring closure
+( [ { ( ) } ] )
+Bracket closing
+The keys to
+the box </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sensitivity, the pooled form describes 4,312 offsets
+from 109 chess trajectories at retained fractions from 0 to 0.7 with a residual standard deviation of 0.034
+logits (Fig. B2k). The relation also gave the offsets of 7-billion-parameter web-text models that kept 30% of
+the targets stating a country&#x27;s capital. In each of two seeds, the offsets derived from a fully supervised and a
+never-supervised model of that seed differed from the measured ones by 0.14 logits (root mean square) at 16
+background losses, less than half the 0.31 logits by which the measured offsets of the two seeds differed; the
+retained fraction alone missed them by 0.61 logits (Fig. 1c and Fig. B2n). Othello, SMILES, Dyck languages and
+web text show the delay (Fig. B4) and follow the pooled form with their own fitted sensitivities (Fig. 1d). With
+no fitted parameter, the relation missed the offsets of five skills of </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whole
+documents had a similar effect. Removing chess games that contain a check produced 78–87% of the delay
+obtained by thinning in-check targets to the share that the filter left (Fig. 1f).
+Because the response to thinning is stable across sizes, we calibrated it on small models and applied it to
+larger ones. Each prediction adds this response to the larger model&#x27;s own fully supervised trajectory, with no
+parameter fitted to the thinned model. For chess fractions, sizes and learning-rate schedules (Hägele et al.,
+2024) omitted from calibration, median errors were 0.026–0.040 logits, and the response calibrated up to 431M
+parameters predicted models of 1.28B and 3.0B (Fig. 1g and Fig. B2a,b). On web text, responses calibrated
+at 60M–1B predicted the onset shifts of six thinned skills in 7-billion-parameter models with a mean error of
+0.058 nats (Fig. 1h and Fig. B5).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The derivation attributes part of a skill to the rest of the corpus, so we examined what a model trained without
+a skill&#x27;s targets predicts at the skill&#x27;s positions. We assigned every output token at 8,313 held-out in-check
+positions to a class of move (Fig. 2a). A chess model trained without in-check targets placed about half of
+its probability on moves that would be legal if the king were not in check, 0.48 for the 64M model at its last
+snapshot against 0.02 for the fully supervised model. Where two or more replies were legal, its most probable
+legal reply was the move played in the game at 0.64 of positions, against 0.68 for the fully supervised model
+and 0.30 by chance (Fig. 2b).
+Under target thinning, replies to check remain in the text the model reads. We therefore trained chess models
+on games in which no check occurs. At the first check of a held-out game, these models ranked </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the move
+played first among the legal replies in 0.65–0.68 of games at 9.7M–163M parameters, against 0.68–0.71 for
+fully supervised models. Their preference followed the position: in pairs of positions in which the same two
+quiet moves exchange legality, they preferred the legal move on both boards in 0.65 of pairs at 9.7M and
+0.78 at 163M, against 0.93–0.97 for fully supervised models and zero for a ranking that ignores the board
+(Fig. 2e–g).
+When the in-check targets were returned to the training loss of the 64M model, the first million tokens, 0.9%
+of the tokens needed from initialization, moved a third of the probability away from moves that ignore the
+4
+2.6 2.2 1.8
+0
+0.25
+0.5
+0.75
+1
+never supervised
+2.6 2.2 1.8
+fully supervised
+Probability at in-check positions
+Background loss (nats)
+other moves
+not a move here
+king into attack
+ignores the check
+legal-move mass
+legal </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measured how much data a never-supervised model needs to acquire the skill once its targets return. We
+returned the targets at checkpoints along the training of a source model, a model trained without the skill&#x27;s
+targets, and trained until competence reached a fixed level, the acquisition level (Fig. 3a). The acquisition
+cost is the number of tokens this took, relative to the tokens a same-size model needs to reach the level from
+initialization (Hernandez et al., 2021). When the targets returned, chess source models had a king-safety
+competence of 0.32–0.50, below the acquisition level. From each source run&#x27;s lowest-loss checkpoint, acquisition
+required at most 0.10–0.78% of the tokens needed from initialization, and 3.1–7.5% when the 50 preceding
+steps that restore the optimizer state, which contain none of the returned targets, are also counted (Fig. D1e).
+To test whether this </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>saving is specific to the withheld skill, we used a control rule that applies one fixed
+permutation of the move labels to every in-check target. The permuted rule matches the true escapes in
+entropy and attainable accuracy, but its targets are the permuted labels and not the escaping moves, and from
+initialization the two rules needed the same number of tokens to within a factor of 1.06. From the same source
+checkpoints, the permuted rule needed 2.4–16 times the tokens of the true rule (Fig. 3b). The cost changed
+little with batch size. For returns of 25 steps or more, a fourfold smaller batch needed 1.1–1.65 times the tokens
+in 4.3–6.6 times as many steps (Fig. D1j).
+We asked what determines the cost across checkpoints, model sizes and returned shares. For a returned share𝑠,
+the acquisition loss is the background loss at which a model trained with that share from the start reaches </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+acquisition level. The logit distance is the log odds of the acquisition level minus the log odds of a same-size
+model trained with the returned share, read at the background loss at which the targets return. A negative
+distance, which we call a surplus, means that the source model has passed the acquisition loss. Source models
+that received their targets before reaching the acquisition loss acquired the skill when their own background
+loss reached it, with a median difference of at most 0.04 nats, and their cost was the training needed to get
+there (Fig. 4b and Fig. D2h).
+Below the acquisition loss, each logit of surplus lowered the cost about tenfold in chess and web text and
+fourfold in SMILES. The cost fell by1.12±0.04 decades per logit in chess,0.91±0.04 in web text and
+0.59±0.07 in SMILES, in 312 runs from 27 source runs (Fig. 4a,c and Fig. D2). The rates differed between </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test the cost relation at a larger scale, we withheld the targets that state a country&#x27;s capital in 7-billion-
+parameter web-text models, kept every input, and returned the targets at six checkpoints in each of two seeds.
+From the last three checkpoints, in order, one seed reached the acquisition level with 15%, 11% and 1.8% of the
+tokens needed from initialization and the other with 22%, 12% and 1.1%. From the three earlier checkpoints
+neither seed reached it (Fig. 3c and Fig. E1a,c). A permuted assignment of capitals to countries needed 12
+times the tokens of the true one from the final checkpoint, and 1.3 times from initialization.
+8
+At the same logit distance, the 7B costs were close to those of much smaller models (Fig. 4a), at 0.28–1.45
+times the values of the single line fitted to chess, web text and SMILES at 9.7M–431M (Fig. 4b,e). Across those
+sizes, the cost at a given logit </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distance fell by a further0.28±0.09 decades for each tenfold increase in size
+(Fig. 4e).
+A whole domain returned in the same way. A 7B model trained with Rust documents filtered to 3% of their
+share predicted Rust terms with 52% accuracy, against 76% for the unfiltered model at matched background
+loss. Continued on the unfiltered corpus, it closed half of this gap with 2.1% of the tokens the unfiltered model
+had needed from initialization to reach the same accuracy (Fig. 3f and Fig. E1j). On 212 Rust function tasks
+it compiled 18% of its sampled completions at the return, against 45% for the unfiltered model, and 37%
+against 41% after 13% of its training tokens (Fig. 3f). Of 12 models of 20M–300M parameters trained without
+astronomy, Rust or Chinese documents, 11 closed half of the accuracy gap with 1.9–7.5% of the domain tokens
+needed from initialization, and this share showed no trend </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compared never-supervised source models with models from which a learned skill had been removed.
+In chess models from 9.7M to 163M parameters and at matched background loss, these were models whose
+targets were withdrawn after the skill was learned and models from which the skill was unlearned by gradient
+ascent (Jang et al., 2023) or by misdirecting its representation (Li et al., 2024). With all targets returned,
+never-supervised models needed 5–20 times more tokens, depending on the route, than models that had once
+had the skill and started from the same legal-move probability mass (Fig. 5a,b and Fig. F1a,c). With 10% of
+the targets returned, never-supervised models reached the acquisition level in 5 of 13 cases, and models from
+the other routes in 51 of 52, of which 26 were at that level when the targets returned (Fig. 5c and Fig. F1b).
+When training resumed without in-check </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All models are dense pre-norm decoder-only transformers, with width and depth scaled together across seven
+sizes from 0.76M to 163M non-embedding parameters, and chess models of 431M, 1.28B and 3.0B. CompleteP
+parameterization (Dey et al., 2025) (𝛼=1 ), anchored at 2.2M parameters, transfers learning rates across
+sizes. The main recipe uses AdamW (Loshchilov and Hutter, 2019) with a peak learning rate of 0.004, weight
+decay 0.1 and a warm-up–stable–decay schedule indexed in tokens per parameter. The constant-rate chess
+models (9.7M–3.0B) use a 15M-token warm-up and batches of 64 sequences. Sequences have 2,048 tokens.
+FineWeb-Edu models use a constant learning rate of 0.008 after warm-up. Dolma models have the Llama
+architecture as implemented in HuggingFace Transformers, without CompleteP, and use weight decay 0.05,
+batches of 128 sequences and, after a 32-step warm-up, a constant </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Target thinning removes the next-token loss at a skill&#x27;s targets unlessℎ(𝑝)&lt; 𝑓 , withℎ a deterministic hash of
+the stream position𝑝 and 𝑓 the retained fraction. Inputs are never changed, and the training loss is the mean
+cross-entropy over the retained targets. The thinned targets are in-check boards in chess (7.1% of tokens),
+forced passes in Othello (0.73%) and ring-closing digits in SMILES (5.17%). In web text, programmatic labellers
+mark closing brackets, number-marked auxiliaries, repeated 4-gram completions and counting sequences, and
+two factual relations, country capitals and city countries, are thinned by masking answer mentions within 128
+tokens after their subject.
+Competence is read on a fixed held-out split. In chess, every vocabulary token at an in-check board is assigned
+to an exact legality class, and king-safety competence is𝑞=legal/(legal+king-unsafe) probability </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mass.
+Competence is the probability of the pass token at forced-pass positions in Othello, of the true closing digit
+in SMILES and, for web-text agreement, of the true form relative to the true plus the other-number form of
+is/are,was/wereandhas/have. Background loss is the held-out cross-entropy, in nats, at all targets outside the
+thinned ones; in Othello it is taken at positions with two or more legal squares, and in the Dolma models at
+targets outside every labelled class. Onset is the background loss, interpolated between log-spaced checkpoints
+(21–36 per chess run on the warm-up–stable–decay schedule and 52–76 on the constant rate), at which
+competence crosses a stated level:𝑞=0.70 , 0.75 and 0.80 in chess, where𝑞=0.659 lies on the plateau of the
+fully supervised trajectories, 0.4 in Othello and 0.6 in SMILES. Runs that do not reach a level are censored
+at their final background </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is the background loss at the first evaluation of the return run, when the targets return: after the 30
+preceding steps in chess with the warm-up before the return and in web text, and at the stored checkpoint
+with the warm-up at the return (chess, SMILES and Othello).
+Acquisition cost is modelled as𝑃+10 𝑎+𝑏min(𝑥,0) . The progress term𝑃 is the number of tokens the source run
+needs to bring its own background loss from𝐿0 to 𝐿∗(𝑠), divided by the tokens from initialization; it is zero
+when 𝐿0≤𝐿∗(𝑠) and has no parameter fitted to the costs. The main-text rates are from a maximum-likelihood
+15
+fit with an intercept𝑎, a rate𝑏 and a residual variance for each domain and a random intercept for each source
+run, over the 312 runs with a reference that reached the acquisition level in chess (159 runs, 12 source runs),
+web text (88, 11) and SMILES (65, 4) at 9.7M–431M parameters. The rates differ </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Rust-filtered 7B model after 15,000 steps is continued with its optimizer state on the unfiltered corpus, at
+the same learning rate and batch, for 0.5B tokens on data blocks that neither it nor model B has read, and
+model B, the unfiltered model of Fig. 3f, is continued from its own state on the same blocks. Term accuracy on
+the Rust evaluation documents is smoothed over five evaluations in logit, and the gap is the mean of model B&#x27;s
+first five evaluations minus the filtered model&#x27;s accuracy at the return (0.764 and 0.517). For each fraction
+of the gap, the tokens after the return are divided by the tokens at which model B, evaluated on the same
+documents from initialization, first reached that accuracy. Half of the gap closed after 9.4M tokens against
+450M from initialization, three quarters after 3.4% and nine tenths after 13%. Before the return the filtered
+model had read 259,000 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference-labelled Rust tokens, the Rust content of 117M tokens of the unfiltered
+stream; with these counted, its Rust tokens at the three points are 28%, 13% and 18% of those model B had
+read at the same accuracy. The data order of the 7B models reads rows that hold 55 of the 290 Rust evaluation
+documents. On the 235 that it does not read, the single-evaluation accuracies of model B and the filtered
+model at the return are 0.746 and 0.509, against 0.753 and 0.517 on all documents, and the fraction of the gap
+closed at each of seven saved states of the continuation is within 0.02 of its value on all documents. Working
+behaviour is scored on 212 Rust function tasks: ten completions per task are sampled at temperature 0.8,
+compiled with the hidden assertions and run in a sandbox, and compile and pass rates are fractions of the
+2,120 completions. At the return the filtered model compiled </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The unit of replication is a training run from one initialization seed. The thinned models of the controlled
+domains have three to five seeds per size up to 64M parameters and one to three at 163M and 431M; designs
+with one or two source runs per size are stated in their sections. Web text has two seeds per design at 300M
+and 1B, three at 7B and four per size in the isolated contrasts; the capital returns at 7B have two seeds, and
+the document-filter pair at 1B, the Rust-filtered 7B model and the domain returns at 20M–300M are single
+runs at seed 0. The chess models trained on games without a check have one seed per size, and each set
+of replies in the transfer test has one run. Checkpoints of a run, and the returns that start from them, are
+repeated measurements of that run, so cost fits include a random intercept for each source run or standard
+errors clustered by source run. A value </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +327,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>WMem: Learning to Remember by Modeling Memory Dynamics with World Models</h1>
           <p class="hero-copy">Huizu Lin, Tao Huang, Peixi Wu, Chengkai Huang, Zijie Liu, Xiangyu Yu, Jitong Song, Yansong Peng, Hebei Li, Lina Yao, Xiaoyan Sun</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,278 @@
             <p>Large language model (LLM) agents require persistent memory for extended interactions, yet existing memory-update methods struggle to preserve useful information reliably. Heuristic strategies may discard valuable memories, while learning-based approaches discover update policies through trial-and-error feedback. Ev...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a methodologically clear and technically solid RL formulation for agent memory management. The evaluation is conducted across established standardized benchmarks with clear out-of-domain splits and thorough ablations, providing credible scientific evidence.</p>
+      <p>The authors identify limitations regarding degraded performance at longer interaction histories (128K context), increased uncertainty over multi-step prediction horizons, and marginal improvements under heavy noise (0.7 noise level on PersonaBench).</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:20:52.600862+00:00.</p>
+        <p>Coverage: 59526 of 59526 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language model (LLM) agents require persistent memory
+for extended interactions, yet existing memory-update methods
+struggle to preserve useful information reliably. Heuristic strategies
+may discard valuable memories, while learning-based approaches
+discover update policies through trial-and-error feedback. Even
+successful policies can mistakenly remove important information
+during individual updates, with such errors going unnoticed when
+the discarded memories happen not to be needed for downstream
+answers. Without assessing memory changes at each update, meth-
+ods struggle to provide fine-grained feedback for reliable memory
+evolution. To address these challenges, we introduceWMem, a
+framework that learns memory-update policies through world mod-
+eling and step-level predictive feedback. WMem comprises three
+complementary components: World Modeling for Memory Dynam-
+ics, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Step-Level Predictive Feedback, and Memory Damage Check.
+The Memory World Model shares parameters with the policy and
+predicts whether information will be preserved, revised, or absent
+after the next update, using supervision from observed trajectories.
+Step-Level Predictive Feedback leverages prediction accuracy to
+guide the policy toward more appropriate update decisions for indi-
+vidual memory units, weighting guideline scores by the likelihood
+of observed memory dynamics. Memory Damage Check assesses
+changes against dialogue evidence and penalizes unsupported re-
+visions, unjustified omissions, and loss of contextual conditions.
+Experiments on PersonaMem, PrefEval, and PersonaBench demon-
+strate substantial overall improvements over strong baselines across
+extended interaction histories and noisy contexts.
+CCS Concepts
+•Computing methodologies → Natural language </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory Dynamics Representation and Supervision.We character-
+ize memory dynamics through the evolution of information units
+across consecutive memory states. For trajectory𝜏, a determinis-
+tic procedure extracts the sets of complete textual units from the
+memory𝑚𝑡 at the step𝑡:
+{𝑢𝑡,𝑗}𝐾𝑡𝑗=1 =ExtractUnits(𝑚 𝑡),(9)
+where𝐾𝑡 is the number of extracted units. The procedure retains
+intact memory lines, preserving temporal qualifiers, contextual
+conditions, and negations. Each unit may contain multiple related
+facts, allowing its content to be tracked together with the condi-
+tions under which it applies. We describe each unit&#x27;s state in the
+subsequent memory using three labels:
+Z={preserved,revised,absent}.(10)
+A unit ispreservedif its substantive content and qualifying condi-
+tions remain expressed, including through paraphrase. It isrevisedif
+corresponding information remains but its value, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>validity, temporal
+scope, or contextual conditions change. It isabsentif the subsequent
+memory no longer expresses the information it conveys. These cate-
+gories capture semantic changes rather than differences in wording
+alone. To obtain supervision, a frozen Qwen2.5-7B-Instruct annota-
+tor𝐽 state compares each unit with the subsequent memory:
+𝑧𝑡,𝑗 =𝐽 state(𝑢𝑡,𝑗,𝑚𝑡,𝑚𝑡+1),(11)
+where𝑧𝑡,𝑗 ∈Z denotes the dynamics pseudo-label of unit 𝑗 at
+step𝑡. Labels ofpreservedorrevisedrequire supporting quotations
+from𝑚𝑡+1 . The labels supervise learning of memory dynamics
+by describing observed information changes, without establishing
+whether those changes are justified to train predictive world model.
+Shared-Parameter World Model.For each annotation, we con-
+struct a prediction prompt from prediction instruction prompt𝑃𝑝𝑟𝑒𝑑 ,
+policy prompt𝜅𝑡 , generated memory𝑚𝑡 , and extracted unit𝑢𝑡,𝑗 :
+𝑣𝑡,𝑗 </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>=Aggr(𝑃 𝑝𝑟𝑒𝑑,𝜅𝑡,𝑚𝑡,𝑢𝑡,𝑗).(12)
+The world model shares all language-model parameters𝜃 with the
+memory policy model. Given𝑣𝑡,𝑗 , it predicts the unit&#x27;s state after
+the next memory update. The next context chunk𝑐𝑡+1 and memory
+𝑚𝑡+1 are excluded from the prediction input, as are annotation
+quotations, reference answers, and reward values. Thus, future
+information supplies the training target but is not available to
+the predictor. LetBpred denote the set of memory units examples
+(𝑣𝑡,𝑗,𝑧𝑡,𝑗). We map the three dynamics labels (preserved, revised,
+absent) to single tokens using ℓ :Z →{A, B, C} and train the
+model to generate label token followed byEOS. Prediction objective
+WMem: Learning to Remember by Modeling Memory Dynamics with World Models WWW &#x27;27, May 10–14, 2027, Dublin, Ireland
+averages negative log-likelihood over these two target tokens:
+Lpred =− 12|Bpred| ∑︁(𝑣𝑡,𝑗,𝑧𝑡,𝑗)∈B pred h log𝜋𝜃 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Guideline scores assess update quality, while predictive likelihoods
+indicate how well the world model captures the resulting informa-
+tion changes. We combine these complementary signals through
+bounded weights that adjust each update score&#x27;s contribution to
+the process reward, incorporating learned memory dynamics into
+trajectory-level optimization of the memory policy.
+Predictive Likelihood.Before updating the policy model, we eval-
+uate the state labels using the previous parameter snapshot 𝜃old.
+We compute the mean negative log-likelihood of their observed
+labels obtained by the annotaor above:
+𝑑𝑡 =− 1|𝐾𝑡−1| 𝐾𝑡−1∑︁𝑗=1 log𝜋𝜃old ℓ(𝑧𝑡−1,𝑗)|𝑣 𝑡−1,𝑗 ,(14)
+whereℓ(𝑧𝑡−1,𝑗) is the label token corresponding to the annotated
+information state, and𝑣𝑡−1,𝑗 is the associated prediction prompt.
+Probabilities are computed over the full vocabulary without renor-
+malization over label tokens. We </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>convert it into update weight:
+𝑤𝑡 =1+𝜂exp(−𝑑 𝑡)(15)
+Here, exp(−𝑑𝑡) is the geometric mean of the observed state-token
+probabilities. The weight is attached to update𝑡, which produces
+the memory in which the labeled changes are observed. The first
+update and updates without valid labels receive unit weight.
+Weighted Process Reward.For a trajectory with 𝑛 updates, each
+guideline score𝑔𝑡 evaluates how well the corresponding update fol-
+lows the fixed memory-management guideline, including informa-
+tion retention, evidence integration, and organizational consistency
+according to [29]. We aggregate these scores as:
+𝑅𝑓 =
+˝𝑛
+𝑡=1𝑤𝑡𝑔𝑡˝𝑛
+𝑡=1𝑤𝑡
+.(16)
+Inspired by Nemori [20], which uses discrepancies between pre-
+dicted content and observed interactions to identify missing knowl-
+edge and enrich semantic memory. We bring this predictive per-
+spective to policy learning: the auxiliary objective </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Predictive likelihood does not establish whether a memory change
+is justified, while overall guideline scores may overlook localized
+information damage. We therefore introduce an evidence-grounded
+penalty that explicitly accounts for unsupported changes, unjusti-
+fied omissions, and loss of essential conditions.
+For update𝑡, we obtain𝐾𝑡−1 memory units from the previous
+memory𝑚𝑡−1 , independently of the generated update. A frozen
+evaluator examines these units using current chunk, retrieved ex-
+cerpts from already-consumed dialogue, and the updated memory.
+We consider three damage categories:unsupported change,unsup-
+ported drop, andlost condition. The last category captures removal
+of a material temporal, contextual, or negation constraint. Valid
+revisions, reasonable compression, and justified removal receive no
+penalty. For a selected unit𝑗, We define:
+𝐷𝑡,𝑗 =I[a damage annotation </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>passes evidence checks].(17)
+An annotation must cite an exact quotation from a supplied raw-
+dialogue source. Claims of changed content additionally require
+a quotation from the updated memory. Ambiguous, malformed,
+and unsupported annotations receive𝐷𝑡,𝑗 = 0. The trajectory-level
+damage score is computed as follow:
+𝑅𝑝 =
+˝𝑛
+𝑡=1
+˝𝐾𝑡−1
+𝑗=1 𝐷𝑡,𝑗˝𝑛
+𝑡=1𝐾𝑡−1
+.(18)
+All selected units remain in the denominator, including those with
+uncertain or rejected annotations. Thus, abstention does not in-
+crease the contribution of other penalties. Evidence checks use only
+already-consumed dialogue and do not access unread chunks or
+reference answers. They provide conservative process supervision,
+while remaining subject to frozen evaluator&#x27;s semantic judgment.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Combined trajectory reward.For each trajectory 𝜏, we combine
+the answer reward𝑅𝑎, predictively weighted guideline reward𝑅𝑓 ,
+and memory damage penalty𝑅 𝑝 to obtain the trajectory reward:
+𝑅= 12 𝑅𝑎+𝑅 𝑓 −𝜆𝑑𝑅𝑝,(19)
+where𝑅𝑎∈{ 0, 1} indicates whether the final answer𝑦∗ is equal to
+ˆ𝑦, providing task-level feedback on the usefulness of the maintained
+memory. The nonnegative penalty𝑅𝑝 measures evidence-supported
+memory damage, and 𝜆𝑑 controls its contribution. The resulting
+rewardsR =(𝑅 1,...,𝑅 𝑖,...,𝑅 𝐺) are used for group-relative advan-
+tage estimation.
+Group-relative policy optimization.For each training instance,
+we sample𝐺 trajectories using the policy𝜋𝜃old. We compute each
+trajectory&#x27;s advantage by centering its reward within the group:
+¯𝑅= 1𝐺 𝐺∑︁𝑖=1𝑅𝑖, 𝐴 𝑖 =𝑅𝑖− ¯𝑅.(20)
+We use𝐺= 2and omit normalization by the within-group standard
+deviation. The resulting group-relative advantage𝐴𝑖 is </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>assigned to
+all generated memory and answer tokens in trajectory𝜏𝑖 and used
+in the clipped GRPO objective. Therefore, the predictive feedback
+and the memory damage assessment guide policy learning through
+the all combined trajectory reward.
+WWW &#x27;27, May 10–14, 2027, Dublin, Ireland H. Lin et al.
+Table 1: Overall comparison across eight evaluation settings. We report results on PersonaMem (32K/128K) (In-Domain),
+PrefEval (Explicit/Implicit) (Out-of-Domain), and PersonaBench under different noise levels (Out-of-Domain). Higher is better.
+The best and second-best results in each column are highlighted in light red and light blue, respectively.
+Method PersonaMem PrefEval PersonaBench (Noise Level)32K 128K Explicit Implicit w/o Noise 0.3 0.5 0.7 Overall
+Long Context 34.60 25.05 31.70 30.80 29.00 19.10 17.83 13.00 26.94
+RAG 47.40 38.90 47.80 32.40 29.09 28.16 24.31 23.00 36.46
+Mem0 46.02 39.67 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>57.60 46.40 17.60 19.75 19.22 17.80 37.81
+A-Mem 47.06 38.22 62.30 52.80 30.32 28.56 25.19 24.45 42.44
+LightMem 48.79 39.93 64.20 54.80 19.08 18.74 19.65 17.80 40.89
+MemAgent 56.40 48.40 75.30 65.50 20.10 19.29 16.57 16.20 46.95
+Mem-𝛼 55.36 47.45 73.30 63.40 19.37 17.68 16.4 12.33 45.40
+MemSkill 54.33 49.25 80.20 68.20 32.67 29.53 26.31 25.87 51.53
+MemCoE 62.88 52.69 81.60 76.50 32.69 29.96 26.83 25.56 55.20
+WMem (Ours) 71.11 58.64 85.30 81.30 33.87 30.27 27.70 25.70 59.19
+GRPO-based policy optimization.We optimize the policy using
+group-relative advantages𝐴𝑖 computed from the combined trajec-
+tory rewards. For each generated token𝑎𝑖,𝑘 with contextℎ𝑖,𝑘, let
+𝜌𝑖,𝑘(𝜃)=𝜋 𝜃(𝑎𝑖,𝑘|ℎ 𝑖,𝑘)/𝜋𝜃old(𝑎𝑖,𝑘|ℎ 𝑖,𝑘) denote the policy probabil-
+ity ratio. The policy objective is:
+LGRPO =− 1𝑍 ∑︁𝑖,𝑘 𝑀𝑖,𝑘 min𝜌𝑖,𝑘(𝜃)𝐴𝑖,
+clip𝜌𝑖,𝑘(𝜃),1−𝜖,1+𝜖 𝐴𝑖+𝜆 KLLKL (21)
+where𝑀𝑖,𝑘 masks valid generated tokens,𝑍= ˝𝑖,𝑘𝑀𝑖,𝑘, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The auxiliary predictor and the memory policy share parameters,
+so their gradients may favor different updates. We regulate the
+strength of prediction learning using their gradient alignment:
+gGRPO =∇𝜃LGRPO,g pred =∇𝜃Lpred.(22)
+Their cosine similarity is computed as:
+𝑐𝑠 = ⟨gGRPO,g pred⟩∥gGRPO∥2∥gpred∥2.(23)
+We set𝑐𝑠 = 0when either norm is zero or the similarity cannot be
+computed reliably. The alignment factor is:
+𝑓𝑠 =1+𝜉clip(𝑐 𝑠,−1,1),(24)
+where𝜉=0.1. This bounds the modulation to𝑓 𝑠∈[0.9,1.1].
+After obtaining the total reward including task reward, stepped
+guideline reward and the penalty reward, we can get the per-step
+objective with the world agent predictive loss:
+LWMem =L GRPO+𝛽𝑠 sg(𝑓𝑠)Lpred.(25)
+where the𝛽(𝑠) we set here is 0.002. The alignment factor is com-
+puted from the current gradients and held fixed during the update,
+without second-order differentiation. We then apply the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>initialize WMem with Qwen2.5-7B-Instruct [32], sharing param-
+eters between the memory update policy and the world model.
+Additionally, we employ a separate, frozen Qwen2.5-7B-Instruct
+model as the memory dynamics annotator to identify memory state
+transitions, whose parameters remain fixed throughout training.
+All the Experiments were conducted on 8 NVIDIA H200 GPUs. For
+retrieval, we adopt all-MiniLM-L6-v2 [25] and retrieve the top-10
+candidate. We use AdamW with a learning rate of10 −6 and 20
+warmup steps. The predictive loss coefficient is set as2× 10−3. Pre-
+dictive reward weighting and gradient-alignment modulation both
+use a scale of 0.1. The final reward equally weights task success and
+Table 2: Ablation study of each components of WMem on
+PersonaMem and PrefEval benchmarks.
+Setting PersonaMem PrefEval32K 128K Explicit Implicit
+WMem 71.11 58.64 85.30 81.30
+w/o Penalty 69.46 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>57.06 80.40 77.60
+w/o EOS 68.51 56.44 79.50 74.20
+w/o SF (Step Feedback) 68.25 56.11 77.30 73.70
+w/o𝐿𝑝𝑟𝑒𝑑 68.17 54.64 76.10 73.50
+w/o Penalty &amp; SF 68.08 55.99 75.80 71.40
+w/o Coefficient 66.18 55.01 74.60 68.80
+Table 3: Effectiveness of the world agent&#x27;s prediction horizon.
+PersonaMem PrefEval
+Setting 32K 128K Explicit Implicit
+1-Step Horizon 71.11 58.64 85.30 81.30
+2-Step Horizon 66.18 56.44 78.50 77.70
+3-Step Horizon 65.31 49.21 78.00 77.50
+the prediction-weighted guideline score, with a damage penalty
+coefficient of 0.01. More detailed information about the benchmarks
+and training parameters are provided in supplemental materials.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overall performance.Table 1 shows that WMem achieves the
+best results in seven of the eight evaluation settings, with an over-
+all score of 59.19 compared with 55.20 for the strongest baseline,
+WWW &#x27;27, May 10–14, 2027, Dublin, Ireland H. Lin et al.
+Figure 4: Case studies across three benchmarks. WMem recalls reading-related pressure (left), applies a narrative-learning
+preference (middle), and correctly identifies employment status (right). Excerpts are condensed for readability.
+Figure 5: Effect of the prediction loss coefficient 𝛽 on
+PersonaMem-32K (line) and PrefEval Explicit/Implicit (bars).
+MemCoE. On PersonaMem, WMem achieves 71.11 and 58.64 in the
+32K and 128K settings, respectively, exceeding MemCoE by 8.23
+and 5.95 percentage points. These improvements support the effec-
+tiveness of the learned memory-update policy across both context
+lengths. Nevertheless, performance </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decreases in the 128K setting
+for all methods, highlighting the difficulty of maintaining useful
+information over longer interaction histories.
+Out-of-domain generalization.WMem also improves perfor-
+mance on PrefEval and PersonaBench without benchmark-specific
+policy training. On PrefEval, it achieves 85.30 and 81.30 in the ex-
+plicit and implicit settings, surpassing MemCoE by 3.70 and 4.80
+percentage points, respectively. The improvement in the implicit
+setting suggests that the learned policy can retain evidence use-
+ful for responding to preferences that are not directly stated. On
+PersonaBench, WMem achieves the highest scores without noise
+and at noise levels of 0.3 and 0.5, outperforming MemCoE by 1.18,
+0.31, and 0.87 percentage points, respectively. At a noise level of
+0.7, WMem scores 25.70, slightly below MemSkill&#x27;s 25.87 but above
+MemCoE&#x27;s 25.56. These results indicate </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Effect of individual components.Table 2 shows that all ab-
+lated variants underperform full WMem across all four settings.
+Removing predictive step feedback reduces accuracy by 2.86 and
+2.53 percentage points on PersonaMem-32K and 128K, respectively,
+and by 8.00 and 7.60 points on PrefEval Explicit and Implicit. Re-
+movingLpred lowers PrefEval Explicit and Implicit accuracy by
+9.20 and 7.80 points, respectively, supporting the value of predic-
+tive supervision for out-of-domain performance. Removing the
+WMem: Learning to Remember by Modeling Memory Dynamics with World Models WWW &#x27;27, May 10–14, 2027, Dublin, Ireland
+penalty or EOS also consistently reduces accuracy across bench-
+marks. Jointly removing the penalty and step feedback performs
+worse than removing either component alone across all four set-
+tings and removing the coefficient yields the lowest accuracy.
+Prediction horizon and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +362,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +378,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-04</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:07</li><li>Last seen by Paper Scout: 2026-12-05 22:57:03</li></ul>
+            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-04</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:07</li><li>Last seen by Paper Scout: 2026-12-06 12:59:03</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2611.41270</li><li>arXiv: 2611.41270</li><li>OpenAlex: W7241988695</li><li>OpenAlex IDs: W7241988695</li><li>arXiv IDs: 2611.41270</li></ul>
           </section>
           <section class="detail-panel">

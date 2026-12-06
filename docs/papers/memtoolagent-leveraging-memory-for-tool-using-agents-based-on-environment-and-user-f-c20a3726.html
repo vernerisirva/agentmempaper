@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>MemToolAgent: Leveraging Memory for Tool Using Agents Based on Environment and User Feedback</h1>
           <p class="hero-copy">Suleyman Armagan Er, Danilo Ribeiro, Yogesh Virkar, Surafel Lakew, Adi Kalyanpur, James Gung, Thomas Delteil, Arshit Gupta</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,348 @@
             <p>Modern large language model (LLM) agents can use external tools to help users solve complex tasks. However, for problems that require learning from long-term historical events or from previous agent-environment interactions, LLM agents are required to use memory mechanisms to store and retrieve experiences. While so...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The contribution provides a clean, well-scoped architectural improvement for LLM agent memory that is systematically benchmarked and ablated against relevant alternatives with transparent reporting of token usage and design tradeoffs.</p>
+      <p>Limitations are clearly addressed, including the cold-start problem, restricted tool suite scale (under 40 tools), single-run evaluations, and restriction to single-turn conversational benchmarks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:07:15.035805+00:00.</p>
+        <p>Coverage: 54619 of 54619 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>without re-
+quiring LLM fine-tuning. In summary, this
+work has three main contributions: (1) a uni-
+fied memory entry format that improves both
+general-purpose and personalized tool use with-
+out LLM fine-tuning, (2) a reflection-based
+memory extraction that uses environment and
+user feedback to distill wrong executions into
+critiques to store, and (3) a retrieval module
+that chooses how many past experiences to
+use based on the memory similarity distribu-
+tion. MemToolAgent achieves 29%, 80%, and
+17% relative improvements compared to strong
+baselines on the WorkBench, NESTFUL, and
+PEToolBench benchmarks, respectively.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>emails.
+Our work offers three main contributions: (1) a
+unified memory entry format of storing past experi-
+ences for better general-purpose and personalized
+tool use performance without LLM fine-tuning, (2)
+an environment and user feedback-based reflec-
+tion approach for memory writing to distill failed
+past experiences into critiques, and (3) a retrieval
+module based on similarity distribution that dynam-
+ically selects relevant memory entries to guide the
+agent for the current task.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MemToolAgent consists of two main components:
+the memory retrieval and memory extraction mod-
+ules. Figure 2 illustrates the general overview of
+our proposed approach. Memory entries, i.e., past
+experiences, are retrieved from the memory based
+on the semantic similarity between the query and
+the entries. Dynamic &quot;n&quot; Top-n Embedding-based
+Retrieval is proposed for retrieval. Instead of re-
+trieving a fixed number of memory entries for each
+query, the number of entries to retrieve is dynami-
+cally determined based on the cosine similarities be-
+tween the embeddings of memory entries&#x27; queries
+and the test query. Then, the entries are used as in-
+context learning to guide the agent for the current
+task.
+To add a new entry to the memory based on the
+current query, an LLM-based &quot;Memory Extraction&quot;
+module provides a reflection/critique of the execu-
+tion, which is then stored in the memory </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with the
+query and user feedback.
+MemToolAgent specifies what to store in mem-
+ory with a general memory entry format. Each
+memory entry m is represented as a tuple m=
+(q, a, f, r)where:
+•q: the user query
+•a={a 1, a2, . . . , an}: the sequence of tool
+calls executed by the agent
+•f∈ {0,1} : binary user feedback indicating
+task success (f= 1) or failure (f= 0)
+•r : reflection or critique generated by the mem-
+ory extractor whenf= 0(otherwiser=∅)
+With binary user feedback, we simulate the sce-
+narios where the user does not know anything about
+the underlying tools/APIs and gives feedback based
+on the outcome. However, this feedback could eas-
+ily be replaced by any other type of feedback, such
+as text or score. Figure 3 illustrates an example
+memory entry with reflection.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>order. The third step calculates a
+first-order derivative estimate of sorted similarities
+based on a sliding window approach where x is
+an array of sorted similarities, and R is considered
+as the &quot;radius&quot; of the derivative estimate. The fi-
+nal step is finding the peaks, i.e., sudden drops in
+similarity, ideally showing a class boundary. The
+peak corresponds to our &quot;n&quot; value for Dynamic
+&quot;n&quot; retrieval. The entire process is inspired by the
+concept of finding &quot;knees&quot; for designing systems
+(Satopaa et al., 2011). The find_peaks* function
+from the SciPy library is utilized for peak finding.
+Figure 4 illustrates an example. The blue line
+shows the sorted similarity values, while the red
+line shows the first derivative estimation. As ob-
+served, the locations where there are local maxima,
+i.e., a peak, correspond to locations with a sudden
+drop in similarity. Dynamic &quot;n&quot; retrieval has </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(memory), R (radius),
+peak number, prominence
+2:output:n(number of entries to select)
+3:S←[CalculateSimilarity(q, m)
+form∈ M]
+4:x←SortDescending(S)
+5:forj=Rto|x| −R−1do
+6:y(j)←
 
-        <ul></ul>
+−
+PR
+τ=−R τ x(j+τ)PR
+τ=−R τ 2
+
+7:end for
+8:peaks←f ind_peaks(y, prominence)
+9:n←peaks[peak_number]</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the following as input: (1) current query q,
+(2) set of available tools T={t 1, t2, . . . , tm}, (3)
+agent&#x27;s response (actions) a={a 1, a2, . . . , an}
+including tool calls, (4) environment feedback e
+including tool responses, (5) user feedback f∈
+{0,1} , and (6) retrieved semantically similar mem-
+ory entries M′ ⊂ M. The module outputs a reflec-
+tion/critiquer=E(q,T, a, e, f,M ′).
+Query:Was total visits more than 21 at any time in the last 1 weeks ? If so , please
+plot it as a line chart
+Answer (Tool Calls):[&#x27;analytics . t ot a l _v i si t s _c o u nt . func ( time_min =&quot;2023 -11 -23&quot; ,
+time_max =&quot;2023 -11 -30&quot;)&#x27;,&#x27;analytics . create_plot . func ( time_min =&quot;2023 -11 -23&quot; ,
+time_max =&quot;2023 -11 -30&quot; , value_to_plot =&quot; total_visits &quot; , plot_type =&quot; line &quot;)&#x27;]
+User Feedback:Incorrect
+Reflection:The agent created the line chart despite the condition not being met . The
+agent concluded </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WorkBench is an outcome-centric tool use bench-
+mark that evaluates agents on workplace tasks such
+as sending emails and scheduling meetings. It in-
+cludes five databases and 27 tools. WorkBench
+tasks are from different domains like Analytics,
+Calendar, etc. The evaluation metric is accuracy,
+which is defined as the percentage of tasks where
+the outcome from the agent&#x27;s actions matches the
+expected outcome. The correct outcome means the
+correct changes in the database values.
+WorkBench queries were created based on pre-
+defined templates such as &#x27;Delete an email from
+person X&#x27; or &#x27;Schedule a meeting with person Y&#x27;.
+There are 10 queries per template. Since the bench-
+mark has no train-test split, one query from each
+template is used to populate the memory. This
+ensures that there is at least one directly relevant
+memory entry for each test query. This setup is
+used to show the advantages </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of using the memory.
+The test set consists of 108 Analytics, 99 Calendar,
+72 CRM, 81 Email, and 189 Multi-domain tasks.
+NESTFUL benchmark evaluates LLMs on
+nested sequences of tool calls, where the output
+of one tool call is used as input for the next tool
+call. It includes 1891 test queries based on MathQA
+(Amini et al., 2019) and StarCoder2-Instruct (Wei
+et al., 2024) benchmarks. The first 500 tasks are
+used as test set while the next 500 tasks are used
+to populate the memory. The benchmark uses five
+evaluation metrics, which are F1 scores for tool and
+parameter generation, Partial Sequence Matching,
+Full Sequence Matching, and Win Rate. Partial
+Sequence Matching measures how many predicted
+APIs with their argument-value pairs match the
+gold API sequence, Full Sequence Matching eval-
+uates whether the model produces the exact full
+sequence, and Win Rate assesses whether the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WorkBench Accuracy NESTFUL
+Method Analytics Calendar CRM Email Multi-Domain Overall F1 Func. F1 Param. Part. Acc. Full Acc. Win Rate
+No Memory 18.52 73.74 69.44 79.01 57.67 57.56 96.3061.30 31.90 15.60 51.20
+Extended Thinking 38.89 85.86 75 86.42 53.44 64.12 95.20 62.70 33.40 16.90 66.10
+ReAct Agent 27.78 91.92 72.22 90.12 61.38 65.94 93.20 56.40 29.50 10.80 58.20
+MemToolAgent 86.11 92.93 88.89 97.53 73.54 85.06 96.0078.00 40.60 30.40 70.20
+Table 1: MemToolAgent Results for General Purpose Tool Use Benchmarks
+PEToolBench is a personalized tool orchestra-
+tion benchmark. Each query comes with an instruc-
+tion history consisting of 80-100 past user queries,
+where each past query includes a binary rating (1
+for correct/desired execution, 0 otherwise). For
+our experiments, this instruction history forms the
+memory, where each memory entry consists of a
+past query, its corresponding tool </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>call, and binary
+user feedback. Test queries are designed such that
+the agent must rely on user preferences from mem-
+ory for correct tool execution. A subset of 591
+queries is used as the test set after filtering the
+queries with sufficiently long instruction histories
+(at least 80 past queries). This makes sure that the
+agent needs a memory rather than using the full
+history in context. The benchmark uses two evalu-
+ation metrics: Tool Accuracy, which evaluates the
+model&#x27;s ability to call the appropriate tool based on
+user preferences, and Parameter Accuracy, which
+assesses whether the model generates the correct
+parameters.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Claude 3.5 Sonnet (Anthropic, 2024) is used for
+PEToolBench results while NESTFUL and Work-
+Bench experiments use Claude 3.7 Sonnet (An-
+thropic, 2025). Qwen3-Embedding-8B (Zhang
+et al., 2025b) embedding model is used for memory
+retrieval. All experimental results are based on a
+single run.
+Dynamic &quot;n&quot; retrieval hyperparameters are man-
+ually tuned. R is set to 10 and prominence is set
+to 10−5. Empirically, using the second peak for
+PEToolBench performs better while the first peak
+is the optimal choice for WorkBench and NEST-
+FUL.
+Method Tool Accuracy Parameter Accuracy
+A-MEM 0.700 0.820
+Mem0 0.700 0.820
+MemToolAgent0.8200.820
+Table 2: MemToolAgent Results for PEToolBench</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 compares MemToolAgent with no-memory,
+extended thinking, and ReAct (Yao et al., 2022) in
+NESTFUL and WorkBench. For NESTFUL, Mem-
+ToolAgent nearly doubles the Full Sequence Match-
+ing performance (from 15.6% to 30.4%) compared
+to the no-memory baseline, while the Win Rate
+increases from 51% to 70%. Enabling extended
+thinking improves Win Rate but yields only a slight
+increase in Full Sequence Matching. These re-
+sults demonstrate that extra reasoning alone is not
+enough, and the model requires concrete examples
+from memory to properly follow the tool calling
+format. MemToolAgent demonstrates significant
+performance improvements on WorkBench, with
+Analytics task accuracy increasing from 18% to
+86% and overall accuracy rising from 57% to 85%
+compared to the no-memory baseline.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 shows MemToolAgent&#x27;s performance com-
+pared to state-of-the-art memory architectures A-
+MEM and Mem0 on PEToolBench. Due to the cost
+of LLM calls for memory addition in these meth-
+ods and the MemToolAgent with memory extractor,
+the experiments used a 50-query subset consisting
+of the first 50 queries from the 591-query test set.
+Top-15 embedding-based retrieval was used for
+A-MEM and Mem0. MemToolAgent achieves a
+Tool Accuracy of 0.82, representing a 17% rela-
+tive improvement over A-MEM and Mem0. This
+demonstrates that MemToolAgent is more effective
+at leveraging memories for selecting the appropri-
+ate tool based on user preferences. All methods
+perform equally well at generating the appropriate
+parameters.
+Figure 5: Ablation studies comparing fixed top-k memory retrieval with the Dynamic top-n approach
+PEToolBench NESTFUL
+Method Tool Acc. Param Acc. F1 Func. F1 Param. Part. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Acc. Full Acc. Win Rate
+MemToolAgent w/o memory extractor 0.700 0.800 0.930 0.619 0.327 0.160 0.548
+MemToolAgent 0.820 0.820 0.960 0.755 0.397 0.290 0.666
+(a) Effect of memory extraction module on MemToolAgent Performance
+Method Analytics Calendar CRM Email Multi-Domain Overall
+MemToolAgent w/o memory extractor 38.89 88.89 77.78 91.36 65.08 69.76
+MemToolAgent w/ paraphrased queries and w/o memory extractor 37.9697.9876.39 85.1970.3771.95
+MemToolAgent w/ synthetic queries and w/o memory extractor 28.70 85.86 76.39 91.36 54.50 63.39
+MemToolAgent47.2293.9487.50 92.5967.2074.50
+(b) Comparison of Different Memory Types for WorkBench
+Table 3: Ablation Studies for memory extraction module and Memory Types</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dynamic Top-n
+Figure 5 compares fixed top-k with the Dynamic
+top-n memory approach on 100 PEToolBench
+queries (the first 100 queries from the 591-query
+test set). Dynamic top-n retrieval finds a sweet spot
+for the optimal number of memory entries. The
+figure also demonstrates that Dynamic top-n out-
+performs the fixed top-k method across different k
+values on the first 50 queries from the NESTFUL
+test set. The results confirm our hypothesis that
+the optimal number of memory entries depends on
+the test query, and the proposed Dynamic top-n
+approach moves us in that direction.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ranking for PEToolBench
+Table 4 demonstrates the effectiveness of simple
+ranker and Hard Preference Guiding ideas through
+ablation studies. The original approach for PETool-
+Bench provides the agent with the entire instruction
+history, which is not optimal, as irrelevant queries
+can make the task more challenging. Embedding-
+based Retrieval_v1 improves this by retrieving only
+the top-10 semantically similar queries from mem-
+ory. Retrieval_v2 builds on v1 by introducing a
+simple ranker that separates memory entries by rat-
+ing (1 vs. 0) in the system prompt to emphasize
+user preferences. This is a small modification for
+personalization tasks. Although it substantially in-
+creases the tool accuracy, there is a decrease in
+Method Tool Acc. Param Acc.
+Original Approach 0.5090.864
+Embedding-based Retrieval_v1 0.538 0.851
+Embedding-based Retrieval_v2 0.653 0.817
+MemToolAgent w/o memory ext. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.722 0.849
+Hard Preference Guiding0.8440.827
+Table 4: MemToolAgent Ablation Results for PETool-
+Bench
+parameter accuracy. This is due to binary feedback,
+which only provides correct/incorrect information.
+Negative feedback causes the agent to consider cor-
+rect parameters as incorrect, as the tool itself can
+be incorrect even with correct parameters.
+Error analysis revealed cases where the agent se-
+lected tools despite negative user preferences from
+the memory. To address this, we introduce an al-
+ternative baseline called Hard Preference Guiding
+which removes tools with a rating of 0 from the
+system prompt. This is a substitute for the mem-
+ory extraction module&#x27;s approach of providing user
+preferences as soft guidance. It provides a cost-
+efficient alternative to the LLM-based memory ex-
+traction module, eliminating the need for additional
+LLM calls during memory addition. Hard </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>22923
+MemToolAgent 307822 14585
+Table 5: Total number of input and output tokens
+start scenario where no queries exist to populate the
+memory before inference. Given the tool descrip-
+tions, an LLM generates synthetic queries, which
+are then executed and added to the memory. Us-
+ing synthetic queries improves results compared to
+the no-memory baseline, except on multi-domain
+tasks. For multi-domain tasks, it is challenging to
+generate queries that are both complex enough and
+sufficiently similar to the test set. Nevertheless, this
+still demonstrates that synthetic queries can help
+avoid starting with an empty memory.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 shows the total number of input and output
+tokens used by Claude 3.7 Sonnet for 50 NESTFUL
+test queries. Although MemToolAgent increases
+the total number of input tokens, the number of out-
+put tokens has a much lower increase compared to
+the Extended Thinking and ReAct baselines. This
+is an advantage given that output tokens tend to be
+more expensive and contribute more to the overall
+response latency.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Despite the improvements in general-purpose and
+personalized tool use performance achieved by
+MemToolAgent, several limitations remain for fu-
+ture work. One limitation is the cold-start problem
+of memory. Moreover, the benchmarks used con-
+tain fewer than 40 tools. However, there are typ-
+ically more tools in real-life applications. As the
+number of tools increases, it is more challenging
+to cover the usage of all tools with memory. This
+could potentially make the cold-start problem more
+severe. Our experiments using synthetically gener-
+ated queries show that even a simple approach can
+help the cold-start problem.
+Another limitation emerges in conversational
+scenarios with multiple turns. The benchmarks
+used in our experiments are single-turn. For single-
+turn tasks, the memory retrieval is done once at the
+beginning of the conversation. This might not be
+optimal for multiple-user turn </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks where the agent
+needs to obtain the necessary information from the
+user across multiple turns. One possible solution is
+to extend MemToolAgent to retrieve from memory
+after each user turn, so that the agent can focus on
+the sub-task associated with that specific turn.
+Ethical Considerations
+The proposed MemToolAgent approach has been
+implemented and evaluated using the publicly avail-
+able NESTFUL, WorkBench, and PEToolBench
+benchmarks.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +432,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

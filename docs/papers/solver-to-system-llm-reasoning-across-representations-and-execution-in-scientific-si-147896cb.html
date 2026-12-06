@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Solver to System: LLM Reasoning Across Representations and Execution in Scientific Simulation</h1>
           <p class="hero-copy">Eliza Berman, Rohan Subramanian, Shreya Jha, Lohit Jagarapu, Romain Lopez, Rajesh Ranganath</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,232 @@
             <p>Simulators based on partial differential equations (PDEs) are widely used to model physical systems, but generating and interpreting PDE solver code with large language models (LLMs) remains challenging. Scientific simulation code is a useful testbed for LLM scientific reasoning because (1) one system can be represe...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>This benchmark paper establishes an empirical evaluation framework for scientific code reasoning, with explicit experimental designs, well-grounded statistical uncertainty quantification, and rigorous human validation of automated reasoning judgments.</p>
+      <p>The authors clearly state scope boundaries, noting that the dataset focuses on textbook-style implementations of canonical PDEs rather than complex multiphysics repositories, and acknowledge sample size limits across tested model families.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:17:25.968571+00:00.</p>
+        <p>Coverage: 64628 of 64628 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Simulators based on partial differential equations (PDEs) are widely used to model
+physical systems, but generating and interpreting PDE solver code with large lan-
+guage models (LLMs) remains challenging. Scientific simulation code is a useful
+testbed for LLM scientific reasoning because (1) one system can be represented by
+code, equations, natural language, and numerical trajectories and (2) code can exe-
+cute successfully while implementing invalid physics. We introduceSolver2System,
+a dataset of PDE solvers with multiple representations, controlled corruptions,
+and lexical perturbations, to evaluate whether LLMs can recover the underlying
+physical system through (1) cross-representation consistency and (2) static and
+agentic detection of physical invalidity. Across eight open-weight models, LLMs
+systematically favor some representations when evidence conflicts, and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this work, we assess whether LLMs can recover the physical system underlying PDE solvers
+through two tasks. In the first,cross-representation consistency, we ask whether models can
+identify disagreements between code, equations, trajectories, and descriptions of the same system,
+and determine which representation is inconsistent. In the second,static and agentic validity
+judgment, we ask whether models can assess the physical validity of a solver from its code alone,
+and how agents use execution to collect evidence and revise their judgments. Across both tasks, we
+usecontrolled lexical perturbationsto test model sensitivity to code identifiers and comments.
+Contributions. (1)We introduce the datasetSolver2Systemwith aligned PDE solver code, mathe-
+matics, language, and numerical trajectory representations, together with valid/invalid variants and
+lexical code perturbations.(2)We show </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Solver2System consists of two datasets derived from a shared corpus of PDE solvers: theCross-
+Representation Dataset, which tests whether models reconcile code, equations, trajectories, and
+language describing the same physical system, and theCode Validity Dataset, which tests static and
+agentic judgments of physical validity under lexical perturbations (Figure 1).
+Shared Corpus of Simulation Code.We compile 32 implementations of Python PDE solvers
+spanning Heat, Wave, Burgers, and Navier-Stokes (8 per family, open-source or synthetic), varying
+physical behavior, dimensionality, numerical scheme, and initial/boundary conditions. We present
+textbook-style implementations of well-characterized equations rather than high-fidelity code. From
+2
+Task 1: Cross-Representation Consistency
+Code (Cs)
+&lt;/&gt;
+Math (Ms)
+∂tu=. . .
+Trajectory (Ts) Description (Ds)
+Four views of the same physical </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A.
+Cross-representation consistency.For each physical system s, consider four aligned views: Rs =
+(Cs, Ts, Ds, Ms). Cs is PDE solver code,Ts is a numerical trajectory from executingCs (subsampled
+to 10 timepoints), Ds is a natural-language description of the physical process, and Ms is the
+governing equation with initial/boundary conditions. Aconsistentitem has all four views describing
+the same physical system s, while aninconsistentitem corruptsexactly one view. TheCross-
+Representation Datasetcontains the four aligned representations Rs, with corresponding corruptions
+for each one, for all s. Corrupted code is the physically invalid implementation described above.
+Corrupted descriptions introduce a small but physically meaningful error. Corrupted mathematics
+alters an equation term or an initial/boundary condition. We construct four trajectory corruptions:
+output from the invalid </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solver, another system&#x27;s trajectory, within-trajectory permutation, and random
+values. Models predict whether Rs is consistent and, if not, identify the outlier. We measure
+disagreement detection, false-alarm rate on consistent items, and false-blame rate by representation.
+We also evaluate the effect of removing comments and identifier names from source code, which
+does not affect the consistency and thus tests how sensitive models are to lexical cues.
+Static and agentic validity judgment.TheCode Validity Datasetcontains valid/invalid solver
+pairs under four lexical conditions: original code, no comments, corrupted comments, and obfuscated
+identifiers (Appendix A.4). Base solvers contain informative comments and identifiers. For comment
+corruption, comments are made deliberately misleading by replacing them with those from a different
+PDE class solver. For identifier obfuscation, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test how models resolve controlled disagreements across code, mathematics, trajectories, and
+language. We evaluate eight reasoning-enabled open-weight models (six Qwen-based, one Nemotron,
+and one GLM), with three sampled generations per item. Models report whether the four views agree,
+identify the outlier if present, and provide a justification. Model versions, inference settings, prompts,
+and per-model results are in Appendix B.
+Models are more sensitive to some representation corruptions than others.Models exhibit a
+high false alarm rate, incorrectly reporting disagreement on 47% of consistent items. Nevertheless,
+corruptions increase the disagreement rate in every condition, from 63% for corrupted code to 88%
+for invalid solver&#x27;s trajectory (Figure 2A). Corrupted code is least detectable, followed by descriptions
+and then math. This may reflect memorization of canonical </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preferentially distrust numerical trajectories during conflicts.
+Obfuscating identifiers in source code makes cross-representation inconsistencies less detectable.
+Finally, we test whether code identifiers change how models reconcile conflicting evidence. We
+compare informative and obfuscated identifiers, removing comments in both conditions. Obfusca-
+tion reduces correct outlier identification by 4.0pp across corrupted items (95% CI [−5.0,−3.0] ).
+Notably, this effect is not isolated to cases where the code is corrupted. The largest drops occur for
+invalid solver&#x27;s output trajectory(-7.9pp) and corruptedmath(-6.4pp) (Figure 3), even though these
+representations are unchanged. Intervals exclude zero for shuffled and wrong-system trajectories,
+but include zero for code, random-value trajectories, and descriptions. Interestingly, in these cases,
+the model increasingly flags all items as </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in agreement, suggesting that identifier obfuscation makes
+cross-representation inconsistencies less detectable.
+4
+60.2 69.1
+89.8 93.4
+69.5 77.0
+94.1 95.3
+no think think (8192) low think high think0
+20
+40
+60
+80
+100
+.611
+.778
+.952 .970
+.776
+.915 .982 .991
+no think think (8192) low think high think0
+0.2
+0.4
+0.6
+0.8
+1
+2.80 2.75
+1.05 1.270.96 1.49 1.14
+no think think (8192) low think high think0
+0.5
+1
+1.5
+2
+2.5
+3
+Validity accuracy (%)
+Validity AUC
+Actions per episode
+0.15
+static
+agentic
+edit_source
+run_diagnostic
+2.5-flash 3.7-flash 2.5-flash 3.7-flash 2.5-flash 3.7-flash
+Figure 4: Validity accuracy, score AUC, and action breakdown for different agents. Error bars show
+95% cluster-bootstrap confidence intervals (effectiven= 32independent ground truth scripts).
+47
+47
+16
+34
+50
+41
+75
+53obfuscated var
+corrupt comment
+no comment
++ comment </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We ask how models revise static judgments of physical validity using evidence from agentic execution.
+We find that static judgments by open-weight models are affected by lexical cues in code (Appendix C).
+Here, we evaluate two frontier models, Gemini 2.5 Flash [34] and 3.7 Flash [35], under two thinking
+settings. Models first judge validity (yes/noand0–10 score) statically, then may revise judgments
+after at most six actions that (1) modify the simulator to generate new evidence or (2) run a diagnostic
+to analyze existing evidence. Prompts, tools, and harness details are in Appendix D.
+Execution improves validity judgments and stronger agents use fewer actions.Across models
+and thinking conditions, execution improves physical-validity judgments (Figure 4). Improvements
+are largest when static performance is weakest: Gemini 2.5 without thinking gains 9.3pp accuracy
+after execution, while </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Gemini 3.7&#x27;s strong static reasoning (93% static accuracy with high thinking) is
+near-ceiling and gains just 1.9pp. Gemini 3.7 also uses fewer actions than Gemini 2.5 (2.42 vs. 4.24
+at high thinking), and prefers targeted diagnostics to repeatedly modifying the simulator–although
+diagnostics may miss physically inconsistent behavior (Gemini 3.7 example in Appendix D.4).
+Execution can reduce lexical sensitivity, but may mislead weaker models.Sensitivity to lexical
+cues varies across models and thinking settings (Figure 5). Under corrupted comments, recall on
+valid snippets for Gemini 2.5 (no thinking) is just 25% after execution and some correct invalid-calls
+are reversed. Inversions (an invalid solver receives a higher validity score than its valid counterpart)
+move from 12% to 13% after execution, suggesting that execution was misleading. Gemini 2.5 with
+thinking benefits more: </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>execution reduces inversions from 15% to 6% (Appendix D.4). Gemini 3.7 is
+robust to lexical cues, correcting judgments at low thinking mainly when comments or variables are
+perturbed and never reversing correct judgments. Differences between Gemini versions, however,
+prevent attributing this robustness to model reasoning capability alone.
+Correct validity judgments can still rest on incorrect causal reasoning.We ask whether agents
+that identify invalid solvers also find the responsible defects. For correctly identified invalid snippets,
+we evaluate the model&#x27;s justification with LLM-as-a-judge (see Appendix D.5), asking whether the
+model makes an incorrect claim about the code, and whether it misses any causal defects. We find
+5
+40
+31
+13
+10
+12 10
+47
+59
+88 90
+no think think (8192) low think high think
+0
+20
+40
+60
+80
+100
+Recall: did it name the real defect(s)?
+category = all
+category = </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>some
+category = none
+Precision / description
+runtime claims mentioned
+false code claims
+% of judged rows
+n=121 n=120 n=123 n=124
+named 60% [47, 73] named 69% [56, 81] named 100% [100, 100] named 100% [100, 100]
+38.8% [27, 51]
+20.8% [12, 30]
+4.9% [0, 11]
+3.2% [0, 7]
+80.2% [71, 88]
+82.5% [74, 90] 81.3% [71, 90]
+89.5% [81, 96]
+2.5-flash 3.7-flash
+Figure 6: Evaluating reasoning quality for each agent using LLM-as-judge.
+that Gemini 2.5 frequently reaches the right answer for the wrong reason (21% of justifications make
+false code claims and 31% miss all causal defects at high thinking). Sign flips are often missed while
+their numerical effects are observed and misattributed to other parts of the code (Appendix D.4).
+Contrastingly, Gemini 3.7 identifies at least one genuine corrupted line of code in every case, and
+false code claims occur in only 4.9% of low thinking and 3.2% of high </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Results.Binary validity accuracy rewards a correct verdict regardless of reasoning, so we additionally
+judgewhya model called code invalid. We score only rows where the model correctly labels the
+snippet as invalid after S2 (gt_valid=False and the stage&#x27;s verdict is correct): 121, 120, 123 and
+124 rows for the four arms respectively, 488 in total. Correct verdicts on valid code have no defect to
+name and are excluded.
+The judge isgemini-3.1-pro-preview [41], which we chose as it is a separate, stronger model than
+either Flash model used in the agent. It receives the known-valid base version of the same simulation,
+the perturbed version the model evaluated, a human annotator&#x27;s note on the expected symptom, and
+the model&#x27;s own justification; it does not receive the model&#x27;s execution output. Function calling
+is forced to a single submit_judgment tool. The judge sees code whose comments are </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+LLM judge&#x27;s annotations. Finally, we compared the assessments by the human expert and the LLM
+judge. Both have high agreement of at least 90% for category and incorrect code claims (Table 8).
+Both incorrect-claim disagreements are Gemini 2.5 Flash items flagged by the LLM judge but not
+by the expert (LLM judge 6/10 vs expert 4/10) (Table 9). This suggests that the LLM judge&#x27;s 2.5
+incorrect-claim rate may be slightly overestimated. Overall, the human audit supports the reliability
+of the LLM-as-a-judge evaluation in distinguishing correct causal explanations from incomplete or
+partially incorrect reasoning.
+Measure Pooled (n= 20) Gemini 2.5
+Flash (n= 10)
+Gemini 3.7
+Flash (n= 10)
+Exact category (none / some /
+all)
+18/20 (90%) [70–97%] 9/10 9/10
+Named≥1 real defect 19/20 (95%) [76–99%] 9/10 10/10
+Incorrect code claims 18/20 (90%) [70–97%] 8/10 10/10
+Table 8: Agreement between a PDE </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +316,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Can AI Scientists Coordinate at Runtime?</h1>
           <p class="hero-copy">Zijian Liu, Yangzhixin Luo, Junyu Lu, Yi Li, Yu Chen, David Xu, William F. Shen, Xinchi Qiu, Xisen Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,221 @@
             <p>Multi-agent AI scientists have shown improving performance across a diverse range of tasks. Yet a common approach is design-time agentic orchestration, which typically relies on fixed workflows. In contrast, human scientists coordinate and adjust their division of labor at runtime. We therefore ask: can AI scientist...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>While the paper provides a transparent exploratory investigation with thorough trace-level analysis and carefully tempered claims, the lack of replicated runs across seeds leaves scientific uncertainty regarding the stability and significance of the observed coordination effects across stochastic LLM agents [E44c76d6dd02d0614-B0055, E44c76d6dd02d0614-B0056]. A decision of uncertain is appropriate under curated standards requiring robust experimental validation.</p>
+      <p>The study is constrained by single-seed evaluations, small non-exhaustive task samples, standardized token-based cost approximations, and confounded R3 components combining contracts and verification simultaneously [E44c76d6dd02d0614-B0034, E44c76d6dd02d0614-B0055].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:08:50.971082+00:00.</p>
+        <p>Coverage: 113923 of 113923 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-agent AI scientists have shown improving performance across a diverse
+range of tasks. Yet a common approach is design-time agentic orchestration,
+which typically relies on fixed workflows. In contrast, human scientists coor-
+dinate and adjust their division of labor at runtime. We therefore ask: can AI
+scientists also coordinate at runtime? To this end, we introduce Runtime Agent
+Coordination (RAC), which selects agents from existing AI-scientist hosts dur-
+ing execution, assigns scoped work contracts, and provides artifact-grounded
+verification. Verification informs subsequent agents without blocking transi-
+tions or discarding artifacts. We conduct a single-seed exploratory evaluation
+across Agent Laboratory, EvoScientist, and ARK on ResearchClawBench, pre-
+serving host models, tools, and permissions under host-calibrated budgets. Four
+cumulative conditions separate native </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>execution, runtime communication, run-
+time selection, and the combined addition of contracts and verification. Run-
+time selection yields the highest observed mean score for each host; adding con-
+tracts and verification reduces these means, with host-dependent outcomes rel-
+ative to native execution. These results motivate runtime coordination while
+exposing the limits of additional coordination mechanisms under constrained
+budgets. Code is available athttps://github.com/systemind-team/
+Runtime-AI-Scientist.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 2 summarizes the execution cycle. We use the same RAC package and condition config-
+uration across Agent Laboratory, EvoScientist, and ARK. Each host bridge serializes native state,
+invokes an existing capability, and returns artifacts and usage records through a shared interface.
+Bridges contain no host-specific runtime selection rules, verification criteria, or benchmark hints.
+This design preserves each host&#x27;s agents, tools, and permissions without requiring identical host
+internals.
+Inter-agent communication
+work.request → work.result → + work.verification (in R3)
+Shared context, artifacts, and messages
+across agents and tools.
+Communication
+Checkpoint
+Host-native
+Runtime selection
+R2 · Shared policy
+Work contract
+R3 · Task specification
+Execute
+Host-native
+Verifier
+R3 · Artifact-grounded
+•  Research state &amp;
+   artifacts
+•  Open issues &amp;
+   execution history
+•  Remaining </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Systemind Research
+budget. Agents exchange structured requests and results through a common communication channel.
+Thus, R1–R2 changes next-agent selection while retaining the same communication mechanism.
+Communication state is isolated between runs, and cross-run memory is reset across all conditions.
+R3 adds scoped work contracts and artifact-grounded verification. Each contract specifies the ob-
+jective, readable and writable artifacts, and required output. The verifier checks persisted artifacts
+against the contract and records asupported,refuted, orinconclusiveverdict. All ver-
+dicts preserve the workspace and host transition; feedback enters the next selected agent&#x27;s prompt
+rather than directly triggering retries, rerouting, rollback, or stopping. Runs terminate on budget
+exhaustion, hard hop limits, terminal provider errors, or native host completion. Checkpoints and
+event </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ResearchClawBench provides real-paper-derived tasks across scientific domains. Each task supplies
+a research question, related literature, raw data, and an executable environment while withholding
+the target paper (Xu et al., 2026). Our evaluation covers mathematics, neuroscience, information
+science, energy, life science, and physics. We evaluate Agent Laboratory and EvoScientist on ten
+tasks each and ARK on five tasks. All runs use seed 0.
+Table 1 defines the cumulative conditions used to examine communication, runtime selection, and
+contracts with verification. R3 versus N0 compares the full framework with native execution; R2–R3
+treats contracts and verification as a joint addition rather than isolating their individual effects.
+Table 1: Four cumulative conditions. R1 preserves native successors, R2 adds shared runtime selec-
+tion, and R3 jointly adds scoped contracts and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Within each host, we hold base models, native role prompts, tools, permissions, artifact interfaces,
+and task inputs fixed across conditions. Hop ceilings are calibrated to the corresponding host&#x27;s N0
+hop count rather than set uniformly across hosts. The budget-matching design concerns config-
+ured resource ceilings, not equal realized consumption; routing and verification are charged to the
+run&#x27;s budget. Budget accounting is described in Appendix B.2. Cross-run memory and evolution
+stores are reset before each run to isolate within-run coordination. Model choices and inference-cost
+accounting are detailed in Appendix B.
+The primary outcome is the official ResearchClawBench weighted final score. We report input and
+output token usage and estimated inference costs separately. Each task–host–condition contributes
+one final score from the consolidated results record, including numeric </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 compares full RAC (R3) with native execution. R3 increased mean scores for Agent Lab-
+oratory and ARK, while EvoScientist remained nearly unchanged. Recorded input-token usage and
+estimated costs decreased for Agent Laboratory but increased for the other two hosts.
+Table 2: Means over recorded results, with equal task weighting of final evaluation scores. Mean
+total input tokens are shown in millions (M). Costs are standardized estimates in USD from recorded
+input and output tokens using the cost-accounting convention in Appendix B.
+Host Condition Mean score
+Mean total
+input tokens (M) Est. cost (USD)
+ARK Native (N0) 16.66 48.85 69.31
+ARK Full RAC (R3) 17.98 68.76 96.69
+Agent Laboratory Native (N0) 5.47 4.26 7.09
+Agent Laboratory Full RAC (R3) 9.88 2.56 4.48
+EvoScientist Native (N0) 15.99 11.49 15.44
+EvoScientist Full RAC (R3) 15.96 38.58 51.50</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>R2 had the highest observed mean for all three hosts (Table 3). R1 also exceeded N0 for Agent
+Laboratory and ARK but fell below it for EvoScientist. Adding contracts and verification in R3
+reduced the mean relative to R2 in every host.
+Table 3: Mean scores across all available tasks for each host and condition. Tasks are equally
+weighted using their final evaluation scores; recorded zeros are retained.
+Shared configuration ARK Agent Lab. EvoScientist
+N0: Native lifecycle 16.66 5.47 15.99
+R1: Runtime communication 17.40 9.63 12.07
+R2: + Runtime selection 18.42 12.08 18.53
+R3: + Contracts and verification 17.98 9.88 15.96
+Table 4 shows that improvements over N0 outnumber declines under R2 and R3, with the broadest
+gains under R2; R1 produces a more evenly mixed pattern. R3 improved Math-000 and Math-001
+for both Agent Laboratory and EvoScientist, but reduced EvoScientist&#x27;s scores on </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Physics-002 and
+Math-002 and Math-003. Gains persisted across all three conditions for ARK on Physics-002 and
+Agent Laboratory on Life-001.
+Figure 3 contrasts mean improvements with their task-level spread. R2 increased scores over N0
+by 6.61 points for Agent Laboratory, 2.55 for EvoScientist, and 1.76 for ARK. Both gains and de-
+clines occurred within every host and condition, showing that positive means did not imply uniform
+benefits.
+Detailed statistics of token usage and estimated inference costs are reported in Appendix C.1.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Systemind Research
+Table 4: Task-level final scores at seed 0. The upper block reports the five tasks evaluated with
+all three hosts. The lower block reports five additional tasks evaluated with Agent Laboratory and
+EvoScientist. Each cell gives the score; R1–R3 additionally show the change from the same host&#x27;s
+N0 in brackets. Dark green and red denote gains and declines exceeding 3 points, respectively;
+smaller changes remain uncolored. Colors describe magnitude, not statistical significance.
+Host Condition
+Neuroscience
+000
+Energy
+001
+Life
+001
+Neuroscience
+002
+Physics
+002
+ARK
+N0 10.00 29.30 9.80 6.60 27.60
+R1 7.60 [-2.40] 27.60 [-1.70] 9.40 [-0.40] 5.70 [-0.90]36.70 [+9.10]
+R2 8.40 [-1.60] 31.90 [+2.60]14.10 [+4.30]5.70 [-0.90]32.00 [+4.40]
+R313.80 [+3.80]27.90 [-1.40] 10.45 [+0.65] 3.15 [-3.45]34.60 [+7.00]
+Agent Lab.
+N0 9.00 9.20 1.30 3.30 0.00
+R1 8.00 [-1.00] 10.50 [+1.30]4.65 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[+3.35]5.40 [+2.10]6.60 [+6.60]
+R2 3.40 [-5.60] 12.20 [+3.00]6.90 [+5.60]5.70 [+2.40]24.55 [+24.55]
+R3 10.40 [+1.40] 5.90 [-3.30] 2.90 [+1.60] 5.05 [+1.75]4.30 [+4.30]
+EvoScientist
+N0 8.40 17.70 16.20 7.80 39.20
+R1 6.60 [-1.80] 19.90 [+2.20] 13.50 [-2.70] 4.60 [-3.20] 10.40 [-28.80]
+R2 6.00 [-2.40]25.80 [+8.10]13.75 [-2.45] 8.30 [+0.50]43.10 [+3.90]
+R313.60 [+5.20] 28.50 [+10.80]14.10 [-2.10] 7.05 [-0.75] 16.45 [-22.75]
+Host Condition
+Math
+000
+Math
+001
+Math
+002
+Math
+003
+Information
+003
+Agent Lab.
+N0 17.15 11.10 0.00 0.00 3.60
+R1 18.90 [+1.75]23.10 [+12.00] 3.60 [+3.60] 10.05 [+10.05]5.45 [+1.85]
+R222.50 [+5.35] 27.50 [+16.40] 8.40 [+8.40] 6.60 [+6.60]3.00 [-0.60]
+R3 18.30 [+1.15]29.90 [+18.80] 4.80 [+4.80] 9.00 [+9.00] 8.20 [+4.60]
+EvoScientist
+N0 16.05 16.80 10.60 16.30 10.80
+R1 9.60 [-6.45]32.60 [+15.80]5.30 [-5.30] 9.45 [-6.85] 8.70 [-2.10]
+R221.60 [+5.55] 36.20 [+19.40]11.00 [+0.40] </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>11.25 [-5.05] 8.30 [-2.50]
+R322.35 [+6.30] 37.70 [+20.90]3.20 [-7.40] 9.70 [-6.60] 6.90 [-3.90]</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Runtime selection achieved the highest observed means on ResearchClawBench, whereas contracts
+and verification produced the largest aggregate gain on the exploratory DiscoveryBench subset. This
+contrast suggests that the benefits of additional coordination depend on the host and research setting,
+rather than increasing uniformly with each mechanism.
+Under matched budgets, communication and verification add context and inference costs that may
+displace useful research work. Runtime selection can offset this overhead by directing work to-
+ward relevant agents, but R2&#x27;s lower recorded costs in ARK and Agent Laboratory did not extend
+to EvoScientist. Additional budget might accommodate R3&#x27;s overhead, yet the repeated planning
+trajectory in Section 5.4 shows that diagnosis need not lead to implementation. Distracting context
+or inaccurate verifier feedback could also weaken outcomes. Budget </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sweeps with per-hop usage and
+artifact changes would help distinguish resource constraints from ineffective delegation.
+Host structure may further shape these trade-offs. Agent Laboratory&#x27;s fixed phases may benefit from
+information carried between stages, whereas EvoScientist already incorporates native adaptation.
+Differences in native prompts and token consumption may also affect how effectively hosts use
+additional context. These remain hypotheses: aggregate scores and usage do not establish why
+individual runs improve or decline.
+Our single-seed evaluation does not measure variability across independent runs, and bounded
+benchmark tasks do not establish performance in open-ended discovery. Costs are standardized
+token-based estimates rather than provider invoices. R3 jointly adds contracts and verification, so
+their individual effects remain unresolved.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented RAC as an alternative coordination approach for multi-agent AI scientists. It selects
+existing agents from current state and, in R3, adds scoped contracts and artifact-grounded verifica-
+tion feedback. Across all available ResearchClawBench scores, R2 had the highest task-weighted
+mean for each host, whereas R3&#x27;s performance relative to N0 varied across hosts. These rankings
+are descriptive and do not establish robustness across independent runs. Standardized token-based
+costs describe resource use without establishing a general performance or cost advantage.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use DeepSeek V4 Pro as the execution model for the AI-scientist hosts and GPT-5.5 as the
+external ResearchClawBench judge. External judging is separate from the in-loop verifier and does
+not control agent selection or host transitions.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Systemind Research
+Configured limits and realized usage must therefore be distinguished. Token and call accounting
+includes coordination and verification, while external judging is excluded. Limits checked after an
+agent returns can be exceeded by that completed call; the excess is retained in usage totals, and
+subsequent work is stopped.
+The archived configurations contain multiple ceiling settings, and the consolidated score table alone
+does not identify every final configuration. We therefore do not infer a single numerical budget
+vector for an entire host or equate the standardized USD estimates with an enforced provider-spend
+limit. Budget matching describes the intended comparison design, not an independently verified
+equality of every archived resource ceiling. The results should be read as exploratory comparisons
+rather than exact compute-equated effects.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The primary comparison is R3 versus N0 under matched budgets. Condition means equally weight
+final task–host–condition scores. For each host and each of R1–R3, we subtract the N0 score on the
+same task and average these differences over the same evaluated task set within that host. Figure 3
+reports these descriptive paired means. The bars do not measure variability across independent runs.
+Adjacent conditions are compared on the same tasks, but R2–R3 does not separate contracts from
+verification.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 7 maps the row labels in Figure 4(b) to their task–host pairs and reports absolute final scores
+on the 0–100 scale. Pair 1 and Pair 2 share the same benchmark task but use different hosts; they are
+averaged before computing the task-level mean in panel (a).
+DiscoveryBench evaluates generated hypotheses against target hypotheses using variable, relation,
+and context matching. We use its recordedfinal_score, originally on a 0–1 scale, multiplied by
+100. Means and paired differences are computed before rounding. Evaluation uses GPT-5.5 through
+Azure Chat Completions, separately from the research agents. This exploratory task subset was not
+randomly sampled and does not support a claim of representative benchmark coverage.
+14</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +305,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

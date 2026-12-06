@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>ChronoMem: Version Control and Semantic Rollback for Large Language Model Agent Memory</h1>
           <p class="hero-copy">Yongye Su, Wujiang Xu, Chaoji Zuo, Elisa Bertino</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,389 @@
             <p>LLM agents increasingly rely on long-term memory to support multi-session interaction and personalization. However, existing agent memory systems are designed around forward-only evolution, continuously accumulating, consolidating, and overwriting knowledge, with no principled mechanism to inspect, version, or rever...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The contribution offers an adequately scoped, well-specified system design addressing an unaddressed problem in agent memory state management, accompanied by rigorous experimental validation against relevant baselines.</p>
+      <p>The authors document key limitations including the restriction to linear version histories (truncating subsequent commits without branch/merge support), single-writer SQLite locking constraints without high-concurrency evaluation, and reliance on synthetic/adapted rollback queries.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:16:24.980552+00:00.</p>
+        <p>Coverage: 51892 of 51892 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents increasingly rely on long-term memory to support
+multi-session interaction and personalization. However, existing
+agent memory systems are designed around forward-only evolution-
+continuously accumulating, consolidating, and overwriting knowledge-
+with no principled mechanism to inspect, version, or revert prior
+states. This makes agents brittle under corrections, concept drift,
+and memory corruption, particularly after the agent has already
+been exposed to subsequent information. We present ChronoMem,
+a semantic version-control layer for agentic memory, integrated
+into a production-ready open-source agent framework (Agent De-
+velopment Kit by Google). ChronoMem commits whole-memory
+snapshots at each memory write, maintains structured version
+histories, and supports natural-language rollback requests by map-
+ping &quot;undo&quot; intents to concrete historical versions via hybrid </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>follows:
+• We design and implement aversion control abstraction for
+LLM agent memorywithin an open-source production-ready
+framework (ADK by Google), introducing global snapshots,
+version histories, and commit semantics for agent memory,
+and integrating these with a retrieval-backed persistent mem-
+ory index backend.
+• We propose thefirst open-source semantic global rollback
+mechanism for agent memorythat maps natural-language
+&quot;undo&quot; requests to whole-memory versions, and implement
+an end-to-end rollback pipeline with verifiable integrity
+checks.
+• We introduce a systematic evaluation standard forpost-
+exposure semantic rollbackof agent memory by augmenting
+long-term conversational memory benchmarks with evolv-
+ing memory states, updates, and rollback </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Figure 2 depicts the rollback path from the data layer, index
+layer, to the control layer. ChronoMem is implemented as a drop-in,
+versionedMemoryServicewrapper and consists of:
+• LocalMemoryService (orchestrator).Intercepts memory
+writes to create versions and persists them; exposes rollback
+APIs such as
+rollback_to_version(version_id)deterministically
+restores the snapshot𝑆(𝑣 𝑣𝑖𝑑)and setsHEAD:=𝑣𝑖𝑑.
+rollback_to_version_by_nl_query(query)resolves
+a natural-language rollback request𝑞 to a target version
+ˆ𝑣 via hybrid retrieval over semantic commit descriptors,
+then invokesrollback_to_version( ˆ𝑣).
+Both APIs are atomic at the per-(app,user) scope for identifi-
+cation purposes and preserve the interface invariant that all
+subsequent memory reads are scoped to the active version
+collections.
+• SQLite memory store.Persists the append-only event log,
+version metadata, and snapshot </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ChronoMem exposes agent memory rollback as a systems problem:
+given a natural-language undo request𝑞, select a target historical
+version ˆ𝑣 and restore the agent&#x27;s long-term memory state so that
+all subsequent memory reads are scoped to that restored state. This
+enablespost-exposurecounterfactual behavior: the agent may have
+observed interactions after the desired point, but after rollback it
+must behave as if only the rolled-back memory were available.
+State model: versions, snapshots, and the event log.We model
+long-term agent memory as an append-only event logL with ex-
+plicit versions{𝑣 𝑗} and snapshots 𝑆(𝑣 𝑗), notably, we use 𝑣 𝑗 and
+ChronoMem: Version Control and Semantic Rollback for Large Language Model Agent Memory ACM CAIS, May 26–29, 2026, San Jose, CA
+Version Index
+Version Metadata: descriptors (d)
+Stage (3)
+NL-Version mapping
+(HybridRetrieval+ Rerank)
+Stage (1)
+Version </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>snapshot material-
+ized from a prefix of the log:
+𝑆(𝑣 𝑗)≜snap(⟨𝑒 1...𝑒𝑡 𝑗⟩), 𝑤ℎ𝑒𝑟𝑒𝑡 1 &lt;𝑡 2 &lt;···&lt;𝑡 𝑗
+where snap(·) serializes the full agent-memory state required by
+downstream reasoning and𝑡 𝑗 is the maximal event sequence num-
+ber associated with version. This log+snapshot design avoids re-
+playing the entire log during rollback and trades storage for fast
+restoration.
+Stage (1) Version construction: commit-on-write snapshots.
+Our work ChronoMem creates a new version after each memory
+write (commit-on-write) to support fine-grained rollback targets.
+Operationally, a commit appends the new event toL, materializes
+𝑆(𝑣 𝑗), stores metadata, and advances the active pointer HEAD to the
+latest version. Algorithm 1 shows the transactional write path.
+Stage (2) Version index: semantic commit descriptors.Ver-
+sion indexing is version-level secondary index construction over
+semantic commit </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>descriptors. To support natural-language rollback,
+each version𝑣 𝑗 is indexed by a semantic commit descriptord 𝑗 that
+Algorithm 1CommitOnWrite(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟,𝑒)
+1: // Append event and create a new version 𝑣 𝑗 (commit-on-
+write).
+2: // Example: user says &quot;I moved to NYC&quot;⇒ append event𝑒 and
+commit corresponding new version.
+3:begin transaction
+4:𝑠𝑒𝑞←NextEventSeq(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟)
+5:𝜏←Now();⊲record timestamp
+6:AppendEvent(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟,𝑠𝑒𝑞,𝜏,𝑒)⊲immutable event log
+insert
+7:𝑣𝑖𝑑←NextVersionId(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟)
+8:d←BuildCommitDescriptor(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟,𝑠𝑒𝑞)⊲
+{delta,summary,op,labels}
+9:𝑠𝑛𝑎𝑝←MaterializeSnapshot(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟,𝑠𝑒𝑞)⊲serialize
+whole-memory state (e.g., session_events)
+10:PersistVersion(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟,𝑣𝑖𝑑,𝑠𝑒𝑞,𝜏,d,𝑠𝑛𝑎𝑝)⊲store
+metadata + snapshot payload
+11:SetHead(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟,𝑣𝑖𝑑)⊲advance active version pointer
+12:commit transaction
+13:return𝑣𝑖𝑑
+summarizes the incremental change introduced at𝑣 𝑗 :
+d𝑗 ≜{delta 𝑗,summary 𝑗,op </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>𝑗,labels 𝑗}.
+Here delta𝑗 captures operation-level changes (e.g., added/updat-
+ed/removed facts), summary𝑗 provides a compact natural-language
+description, op𝑗 denotes update types, and labels𝑗 contains tem-
+poral metadata (e.g., session index and record timestamp𝜏). These
+descriptors form theretrieval surfacefor semantic rollback.
+Importantly, hybrid retrieval is performed over{d𝑗} (the version
+index), rather than over full snapshots𝑆(𝑣 𝑗) or raw eventsL. This
+ACM CAIS, May 26–29, 2026, San Jose, CA Yongye Su, Wujiang Xu, Chaoji Zuo, and Elisa Bertino
+Algorithm 2RollbackToVersion(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟,𝑣𝑖𝑑)
+1:begin transaction
+2:𝑠𝑛𝑎𝑝←LoadSnapshot(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟,𝑣𝑖𝑑)
+3:RestoreStateFromSnapshot(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟,𝑠𝑛𝑎𝑝)
+4:SetHead(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟,𝑣𝑖𝑑)
+5:TruncateVersionsAfter(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟,𝑣𝑖𝑑)
+6:commit transaction
+7: SynchronizeRetrievalBackendIfAny(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟,𝑣𝑖𝑑,𝑠𝑛𝑎𝑝)⊲
+best-effort; idempotent
+8:return𝑣𝑖𝑑
+ensures that rollback </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selection is version-level and computationally
+bounded by the number of commits, independent of snapshot size.
+Formally, lexical retrieval over commit descriptors scales with
+the number of versions|{𝑣 𝑗}| under inverted indexing, while dense
+retrieval follows vector&#x27;s approximate nearest neighbor (ANN)
+search complexity bounds [18]. Thus, we search a smaller-order
+data change log rather than the entire underlying data; the selec-
+tion cost is independent of snapshot size |𝑆(𝑣 𝑗)| , since snapshot
+payloads are accessed only after a target version is chosen.
+Stage (3): NL→version mapping via hybrid retrieval.Given
+a natural-language rollback request𝑞, ChronoMem selects a target
+version using a standard two-stage retrieval stack:lexicalretrieval
+anddensesemantic retrieval in parallel over {d𝑗}, followed by
+fusion and reranking.
+Lexical retrieval.We use SQLite FTS5 BM25-style ranking </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over
+commit descriptors, e.g.:
+Listing 1: Lexical retrieval over commit descriptors using
+SQLite FTS5 BM25 (lower bm25() is better).
+SELECTversion_id, bm25(commit_desc_fts)ASbm25_score
+FROMcommit_desc_fts
+WHEREcommit_desc_fts MATCH&#x27;before Paris trip conversation&#x27;
+ORDER BYbm25(commit_desc_fts) ASC, rowid ASC
+LIMIT?;
+Dense retrieval.In parallel, we embed commit descriptors and
+retrieve top-𝐾by vector similarity.
+Fusion (RRF).We fuse the two ranked lists with Reciprocal Rank
+Fusion:
+RRF(𝑣 𝑗|𝑞)=
+∑︁
+𝑚∈{lex,sem}
+1
+𝑘0+rank 𝑚(𝑣 𝑗),
+where rank𝑚(·) starts from 1 and𝑘0 is a constant (commonly set
+to 60 in practice).
+Reranking.Finally, ChronoMem optionally reranks the top- 𝐾
+fused candidates with a stronger relevance model (e.g., a cross-
+encoder) and selects ˆ𝑣.
+Stage (4): Version rollback execution (ID-based).Semantic
+rollback is a control-plane operation that resolves𝑞 to a concrete
+version </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>identifier ˆ𝑣. The actual state transition is executed by a
+deterministic data-plane primitive:
+RollbackToVersion(𝑎𝑝𝑝,𝑢𝑠𝑒𝑟, ˆ𝑣),
+which restores the snapshot𝑆( ˆ𝑣) and updates HEAD. Algorithm 2
+shows the rollback path: load snapshot payload, restore the local
+memory state, set HEAD, and truncate later versions to maintain a
+linear history. If a retrieval-backed index is used, we synchronize it
+best-effort after the local state commit.
+As a last resort, ChronoMem maintains an explicit ID-based API
+(rollback_to_version(version_id)) as a primitive for version
+maintenance and reproducibility. Semantic rollback function in-
+terface (rollback_to_version_by_nl_query(query)) composes
+over it: it resolves natural language query mapping𝑞↦→ ˆ𝑣 via re-
+trieval and then invokes the same deterministic restore path. This
+separation avoids conflating (i) selection errors with (ii) restoring
+correctness, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LoCoMo.It is a very long-term conversational benchmark with
+multi-session dialogues and tasks, including question answering
+and event summarization [11]. We use LoCoMo to evaluate rollback-
+consistent QA and rollback-consistent history summarization.
+MemoryAgentBench (MAB).It evaluates memory agents under
+incremental multi-turn ingestion and formalizes competencies in-
+cluding Accurate Retrieval, Test-Time Learning, Long-Range Un-
+derstanding, and Conflict Resolution [ 7]. We use MAB to stress
+semantic rollback under frequent updates.
+Post-exposure rollback protocol.Both datasets are originally de-
+signed for forward-evolving memory. To evaluatepost-exposure
+rollback, we run the agent according to two phases: (1)Exposure:
+ingest the full interaction stream to the final state𝑣𝑇 ; (2)Rollback:
+issue a natural-language rollback request and restore to a specific
+version ˆ𝑣; then execute the </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>downstream task (QA or summarization)
+on the restored state. This protocol enforces a counterfactual re-
+quirement: the agent has already observed interactions after𝑣∗, but
+should behave as if only the rolled-back state were available. Here
+we define the ground-truth target 𝑣∗ by the annotated evidence
+scope (LoCoMo) [11] and by the constructed update boundary in
+incremental streams (MAB) [7].
+ChronoMem: Version Control and Semantic Rollback for Large Language Model Agent Memory ACM CAIS, May 26–29, 2026, San Jose, CA
+Rollback query construction.To evaluate semantic rollback, we
+construct natural-language rollback requests that specify an in-
+tended historical state𝑣∗ without exposing internal version iden-
+tifiers. For each instance, we first derive agrounded anchorfrom
+dataset annotations available at or before𝑣∗. For LoCoMo, we use
+the annotated QA evidence spans (dialog IDs </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>containing the answer)
+and session-level event annotations as anchors when available [11].
+For MAB, we use the constructed update boundary and the as-
+sociated pre-update memory content as the anchor [ 7]. We then
+generate rollback queries in two ways: (i)ground-truth-backed tem-
+plates(e.g., &quot;undo the update about {anchor}&quot;; &quot;go back to when
+{anchor} was true&quot;), and (ii)LLM-generated paraphrasesof these tem-
+plates to increase linguistic diversity. To avoid trivializing version
+selection, we disallow explicit version IDs, timestamps, or session
+indices in rollback queries. We constrain LLM generation to pre-
+serve the anchor semantics and discard any query whose reference
+does not uniquely identify the intended historical scope.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We report both version selection quality (RQ1) and downstream cor-
+rectness after semantic rollback (RQ2–RQ3) as a result of semantic
+rollback.
+Semantic version selection (RQ1).Let ˆ𝑣 be the selected version
+and𝑣∗ the ground-truth target rollback version. We evaluate:
+•Recall@1:whether ˆ𝑣=𝑣 ∗.
+• Recall@𝑘:whether 𝑣∗ appears in the top-𝑘 retrieved candi-
+dates before final selection.
+• Scope@ 𝑘2 :temporal locality defined as Pr[|Δ|≤ 𝑘2], where
+Δ=| ˆ𝑣−𝑣 ∗| in target rollback index (or session index when
+aligned).
+Scope@ 𝑘2 diagnoses &quot;near-miss&quot; behavior when adjacent versions
+are semantically similar. While Recall@𝑘 measures whether the
+ground-truth version𝑣∗ appears among the top-𝑘 retrieved candi-
+dates, Scope@𝑘2 instead evaluates temporal proximity by measuring
+whether the selected version ˆ𝑣 lies within 𝑘2 steps of𝑣∗ along the
+version timeline (i.e.,| ˆ𝑣−𝑣 ∗|≤𝑘 ). Thus, although both </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>metrics
+involve a parameter𝑘, Recall@𝑘 reflects ranking accuracy within
+the candidate set, whereas Scope@ 𝑘2 reflects temporal locality of
+the final 1 selection.
+Rollback-consistent QA (RQ2).We evaluate QA outputs produced
+after rollbackusing dataset ground-truth answers, reporting Exact
+Match and/or F1 following prior benchmark practice [11]. When
+applicable, we additionally report whether the answer contains
+post-𝑣∗ facts, treating any reliance on later information as a rollback-
+consistency violation.
+Rollback-consistent summarization (RQ3).For event/history sum-
+marization, we compute ROUGE-1 against reference summaries
+corresponding to the target historical scope [10]. Higher ROUGE in-
+dicates that the restored memory state yields summaries consistent
+with the intended timeline.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare ChronoMem (semantic global rollback) against base-
+lines that approximate rollback without restoring a global memory
+snapshot.
+Prompt-only rollback.We provide the natural-language rollback
+instruction together with the downstream task query, while keeping
+the underlying memory state unchanged. This baseline evaluates
+whether the LLM can implicitly infer the intended historical state
+from the conversation and suppress post-𝑣∗ information through
+instruction following alone, without structural state isolation.
+Full-history prompt rollback.We include the entire interaction
+history in the model input (including content after𝑣∗) and instruct
+the model to answer &quot;as if&quot; rolled back. This represents a stronger
+post-exposure stress test under maximal contamination, where the
+model must reason over the full context and ignore information
+beyond the intended rollback </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>boundary.
+Retrieval-only rollback (vector-db only).We approximate rollback
+by retrieving relevant historical memory items using dense sim-
+ilarity search (ANN top-𝑘) and generating answers conditioned
+on the retrieved snippets, without restoring a versioned snapshot.
+This baseline isolates the effect of explicit version-scoped state
+restoration from standard retrieval augmentation.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first evaluate semantic version selection independently of down-
+stream QA and summarization tasks. In this setting, no generative
+ACM CAIS, May 26–29, 2026, San Jose, CA Yongye Su, Wujiang Xu, Chaoji Zuo, and Elisa Bertino
+Method Recall@1↑Recall@5↑Scope@2↑
+BM25-only 9.3% 22.3% 13.1%
+Dense-only 8.7% 23.6% 12.8%
+Hybrid (RRF) 12.0% 28.1% 17.9%
+ChronoMem 20.5% 38.9% 31.2%
+Table 2: Semantic version selection performance on LoCoMo.
+Method Recall@1↑Recall@5↑Scope@2↑
+BM25-only 14.1% 44.6% 23.3%
+Dense-only 12.7% 46.4% 24.9%
+Hybrid (RRF) 24.3% 53.8% 40.5%
+ChronoMem 33.4% 60.2% 58.0%
+Table 3: Semantic version selection performance on MAB
+decoding is involved; the evaluation concerns only the natural-
+language-to-version resolution pipeline described in Section 3.3.
+Given a rollback query, we assess the quality of version targeting
+using hybrid retrieval followed by cross-encoder reranking. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unless
+otherwise specified, we use Cohere Rerank-3.5 as the cross-encoder
+model throughout.4 All metrics are computed over the selected
+version identifiers without invoking the backbone LLM used for
+task execution.
+As shown in Tables 2 and 3, ChronoMem substantially outper-
+forms all baselines in Recall@1 and Recall@5 on both datasets,
+demonstrating that rollback version selection benefits from ex-
+plicit version-level indexing and hybrid retrieval rather than from
+prompt-based self-suppression or snippet-level similarity search.
+On LoCoMo, ChronoMem improves Recall@1 from 12.0% (Hybrid) to
+20.5% and Recall@5 from 28.1% to 38.9%; similar gains are observed
+on MAB (24.3%→39.4% in Recall@1, 53.8%→65.2% in Recall@5).
+The consistent improvements across both benchmarks indicate
+that explicit version-level indexing combined with temporal-aware
+reranking is critical for reliable rollback </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 4 and 5 report question-answering performanceafterse-
+mantic rollback under the post-exposure protocol. In contrast to
+prompt-only baselines, which attempt to suppress post-𝑣∗ infor-
+mation through instruction following, and retrieval-only approx-
+imations, which rely on snippet-level similarity search without
+restoring a global memory state, ChronoMem consistently achieves
+the best post-rollback QA performance across all three backbone
+4https://cohere.com/blog/rerank-3pt5
+models. On LoCoMo,ChronoMem improves QA F1 over the strongest
+non-versioned baseline (RAG-only) for all backbones, indicating
+that explicit version-scoped state restoration provides benefits be-
+yond standard retrieval augmentation on long-horizon conversa-
+tions [11]. Notably, prompt-only rollback performs near chance,
+suggesting that post-exposure contamination is difficult to over-
+come through prompting </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alone once the agent has already observed
+subsequent interactions. On MAB, where we restrict evaluation
+to the Accurate Retrieval category due to task-scope constraints,
+ChronoMem again yields the strongest performance across all back-
+bones, confirming that deterministic global snapshot restoration
+is effective for counterfactual QA in an incremental, multi-turn
+memory setting.
+Method Llama-3.1-8B Qwen2.5-7B Mistral-7B
+Prompt-only 2.3% 2.8% 0.9%
+Full-history 19.3% 20.6% 13.5%
+RAG-only 28.9% 27.1% 19.4%
+ChronoMem 36.1% 38.5% 31.3%
+Table 4: Rollback-consistent QA F1 (%) across different base
+models on LoCoMo dataset.
+Method Llama-3.1-8B Qwen2.5-7B Mistral-7B
+Prompt-only 0.8% 1.2% 0.0%
+Full-history 21.3% 24.7% 14.9%
+RAG-only 35.5% 34.2% 31.0%
+ChronoMem 53.8% 55.1% 44.6%
+Table 5: Rollback-consistent QA on MemoryAgentBench (Ac-
+curate Retrieval subset), reported as task-specific </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 6 and 7 report summarization quality after semantic rollback
+on LoCoMo and MAB, respectively. Across all backbone models,
+ChronoMemachieves the best performance, indicating that explicit
+global snapshot restoration yields summaries that are more tem-
+porally consistent with the intended historical state. On LoCoMo,
+ChronoMem improves ROUGE-1 over the strongest non-versioned
+baseline for all three backbones (e.g., 0.25 vs. 0.21 on Llama-3.1-8B).
+Prompt-only rollback performs poorly, suggesting that instruct-
+ing the model to &quot;ignore&quot; post-𝑣∗ information is insufficient for
+counterfactual summarization once the agent has been exposed to
+subsequent interactions. Retrieval-only rollback can outperform
+full-history prompting on LoCoMo, consistent with the intuition
+that providing the entire contaminated history makes it harder for
+the model to maintain a clean temporal scope. On MAB </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>En.Sum,
+ChronoMem again yields the strongest F1 across backbones; here,
+full-history prompting outperforms retrieval-only rollback, reflect-
+ing that summarization in this setting depends on global coherence
+and cannot be reliably reconstructed from a small set of retrieved
+snippets. Overall, these results confirm that rollback-consistent
+ChronoMem: Version Control and Semantic Rollback for Large Language Model Agent Memory ACM CAIS, May 26–29, 2026, San Jose, CA
+summarization benefits fromglobalmemory restoration and state
+isolation rather than from prompt-based suppression or snippet-
+level retrieval alone.
+Method Llama-3.1-8B Qwen2.5-7B Mistral-7B
+Prompt-only 0.10 0.09 0.04
+Full-history 0.17 0.13 0.11
+RAG-only 0.21 0.20 0.14
+ChronoMem 0.25 0.22 0.17
+Table 6: Rollback-consistent summarization task ROUGE-1
+reported in [0,1] score across different base models on Lo-
+CoMo dataset.
+Method </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Concurrency and transactional semantics. ChronoMem serializes
+commit/rollback operations with a per-user lock and relies on
+SQLite transactions for atomic local state transitions. However,
+we do not experimentally evaluate high-concurrency settings (e.g.,
+many simultaneous sessions/users issuing frequent commits and
+rollbacks). This is particularly relevant because SQLite serializes
+writes (single-writer at a time) and uses file-level locking; write-
+heavy workloads may experience contention and queueing. A rig-
+orous evaluation of concurrency, contention, and multi-writer scal-
+ability (e.g., WAL/WAL2 optimizations) remains future work.
+Linear history only (no branching/merging).Our current imple-
+mentation maintains a linear version history and truncates versions
+after a rollback (Git &quot;reset&quot;-style). Supporting branching timelines
+and merges is conceptually straightforward but is not </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +473,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

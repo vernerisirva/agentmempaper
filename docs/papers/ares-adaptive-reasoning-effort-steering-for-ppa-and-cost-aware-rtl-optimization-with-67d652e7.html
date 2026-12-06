@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>ARES: Adaptive Reasoning-Effort Steering for PPA- and Cost-Aware RTL Optimization with LLM Agents</h1>
           <p class="hero-copy">Stef Cuyckens, Mihaela Jivanescu, Jun Yin, Chao Fang, Marian Verhelst</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,224 @@
             <p>Large language model (LLM) agents optimize the power, performance, and area (PPA) of register-transfer-level (RTL) designs by iterating over edits, synthesis, and PPA analysis, paying a dollar cost for every LLM call. Prior agents report the quality reached without its normalized cost, attribute that quality to an e...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The work provides rigorous, tool-grounded commercial EDA evaluations, objective metrics (synthesis delay, area, power), reproducible cost accounting, and meaningful empirical comparisons across multiple modern frontier models.</p>
+      <p>The authors document the empirical run-to-run variance inherent to LLM sampling, and note that the escalation parameters were calibrated via grid search on a distinct set of 21 training designs.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:20:15.372289+00:00.</p>
+        <p>Coverage: 45981 of 45981 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language model (LLM) agents optimize the power, perfor-
+mance, and area (PPA) of register-transfer-level (RTL) designs by
+iterating over edits, synthesis, and PPA analysis, paying a dollar
+cost for every LLM call. Prior agents report the quality reached
+without its normalized cost, attribute that quality to an engineered
+cross-design memory, and hold the reasoning effort of every call
+fixed. We proposeAreswith three corresponding innovations. (1)
+We introduce a normalized dollar cost per LLM call reported along-
+side the figure of merit (FoM), enabling fair comparison across
+effort levels and optimizers. (2) Using this accounting, we find the
+construction of the long-term memory matters little. An engineered
+memory brings no dependable gain over a plain concatenation of
+the same experience. (3) We instead adapt the per-call reasoning
+effort by escalating to deeper reasoning only </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Aresoptimizes designs by repeatedly editing its RTL, scoring can-
+didates with the FoM, and keeping the best version, while adapting
+the reasoning effort it spends on each edit. As Fig. 1 shows, it tracks
+two quantities throughout a run, the quality reached and the nor-
+malized dollar cost of reaching it 1 (Sec. 3.1). Each iteration hands
+the running-best RTL, initialized to the unoptimized input design
+𝑣0, to the LLM agent together with the conversation of the run
+so far and the long-term markdown memory 2 (Sec. 3.2). The
+agent proposes an edit at the effort level set by the adaptive policy
+3 (Sec. 3.3). The candidate must first prove functional equivalence
+to𝑣0, on a long random testbench and by sequential equivalence
+checking. It is then synthesized on the commercial flow, re-verified
+on the netlist, and its measured area, power, and delay combine
+into the FoM, reported next to the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Arestakes two inputs, a functionally correct but unoptimized RTL
+design𝑣0, and a testbench that exercises it, generated by the opti-
+mizer itself when none is supplied.
+The FoM is the product of the three post-synthesis PPA compo-
+nents, each normalized to the unoptimized input𝑣 0,
+FoM= areaarea0· powerpower0· delaydelay0 (1)
+The normalization fixes FoM(𝑣 0)= 1, and a lower FoM is better.
+Because all three components enter the product, an edit that trades
+one component for another is judged on its net effect.
+The FoM records how deep an optimizer reaches, not what reach-
+ing that depth costs, and that difference accumulates into cost be-
+cause the effort levels of one model are priced differently and a run
+spans dozens of iterations. Call counts and token counts are the
+two natural measures of that cost, and neither suffices. A call count
+treats effort levels of unequal price as one </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>equivalent iteration, eras-
+ing a real difference in cost. A token count does distinguish the
+calls, but input, cached-input, reasoning, and output tokens carry
+different unit prices, and commercial tools bill in dollars, leaving
+token counts an indirect quantity the user must still convert.
+Arestherefore computes the normalized dollar cost of every LLM
+call and reports it next to the FoM, rather than just an aggregate
+total. The call&#x27;s logged input (in), cache read (cr), cache write (cw),
+and output token (out) counts (𝑡𝑖) are weighted by their published
+per-token OpenRouter prices (𝑝) [21, 28], and the weighted sum is
+the call&#x27;s dollar cost. Summing the calls of a run gives its cumulative
+cost. The internal reasoning is included in the output tokens [27].
+Cost=
+𝑁∑︁
+𝑖=1
+𝑝in𝑡𝑖,in+𝑝 cr𝑡𝑖,cr+𝑝 cw𝑡𝑖,cw+𝑝 out𝑡𝑖,out (2)
+Every cost axis in this paper reports that cumulative cost </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>what the baseline
+concatenation already delivers. What decides the quality of an edit
+is thus not how much experience is fed to the LLM, which moves
+us to examine the optimization process from another angle.
+0 5 10 15
+0.7
+0.8
+0.9
+1.0
+Opus 4.6
+tv80
+0 5 10 15
+GPT-5.5
+tv80
+0 5 10
+0.6
+0.7
+0.8
+0.9
+1.0
+uart
+0 5 10 15
+uart
+0 5 10 15
+0.7
+0.8
+0.9
+1.0
+controller
+0 5 10 15
+controller
+Cumulative cost (high-calls)
+Best FoM reached (lower is better)
+memoryless baseline memory engineered memory
+Figure 2: The three memory constructions of Sec. 3.2 on the
+three test designs, best FoM (normalized to 𝑣0, lower is better)
+against cumulative cost in high-calls of each model, the unit
+of Sec. 3.1. Each bold curve is the mean over four faint indi-
+vidual runs, all using medium reasoning effort. With both
+models, the engineered memory brings no dependable gain
+over the baseline concatenation.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MEDIUM HIGH
+counter𝐶≥𝑝
+discharge
+improve
+𝐶→𝐶(1−ΔFoM/𝜅)
+stall+1, fail+𝑤
+Figure 3: The adaptive-effort policy, with constants ( 𝑝= 3,
+𝑤= 2.8,𝜅= 0.05for Opus 4.6 and 𝑝= 4,𝑤= 4,𝜅= 0.1for
+GPT-5.5) fit once on the training designs.
+• An accepted improvement discharges the counter propor-
+tionally to its relative FoM gain using a reset scale𝜅.
+Writing the relative gain of an accepted edit as ΔFoM=(FoM best−
+FoMnew)/FoMbest, the discharge is𝐶→𝐶·max( 0, 1−ΔFoM/𝜅) . A
+relative gain of at least𝜅 clears the counter fully, while a marginal
+gain barely lowers it. A run that improves marginally therefore
+still escalates. When𝐶 reaches the patience threshold𝑝, the next
+iteration runs at high effort and the counter resets, the two-state
+policy is shown in Fig. 3.
+We fit𝑝,𝑤, and𝜅 jointly, once, on the medium-effort runs of the
+training designs of each model. The policy should escalate exactly
+where </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>staying at medium would no longer pay. On the recorded
+runs, an escalation iswarrantedat an iteration where medium
+produces no accepted improvement within the next three iterations,
+andwastedwhere it does. We grid-search the three constants to
+maximize the warranted escalations while minimizing the wasted
+ones. This returns𝑝= 3,𝑤= 2.8, and𝜅= 0.05for Opus 4.6 and
+𝑝= 4,𝑤= 4, and𝜅= 0.1for GPT-5.5. That the fitted failure weight
+exceeds one is interesting, as the Opus 4.6 training runs treat one
+failed edit like almost three stalled ones. This can be understood
+by what each event reveals. A stalled iteration still produces a
+valid candidate, and its missing gain may reflect a near-miss of
+a sound strategy. A failed iteration produces no valid candidate,
+which could be evidence that the LLM needs more thinking to
+properly implement an optimization.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dataset.We evaluate on 24 single, self-contained open-source RTL
+modules of a few hundred to a few thousand lines: 19 of the 20
+designs of Dr. RTL [9] (its LSTM module is excluded for its inferred
+memories), an FFT butterfly and a Huffman decoder from the RTL-
+Rewriter benchmark [36], and a CORDIC, a pipelined FFT, and a
+JPEG DCT from OpenCores [26]. Three designs spanning the range
+of optimizability are held out as the test set: tv80, the arithmetic-
+logic unit of a Z80 core; uart, a serial transceiver; and controller,
+the control unit of an AES core. The remaining 21 designs form the
+training set: one optimization run over each gathers its accepted
+optimizations into the long-term memory, and the same runs fit the
+escalation constants. Sec. 5.3 additionally optimizes an open-source
+design introduced there, an MX multiply-accumulate unit [7]. Be-
+cause the two long-term memory </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because random vectors cannot exercise every
+structure, equivalence to the input design is additionally guaranteed
+by formal sequential equivalence checking at RTL (JasperGold [ 4]),
+while the synthesized netlist is still verified with the testbench.
+Synthesis flow.PPA is measured with the commercial Synopsys
+Design Compiler and PrimeTime on the open-source Nangate 45 nm
+library [23]. We use a commercial synthesizer because a weaker
+open-source one would credit the agent for rewrites a commercial
+tool applies on its own [20], and an open-source library so that no
+foundry data reaches the LLM. For each design the synthesizer first
+finds the shortest achievable clock period, the delay term of the
+FoM. The design is then resynthesized at this frequency to obtain
+area, and PrimeTime reports power from the switching activity of
+the testbench vectors simulated on that netlist [22, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next run the adaptive policy of Sec. 3.3, with the escalation
+constants𝑝,𝑤, and𝜅 fixed once on the training designs rather than
+tuned per design. The policy starts every design at medium and is
+just as cheap early in a run: it cuts its first 5% of FoM within a cost
+of 1.1–5.1 high-calls, similar to fixed medium. As Fig. 4 shows, it
+then overtakes every fixed arm in five of the six cases: it reaches the
+final FoM of fixed high sooner than fixed high itself, at 0.34–0.86×
+the cost, and descends beyond it to end deepest. The exception is
+tv80 with GPT-5.5, where fixed high ends deeper, at 0.81 against</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To testAreswhere the optimization potential is known to be large,
+we select an open-source MX multiply-accumulate (MAC) unit
+whose published implementation is hand-optimized (MX_fp32) [7].
+From its specification and testbench, Claude Opus 4.6 draftedMX_LLM,
+a functionally equivalent MAC, andAresoptimizes that draft to-
+ward the hand-optimized design on the unnormalized FoM, the
+absolute area-power-delay product, where the gap between the two
+is the improvement to recover. For this MAC, an accuracy check
+replaces the equivalence check: on 100,000 random blocks per MX
+format, every output must stay within a 0.1% backward error of an
+FP64 reference. As Fig. 5 shows,Areslowers MX_LLM&#x27;s FoM from
+174.8 to a mean of 49.3 over six runs, closing on average 91% of
+the gap to MX_fp32&#x27;s published FoM of 36.9. The same optimizer
+0 5 10 15 20
+25
+50
+75
+100
+125
+150
+175
+200
+runs (n=6)
+adaptive </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On a shared commercial tool flow and the FoM of Eq. 1, we compare
+Aresagainst REvolution [ 22], the strongest evolutionary LLM-
+RTL framework that releases its code, adapted as an optimizer
+on our flow, and against the skill-library optimizer Dr. RTL [ 9]
+Ares: Adaptive Reasoning-Effort Steering for PPA- and Cost-Aware RTL Optimization with LLM Agents ASPDAC &#x27;27, January 25–28, 2027, Tokyo, Japan
+0 10 20 30 40 50 60 70
+Cumulative cost (high-calls)
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0
+Mean best FoM of 3 runs
+(lower is better)
+v0 baseline (original RTL)
+ARES: 0.731, mean cost 18 high-calls
+REvolution: 0.977, mean cost 9 high-calls
+Dr. RTL (timing+area): 0.745, mean cost 52 high-calls
+Figure 6:Areswith adaptive effort, REvolution, and Dr. RTL
+optimizing controller from the same 𝑣0 on the same flow,
+three runs of 25 candidates each: mean (thick), min-to-max
+range (band), and single runs (thin).Aresand </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +308,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

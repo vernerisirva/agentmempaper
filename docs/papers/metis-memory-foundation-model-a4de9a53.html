@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Metis: Memory Foundation Model</h1>
           <p class="hero-copy">Zeyu Zhang, Ziliang Guo, Yihang Sun, Xichong Zhang, Xixuan Hao, Zehao Lin, Yang Zhang, Xiaoyan Zhao, Tong Shen, Bo Tang, Zhi-Qin John Xu, Junchi Yan, Haofen Wang, Xu Chen, Feiyu Xiong, Zhiyu Li, Tat-Seng Chua</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,254 @@
             <p>Recent advances in AI agents have increasingly internalized native capabilities into their underlying foundation models, giving rise to multimodal foundation models and large reasoning models. However, agent memory is still primarily implemented through external modules, leaving the native memory capability largely...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript offers an extensive and clearly articulated framework for parametric memory integration, thoroughly supported by theoretical analysis, ablation experiments, out-of-distribution evaluations, and detailed efficiency analyses.</p>
+      <p>The authors clearly delineate key limitations, including performance degradation in long-horizon sequences due to fixed-size compression capacity and interference or degradation in general capabilities when storing irrelevant information.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-05T09:09:03+00:00.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:14:52.145399+00:00.</p>
+        <p>Coverage: 174279 of 174279 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>through post-training. This transformation is similar to the evolution from large foundation
+models to large reasoning models [8], where Chain-of-Thought (CoT) [7] is natively integrated into inference to
+improve performance and efficiency. In addition, because native memory procedures can be integrated into the model&#x27;s
+computation, they provide a foundation for improving the parallel efficiency of memory processing.
+2
+In this paper, we implement the first prototype of memory foundation models, namedMetis. We design a new model
+architecture that has a native memory state inspired by Fast Weight Programming (FWP) [18], which can be integrated
+into the backbone computation through memory attention. Specifically, we propose the Metis blocks as the basic units
+for native memory. Each of them primarily consists of a hyper memory block and a local memory block. In addition,
+we empower Metis </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as
+˜K(𝑙)𝑡 = ¯H(𝑙)𝑡 ˜W(𝑙)𝐾 , ˜V(𝑙)𝑡 = ¯H(𝑙)𝑡 ˜W(𝑙)𝑉 .
+8
+Finally, the dense memory network is updated based on˜K(𝑙)𝑡 and ˜V(𝑙)𝑡 by
+M(𝑙)𝑡+1 =𝜆M(𝑙)𝑡 +(1−𝜆)𝐿′𝑡 · ˜K(𝑙)⊤𝑡√𝑑𝑘 ˜V(𝑙)𝑡 ,(2)
+where𝜆represents the discount factor. In addition, the query-key normalization vector can be updated by
+S(𝑙)𝑡+1 =𝜆S(𝑙)𝑡 +(1−𝜆)𝐿′𝑡 · ˜K(𝑙)⊤𝑡 1√𝑑𝑘 .(3)
+ThisnativestorageprocedureispresentedinFigure 2(c). Basedontheconstructedfunctionspace,weaimtointernalize
+variousmemoryoperationsintothemodel&#x27;scomputationthroughoptimization. Specifically, theselectionandprojection
+provide the model with compression capabilities. Meanwhile, semantic-based computation enables memory instructions
+to be understood and applied within the latent space. In practice, we find that replacing the linear update with a Gated
+Delta Network (GDN)-based [26] update obtains better performance, so Metis finally adopts the GDN-based update
+(GDU) </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strategy.Section 6.3andAppendix C.1compares the two implementations through ablation studies.
+Native Memory Utilization Procedure.We define the memory attention as
+˜A(𝑙)𝑡 =diag  ˜Q(𝑙)𝑡 S(𝑙)𝑡 −1 ˜Q(𝑙)𝑡 M(𝑙)𝑡 ,(4)
+where ˜Q(𝑙)𝑡 = ˜H(𝑙)𝑡 ˜W(𝑙)𝑄 denotes the memory query states with optimizable parameter˜W(𝑙)𝑄 ∈R 𝑑×𝑑𝑘. In practice, we
+add an identity vector to the normalization denominator to prevent numerical overflow and improve numerical stability.
+Then, the memory attention is integrated into the main branch of attention, and replacesEquation (1)with
+A(𝑙)𝑡 =𝛾·Softmax
 
-        <ul><li>The contribution is stated explicitly. — page 1</li><li>The available text identifies data or a benchmark used by the work. — page 18</li><li>A baseline or comparison system is described. — page 6</li><li>The work reports an error or qualitative analysis. — page 6</li><li>Limitations or threats to validity are acknowledged. — page 1</li><li>Code, data, or research artifacts are described as available. — page 1</li></ul>
+Q(𝑙)𝑡 (K(𝑙)𝑡 )⊤√𝑑𝑘 +Mask(𝐿) ! V(𝑙)𝑡 +(1−𝛾)·Norm  ˜A(𝑙)𝑡 ,(5)
+where Norm(·) is applied to the memory readout to align its scale with the original attention branch,K(𝑙)𝑡 ,V(𝑙)𝑡 are input
+key states and value states at the current step, and𝛾∈[0,1]balances the two branches.</blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from the training data. For a supervised step𝑡∈Q 𝑠,
+we define the per-step loss as the token-averaged negative log-likelihood
+ℓ(𝑠,𝑡)=− 1|𝑌𝑡|
+|𝑌𝑡|∑︁
+𝑘=1
+log𝑃(𝑦 𝑡,𝑘 |𝑋 𝑡,𝑌𝑡,&lt;𝑘 ;𝜃𝑡),(12)
+where𝑌𝑡,&lt;𝑘 denotes the previously generated tokens at step𝑡, and𝜃𝑡 is conditioned on the memory state shaped by
+earlier steps. The loss of a sample aggregates over its supervised steps as˝𝑡∈Q𝑠ℓ(𝑠,𝑡) , which allows a single trajectory
+16
+to supervise multiple responses. During mid-training, we freeze the backbone parameters and optimize only the native
+memory parameters.
+The three objectives correspond to five data subsets, and we control their contributions through a task-weighted sampler
+rather than explicit loss coefficients. At training epoch𝑒, the sampling probability of subset𝜏is
+𝜋𝜏(𝑒)= 𝑤𝜏(𝑒)˝
+𝜏′∈T 𝑤𝜏′(𝑒), 𝑤 𝜏(𝑒)=𝑤 s𝜏+ 𝑤e𝜏−𝑤 s𝜏·min  𝑒𝐸−1 ,1 ,(13)
+whereT is the set of subsets,𝐸 is the total number </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of epochs, and𝑤s𝜏,𝑤 e𝜏 are the start and end weights of subset𝜏.
+This linear annealing forms a curriculum that gradually shifts the sampling mass from storage-oriented data toward
+harder long-range and regularization data. Because the weights only modulate the sampling frequency, the expected
+mid-training objective can be written as
+L=
+∑︁
+𝜏∈T
+𝜋𝜏(𝑒)·E 𝑠∼D𝜏
+&quot; ∑︁
+𝑡∈Q𝑠
+ℓ(𝑠,𝑡)
+#
+,(14)
+whereD 𝜏 is the data of subset𝜏, and every sampled step contributes an unweighted loss fromEquation (12).</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method
+MemOps (Gold) Metis T est Set
+Remember Update F orget Reflect A vg. Remember Update F orget Reflect A vg.
+Full Context
+Qwen3.5-4B 84.97 86.34 81.36 85.17 84.56 80.07 70.31 70.42 83.13 75.18
+Qwen3.5-9B 88.54 88.43 82.73 86.90 86.86 78.18 69.48 67.50 84.38 73.89
+Qwen3.5-27B 91.37 90.74 84.32 84.48 87.90 81.01 73.44 75.83 88.75 78.87
+Partial Context
+Qwen3.5-4B 38.84 33.56 24.55 21.90 30.18 70.05 63.12 59.90 67.81 64.82
+Qwen3.5-9B 30.51 26.62 20.23 11.55 22.41 70.40 55.10 55.00 64.69 60.68
+Qwen3.5-27B 37.05 35.88 22.05 16.21 28.01 70.28 63.33 66.46 60.47 65.40
+No Context
+Qwen3.5-4B 4.17 0.00 1.59 0.00 1.65 12.03 0.00 49.58 0.00 16.96
+Qwen3.5-9B 4.17 1.85 0.91 0.00 1.88 11.79 5.42 49.90 0.63 18.64
+Qwen3.5-27B 3.57 0.93 0.91 0.69 1.69 10.73 2.08 47.50 1.25 16.87
+Temp-LoRA-4B 15.33 10.19 2.95 4.83 8.85 15.80 27.71 15.21 17.66 19.34
+Temp-LoRA-9B 23.81 13.43 5.00 8.10 13.51 20.05 17.71 </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>20.21 20.47 19.51
+Temp-LoRA-27B 20.68 6.48 2.50 4.83 9.70 25.94 18.65 25.21 26.87 23.86
+𝛿-Mem 7.44 6.02 1.82 1.55 4.38 13.92 21.77 12.40 10.31 15.03
+Metis-4B 19.35 27.55 7.27 16.90 17.84 52.24 63.85 31.25 90.16 56.72
+Metis-9B 25.89 23.6111.5915.52 19.63 58.14 63.33 30.42 90.78 57.92
+Metis-27B28.27 31.0210.91 26.55 24.76 61.08 68.13 77.50 93.44 73.77
+gpt-4.1-mini to judge each prediction against its reference answer in three repeated evaluations. Then, we report the
+median LLM-as-a-judge score. In each dataset, we calculate the average performance (i.e.,Avg.) across different types
+using a micro-average. It should be noted that, to cover a wide range of entities for memory, we extract seed entities
+from various public datasets to synthesize our training data, such as LoCoMo and LongMemEval. However, we do not
+leak their exact QA behaviors in the training phase.
+Baselines.We </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>T able 6The overall performance on memory-based QA tasks. Full-context and partial-context results are shown in gray to visually
+distinguish context-access settings from the no-context comparison. Within the No Context setting, the best and second-best scores
+areboldedand underlined,respectively. SingleandMultiindicateSingle-hopRetrievalandMulti-hopRetrievalsettingsinLoCoMo
+(Gold), respectively. Temporal and Open refer to the temporal reasoning setting and open domain knowledge settings in LoCoMo
+(Gold), respectively. A dash indicates that the corresponding result is not applicable. Avg. represents the micro-average performance.
+Type Method
+LoCoMo (Gold) NextMem
+Single Multi T emporal Open A vg. SQuAD HotpotQA LongMemEval LoCoMo A vg.
+Full Context
+Qwen3.5-4B 85.12 65.92 15.78 23.88 63.52 91.00 88.28 45.21 61.00 77.15
+Qwen3.5-9B 84.43 64.93 16.64 21.35 63.00 91.00 87.61 45.79 60.65 </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>77.05
+Qwen3.5-27B 85.83 69.96 15.55 31.18 65.03 91.80 89.18 48.43 64.47 78.80
+Partial Context
+Qwen3.5-4B 36.28 10.79 6.17 5.62 23.54 - - - - -
+Qwen3.5-9B 34.05 8.27 7.50 2.81 21.97 - - - - -
+Qwen3.5-27B 35.63 10.07 7.73 1.97 23.17 - - - - -
+No Context
+Qwen3.5-4B 0.00 0.36 0.00 1.97 0.18 11.24 25.22 2.86 0.48 11.86
+Qwen3.5-9B 0.00 0.36 0.00 0.00 0.07 14.92 34.98 2.86 0.48 15.93
+Qwen3.5-27B 0.00 0.36 0.00 0.00 0.07 16.73 38.90 3.14 0.48 17.75
+Temp-LoRA-4B 10.92 11.24 1.80 26.69 9.99 26.19 38.62 9.71 11.12 24.20
+Temp-LoRA-9B 13.33 13.31 2.42 25.00 11.72 29.52 45.07 12.93 12.80 28.12
+Temp-LoRA-27B 4.29 5.49 1.25 10.67 4.24 37.68 51.46 6.57 5.86 30.97
+𝛿-Mem 12.86 10.16 3.28 20.22 10.79 20.74 33.02 9.79 10.29 20.42
+Metis-4B 18.90 15.29 7.03 28.37 16.31 29.62 58.13 39.36 50.48 41.69
+Metis-9B 18.87 18.53 7.03 27.25 16.81 33.06 63.45 33.36 51.56 43.39
+Metis-27B31.01 27.97 13.83 28.93 26.74 43.42 </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ToexaminewhetherthestrongperformancereportedinSection 6.2generalizesbeyondthedata-constructiondistribution,
+we further evaluate Metis on two out-of-distribution (OOD) benchmarks that were not used to construct the training data.
+All methods are evaluated under the no-context setting.
+21
+T able 7Results of the ablation studies on Metis-4B. We use Avg. to report the macro-average performance in different groups, and
+utilizeΔAvg. to represent the relative performance gap compared with the full model.
+Type Model
+Memory Operation T ask Memory-based QA T ask Overall
+MemOps (Gold) Metis T est Set A vg.𝚫A vg. LoCoMo (Gold) NextMem A vg.𝚫A vg. A vg.𝚫A vg.
+Full Model Metis 17.84 56.72 37.28 - 16.31 41.69 29.00 - 33.14 -
+Data</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>44.92
+Temp-LoRA-9B 0.00 0.00 5.64 2.86 45.24 31.91 58.40 46.40 66.80 59.04 51.42
+Temp-LoRA-27B 0.00 0.00 5.06 2.5761.9040.2461.0050.60 74.20 68.67 59.45
+Metis-4B1.0814.17 9.92 10.22 45.02 54.67 51.00 44.60 64.80 54.62 52.54
+Metis-9B 0.00 24.72 15.1816.49 30.30 34.35 53.00 43.60 66.80 54.22 47.29
+Metis-27B 0.0031.3914.59 18.5640.6966.0656.6052.80 75.4061.45 59.04
+We evaluate ATM-Bench [64] on its official standard split. For MemDaily [65], we use the subset of the official
+pre-generated release in which the annotated retrieval-target messages occur before the query. In the Gold setting, the
+model receives only benchmark-annotated evidence: human-annotated memory items represented as text in SGM for
+ATM-Bench, and retrieval-target messages for MemDaily. ATM-Bench scores list-recall, number, and open-ended
+questions using Jaccard similarity, post-processed exact match, and an LLM judge, </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>respectively. MemDaily reports
+deterministic single-choice accuracy for all six question types.
+As shown inT able 8, Metis demonstrates strong OOD transfer on ATM-Bench, consistently outperforming the memory
+baselines across model scales and most question types. The advantage also holds for the deterministically scored number
+questions, indicating that the improvement is not merely an artifact of the LLM judge used for open-ended questions.
+Since ATM-Bench requires models to retain and integrate heterogeneous evidence extracted from personal archives,
+these results suggest that the native memory procedure learned by Metis transfers beyond the patterns observed during
+training. The results on MemDaily are more mixed: Metis remains competitive but does not consistently lead the
+memory baselines. Together, the two benchmarks provide evidence that Metis&#x27;s native memory capability </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sizes, indicating measurable sensitivity to source composition. However, LongMemEval and the
+NextMem average do not follow the same pattern, and both of them show improvement for Metis-27B. A related contrast
+appears between the Metis test set and MemOps. They move in opposite directions, with the direction of the contrast
+reversing across model sizes.
+22
+T able 9Results of the source-exclusion study. Parentheses give percentage-point differences from the Metis results (bold: positive;
+gray: negative). 6-Bench Avg is the unweighted mean of LoCoMo, NextMem Avg, Metis Test, MemOps, ATM, and MemDaily.
+Model LoCoMo
+NextMem
+Metis T est MemOps A TM MemDaily 6-Bench A vgLongMemEval LoCoMo A vg.
+Metis-4B 13.18 (-3.13) 29.71 (-9.65) 42.46 (-8.02) 37.30 (-4.39) 63.26 (+6.54) 16.24 (-1.60) 12.54 (+2.32) 42.85 (-9.69) 30.90 (-1.66)
+Metis-9B 15.72 (-1.09) 32.00 (-1.36) 43.06 (-8.50) 41.54 (-1.85) </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>66.93 (+9.01) 19.30 (-0.33) 11.65 (-4.84) 41.84 (-5.45) 32.83 (-0.76)
+Metis-27B 21.15 (-5.59) 44.21 (+4.50) 52.03 (-8.38) 53.31 (+2.49) 67.66 (-6.11) 30.89 (+6.13) 12.44 (-6.12) 52.10 (-6.94) 39.59 (-2.69)
+Metis (First Step) Metis (Middle Step) Metis (Last Step)
+Full Context (First Step) Full Context (Middle Step) Full Context (Last Step)
+Group Count
+Figure 3Results of memory capacity at the step-level (left) and trajectory-level (right).
+Taken together, these results suggest that excluding these sources preserves most of the overall memory capability while
+redistributing performance across benchmarks, rather than causing uniform degradation or improvement. In addition,
+the average across the two OOD benchmarks, ATM and MemDaily, decreases at every model size, although the two
+benchmarks do not change uniformly.
+These changes may be explained from two perspectives. From the perspective </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3.5-4B.
+Benchmark
+Initial Stage Active Stage
+Qwen3.5-4B Metis-4B Gap Qwen3.5-4B Metis-4B Gap
+MMLU-Pro 46.00 45.20−0.8046.00 40.90−5.10
+IFEval 79.30 79.85+0.5576.71 54.53−22.18
+GSM8K 83.09 82.03−1.0684.53 78.92−5.61
+MMMLU 61.30 60.50−0.8059.90 56.60−3.30
+update. For each user of step𝑡, the memory state is reset, and the first𝑡 statements are concatenated and updated in one
+operation. The model is then queried about the first, middle, and last facts in the updated content. Since the full history
+is encoded from scratch at each step, this setting isolates the capacity of a single update as the input length increases.
+The results are presented inFigure 3 (left).
+For the step-level setting, Metis performs well when a single update contains only a small amount of information,
+but its accuracy decreases rapidly as the input becomes longer. The performance on the first fact shows the </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory-specific
+training do not substantially change the model&#x27;s behavior when the memory state is empty. A different trend appears at
+the active stage. After irrelevant information is stored, Metis shows consistent performance drops across all benchmarks.
+The degradation is moderate on MMLU-Pro, GSM8K, and MMMLU, but is much larger on IFEval. This suggests
+24
+1 4 16 64 128 256 Full (1024)
+15
+20
+25
+30
+35
+Average
+Score
+Rank of
+Memory State
+31.22
+33.10 33.26 33.17 33.14
+22.84
+14.43
+Figure 4Results of low-rank decomposition under different ranks of memory states.
+T able 11Results of low-rank decomposition across different datasets. Values in parentheses show recovery relative to Full, and the
+values above 100% are treated as judge variation rather than improvements.
+Dataset𝑘=1𝑘=4𝑘=16𝑘=64𝑘=128𝑘=256Full
+LoCoMo (Gold) 11.31(69.4%) 10.81(66.3%) 14.21(87.1%) 16.00(98.1%) 16.36(100.3%) </blockquote></details></li><li><strong>Contribution clarity — pages 27–28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this paper, we introduce memory foundation models and provide formal definitions of native memory based on the
+memory state and memory procedures. Based on this formulation, we propose Metis, the first prototype of memory
+foundation models. We introduce Metis blocks composed of local memory blocks and hyper memory blocks, enabling
+the model to maintain compact dense memory states across interaction steps and to update them according to the current
+input and generated response. We further construct a memory-specific dataset from public benchmarks and design a
+27
+mid-trainingframeworkwithmemoryreconstruction,memoryoperation,andregularizationobjectives. Ourexperiments
+verify the effectiveness of Metis and analyze its behavior from multiple perspectives.
+Despite these promising results, Metis is still an early step toward memory foundation models. Since the current </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>native
+memorystatecompressesinformationintofixed-sizelatentparameters,performancemaydegradeinextremelylong-term
+scenarios, and semantically similar facts may sometimes be confused in the latent space. Therefore, native memory still
+cannotbeviewedasacompletereplacementforexternalmemory. Instead,webelieveitopensacomplementarydirection
+for building future foundation models with more efficient, optimizable, and deeply integrated memory capabilities.
+Future work may further improve memory capacity, controllability, and interpretability, explore hybrid systems that
+combine native and external memory, and scale native memory training to broader domains and longer interactions.</blockquote></details></li><li><strong>Contribution clarity — pages 36–37</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>full-context control.
+RelativetotheQwen-basedMetis-4BandMetis-9Breferences,sometransferredvariantsimprovetheoverallperformance,
+36
+T able 15Backbone-transfer evaluation. Overall is the equal-weight macro-average across the four benchmarks.
+Method LoCoMo (Gold) NextMem Metis T est Set MemOps (Gold) Overall
+Llama3.1-8B (No Context) 0.25 19.27 19.98 3.25 10.69
+Llama3.1-8B (Full Context) 62.80 75.75 73.42 70.48 70.61
+Gemma4-12B (No Context) 0.07 15.69 16.40 1.27 8.36
+Gemma4-12B (Full Context) 66.39 81.05 78.05 83.71 77.30
+Gemma4-31B (No Context) 0.00 10.55 10.39 0.66 5.40
+Gemma4-31B (Full Context) 70.38 80.79 77.96 83.57 78.18
+Llama3.1-70B (No Context) 0.13 26.44 21.24 3.01 12.71
+Llama3.1-70B (Full Context) 64.93 77.22 74.56 83.52 75.06
+Metis (Llama3.1-8B)20.56 39.98 72.33 11.25 36.03
+Metis (Gemma4-12B)21.68 49.00 58.77 21.28 37.68
+Metis (Gemma4-31B)17.80 44.98 53.37 17.61 33.44
+Metis </blockquote></details></li><li><strong>Contribution clarity — page 40</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Formal scoring usesgpt-4.1-miniwith temperature 0, three repeats. For each example, the score is the median of the
+three LLM-as-a-judge scores.
+System Message.
+You are a conservative but fair evaluator for a memory question-answering benchmark. Your job is
+to avoid overly generous partial credit while still accepting truly equivalent answers, aliases,
+abbreviations, and harmless formatting differences. Return JSON only.
+User Instruction.
+Grade model_output against gold_answer for the question. Return JSON with keys: score (0 to 1),
+pass (boolean), matched_points (array of strings), missed_points (array of strings), and
+rationale (short string). Use this strict rubric: give 1.0 only when the answer contains the
+correct core entity/value/date/relationship asked for, allowing aliases and semantically
+equivalent wording. Give 0.5 to 0.75 only when the output includes the correct core answer </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

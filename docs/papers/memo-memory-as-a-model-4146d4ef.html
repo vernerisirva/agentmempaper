@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>MeMo: Memory as a Model</h1>
           <p class="hero-copy">Ryan Wei Heng Quek, Sanghyuk Lee, Alfred Wei Lun Leong, Arun Verma, Alok Prakash, Nancy F. Chen, Bryan Kian Hsiang Low, Daniela Rus, Armando Solar-Lezama</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,194 @@
             <p>Large language models (LLMs) achieve strong performance across a wide range of tasks, but remain frozen after pretraining until subsequent updates. Many real-world applications require timely, domain-specific information, motivating the need for efficient mechanisms to incorporate new knowledge. In this paper, we in...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a scoped, novel, and clearly articulated framework addressing fundamental tradeoffs between parametric adaptation and retrieval-augmented generation. The experimental design is rigorous, featuring comprehensive baselines, diverse model sizes/families, and thorough ablations covering pipeline components and continual learning via merging.</p>
+      <p>The authors transparently discuss upfront data generation and training computational costs, finite memory capacity scaling limitations, and domain-specific sensitivities in data synthesis filtering [E7099dc3da88ab179-B0082, E7099dc3da88ab179-B0093, E7099dc3da88ab179-B0094].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:02:49.665438+00:00.</p>
+        <p>Coverage: 104926 of 104926 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLMs.
+We introduceMEMO(Memory as aModel), a modular framework where a dedicated MEMORY
+model is trained on new knowledge, and an EXECUTIVEmodel retrieves relevant information from
+the MEMORYmodel at inference time via targeted sub-queries and then reasons over the retrieved
+information to respond to user queries. MEMOcombines the complementary strengths of the three
+paradigms above while mitigating their individual limitations. Like the non-parametric methods, it is
+able to leverage off-the-shelf frontier models unchanged by separating the memory from the reasoning
+model; it shares with the parametric methods the ability to internalize knowledge in model parameters,
+and it shares the benefits of a compact, queryable memory artifact with latent memory methods. As a
+result, MEMOoffers the following advantages:(a)it captures complex cross-document relationships,
+(b)it is robust to </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>corpus
+using standard data augmentation techniques such as paraphrasing [32–34], additional sampling of
+generated QA pairs [35, 36], or targeted gap-filling, where the model identifies and completes missing
+knowledge from the corpus [37, 38]. However, these approaches fail to consolidate related facts into
+compositional representations necessary for robust generalization to unseen queries [27]. With this
+challenge in mind, we design a novelfive-step data synthesis pipelineguided by a GENERATORmodel
+(Sec. 4.1) that distills the corpus into a question–answer (QA) dataset ofreflections: compositional
+representations that expose underlying corpus knowledge under diverse query variations (illustrated
+in Fig. 1 (left) and details in Sec. 4.1). We train MEMORYmodel on the synthesized reflection QA
+dataset via supervised fine-tuning (see Sec. 4.2), enabling MEMORYmodel to capture more </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and illustrated in Fig. 1: (1) fact extraction from raw documents, (2) consolidation of redundant
+or overlapping information, (3) verification and rewriting to ensure correctness and clarity, (4) entity
+surfacing to explicitly represent key entities, and (5) cross-document synthesis to integrate evidence
+across the corpus. Importantly, no document identifiers or watermarks are embedded in the generated
+QA pairs at any step, preventing MEMORYmodel from exploiting shortcut signals during evaluation.
+Algorithm 1Reflection QA Dataset Generation Pipeline from Target Corpus
+Require:CorpusD, generatorM gen, document groupsG={G 1, . . . , GR}withG i ⊆ D
+1:Q final ← ∅
+2:for alldocumentd∈ Ddo
+3:C←Chunk(d)▷Segment into chunks
+4:Q dver ← ∅
+5:for allchunkc∈Cdo
+6:Q dir,Q indir ← Mgen(c)▷Step 1: Direct and indirect extraction
+7:Q raw ← Qdir ∪ Qindir ▷Step 2a: Merge direct and indirect
+8:Q mrg ← </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given Qfinal, MEMORYmodel is trained via supervised fine-tuning to map questions directly to
+answerswithoutaccess to source documents at inference time. MEMORYmodel is initialized from a
+small pretrained language model, substantially smaller than EXECUTIVEmodel (e.g., 1.5B vs. 32B
+parameters), and optimized by minimizing the next-token prediction loss over answer tokens only.
+L(φ) =−
+X
+(qi, ai)∈ Qfinal
+|ai|X
+t=1
+logM φ
 
-        <ul></ul>
+a(t)i
+ qi, a(1:t−1)i  .
+Conditioning only on the question and preceding answer tokens, and never on source documents,
+forces MEMORYmodel to internalize knowledgeparametricallyrather than rely on copying from
+retrieved context. This constitutes a key distinction from RAG-based readers: at inference time,
+MEMORYmodel generates answers solely from its internalized parametric knowledge, without access
+to any external corpus. Further details on hyperparameter choices are </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At inference time, EXECUTIVEmodel queries and retrieves information from MEMORYmodel
+through a structured multi-turn protocol, with EXECUTIVEmodel treating MEMORYmodel as an
+6
+external knowledge oracle. The pipeline has three sequential stages, each designed to progressively
+improve the likelihood of producing a correct final answer, as illustrated in Fig. 1 (right). Each stage
+utilizes distinct prompts, sampling temperatures and independent budgets to control the number of
+interactions between EXECUTIVEmodel and MEMORYmodel.
+Stage 1: Grounding.Given a query q, EXECUTIVEmodel decomposes it into a set of atomic, clue-
+probing sub-questions {q′1, . . . , q′J }, where each sub-question targets a single identifying constraint
+in q, and J is adaptively determined by EXECUTIVEmodel. The MEMORYmodel answers each
+sub-question independently, without shared context, producing grounding responses </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>follow-up questions.
+Once sufficient evidence is gathered, or the stage budget is exhausted, EXECUTIVEmodel synthesizes
+the accumulated responses into a final answer:
+ˆa=M θ
+
+q,{m j}Jj=1, e⋆, mseek.
+Notably, the MEMORYmodel responses mj and mseek are compact natural-language snippets whose
+lengths are independent of the corpus size, ensuring constant-time inference. As all interactions
+with Mθ occur through its input–output interface, MEMOremains fully compatible with black-box
+EXECUTIVEmodels, including proprietary APIs, without requiring access to internal parameters. For
+full implementation details, refer to App. J and the supplementary materials.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets.We evaluate MEMOon three knowledge-intensive benchmarks.BrowseComp-Plus[ 61]
+is a deep-research benchmark requiring multi-hop, multi-document retrieval and reasoning; we
+filter non-English instances with LangDetect [62], sample 300 questions, and pair each question&#x27;s
+evidence documents with an equal number of negative documents, 4 yielding 3,541 documents in
+total.NarrativeQA[ 63] tests discourse understanding over long documents such as books and
+movie scripts; we use 293 questions across 105 documents.MuSiQue[ 64] requires composing 2–4
+reasoning steps across multiple Wikipedia paragraphs; we use 1,000 questions and construct the
+target corpus following the same procedure as for BrowseComp-Plus, yielding 5,296 documents.
+Further details are in App. D; datasets and code are in the supplementary materials.
+Baselines.We compare MEMOagainst four baselines:BM25[ 12] (lexical </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval),NV-Embed-
+V2[ 13] (dense retrieval),HippoRAG2[ 17] (graph-based RAG, state-of-the-art), andCartridges[ 65]
+(a trained KV-cache loaded onto EXECUTIVEmodel at inference; the closest existing parametric
+baseline to MEMO). Newer methods exist [ 28, 66] but typically require white-box access to EXECU-
+TIVEmodel and are therefore not directly comparable. We additionally includePerfect Retrievalas
+anempirical upper bound, where EXECUTIVEmodel receives exclusively the evidence documents in
+context [18]. Retrieval baselines use top-k=9 with adaptive backoff: reducing k progressively until
+the retrieved context fits EXECUTIVEmodel&#x27;s context window.
+Implementation and evaluation.(a) Data generation.We use Qwen2.5-32B-Instruct [ 67] as the
+GENERATORmodel, served via vLLM [ 68] with YaRN RoPE scaling [69, 70] to support a 131K-
+token context window during long-context generation.(b) </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>report binary accuracy judged by Gemini-
+2.5-Flash-Lite [74] via DeepEval [75], as mean ± standard deviation over three runs for Qwen2.5-
+32B-Instruct and a single run for Gemini-3.0-Flash.(d) Continual integration.For the model-merging
+experiment (Sec. 5.5), we partition NarrativeQA into two pairwise-disjoint subsets (K=2, with ∼640k
+QA pairs each), SFT a separate Qwen2.5-14B-Instruct MEMORYmodel on each, and sweep six
+merging methods at three densities (yielding 14 configurations total).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BrowseComp-Plus, MEMOleads with Gemini-
+3-Flash (66.67%) and remains competitive with Qwen2.5-32B-Instruct (54.22%, narrowly trailing
+HippoRAG2&#x27;s 56.11%). This gap reflects BrowseComp-Plus&#x27;s nature: its answers are absent from
+EXECUTIVEmodel&#x27;s parametric knowledge (App. I), making direct access to evidence documents
+especially valuable and favoring retrieval methods that pass raw documents to EXECUTIVEmodel.
+Table 2: Accuracy (%) on BrowseComp-Plus, NarrativeQA, and MuSiQue under two EXECUTIVE
+models: Qwen2.5-32B-Instruct (Qwen2.5-32B-I) and Gemini-3-Flash (Gemini-3-F). Bold values
+indicate the best result in each column, excluding Perfect Retrieval. MEMOuses Qwen2.5-14B-
+Instruct as MEMORYmodel, and results are reported at the best training epoch. ⋆Perfect Retrieval
+represents an empirical upper bound.
+BrowseComp-Plus NarrativeQA MuSiQue
+Method Qwen2.5-32B-I Gemini-3-F Qwen2.5-32B-I </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Gemini-3-F Qwen2.5-32B-I Gemini-3-F
+Perfect Retrieval⋆ 79.67±1.45 88.33 51.42±0.52 60.41 62.83±0.90 73.00
+BM25 1.11±0.69 27.00 10.24±0.34 14.33 20.00±0.30 23.20
+NV-Embed-V2 50.67±0.33 57.00 20.59±0.86 26.62 37.47±0.15 46.60
+HippoRAG26 56.11±0.5166.33 21.39±0.20 23.21 42.17±0.12 57.00
+Cartridges7 0.00±0.00- 3.75±0.11- 8.57±0.40-
+MEMO 54.22±0.8466.67 26.85±0.39 53.58 48.30±1.25 60.20
+MEMOsupports plug-and-play integration.Across the three benchmarks, MEMOconsistently
+achieves higher performance when paired with a more capable EXECUTIVEmodel (Gemini-3-Flash):
+switching from Qwen2.5-32B-Instruct to Gemini-3-Flash yields gains of 12.45%, 26.73%, 11.90%
+on BrowseComp-Plus, NarrativeQA and MuSiQue, respectively. This demonstrates that MEMOcan
+be trained once with a weaker GENERATORmodel, and seamlessly paired withanyLLM at inference,
+including proprietary models such as Gemini-3-Flash. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>column
+headers indicate the number of additional negative (distractor) documents added, as a multiple of N.
+∆denotes accuracy difference (%) compared to0N.
+Method Dataset 0×N 1×N
+Acc. (%) Acc. (%)∆
+NV-Embed-V2 BrowseComp-Plus 56.89±0.51 50.67±0.33↓6.22MuSiQue 42.30±0.53 37.47±0.15↓4.83
+HippoRAG2 BrowseComp-Plus 62.33±1.15 56.11±0.51↓6.22MuSiQue 47.33±0.74 42.17±0.12↓5.16
+MEMO BrowseComp-Plus 53.67±1.15 54.22±0.84↑0.55MuSiQue 50.07±0.81 48.30±1.25↓1.77
+N datasetevidence = 2,648 for MuSiQue). The datasets used throughout this paper (detailed in App. D)
+correspond to a ratio of 1×N datasetevidence; we additionally evaluate at ratio 0×Ndatasetevidence (no distractors) as
+an idealized noise-free reference to isolate the effect of distractors.
+Results in Tab. 3 demonstrate that retrieval-based methods exhibit pronounced sensitivity to noise.
+Both NV-Embed-V2 and HippoRAG2 suffer drops of up </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B Limitations
+MEMOincurs an upfront training cost for each new corpus, and performance may vary across
+domains, document types, or LLM families beyond those covered in our experiments. Furthermore,
+the performance of MEMOis inherently bounded by the representational capacity of MEMORYmodel
+to internalize the target corpus. Although our experiments do not reveal clear signs that MEMORY
+model has reached its capacity limit, we hypothesize that sufficiently large or information-dense
+corpora will exceed what a fixed-size MEMORYmodel can correctly compress and represent.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We experiment with the data generation pipeline to show the importance of each step. We perform a
+leave-one-out (LOO) ablation for each step of data synthesis and train the model on the synthesized
+QA pairs generated. Results are reported in Tab. 9 on the NarrativeQA and MuSiQue datasets using
+Qwen2.5-32B-Instruct as the EXECUTIVEmodel and Qwen2.5-1.5B-Instruct as the MEMORYmodel.
+Table 9: LOO ablation accuracy at best performing Qwen2.5-1.5B-Instruct epoch across datasets.
+Data ratio indicates the number of QA pairs retained relative to the baseline. For each step removed,
+the Qwen2.5-1.5B-Instruct was retrained, and we report the mean ± std. dev. over 3 runs at the same
+training epoch as the baseline.
+NarrativeQA MuSiQue
+Ablation Data Ratio Accuracy (%) Data Ratio Accuracy (%)
+Baseline (all steps) 1.000×24.00±0.20 1.000×42.90±1.39
+Step 1a removed 0.434×20.48±0.90 0.381×30.00±0.17
+Step </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>factors t∈ {0.3,0.5,0.7} for SLERP), giving 14
+merged-MEMORYmodel configurations in total. Each configuration is evaluated on NarrativeQA
+with Qwen2.5-32B-Instruct as EXECUTIVEmodel (mean ± std over 3 runs). The configuration that
+we report in the Sec. 5 asMerge-TIESis the best of the sweep (TIES withρ=0.3).
+0 20 40 60 80
+Cumulative training cost (8×H100 GPU-hours)
+0
+10
+20
+30
+40
+50
+60NarrativeQA accuracy (%)
+Executive: Qwen2.5-32B-Instruct
+worst 7.8%
+15.81%
+26.85%
+Δ = +11.0 pp
+Merge Retrain</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To justify our structured multi-turn evaluation design, we compare against two baselines: a single-turn
+setup and anunstructuredmulti-turn setup; in both cases, the same trained MEMORYmodel is used
+and EXECUTIVEmodel is held fixed. Results are reported in Tab. 16.
+Table 16: MEMOaccuracy results with Qwen2.5-32B-Instruct as EXECUTIVEmodel and Qwen2.5-
+14B-Instruct as MEMORYmodel across evaluation setups. The best performing epoch was used in
+comparison across all 3 setups, with mean ± std. dev. reported across 3 runs. Bold results indicate
+best performing results in the column.
+Evaluation Setup BrowseComp-Plus Accuracy NarrativeQA Accuracy MuSiQue Accuracy
+Single turn evaluation 32.56±1.58 24.80±0.20 37.57±1.15
+Unstructured multi-turn evaluation
+(15 turns) 47.33±0.88 26.73±2.17 40.13±1.12
+Unstructured multi-turn evaluation
+(50 turns) 48.67±1.00 27.19±0.71 40.57±0.31
+Structured multi-turn </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +278,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +294,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-05-20</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-05 22:56:14</li><li>Last seen by Paper Scout: 2026-12-05 22:56:14</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-05-20</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-05 22:56:14</li><li>Last seen by Paper Scout: 2026-12-06 12:58:25</li></ul>
             <ul><li>arXiv: 2605.15156</li><li>arXiv IDs: 2605.15156</li></ul>
           </section>
           <section class="detail-panel">

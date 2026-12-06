@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Knowing When to Teach: Learning from Teachable Prefixes in Multilingual Reasoning Distillation</h1>
           <p class="hero-copy">Jaewon Cho, Minseo Yoon, Jinyoung Park, Jinwoo Seo, Jaewon Chu, Alice Oh, Hyunwoo J. Kim</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,305 @@
             <p>On-Policy Self-Distillation (OPSD) improves reasoning by training a student on its own reasoning, using the same model conditioned on reference solutions as a teacher. Applying OPSD to multilingual reasoning requires the teacher to provide useful feedback across languages, even when the student makes mistakes in int...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The study offers a clearly scoped conceptual insight (Teacher Drift) validated through empirical analyses, provides an algorithmic solution with clear implementation details, and demonstrates robust performance gains across scales and diverse languages under rigorous objective evaluation.</p>
+      <p>The authors explicitly disclose limitations concerning restriction to mathematical reasoning domains, reliance on English reference solutions as privileged teacher knowledge, and variations across model families and language proficiencies.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:04:38.231242+00:00.</p>
+        <p>Coverage: 67953 of 67953 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-Policy Self-Distillation (OPSD) improves
+reasoning by training a student on its own
+reasoning, using the same model conditioned
+on reference solutions as a teacher. Apply-
+ing OPSD to multilingual reasoning requires
+the teacher to provide useful feedback across
+languages, even when the student makes mis-
+takes in intermediate steps. We observe a phe-
+nomenon we call Teacher Drift: as these mis-
+takes accumulate, the teacher may follow the
+student&#x27;s incorrect steps instead of correcting
+them. Our analysis shows that this shift tends
+to occur earlier in lower-resource languages.
+To account for these differences across lan-
+guages, we propose Teachable On-Policy Self-
+Distillation (TOPSD), which determines where
+and whether teacher supervision should be ap-
+plied to each reasoning trajectory. TOPSD uses
+teacher–student likelihood to estimate where
+drift begins and select a prefix for </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supervision.
+It then verifies whether the teacher can recover
+the correct answer from that prefix, applying
+distillation only to prefixes that pass verifica-
+tion. Experiments on multilingual mathemat-
+ical reasoning across ten languages and three
+model scales show that TOPSD consistently
+outperforms conventional OPSD, particularly
+in low- and medium-resource languages.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which
+determineswhereteacher supervision remains ap-
+propriate andwhetherit should be applied. TOPSD
+estimates where Teacher Drift begins to select a
+teachable prefix, and then verifies whether the
+teacher can recover the correct answer from that
+prefix. If verification succeeds, distillation is ap-
+plied to the teachable prefix.
+Our contributions are summarized as follows:
+• We identifyTeacher Drift, where the privi-
+leged teacher begins to follow the student&#x27;s
+incorrect reasoning as errors accumulate, and
+characterize its language-dependent patterns
+through likelihood and recovery analyses.
+• We proposeTOPSD, which combines
+trajectory-specific prefix selection with
+teacher recovery verification to determine
+where and whether to apply supervision.
+• We demonstrate the effectiveness of TOPSD
+for multilingual mathematical reasoning
+across model scales, with improvements par-
+ticularly in </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>
+1
+t−1
+t−1X
+s=1
+Ni,s
+!
+,(4)
+where Ni,t = log
 
-        <ul></ul>
+pT,i,t(ˆy(L)i,t )/pS,i,t(ˆy(L)i,t ) de-
+notes the teacher-student log-likelihood gap at to-
+kent. Herep S,i,t andp T,i,t denote the student and
+privileged teacher next-token distributions under
+their respective prompts and the same student pre-
+fix ˆy(L)i,&lt;t. It measures the geometric mean of the
+teacher-to-student likelihood ratios on the observed
+student prefix. As Ci,t approaches 1, the average
+teacher-student log-likelihood gap on the observed
+student prefix approaches zero.
+Language-Dependent Teacher Drift.To ex-
+amine how the teacher&#x27;s behavior changes over
+student-generated trajectories, we analyze the cu-
+mulative teacher-student likelihood ratio across
+3
+0 20 40
+Accuracy (%)
+RU
+ZH
+EN
+ES
+JA
+KO
+TH
+BN
+TE
+SW
+33.6
+33.3
+30.9
+30.9
+26.9
+23.7
+21.6
+12.0
+6.7
+4.0
+32 256 512 768 1024
+0.0
+0.5
+1.0Recoverability Rec(m)
+1 512 1024 1536 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as-
+sess the teacher&#x27;s ability to correct erroneous stu-
+dent reasoning, we evaluate whether it can recover
+the correct answer from student-generated prefixes.
+We consider a set of examples I where the stu-
+dent answers incorrectly but the privileged teacher
+solves the problem correctly without a student-
+generated prefix.
+For each prefix positionm, we condition the priv-
+ileged teacher on the first m−1 student-generated
+tokens and generate a continuation:
+z(L)i,≥m = GreedyDecodepT, x(L)i , y⋆i ,ˆy(L)i,&lt;m.
+(5)
+We measureteacher recoverabilityas the fraction
+of examples for which the teacher reaches the cor-
+rect answer from the given prefix:
+Rec(m) = 1|I| Xi∈I V ˆy(L)i,&lt;m ⊕z (L)i,≥m, ai ,(6)
+where ai is the ground-truth answer to thei-th prob-
+lem, V evaluates answer correctness, and⊕ denotes
+sequence concatenation.
+As shown in Figure 2(c), teacher recoverability
+decreases as the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>determining
+whereteacher supervision may be applied.Step 2 (Teacher Recoverability Verification)checks whether the
+teacher can recover the correct answer from the selected prefix, determiningwhethersupervision should be applied.
+Only prefixes that pass verification receive distillation on the corresponding states of the original student trajectory.
+English translations are shown in gray.
+states where the teacher may increasingly follow
+the student&#x27;s reasoning, we select a candidate teach-
+able prefix based on the cumulative teacher-student
+likelihood ratioC i,t.
+Specifically, we identify the earliest position di
+at which Ci,t exceeds a threshold τ for K consec-
+utive positions, which determines the cutoff for
+prefix selection:
+di = min{j|C i,j+k &gt; τ,∀k∈ {0, . . . , K−1}}.
+(7)
+We use consecutive threshold crossings to iden-
+tify sustained teacher-student likelihood alignment
+rather than </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To ensure that the selected prefixes provide reliable
+teacher supervision, we further assess whether the
+privileged teacher can successfully recover the cor-
+rect answer from each prefix. Specifically, we in-
+troduceTeacher Recoverability Verification, which
+verifies the teacher&#x27;s ability to reach the correct
+solution before using its predictions for distillation.
+Given the selected prefix ˆy(L)i,&lt;di, we generate
+a teacher continuation using greedy decoding as
+in Eq. (5), with m=d i. We then concatenate
+the teacher continuation with the selected student
+prefix and evaluate whether the resulting trajectory
+reaches the correct answer:
+Gi =V
+
+ˆy(L)i,&lt;di ⊕z (L)i,≥di, ai ∈ {0,1},(8)
+where V denotes the answer verifier and ai is the
+ground-truth answer.
+We apply teacher supervision only when the
+teacher successfully recovers the correct answer
+(Gi = 1). Combining this verification result </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with
+the prefix selection mask, we define the final super-
+vision mask as
+M TOPSDi,t =G iM prefixi,t .(9)
+Importantly, the teacher continuation is used only
+for verification, not as a training target. Distil-
+lation is performed on the selected states of the
+original student-generated trajectory, preserving
+the on-policy nature of TOPSD.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TOPSD follows the token-level distillation frame-
+work of OPSD while restricting supervision using
+the final mask M TOPSDi,t . To prevent longer se-
+lected prefixes from dominating the training objec-
+tive and to balance supervision across languages,
+we normalize the loss at the trajectory and language
+levels.
+Let ni = PTit=1 M TOPSDi,t denote the number of
+supervised tokens in trajectory i. We define the set
+of eligible trajectories in language ℓ as B+ℓ ={i∈
+B |ℓi =ℓ, n i &gt;0} , and the set of languages with
+eligible trajectories as A={ℓ| |B +ℓ |&gt;0} . Theresulting TOPSD objective is
+LTOPSD =E ℓ
+&quot;
+Ei|ℓ
+&quot;
+1
+ni
+TiX
+t=1
+M TOPSDi,t D(pS,i,t, pT,i,t)
+##
+,
+(10)
+where Eℓ[·] := 1|A| Pℓ∈A[·] and Ei|ℓ[·] :=
+1
+|B+ℓ |
+P
+i∈B+ℓ [·] denote uniform averaging over eligi-
+ble languages and eligible trajectories within each
+language, respectively.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overall Performance.Table 1 reports Avg@3 and
+Pass@3 on PolyMath High across three Qwen3
+model scales. TOPSD achieves the best overall
+performance for both metrics at every scale. For
+Avg@3, TOPSD reaches 11.60%, 17.79%, and
+25.12% with Qwen3-1.7B, 4B, and 8B, improv-
+ing over the strongest baseline by 1.65, 1.07, and
+2.64 percentage points, respectively. The corre-
+sponding Pass@3 scores are 18.72%, 26.00%, and
+35.28%, with gains of 2.08, 0.88, and 3.36 points.
+These consistent improvements indicate that selec-
+tive teacher supervision remains effective as model
+scale increases.
+Performance Across Language Resource Levels.
+The gains are most consistent in low- and medium-
+resource languages, where TOPSD achieves the
+best Avg@3 and Pass@3 at all three model scales.
+Relative to the strongest baseline, Avg@3 improves
+by 0.89-3.47 percentage points and Pass@3 by
+0.80-4.00 points across </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Is Teachable Prefix Selection Alone Sufficient?
+We investigate whether Teachable Prefix Selec-
+tion alone provides reliable supervision or whether
+Teacher Recoverability Verification is also neces-
+sary. Table 2 compares COPSD with three vari-
+ants that supervise all selected prefixes, only failed-
+recovery prefixes, or only successful-recovery pre-
+fixes (TOPSD). Prefix selection alone improves
+Avg@3 from 9.95% to 10.76%, while verification
+further increases it to 11.60%. In contrast, super-
+vising failed-recovery prefixes yields lower per-
+formance than supervising all selected prefixes or
+successful-recovery prefixes, highlighting the im-
+portance of verifying teacher recoverability.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>30.13 27.47 25.07 27.56 36.00 31.73 36.27 37.60 35.40 25.12
+Pass@3
+Vanilla 20.00 11.20 8.00 13.07 39.20 36.00 32.00 35.73 39.20 40.80 42.40 42.40 41.20 31.12
+OPSD 16.80 8.00 6.40 10.40 39.20 31.20 29.60 33.33 48.00 42.40 47.20 50.40 47.00 31.92
+COPSD 16.80 8.80 4.80 10.13 39.20 33.60 27.20 33.33 48.8041.60 46.40 50.40 46.80 31.76
+TOPSD 22.40 12.00 12.80 15.73 43.20 40.00 36.00 39.73 46.40 44.00 46.40 49.60 46.60 35.28
+Table 1: Avg@3 and Pass@3 (%) on PolyMath High across ten languages grouped by resource level. Group and
+Overall averages are mean performance within each group and across all ten languages, respectively. Bold and
+underlining indicate the best and second-best scores.
+Prefix Selection Recoverability Filter Avg@3 (%) ∆COPSD
+Low Medium High Overall
+Full trajectory (COPSD) None 1.87 8.89 16.80 9.95 –
+Teachable prefix
+None (all) 2.40 10.53 17.20 10.76 +0.81
+Failed only 1.96 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AIME24
+Avg@3 / Pass@3
+AIME25
+Avg@3 / Pass@3
+Qwen3-4BVanilla76.67/ 80.00 64.44 / 76.67
+OPSD76.67/ 86.67 67.78 / 83.33
+TOPSD 76.67/90.00 71.11/86.67
+Table 4:Generalization to English mathematical rea-
+soningon AIME 2024 and AIME 2025. Results are
+reported in percentages. Bold indicates the best result
+for each metric.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our findings are limited to mathematical reasoning,
+and their generalization to other reasoning domains
+and model families remains to be explored. In mul-
+tilingual settings, the usefulness of teacher supervi-
+sion may depend on the model&#x27;s existing capabili-
+ties in each language, so the extent of improvement
+may vary across languages and models. Our current
+setup also uses English reference solutions as privi-
+leged information, leaving other source languages
+and settings without such resources unexplored.
+Future work could investigate how the language
+and quality of reference solutions affect supervi-
+sion and evaluate the approach across a broader
+range of multilingual reasoning tasks.
+Ethical Considerations
+AI assistance.AI tools were used to assist with
+drafting and revising the manuscript. The authors
+retain responsibility for all content, results, and
+claims.
+Potential </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.1. We train only the
+LoRA parameters for 160 optimization steps us-
+ing AdamW (Loshchilov and Hutter, 2019) with
+bfloat16 precision, a learning rate of 1×10 −6, gra-
+dient clipping of 0.1, and an effective prompt batch
+size of 32. TOPSD performs full-vocabulary logit
+distillation using the fixed privileged teacher.
+Unless otherwise specified, TOPSD uses a
+likelihood-ratio threshold of τ= 0.9 and a persis-
+tence length of K= 4 . For Teacher Recoverability
+Verification, the privileged teacher greedily gen-
+erates a continuation from the selected prefix. Its
+continuation is evaluated using a rule-based verifier
+that extracts the final answer from \boxed{} and
+compares it with the ground-truth answer. Only
+trajectories that pass verification contribute to dis-
+tillation, with the loss averaged over supervised
+tokens per trajectory and balanced equally across
+active </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +389,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

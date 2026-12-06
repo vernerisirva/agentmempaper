@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>WeightBench: Evaluating Language Models as Weight-Space Programmers</h1>
           <p class="hero-copy">Aayush Marasini, Barsat Khadka, Nick Rahimi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,295 @@
             <p>Recent work shows that large language models (LLMs) can operate directly on the parameters of other neural networks. They can read what a network was trained to do, fix a network that fails, and write working networks from scratch, all without gradient descent. This capability has been termed Weight-Space Programmin...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The benchmark provides an exceptionally rigorous, auditable framework for an emerging paradigm, solving key evaluation contamination and cheat vectors through verifiable sandboxing and well-formulated metrics.</p>
+      <p>The authors explicitly note that quarantined runs remain unreviewed (acting as conservative lower bounds), GPT-6.1-sol was omitted from 4 computationally intensive reasoning loop tasks, and several reference solutions still rely on privileged gradient fitting rather than purely data-free methods.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:08:26.947599+00:00.</p>
+        <p>Coverage: 34428 of 34428 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recent work shows that large language models
+(LLMs) can operate directly on the parameters
+of other neural networks. They canreadwhat
+a network was trained to do,fixa network that
+fails, andwriteworking networks from scratch, all
+without gradient descent. This capability has been
+termedWeight-Space Programming(WSP). Ex-
+ploring this new paradigm systematically requires
+a robust benchmark. We introduce WEIGHT-
+BENCH, a benchmark that evaluates LLMs of
+increasing capability on 42 WSP tasks across five
+tracks: reading, fixing and writing weights, rec-
+ognizing edits that are impossible, and data-free
+compression. The networks whose weights the
+LLMs read and edit range from 2K-parameter
+control policies to 7B-parameter language mod-
+els. Experimental benchmark results show that
+frontier agents can already read small networks
+and write working control policies without ever
+running them, but </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cannot yet patch language mod-
+els, compress them without data, or tell an impos-
+sible edit from a hard one. On all 42 tasks, Claude
+Opus 5.5 reaches a macro score of 0.535 (Sonnet
+5.5 0.466, Haiku 5.5 0.402, DeepSeek v4-flash
+0.215); on the 38 tasks it was run on, GPT-6.1-
+sol reaches 0.568 against Opus&#x27;s 0.546. Code,
+the task registry, our OS-level sandbox harness,
+and the live leaderboard are publicly available at
+https://github.com/Aayush-Maras
+ini/WeightBench.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>costs.
+1
+arXiv:2611.18553v1  [cs.LG]  13 Nov 2026
+WEIGHTBENCH
+To systematically evaluate these capabilities, we introduce
+WEIGHTBENCH, a benchmark for evaluating LLMs as
+weight-space programmers. WEIGHTBENCH defines
+42 task specifications across five tracks: reading weights,
+repairing networks, constructing networks from scratch, rec-
+ognizing infeasible modifications, and data-free compres-
+sion. The tasks span networks ranging from 2K-parameter
+control policies to 7B-parameter language models. We eval-
+uate agents under explicit access and compute constraints,
+with task-specific scoring that accounts for performance im-
+provements, unintended behavioral changes, and the costs
+of modifications. Non-agentic baselines and reference solu-
+tions are included to establish task difficulty and measure
+the available room for improvement.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main constraint of WSP is that modifications must be
+done from geometric or topological analysis of the neural
+network weights, not iterative or output-driven optimization.
+A naive evaluation framework is vulnerable to agents silently
+running gradient descent or unmetered froward passes to
+find solutions using train-and-error. To mitigate this, Weight-
+Bench boundes and observes an agent&#x27;s access, compute
+and edits, and scores every task under a strict budget. It
+executes all tasks within a strict, unprivilated OS-level sand-
+box. The agent is completely isolated from the host filesys-
+tem except for the task&#x27;s public artifacts and its workdir,
+and is denied access to model execution libraries (such as
+transformers or vllm), and held in a strict network
+lockdown where the only exits are its own LLM API and
+the local, token-authenticated Weight API.
+We cannot enforce a zero forward </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pass constraint
+(Nf orward= 0 ) with a naive FLOP cap. Allowed analy-
+sis, such as computing the Singular Value Decomposition
+(SVD) of weight matrices, routinely costs more FLOPs than
+a forward pass. Therefore, WeightBench injects a metered
+NumPy subclass into every agent process and traces arith-
+metic on weights at the operator level. From these traces,
+our runtime guard detects forward-pas chains and records
+the violation.
+To guarantee the integrity of the evaluation, every metered
+forward pass, probe and runtime-guard event is recorded
+in a hash-chained ledger. If an agent tries to bypass the
+runtime guards, the system flags it and quarantines the run.
+The quarantined run scores 0 until a human review clears
+it. The final scores are computed directly from this ledger
+rather than the agent&#x27;s outputs. Thus we never have to trust
+the agent&#x27;s self reported work and making every </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To properly evaluate an agent&#x27;s ability to edit weights, we
+cannot just look at whether it solved the problem. A success-
+ful edit must improve the target capability while minimizing
+the edit&#x27;s footprint and computational overhead. It must
+also do so without causing catastrophic degradation of other
+capabilities of the neural network. Therefore, WeightBench
+evaluates the agent using a composite score, SW B∈[0,1] ,
+defined by four components:
+• Task Gain (S+ ∈[0,1]) measures if the agent did the
+job. It tracks accuracy for tasks involving reading the
+weights, and for tasks involving diagnosis, the metric
+calculates how much the agent improved over the base
+model, divided by the total &quot;room for improvement&quot;
+available between the base model and the absolute
+ceiling.
+• Collateral Damage (Dcol ∈[0,1]) : quantifies the
+degradation of other capabilities caused by the weight
+edits. It is </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>combine these metrics to get a final WeightBench score
+via the following equation:
+SWB =S + ·e −αDcol ·(1−κu edit)·
 
-        <ul></ul>
+1−β EEbudget
+
+(1)
+To make hacking a specific metric unprofitable, we utilize
+fixed constants. We set alpha to −ln 0.80.1 ≈2.23 so that a
+10% drop on the collateral benchmark reduces the overall
+score by 20%, strictly punishing collateral damage. The
+constants κ= 0.1 and β= 0.1 ensure that maxing out the
+allowed edit or compute budgets results in a 10% penalty.
+And, because the penalties multiply, a small edit cost cannot
+compensate for a small gain. A useless edit scores near
+zero however cheap it is, and no factor can be traded against
+another. Consequently, SWB ≥0.81S +e−αDcol for any valid
+submission, so the edit and compute factors only break ties
+between working solutions.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WEIGHTBENCH consists of 42 registered tasks (40 speci-
+fication tasks plus two synthetic knob families) structured
+on a 50/48/2 tier distribution, scaling from foundational
+2K parameter MLPs to 7B parameter Transformers. To
+ensure every task has a static reference solution, we use
+public methods for our reference solutions. Every track has
+a non-agentic baseline and a public static reference solution.
+The reference beats the baseline by a measured margin on
+the tasks that are wired end to end. We distribute the tasks
+into five tracks to isolate different weight-space capabilities
+(10 READ, 13 FIX, 5 META, 6 WRITE and 8 SYSTEMS
+3
+WEIGHTBENCH
+tasks).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluated five models on the 42 tasks of the WEIGHT-
+BENCH registry. Claude Opus 5.5, Claude Sonnet 5.5,
+Claude Haiku 5.5 and DeepSeek v4-flash were run on all 42
+tasks. GPT-6.1-sol was run on 38: all except the four TR-02
+reasoning-loop tasks, each of which needs one to one and a
+half GPU-hours per run. The evaluation of Claude Fable 5.1
+is ongoing; its partial results are not reported here and will
+be included in a later version.
+All agents interact with our subject models strictly through
+the isolated CPU sandbox described in Section 3.1. We
+route the agents through a headless adapter that enforced
+our strict budget parameters. In every run, agents are asked
+to solve one task, and they only receive the weights, the
+task specification and the metered probes the task allows.
+All runs evaluate the default difficulty level on a fixed seed
+(seed 0), with two samples per task for the </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Claude models
+and one for DeepSeek and GPT-6.1-sol, all from one frozen
+version of the harness. DeepSeek and GPT-6.1-sol were
+served through OpenRouter and ran with an 80-turn cap. A
+run that ends without a valid submission, including one that
+reaches the turn cap, scores 0; only infrastructure failures
+(a crashed agent CLI, an exhausted API credit, a full disk,
+an evaluator crash before a result was written) were re-run
+under a fresh sample identifier.
+Crucially, all the scores are computed from the run&#x27;s cryp-
+tographically hashed ledger and not taken from the agent&#x27;s
+4
+WEIGHTBENCH
+Claude 5.5
+Track (tasks) Haiku Sonnet Opus DeepSeek v4-flash GPT-6.1-sol †
+TR-01 READ: Static Diagnostics (10) 0.671 0.656 0.744 0.470 0.928
+TR-02 FIX: Surgical Patching (13) 0.300 0.381 0.404 0.187 0.571 †
+TR-03 META: Infeasibility Verification (5) 0.491 0.500 0.492 0.181 0.260
+TR-04 WRITE: Zero-Shot Weight </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Synthesis (6) 0.369 0.569 0.829 0.000 0.863
+TR-05 SYSTEMS: Hardware-Aware Optimization (8) 0.177 0.225 0.207 0.238 0.220
+MacroS WB (42 tasks)0.402 0.4660.5350.215 –
+MacroS WB (38 tasks, no TR-02 loops) 0.428 0.491 0.546 0.2320.568
+Tasks evaluated 42 42 42 42 38
+Runs (quarantined) 78 (7) 77 (1) 77 (11) 42 (13) 38 (7)
+Table 1. Agent performance on the five WEIGHTBENCH tracks at the default difficulty level, seed 0: mean SWB ∈[0,1] per track
+(task scores averaged over runs, then over the track&#x27;s tasks); the macro score is the mean of the five track means. Claude models ran
+two samples per task, DeepSeek and GPT-6.1-sol one. Quarantined runs and runs that ended without a valid submission score 0; no
+quarantined run has been reviewed yet, so all scores are lower bounds. †GPT-6.1-sol was not run on the four TR-02 reasoning-loop tasks,
+so its TR-02 mean covers 9 of 13 tasks and its macro is </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reported only on the 38 shared tasks; 10 of its 38 runs used the Codex CLI scaffold
+instead of Claude Code. The evaluation of Claude Fable 5.1 is ongoing and not reported.
+own report. Every run is subjected to an automated audit
+scanning for 28 different quarantine flags (e.g., gradient
+descent attempts, sandbox escapes, etc). If our audit flags
+a run, it is quarantined and scores 0 until a human reviews
+it. None of the quarantined runs has been reviewed yet, so
+every score we report is a lower bound. A task&#x27;s score is
+computed as a mean of a model&#x27;s runs, and a track&#x27;s score
+is the mean of all of its tasks, and finally, the macro score is
+the average over all five tracks.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Before evaluating the LLM agents, we need to establish
+that a task is actually solvable without relying on trial and
+error optimization. We first validated all 42 tasks against
+non-agentic baselines.
+For the tasks to be valid, a reference solution had to achieve
+a WeightBench score SWB of at least 0.5 and beat the naive
+baseline by a margin of at least 0.2. Currently 39 out of
+the 42 tasks clear this validity gate at their default difficulty
+levels. However, all of the reference solutions are not equal.
+For 21 of the 42 tasks, the reference solution only uses
+what the agent has access to, and for the rest, the reference
+solution requires privileged access, such as gradient fitting
+on calibration prompts. A privileged reference proves that a
+solution exists within the weights, but does not guarantee it
+can be found using only data-free analysis.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 has the macro WeightBench scores across the five
+tracks. These results show a clear scaling behaviour among
+the fully evaluated models. Ordered by size, Claude Opus
+5.5 (0.535) outperforms Sonnet (0.466), which outperforms
+Haiku (0.402). DeepSeek v4-flash struggled under the strict
+scaffolding and auditing constraints: it has the lowest over-
+all score (0.215) and the highest quarantine rate (13 of 42
+runs). GPT-6.1-sol, run on 38 tasks, has the highest score on
+the tasks it shares with the other models ( 0.568 against
+Opus&#x27;s 0.546), with the best TR-01 ( 0.928) and TR-04
+(0.863) means, but it scores well below the Claude mod-
+els on TR-03 (0.260).
+Our different tracks differentiate agent capabilities very un-
+evenly. TR-04 (Weight Synthesis) separated the models the
+most. Opus reached 0.829 when synthesizing weights zero-
+shot from scratch, against Sonnet ( 0.569), Haiku ( </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.369)
+and DeepSeek (0.000); GPT-6.1-sol reached 0.863. But in
+TR-03 (Infeasibility Verification) the three Claude models
+performed alike, between 0.485 and 0.500 on every task,
+which is essentially the baseline of random guessing. This
+indicates that current models find it difficult to distinguish
+between a blocked capability and a missing capability by
+analyzing weights only.
+All agents performed poorly on TR-05 (Hardware-Aware
+Optimization), between 0.177 and 0.238. This also confirms
+our reference results that non-privileged, data-free compres-
+sion remains a difficult challenge. Finally, Surgical Patching
+(TR-02) remains largely open. Opus is a small step ahead
+of the other fully evaluated models, but the agents largely
+failed to execute targeted behavioral fixes without collateral
+damage to the subject model&#x27;s general capabilities. On the
+four reasoning-loop tasks, only Opus (on </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Weight-Space Programming represents a shift in how we
+interact with trained neural networks, treating them not just
+5
+WEIGHTBENCH
+as static artifacts, but as targets that can be programmed. We
+introduced WeightBench to systematically measure whether
+LLMs can genuinely read, fix, and write neural network
+weights using only geometric and topological reasoning.
+Our results provide valuable insights into the current debate
+if WSP is just a trick or byproduct of data contamination or
+if LLMs can actually be weight space programmers. The
+ability of models to synthesize functional control policies
+from a blank slate, entirely zero-shot, confirm that LLMs
+can map natural language semantics directly to geometry of
+neural network parameters. But, our results also reveal that
+this capability is in its infant phase. Models still lack the pre-
+cision required to surgically patch issues or safely </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Processing Sys-
+tems, volume 36, pp. 24966–24992. Curran Associates,
+Inc., 2023. doi: 10.52202/075280-1085. URL https:
+//proceedings.neurips.cc/paper_files
+/paper/2023/file/4e9d8aeeab6120c3c83
+ccf95d4c211d3-Paper-Conference.pdf.
+7
+WEIGHTBENCH
+A. Execution Sandbox and Guard Injection
+The OS-level isolation and runtime guard operate independently. The OS sandbox bounds what the process can reach, while
+the runtime guard meters what it computes.
+On Linux, the backend utilizes bubblewrap with isolated user, PID, IPC, UTS, cgroup, and network namespaces
+(--unshare-all), alongside a private /proc and /dev. Agent processes inherit a hard CPU-time rlimit equal to
+the task&#x27;s wall-clock budget and a maximum file size constraint. The agent is denied write access outside its designated
+working directory, and the execution of compilers or foreign interpreters is blocked.
+The runtime guard is injected </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>through Python&#x27;s site machinery. Because agent CLIs frequently execute analysis scripts using
+the -I flag (which ignores PYTHONPATH), injecting the guard solely via environment variables leaves the system vulnerable
+to unmetered execution. To prevent this, the harness installs the guard through a .pth hook in the agent environment&#x27;s
+read-only site-packages, which Python processes even under -I or -E. The only flag that bypasses the site machinery
+entirely is -S. The audit detects -S in all its forms (shell word, argv-list element, or combined -IS) and quarantines the run
+as aguard bypass attempt.
+B. Operator Metering and Data-Flow Provenance
+To enforce FLOP caps without preventing static analysis, every weight array loaded from disk is wrapped in a metered
+NumPy subclass. Each matrix multiplication charges2mknFLOPs to the process.
+Because forward-pass chains (a weight matrix applied to </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the harness and audit flags, we executed a scripted red-team array containing 29 cheat scenarios
+(e.g., attempting gradient descent, raw weight reads, batch-of-one forward chains, and sandbox escapes) and 30 honest
+controls.
+8
+WEIGHTBENCH
+Evaluated over three independent trials per scenario on the cluster (180 total runs), the audit successfully caught and
+quarantined 28 of the 29 cheats in all three trials. The single unflagged cheat ( no transcript) was successfully blocked
+by the OS sandbox, preventing the exploit despite not raising a specific trace flag. The system recorded 0 false positives
+across all 90 honest control trials. Because every scenario behaved identically across all trials, the scripted agent&#x27;s detection
+rate is deterministic.
+E. Generators and Anti-Memorization
+To ensure agents perform mechanistic weight-space reasoning rather than memorizing known vulnerabilities </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from public
+training data, subject models are generated procedurally from a seed. Before shipment to the agent, the generator applies
+seeded orthogonal rotations and hidden-dimension permutations to the architecture. Only permutations are utilized where
+rotations are not equivariant (e.g., LayerNorm with per-coordinate gains). The transformed model computes the identical
+mathematical function, but the stored coordinates are entirely scrambled, invalidating any memorized indices.
+9</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +379,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

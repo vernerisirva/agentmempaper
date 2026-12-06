@@ -14,7 +14,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Efficient Memory Management for Large Language Model Serving with
   PagedAttention</h1>
           <p class="hero-copy">Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, Ion Stoica</p>
@@ -54,16 +54,385 @@
             <p>High throughput serving of large language models (LLMs) requires batching sufficiently many requests at a time. However, existing systems struggle because the key-value cache (KV cache) memory for each request is huge and grows and shrinks dynamically. When managed inefficiently, this memory can be significantly was...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>This paper presents an influential systems contribution to LLM serving with sound architectural principles, complete implementation details, robust end-to-end benchmarking against competitive baselines, and transparent ablation of overheads and trade-offs.</p>
+      <p>The authors clearly acknowledge trade-offs, including an isolated 20-26% kernel latency overhead due to memory indirection, reduced utility in purely compute-bound scenarios or non-LLM models with static tensor sizes, and sensitivity of swapping performance to small block sizes.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:11:05.651249+00:00.</p>
+        <p>Coverage: 81015 of 81015 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>High throughput serving of large language models (LLMs)
+requires batching sufficiently many requests at a time. How-
+ever, existing systems struggle because the key-value cache
+(KV cache) memory for each request is huge and grows
+and shrinks dynamically. When managed inefficiently, this
+memory can be significantly wasted by fragmentation and
+redundant duplication, limiting the batch size. To address
+this problem, we propose PagedAttention, an attention al-
+gorithm inspired by the classical virtual memory and pag-
+ing techniques in operating systems. On top of it, we build
+vLLM, an LLM serving system that achieves (1) near-zero
+waste in KV cache memory and (2) flexible sharing of KV
+cache within and across requests to further reduce mem-
+ory usage. Our evaluations show that vLLM improves the
+throughput of popular LLMs by 2-4× with the same level
+of latency compared to the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>often use advanced
+decoding algorithms, such as parallel sampling and beam
+search, that generate multiple outputs per request. In these
+scenarios, the request consists of multiple sequences that can
+partially share their KV cache. However, memory sharing is
+not possible in the existing systems because the KV cache of
+the sequences is stored in separate contiguous spaces.
+To address the above limitations, we propose PagedAt-
+tention, an attention algorithm inspired by the operating
+system&#x27;s (OS) solution to memory fragmentation and shar-
+ing: virtual memory with paging . PagedAttention divides the
+request&#x27;s KV cache into blocks, each of which can contain
+the attention keys and values of a fixed number of tokens. In
+PagedAttention, the blocks for the KV cache are not neces-
+sarily stored in contiguous space. Therefore, we can manage
+the KV cache in a more flexible way as in OS&#x27;s virtual </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mem-
+ory: one can think of blocks as pages, tokens as bytes, and
+requests as processes. This design alleviates internal frag-
+mentation by using relatively small blocks and allocating
+them on demand. Moreover, it eliminates external fragmen-
+tation as all blocks have the same size. Finally, it enables
+memory sharing at the granularity of a block, across the
+different sequences associated with the same request or even
+across the different requests.
+In this work, we buildvLLM, a high-throughput distributed
+LLM serving engine on top of PagedAttention that achieves
+near-zero waste in KV cache memory. vLLM uses block-level
+memory management and preemptive request scheduling
+that are co-designed with PagedAttention. vLLM supports
+popular LLMs such as GPT [5], OPT [62], and LLaMA [52]
+with varying sizes, including the ones exceeding the memory
+capacity of a single GPU. Our evaluations on </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this work, we develop a new attention algorithm, Page-
+dAttention, and build an LLM serving engine,vLLM, to tackle
+the challenges outlined in §3. The architecture of vLLM is
+shown in Fig. 4. vLLM adopts a centralized scheduler to
+coordinate the execution of distributed GPU workers. The
+KV cache manager effectively manages the KV cache in a
+paged fashion, enabled by PagedAttention. Specifically, the
+KV cache manager manages the physical KV cache memory
+on the GPU workers through the instructions sent by the
+centralized scheduler.
+Next, We describe the PagedAttention algorithm in §4.1.
+With that, we show the design of the KV cache manager in
+§4.2 and how it facilitates PagedAttention in §4.3, respec-
+tively. Then, we show how this design facilitates effective
+memory management for various decoding methods (§4.4)
+and handles the variable length input and output sequences
+(§4.5). </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To address the memory challenges in §3, we introduce Page-
+dAttention, an attention algorithm inspired by the classic idea
+of paging [25] in operating systems. Unlike the traditional
+attention algorithms, PagedAttention allows storing continu-
+ous keys and values in non-contiguous memory space. Specif-
+ically, PagedAttention partitions the KV cache of each se-
+quence into KV blocks. Each block contains the key and value
+vectors for a fixed number of tokens,1 which we denote asKV
+1In Transformer, each token has a set of key and value vectors across layers
+and attention heads within a layer. All the key and value vectors can be
+managed together within a single KV block, or the key and value vectors at
+different heads and layers can each have a separate block and be managed
+in separate block tables. The two designs have no performance difference
+and we choose the second one for easy </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>implementation.
+forthQuery vector
+years ago our fathers
+brought forth
+Four score and seven
+Key and value vectors
+Block 1
+Block 2
+Block 0
+Figure 5. Illustration of the PagedAttention algorithm,
+where the attention key and values vectors are stored as
+non-contiguous blocks in the memory.
+block size (𝐵). Denote the key block𝐾𝑗 =(𝑘(𝑗−1)𝐵+1,...,𝑘 𝑗𝐵)
+and value block𝑉𝑗 =(𝑣(𝑗−1)𝐵+1,...,𝑣 𝑗𝐵). The attention com-
+putation in Eq. 4 can be transformed into the following block-
+wise computation:
+𝐴𝑖𝑗 = exp(𝑞⊤𝑖 𝐾𝑗/√𝑑)˝⌈𝑖/𝐵⌉
+𝑡 =1 exp(𝑞⊤𝑖 𝐾𝑡 1/√𝑑), 𝑜𝑖 =
+⌈𝑖/𝐵⌉∑︁
+𝑗=1
+𝑉𝑗𝐴⊤𝑖𝑗, (4)
+where𝐴𝑖𝑗 =(𝑎𝑖,(𝑗−1)𝐵+1,...,𝑎 𝑖,𝑗𝐵) is the row vector of atten-
+tion score on 𝑗-th KV block.
+During the attention computation, the PagedAttention
+kernel identifies and fetches different KV blocks separately.
+We show an example of PagedAttention in Fig. 5: The key
+and value vectors are spread across three blocks, and the
+three </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>blocks are not contiguous on the physical memory. At
+each time, the kernel multiplies the query vector 𝑞𝑖 of the
+query token (&quot;forth&quot;) and the key vectors𝐾𝑗 in a block (e.g.,
+key vectors of &quot;Four score and seven &quot; for block 0) to compute
+the attention score𝐴𝑖𝑗, and later multiplies𝐴𝑖𝑗 with the value
+vectors𝑉𝑗 in a block to derive the final attention output𝑜𝑖.
+In summary, the PagedAttention algorithm allows the
+KV blocks to be stored in non-contiguous physical memory,
+which enables more flexible paged memory management in
+vLLM.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The key idea behind vLLM&#x27;s memory manager is analogous
+to the virtual memory [25] in operating systems. OS parti-
+tions memory into fixed-sizedpages and maps user programs&#x27;
+logical pages to physical pages. Contiguous logical pages can
+correspond to non-contiguous physical memory pages, al-
+lowing user programs to access memory as though it were
+contiguous. Moreover, physical memory space needs not to
+be fully reserved in advance, enabling the OS to dynamically
+allocate physical pages as needed. vLLM uses the ideas be-
+hind virtual memory to manage the KV cache in an LLM
+service. Enabled by PagedAttention, we organize the KV
+cache as fixed-size KV blocks, like pages in virtual memory.
+A request&#x27;s KV cache is represented as a series of logical
+KV blocks, filled from left to right as new tokens and their KV
+cache are generated. The last KV block&#x27;s unfilled positions
+are reserved for future </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generations. On GPU workers, ablock
+engine allocates a contiguous chunk of GPU DRAM and
+5
+Request
+A
+Four score and seven
+years ago our fathers
+brought
+Prompt: &quot;Four score and seven years ago our&quot;
+Outputs: &quot;fathers&quot; → &quot;brought&quot; → …
+Block 0
+Block 1
+Block 2
+Block 3
+years ago our fathers
+brought
+Four score and seven
+Physical KV blocks
+(on GPU DRAM)
+Block 0
+Block 1
+Block 2
+Block 3
+Block 4
+Block 5
+Block 6
+Block 7
+Block 8
+Logical KV blocks
+Physical block
+number # filled
+7 4
+1 3 → 4
+3 1
+– –
+Block Table1 1 1 1
+1 1 1 2
+3
+1
+1
+1
+1 2
+3 33
+1
+1
+1
+1
+3
+1 1 1 2
+1 1 1 1
+3
+Figure 6. Block table translation in vLLM.
+divides it into physical KV blocks (this is also done on CPU
+RAM for swapping; see §4.5). The KV block manager also
+maintains block tables —the mapping between logical and
+physical KV blocks of each request. Each block table entry
+records the corresponding physical blocks of a logical block
+and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Since PagedAttention introduces memory access patterns
+that are not efficiently supported by existing systems, we
+develop several GPU kernels for optimizing it. (1) Fused re-
+shape and block write. In every Transformer layer, the new
+KV cache are split into blocks, reshaped to a memory layout
+optimized for block read, then saved at positions specified
+by the block table. To minimize kernel launch overheads, we
+fuse them into a single kernel. (2)Fusing block read and atten-
+tion. We adapt the attention kernel in FasterTransformer [31]
+to read KV cache according to the block table and perform
+attention operations on the fly. To ensure coalesced memory
+access, we assign a GPU warp to read each block. More-
+over, we add support for variable sequence lengths within a
+request batch. (3) Fused block copy. Block copy operations,
+issued by the copy-on-write mechanism, may operate </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model and server configurations. We use OPT [62] mod-
+els with 13B, 66B, and 175B parameters and LLaMA [52] with
+13B parameters for our evaluation. 13B and 66B are popular
+sizes for LLMs as shown in an LLM leaderboard [38], while
+175B is the size of the famous GPT-3 [ 5] model. For all of
+our experiments, we use A2 instances with NVIDIA A100
+GPUs on Google Cloud Platform. The detailed model sizes
+and server configurations are shown in Table 1.
+Workloads.We synthesize workloads based on ShareGPT [51]
+and Alpaca [50] datasets, which contain input and output
+texts of real LLM services. The ShareGPT dataset is a collec-
+tion of user-shared conversations with ChatGPT [35]. The
+Alpaca dataset is an instruction dataset generated by GPT-
+3.5 with self-instruct [57]. We tokenize the datasets and use
+their input and output lengths to synthesize client requests.
+As shown in Fig. 11, the ShareGPT </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dataset has 8.4× longer
+input prompts and 5.8× longer outputs on average than the
+Alpaca dataset, with higher variance. Since these datasets do
+not include timestamps, we generate request arrival times
+using Poisson distribution with different request rates.
+Baseline 1: FasterTransformer. FasterTransformer [31] is
+a distributed inference engine highly optimized for latency.
+As FasterTransformer does not have its own scheduler, we
+implement a custom scheduler with a dynamic batching
+mechanism similar to the existing serving systems such as
+Triton [30]. Specifically, we set a maximum batch size𝐵 as
+large as possible for each experiment, according to the GPU
+memory capacity. The scheduler takes up to 𝐵 number of
+earliest arrived requests and sends the batch to FasterTrans-
+former for processing.
+Baseline 2: Orca. Orca [60] is a state-of-the-art LLM serving
+system optimized for throughput. </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Since Orca is not publicly
+available for use, we implement our own version of Orca. We
+assume Orca uses the buddy allocation algorithm to deter-
+mine the memory address to store KV cache. We implement
+three versions of Orca based on how much it over-reserves
+the space for request outputs:
+• Orca (Oracle). We assume the system has the knowledge
+of the lengths of the outputs that will be actually generated
+for the requests. This shows the upper-bound performance
+of Orca, which is infeasible to achieve in practice.
+• Orca (Pow2). We assume the system over-reserves the
+space for outputs by at most 2×. For example, if the true
+output length is 25, it reserves 32 positions for outputs.
+• Orca (Max). We assume the system always reserves the
+space up to the maximum sequence length of the model,
+i.e., 2048 tokens.
+Key metrics. We focus on serving throughput. Specifically,
+using the workloads </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with different request rates, we mea-
+sure normalized latency of the systems, the mean of every
+request&#x27;s end-to-end latency divided by its output length,
+as in Orca [60]. A high-throughput serving system should
+retain low normalized latency against high request rates.
+For most experiments, we evaluate the systems with 1-hour
+traces. As an exception, we use 15-minute traces for the
+OPT-175B model due to the cost limit.
+10
+0 5 10 15
+Request rate (req/s)
+(a) parallel generation (parallel size = 2)
+0.0
+0.5
+1.0
+0 2 4 6 8 10
+Request rate (req/s)
+(b) parallel generation (parallel size = 4)
+0.0
+0.5
+1.0
+0 2 4 6
+Request rate (req/s)
+(c) parallel generation (parallel size = 6)
+0.0
+0.5
+1.0
+Normalized latency
+       (s/token)
+Orca (Max) Orca (Pow2) Orca (Oracle) vLLM
+0 5 10 15
+Request rate (req/s)
+(d) beam search (beam width = 2)
+0.0
+0.5
+1.0
+0 2 4 6 8 10
+Request rate (req/s)
+(e) beam search (beam </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the performance of vLLM with basic sampling
+(one sample per request) on three models and two datasets.
+The first row of Fig. 12 shows the results on the ShareGPT
+dataset. The curves illustrate that as the request rate in-
+creases, the latency initially increases at a gradual pace but
+then suddenly explodes. This can be attributed to the fact
+that when the request rate surpasses the capacity of the serv-
+ing system, the queue length continues to grow infinitely
+and so does the latency of the requests.
+On the ShareGPT dataset, vLLM can sustain 1.7×–2.7×
+higher request rates compared to Orca (Oracle) and 2.7×–8×
+compared to Orca (Max), while maintaining similar laten-
+cies. This is because vLLM&#x27;s PagedAttention can efficiently
+manage the memory usage and thus enable batching more
+requests than Orca. For example, as shown in Fig. 13a, for
+OPT-13B vLLM processes 2.2× more </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the effectiveness of memory sharing in Page-
+dAttention with two popular sampling methods: parallel
+sampling and beam search. In parallel sampling, all paral-
+lel sequences in a request can share the KV cache for the
+prompt. As shown in the first row of Fig. 14, with a larger
+number of sequences to sample, vLLM brings more improve-
+ment over the Orca baselines. Similarly, the second row of
+Fig. 14 shows the results for beam search with different beam
+widths. Since beam search allows for more sharing, vLLM
+demonstrates even greater performance benefits. The im-
+provement of vLLM over Orca (Oracle) on OPT-13B and the
+Alpaca dataset goes from 1.3× in basic sampling to 2.3× in
+beam search with a width of 6.
+Fig. 15 plots the amount of memory saving, computed by
+the number of blocks we saved by sharing divided by the
+number of total blocks without sharing. We show 6.1% - </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The dynamic block mapping in PagedAttention affects the
+performance of the GPU operations involving the stored KV
+cache, i.e., block read/writes and attention. Compared to the
+existing systems, our GPU kernels (§5) involve extra over-
+heads of accessing the block table, executing extra branches,
+and handling variable sequence lengths. As shown in Fig. 18a,
+this leads to 20–26% higher attention kernel latency, com-
+pared to the highly-optimized FasterTransformer implemen-
+tation. We believe the overhead is small as it only affects
+the attention operator but not the other operators in the
+model, such as Linear. Despite the overhead, PagedAttention
+makes vLLM significantly outperform FasterTransformer in
+end-to-end performance (§6).</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The choice of block size can have a substantial impact on the
+performance of vLLM. If the block size is too small, vLLM
+may not fully utilize the GPU&#x27;s parallelism for reading and
+processing KV cache. If the block size is too large, inter-
+nal fragmentation increases and the probability of sharing
+decreases.
+In Fig. 18b, we evaluate the performance of vLLM with dif-
+ferent block sizes, using the ShareGPT and Alpaca traces with
+basic sampling under fixed request rates. In the ShareGPT
+trace, block sizes from 16 to 128 lead to the best performance.
+In the Alpaca trace, while the block size 16 and 32 work
+well, larger block sizes significantly degrade the performance
+since the sequences become shorter than the block sizes. In
+practice, we find that the block size 16 is large enough to
+efficiently utilize the GPU and small enough to avoid signifi-
+cant internal fragmentation in most </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vLLM supports both recomputation and swapping as its re-
+covery mechanisms. To understand the tradeoffs between
+the two methods, we evaluate their end-to-end performance
+and microbenchmark their overheads, as presented in Fig. 19.
+Our results reveal that swapping incurs excessive overhead
+with small block sizes. This is because small block sizes often
+result in numerous small data transfers between CPU and
+GPU, which limits the effective PCIe bandwidth. In contrast,
+the overhead of recomputation remains constant across dif-
+ferent block sizes, as recomputation does not utilize the KV
+blocks. Thus, recomputation is more efficient when the block
+size is small, while swapping is more efficient when the block
+size is large, though recomputation overhead is never higher
+than 20% of swapping&#x27;s latency. For medium block sizes from
+16 to 64, the two methods exhibit comparable </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Applying the virtual memory and paging technique to
+other GPU workloads. The idea of virtual memory and
+paging is effective for managing the KV cache in LLM serving
+because the workload requires dynamic memory allocation
+(since the output length is not known a priori) and its perfor-
+mance is bound by the GPU memory capacity. However, this
+does not generally hold for every GPU workload. For exam-
+ple, in DNN training, the tensor shapes are typically static,
+and thus memory allocation can be optimized ahead of time.
+For another example, in serving DNNs that are not LLMs,
+an increase in memory efficiency may not result in any per-
+formance improvement since the performance is primarily
+compute-bound. In such scenarios, introducing the vLLM&#x27;s
+techniques may rather degrade the performance due to the
+extra overhead of memory indirection and non-contiguous
+block memory. However, we would be </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -102,7 +471,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -118,7 +487,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-05 22:55:54</li><li>Last seen by Paper Scout: 2026-12-05 22:55:54</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-05 22:55:54</li><li>Last seen by Paper Scout: 2026-12-06 12:58:07</li></ul>
             <ul><li>arXiv: 2309.06180</li><li>Hugging Face Daily Papers IDs: 2309.06180</li><li>arXiv IDs: 2309.06180</li></ul>
           </section>
           <section class="detail-panel">

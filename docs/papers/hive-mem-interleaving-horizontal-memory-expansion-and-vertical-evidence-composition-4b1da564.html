@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>HiVe-Mem: Interleaving Horizontal Memory Expansion and Vertical Evidence Composition for Multimodal Agents</h1>
           <p class="hero-copy">Haozhen Zhang, Bohan Liu, Jianzhu Bao, Qingyuan Liu, Haodong Yue, Xiao Li, Zi Pong Lim, Wenya Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,216 @@
             <p>As multimodal agents accumulate increasingly long interaction histories, effectively retrieving and utilizing past information becomes critical for long-term interaction. Existing memory systems typically rely on semantic retrieval over compressed memories and expose predefined representations, which may miss releva...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a scoped contribution, clear algorithmic formulations, extensive experimental validation across three public benchmarks, rigorous ablations, and detailed appendix material including prompts and training parameters.</p>
+      <p>The authors explicitly discuss constraints including the reliance on a predefined set of evidence formats, simple MLP selector architecture, and testing restricted to two base models.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:06:30.474726+00:00.</p>
+        <p>Coverage: 66728 of 66728 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>views,
+raw images, and interaction history. A lightweight trainable selector inde-
+pendently composes an evidence subset for each retrieved memory, enabling
+query-adaptive utilization of heterogeneous multimodal information. This two-
+dimensional design jointly broadens memory coverage and adapts the evidence
+contributed by individual memories. Experiments across three multimodal mem-
+ory benchmarks show that HIVE-MEMconsistently improves task performance
+across base models while reducing token consumption by about 90% compared
+with the most efficient competing multimodal baselines. Code is available at
+https://github.com/ViktorAxelsen/HiVe-Mem</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tailors the multimodal representation of each retrieved mem-
+ory throughVertical Evidence Composition. Horizontally, HIVE-MEMorganizes memory episodes
+into a lightweight relational graph using textual and visual anchors extracted from multimodal his-
+tories. Starting from semantically retrieved seeds, it expands retrieval toward associated episodes
+through cross-episode contextual affinities, complementing direct semantic matching with relational
+signals. Vertically, HIVE-MEMretains multiple evidence forms for each memory, including com-
+pact summaries, captions, grounded visual views, raw images, and interaction history. A lightweight
+RL-trained selector independently composes the evidence for each retrieved memory conditioned on
+the query, allowing different memories to expose different evidence subsets while jointly consider-
+ing answer quality and token consumption. Together, these </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>expressed textually in one episode but appears visually in another. For two memory
+episodesm i andm j, we define their matching anchor set as
+Aij = (Ti ∩ Tj)∪(T i ∩ Vj)∪(V i ∩ Tj).(2)
+The first term captures shared textual semantics, while the latter two form cross-modal bridges
+between language and vision. To reflect the varying specificity of matched anchors, we weight them
+by inverse document frequency (IDF), which suppresses frequent cues while emphasizing more
+distinctive ones. For eacha∈ Aij, withNmemory episodes, we define
+df(a) =
+NX
+k=1
+I[a∈ Tk ∪ Vk],IDF(a) = log N+ 11 + df(a), w ij = Xa∈Aij IDF(a).(3)
+The resultingw ij emphasizes more distinctive shared anchors while downweighting ubiquitous
+ones. To keep the graph sparse, we retain at mostK edge edges per node by greedily selecting
+candidate edges in descendingw ij order while respecting the degree limit.
+Affinity-Guided </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory Expansion.Given a queryq, we first retrieveK ret seed memories by
+measuring semantic similarity betweenqand each compact summarys i, and collect their one-hop
+neighbors, excluding already retrieved memories, as expansion candidates. To prioritize neighbors
+based on query-relevant anchor overlap, we score the fine-grained anchors they share with the seed
+memories rather than reuse summary-level similarity. For a candidatem u, letB u denote the unique
+anchors shared with any seed memory. Its expansion score is defined as
+Sexp(mu |q) =
+X
+a∈Bu
+IDF(a) sim(q, a).(4)
+4
+HIVE-MEM
+wheresim(q, a)denotes the cosine similarity between the query and anchor embeddings. The IDF
+term captures anchor specificity, while the similarity term measures query relevance. We rank ex-
+pansion candidates byS exp and select the topK exp, yielding up toK ret +K exp retrieved memory
+episodes that combine direct </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>image, and grounded visual view (note that this formulation is not
+limited to these forms and can accommodate additional evidence types). Rather than selecting a sin-
+gle representation, we introduce a lightweight trainable selector to jointly determine which evidence
+forms should be exposed. For each memory, the selector takes the concatenated embeddings of the
+query and compact summary,h i = [E(q);E(s i)], as its lightweight input. A single forward pass
+jointly predicts evidence-specific selection probabilities
+pi =f θ(hi) = (pi,1, . . . , pi,|Ei|)∈[0,1] |Ei|,(5)
+wherep i,k denotes the selection probability of thek-th evidence form. These probabilities param-
+eterize binary decisions, collected asz i = (zi,1, . . . , zi,|Ei|), wherez i,k ∈ {0,1}indicates whether
+the corresponding evidence form is included. Applying the selector to each retrieved memory allows
+different episodes to </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>expose different evidence subsets for the same query.
+Learning Evidence Composition.Determining the optimal evidence subset is non-trivial because
+its utility is ultimately reflected by downstream answer quality, while the selection itself is discrete.
+We therefore optimize the selector with reinforcement learning (Schulman et al., 2017) using a re-
+ward that jointly considers answer quality and evidence consumption. Specifically, for the composed
+retrieval context and resulting answerˆy, we define
+R=R ans(ˆy, y)−λeC(z), C(z) = X
+i
+X
+k
+zi,k τi,k, eC(z) = Norm(C(z)).(6)
+whereR ans measures answer quality,C(z)denotes token consumption of selected evidence, eC(z)
+its normalized value, andλcontrols the balance between answer quality and inference cost. Opti-
+mizing answer quality alone favors richer evidence, whereas increasingλencourages more selective
+compositions under tighter </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and Metrics.We evaluate HIVE-MEMon three multimodal memory benchmarks:
+Mem-Gallery (Bei et al., 2026), WorldMemArena (Liu et al., 2026a), and H2HMem (Zhu et al.,
+2026b), covering long-horizon interaction histories with both textual and visual information. For
+task performance, we report token-level F1 and an LLM-as-a-judge score (LJ), where GPT-4o-mini
+is used as the evaluator. To measure inference efficiency, we additionally report total token con-
+sumption (Tok.), summing input and output tokens. Further details on evaluation protocols and
+judge prompts are provided in Appendix A.3.
+5
+HIVE-MEM
+Table 1:Main results on multimodal memory benchmarks.We report F1 and LLM-Judge (LJ)
+for task performance, together with total token consumption (Tok.). Avg. denotes the average across
+three benchmarks. Best and second-best results among multimodal methods are shown </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>7.812
+HIVE-MEM 49.44 71.55 0.491 23.66 68.18 0.991 23.87 34.17 0.492 32.32 57.96 0.658
+GPT-5-mini
+Text-centric memory
+LightMem 43.08 51.45 0.264 22.32 57.73 0.419 24.40 29.51 0.363 29.93 46.23 0.348
+SimpleMem 33.65 48.09 0.303 21.66 54.27 0.493 21.32 32.29 0.461 25.54 44.89 0.419
+BudgetMem 41.11 48.09 0.224 23.61 61.59 0.411 22.36 28.82 0.355 29.02 46.17 0.330
+Multimodal memory
+M2A 49.79 65.82 9.311 23.00 65.68 7.955 29.34 42.28 12.558 34.04 57.93 9.941
+MIRIX 39.89 55.64 4.543 22.50 77.50 12.518 26.23 37.71 4.988 29.54 56.95 7.350
+MMA 33.87 54.55 4.228 24.32 67.50 3.450 25.30 37.82 19.433 27.83 53.29 9.037
+MemVerse 45.66 63.91 8.855 24.03 78.64 10.818 29.16 39.58 12.782 32.95 60.71 10.818
+HIVE-MEM 53.31 72.45 0.367 24.80 79.32 1.021 29.71 42.29 0.856 35.94 64.69 0.748
+Note:Tok. denotes total input and output token consumption, reported in millions (M).
+Baselines.We compare </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3-VL-4B-Instruct). Interaction
+histories are segmented into episodes of 256 tokens, and Qwen3-VL-Embedding-2B is used for
+semantic retrieval. By default, HIVE-MEMretrievesK ret = 5seed memories, expandsK exp = 2
+additional memories, and sets the maximum graph degree toK edge = 4, while all baselines use a
+consistent Top-7 retrieval setting. Unless otherwise specified, we setλ= 0and further analyze the
+effect of budget constraints in Section 4.3. We split each benchmark into training, validation, and
+test sets with a6:2:2ratio. Appendix A provides additional implementation and evaluation details.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>modalities. Compact summaries, captions, and grounded visual
+views also provide consistent gains when retained. Together, these results reveal that different ev-
+idence forms contribute complementary information across diverse multimodal memory queries,
+motivating query-adaptive composition rather than relying on compact summaries alone.
+Table 2:Ablation study of HIVE-MEMaveraged equally across Mem-Gallery, WorldMemArena,
+and H2HMEM using Qwen3-VL-4B-Instruct. The best LJ score is inbold.
+Horizontal Memory Expansion Vertical Evidence Composition
+Variant LJ Variant LJ Variant LJ
+HIVE-MEM(Full) 57.96 HIVE-MEM(Full) 57.96 HIVE-MEM(Full) 57.96
+w/o Horizontal Expansion 56.51 w/o Vertical Composition 44.47 w/o Grounded Visual View 57.19
+w/o Visual Anchors 57.30 w/o Compact Summary 56.86 w/o Raw Image 51.02
+w/o IDF Weighting 56.55 w/o Image Caption 56.12 w/o Raw Text 49.68</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and Splits.We evaluate on three multimodal memory benchmarks,Mem-
+Gallery(Bei et al., 2026),WorldMemArena(Liu et al., 2026a), andH2HMem(Zhu et al., 2026b),
+which collectively cover long-horizon interaction histories involving both textual and visual infor-
+mation. Mem-Gallery evaluates memory over multimodal conversational histories, while World-
+MemArena considers memory use over extended agent interactions. For WorldMemArena, we use
+only theLifelongsubset. H2HMem further evaluates memory over long multimodal dialogue histo-
+ries. Across all benchmarks, we exclude adversarial settings and construct training, validation, and
+test sets using a6:2:2split.
+Model Transfer Evaluation.The evidence selector is trained only with Qwen3-VL-4B-Instruct as
+the base model. For experiments with GPT-5-mini, we directly transfer the selector weights trained
+under Qwen3-VL-4B-Instruct and </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>perform evaluation without additional training or adaptation. This
+setting allows us to examine whether the learned evidence-selection policy transfers across base
+models rather than relying on model-specific retraining.
+For evaluation, we report token-level F1 and LLM-Judge (LJ), together with input and output token
+consumption. GPT-4o-mini is used as the judge model for LJ evaluation across all methods.
+14
+HIVE-MEM
+Table 3: Key hyperparameters used in our experiments.
+Hyperparameter Value Description
+Embedding and Retrieval
+Embedding model Qwen3-VL-
+Embedding-2B
+Multimodal encoder for queries and memory summaries.
+Embedding dimension 2048 Dimension of embedding representations.
+Kret 5 Number of memories obtained by semantic retrieval.
+Kexp 2 Number of memories added by horizontal expansion.
+Evidence Selector
+Architecture2048→256×3Three-layer MLP with hidden dimension 256.
+Selection </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>threshold 0.5 Binary evidence-selection threshold at inference.
+Initial action
+probability
+0.5 Initial probability of selecting each evidence form.
+PPO Training
+Learning rate3×10 −4 Adam learning rate.
+Clip ratio 0.2 PPO clipping coefficient.
+Rollout / minibatch16/16Rollout and optimization minibatch sizes.
+Update epochs 4 PPO updates per rollout batch.
+Training epochs 6 Total training epochs.
+γ/ GAEλ1.0/1.0Discount factor and GAE coefficient.
+Value / entropy coef.0.5/0.01Value-loss and entropy coefficients.
+Max gradient norm 1.0 Gradient clipping threshold.
+Reward
+Quality reward F1 Answer-quality reward.
+Inference
+Temperature 0.0 Deterministic generation.
+Max output tokens 512 Maximum generation length per invocation.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mem-Gallery and H2HMem.These benchmarks share the following five-level rubric. In
+the output-format example, the reasoning placeholder is empty for Mem-Gallery and&lt;short
+explanation&gt;for H2HMem.
+Judge Prompt: Mem-Gallery and H2HMem
+You are an impartial judge evaluating the memory capabilities of an AI assistant with the
+question-answering task.
+Your task is to compare the Assistant&#x27;s Answer against the Ground Truth and assign a score of
+0, 0.25, 0.5, 0.75, or 1.
+Scoring Rubric.
+Score 0 (Incorrect / Miss):
+• The answer contradicts the Ground Truth.
+• For Yes/No questions: The answer has the wrong polarity (e.g., says &quot;Yes&quot; when
+Ground Truth is &quot;No&quot;).
+• For Open-ended questions: The answer provides factually wrong information or hallu-
+cinations.
+• The assistant fails to provide the required information.
+Score 0.25 (Poor / Tangential):
+• The answer touches on the topic but misses thecore </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>specific adjectives or secondary details) that do not
+alter the main truth.
+• The answer contains all the correct information but includes unnecessary &quot;fluff&quot; or
+slight conversational filler that reduces precision.
+Score 1 (Correct / Exact):
+• The answer is accurate, precise, and confident.
+• For Yes/No questions: The polarity matches the Ground Truth perfectly.
+• For Open-ended questions: The answer containsallthe core information and necessary
+details required by the Ground Truth without hallucinations.
+Input Data.
+Ground Truth:&lt;reference answer(s)&gt;
+Assistant Answer:&lt;predicted answer&gt;
+Output Format.
+Output strictly in the following JSON format:
+{&quot;score&quot;: &lt;0, 0.25, 0.5, 0.75, or 1&gt;,
+&quot;reasoning&quot;: &quot;&lt;reasoning placeholder&gt;&quot;}
+19
+HIVE-MEM
+WorldMemArena.The evaluator assigns a score of 1 toCorrectand 0 toHallucination
+orOmission. This evaluates answer correctness, not evidence coverage.
+Judge </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Prompt: WorldMemArena
+You are anevaluation expert for AI memory system question answering.
+Basedonlyon the providedReference Answer, strictly evaluate theaccuracyof theMemory
+System Response. Classify it as one ofCorrect,Hallucination, orOmission. Donotuse any
+external knowledge or subjective inference.
+Evaluation Criteria.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +300,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

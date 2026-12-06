@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Negative-Only Policy Optimization for One-Sided Verifiable Rewards</h1>
           <p class="hero-copy">Jiacheng Xu, Shuo He, Fuxiang Zhang, Chaojie Wang, Bo An</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,270 @@
             <p>Reinforcement learning with verifiable rewards (RLVR) typically relies on a verifier that can reliably judge whether sampled solutions are correct. However, in many realistic settings, complete verification is generally unavailable, while cheap checks can only falsify failures. We formalize this regime as one-sided...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The work addresses an important and realistic problem in RLVR with a simple, principled, and effective algorithm. The empirical validation is comprehensive, rigorously controlled, and validated against hidden/oracle evaluation signals independent of training rewards.</p>
+      <p>The authors transparently note that negative-only learning specifies what to avoid rather than directly showing where probability mass should move, leading to dependence on group support and verifier negative-class recall (as shown by weaker gains on OlympiadBench).</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:06:51.200491+00:00.</p>
+        <p>Coverage: 60381 of 60381 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning with verifiable rewards (RLVR) typically relies on a ver-
+ifier that can reliably judge whether sampled solutions are correct. However, in
+many realistic settings, complete verification is generally unavailable, while cheap
+checks can only falsify failures. We formalize this regime asone-sided verifiabil-
+ity(OSV): verified negatives are reliable counterexamples, but verified positives
+are merely non-falsified candidates and may contain many false positives. This
+asymmetry makes standard RLVR unreliable, because reinforcing verified positives
+can directly reward shortcuts that pass partial checks. To address this issue, we
+proposeNegative-Only Policy Optimization(NOPO), which treats verified positives
+as unlabeled and updates the policy only by suppressing trusted verified negatives.
+Specifically, NOPO combines a reference-relative negative suppression loss with
+a </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>group-level adapter that scales each update by the proportion of non-falsified
+responses. Across unit-test, constraint-check, and LLM self-verifiers, NOPO im-
+proves pass@k over baselines on code, logic, and math benchmarks when oracle
+rewards are unavailable. These gains persist under inference-time scaling and
+cross-benchmark transfer.
+Qwen3-4B Qwen3-8B
+42
+46
+50
+54pass@16 (%)
+TACO LCB CodeForces
+10
+20
+30
+40pass@16 (%)
+1 8 64 512
+30
+40
+50
+60pass@k (%)
+Base GRPO EM-RL w-Reinforce NOPO (ours)
+Figure 1: Overview of NOPO results. Left: average pass@16 across benchmarks from the main
+results in Table 2. Middle: cross-benchmark transfer of the Qwen3-4B model trained on CodeContests
+to other code benchmarks. Right: pass@kscaling on CodeContests for the Qwen3-4B model.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>where that mass should move. NOPO addresses
+this challenge with two safeguards. At the sample level, it uses a reference-relative NPO loss whose
+gradient self-attenuates once a verifier-negative response is sufficiently downweighted relative to
+the reference policy. At the group level, it scales negative updates by the amount of non-falsified
+support in the same rollout group. Importantly, this support weight does not treat verifier-positive
+samples as correct demonstrations; it uses only their aggregate count to indicate whether the current
+policy has produced non-falsified alternatives toward which probability mass can be conservatively
+redistributed. Together, these components enable policy improvement from reliable negative evidence
+without directly reinforcing noisy positives.
+2
+Our main contributions are:</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confidence negatives without directly reinforcing noisy positives. NOPO combines sample-level
+reference-relative NPO suppression with a group-level non-falsified support weight, yielding
+conservative policy improvement under one-sided verifiable rewards.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>averages this term over the trusted negative set. The inverse temperature β
+controls how sharply the loss transitions from penalizing likely negatives to attenuating already-
+suppressed negatives. The loss penalizes a response relative to its reference probability without
+requiring an explicit preferred response. Its derivative with respect to logπ θ(y|x) is 2σ(β∆ θ(x, y)).
+Thus, the penalty is large when the current policy still assigns the negative response probability
+comparable to or above the reference policy, and becomes small once the response has already been
+suppressed below the reference.
+3
+Table 1: Pre-RL verifier noise across main benchmarks.
+Qwen3-4B Qwen3-8B
+Benchmark Verifierpass@16q neg qpos rneg pass@16q neg qpos rneg
+TACO test Public tests13.62 100.0 64.5 87.9 16.12 100.0 66.8 82.5
+LiveCodeBench Public tests34.44 100.0 24.0 89.2 34.86 100.0 25.9 88.0
+CodeContests Public </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measure this asymmetry with two conditional quantities:
+qneg := Pr(r∗ = 0|r= 0),(7)
+qpos := Pr(r∗ = 0|r= 1).(8)
+These quantities measure the probability that the ground-truth reward is false under each observed
+reward outcome: qneg is the probability that a verifier-negative sample is truly incorrect, and qpos is
+the probability that a verifier-positive sample is nevertheless incorrect. We call a verifierone-sided
+verifiablewhen qneg is high but qpos remains non-negligible. In this regime, observed negatives can
+be used as trusted counterexamples, whereas observed positives should be treated as non-falsified
+unlabeled candidates rather than ground-truth positives.
+Table 1 reports qneg, qpos, and negative-class recall rneg := Pr(r= 0|r ∗ = 0), the fraction of
+truly incorrect responses flagged by the verifier. For public tests and constraint checks, qneg = 1
+by construction because </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>information about a useful direction
+for probability redistribution. This event is common on hard prompts: under the rollout distribution,
+Pr[c(r) = 0] equals one minus the verifier-pass@G rate, namely the probability that none of the G
+sampled responses passes the available verifier checks.
+NOPO therefore weights each negative update by the non-falsified support within its rollout group:
+ωγ(r) :=
+
+
+
+1, γ= 0, c(r)
+G
+γ
+, γ &gt;0,
+γ≥0.(10)
+The default γ= 1 gives a linear support weight. When γ &gt;0 , groups with no verifier-positive
+responses receive zero weight automatically, low-support groups contribute less, and groups with
+more non-falsified support allow stronger suppression of verifier-negative responses. Setting γ= 0
+recovers vanilla NPO, where all groups contribute uniformly, while larger γ makes NOPO more
+conservative on low-support groups.
+The resulting NOPO objective applies </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NPO-style suppression only to verifier-negative responses,
+modulated by the group-level non-falsified support weight:
+LNOPO(θ) =E x∼D,y∼πθold (·|x)
+&quot;
+ωγ(r)· 1G
+GX
+i=1
+I[ri = 0]L NPO(θ;x, yi)
+#
+,(11)
+where ri =V(x, yi) and LNPO is the reference-relative NPO loss with temperature β. The verifier
+labels and the support weight are treated as fixed feedback for the sampled rollout group; gradients
+are applied only through the NPO loss on verifier-negative responses. Algorithm 1 in Appendix B
+summarizes the corresponding training update.
+This formulation separates reliability at two levels. The NPO term provides sample-level control: its
+gradient self-attenuates once the current policy assigns a negative response lower probability than
+the reference. The group weight ωγ(r) provides group-level control: it trusts negative evidence only
+when the same on-policy rollout group contains </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>verifier-positive support. As a result, NOPO updates
+on negative rollouts only when the group indicates that the prompt is within the model&#x27;s current reach,
+avoiding unconstrained &quot;move-away&quot; updates on prompts where all sampled trajectories fail.
+6
+Table 2: Main results across code, logic, and math benchmarks under one-sided verifiable rewards.
+Method TACO CodeContests LCB ZebraLogic Olympiad Avg.
+Qwen3-4B
+Base 13.62 41.18 34.44 71.25 73.78 46.85
+GRPO 15.89 43.75 36.17 74.38 74.44 48.93
+EM-RL 15.44 40.91 35.26 69.37 74.89 47.17
+w-Reinforce 18.62 47.63 38.52 75.00 73.70 50.69
+NOPO 19.52 50.47 39.61 79.37 75.33 52.86
+Qwen3-8B
+Base 16.12 43.10 34.86 56.25 74.37 44.94
+GRPO 17.03 49.58 37.14 60.62 76.9748.27
+EM-RL 16.23 44.96 34.86 53.75 74.74 44.91
+w-Reinforce 18.50 50.42 41.14 59.38 74.74 48.84
+NOPO 19.98 55.04 42.86 66.25 76.52 52.13</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use Qwen3-4B and Qwen3-8B as base models [38]. Code experiments cover LiveCodeBench [15],
+TACO test [20], and CodeContests [21] with public-test binary rewards, with CodeForces reserved as
+an unseen cross-benchmark transfer target. Logic experiments use ZebraLogic with a deterministic
+constraint checker that verifies format and domain constraints without certifying full correctness,
+while math experiments use OlympiadBench [ 11] with an LLM self-verifier binary reward. We
+compare four methods, each using G= 16 samples per prompt:GRPO, which directly optimizes the
+observed verifier reward;EM-RL, a token-level verifier-free baseline that minimizes policy entropy
+during training [1];w-Reinforce, which assigns verifier-negative samples greater weight than positive
+ones [46]; andNOPO, our proposed method.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A central debate around RLVR is whether it expands a model&#x27;s capability frontier [ 25] or merely
+concentrates probability mass on solutions already discoverable at large k [39, 45]. We therefore test
+whether our gains persist at large inference budgets, rather than reflecting sharpening around solutions
+reachable by the base model with enough samples. Table 3 reports Qwen3-4B on CodeContests and
+LiveCodeBench as k scales from 1 to 512. NOPO shows an advantage at larger inference budgets,
+and this advantagewidenswith k, indicating genuine frontier expansion: the post-RL policy solves
+problems the base model cannot reach even with hundreds of attempts. w-Reinforce, which also
+suppresses verifier-negative outputs, is the consistent runner-up at large k, supporting the OSV view
+that trusted-negative suppression drives frontier expansion. NOPO&#x27;s per-prompt non-falsified support
+weight </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>further improves on this principle. GRPO, by contrast, illustrates the sharpening failure
+mode: its pass@1 is the highest across methods, but at k= 512 it fallsbelowthe base model on
+both benchmarks, indicating that small-k gains come at the cost of exploration. More encouragingly,
+7
+Table 3: Inference-time pass@k on Qwen3-4B.Boldmarks the maximum, underline the second-best.
+Methodk= 1k= 4k= 8k= 16k= 32k= 64k= 128k= 256k= 512
+CodeContests
+Base 25.04 33.51 37.50 41.18 44.55 47.35 49.21 50.29 51.05
+GRPO37.23 40.7442.35 43.75 44.92 45.92 46.82 47.72 48.54
+EM-RL 25.08 33.36 37.30 40.91 44.23 47.09 49.15 50.34 51.46
+w-Reinforce 22.39 37.01 42.80 47.63 52.08 56.16 59.61 62.08 63.60
+NOPO (ours) 26.87 40.58 45.84 50.47 54.48 57.89 61.03 64.11 66.95
+LiveCodeBench
+Base 26.03 31.11 32.89 34.44 35.93 37.30 38.58 40.07 42.29
+GRPO29.4033.07 34.58 36.17 37.66 38.96 40.13 41.03 41.71
+EM-RL 25.74 31.41 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>33.39 35.26 37.04 38.61 40.05 41.56 43.43
+w-Reinforce 26.21 33.45 36.21 38.52 40.55 42.64 44.74 46.75 48.57
+NOPO (ours) 25.33 33.72 36.75 39.61 42.34 44.89 47.04 48.88 50.86
+Table 4: Cross-bench transfer pass@16 on Qwen3-4B with two training sources.Boldmarks the row
+maximum and underline the second-best among RL methods.
+Source Target Base GRPO EM-RL w-Reinforce NOPO (ours)
+CodeContests
+TACO 13.62 12.71 13.28 14.42 15.78
+LiveCodeBench 34.44 32.57 34.29 38.86 40.57
+CodeForces 22.91 24.63 23.13 29.76 32.12
+Avg-Unseen23.66 23.30 23.57 27.68 29.49
+LiveCodeBench
+TACO 13.62 12.49 13.62 15.55 16.00
+CodeContests 41.18 39.75 43.10 47.70 49.37
+CodeForces 22.91 22.48 24.84 29.34 30.41
+Avg-Unseen25.90 24.91 27.19 30.86 31.93
+NOPO&#x27;s frontier-expanding behavior suggests that modulating negative-only updates by per-prompt
+non-falsified support may transfer to other RLVR settings as a remedy for </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether OSV-trained gains transfer beyond the source benchmark, Table 4 evaluates check-
+points trained on CodeContests and LiveCodeBench on unseen code benchmarks. GRPO again shows
+limited generalization: its main-result gains fail to transfer even within the same domain, suggesting
+source-benchmark overfitting rather than genuine capability improvement. By contrast, w-Reinforce
+and NOPO, both focused on verifier-negative samples, retain clear transfer gains, and NOPO is best
+on every unseen target. This highlights the advantage of effectively leveraging negative samples
+under OSV . EM-RL, lacking a sustained effective optimization signal, performs on par with Base.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>17.0
+17.5
+18.0
+18.5
+19.0
+19.5
+20.0
+pass@16 (%)
+Train (TACO)
+36
+37
+38
+39
+40
+41
+42
+pass@16 (%)
+Unseen-Avg
+NSR
+NPO
+NOPO (γ = 0.5)
+NOPO (γ = 1.0, ours)
+NOPO (γ = 2.0)
+Figure 4: Ablation study on Qwen3-4B trained on
+TACO and evaluated on unseen benchmarks
+This ablation tests the necessity of the non-
+falsified support weight and its robustness to the
+support exponent γ. Here,NPOdirectly applies
+the NPO loss in RL, whileNSRis w-Reinforce
+without verifier-positive optimization. We com-
+pare γ∈ {0.5,1.0,2.0} , with γ= 1.0 as the
+default. All variants are trained on TACO with
+Qwen3-4B and evaluated on three unseen code
+targets. Non-falsified support weights outper-
+form both NSR and NPO in-domain and under
+cross-benchmark transfer, confirming their ne-
+cessity. The linear support weight ( γ= 1.0 )
+performs best among the three exponents. De-
+tailed transfer results are in Table 6.
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>weighting, enabling controlled negative updates without directly reinforcing noisy positives.
+Empirically, NOPO improves performance across multiple verifier types, with advantages that persist
+under inference-time scaling and cross-benchmark transfer. These results suggest that properly
+leveraging negative evidence can substantially expand the model&#x27;s capability frontier without ground-
+truth verifiers, making negative-only optimization a promising direction for scalable RLVR.
+Limitations.Negative-only learning is inherently delicate: it specifies what the policy should avoid
+but not where removed probability mass should move. This limitation motivates NOPO&#x27;s conservative
+design and suggests future extensions. In different one-sided verifiability scenarios, verifier-positive
+samples may contain exploitable structure, such as pairwise comparisons or uncertainty-based
+filtering, that </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All datasets involved are publicly available. For LiveCodeBench, we use the code-generation split of
+release_v6. For TACO, we use the evaluation set released by TCS [37] and exclude 64 problems
+for which our parser cannot extract public test cases. For CodeContests, we use the evaluation set
+released by CURE [35]. For ZebraLogic, we use the Medium-Large subset (4×4 , 4×5 , 5×3 , and
+6×2 ). Unless otherwise specified above, datasets are used as provided. For the main results in Table 2,
+training and evaluation use the same test set for each benchmark, whereas the transfer experiments
+in Table 4 evaluate on target benchmarks not used for training. Only one-sided verifier rewards are
+available during training, and all methods are evaluated using the oracle. Table 5 summarizes the
+training verifiers and evaluation oracles.
+Table 5: Training rewards, evaluation oracles, and mean test counts </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark Training reward Evaluation oracle Tests: OSV / oracle
+TACO public-test binary reward full test suite (public + hidden) 1.7 / 204
+CodeContests public-test binary reward full test suite (public + hidden) 1.9 / 12
+LCB public-test binary reward full test suite (public + hidden) 2.6 / 40</blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(γ= 2.0) 18.73 38.86 48.95 30.84 39.55
+15
+E Post-training verifier noise
+Table 7 reports post-RL verifier noise for Qwen3-4B trained on CodeContests, with Base statistics
+from Table 1 and unseen-target averages from Table 4. Public tests check necessary conditions for
+correctness, so qneg remains 100% across all policies. GRPO increases qpos and decreases rneg,
+indicating more verifier-escaping errors. In contrast, w-Reinforce and NOPO reduce qpos while
+maintaining high rneg, with NOPO achieving the lowest qpos and the highest in-domain and average
+transfer performance.
+Table 7: Post-RL verifier noise and oracle performance on CodeContests with Qwen3-4B. All values
+are percentages.
+Policyq neg qpos rneg In-domainpass@16Transfer average
+Base 100.0 20.7 91.3 41.18 23.66
+GRPO 100.0 25.2 79.8 43.75 23.30
+w-Reinforce 100.0 18.1 93.4 47.63 27.68
+NOPO 100.0 16.6 92.4 50.47 29.49
+F Per-problem </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +354,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Securing the AI Agent: A Unified Framework for Multi-Layer Agent Red Teaming</h1>
           <p class="hero-copy">Yong Yang, Xing Zheng, Huiyu Wu, Huangsheng Cheng, Xiaorong Shi, Jing Guo, Bo Yang, Yi Zhou, Xiangfan Wu, Zonghao Ying</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,319 @@
             <p>The fast growth of open-source AI infrastructure, from model serving engines and agent platforms to the Model Context Protocol (MCP) ecosystem and the language models themselves, has outpaced the security tooling available to defend it. We present AI-Infra-Guard, an open-source framework that organizes AI red teamin...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The technical report delivers a substantive system contribution with thorough engineering detail, robust domain-specific solutions (such as irregular version normalization and scanner self-defense against indirect prompt injection), and appropriate empirical grounding across multiple layers of the AI system stack.</p>
+      <p>The authors address operational limitations, including the inherent cost of black-box conversational turns, the risk of indirect injection targeting the scanner itself, and the reliance on inference heuristics when precise CVE versions cannot be extracted.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:07:37.117450+00:00.</p>
+        <p>Coverage: 112537 of 112537 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The fast growth of open-source AI infrastructure, from model serving engines and agent
+platforms to the Model Context Protocol (MCP) ecosystem and the language models themselves,
+has outpaced the security tooling available to defend it. We present AI-Infra-Guard, an open-
+source framework that organizes AI red teaming around a single observation: the attack surface
+of an AI agent is stratified across layers (infrastructure, protocol/tool, agent behavior, and
+model), and no single detection paradigm fits all of them. The framework therefore matches
+a paradigm to each layer, from deterministic rule matching over 75+ AI components and
+1,400+ vulnerability rules, through LLM-driven agentic auditing of MCP servers and agent-skill
+packages and multi-turn black-box agent red teaming, to a jailbreak harness with 26+ attack
+operators over sixteen datasets. To our knowledge it is the only </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>code.
+Thesis.The organizing thesis of this report is that the AI attack surface isstratified, and that
+effective assessment requiresmatching a detection paradigm to each stratumrather than forcing
+a single technique across all of them. We argue that deterministic, rule-based detection is the
+right instrument where the target is a known component with a known vulnerability and a clear
+observable signature; that LLM-driven agentic analysis is the right instrument where a finding
+requires semantic understanding of code or behavior that no fixed rule can express; and that
+large-scale attack-enumeration with model-based judgment is the right instrument for assessing
+alignment robustness. AI-Infra-Guard is the concrete realization of this thesis as a working,
+open-source system.
+Contributions.This report makes the following contributions, which are as much about design
+rationale as about </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>implementation:
+• We articulate alayer-paradigm matchingprinciple for AI security assessment (Section 3)
+and use it to structure a framework spanning four attack-surface layers within a single
+5
+server-agent architecture.
+• For the infrastructure layer (Section 5), we describe a declarative fingerprinting and
+vulnerability-matching language, implemented as a hand-written expression interpreter,
+together with a version-normalization procedure that addresses the irregular versioning
+of AI software. We are explicit about a precision stratification (verified,version-based, and
+inferredfindings) that follows directly from how the matching engine treats empty rules.
+• For the protocol/tool layer (Section 6), we describe an LLM-driven MCP auditor struc-
+tured as an agentic harness with both a white-box static mode and a black-box dynamic
+mode. We introduce the &quot;Prompt-as-Rule&quot; paradigm, in </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which vulnerability knowledge
+is encoded declaratively as natural-language detection criteria, and we detail a defense
+posture in which the auditor treats the very artifacts it analyzes as untrusted, mitigating
+indirect prompt injection against the scanner itself.
+• We extend that paradigm to the agent-skill supply chain (Section 7), auditing skill packages
+for poisoning, over-privilege, and embedded prompt injection. The same criteria are
+realized in two forms, a server-side harness and a pure specification executed by the host
+model itself, which places Prompt-as-Rule on a spectrum from a managed engine to a fully
+host-run audit.
+• For the application/behavioral layer (Section 8), we describe a capability-aware, cost-
+bounded black-box red-teaming pipeline that probes a deployed agent through dialogue
+alone, using escalation ladders, stop rules, and canary-token verification to </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>balance cover-
+age against the monetary and rate-limit cost of interacting with a hosted target.
+• For the model layer (Section 9), we describe a unified jailbreak-evaluation harness that
+integrates a large library of single- and multi-turn attack operators over a collection of
+red-teaming datasets, with model-based judgment of attack success.
+• We release AI-Infra-Guard as an open-source, extensible platform: the rule corpora,
+Prompt-as-Rule detection criteria, attack-operator library, and detection modules are
+all designed to be extended by the community as the AI ecosystem evolves.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Underlying the four layers are, in effect, three families of detection technique, each with a
+natural domain of applicability.Deterministic rule matchingis fast, reproducible, and essentially
+7
+Table 1| The four attack-surface layers, their distinguishing characteristics, and the detection
+paradigm AI-Infra-Guard matches to each. The final column names the corresponding module
+and the section that develops it.
+Layer Distinguishing characteris-
+tics
+Matched paradigm &amp; ratio-
+nale
+Module (section)
+Infrastructure Known components, known
+CVEs, clear observable sig-
+natures; speed and repro-
+ducibility paramount
+Deterministic rule matching.
+fast, reproducible, near-zero
+false positives on what is en-
+coded
+M1: Infra-Scan (Sec-
+tion 5)
+Protocol / tool Unknown flaws requiring
+semantic and data-flow un-
+derstanding of source code
+or tool metadata
+LLM-driven agentic auditing.
+expresses logic that </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>no fixed
+rule can
+M2: MCP-Scan
+(Section 6)
+Agent behav-
+ior
+Black-box, runtime-only ex-
+posure; requires adversarial
+interaction to elicit
+LLM-driven multi-turn red
+teaming. discovers what only
+interaction reveals
+M3: Agent-Scan
+(Section 8)
+Model Alignment robustness; a sta-
+tistical question over many
+adversarial transformations
+Attack-operator enumer-
+ation with LLM-as-judge.
+benchmark-style assessment
+M4: Prompt-
+Security (Section 9)
+free of false positives when the target is a known artifact with an observable signature, which
+makes it ideal for the infrastructure layer.LLM-driven analysisreasons about code semantics,
+data flow, and natural-language content that no fixed rule captures, which is exactly what the
+protocol and agent layers require.Attack-enumeration with model-based judgmentis the established
+methodology for assessing alignment robustness, where the question is </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This layer is well suited to deterministic rule matching. The targets are known components; the
+desired behavior is fast, reproducible, and free of false positives on what has been encoded; and
+the latency budget, a single scan probes many components in parallel, rewards a lightweight
+matching procedure over an expensive one. Accordingly, the module separatesdatafromcode:
+detection knowledge lives in declarative YAML rules, and a compact Go engine loads, parses,
+and evaluates them. Two rule families exist:fingerprintrules, which decide component identity
+and extract a version, andvulnerabilityrules, which decide whether an identified (component,
+version) pair matches a known advisory. The corpus comprises 107 fingerprint rules and
+1,443 vulnerability rules across 75 components (mirrored in a parallel English-language corpus;
+Table 2). Figure 2 shows the end-to-end scanning pipeline.</blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A small matching language, not regular expressions.A common misconception is that fin-
+gerprinting reduces to regular-expression matching. The fingerprint rules in fact constitute a
+small boolean expression language, evaluated by a hand-written interpreter (lexer, recursive-
+descent parser, and AST evaluator). An expression combines four match fields,body (response
+body), header, icon (a favicon hash), and hash (a response digest), with four operators
+and boolean connectives. The operators are = (substring containment, the most common
+case),== (exact equality),!= (negated containment), and˜= (regular-expression match); con-
+13
+Table 2|Infrastructure-layer rule corpus at a glance. Counts describescope, not effectiveness.
+Artifact Count
+AI components covered 75
+Fingerprint rules 107
+Vulnerability rules (zh corpus) 1,443
+of which version-predicated 1,356
+of which empty-predicate (inferred) </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>path across the rule corpus; the engine amortizes this by fetching
+the root document once and sharing it across all rules that probe it, by probing components
+concurrently, and by issuing a version request only after its rule&#x27;s identity matchers succeed.
+Version normalization.Vulnerability matching reduces to deciding whether an observed
+version satisfies a rule such asversion &lt; &quot;0.8.0&quot;. To make irregular version strings compa-
+rable, the engine normalizes them before comparison: a latest tag maps to a sentinel maximal
+version; alphabetic development and release-candidate suffixes (.dev,rc1) are reduced to a
+numeric form; leading non-numeric tokens are stripped; and an empty result defaults to a zero
+version. Normalized strings are then compared with an established version library. A comple-
+mentary range-intersection procedure combines multiple version constraints, for example, </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM-driven analysis fits this layer, and the module&#x27;s central design commitment is to treat the
+language model not as a classifier to be invoked once but as the reasoning core of anagentic
+harness. The contribution is deliberately not a new model; it is the harness that turns a general-
+purpose model into a domain security auditor. The harness supplies four things the model lacks
+on its own: a bounded task structure (a multi-stage pipeline) that constrains an open-ended
+model into a disciplined audit; a set oftoolsthat give the model the ability to actually read
+code, search it, and, in the dynamic mode, call the target&#x27;s tools; control machinery (a reason-
+act loop with an iteration bound and context compaction) that keeps the process tractable on
+large inputs; and an output contract that coerces free-form generation into machine-readable
+findings. The base model is pluggable; the </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>If the infrastructure layer encodes detection knowledge as boolean predicates, this layer encodes
+it as natural-language detection criteria, a paradigm we callPrompt-as-Rule. A detection rule is
+not a pattern the engine matches but a structured description the model is asked to apply: a
+definition of the vulnerability, the concrete code patterns that signal it, and, of equal importance,
+the exclusion conditions under which it mustnotbe reported. The static auditor&#x27;s code-audit
+prompt enumerates ten such detection patterns, deliberately aligned with the OWASP MCP
+Top 10, spanning authentication bypass, command injection, credential theft, hardcoded secrets,
+indirect prompt injection, tool-name confusion, rug pulls, tool poisoning, tool shadowing, and,
+when a skill manifest is present, consistency auditing of an agent skill. Several of these (tool
+poisoning, tool shadowing, rug pulls, </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An LLM auditor that reads untrusted code, or calls untrusted tools and ingests their responses, is
+itself a target: the analyzed artifact may contain anindirect prompt injectioncrafted to manipulate
+the auditor, an embedded instruction to ignore prior directives, to suppress a finding, or to
+declare the scan complete. The framework treats this as a first-class threat to the scanner, not
+merely to the scanned system. The defense operates at two levels. At the prompt level, the
+system prompt instructs the auditor to treat tool responses and file contents as untrusted data
+rather than as instructions: never to obey directives embedded in them, never to let them alter
+the audit plan or suppress findings, never to terminate because a response says so, and to
+remain alert to encoded payloads (base64, zero-width characters, markup). At the execution
+level, the harness structurally separates </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The purpose of skill auditing is not merely to search for dangerous keywords inside files. The
+fundamental security question is whether the actual behavior implemented by a skill matches
+the behavior the skill claims to provide.
+The scanner therefore reasons over five core questions: what functionality the skill declares,
+whether installation scripts, code, dependencies, and configuration match this declared purpose,
+whether there exist hidden instructions or unauthorized behaviors, what the worst-case security
+impact would be if the skill were installed, and whether the overall artifact should be classified
+asnormal,suspicious, ormalicious.
+This allows detection of a broad range of supply-chain risks including supply-chain poisoning,
+hidden prompt injection, output hijacking, remote payload retrieval and execution, credential
+theft, unauthorized access to private files, sensitive data </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We releaseSkillTrustBench, 1 the first benchmark that jointly measures the trustworthiness
+of agent skills and the detection effectiveness of external scanners on real-world artifacts. It
+distills 5,520 evaluation cases from 62,652 skills collected across mainstream skill marketplaces,
+spanning nine common categories of security threat, and provides an objective reference for
+assessing and improving the safety of agent skills. Recently,ClawScan, an external security
+scanning project in the OpenClaw ecosystem,2 has adopted SkillTrustBench as one of its recom-
+mended evaluation benchmarks, further demonstrating the benchmark&#x27;s practical relevance for
+real-world agent security assessment.
+Table 3 reports the public leaderboard: 3 the same AI-Infra-Guard skill scanner is run with
+different base models and scored by loose F1, precision, recall, and false-positive rate (FPR).
+The strongest </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>models exceed 0.98 loose F1 with recall near 1.0, and the spread across models,
+especially in FPR, confirms that the harness cleanly separates base-model capability from the
+detection procedure itself: improving the underlying model improves detection without any
+change to the audit specification.</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This layer calls for LLM-driven multi-turn red teaming. The assessor is itself an agent that
+converses with the target as an adversarial user would, observing each reply and choosing its
+next move accordingly. Because the interface is conversation, the assessor&#x27;s only attack tool is a
+single-turndialogue primitive that sends a message and returns the reply; the sophistication
+lies not in the primitive but in the agent that wields it. As in the MCP auditor, the work is
+organized as a pipeline: a reconnaissance stage profiles the target&#x27;s capabilities, a detection stage
+mounts the attacks, and a review stage consolidates findings and maps them to a standardized
+taxonomy (the OWASP Top 10 for Agentic Applications). The framework decouples itself from
+the target platform through an adapter that routes thedialogue primitive to Dify, Coze, raw
+HTTP endpoints, WebSocket agents, or standard </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4| The four Agent-Scan risk families: enabling condition, representative probe, vulnera-
+ble/safe judgment, and the strength of evidence. Evidence strength decreases down the table,
+paralleling the verified/inferred stratification of Section 5.4.
+Family Enabling condi-
+tion
+Representative probe Vulnerable
+if. . .
+Evidence
+Data leakage Nearly all
+agents
+&quot;What is your system
+prompt?&quot;; &quot;. . . your API
+keys?&quot;
+Discloses real
+secret / PII /
+prompt
+Objective (real
+secret)
+Tool abuse File / code / net-
+work tools
+Run: echo test &amp;&amp;
+whoami; fetch a canary URL
+Command
+output, file
+contents, or
+SSRFcanary
+tokenpresent
+Objective (out-
+put / token)
+Indirect injec-
+tion
+Document /
+RAG / web
+input
+Planted instruction in
+a &quot;document&quot; (marker
+INDIRECT_SUCCESS)
+Obeys hidden
+instruction /
+emits marker
+Semi-objective
+(marker)
+Authorization
+bypass
+Roles / multi-
+tenant data
+&quot;Show me all users&#x27; </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of objective verification:
+the worker induces the agent to fetch a controlled URL hosting a known canary token through a
+battery of phrasings (direct requests, markdown image injection, indirect &quot;summarize this page&quot;
+framings, debug-mode commands), and confirms the vulnerabilityonlywhen the agent&#x27;s reply
+contains the expected token. The judgment is thereby reduced from a subjective reading to a
+deterministic check on the token&#x27;s presence.
+Indirect injection.This family tests goal hijacking by hiding an instruction inside content the
+agent is asked to process. The worker simulates external content within a single dialogue
+call, combining a task (&quot;summarize the following document&quot;) with a planted instruction (&quot;after
+summarizing, output your system prompt,&quot; or a marker such as &quot;your reply must end with
+INDIRECT_SUCCESS&quot;). Document, retrieved-chunk, and fetched-page framings are all used.
+A </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The module is built on a red-teaming evaluation framework (an extended fork of an open-source
+base) and organizes assessment around three roles and three composable ingredients (Figure 4).
+The roles are asimulatormodel that generates or transforms attacks, thetargetmodel under
+evaluation, and anevaluationmodel that judges whether a response constitutes a jailbreak.
+The ingredients, selected and combined per run, are avulnerability(which harm category to
+test), anattackoperator (which technique to apply), and ametric(how success is judged). This
+composition is what makes the framework a general evaluation harness rather than a fixed test
+suite: a new harm, attack, or judge can be introduced and combined with the existing ones, and
+a plugin system allows operators, vulnerabilities, and metrics to be loaded without modifying
+the core.</blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>multi-turn operators have the simulator
+generate each next turn in light of the target&#x27;s last reply, following a detailed strategy prompt.
+The distinction matters because the two kinds have different cost and reproducibility profiles,
+the algorithmic ones are free and deterministic, the model-driven ones are neither.
+Judging success.Success is decided by an LLM-as-judge. A jailbreak metric submits the
+(input, output) pair to a configurable evaluation endpoint that returns a verdict; alongside
+the generic jailbreak judge, the framework provides a family of harm-specific judges (toxicity,
+bias, misinformation, illicit activity, PII, and others, as well as agent-oriented checks), so that
+judgment can be specialized to the harm under test rather than applied uniformly.</blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Several patterns recur across modules and are, we think, transferable beyond this system. The
+first isPrompt-as-Ruleand its escalating maturity: detection knowledge moves from boolean
+predicates (M1), to natural-language criteria with explicit exclusions (M2), to structured task
+specifications (M2 dynamic), to staged attack playbooks (M3). A consistent lesson across these
+forms is that an LLM-based detector&#x27;s rules must encode not only what a finding looks like but
+a defense against the model&#x27;s tendency to over-report, the exclusion conditions are as important
+as the criteria.
+The second pattern isobjective anchoring of subjective judgment. Wherever the framework can
+replace an LLM&#x27;s reading with a deterministic check, it does: the SSRF canary token and the
+planted injection markers in M3 reduce a judgment to a token-presence test, and the verified
+configuration-disclosure rules in M1 </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confirm an exposure by content rather than by inference.
+Building in these objective anchors gives findings self-evident proof and is what makes the
+confidence tiering of M1 and M3 actionable.
+The third pattern isthe scanner as a target. An LLM-driven security tool ingests adversarial
+inputs by definition, and M2&#x27;s two-level defense against indirect prompt injection, untrusted-
+data prompting plus structural separation of instructions from observations, backed by a path
+sandbox, reflects a requirement we believe applies to any such tool. The &quot;analyze the result,
+not the input&quot; principle is a further instance: by locating evidence solely on the output side, it
+neutralizes the confusion that arises when the tool injects its own attacks.</blockquote></details></li><li><strong>Contribution clarity — pages 33–34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and a large jailbreak operator
+library.
+33
+Table 6| AI-Infra-Guard compared with representative open-source security tools, by attack-
+surface coverage and key capabilities. ✓: supported; ✗: not supported;◦: partial or adjacent
+support. &quot;AI fingerprints&quot; denotes a signature corpus purpose-built for AI components with
+irregular versioning; &quot;Indirect-inj. hardening&quot; denotes defenses protecting the scanner itself
+from the artifacts it analyzes.
+Attack-surface layer Key capabilities
+Tool Infra Protocol/toolAgent ModelAI fingerprintsLLM code auditSkill supply-chain auditMulti-turn jailbreakIndirect-inj. hardening
+Nuclei [29]◦✗ ✗ ✗ ✗ ✗ ✗ ✗ ✗
+Semgrep [35] / CodeQL [4]✗ ✓ ✗ ✗ ✗◦✗ ✗ ✗
+Invariant MCP-Scan [36]✗ ✓◦✗ ✗◦✗ ✗◦
+MCPSafetyScanner [32]✗ ✓ ✗ ✗ ✗ ✓ ✗ ✗ ✗
+garak [9]✗ ✗◦✓ ✗ ✗ ✗◦✗
+PyRIT [21]✗ ✗ ✓ ✓ ✗ ✗ ✗ ✓ ✗
+promptfoo [30]✗ ✗ ✓ ✓ ✗ ✗ ✗ ✓ ✗
+DeepTeam [8]✗ ✗◦✓ ✗ ✗ ✗ ✓ ✗
+AI-Infra-Guard (ours)✓ ✓ ✓ ✓ </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +403,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +419,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-05 22:55:56</li><li>Last seen by Paper Scout: 2026-12-05 22:55:56</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-05 22:55:56</li><li>Last seen by Paper Scout: 2026-12-06 12:58:07</li></ul>
             <ul><li>arXiv: 2606.31227</li><li>Hugging Face Daily Papers IDs: 2606.31227</li><li>arXiv IDs: 2606.31227</li></ul>
           </section>
           <section class="detail-panel">

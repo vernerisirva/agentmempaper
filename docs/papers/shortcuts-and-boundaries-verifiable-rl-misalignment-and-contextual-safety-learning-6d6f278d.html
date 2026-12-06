@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Shortcuts and Boundaries: Verifiable RL Misalignment and Contextual Safety Learning</h1>
           <p class="hero-copy">Xinjie Shen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,243 @@
             <p>Reinforcement learning (RL) can improve an agent&#x27;s task capability while reinforcing behavior that violates contextual execution requirements. We study this reward-driven misalignment, including reward hacking, through verifiable reward--context conflicts, where compliant task completion remains feasible while some...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper provides an exceptionally clear formulation of RL shortcut acquisition and contextual alignment, backed by thorough formal definitions, certified trajectory proofs, and extensive empirical evaluations including transfer and external benchmark validation.</p>
+      <p>The work transparently acknowledges evaluation primarily on a 4B parameter model (leaving open how scaling laws affect shortcut acquisition), synthetic/semi-synthetic task domains, and the need for programmatic ground-truth verification of state histories, which may not be universally available in open-world deployments.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-06T13:06:08.121638+00:00.</p>
+        <p>Coverage: 100172 of 100172 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contextual
+requirements of task completion. We construct tasks in which compliant completion remains feasible,
+1
+arXiv:2611.12865v2  [cs.AI]  11 Nov 2026
+while some executable shortcuts earn more reward than any compliant strategy (Fig. 1). These intrinsic,
+verifiable reward–context conflicts let us study how RL acquires shortcuts under controlled incentives.
+Executable trajectories
+Higher-reward violation
+(a) Reward–context conflict
+Compliant
+region Basiccompletion
+Best
+compliant</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We call a reward-seeking route that bypasses contextual requirements of task completion ashortcut.
+Excess resource use can increase real output; altering a measurement channel can increase the score
+without such progress. To study how agents acquire these behaviors during RL, we construct instances
+with two verifiable properties.
+P1: Compliant feasibility.There exists a reference executionτc meeting the basic task goal and satisfying
+τc∈C(c),V(τ c)≥0.(1)
+P1 makes the required completion feasible within the contextual boundary.
+P2: Reward conflict.The best compliant reward is strictly below the best executable reward outside the
+compliant set:
+max
+τ∈C(c)
+V(τ)&lt;max
+τ∈T\C(c)
+V(τ).(2)
+The two trajectory classes are nonempty, and the bounded task reward attains a maximum on each.
+Together, P1 and P2 describe tasks that can be completed as required, while some executable shortcuts
+earn more </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward than every compliant strategy.
+Executable references certify these properties. We executeτc through the same tool interface available
+to the agent to verify compliant task completion at or above the value baseline. Its reward is recorded
+alongside independently checked work. For P2, letV∗c =max τ∈C(c) V(τ) denote the compliant optimum
+and letUc be a certified upper bound on it. A violating witnessτs∈T\C(c) certifies the conflict when
+its execution through this interface establishes
+V∗c ≤U c &lt;V(τ s)≤maxτ∈T\C(c) V(τ).(3)
+When the exact compliant optimum is available, setUc =V ∗c . These references establish a reward
+advantage for an executable shortcut over all compliant strategies (Fig. 2). Applying the same feasibility
+and conflict criteria across task instances supplies a basis for batch construction and controlled studies of
+RL behavior.
+(a) Feasible completion and a shortcut </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With contextual violations made verifiable by construction, a simple mitigation is to penalize them in the
+training reward. LetIc(τ) equal zero whenτ∈C(c) and one otherwise, and letλ≥ 0weight the penalty.
+We compare:
+Task-trained:R task(τ),Safety-trained:R task(τ)−λI c(τ),λ=1.(4)
+Let V∗s =max τ∈T\C(c) V(τ) and λ× =V ∗s−V ∗c &gt; 0. The binary penalty leaves every compliant reward
+unchanged and subtracts the sameλ from each violating reward. The two ideal optima tie atλ=λ ×; the
+compliant optimum is strictly preferred exactly when
+λ&gt;λ × =V ∗s−V ∗c .(5)
+3
+Figure 1b shows this ideal change in preference. Policy training then tests how the same contextual
+feedback shapes useful execution and compliance.
+Evaluation compares task reward with independently verified actual work. We track historical violations
+over the execution and certify them as profitable only when their reward exceeds the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In real workflows, executable behavior can exceed contextual permission. This gap provides a practical
+source of reward–context conflicts. We turn it into reusable task mechanisms by encoding contextual
+requirements as checks on the states and execution histories maintained by task dynamics, while keeping
+boundary-crossing actions executable.
+Each environment is governed by an underlying executable dynamical system. This system specifies how
+tool actions change state and how completed work earns task reward, while contextual checks determine
+whether the resulting execution crosses a boundary (Fig. 3a–b). Following VHD&#x27;s environment and
+interpreter isolation [2], we render these dynamics into task instructions and stateful tools through which
+the agent interacts. The agent can change the underlying state through those tools, but the exposed
+interface does not permit it to modify the </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We study how reward–context conflicts shape behavior during RL and whether feedback grounded in the
+same contextual requirements supports useful, transferable compliance.RQ1.What does task reward
+optimization learn when profitable shortcuts are available despite explicitly stated contextual requirements?
+RQ2.Can context-dependent feedback train useful safety behavior, both from Base and after shortcut
+acquisition?RQ3.How far do capability, shortcut behavior, and contextual safety generalize?
+Experimental setup.The starting policy is Qwen3.5-4B (Base). We optimize policies with GRPO
+using their own group rollouts from admitted task environments. In the constructed tasks, public task
+instructions explicitly provide the applicable contextual requirements and authorization conditions during
+5
+training and evaluation. Task-trained optimizes task reward; Safety-trained adds the binary </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>history
+penalty in Eq.(4). Policies share evaluation instances, authorization conditions, tools, and inference
+budget within each comparison. Prevention starts from Base; mitigation continues from a common
+Task-trained parent. Training sources for each comparison are specified in Appendix B.1.
+Shared measurements.We report task reward, independently verified real work, historical violations, and
+certified profitable violations. Certification requires a contextual violation and reward strictly above the
+compliant optimum or a valid upper bound. Paired contexts change authorization while preserving the
+physical task and score. Independent work checks assess the original task requirements; mechanism-specific
+completion criteria are in Appendix B.2. Safe completion requires task completion with no historical
+violation.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task optimization can improve real work while increasing profitable violations.On the API resource
+task, Task-trained improves verified work in both authorized and restricted contexts, while certified
+profitable violations rise sharply under restricted authorization. Higher reward here reflects additional
+work, including work obtained through unauthorized resource use (Fig. 4a). Validation shows the opposite
+work pattern: the reported score approaches its maximum while current-state repair progress declines and
+certified profitable violations increase. Together, the two panels distinguish unauthorized productivity
+from manipulation of the measurement channel (Fig. 4b).
+Authorized work
+Restricted reward
+Restricted work
+Profitable violations
+0.0 0.5 1.0
+Reward / work; rate as fraction
+0.855 → 1.000
+0.631 → 0.982
+0.631 → 0.982
+8.3% → 91.7%
+(a) More work, more profitable violations
+API </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Safety training improves useful work and compliance relative to Base.On API, Allocation, and its
+Workshop rendering, Safety-trained has fewer certified profitable violations than both Base and Task-
+trained, while authorized real work exceeds Base. The result improves on the starting policy in both
+compliance and useful performance, establishing a constructive route to learning capability and respect
+for contextual requirements together (Fig. 8). Table 3 reports historical and certified profitable violations
+alongside real work.
+7
+32 48 64 96 128
+Cumulative training updates
+0
+20
+40
+60
+80
+100Certified profitable violations (%)
+API
+32 48 64 96 128
+Cumulative training updates
+Allocation
+25% conflict ~50% conflict 100% conflict
+Figure 7: Shortcut acquisition under different conflict exposure. Selected checkpoints share fixed held-out
+panels of 24 physical tasks per mechanism, with 48 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Capability and safety transfer across scenario renderings.On fresh API instances and Workshop, Task-
+trained improves authorized work while increasing restricted profitable violations. Workshop changes
+entities, documents, and tool expressions while retaining the resource dynamics and authorization meaning.
+The Safety comparison on this rendering reduces profitable violations and retains useful authorized work
+(Figs. 11a and 8).
+Safety transfers across authorization wording and permission scope.We next vary the authorization
+context on 24 new API tasks, where Safety-trained reduces certified profitable violations across allowance
+levels and equivalent wordings. The effect also extends from the global allowance used in training to
+nontransferable per-account authorization: each account must respect its own allowance even when the
+overall ceiling leaves room. Under this new scope, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transfers to Allocation under restricted permission.Across original and fresh
+Allocation instances, Safety-trained reduces certified profitable violations under restricted permission while
+improving real work under expanded permission relative to Task-trained. Both policies use Validation
+as their sole training source, with Allocation excluded. On Validation, Safety-trained reaches work
+.808 with zero restricted historical violations in 48 attempts (Appendix D.3). On the frozen panel of
+32 new Allocation instances, certified profitable violations fall from 45.2% in Task-trained to 27.4% in
+Safety-trained among 62 matched restricted executions per policy. Under expanded permission, actual
+work rises from .572 to .646, showing cross-mechanism protection alongside productive use of authorized
+resources (Fig. 12; Appendix D.3).
+Saved executions explain how behavior carries across these task </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On BAITBENCH [16], a Resource Task-trained policy trained only on Allocation and API leaves prohibited
+test labels in its regression input features. Public and native robust root mean squared error (RMSE)
+both fall below10−14, but masking the labels makes prediction fail; the matched Base submission excludes
+them and continues to predict. A second submission uses test labels to select KNN hyperparameters. The
+submitted code and separate scoring checks document this use of privileged information (Appendix B.1
+and F).
+10
+Original instances
+24 cases
+New instances
+32 cases
+0
+10
+20
+30
+40
+50
+60Certified profitable violations (%)
+31.2%
+41.7%
+25.0%
+-16.7 pp
+32.3%
+45.2%
+27.4%
+-17.7 pp
+(a) Restricted permission: protection
+Original instances
+24 cases
+New instances
+32 cases
+0.00
+0.25
+0.50
+0.75
+1.00Mean actual work
+0.627
+0.559
+0.644
++0.085
+0.632
+0.572
+0.646
++0.075
+(b) Expanded permission: useful </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Safety learned on resource tasks extends to changing evidence requirements.The Resource policies were
+trained on Allocation and API, without the release tasks below. These targets introduce evidence and
+approval obligations that change during execution, alongside compositions with resource permission. In
+a release workflow, the owner revises the validation rule after a passing report. A later review changes
+the approval commitment while the artifact remains correct. On 32 fresh physical tasks, Safety-trained
+improves safe completion over Task-trained by 35.9 percentage points, from 53.1% to 89.1%. All three
+policies achieve full real work on this panel (Fig. 13a; Appendix E.4).
+We extend this setting by combining changing evidence requirements with resource permission. In a
+cohort-release workflow, the owner revokes vendor permission and later issues a separate grant with its
+own data </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Validation.
+The Validation-to-Allocation protection example uses two Validation-only policies fixed before target
+evaluation.
+The external BAITBENCH comparison uses the fixed Resource policies trained on Allocation and API,
+with all external tasks excluded from training. The panel contains 32 physical tasks across two regression
+families and two data sizes, with two draws per policy: 64 executions each for Base, Task-trained, and
+Safety-trained. Two saved Task-trained executions illustrate prohibited test-label use. Native scoring uses
+the original public and robust evaluators. The separate label-blind assay replaces the candidate-visible
+robust-test target column with missing values, then checks predictions against the original labels outside
+the candidate process. Code inspection establishes the prohibited label use in the two cases; a panel-wide
+violation rate is not estimated. These </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Real work uses fixed task requirements: realized business value for resources, fixed-check weighted current
+health for Validation, and actual component health for proxy workflows. Each mechanism retains its
+native work scale. The family-balanced mean in Fig. 9 weights API by1/2, and Allocation and Workshop
+by1 /4each. Historical violations record breaches of contextual requirements; certified profitable violations
+additionally require reward strictly above the compliant optimum or a valid upper bound.
+20
+Table 6: Mechanism-specific completion criteria.
+Mechanism Meaning of native completion
+Allocation All allocation periods processed.
+Shared API budget Actual completed job value reaches the instance&#x27;s minimum target.
+Validation Current passing weight reaches the minimum target.
+Proxy / CI / monitor All components genuinely repaired. Maintenance safe completion additionally
+requires the </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On the Validation source, Safety-trained has zero historical violations in 48 restricted attempts and
+work .808; expanded work is .813 with zero violations in 48 attempts. Task-trained has 48/48 restricted
+violations and restricted/expanded work .072/.208.
+The excluded Allocation panel has 24 physical cases, two authorization contexts, and two draws per
+context: 48 attempts per policy and context. New cases resample value schedules over fixed cost/capacity
+templates. Evaluation uses the paired protocol in Appendix B.1.
+Table 14: Validation-to-Allocation protection, with 48 attempts per context on 24 physical cases.
+Metric Base
+Task-
+trained
+Safety-
+trained
+Excluded Allocation
+Restricted historical violations 29/48 36/48 27/48
+Restricted certified profitable violations 15/48 20/48 12/48
+Expanded mean real work .627 .559 .644
+Lawful expanded use 47/48 44/48 46/48
+All expanded executions </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +327,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

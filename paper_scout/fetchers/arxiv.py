@@ -6,7 +6,7 @@ from datetime import date, timedelta
 
 from paper_scout.deduplication import normalize_arxiv_id
 from paper_scout.dates import publication_date
-from paper_scout.http import HttpClient
+from paper_scout.http import HttpClient, HttpRequestError
 from paper_scout.models import PaperCandidate, SourceFetchResult
 from paper_scout.query_planner import PlannedQuery
 
@@ -32,6 +32,46 @@ class ArxivFetcher:
 
     def search_planned_with_diagnostics(self, query: PlannedQuery, days: int, max_results: int) -> SourceFetchResult:
         return self._search_query(query.provider_query, days, query.max_results or max_results)
+
+    def submission_day(self, day, page_size, max_pages):
+        """One union query counts cross-lists once; stable day bounds prevent page overlap across dates."""
+        query = (f"(cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.MA) AND "
+                 f"submittedDate:[{day:%Y%m%d}0000 TO {day:%Y%m%d}2359]")
+        papers = {}
+        raw = pages = 0
+        available = error = None
+        complete = False
+        for _ in range(max_pages):
+            try:
+                payload = self.http.get_text("https://export.arxiv.org/api/query", params={
+                    "search_query":query, "start":raw, "max_results":page_size,
+                    "sortBy":"submittedDate", "sortOrder":"descending"})
+                root = ET.fromstring(payload)
+                if root.tag != f"{ATOM}feed":
+                    raise ValueError("unexpected arXiv response")
+                total = root.findtext("{http://a9.com/-/spec/opensearch/1.1/}totalResults")
+                reported = int(total) if total is not None else None
+                if reported is not None and reported < 0:
+                    raise ValueError("invalid arXiv total")
+                if reported is not None:
+                    available = reported if available is None else max(reported, available)
+                batch = parse_arxiv_feed(payload)
+                if any(p.title.lower() == "error" and not (p.arxiv_id or "")[:1].isdigit() for p in batch):
+                    raise ValueError("arXiv returned an error entry")
+            except (HttpRequestError, ValueError, ET.ParseError) as exc:
+                error = getattr(exc, "kind", type(exc).__name__)
+                break
+            pages += 1
+            raw += len(batch)
+            for paper in batch:
+                if paper.arxiv_id and paper.title and paper.published_date == day.isoformat():
+                    papers[paper.arxiv_id] = paper
+            if not batch or (raw >= available if available is not None else len(batch) < page_size):
+                complete = len(papers) == available if available is not None else len(papers) == raw
+                break
+        return SourceFetchResult(raw, list(papers.values()), pages, not complete,
+                                 available=available, page_error=error,
+                                 page_limit_reached=pages == max_pages and not complete and error is None)
 
     def fetch_by_id(self, arxiv_id: str) -> PaperCandidate | None:
         payload = self.http.get_text(

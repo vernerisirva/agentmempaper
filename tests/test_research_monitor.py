@@ -77,8 +77,7 @@ class ResearchMonitoringTests(unittest.TestCase):
             for offset, (label, fetch) in enumerate(routes):
                 day = end - timedelta(days=offset)
                 self.assertEqual(label, day.isoformat())
-                self.assertIn(f"submittedDate:[{day:%Y%m%d}0000 TO {day:%Y%m%d}2359]", fetch.args[0].provider_query)
-                self.assertEqual(fetch.args[2], 80)
+                self.assertEqual(fetch.args, (day, 250, 4))
 
     def test_daily_route_discovers_self_edits_and_survives_another_provider_outage(self):
         http = Mock()

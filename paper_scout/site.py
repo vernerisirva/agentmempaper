@@ -15,7 +15,7 @@ import sqlite3
 from .deduplication import normalize_arxiv_id
 from .config import QualityConfig, QualityDisplayConfig, track_links, validate_track
 from .curation import parse_curation_sections
-from .dates import effective_sort_date, precision_rank, publication_date, sort_date_value
+from .dates import earliest_publication, reliable_publication, effective_sort_date, precision_rank, publication_date, sort_date_value
 from .enrichment import DateEnrichmentDiagnostics, enrich_candidate_publication_date
 from .fetchers.arxiv import parse_arxiv_feed
 from .http import HttpClient
@@ -110,6 +110,7 @@ class LibraryPaper:
     relevance_label: str | None = None
     future_date: bool = False
     is_new: bool = False
+    original_publication: str | None = None
     feed_identities: tuple[str, ...] = ()
     research_topics: list[str] = field(default_factory=list)
     research_score: int = 0
@@ -669,6 +670,7 @@ def _enrich_library_dates(papers: list[LibraryPaper]) -> list[LibraryPaper]:
             LibraryPaper(
                 **{
                     **paper.__dict__,
+                    "original_publication": earliest_publication(paper.original_publication, reliable_publication(published_date, "arxiv")),
                     "published_date": published_date,
                     "publication_year": _paper_year_from_value(published_date) or paper.publication_year,
                     "publication_date_precision": "day",
@@ -718,6 +720,8 @@ def _paper_with_candidate_date(paper: LibraryPaper, candidate: PaperCandidate, w
         **{
             **paper.__dict__,
             "doi": candidate.doi or paper.doi,
+            "original_publication": earliest_publication(paper.original_publication, reliable_publication(
+                candidate.published_date, candidate.publication_date_source, candidate.publication_date_confidence)),
             "published_date": candidate.published_date,
             "publication_year": candidate.publication_year,
             "publication_date_precision": candidate.publication_date_precision,
@@ -933,6 +937,8 @@ def _apply_date_override(paper: LibraryPaper, override: DateOverride) -> Library
     return LibraryPaper(
         **{
             **paper.__dict__,
+            "original_publication": earliest_publication(paper.original_publication, reliable_publication(
+                published.value, published.source, override.publication_date_confidence)),
             "published_date": published.value or paper.published_date,
             "publication_year": published.year or paper.publication_year,
             "publication_date_precision": override.publication_date_precision or published.precision,
@@ -1212,6 +1218,8 @@ def _merge_two_papers(left: LibraryPaper, right: LibraryPaper) -> LibraryPaper:
     return replace(
         best,
         **quality_fields,
+        original_publication=earliest_publication(left.original_publication, right.original_publication)
+            if same_manuscript else best.original_publication,
         feed_identities=tuple(sorted(left_ids | right_ids)) if same_manuscript else _feed_identities(best),
         canonical_id=best.canonical_id,
         title=best.title,
@@ -1388,6 +1396,10 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
                 semantic_scholar_id=_redact_secrets(str(row["semantic_scholar_id"])) if row["semantic_scholar_id"] else None,
                 openalex_id=_redact_secrets(str(row["openalex_id"])) if row["openalex_id"] else None,
                 url=url,
+                original_publication=earliest_publication(
+                    row["original_publication"] if "original_publication" in row.keys() else None,
+                    reliable_publication(row["published_date"], row["publication_date_source"] or row["source"],
+                                         row["publication_date_confidence"])),
                 published_date=str(row["published_date"]) if row["published_date"] else None,
                 updated_date=str(row["updated_date"]) if "updated_date" in row.keys() and row["updated_date"] else None,
                 first_seen_at=first_seen_at,
@@ -1692,6 +1704,7 @@ def _digest_to_json(digest: ParsedDigest) -> dict[str, object]:
 def _library_paper_to_json(paper: LibraryPaper) -> dict[str, object]:
     data = {
         "feed_identities": list(_feed_identities(paper)),
+        "original_publication": paper.original_publication,
         "canonical_id": paper.canonical_id,
         "title": paper.title,
         "authors": paper.authors,

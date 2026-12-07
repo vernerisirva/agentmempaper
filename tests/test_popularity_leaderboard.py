@@ -86,9 +86,10 @@ class LeaderboardTests(unittest.TestCase):
                 db.executescript(SCHEMA)
                 for ago,value in [(49,15),(10,22),(1,25)]:
                     record(db,KEY,(END-timedelta(hours=ago)).isoformat(),{"hf_upvotes":value})
+                record(db,KEY,(END-timedelta(hours=1)).isoformat(),{"hf_upvotes":25})
                 snapshot=load_evidence(db,END)
             self.assertEqual(len(snapshot[0][KEY]),3)
-            entries=[dict(title=f"Paper {i}",detail=f"{i}.html",publication_date="1998-01-01",topics=[],status="Discovered",
+            entries=[dict(title=f"Paper {i}",detail=f"{i}.html",original_publication="2026-11-01",topics=[],status="Discovered",
                           manuscript="https://arxiv.org/abs/2001.12345",attention_eligible=True,attention_keys=[KEY]) for i in range(24)]
             board=leaderboard(entries,snapshot,END,CFG)
             self.assertEqual(board["windows"]["48h"]["coverage"]["huggingface"]["sample_dates"],1)
@@ -97,7 +98,7 @@ class LeaderboardTests(unittest.TestCase):
                 self.assertEqual(w["papers"][0]["status"],"Discovered")
                 self.assertIn("Search X",w["papers"][0]["links"])
             write_leaderboards(Path(tmp),board,"")
-            self.assertEqual(len(list(Path(tmp).glob("leaderboard*.html"))),3)
+            self.assertEqual(len(list(Path(tmp).glob("leaderboard*.html"))),9)
 
     def test_zero_match_queries_still_count_as_collection(self):
         runs={"bluesky":[(END-timedelta(days=i),"sampled",0,"No matching papers.") for i in range(6,-1,-1)]}

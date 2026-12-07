@@ -13,6 +13,7 @@ import sqlite3
 from string import Template
 
 from paper_scout.batch_population import identities
+from paper_scout.dates import leaderboard_publication
 from paper_scout.config import ACTIVE_TRACKS, TRACK_SITES, load_config
 from paper_scout.operational_eligibility import TECHNICAL_OUTCOMES
 from paper_scout.operational_run import select_operational_candidates, ResearchScreenUnavailable
@@ -162,6 +163,7 @@ def feed_entries(groups, trends, publication=None, broad_keys=(), attention_keys
                 manuscript = url
                 break
         entries.append(dict(attention_keys=keys, attention_eligible=leaderboard_candidate,
+            original_publication=leaderboard_publication([r.get("original_publication") for _, r in group], keys),
             manuscript=manuscript, publication_date=chosen.get("publication_date") or chosen.get("publication_year"),
             alternate_details=alternate_details, title=chosen["title"], authors=chosen["authors"], topics=sorted(topics), status=STATUS[status],
             status_key=status, reason=reason, passed=status == "screened", trending_view=trending,

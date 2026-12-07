@@ -191,8 +191,6 @@ def collect_attention(path, *, observed=None, http=None, screen=None):
         db.executescript(SCHEMA)
         db.execute("""INSERT OR IGNORE INTO attention_samples SELECT canonical_key,signal,observed_at,value
                       FROM popularity WHERE day >= ?""", ((since-timedelta(days=1)).date().isoformat(),))
-        for table in ("attention_posts", "attention_samples", "attention_runs"):
-            db.execute(f"DELETE FROM {table} WHERE observed_at < ?", ((now-timedelta(days=45)).isoformat(),))
 
     try:
         _, papers = DailyPapers(http).listing({"sort": "trending", "limit": 100}, date.min, now.date())

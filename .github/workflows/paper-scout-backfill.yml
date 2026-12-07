@@ -64,6 +64,10 @@ jobs:
           python -m paper_scout evaluate-discovery --track agent_memory | tee discovery-eval-agent-memory.log
           python -m paper_scout evaluate-discovery --track engram | tee discovery-eval-engram.log
 
+      - name: Measure initial discovery queue
+        continue-on-error: true
+        run: python -m paper_scout.discovery_metrics before
+
       - name: Recover broad research listings
         env:
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
@@ -75,7 +79,9 @@ jobs:
 
       - name: Collect public research attention
         continue-on-error: true
-        run: python -m paper_scout collect-attention
+        run: |
+          set -o pipefail
+          python -m paper_scout collect-attention | tee research-attention.log
 
       - name: Run bounded 45-day backfill
         env:
@@ -93,6 +99,14 @@ jobs:
           python -m paper_scout build-site --track engram | tee paper-scout-build-site-engram.log
 
           python -m paper_scout build-feed
+
+      - name: Measure discovery arrivals
+        continue-on-error: true
+        run: python -m paper_scout.discovery_metrics discovered
+
+      - name: Report discovery and assessment flow
+        continue-on-error: true
+        run: python -m paper_scout.discovery_metrics report
 
       - name: Validate generated schemas, links, and runtime exclusion
         run: python .github/scripts/check_paper_scout_site.py

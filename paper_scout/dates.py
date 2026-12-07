@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import date
 import re
 from dataclasses import dataclass
 
@@ -79,3 +80,42 @@ def _year_from_value(value: str | None) -> str | None:
         return None
     match = re.match(r"(\d{4})", value)
     return match.group(1) if match else None
+
+def reliable_publication(value, source, confidence=None):
+    """Use public bibliographic dates, never provider update/deposit timestamps."""
+    if source not in {"arxiv", "huggingface", "openalex", "semantic_scholar", "ssrn",
+                      "manual", "crossref-posted", "crossref-published-online", "crossref-published-print"}:
+        return None
+    if confidence == "low" and publication_date_precision(value) != "year":
+        return None
+    precision = publication_date_precision(value)
+    if precision == "unknown":
+        return None
+    try:
+        date.fromisoformat(value + {"year": "-01-01", "month": "-01", "day": ""}[precision])
+    except ValueError:
+        return None
+    return value
+
+
+def earliest_publication(*values):
+    # Different publications of the manuscript may share a year or a month.
+    # A later, more precise journal date cannot narrow an earlier preprint range.
+    return min((v for v in values if v), default=None)
+
+
+def leaderboard_publication(values, keys):
+    earliest = earliest_publication(*values)
+    if not earliest:
+        return None
+    # An arXiv identifier dates the original submission month, including for a
+    # revised preprint now indexed under its later journal date.
+    months = []
+    for key in keys:
+        match = re.fullmatch(r"arxiv:(\d{2})(0[1-9]|1[0-2])\.\d{4,5}", key)
+        if match:
+            months.append(f"20{match[1]}-{match[2]}")
+        elif key.startswith("arxiv:") and "/" in key:
+            return None  # pre-2007 legacy accession
+    older_months = [month for month in months if month < earliest[:7]]
+    return earliest_publication(earliest, *older_months)

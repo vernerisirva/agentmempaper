@@ -32,6 +32,9 @@ class SourceFetchResult:
     page_count: int = 1
     incomplete: bool = False
     metadata_requests: int = 0
+    available: int | None = None
+    page_error: str | None = None
+    page_limit_reached: bool = False
 
 
 @dataclass(frozen=True)

@@ -112,7 +112,17 @@ def _try_crossref_enrichment(doi: str, http: HttpClient, diagnostics: DateEnrich
         diagnostics.warn(f"Crossref enrichment failed for {doi}: {exc}")
         return None
     message = payload.get("message", {}) if isinstance(payload, dict) else {}
-    for key in ["published-print", "published-online", "posted", "created", "deposited"]:
+    public_dates = []
+    for key in ("posted", "published-online", "published-print"):
+        value = _date_from_crossref_parts(message.get(key))
+        if value:
+            public_dates.append((value, key))
+    if public_dates:
+        from .dates import earliest_publication
+        first = earliest_publication(*(v for v, _ in public_dates))
+        key = next(k for v,k in public_dates if v == first)
+        return EnrichedDate(first, f"crossref-{key}", "medium")
+    for key in ["created", "deposited"]:
         if key not in message:
             continue
         value = _date_from_crossref_parts(message[key])

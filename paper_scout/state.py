@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from paper_scout.deduplication import canonical_key, normalize_arxiv_id, normalize_doi
-from paper_scout.dates import publication_date
+from paper_scout.dates import earliest_publication, publication_date, reliable_publication
 from paper_scout.models import ClassificationResult, DigestPaper, PaperCandidate
 from paper_scout.quality_models import QualityAssessment
 
@@ -57,6 +57,13 @@ class PaperStore:
                             arxiv_id=normalize_arxiv_id(candidate.arxiv_id), doi=normalize_doi(candidate.doi))
         key = self.existing_key(candidate) or canonical_key(candidate)
         with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            prior = db.execute("""SELECT original_publication, published_date, publication_date_source,
+                               publication_date_confidence FROM papers WHERE canonical_key=?""", (key,)).fetchone()
+            original = earliest_publication(
+                reliable_publication(candidate.published_date, candidate.publication_date_source,
+                                     candidate.publication_date_confidence),
+                prior[0] if prior else None, reliable_publication(*prior[1:]) if prior else None)
             db.execute(
                 """
                 INSERT INTO papers(
@@ -159,6 +166,7 @@ class PaperStore:
                     classification.abstract_summary,
                 ),
             )
+            db.execute("UPDATE papers SET original_publication=? WHERE canonical_key=?", (original, key))
             # Merge after the upsert has acquired SQLite's write lock. Provider
             # arrival order and later specialist classifications must preserve
             # the full set of positive research labels.
@@ -609,6 +617,7 @@ class PaperStore:
                 );
                 """
             )
+            _ensure_column(db, "papers", "original_publication", "TEXT")
             _ensure_column(db, "papers", "research_topics", "TEXT")
             _ensure_column(db, "papers", "research_score", "INTEGER")
             _ensure_column(db, "papers", "broad_ai", "INTEGER NOT NULL DEFAULT 0")

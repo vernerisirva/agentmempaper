@@ -36,6 +36,7 @@ class HttpClient:
     _last_request_at: float = field(default=0.0, init=False, repr=False)
     request_count: int = field(default=0, init=False)
     retry_count: int = field(default=0, init=False)
+    _retry_until: ClassVar[dict[str, float]] = {}
     _provider_last: ClassVar[dict[str, float]] = {}
 
     def get_text(self, url: str, params: dict[str, str | int] | None = None, headers: dict[str, str] | None = None) -> str:
@@ -68,6 +69,12 @@ class HttpClient:
             except (HTTPError, URLError, TimeoutError, IncompleteRead, ConnectionError) as exc:
                 last_error = exc
                 LOGGER.warning("HTTP %s failed on attempt %s/%s for %s: %s", method, attempt, self.retries, url, exc)
+                if isinstance(exc, HTTPError) and urlsplit(url).netloc == "export.arxiv.org":
+                    if exc.code in (429, 503):
+                        delay = retry_after_seconds(exc.headers.get("Retry-After"))
+                        if delay is not None:
+                            self._retry_until[urlsplit(url).netloc] = time.monotonic() + delay
+                            break
                 if attempt < self.retries:
                     time.sleep(self.pause_seconds * attempt)
         kind = _classify_request_error(last_error)
@@ -79,6 +86,8 @@ class HttpClient:
 
     def _throttle(self, url: str) -> None:
         host = urlsplit(url).netloc
+        if self._retry_until.get(host, 0) > time.monotonic():
+            raise HttpRequestError("retry_after", url, "provider requested a later retry")
         provider_interval = {"export.arxiv.org": 3.0, "api.semanticscholar.org": 1.0}.get(host, 0.0)
         interval = max(self.min_interval_seconds, provider_interval)
         last = max(self._last_request_at, self._provider_last.get(host, 0.0))

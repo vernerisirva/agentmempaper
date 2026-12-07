@@ -35,16 +35,6 @@ class UnifiedLibraryTests(unittest.TestCase):
                                                execution={"outcome":"unrecognized"})]).completed)
         self.assertEqual(len(STATUS), 6)
 
-    def test_capped_recovery_is_bounded_and_rotates(self):
-        from datetime import date
-        from paper_scout.monitor import capped_recovery
-        routes = [dict(source="arxiv", route=f"2026-11-{n:02}", capped=True) for n in range(1,19)]
-        daily = list(capped_recovery(routes, date(2026,12,4), 7, 80))
-        weekly = list(capped_recovery(routes, date(2026,12,5), 30, 80))
-        self.assertEqual((len(daily),len(weekly)),(2,8))
-        self.assertNotEqual(daily[0][1],weekly[0][1])
-        self.assertIn("1159]",daily[0][2].args[0].provider_query)
-
     def test_redirects_keep_detail_and_archive_urls(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

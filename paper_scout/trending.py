@@ -21,7 +21,7 @@ def record(db, key, observed_at, values):
     db.executemany("""
         INSERT INTO popularity(canonical_key, signal, observed_at, value) VALUES(?, ?, ?, ?)
         ON CONFLICT(canonical_key,signal,day) DO UPDATE SET
-          value=excluded.value, observed_at=excluded.observed_at WHERE excluded.observed_at >= popularity.observed_at
+          value=excluded.value, observed_at=excluded.observed_at WHERE excluded.observed_at > popularity.observed_at
     """, [(key, signal, observed_at, value) for signal, value in values.items()])
 
 

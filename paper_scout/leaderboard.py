@@ -1,6 +1,6 @@
 """Compute reproducible rolling attention ranks from observations available at build time."""
 from collections import defaultdict
-from datetime import timedelta
+from datetime import date, timedelta
 import math
 from urllib.parse import urlencode
 
@@ -197,13 +197,20 @@ def leaderboard(entries, evidence, end, cfg):
     for rows in posts.values():
         for source,_,ts,*_ in rows:
             by_source[source].add(ts)
-    result = {"as_of_utc":end.isoformat(), "windows":{}}
+    result = {"as_of_utc":end.isoformat(), "max_publication_age_days":90, "windows":{}}
+    recent_entries = []
+    for entry in entries:
+        published = entry.get("original_publication")
+        if not published or not entry["attention_eligible"]:
+            continue
+        first_day = published + {4:"-01-01", 7:"-01"}.get(len(published), "")
+        age = (end.date() - date.fromisoformat(first_day)).days
+        if 0 <= age <= 90:
+            recent_entries.append((entry, age))
     for window,days in WINDOWS.items():
         begin = end-timedelta(days=days)
         ranking = []
-        for entry in entries:
-            if not entry["attention_eligible"]:
-                continue
+        for entry, age in recent_entries:
             keys = entry["attention_keys"]
             scored = score_paper([r for k in keys for r in samples.get(k,())],
                                  [r for k in keys for r in posts.get(k,())],begin,end,days,cfg)
@@ -216,7 +223,8 @@ def leaderboard(entries, evidence, end, cfg):
             if arxiv and any(m["source"]=="huggingface" for m in scored["metrics"]):
                 scored["links"]["Hugging Face discussion"] = "https://huggingface.co/papers/"+arxiv
             scored["links"]["Search X"] = "https://x.com/search?"+urlencode({"q":term,"f":"live"})
-            ranking.append({**scored,**{k:entry[k] for k in ("title","detail","publication_date","topics","status","manuscript")}})
+            ranking.append({**scored, "publication_date":entry["original_publication"], "max_age_days":age,
+                            **{k:entry[k] for k in ("title","detail","topics","status","manuscript")}})
         ranking.sort(key=lambda r:(-r["score"],r["title"].casefold(),r["detail"]))
         coverage = {}
         for source in NAMES:
@@ -232,6 +240,9 @@ def leaderboard(entries, evidence, end, cfg):
                                     latest=str(days_seen[-1]) if days_seen else None,
                                     status=last[1] if last else "observed" if days_seen else "unobserved",
                                     detail=last[3] if last else "")
-        result["windows"][window] = dict(start_utc=begin.isoformat(),eligible=len(ranking),
-                    papers=[dict(rank=i,**r) for i,r in enumerate(ranking[:20],1)],coverage=coverage)
+        def view(age):
+            papers = [r for r in ranking if r["max_age_days"] <= age]
+            return dict(eligible=len(papers), papers=[dict(rank=i, **r) for i,r in enumerate(papers[:20],1)])
+        result["windows"][window] = dict(start_utc=begin.isoformat(), coverage=coverage, **view(90),
+                                         publication_filters={str(age):view(age) for age in (30,60)})
     return result

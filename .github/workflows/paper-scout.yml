@@ -131,6 +131,11 @@ jobs:
 
       # 2. Discovery and metadata only. --no-llm keeps the scientific gate out of this
       #    step entirely, so a discovery run can never write an assessment row.
+      - name: Measure initial discovery queue
+        if: ${{ !inputs.deploy_only }}
+        continue-on-error: true
+        run: python -m paper_scout.discovery_metrics before
+
       - name: Screen broad research listings
         if: ${{ !inputs.deploy_only }}
         env:
@@ -144,7 +149,9 @@ jobs:
       - name: Collect public research attention
         if: ${{ !inputs.deploy_only }}
         continue-on-error: true
-        run: python -m paper_scout collect-attention
+        run: |
+          set -o pipefail
+          python -m paper_scout collect-attention | tee research-attention.log
 
       - name: Run discovery and metadata update
         if: ${{ !inputs.deploy_only }}
@@ -173,6 +180,11 @@ jobs:
       #    would skip the persist step below, so a missing secret would cost a whole day
       #    of discovery as well as the assessment. The run is still marked loudly with an
       #    error annotation, and no assessment row is written either way.
+      - name: Measure discovery arrivals
+        if: ${{ !inputs.deploy_only }}
+        continue-on-error: true
+        run: python -m paper_scout.discovery_metrics discovered
+
       - name: Scientific credential preflight
         id: preflight
         if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' }}
@@ -236,10 +248,12 @@ jobs:
           PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "1.00"
         run: |
           set -o pipefail
+          metrics="reports/paper_scout/operational-metrics-$(date -u +%F).json"
           python -m paper_scout operational-assess \
             --max-per-run "$MAX_ATTEMPTS" \
-            --metrics reports/paper_scout/operational-metrics-$(date -u +%F).json \
+            --metrics "$metrics" \
             | tee operational-assess.log
+          cp "$metrics" "$RUNNER_TEMP/discovery-assessment.json"
 
       # Save scientific receipts and the ledger before independent site generation or Git I/O.
       - name: Prepare consistent Paper Scout state snapshot
@@ -268,6 +282,11 @@ jobs:
           python -m paper_scout build-site --track engram | tee paper-scout-build-site-engram.log
 
           python -m paper_scout build-feed
+
+      - name: Report discovery and assessment flow
+        if: ${{ !inputs.deploy_only }}
+        continue-on-error: true
+        run: python -m paper_scout.discovery_metrics report
 
       - name: Validate generated schemas, links, and runtime exclusion
         run: python .github/scripts/check_paper_scout_site.py

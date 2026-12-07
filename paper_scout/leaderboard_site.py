@@ -45,15 +45,20 @@ def write_leaderboards(root, board, nav):
     template = Template((Path(__file__).parent/"templates/leaderboard.html").read_text())
     for window,(label,filename) in PAGES.items():
         w = board["windows"][window]
-        tabs = " ".join(f'<a href="{url}"'+(' aria-current="page"' if k==window else '')+f'>{name}</a>' for k,(name,url) in PAGES.items())
         coverage = []
         for source,c in w["coverage"].items():
             period = f'{c["earliest"]} to {c["latest"]}' if c["sample_dates"] else "no observations"
             coverage.append(f'<li><b>{NAMES[source]}</b> · {c["status"]} · {c["collection_dates"]} UTC collection dates, {c["sample_dates"]} dates with matched observations ({period}). Longest collection gap {c["largest_gap_hours"]:g} hours. {escape(c["detail"])}</li>')
-        rows = "".join(paper_html(p) for p in w["papers"]) or "<li>No papers have qualifying observations in this window.</li>"
-        html = template.substitute(nav=nav, tabs=tabs, label=label, start=w["start_utc"][:16].replace("T"," "),
-            end=board["as_of_utc"][:16].replace("T"," "), eligible=w["eligible"],count=len(w["papers"]),
-            rows=rows, coverage="".join(coverage))
-        (root/filename).write_text(html,encoding="utf-8")
+        def page(url, age):
+            return url if age == 90 else url.replace(".html", f"-age-{age}.html")
+        for age in (30, 60, 90):
+            view = w if age == 90 else w["publication_filters"][str(age)]
+            tabs = " ".join(f'<a href="{page(url,age)}"'+(' aria-current="page"' if k==window else '')+f'>{name}</a>' for k,(name,url) in PAGES.items())
+            filters = " ".join(f'<a href="{page(filename,n)}"'+(' aria-current="page"' if n==age else '')+f'>{n} days</a>' for n in (30,60,90))
+            rows = "".join(paper_html(p) for p in view["papers"]) or "<li>No papers have qualifying observations in this window.</li>"
+            html = template.substitute(nav=nav, tabs=tabs, filters=filters, age=age, label=label, start=w["start_utc"][:16].replace("T"," "),
+                end=board["as_of_utc"][:16].replace("T"," "), eligible=view["eligible"],count=len(view["papers"]),
+                rows=rows, coverage="".join(coverage))
+            (root/page(filename,age)).write_text(html,encoding="utf-8")
     (root/"data").mkdir(exist_ok=True)
     (root/"data/leaderboard.json").write_text(json.dumps(board,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

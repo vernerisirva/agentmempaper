@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>CurvDelta: Low-Curvature Delta Modeling For Surgical Learning and Unlearning</h1>
           <p class="hero-copy">Zeguan Xiao, Zhuocheng Liang, Yun Chen, Yong Wang, Guanhua Chen, Pinyan Lu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,245 @@
             <p>A central challenge in adapting large language models (LLMs) is capability preservation: an adaptation can achieve its target while degrading general capabilities. We introduce CurvDelta, a scalable framework that incorporates the preservation constraint into the parameterization of the model update. By analyzing th...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a theoretically justified, well-engineered, and thoroughly evaluated contribution to preservation-constrained adaptation. The experiments benchmark against relevant state-of-the-art baselines across multiple distinct architectures, tasks, and unlearning settings.</p>
+      <p>The authors acknowledge that factorwise truncation discards certain mixed directions permitted by full product spectrum thresholding, and note the scale gap between local quadratic bounds and empirical full-adaptation KL drift.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:05:00.081543+00:00.</p>
+        <p>Coverage: 92582 of 92582 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A central challenge in adapting large language models (LLMs) is capability preser-
+vation: an adaptation can achieve its target while degrading general capabilities.
+We introduce CurvDelta, a scalable framework that incorporates the preserva-
+tion constraint into the parameterization of the model update. By analyzing the
+local geometry of the preservation constraint around the pre-adaptation model,
+CurvDelta constructs a low-curvature space in which parameter updates leave
+the preservation loss nearly invariant. We make its construction practical for
+LLMs through Kronecker-factored approximate curvature (K-FAC) and a factor-
+ized projection. We also introduce CurvLoRA, a low-rank variant within the same
+preservation geometry, designed for more efficient adaptation. Both methods ap-
+ply to preservation-constrained adaptation tasks such as capability learning and
+selective unlearning. We </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>curvature delta space from the local geometry of the preservation constraint around the pre-adaptation
+model. It constrains a trainable delta into this fixed space before applying it, keeping the realized
+update constrained throughout optimization. Because the space depends only on the base model and
+preservation set, the same preservation geometry can be reused across task sets, task objectives, and
+delta parameterizations.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>delta space construction tractable at LLM scale, CurvDelta approximates preservation curvature with
+a block-diagonal Kronecker-factored approximate curvature (K-FAC) (Martens &amp; Grosse, 2015). It
+further applies factorwise spectral truncation to obtain a separable two-sided projection that can be
+stored and applied efficiently using compact eigenvector bases. The same construction supports both
+dense adaptation in CurvDelta and low-rank adaptation in CurvLoRA.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>approximation:
+Lpres(θ0 + ∆θ)≈ 12 ∆θ⊤Hpres∆θ.(2)
+where Hpres :=∇ 2θLpres(θ0). By the second-order chain rule, Hpres consists of the generalized
+Gauss–Newton (GGN) term below and a residual of the form Ex[Pk(∂zk d)∇2θzθ,k(x)]. At θ0, thetwo arguments of d coincide, and Assumption 1 gives ∂zk d= 0 for every k. The residual therefore
+vanishes, yielding
+Gpres :=E x∼Dpres
 
-        <ul></ul>
+J0(x)⊤Hz(x)J0(x) =H pres ⪰0,(3)
+Here, J0(x) and Hz(x) are respectively the parameter Jacobian of the outputs and the output-
+space Hessian of d, both evaluated at θ0. Since Hz(x)⪰0 , the resulting GGN matrix is positive
+semidefinite. Appendix B.2 gives the full derivation.
+Substituting the quadratic approximation into the constraintL pres ≤εgives
+min
+∆θ
+Ltask(θ0 + ∆θ) s.t.∆θ ⊤Gpres∆θ≤2ε.(4)
+Let (λi,u i) denote the eigenpairs of Gpres, and write ∆θ= Pi αiui. Then the constraint becomesP
+i λiα2i ≤2ε , whereas ∥∆θ∥22 = Pi </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Computing the trailing eigenspace of Gpres is intractable at LLM scale. We therefore approximate
+Gpres with block-diagonal K-FAC (Martens &amp; Grosse, 2015), using one block for each adapted linear
+weight. ForW l ∈R dout×din, the corresponding block is
+G(l)pres ≈K inl ⊗K outl ,K inl =E[a l−1a⊤l−1],K outl =E[g lg⊤l ].(5)
+Here, al−1 is the input activation and gl is the layer output gradient. We estimate the factors once at
+θ0 onD pres using the Monte Carlo Fisher estimator in Appendix C.1.
+For clarity, we omit the layer index below. Let (λouti ,u outi ) and (λinj ,u inj ) denote the factor eigen-
+pairs, with eigenvalues in descending order. By the Kronecker eigenstructure, the matrix direction
+uouti (uinj )⊤ has curvature λouti λinj under the K-FAC block. We construct a low-curvature delta space
+by retaining directions formed from trailing eigenvectors of both factors.
+Factorwise spectral </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>truncation.For γ∈(0,1) , let rout and rin be the smallest ranks at which
+the cumulative spectral energy reaches γ for the respective factors. Let U outh and U inh contain these
+leading eigenvectors. The orthogonal projectors onto the complementary trailing eigenspaces are
+P out =I−U outh (U outh )⊤,P in =I−U inh (U inh )⊤.(6)
+Given a trainable pre-projection delta δ(ϕ) with the same shape as W , we define the applied delta as
+∆W:=P out δ(ϕ)P in.(7)
+This projection retains exactly the span of uouti (uinj )⊤ with i &gt; rout and j &gt; rin. The resulting delta
+space has dimension(d out −r out)(din −r in). Appendix B.4 gives the full derivation.
+Curvature of the retained space.The largest eigenvalue in the retained space is the product of the
+largest retained factor eigenvalues. Expanding ∆W in the corresponding orthonormal basis therefore
+yields
+κ:=λ outrout+1λinrin+1,
+vec(∆W) ⊤(K in ⊗K out) </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Having constructed the fixed low-curvature update space in Section 3.2, we now turn to representing
+and optimizing task-specific updates within it. The projected form supports two complementary
+parameterizations: a dense delta that spans the entire retained space and a low-rank LoRA delta that
+reduces the number of trainable parameters, yielding CurvDelta and CurvLoRA, respectively.
+Algorithm 1Low-Curvature Delta Modeling
+Require:Initial parametersθ 0; task and preservation setsD task,D pres; task lossL task.
+Require:Target weightsT; thresholdγ; delta parameterizationδ l(ϕl); learning rates{η t}Tt=1.
+Ensure:Adapted parametersθ 0 + ∆θ.
+1:Estimate the K-FAC factors atθ 0 onD pres (Appendix C.1).
+2:Cache the leading factor eigenbases selected byγ.
+3:Initializeϕ l; keepθ 0 fixed.
+4:fort= 1toTdo
+5:For eachl∈ T, form the projected delta∆W l =P outl δl(ϕl)P inl .
+6:Take an optimizer step on{ϕ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>l}l∈T using the task lossL task(θ0 + ∆θ).
+7:end for
+8:Recompute∆θ={∆W l}l∈T from the final delta parameters and merge intoθ 0.
+9:returnθ 0 + ∆θ.
+Dense parameterization.CurvDelta parameterizes the delta as a dense matrix δl ∈R dout×din
+initialized at zero. Under the projection in Eq.(7), this parameterization spans the entire low-curvature
+space. It has doutdin trainable parameters per weight and (dout −r out)(din −r in) effective degrees
+of freedom after projection.
+Low-rank parameterization.CurvLoRA reduces the number of trainable parameters through a
+LoRA factorization (Hu et al., 2022),
+δl =B lAl,∆W l = (P outl Bl)(AlP inl ),
+where Bl ∈R dout×r and Al ∈R r×din, with Bl initialized at zero. This parameterization has
+r(dout +d in) trainable parameters per weight and restricts the applied delta to rank at most r within
+the same low-curvature space. The factorized form avoids </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Under the block-diagonal K-FAC model, the quadratic preservation loss decomposes over the adapted
+weights. Summing the layerwise bounds from Section 3.2 therefore gives the following guarantee.
+Theorem 1( ε-feasible preservation).Under the local quadratic model of Section 3.1 and the block-
+diagonal K-FAC model of Assumption 2, let∆θ be supported on T with layer deltas given by Eq. (7).
+Then
+Lpres(θ0 + ∆θ)≈ 12 ∆θ⊤Gpres∆θ≤ 12 Xl∈T κl∥∆Wl∥2F ,(8)
+where κl is the curvature coefficient for layer l from Section 3.2. The update is feasible under the
+local quadratic model whenever Pl∈T κl∥∆Wl∥2F ≤2ε.
+The proof applies Proposition 2 to each block (Appendix B.7). The geometry fixes κl, while the delta
+norms depend on the optimization trajectory, including the learning-rate schedule and number of
+training steps.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks, datasets, and evaluation.We study capability acquisition in mathematical reasoning
+and code generation. For mathematical reasoning, we fine-tune on 100K examples sampled from
+MetaMathQA (Yu et al., 2024) and evaluate on GSM8K (Cobbe et al., 2021) and MATH (Hendrycks
+et al., 2021b). For code generation, we fine-tune on 104K examples sampled from CodeFeedback
+(Zheng et al., 2024) and evaluate on HumanEval (Chen et al., 2021) and MBPP (Austin et al.,
+2021). To measure knowledge retention, we evaluate on TriviaQA (Joshi et al., 2017), NQ-Open
+(Kwiatkowski et al., 2019), and MMLU (Hendrycks et al., 2021a). For thepreservation set Dpres, we
+use 256 examples sampled from the FineFineWeb corpus (M-A-P et al., 2024).
+Models.We evaluate both tasks using the pretrained base checkpoints of Gemma-3-1B (Gemma
+Team et al., 2025) and Llama-2-7B (Touvron et al., 2023). For PEFT methods and </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 1 and 2 compare the acquisition–retention trade-off in mathematical reasoning and code
+generation. Full fine-tuning provides strong capability acquisition but consistently reduces general-
+knowledge retention, whereas CurvDelta keeps downstream performance competitive while pre-
+serving substantially more general knowledge across both domains. This pattern is strongest for
+code generation: CurvDelta attains the strongest joint averages on both backbones, with downstream
+6
+Preprint.
+Table 1:Capability learning on mathematical reasoning.Within each backbone, the best and
+second-best results among adaptation methods are shown in bold and underlined, respectively.
+Method Downstream tasks(%)Retention tasks(%) ALL
+GSM8K MATH Avg. TriviaQA NQ-Open MMLU Avg.
+Gemma-3-1B 0.0 0.0 0.0 35.7 10.7 26.1 24.2 14.5
+,→FT36.95.7 21.3 22.5 6.7 25.2 18.1 19.4
+,→Replay 36.8 6.3 21.613.9 4.9 24.4 14.4 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>24.5 42.2 41.8 39.0
+Table 2:Capability learning on code generation.Within each backbone, the best and second-best
+results among adaptation methods are shown in bold and underlined, respectively.
+Method Downstream tasks(%)Retention tasks(%) ALL
+HumanEval MBPP Avg. TriviaQA NQ-Open MMLU Avg.
+Gemma-3-1B 1.2 13.0 7.1 35.8 10.8 26.1 24.2 17.4
+,→FT20.719.3 20.029.2 10.1 25.4 21.6 20.9
+,→Replay 16.5 21.7 19.1 32.3 10.126.9 23.1 21.5
+,→CrispEdit 15.922.5 19.234.710.5 25.7 23.6 21.9
+,→LoRA 15.2 19.3 17.3 32.410.826.2 23.1 20.8
+,→PiSSA 17.1 20.9 19.0 29.8 9.2 25.8 21.6 20.6
+,→MiLoRA 14.6 19.3 17.0 30.7 9.8 25.7 22.1 20.0
+,→CorDA 15.2 18.3 16.8 29.7 9.5 25.9 21.7 19.7
+,→OPLoRA 17.5 18.7 18.1 32.510.825.9 23.1 21.1
+,→CurvLoRA 16.5 20.6 18.6 32.7 10.3 26.3 23.1 21.3
+,→CurvDelta 17.1 22.2 19.7 34.5 10.5 26.1 23.7 22.1
+Llama-2-7B 1.8 29.9 15.9 64.4 26.6 45.9 45.6 33.7
+,→FT 37.2 39.7 38.5 58.1 22.4 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TOFU MUSE
+Method Forget 5% Forget 10% Forget Retain
+FQ↑FP↓MU↑FQ↑FP↓MU↑VerbMem↓KnowMem↓KnowMem↑
+Retrain – 10.8 63.2 – 10.6 64.6 14.2 29.5 68.6
+Original −11.8 99.0 62.7 −26.8 99.2 62.7 99.7 46.6 69.1
+,→FT−0.513.0 54.6−1.414.4 38.9 23.3 27.6 46.8
+,→CrispEdit−0.212.7 59.3−1.916.9 42.0 14.3 29.2 53.8
+,→LoRA−7.422.6 63.1−13.518.2 64.6 31.6 31.1 53.4
+,→VILA−2.219.8 62.9−8.417.7 66.8 29.8 34.8 59.0
+,→OPLoRA−4.521.6 64.5−15.527.4 62.9 18.5 29.3 58.2
+,→CurvLoRA −1.3 7.6 62.6 −3.7 3.4 62.5 20.0 31.2 57.6
+,→CurvDelta −0.1 6.3 63.3 −1.1 6.5 63.2 11.6 32.1 55.8</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gradient-projection variant ( CurvDeltaGrad)
+that projects task gradients with the same fixed(P outl ,P inl ) before
+each Adam step rather than parameterizing ∆Wl =P outl δlP inl .
+As shown in Figure 3, CurvDelta achieves higher Forget Quality
+and model utility across learning rates at comparable QA prob-
+ability (detailed values in Appendix Table 12), confirming the
+benefit of keeping the applied update within the low-curvature
+space under adaptive optimization.
+−1.5 −1.0 −0.5 0.0
+Forget quality (FQ) ↑
+65.0
+65.5
+66.0
+66.5Model utility (%) ↑
+Labels: learning rate / 10−5
+2
+5
+2
+5
+Better
+CurvDeltaGrad
+CurvDelta
+Figure 3:Delta parameteriza-
+tion vs. gradient projection.
+9
+Preprint.
+0.02
+0.05
+0.08Retain KL ↓
+CurvLoRA across γ and learning rate
+Empirical KL
+(a) Bound vs. empirical KL
+0.5 0.7 0.9
+Energy threshold γ
+10−9
+10−7
+10−5
+Quad. / Bound ↓
+Dashed: bound | Solid: quad.
+0.0 0.2 0.4 0.6 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.8
+Empirical retain KL ↓
+CurvLoRA
+OPLoRA
+LoRA
+VILA
+CurvDelta
+FT
+CrispEdit
+Dense (top) and low-rank (bottom)
+Dense
+Low-rank
+(b) Retain-set KL by method
+0.013
+0.042
+0.043
+0.473
+0.149
+0.624
+0.752
+500 1000 1500 2000 2500
+Total runtime (s) ↓
+18
+24
+30
+36
+42Peak memory (GB) ↓
+Runtime and peak GPU memory
+−59.5% time
+−36.5% mem.
+(c) Practical efficiency
+FT
+CrispEdit
+CurvDelta
+LoRA
+OPLoRA
+CurvLoRA
+LR = 10−4 (a) LR = 2 × 10−4 (a) LR = 5 × 10−4 (a) CurvDelta (b, c) CurvLoRA (b, c)
+Figure 4:Preservation and efficiency analysis.(a) Empirical retain-set KL (top) and K-FAC
+quadratic model with spectral bound from Eq. (8) (bottom) for CurvLoRA. (b) Empirical retain-set
+KL across methods. (c) Total wall-clock runtime and peak GPU memory.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 4 (c) compares end-to-end wall-clock runtime (including curvature estimation) and peak GPU
+memory across methods (detailed values in Appendix Table 14). Caching only the thin leading factor
+eigenbases rather than the full factor eigenbases and product mask required by CrispEdit enables
+CurvDelta to substantially cut total runtime with lower peak memory. Projecting low-rank factors
+directly in CurvLoRA further reduces peak memory relative to the dense variant while matching
+the runtime of OPLoRA. Moreover, because the cached eigenbases depend only on the base model,
+preservation set, and γ, they are computed once and reused across task objectives, hyperparameters,
+and delta parameterizations.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +329,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

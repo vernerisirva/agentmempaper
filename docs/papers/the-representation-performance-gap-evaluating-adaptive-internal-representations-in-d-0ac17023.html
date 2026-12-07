@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>The Representation-Performance Gap: Evaluating Adaptive Internal Representations in Dynamic Multi-Agent Task Allocation</h1>
           <p class="hero-copy">Julius Vetter</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,235 @@
             <p>In large heterogeneous multi-agent systems, task allocation becomes a critical problem that involves agent--task fit and task interactions, but the orchestrator&#x27;s internal representation may be different from the real allocation objective. We ask in which cases assignment-derived adaptation can improve allocation qu...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a rigorous, negative-to-mixed empirical characterization with exceptional clarity, methodological precision, and statistical discipline. The experimental controls and baseline contrasts are cleanly executed, and claims never outpace the demonstrated empirical bounds.</p>
+      <p>The author transparently acknowledges the synthetic embeddings, small problem size (5 agents, 10 tasks), lack of isolated ablations between the matrix and memory updates, zero-inflation of the primary metric, and inability to claim scalability [E1616ae3e9b8ce38e-B0062, E1616ae3e9b8ce38e-B0063].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:19:32.071317+00:00.</p>
+        <p>Coverage: 63330 of 63330 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In large heterogeneous multi-agent systems, task allocation becomes a
+critical problem that involves agent–task fit and task interactions, but the
+orchestrator&#x27;s internal representation may be different from the real alloca-
+tion objective. We ask in which cases assignment-derived adaptation can
+improve allocation quality compared to a static energy-based formulation
+and study one mechanism that keeps an internal task-interaction matrix
+that is initialized from the actual initial task–task interaction graph and
+from this point on updated only by observation of previous assignments
+without access to ground truth. The representation of the environment is
+kept separately from the applied solvers. Our benchmark evaluates five
+different orchestrator conditions across four simulated scenarios with two
+solvers (for the energy-based orchestrators) and 20 deterministic seeds
+using absolute </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>post-perturbation excess energy against an exact reference
+as our primary metric. In our stationary scenario, adaptation does not
+perform significantly better or worse than a static energy-based orchestra-
+tor. The same applies to a scenario in which a change in agent capabilities
+is simulated. For simulated changing tasks, the examined adaptation
+mechanism produces significantly worse assignments; when a change in
+dependencies between tasks happens, adaptation has lower excess energy,
+but the contrast is nonsignificant. Interestingly, a secondary diagnostic
+finds the internal representation of the adaptive orchestrator further away
+from the external graph. The choice of the solver does not influence the
+allocation quality significantly in the examined scenarios. Thus the accu-
+racy of the internal representation of external task–task relationships does
+not directly match allocation </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The orchestrator&#x27;s internal state is
+S intt ={Θ t, κ1,t, . . . , κN,t}.(2)
+Θt ∈R M×M is the internal interaction representation used by the energy function
+atdecisiontime. Itisinitializedfromtheinitialground-truthstructure,Θ 0 = Θgt0 ,
+then held fixed or updated from assignments. It is different from both the external
+ground-truth graphΘ gtt and from the complete internal energy landscapeEt(X),
+which is used to compute it. Each agent is assigned a memory vector which
+depends on the assignment history of the agentκa,t ∈R d; therefore it is not
+necessarily an accurate estimate of true capability. All tested conditions initialize
+κa,0 =0.
+An orchestrator-internal energy landscape maps each feasible assignment
+X∈ Xto the function
+Et(X) =E assign,t(X) +E inter,t(X) +E cost,t(X) +E risk,t(X).(3)
+The added components encode agent–task fit, internal task interactions, assign-
+ment costs, and </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The adaptive update is computed only after assignmentXt and first affects
+episodet+ 1. Its memory update is
+κa,t+1 = (1−η memory)κa,t +η memory meani:Xai,t=1(pai,tci,t).(9)
+6
+κa,t is agent-specific and updated from the tasks assigned to agenta. It
+is assignment-history-dependent internal memory used by the energy function,
+not a validated capability estimate. The update averages the current task
+embeddings weighted by their internally predicted probabilitiespai,t; as an
+exponential moving average, recent observations influence it more than earlier
+states.
+In case an agent receives no task in a given episode, we simply apply a small
+decay to its memory instead of doing the assignment-based update:
+κa,t+1 = (1−0.1η memory)κa,t.(10)
+The evaluation benchmark uses ηmemory = 0 .05. The adaptive mechanism
+performs this memory update as well as theΘupdate below; their separate
+effects are not </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>identified.
+As with the task–task interaction matrix, the agent memory also does not
+receive any external performance feedback or access to the ground-truth after
+initialization. The resulting memory is used in both the assignment-energy and
+risk-energy evaluations.
+Interaction update.The observed co-assignment matrixC obst (to be distin-
+guished from the pairwise cost matrixCt) can be defined as:
+C obst = offdiag(X ⊤t Xt).(11)
+Also, the adaptive interaction representation is updated as follows:
+Θt+1 = (1−η Θ)Θt +η ΘC obst .(12)
+Here, X ⊤t Xt counts which task pairs are assigned to the same agent in episode
+t. These observed co-assignment counts provide unnormalized co-assignment
+signals based on the assignment matrix, without directly estimating continuous
+ground-truth interaction weights or learning negative interactions. Again, the
+update is an exponential moving average with </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate one adaptive and one static condition with &quot;static&quot; meaning that
+Θt = Θ 0 and κa,t =0at all times. In the adaptive condition these two
+components are updated together as described. Both conditions use the energy
+formulation introduced above. After being initialized, no condition has access
+to the ground-truth interaction structure, future assignments or future inputs.
+The current assignment status, tasks, agents and other problem inputs remain
+available for all tested conditions. For evaluation, the ground-truth is used and
+not the orchestrator&#x27;s internal energy. No orchestrator optimizes specifically for
+the applied metrics.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 summarizes the five evaluated conditions. We perform a static/adaptive-
+by-solver comparison (B1–B4). Additionally, all energy-based conditions are
+compared with a conventional baseline (B0). B0 assigns independently and
+performs zero energy evaluations; B1–B4 use at most 500 energy evaluations per
+episode.
+Table 1: Five benchmark conditions.
+ID Landscape Solver Description
+B0 – Conventional Greedy Independent capability/risk
+assignment
+B1 Static Energy Greedy Static energy landscape
+B2 Static Simulated Annealing Static energy landscape
+B3 Adaptive Energy Greedy Adaptive energy landscape
+B4 Adaptive Simulated Annealing Adaptive energy landscape
+B0 independently assigns each task to the agent minimizingUconv(a, i) =
+Ucap(a, i)+ Urisk(a, i). This combines the squared embedding distance, alignment,
+and predicted assignment risk with memory fixed at zero. In contrast to the
+other </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate five conditions under four scenarios using 20 seeds (42–61). This
+results in a total of 400 runs with 50 episodes per run (20,000 episodes total).
+The same scenario and seed always lead to the same environmental scenario.
+If trajectories diverge it is thus because of either a formulation-level or solver
+difference. B1 – B4 are only allowed to perform at most 500 energy evaluations
+per episode; B0 performs zero because it is not energy-based. The problem
+dimensions areN= 5agents,M= 10tasks, and embedding dimensiond= 8.
+Each run has 50 allocation episodesti with indices starting at 0. If there is a
+perturbation in the scenario, it is applied at episode 25; the stationary scenario
+has no perturbation, and all others do. The environmental change happens
+before the orchestrators compute their decisions at episode 25, for which the
+pre-change state (Θ25, κ25) is used; the </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Primary metric.As the primary metric we use Post-Perturbation Excess
+Energy (PPEE), which represents the absolute energy difference between the
+10
+optimal assignments and those computed by the orchestrator. The underlying
+energy functions used for evaluation are the same for each assignment. Instead
+of the internal interaction graph, the ground-truthGt = Θgtt and κ = 0are used
+for evaluation. This results in the internal energy not affecting evaluation. For
+episodes 25–34,
+PPEEt = max
 
-        <ul></ul>
+0, Eext(Xt;G t, κ= 0)−E ∗,PPEE 10 = 110 34Xt=25 PPEEt.
+(13)
+PPEE10 is absolute and measures an energy difference, not task success. We do
+not actually execute tasks in the benchmark. A lower PPEE10 value is better. If
+it is zero, the evaluated energy (based on the orchestrator&#x27;s assignments) reaches
+the reference optimum in every episode of the evaluation window.
+Reference optimization.As the evaluation </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference, we compute one exact
+solution for each scenario/seed combinationE∗ using ILP on the episode-25
+instance of the ground-truth landscape (κ = 0,Θ = G25). This reference
+solution is then used for evaluating all five conditions, although it is unavailable
+to them at decision time. The quadratic term uses auxiliary binary variables
+Ya,ij =X a,iXa,j (McCormick/Fortet linearization); HiGHS solves the resulting
+MILP under a 10-second limit. Because each changed instance remains fixed
+after episode 25, the reference applies across episodes 25–34 (and throughout
+Stationary). The clamp at zero only guards floating-point artifacts.
+Secondary diagnostics.The benchmark logs the internal energy Et(X)
+separately from external energy computed from( Gt, κ= 0). The reported
+secondary diagnostic metrics are the representation error ∥Θt −G t∥F, the
+representation norm ∥Θt∥F and assignment churn12 </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For all statistical analyses, we take paired observations from the 20 matched
+seeds. Additionally, exact paired sign-flip tests are used for evaluation of the
+pre-specified condition contrasts. Holm–Bonferroni correction is used to control
+the family-wise error rate. We apply it separately within all contrast families.
+Finally, we report the results as adjusted p-values along with the 95% confidence
+intervals and the estimated effect size. Because the study is benchmark-oriented
+11
+and exploratory, we prioritize and emphasize effect magnitude and uncertainty
+over binary significance decisions and we do not perform any separate tests for
+interaction effects.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our central finding is that assignment-derived adaptation is not uniformly bene-
+ficial. Figure 2 and Figure 3 visualize the distributions of the primary outcome
+and the paired contrasts. PPEE10 shows no statistically significant difference
+under Stationary and Capability Drift after Holm correction, is significantly
+higher under Task Shift, and is directionally lower but not statistically significant
+under Dependency Change with the adaptive mechanism compared to the static
+mechanism with the same solver.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mean differences of−0.0023
+for B1–B3 (CI[ −0.0068, 0.0022], dz = −0.24) and −0.0001for B2–B4 (CI
+[−0.0004, 0.0002], dz = −0.17), with no statistically significant difference after
+Holm correction (adjustedp = 1.0000). In the task shift scenario, adaptive meth-
+ods show significantly higher PPEE10 than their static counterparts (−0.0145, CI
+[−0.0259,− 0.0031], dz = −0.59for B1–B3, and −0.0232, CI[ −0.0455,− 0.0009],
+dz = −0.49for B2–B4). Both comparisons remain statistically significant after
+Holm correction (adjustedp= 0.0156).
+The dependency change scenario is the only one where mean PPEE10 is
+lower under adaptation, by0.0020for B1–B3 (CI[ −0.0020, 0.0060], dz = 0.24)
+and0 .0025for B2–B4 (CI[ −0.0016, 0.0067], dz = 0 .28) compared to static.
+Still, neither comparison is statistically significant after correction (adjusted
+p = 1 .0000; paired intervals include zero). Thus, no </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>/ Mean B Diff 95% CId z praw /p Holm
+Formulation family
+Stationary B0–B1 0.0031 / 0.0000+0.0031 [0.0002,0.0061] 0.500.0313 / 0.2500
+Capability Drift B0–B1 0.0031 / 0.0000+0.0031 [0.0002,0.0061] 0.500.0313 / 0.2500
+Task Shift B0–B1 0.0061 / 0.0000+0.0061 [0.0012,0.0111] 0.580.0313 / 0.2500
+Dependency Change B0–B1 0.0130 / 0.0121+0.0009 [−0.0103,0.0120] 0.040.8594 / 1.0000
+Stationary B0–B2 0.0031 / 0.0000+0.0031 [0.0002,0.0060] 0.490.0313 / 0.2500
+Capability Drift B0–B2 0.0031 / 0.0000+0.0031 [0.0001,0.0061] 0.490.0313 / 0.2500
+Task Shift B0–B2 0.0061 / 0.0000+0.0061 [0.0012,0.0111] 0.580.0313 / 0.2500
+Dependency Change B0–B2 0.0130 / 0.0133−0.0003 [−0.0113,0.0108]−0.010.9414 / 1.0000
+Adaptation family
+Stationary B1–B3 0.0000 / 0.0023−0.0023 [−0.0068,0.0022]−0.240.5000 / 1.0000
+Capability Drift B1–B3 0.0000 / 0.0023−0.0023 [−0.0068,0.0022]−0.240.5000 / 1.0000
+Task Shift B1–B3 0.0000 / </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.0145−0.0145 [−0.0259,−0.0031]−0.590.0020 / 0.0156
+Dependency Change B1–B3 0.0121 / 0.0101+0.0020 [−0.0020,0.0060] 0.240.5000 / 1.0000
+Stationary B2–B4 0.0000 / 0.0002−0.0002 [−0.0005,0.0001]−0.260.5000 / 1.0000
+Capability Drift B2–B4 0.0000 / 0.0001−0.0001 [−0.0004,0.0002]−0.171.0000 / 1.0000
+Task Shift B2–B4 0.0000 / 0.0232−0.0232 [−0.0455,−0.0009]−0.490.0020 / 0.0156
+Dependency Change B2–B4 0.0133 / 0.0108+0.0025 [−0.0016,0.0067] 0.280.3125 / 1.0000
+Solver family
+Stationary B1–B2 0.0000 / 0.0000−3.3·10 −5 [−0.0001,0.0000]−0.221.0000 / 1.0000
+Capability Drift B1–B2 0.0000 / 0.0000−3.2·10 −5 [−0.0001,0.0000]−0.320.2500 / 1.0000
+Task Shift B1–B2 0.0000 / 0.00000 [0,0]— 1.0000 / 1.0000
+Dependency Change B1–B2 0.0121 / 0.0133−0.0011 [−0.0028,0.0005]−0.330.2500 / 1.0000
+Stationary B3–B4 0.0023 / 0.0002+0.0021 [−0.0024,0.0066] 0.211.0000 / 1.0000
+Capability Drift B3–B4 0.0023 / </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fraction of PPEE10 = 0(perfect
+orchestration) decreases from 1.00 (B1) and 0.95 (B2) to 0.90 in both adaptive
+orchestration mechanisms independent of the solver.
+In the dependency change scenario, a contrasting pattern between repre-
+sentation accuracy and allocation performance can also be observed. While
+adaptive methods show directionally lower mean PPEE10, adaptive-minus-
+static representation-error differences are approximately+0 .3408for B3–B1
+and+0 .3491for B4–B2, with lower error for the static baseline in 13/20 and
+14/20 paired seeds (exactp = 0.0383and0 .0343). Thus, the directional reduction
+in excess energy under dependency change is not accompanied by an improved
+internal representation of the ground-truth interaction graph.
+Recovery time is zero for every run under a 10% threshold. This does
+not necessarily mean immediate recovery but can rather be attributed to the
+chosen </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark scope and problem sizeThe mechanism is evaluated on N = 5
+agents, M = 10tasks, synthetic embeddings, and four specific scenarios. It
+is not a complete taxonomy of environmental-change scenarios (for example,
+scenarios with a gradually changing environment are not covered). Additionally,
+while the relatively small problem size enables execution of the benchmark in a
+reasonably short time on most machines, claims about the scaling behavior of
+the mechanism cannot be made.
+Mechanism, baselines, and optimization budgetΘand κ are updated
+together by the adaptive mechanism, so their separate effects cannot be identified.
+The κ-component isan internal memoryvector anddoesnot necessarilyalign with
+realagentcapabilities. Also, becauseweinitializeallenergy-basedconditionswith
+the initial ground-truth interaction graph, learning dependencies from scratch is
+not evaluated. B0 is a </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>formulation-level baseline rather than a one-factor ablation.
+Energy solvers use a 500-evaluation limit, matching the energy-evaluation budget
+but not runtime or total computation; conclusions do not concern unconstrained
+global optimization.
+Metrics and statistical inferenceThe primary metric PPEE 10 measures an
+absolute external-energy gap over episodes 25–34, not general task success, and
+is materially zero-inflated. Recovery time is always zero with a 10% threshold
+(which does not necessarily mean immediate recovery). Inference uses 20 seeds,
+exact paired sign-flip tests whose validity requires sign exchangeability/symmetry
+under the null, separate Holm correction within three eight-test families, and
+paired t intervals. Scenario-wise patterns are not a formal adaptation-by-regime
+interaction test. Diagnostic tests are exploratory and uncorrected across diag-
+nostic tests.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +319,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +335,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-04</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:10:45</li><li>Last seen by Paper Scout: 2026-12-07 08:10:45</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-04</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:10:45</li><li>Last seen by Paper Scout: 2026-12-07 14:48:10</li></ul>
             <ul><li>arXiv: 2612.07937</li><li>arXiv IDs: 2612.07937</li></ul>
           </section>
           <section class="detail-panel">

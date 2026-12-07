@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Causal Episodic Memory for Feedback-Driven Agent Repair</h1>
           <p class="hero-copy">Khang Nhat Hoang Vo, Tam Minh Chu, Anh Trac Duc Dinh, Thuyen Vinh Ha Bui, Tho Quan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,325 @@
             <p>LLM agents that repair failures often discard successful corrections, forcing later episodes to rediscover similar solutions. We study whether finalized repair outcomes can improve subsequent Text-to-SQL episodes without parameter updates. We introduce MERIT, a training-free agent that maintains an online dual-polar...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>This study meets all scientific quality standards with exemplary experimental rigor, controlled stream protocols, carefully delineated causal eligibility checks, complete ablation studies, and honest presentation of neutral or baseline-parity results.</p>
+      <p>The manuscript transparently discusses limitations, including the reliance on denotation-level execution oracle feedback during repair, the evaluation on a single 7B model backbone, the coarse accuracy of the deterministic classifier, and increased prompt token costs [Ecabbcb73339ea908-B0046, Ecabbcb73339ea908-B0047].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:16:17.965197+00:00.</p>
+        <p>Coverage: 60841 of 60841 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents that repair failures often discard
+successful corrections, forcing later episodes to
+rediscover similar solutions. We study whether
+finalized repair outcomes can improve subse-
+quent Text-to-SQL episodes without parame-
+ter updates. We introduce MERIT, a training-
+free agent that maintains an online dual-polarity
+memory of oracle-verified corrections and ob-
+served unsuccessful directions. Under oracle-
+assisted benchmark feedback, only memories
+from earlier finalized episodes are eligible for
+retrieval. A deterministic classifier assigns
+a coarse failure type, which conditions a hy-
+brid lexical-dense retriever before the frozen
+model generates each revision. Using Qwen2.5-
+7B-Instruct with identical initial predictions
+and repair budgets, MERIT improves execu-
+tion accuracy 1 over stateless iterative repair
+from 66.34% to 69.79% on Spider and from
+47.35% to 48.44% on BIRD. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deterministic classifier assigns a coarse
+failure type, which conditions a hybrid lexical–
+dense retriever before the frozen model generates
+each repair. Only memories from finalized earlier
+episodes are available to the current query, enabling
+improvement through cross-query experience with-
+out parameter updates. We study this process under
+oracle-assisted benchmark feedback. Here,causal
+denotes temporal memory availability, not the ab-
+sence of correctness supervision. We make three
+contributions:
+• We introduce MERIT and formulate Text-to-
+SQL correction ascausal episodic memory for
+feedback-driven agent repair, in which only
+outcomes from finalized earlier episodes may
+guide the current query.
+• We propose an error-typed hybrid retrieval
+design that organizes repair experience by out-
+come and failure type and ranks precedents
+using lexical and dense signals, and we em-
+pirically </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 1 presents MERIT as an online correction–
+accumulation process. At stream position t, the
+agent receives a question qt, schema St, optional
+dataset evidence at, executable database Dt, and
+shared initial SQL prediction y(0)t . The prediction
+is generated once with greedy decoding and reused
+by every repair method, isolating the effect of the
+repair strategy.
+Observable feedback and benchmark cor-
+rectness.Our main experiments use the
+denotation_confirmed regime. After at-
+tempt k, the benchmark evaluator returns
+V(D t, y(k)t ) = (z (k)t , ϵ(k)t ), where z(k)t is COR-
+RECT, DENOTATIONMISMATCH, EXECUTION
+ERROR, or TIMEOUT, and ϵ(k)t contains the
+latest observable Database Management System
+(DBMS) error when one exists. Spider uses the
+pinned test-suite execution protocol, whereas
+BIRD compares predicted and reference result
+rows under the pinned timeout protocol.
+The reference SQL </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and reference rows remain
+isolated inside the evaluator and are not supplied to
+generation, classification, or retrieval. The model
+receives only the attempt status, available DBMS
+error, and predicted failure type. Nevertheless, the
+oracle decision controls episode termination and
+memory polarity.
+Each initially incorrect query defines one
+episode. After k repair generations, its local history
+is H (k)t = (y (0)t , . . . , y(k)t ), while M&lt;t contains
+entries produced by finalized episodes at earlier
+stream positions. Given a repair budget K= 7 , the
+objective is to find some y(k)t , k≤K , for which
+z(k)t =CORRECT.
+Current-query attempts remain in H (k)t and can-
+not enter cross-query retrieval. A memory en-
+try x is eligible only if sourcePos(x)&lt; t and
+sourceQuery(x)̸=q t, and global memory is up-
+dated only after episode termination. Thus,causal
+refers to temporal memory availability: </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the cur-
+rent query cannot access its unfinished trajectory or
+future-query experience. We enforce this boundary
+through four checks applied before every retrieval
+call: (i) a memory entry is inserted only after its
+source episode is finalized; (ii) entries produced by
+the current query&#x27;s own attempts are excluded re-
+gardless of timestamp; (iii) candidate pools are
+filtered by sourceP os(x)&lt; t ; and (iv) refer-
+ence SQL, reference rows, and corrected queries
+are never included in serialized memory text or
+prompts.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>={x∈ L t,p :τ x =τ (k−1)t }. Full
+MERIT selects
+Ct,p =
+(
+Tt,p,|T t,p| ≥3,
+Lt,p,otherwise. (1)
+Thus, retrieval remains within the predicted type
+when at least three same-type entries exist in that
+polarity; otherwise, it falls back to the complete
+legal same-polarity pool.
+Dense and BM25 scores are independently min–
+max normalized within each selected polarity pool.
+Let bd(x, u)and bb(x, u)denote the normalized
+dense and BM25 scores of candidate x for retrieval
+context u=u (k)t . Full MERIT ranks candidates by
+r(x, u) = 0.75bd(x, u) + 0.25bb(x, u).
+The retrieval query concatenates the current
+question, SQL, failure context, and error type.
+Dense similarity captures semantic relatedness,
+whereas BM25 preserves exact overlap in ques-
+tion terms, schema identifiers, failure context, and
+SQL changes. Positive and negative entries are
+ranked separately, and MERIT retrieves at most
+three </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets and evaluation.We evaluate on the
+development sets of Spider and BIRD, compris-
+ing 1,034 and 1,534 queries, respectively. Spi-
+der tests cross-domain generalization to unseen
+schemas, whereas BIRD contains larger databases,
+more domain-specific questions, and auxiliary evi-
+dence provided with each example. We score final
+predictions with the official execution evaluators.
+A query is counted as correct only when its denota-
+tion matches the evaluation target; successful exe-
+cution alone is insufficient. All prompt templates
+and memory-serialization formats are provided in
+Appendix B.
+Controlled initialization.All methods use the
+same frozen Qwen2.5-7B-Instruct backbone and
+the same cached initial SQL prediction for each
+query. These predictions are generated once with
+deterministic decoding and achieve 58.90% execu-
+tion accuracy on Spider (609/1,034) and 38.40%
+on BIRD </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(589/1,534). Initially correct queries are
+finalized immediately. For every initially incorrect
+query, all methods receive the same execution feed-
+back, decoding policy, and repair budget of K= 7
+generations. The comparison therefore isolates dif-
+ferences in repair strategy.
+Causal stream protocol.We run each method
+under three query orders, denoted by seeds 0, 1,
+and 2. The shared initial predictions remain fixed;
+only the order in which episodes are processed
+changes. Within each seed, all methods observe
+the same stream. Memory-based methods start
+from an empty store and may retrieve only entries
+produced by completed episodes at earlier stream
+positions. Attempts from the current query remain
+in its local history and cannot enter global retrieval
+until the episode terminates. Each stream order
+therefore induces a distinct sequence of causally
+available experience.
+Comparison </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy and the number of initially in-
+correct queries that are eventually repaired. Repair
+behavior is characterized by mean repair steps per
+initial failure and trajectory oscillation, while infer-
+ence cost is measured by total prompt and output
+tokens and LLM calls. Unless otherwise stated,
+results are the mean and sample standard deviation
+over the three stream orders.
+Because all methods are aligned on the same
+queries and initial predictions, we also perform
+paired query-level comparisons. For the three-seed
+analysis, we use a query-cluster bootstrap that re-
+samples each query once while keeping its out-
+comes across all three stream orders together.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We analyze four questions: whether cross-query
+memory improves stateless repair, whether MERIT
+outperforms alternative memory organizations,
+how robust type conditioning is, and how repair
+gains trade off against inference cost.
+Does cross-query memory improve repair?On
+Spider, all memory-based methods improve over
+Table 1: Execution accuracy over three stream orders.
+Values are mean ± sample standard deviation in per-
+centage points.Boldand underlined denote the best
+and second-best results within each dataset; tied best
+results are both bold.
+Method Exec. accuracy
+Spider
+Iterative66.34±0.14
+Reflexion-style68.38±0.12
+Dyn. RAG69.79±0.28
+MERIT69.79±0.59
+BIRD
+Iterative47.35±0.04
+Reflexion-style51.24±0.15
+Dyn. RAG48.15±0.19
+MERIT48.44±0.46
+stateless ITERATIVErepair. MERIT and DYNAMIC
+RAG tie at 69.79%, followed by REFLEXION-
+STYLEat 68.38% and ITERATIVEat 66.34%.
+MERIT&#x27;s 3.45-point gain </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over ITERATIVEhas a
+paired 95% confidence interval of [1.97,4.96] , pro-
+viding clear evidence that earlier repair experi-
+ence benefits later queries. Its differences from
+DYNAMICRAG and REFLEXION-STYLEare not
+reliably resolved because both intervals include
+zero. On BIRD, REFLEXION-STYLEperforms
+best at 51.24%, followed by MERIT at 48.44%,
+DYNAMICRAG at 48.15%, and ITERATIVEat
+47.35%. MERIT&#x27;s 1.09-point gain over ITER-
+ATIVEhas an interval of [0.00,2.17] , indicating
+weaker evidence than on Spider.
+Does structured memory outperform alternative
+memories?MERIT and DYNAMICRAG are not
+reliably separated: they tie on Spider, and MERIT
+leads by only 0.28 points on BIRD. Thus, the re-
+sults do not establish an aggregate benefit from
+Table 2: Paired query-level comparison of MERIT
+against the principal baselines and the type-reliability-
+aware MERIT variant. ∆ is MERIT minus the com-
+parison </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>method. Intervals are obtained by resampling
+queries while preserving their outcomes across the three
+stream orders.
+Dataset Comparison∆pp 95% CI
+Spider
+Iterative+3.45 [+1.97,+4.96]
+Reflexion-style+1.42 [−0.19,+3.03]
+Dyn. RAG0.00 [−1.00,+0.97]
+MERIT (type-rel.)+0.39 [−0.23,+1.03]
+BIRD
+Iterative+1.09 [0.00,+2.17]
+Reflexion-style−2.80 [−4.15,−1.46]
+Dyn. RAG+0.28 [−0.43,+1.00]
+MERIT (type-rel.)−0.20 [−0.67,+0.28]
+Table 3: Mean repair behavior and inference cost over
+three stream orders. &quot;Rep.&quot; is the number of initial fail-
+ures repaired; &quot;Steps&quot; is repair steps per initial failure;
+&quot;Osc.&quot; is the oscillation rate; and &quot;Tok.&quot; is total prompt
+and output tokens in millions.Boldand underlined de-
+note the best and second-best values within each dataset
+and metric.
+Method Rep.↑Steps↓Osc.↓Tok.↓Calls↓
+Spider
+Iterative 77.0 6.082 35.692.5293619
+Reflexion-style 98.0 5.821 32.69 6.597 6309
+Dyn. </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We ablate memory polarity, error-type conditioning,
+lexical-dense ranking, and schema-local retrieval.
+All variants use the same frozen backbone, cached
+initial predictions, three causal stream orders, and
+repair budget K= 7 . Table 4 reports mean execu-
+tion accuracy and sample standard deviation.
+How much does polarity contribute?Remov-
+ing negative memory changes accuracy only mod-
+estly: −0.13 points on Spider and −0.09 points on
+BIRD. These margins are small relative to variation
+across stream orders, indicating that verified correc-
+tions provide most of the useful signal. Negative
+entries still offer a limited warning against previ-
+ously unsuccessful repair directions, but the results
+do not identify polarity separation as the principal
+source of MERIT&#x27;s gains. Negative memory is
+Table 4: Execution accuracy for MERIT ablations over
+three stream orders. ∆ is the change in </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced MERIT, a training-free framework
+that learns from execution-guided Text-to-SQL re-
+pair through causal cross-query memory. MERIT
+clearly improves over stateless repair on Spider,
+Table 5: Initial-failure composition and provisional clas-
+sifier performance. Shares are percentages. &quot;Result
+mismatch&quot; denotes executable SQL with an incorrect
+denotation; &quot;Other&quot; aggregates Aggregation, Execution,
+Syntax, and Unknown.
+Dataset
+Result
+mismatch
+Schema
+linking Other
+Acc.
+(%) Macro-F1
+Spider 84.71 12.24 3.06 48.71 0.317
+BIRD 57.99 33.65 8.36 48.10 0.355
+while its BIRD gain is smaller; it is not reliably
+separated from Dynamic RAG on either bench-
+mark. The ablations show that polarity contributes
+modestly, retrieval design is dataset dependent, and
+schema-local experience is consistently valuable.
+These results support memory-based improvement
+without parameter updates, while showing </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MERIT assumes access to a denotation-level cor-
+rectness signal during repair. This is appropri-
+ate for controlled benchmark evaluation, but it is
+stronger than the feedback available in many de-
+ployed databases, where an agent may observe only
+execution errors, incomplete tests, or delayed user
+confirmation. Our experiments also use a single
+frozen backbone, Qwen2.5-7B-Instruct, and the de-
+velopment sets of Spider and BIRD. We therefore
+do not establish that the same gains or trade-offs
+hold for other model families, multilingual or con-
+versational Text-to-SQL, or production databases
+with different execution and security constraints.
+The method is sensitive to how experience is
+accumulated and organized. Memory contents
+depend on query order, and three stream orders
+capture only a limited portion of this variation.
+The deterministic classifier is also coarse: </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its
+population-weighted validation accuracy is approx-
+imately 48%, and the broad Result Mismatch cate-
+gory combines multiple underlying semantic errors.
+This limits how strongly the results can support
+hard type-conditioned retrieval and helps explain
+why relaxed filtering remains competitive on BIRD.
+We also fix the retrieval weights, memory alloca-
+tion, and fallback policy across both benchmarks.
+Finally, MERIT is not cheaper than stateless re-
+pair in total token use. Although it repairs more
+failures and makes slightly fewer model calls, re-
+trieved memories lengthen each prompt, resulting
+in substantially higher token consumption. Our ac-
+counting includes LLM prompt and output tokens
+but excludes embedding computation, indexing,
+retrieval latency, and memory-maintenance over-
+head.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +409,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

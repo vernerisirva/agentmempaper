@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Verifiable Memory: Learning Unified Memory Management with Local and Global Verifiers for Large Language Model Agents</h1>
           <p class="hero-copy">Xiaolong Sun, Qichao Wang, Hangyu Li, Liang Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,242 @@
             <p>Large language model (LLM) agents must retain reusable information, control a bounded active context, and recover earlier evidence during long-horizon interaction. Existing methods commonly optimize long-term memory (LTM) and short-term memory (STM) separately, while unified policies are often trained primarily with...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a scoped and fully articulated architecture with extensive experimental backing, meaningful ablation studies, and clear comparisons against existing methods. All critical claims are backed by rigorous empirical data across multiple environments.</p>
+      <p>The authors explicitly disclose that memory is reset after each episode (not testing multi-session retention), training is restricted to HotpotQA instances with Qwen backbones, and verifiers introduce offline computational costs.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:11:12.787658+00:00.</p>
+        <p>Coverage: 125150 of 125150 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cur-
+riculum. The local verifier scores executable memory tran-
+sitions, and a global verifier assesses evidence coherence
+and terminal-memory consistency after task completion.
+These scores are combined with programmatically com-
+puted task, evidence-recall, efficiency, and constraint sig-
+nals through hierarchical credit assignment. The verifiers
+are used only during training. Across five benchmarks and
+two LLM backbones, VerMem achieves the best result
+on the vast majority of reported metrics and consistently
+outperforms strong memory baselines. Under controlled
+online-token budgets on three interactive benchmarks, it
+also achieves the strongest efficiency–performance fron-
+tier among the compared methods. Code is available at
+https://github.com/Sun-SYSU-24/VerMem.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ad-
+vantages are combined at every memory decision. Both
+verifiers are removed during inference. Across five long-
+horizon benchmarks and two backbones, VerMem consis-
+tently improves task performance and achieves a stronger
+efficiency–performance frontier.
+The main contributions of this work are summarized as
+follows:
+• We proposeVerMem, a unified agent memory
+management framework.VerMem coordinates
+LTM maintenance and STM control through a single
+memory operation policy while preserving distinct
+states for LTM, active context, and episodic history.
+Its atomic action space further supports episode-level
+context selection.
+• We introduce local–global verifier-guided hier-
+archical credit assignment.VerMemconstructs
+operation-level local advantages and trajectory-level
+global advantages from stateful multi-step rollouts.
+The two signals are combined at each memory deci-
+sion, allowing </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>⋆.(4)
+Phase A trains LTM maintenance, Phase B trains STM
+control under distractors, and Phase C trains their coordi-
+nation in complete tasks. Equation(4) shows the parame-
+ter curriculum. For decisiont in trajectoryk, the local ver-
+ifier produces a raw operation score for an executable com-
+mand, while the global branch combines post-trajectory
+verifier scores with programmatic task, evidence-recall,
+and efficiency signals. Normalization converts the two
+branches intoAlocalt,k and Aglobalk . The executor separately
+records hard violations asct,k. Their credit is
+Ahiert,k =λ localAlocalt,k +λ globalAglobalk −λ constraintct,k.(5)
+3</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>erarchical Credit Assignment
+We optimize the memory operation policy with local and
+global credit signals. For each taskq, theK trajectories
+sampled from the same initial state form the candidate
+groupGq ={τ (q)1 ,...,τ (q)K }. LetBop contain every memory
+decision collected in the current update, including null
+and rejected commands, and letBexec⊆B op contain valid
+non-null commands and valid null decisions. Structural,
+safety, and budget violations are recorded separately as
+ct,k. For(q,k,t )∈B exec, the local verifier producesrlocalt,k ,
+which evaluates task relevance, evidence grounding, local
+progress, and information fidelity. The null decision is
+treated as a valid identity command and is scored with
+its own rubric. Rejected commands are not sent to the
+local verifier; their local advantage is set to zero. After
+task termination, the global trajectory branch produces
+the composite </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supporting-fact recallrsupk are computed program-
+matically. The global verifier returns only an evidence-
+coherence scorevcohk and a terminal-memory-consistency
+scorev statek . The evidence and state components are
+revidk = 12(rsupk +v cohk ),
+rstatek =v statek . (14)
+Equations (13) and (14) make the boundary explicit: the
+global verifier supplies onlyvcohk andvstatek , while the com-
+posite global branch also includes programmatic task cor-
+rectness, supporting-fact recall, and efficiency. Terminal-
+memory consistency requires current active LTM and
+context to agree with observed evidence and treatsHt
+as an ordered provenance record: superseded or failed
+events may remain in history if their status is explicit.
+Since policy training uses only HotpotQA,rtaskk is derived
+from answer correctness. Environment success, planning
+progress, and goal-state satisfaction are used as </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets.We evaluate VerMem on ALFWorld (Shridhar
+et al., 2021), SciWorld (Wang et al., 2022), PDDL (Ma
+6
+et al., 2024), BabyAI (Chevalier-Boisvert et al., 2019), and
+HotpotQA (Yang et al., 2018). VerMem is fine-tuned only
+on the HotpotQA training split, whose supporting facts
+and distractors support LTM maintenance, STM control,
+and historical-context recovery, and is then evaluated di-
+rectly on all five benchmarks. Memory states are isolated
+by task instance. Each episode starts with emptyM0 and
+H0, whileC0 contains only the task instruction and initial
+input.
+Evaluation Metrics.We report Success Rate (success-
+ful episodes divided by evaluated episodes) on ALFWorld,
+SciWorld, and BabyAI, Progress Rate on PDDL, and the
+Qwen-Max LLM-as-a-Judge scoreJjudge on HotpotQA.
+The main table reports100Jjudge. Qwen-Max is used only
+as a held-out evaluator; it is not used for policy </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training,
+verifier scoring, or checkpoint selection. LetS∗ be a tar-
+get macro-average Success Rate andB∗ an online-token
+budget. TN@S∗ is the linearly interpolated online-token
+budget at which the mean success curve first reaches the
+targetS∗, using the two adjacent evaluated budget points
+that bracket the target.SR@B∗ is the macro-average Suc-
+cess Rate atB∗. The reward ablation additionally reports
+Memory Quality (MQ), average online token number (TN),
+and average memory-tool calls (TC).
+Baselines and Backbones.Base uses the com-
+mon task solver without an explicit memory operation
+policy or external persistent-memory store. We com-
+pare it with LangMem (LangChain Team, 2025), A-
+Mem (Xu et al., 2025), Mem0 and its graph-based variant
+Mem0g (Chhikara et al., 2025), and AgeMem (Yu et al.,
+2026) under Qwen2.5-7B-Instruct (Qwen et al., 2024) and
+Qwen3-4B-Instruct (Yang et al., 2025). </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overall comparison.Table 2 reports the main results
+under both backbones. With Qwen2.5-7B-Instruct, Ver-
+Mem obtains an average score of48.01. This is19.96points
+aboveBase,correspondingtoarelativegainof71 .16%,and
+6.05points above the strongest external method, AgeMem.
+VerMem ranks first on ALFWorld, SciWorld, BabyAI, Hot-
+potQA, and Average. PDDL is the only exception, where
+VerMem-noVerify is0.35points higher. VerMem still ex-
+ceeds the strongest external PDDL baseline by3.67points.
+With Qwen3-4B-Instruct, VerMem ranks first in all six
+reported columns and reaches an average score of59.85,
+outperforming AgeMem by5.54points. The consistent
+improvement is observed with both evaluated backbones
+rather than only one of them.
+Performance across task types.The improvements
+1000 1500 2000 2500 3000 3500 4000 4500 5000
+Online Token Budget
+15
+20
+25
+30
+35
+40
+45
+50
+55
+Macro-average SR</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>curve
+first reachesS∗ = 40.0at the linearly interpolated esti-
+mate of2,080online tokens, reducing TN@S∗ by20.0%
+relative to AgeMem, and achieves anSR@B∗ of44.30at
+B∗ = 2,500, exceeding AgeMem by5.30points. Both veri-
+fiers are disabled during evaluation, so these measurements
+do not include inference-time verification calls.
+7
+Method ALFWorld SciWorld PDDL BabyAI HotpotQA100J judge Average
+Qwen2.5-7B-Instruct
+Base 27.16 13.80 10.15 50.80 38.36 28.05
+LangMem 38.27 28.29 15.85 51.34 37.43 34.24
+A-Mem 34.68 28.06 18.39 58.82 43.95 36.78
+Mem0 37.49 26.99 13.96 60.58 46.66 37.14
+Mem0g 35.34 30.50 14.86 58.78 42.06 36.31
+AgeMem 41.07 35.55 17.31 61.42 54.44 41.96
+VerMem-noVerify 40.18 33.9422.4159.21 53.08 41.76
+VerMem (Ours) 46.30 43.3922.06 65.55 62.75 48.01
+Qwen3-4B-Instruct
+Base 38.51 47.89 30.14 55.83 47.48 43.97
+LangMem 40.89 50.42 28.42 53.80 42.70 43.25
+A-Mem 34.31 50.14 34.41 61.35 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unified memory components.Figure 3 shows cumula-
+tive gains from LTM operations, the complete LTM/STM
+action space, stateful RL, and verifier-guided credit. LTM
+providesthelargestinitialimprovement,STMcontroladds
+further gains on SciWorld and HotpotQA, and full Ver-
+Mem improves over +noV by6.12,9 .45, and9.67points.
+The progression is consistent with contributions from both
+the unified action space and verifier-guided optimization.
+Local and global credit branches.Table 4 shows
+complementary effects. Local feedback yields larger stan-
+dalone gains on ALFWorld and SciWorld, whereas the
+global branch yields a larger standalone gain on HotpotQA.
+This pattern is consistent with, but does not by itself
+prove, the intended distinction between operation-level
+and trajectory-level credit. Their combination performs
+Variant ALFWorld SR SciWorld SR HotpotQA100J judge
+VerMem-noVerify 40.18 33.94 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>53.08
++Local 44.72 39.81 58.26
++Global 43.31 37.96 60.18
++Local+Global 46.30 43.39 62.75
+Table 4:Ablation of the local and global credit branches.
+VerMem-noVerify uses a normalized task-outcome advantage
+and constraints. +Local adds the local operation advantage.
++Global replaces the task-only trajectory advantage with the
+composite global trajectory advantage. Local+Global uses both
+the local and composite global advantages and denotes full
+VerMem. Architecture, SFT initialization, training data, con-
+straints, and GRPO settings are otherwise shared.
+best on all three evaluated tasks.
+Reward function.The monitoring curves in Figure 4
+suggest earlier stabilization and lower late-stage variability
+for All-Returns. Because the two strategies use different
+monitoring definitions, their absolute reward levels should
+not be compared directly. Table 5 shows that All-Returns
+raises Jjudge </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our evaluation resets all memory states after each episode,
+so it measures within-episode persistence and cross-
+benchmark transfer of the learned policy rather than
+cross-session or cross-user memory retention. The mem-
+ory operation policy is trained on constructed HotpotQA
+states and evaluated with two Qwen backbones; the find-
+ings may not transfer to other model families or domains.
+HotpotQA Jjudge and MQ use a fixed proprietary Qwen-
+Max snapshot, which limits fully independent replication
+despite disclosure of the snapshot and prompts. The frozen
+DeepSeek-V3.2 teacher and verifiers also introduce offline
+training cost. Finally, learned verifier scores may inherit
+evaluator errors, and the present study does not establish
+robustness under adversarial, privacy-sensitive, or conflict-
+ing memory content.
+StrategyJ judge↑TN↓MQ↑TC
+Answer-Only 0.531 2,352 0.491 4.47
+All-Returns 0.628 </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The HotpotQA Jjudge and MQ metrics use the fixed
+qwen-max-2025-01-25 snapshot. The evaluator is inde-
+pendent of the DeepSeek-V3.2 teacher and the local and
+global verifiers. It does not generate SFT targets, provide
+training rewards, or participate in a memory transition.
+Qwen-Max follows the configured deterministic evalu-
+ation protocol. The configured protocol determines its
+decoding and output limits. Every example is evaluated
+independently, and the output must contain one number
+in[0 , 1]. Malformed outputs follow the configured retry
+handling.
+The answer judge compares the question, ground-truth
+answer, and agent answer. Semantically equivalent concise
+answers can receive full credit. Partially correct answers
+receive an intermediate score, while irrelevant or contra-
+dictory answers receive a score close to zero. The following
+block gives the complete answer-judge prompt. </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +326,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Contextual Information Policy Optimization for Search Agents</h1>
           <p class="hero-copy">Xingyu Guo, Wei Chen, Linlin Yang, Baochang Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,284 @@
             <p>Search agents extend large language models beyond static parametric memory by enabling them to acquire and use external evidence during multi-step reasoning. For knowledge-intensive tasks involving complex or evolving information, their reliability depends not only on retrieving relevant evidence but also on using i...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The paper tackles a known failure mode (prior-driven confirmation bias in agentic search) with a well-motivated, annotation-free contrastive masking formulation, supported by rigorous experimental comparisons, ablations, and behavioral trajectory analyses.</p>
+      <p>The work acknowledges computational training overhead from the extra masked forward pass and restricts evaluation primarily to single/multi-hop question-answering with a single retrieval tool.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-14T07:54:12+00:00.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:18:05.887554+00:00.</p>
+        <p>Coverage: 58496 of 58496 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>external evidence at intermediate rea-
+soning steps. For each reasoning step after retrieval, CIPO
+constructs a local contrastive signal by comparing the gen-
+erationlikelihoodofanactionwhenevidenceisvisiblewith
+that when evidence is masked. This comparison yields the
+Evidence-Access Log-Likelihood Ratio (EALR), which di-
+rectly quantifies the sensitivity of the current reasoning ac-
+tiontothemostrecentlyretrievedpassageswithoutrequiring
+an external reward model or human annotations. CIPO con-
+verts EALR into dense rewards at each reasoning turn and
+combinestheserewardswithglobaloutcomesupervisionfor
+the final answer. It therefore penalizes ineffective reasoning
+stepsthatmakeguessesfrominternalparametricknowledge
+without actually using retrieved external evidence.
+Insummary,themaincontributionsofthispaperareasfol-
+lows:(i)We identify reward misalignment caused by prior-
+driven reasoning </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>information
+blockE i,t by setting the corresponding attention logits to
+−∞before the softmax operation. All other attention rela-
+tions remain unchanged: target tokens retain access to the
+trajectory prefixhi,t and to preceding target tokensy&lt;j.
+We denote this attention-masked condition byM(Ei,t).
+Its action log-likelihood is
+ℓmask(ai,t+1) =
+mX
+j=1
+logπ θold (yj |h i,t, M(Ei,t), y&lt;j).
+(4)
+Maskingdoesnotdeleteorreplacetheinformationtokens.
+Tokenidentities,sequencelength,positionindices,preceding
+trajectory history, and model parameters remain unchanged.
+Only the next-turn action tokens&#x27; attention access to the im-
+mediately preceding&lt;information&gt;block is removed.
+Wedefinethetoken-averagedEALRforthetransitionfrom
+turntto turnt+ 1as
+sealri,t = 1m [ℓvis(ai,t+1)−ℓ mask(ai,t+1)]
+= 1m log πθold (ai,t+1 |h i,t, Ei,t)πθold (ai,t+1 |h i,t, M(Ei,t)) . </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(5)
+Bothlikelihoodsarecomputedbyteacherforcingthesame
+collected next-turn action through the frozen rollout policy
+πθold. Therefore, EALR requires neither an additional tra-
+jectory rollout nor an external reward model. The resulting
+reward is detached and kept fixed during the corresponding
+policy update to maintain a fixed credit signal.
+A positive EALR means that access to the retrieved in-
+formation increases the likelihood of the observed next-turn
+reasoningandsearchaction.Avaluenearzeroindicatesthat
+thesameactionisalmostequallylikelywithoutaccesstothat
+information, while a negative value indicates that masking
+the information makes the action more likely.
+For the sequence-level log-likelihood ratio,
+S(a;h, E) = log πθold (a|h, E)πθold (a|h, M(E)) .(6)
+Its expectation under the evidence-visible policy is
+Ea∼πθold [S(a;h, E)] =DKL
 
-        <ul><li>The contribution is stated explicitly. — page 2</li><li>Limitations or threats to validity are acknowledged. — page 1</li><li>Code, data, or research artifacts are described as available. — page 1</li><li>No suitable baseline comparison was detected in the available text.</li><li>No quantitative, user, expert, or operational evaluation was detected in the available text.</li><li>Comparative claims were detected without a suitable baseline in the available text.</li></ul>
+πθold (· |h, E)∥
+πθold (· |h, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>standardizing the respective rewards
+across all valid turns in the group:
+˜ri,k =
+
+
+
+realri,k −mean(realr)
+std(realr) ,1≤k &lt; T i,
+routi −mean(rout)
+std(rout) , k=T i.
+(8)
+While˜ri,k captures the relative quality of each individual
+turn, it ignores the impact of current decisions on future
+turns. To incorporate such long-horizon dependencies, we
+compute the turn-level discounted return (advantage)ˆAi,t
+for turntvia discounted accumulation:
+ˆAi,t =
+TiX
+j=t
+γj−t ˜ri,j,(9)
+whereγ∈(0,1]is the discount factor. This formulation
+integrates local evidence-dependence feedback with global
+task-successsupervision,yieldingturn-leveladvantagesthat
+propagate both signals across the full reasoning trajectory.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>all
+precedingtokensuptostepsintrajectoryi.Here,θandθ old
+represent the parameters of the current policy and the old
+behavior policy used for trajectory sampling, respectively.
+We first define the clipped loss for a single decision tokens:
+LCLIPi,s (θ) = minρi,s(θ) ˆAi,t(s),
+clip(ρi,s(θ),1−ϵ,1 +ϵ) ˆAi,t(s)
+
+,
+(10)
+whereϵisahyperparameterdeterminingtheclippingbound
+to prevent destructively large policy updates.
+TheoverallCIPOobjectiveisthendefinedastheexpected
+return minus a KL divergence penalty:
+JCIP O(θ) =Eq,τ
+&quot;
+1
+G
+GX
+i=1
+1
+|Mi|
+X
+s∈Mi
+LCLIPi,s (θ)
+−βD KL (πθ||πref )
+#
+,
+(11)
+whereE q,τ is shorthand forE q∼D,τ∼π θold, indicating theexpectation over queriesqfrom the datasetDand trajec-
+toriesτsampled from the old policy.Gis the group size
+of rollouts per query.βis the coefficient for the per-token
+Kullback-Leibler (KL) divergence penalty against the refer-
+ence modelπ ref, which </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets &amp; Metrics.We evaluate the effectiveness of
+the proposed framework across both in-domain and out-of-
+domain question-answering benchmarks within an agentic
+search setting. The in-domain evaluation comprises Natu-
+ral Questions (Kwiatkowski et al. 2019), TriviaQA (Joshi
+et al. 2017), HotpotQA (Yang et al. 2018), and 2WikiMulti-
+HopQA (Ho et al. 2020). For the out-of-domain evaluation,
+weutilizeMuSiQue(Trivedietal.2022),Bamboogle(Press
+etal.2023),andPopQA(Mallenetal.2023).Wetrainonthe
+Methods In-domain Out-of-domain Avg.
+NQ TQ HotpotQA 2Wiki MuSiQue Bamboogle PopQA
+Qwen2.5-7B-Base/Instruct
+CoT 0.252 0.301 0.284 0.261 0.155 0.354 0.372 0.283
+CoT+RAG 0.312 0.385 0.364 0.342 0.201 0.402 0.461 0.352
+Search-R1-base 0.331 0.447 0.457 0.434 0.265 0.450 0.430 0.402
+Search-R1-instruct 0.285 0.362 0.401 0.382 0.223 0.481 0.472 0.372
+R1-searcher 0.345 0.461 0.462 0.441 0.281 0.472 0.456 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.357 0.381 0.240 0.358 0.418 0.350
+ReasonRAG 0.393 0.496 0.414 0.400 0.288 0.381 0.454 0.404
+GiGPO 0.415 0.540 0.413 0.391 0.272 0.383 0.450 0.409
+IGPO 0.438 0.613 0.405 0.366 0.203 0.388 0.387 0.400
+CIPO(Ours) 0.458 0.652 0.4380.437 0.307 0.427 0.471 0.456
+Table 1: Main results on in-domain and out-of-domain question answering benchmarks. We report F1 scores. Bold numbers
+indicate the best result within each backbone block, and underlined numbers indicate the second-best result.
+training splits of the in-domain datasets and evaluate on the
+test splits of all seven datasets. To ensure consistency with
+priorwork(Wangetal.2026b),Wereporttheword-levelF1
+score as the primary evaluation metric, which is computed
+as the harmonic mean of precision and recall between the
+predicted responses and the reference answers.
+Baselines.We compare CIPO with three categories of
+baselines. The first </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports word-level F1 on four in-domain and
+three held-out out-of-domain question-answering bench-
+marks.CIPOconsistentlyachievesthehighestmacro-average
+F1scoresforbothevaluatedmodelsizes.Specifically,utiliz-
+ing the Qwen2.5-7B-Instruct model allows CIPO to reach a
+score of 0.504, which exceeds the next best method (IGPO
+at 0.457) by 4.7 F1 points. Similarly, the Qwen2.5-3B-
+InstructbackboneenablesCIPOtoscore0.456,surpassingits
+strongest competitor (GiGPO at 0.409) by an identical mar-
+ginof4.7points.Thisconsistentimprovementdemonstrates
+that CIPO&#x27;s advantages are effective across model scales
+rather than being exclusive to larger architectures within the
+evaluated Qwen2.5 model family.
+When analyzing the individual datasets, the 7B iteration
+of CIPO secures the highest results on Natural Questions,
+TriviaQA, HotpotQA, MuSiQue, and Bamboogle. The 3B</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 evaluates the individual and combined effects of
+terminal outcome supervision and EALR. We addition-
+ally report evidence utilization metrics, including answer-
+supportive evidence utilization (Sup.) and irrelevant evi-
+dence utilization (Irr.), their definitions and evaluation pro-
+tocolareprovidedinAppendixE.Comparedwithoutcome-
+only training, EALR-only training improves the average F1
+from0.336to0.393forthe3Bmodelandfrom0.372to0.430
+for the 7B model. It also substantially increases supportive-
+evidence utilization, from 18.6% to 43.8% for the 3B model
+andfrom21.9%to48.5%forthe7Bmodel.However,thecor-
+responding irrelevant-evidence utilization rates increase to
+31.7% and 28.9%, respectively, indicating that EALR alone
+encourages evidence responsiveness but does not fully dis-
+tinguish useful evidence from irrelevant content.
+Combining EALR with outcome supervision yields </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>samples
+Figure 4: Prior-driven rates during training. CIPO maintains
+lower measured rates than IGPO on both all validation sam-
+ples and correctly answered samples.
+answer-supportive evidence. We further investigate whether
+CIPOpromotesselectiveratherthanindiscriminateevidence
+dependence through counterfactual masking experiments in
+Appendix E.
+Model Outcome EALR Sup.↑Irr.↓ID OOD Avg.
+3B
+✓18.6 12.4 0.326 0.349 0.336
+✓43.8 31.7 0.407 0.374 0.393
+✓ ✓55.2 10.6 0.496 0.402 0.456
+7B
+✓21.9 11.3 0.358 0.392 0.372
+✓48.5 28.9 0.437 0.422 0.430
+✓ ✓60.7 9.1 0.544 0.452 0.504
+Table 2: Reward ablation summarized by domain-level F1.
+ID and OOD are averages over the four in-domain and three
+out-of-domain benchmarks. Full results are in Appendix A.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>60 80 100
+ IGPO
+CIPO
+(a) All test samples (b) Correctly answered samples
+Figure 5: Evidence-driven rates on the test sets across seven
+benchmarks. CIPO improves the measured rate on all test
+samples and on correctly answered trajectories.
+Algorithm In-domain Out-of-domain Avg.
+NQ 2Wiki MuSiQue Bamboogle
+RLOO 0.378 0.323 0.227 0.457 0.410
+PPO 0.394 0.322 0.233 0.489 0.421
+GRPO 0.411 0.346 0.255 0.476 0.429
+DAPO 0.401 0.358 0.264 0.501 0.443
+GSPO 0.422 0.353 0.290 0.498 0.454
+CIPO0.467 0.460 0.322 0.552 0.504
+Table 3: Comparison with alternative RL algorithms on
+Qwen2.5-7B-Instruct. Full results are in Appendix A.
+evidence-drivenratesthanIGPOonbothalltestsamplesand
+correctly answered trajectories, yielding a larger radar area
+inbothpanels.Inparticular,theoverallevidence-drivenrate
+increases from 29.9% for IGPO to 41.9% for CIPO, while
+the rate among correct trajectories increases from </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare CIPO with RLOO, PPO, GRPO, DAPO, and
+GSPO using Qwen2.5-7B-Instruct as the base model. Ta-
+ble 3 reports representative single-hop and multi-hop re-
+sults from both the in-domain and out-of-domain evalua-
+tion regimes. Complete results on all seven benchmarks are
+provided in Appendix A. Among the evaluated approaches,
+CIPO achieves the highest average F1 of 0.504, exceeding
+thestrongestcompetingaverage,achievedbyGSPO(0.454),
+by 5.0 F1 points. The improvement is also reflected across
+all four representative benchmarks: CIPO improves over the
+strongestalternativefrom0.422to0.467onNQ,from0.358
+to 0.460 on 2Wiki, from 0.290 to 0.322 on MuSiQue, and
+from 0.501 to 0.552 on Bamboogle. These gains cover both
+single-hop and multi-hop question answering in the two
+evaluation regimes, demonstrating stronger aggregate per-
+formance under the reported experimental configuration.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following the efficiency analysis in Search-R2 (He et al.
+2026), we assess the practical training overhead of EALR
+relative to GRPO. EALR requires one additional evidence-
+masked scoring pass during training. Table 4 reports the
+resultingper-stepwall-clocktimerelativetoGRPO,together
+with the relative average-F1 improvement. The G/C met-
+ric is defined as the relative F1 gain divided by the rel-
+ative training-time increase. For Qwen2.5-3B-Instruct, the
+per-step time increases from 223.6 to 244.1 seconds, corre-
+spondingtoa9.17%overhead,whiletherelativeaverage-F1
+gain is 12.00%. For Qwen2.5-7B-Instruct, the per-step time
+increases from 417.2 to 436.5 seconds, or 4.63%, together
+with a 17.48% relative average-F1 gain. The gain-to-costra-
+tiosare1.31and3.78,respectively,indicatingthattherelative
+F1improvementsexceedthecorrespondingrelativetraining-
+time increases for both backbones. EALR </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outperforms the full-trajectory variant on all seven benchmarks, improving the average F1 from
+0.342to0.456.Thesubstantialgainof11.4F1pointsindicatesthatextendingthescoringtargettothefulltrajectoryintroduces
+Table9:CounterfactualmaskinganalysisonQwen2.5-3B-Instruct.Allvariantsusethesameterminaloutcomerewardanddiffer
+only in the span masked when constructing the evidence-sensitivity reward.
+Method Sup.↑Irr.↓Evidence Selectivity↑ID OOD Avg. F1
+Random-context Mask 35.0 34.5 2.1 0.415 0.338 0.382
+Supportive-Evidence-Only Mask62.514.2 60.2 0.488 0.395 0.448
+Non-supportive-Evidence-Only Mask 28.4 45.3 -20.5 0.375 0.305 0.345
+CIPO (Ours) 55.2 10.6 66.7 0.496 0.402 0.456
+interference from later decisions and retrieval results, thereby weakening turn-level credit assignment. These results support
+using the immediate next-turn action as the target of EALR.
+E Selective Evidence Dependence under </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+answer-supportive evidence than on non-supportive evidence, with a higher value indicating more selective and task-relevant
+evidence dependence.
+As shown in Table 9, randomly masking an equally sized context span yields an Evidence Selectivity score of only 2.1,
+despite obtaining moderate supportive- and irrelevant-evidence utilization rates. This result indicates that generic masking
+or context perturbation does not naturally produce selective evidence use. Moreover, masking only non-supportive evidence
+leads to negative selectivity (−20.5), the highest irrelevant-evidence utilization (45.3), and the lowest average F1 (0.345).
+Thus, encouraging sensitivity to arbitrary retrieved content can reinforce dependence on unhelpful evidence and degrade task
+performance.
+The supportive-evidence-only variant substantially improves evidence utilization and reaches an average F1 of 0.448, </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each evaluated trajectory, we first identify evidence passages that support the reference answer. For datasets with existing
+evidenceannotations,wedirectlyusetheprovidedannotations.Fordatasetswithoutexplicitsupportingevidenceannotations,we
+use DeepSeek-V4-Flash to extract evidence passages that support the reference answer. Each automatically identified evidence
+span is manually checked to remove incorrect or insufficient evidence annotations. The verified evidence annotations are used
+only for evaluation and are never provided as supervision during CIPO training. Therefore, the behavioral evaluation does not
+introduce additional evidence-level training signals.
+Given the retrieved evidence, reasoning trajectory, and final answer, we use GPT-5.5 as the external LLM judge to classify
+each trajectory asprior-drivenorevidence-driven. The judge determines whether the key reasoning steps </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Distilling Model-Inherent Reasoning Circuit for Large Language Models</h1>
           <p class="hero-copy">Wenshui Luo, Jialiang Tang, Jie Yang, Chen Gong</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,338 @@
             <p>Knowledge Distillation (KD) is widely adopted to compress Large Language Models (LLMs) by aligning the output distributions of teacher model and student model. However, output matching alone does not explicitly characterize the internal computations reflecting the teacher&#x27;s reasoning capability, and directly alignin...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a scoped contribution with theoretical grounding, well-specified implementation details, and strong empirical validation on standard benchmarks with independent objective metrics (pass@1 correctness).</p>
+      <p>The manuscript documents runtime trade-offs and acknowledges that while inference requires no extra compute, training incurs additional forward passes and upfront discovery time.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:21:24.726519+00:00.</p>
+        <p>Coverage: 106101 of 106101 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Knowledge Distillation (KD) is widely adopted
+to compress Large Language Models (LLMs)
+by aligning the output distributions of teacher
+model and student model. However, output
+matching alone does not explicitly character-
+ize the internal computations reflecting the
+teacher&#x27;s reasoning capability, and directly
+aligning the representations of paired Trans-
+former components risks disrupting the stu-
+dent&#x27;s intrinsic reasoning pattern. To address
+these limitations, we propose model-inherent
+Reasoning Circuit Distillation (RCD). RCD
+characterizes model-inherent reasoning pat-
+terns as critical circuits formed by Transformer
+edges, with a separate circuit identified for each
+model using Edge Attribution Patching with In-
+tegrated Gradients. Subsequently, to transfer
+the teacher&#x27;s reasoning capability, RCD aligns
+the predictive effects of both circuits by match-
+ing the logit variations </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model. Since
+evaluating every edge through a separate interven-
+tion requires millions of forward passes, which
+is computationally prohibitive, an approximation
+method with integrated gradients (EAP-IG (Hanna
+et al., 2024)) is adopted. After the identification of
+model-inherent reasoning circuits, RCD matches
+the predictive effects of the two circuits by align-
+ing the logit variations caused by attenuating each
+circuit. To capture different transitions in reason-
+ing (Dutta et al., 2024), we discover circuits under
+three modes, namely, prompt-to-reasoning, step-to-
+next-step, and reasoning-to-answer. These modes
+capture how reasoning begins, progresses between
+steps, and produces the final answer, respectively.
+Overall, RCD aligns predictive effects through each
+model&#x27;s own reasoning circuit to narrow the capac-
+ity gap between teacher and student.
+Our contributions are summarized as </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2024) to identify the reasoning
+circuit for a given task. Here, the original patch-
+ing method applies causal interventions to edge
+activations and attributes the resulting changes in
+task predictions to individual edges. For an edge
+e= (u e, ve) with source node ue and target node
+ve and an example X, let zoutM,ue(X)∈R |X|×d M
+be the source activation of e. The attribution score
+ofe∈ EM defined by EAP is
+sM,e :=EX,X cf [LLM (X)
+−LL M (X; do(e←z outM,ue(X cf )))], (2)
+where do(·) denotes an intervention (a.k.a., patch-
+ing) that replaces the edge activation with its coun-
+terfactual value (Syed et al., 2024). Since it is
+computationally prohibitive to calculate sM,e for
+all edges in an LLM, EAP-IG approximates it by
+interpolating between the two input embeddings as
+E(α)M (X, Xcf ) = (1−α)E M (X cf ) +αE M (X)∈
+R|X|×d M for α∈[0,1] . It then calculates estimated
+scores with this shared </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Based on the discovered circuits of teacher and
+student, we propose Reasoning Circuit Distillation
+(RCD) to align their effects on prediction. This de-
+sign aims to preserve the inherent reasoning pattern
+learned by MS during pre-training, which is criti-
+cal for performance improvement of student model.
+The proposed RCD comprises three operations: ob-
+taining clean predictions from MT and MS, atten-
+uating the model-inherent circuit in each model to
+measure the induced logit variation, and aligning
+the two variations at selected tokens. In detail, for
+a response position t, let zM,t(C;X i, ρ)∈R |V|
+denote the logit vector of MM over vocabulary V
+when the activation transmitted by every edge in C
+is scaled by 1−ρ . Here, ρ∈[0,1] is a hyperparam-
+eter that controls edge attenuation. The effect on
+token prediction induced by the discovered circuit
+bCM is defined as
+∆M,t( bCM ;X i, ρ) </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>i is
+denoted by Hi. Subsequently, we align the predic-
+tion effects of the two model-inherent circuits bCT
+and bCS using
+LRCD(θS;ρ) = 1|B| X
+X i∈B
+1
+|Hi|
+X
+t∈Hi
 
-        <ul></ul>
+
+
+sg∆T,t( bCT;X i,ρ)−∆S,t( bCS;X i,ρ)
+
+
+2 , (6)
+where sg(·) denotes the stop-gradient operation. In
+this objective, MT provides a fixed target effect,
+and only θS is optimized. Unlike direct logit match-
+ing (Boizard et al., 2025), RCD aligns prediction
+effects of circuits via Eq. (6) without requiring cor-
+respondence between Transformer components.
+Finally, RCD can be added as an auxiliary loss
+to any base distillation objective Lbase(θS) such as
+KL divergence and α-β-divergence (Wang et al.,
+2025a), and the complete training objective is
+L(θS) =L base(θS) +λ RCDLRCD(θS;ρ),(7)
+where λRCD controls the strength of effect align-
+ment between circuits. The complete algorithm
+description is deferred to Appendix B.
+We also </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen2-Math-7B-Instruct
+→Qwen2-Math-1.5B
+Qwen2.5-Math-7B-Instruct
+→Qwen2.5-Math-1.5B
+GSM8K MATH Avg. GSM8K MATH Avg.
+MT 87.95 70.70 79.32 94.47 77.66 86.06
+MS 31.69 20.48 26.09 36.69 31.74 34.21
+SFT 78.17 45.38 61.77 80.67 48.14 64.40
+Naive KD (Hinton et al., 2015) 62.98±4.75 36.14±2.33 49.56±3.38 77.33±2.79 58.02±4.32 67.68±3.50
+SeqKD (Kim and Rush, 2016) 75.84±0.50 46.07±0.40 60.96±0.06 84.54±0.69 69.17±0.19 76.85±0.36
+ABKD (Wang et al., 2025a) 76.57±0.53 53.74±1.07 65.16±0.80 84.28±0.39 69.51±0.48 76.90±0.06
+ResidualKD (On et al., 2026) 74.68±0.99 40.11±3.25 57.39±1.15 75.79±0.27 45.31±1.40 60.55±0.64
+Causal Distillation (Wu et al., 2022) 69.90±0.40 42.30±0.95 56.10±0.67 82.74±1.77 66.16±1.03 74.45±1.35
+Circuit Distillation (Wadhwa et al., 2025) 57.75±3.41 29.77±3.39 43.76±3.21 68.46±3.07 50.61±1.43 59.54±2.24
+CSM (Kim et al., 2026) 68.39±0.65 43.04±1.45 55.71±1.04 79.91±2.22 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>63.90±1.34 71.90±1.65
+AMiD (Shin et al., 2026) 75.79±0.2354.55±0.9565.17±0.55 82.29±0.76 68.57±0.28 75.43±0.46
+ULD (Boizard et al., 2025) 78.09±0.61 47.88±0.11 62.98±0.26 79.81±0.50 52.67±0.45 66.24±0.38
+Naive KD + RCD 69.14±0.65 41.98±0.37 55.56±0.94 83.17±0.40 67.80±0.60 75.48±0.48
+ABKD + RCD78.51±1.1354.14±0.4066.32±0.36 84.99±0.69 69.52±0.44 77.26±0.33
+Table 1: Comparison of pass@1 accuracy (%) for mathematical reasoning task. Results are reported as mean ± std
+over three independent trials, and the best KD result in each column is shown inbold.
+the ground-truth faithful circuit with high probabil-
+ity. Moreover, the RCD loss controls the popula-
+tion discrepancy in predictive effects between the
+ground-truth circuits of teacher and student.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen2.5-Coder-7B-Instruct→Qwen2.5-Coder-1.5B
+HumanEval HumanEval+ MBPP MBPP+ Avg.
+MT 91.46 84.15 82.28 71.16 82.26
+MS 40.85 33.54 71.43 60.05 51.47
+SFT 54.88 48.17 75.93 61.38 60.09
+Naive KD (Hinton et al., 2015) 53.66±3.17 45.93±2.88 75.04±0.77 63.05±0.16 59.42±1.28
+SeqKD (Kim and Rush, 2016) 54.68±0.70 47.76±1.27 73.10±1.25 60.40±1.36 58.99±1.09
+ABKD (Wang et al., 2025a) 53.46±1.27 45.73±1.22 74.07±0.53 62.87±0.40 59.03±0.48
+ResidualKD (On et al., 2026) 46.75±1.86 39.43±1.86 68.25±1.06 55.64±1.25 52.52±1.11
+Causal Distillation (Wu et al., 2022) 56.51±1.2749.19±1.2774.07±0.00 62.34±0.55 60.53±0.75
+Circuit Distillation (Wadhwa et al., 2025) 38.01±1.41 33.33±0.93 61.38±2.68 50.79±2.52 45.88±1.78
+CSM (Kim et al., 2026) 52.85±3.07 45.53±3.92 74.69±0.81 63.32±0.85 59.10±1.93
+AMiD (Shin et al., 2026) 53.25±2.31 45.32±1.27 73.63±0.76 62.61±0.31 58.71±0.90
+ULD (Boizard et al., 2025) 51.83±2.66 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>44.51±2.80 73.46±1.25 61.82±1.88 57.90±1.97
+Naive KD + RCD56.71±0.8648.14±2.5975.40±0.56 63.10±0.19 60.84±0.96
+ABKD + RCD 54.57±1.29 47.26±0.43 73.02±0.37 62.43±0.05 59.32±0.52
+
+DeepSeek-Coder-6.7B-Instruct→DeepSeek-Coder-1.3B
+HumanEval HumanEval+ MBPP MBPP+ Avg.
+MT 71.34 62.20 77.78 67.46 69.69
+MS 32.93 26.83 57.41 48.15 41.33
+SFT 39.63 35.98 63.76 50.79 47.54
+Naive KD (Hinton et al., 2015) 35.57±0.35 31.10±0.00 61.02±0.15 50.00±0.70 44.42±0.14
+SeqKD (Kim and Rush, 2016) 33.74±1.27 28.46±2.14 60.67±0.40 49.65±0.85 43.13±0.91
+ABKD (Wang et al., 2025a) 37.40±1.27 32.32±0.61 62.17±1.06 50.97±1.55 45.71±1.05
+ResidualKD (On et al., 2026) 36.39±1.4132.93±1.2261.46±1.33 49.73±1.15 45.13±0.82
+Causal Distillation (Wu et al., 2022) 35.78±1.27 31.51±1.27 61.38±0.80 50.62±0.80 44.82±0.84
+Circuit Distillation (Wadhwa et al., 2025) 27.13±1.06 23.63±1.04 15.81±2.92 13.62±2.35 20.05±1.20
+CSM (Kim et </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2026) 35.98±0.61 30.90±0.35 61.20±1.22 50.26±1.59 44.58±0.61
+AMiD (Shin et al., 2026) 36.39±0.35 31.10±0.61 63.23±1.47 51.68±1.98 45.59±1.03
+ULD (Boizard et al., 2025) 36.39±0.35 32.32±0.61 62.88±0.31 51.41±0.31 45.75±0.11
+Naive KD + RCD 35.98±0.93 30.49±0.70 61.90±0.79 49.74±0.40 44.53±0.37
+ABKD + RCD39.63±0.67 32.93±0.46 63.76±0.65 52.12±0.55 47.11±0.57
+Table 2: Comparison of pass@1 accuracy (%) for code generation task. Results are reported as mean ± std over
+three independent trials, and the best KD result in each column is shown inbold.
+Transformer components limits the performance
+improvement of student when teacher and student
+rely on different reasoning circuits. For code gen-
+eration, Naive KD + RCD and ABKD + RCD
+achieve the highest average accuracies of 60.84%
+and 47.11% on Qwen2.5-Coder and DeepSeek-
+Coder, respectively. Overall, these results suggest
+that KD based on </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>token
+positions. This suggests that tokens with high en-
+tropy are critical forks leading to diverse reasoning
+paths (Wang et al., 2025b). Additionally, variants
+(c)-(e) show that using the circuit uncovered by a
+single mode fails to achieve performance compara-
+Ablation Pass@1 accuracy(%)
+(a) Random circuit 72.46
+(b) Random token selection strategy 73.73
+(c) w/ prompt-to-reasoning mode 68.35
+(d) w/ step-to-next-step mode 69.72
+(e) w/ reasoning-to-answer mode 70.51
+(f) RCD (ours)75.26
+Table 4: Ablation results on the Qwen2.5-Math series,
+averaged over GSM8K and MATH. Each w/ variant
+uses only the top 500 edges of a specific mode.
+ble to that of the entire design in (f). Therefore, all
+the components adopted in our RCD are important
+for improving task performance.
+Additional experiments on the justification of
+theoretical results, parametric sensitivity analysis,
+the circuit preservation </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>128Z
+2
+M G2M log(2EM |R|/δ)/γ 2M, then Pr( bCM =
+C⋆M )≥1−δ.
+Theorem 1 ensures that EAP-IG recovers C∗M
+with high probability when every mode has suffi-
+cient score separation and the number of discovery
+examples n and the number of interpolation points
+m are sufficiently large. Based on this theorem, we
+next show in Theorem 2 that the empirical effect
+alignment over the discovered circuit via EAP-IG
+generalizes to the population risk defined over cir-
+cuitC ∗M, namely
+RGT(θS;ρ) =E X
+h
+1/|H(X)|
+X
+t∈H(X)
+∥∆T,t(C ⋆T;X, ρ)−∆ S,t(C ⋆S;X, ρ)∥2
+i
+.
+Here, H(X) denotes the index set of high-entropy
+response tokens selected for X according to the
+predictive entropy of MT, analogously to Hi in
+Eq. (6).
+Theorem 2(Effect Alignment of Ground-truth
+Circuits).Under Assumptions 1 and 2, for each
+M ∈ {MT,M S} and r∈ R , let aM,r :=
+γM,r /2−2 ZM κM −ZM HM /m. Suppose aM,r &gt;
+0,∀r∈ R. Then, for every </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>δ∈(0,1) , with proba-
+bility at least1−δ, it holds that
+RGT(θS;ρ)≤ LRCD(θS;ρ)
++ 2(ZT +ZS)
+r
+log(2/δ)
+2N + 4δ ZTpT + ZSpS,
+where, for each M∈ {T,S} , pM :=P
+r∈R 2EM exp[−na2M,r /(8Z2M G2M )] is an up-
+per bound on the probability that the discovered
+circuit forM M differs fromC ⋆M.
+Theorem 2 decomposes the population risk with
+ground-truth circuits into the proposed RCD loss
+in Eq. (6), an O(N −1/2) generalization gap, and a
+recovery term that decays exponentially with the
+number of discovery examples n. Therefore, the
+predictive effects of the ground-truth circuits can
+be aligned when RCD loss is small and both the
+discovery and alignment sample sizes are large.
+We now prove Theorems 1 and 2. Specifically, in
+Sections C.1–C.2, we derive bounds on the attribu-
+tion error terms induced by EAP-IG and then pro-
+vide the circuit recovery guarantee in Theorem 1.
+Additionally, in Sections </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>problems
+covering seven subjects and five difficulty levels.
+Each problem is accompanied by a step-by-step
+solution. We use the complete test split of 5,000
+problems for evaluation.
+• WizardCoder (code generation).The Wizard-
+Coder corpus (Luo et al., 2024) is constructed
+by applying Evol-Instruct (Xu et al., 2024) to
+Code Alpaca, progressively increasing instruc-
+tion complexity by adding constraints, deepening
+reasoning requirements, and imposing efficiency
+requirements. The resulting corpus contains
+approximately 78K evolved code instruction–
+response pairs. After removing invalid examples,
+we randomly select approximately 50K pairs as
+the fixed distillation set.
+• HumanEval and HumanEval+ (code genera-
+tion).HumanEval (Chen et al., 2021a) contains
+164 hand-written Python programming problems.
+Each problem specifies a function through its sig-
+nature and docstring and is paired with </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hidden
+unit tests for functional-correctness evaluation.
+HumanEval+ retains the same problems while
+substantially extending their test suites. We eval-
+uate on all 164 problems and report both Hu-
+manEval and HumanEval+ results following the
+EvalPlus protocol (Liu et al., 2023).
+• MBPP and MBPP+ (code generation).Mostly
+Basic Python Problems (MBPP) (Austin et al.,
+2021) contains approximately 1,000 crowd-
+sourced Python problems designed for entry-
+level programmers. Each problem provides a
+natural-language task description, a reference so-
+lution, and three test cases. MBPP+ supplements
+the original problems with more comprehensive
+tests; we report both MBPP and MBPP+ results
+under the EvalPlus protocol (Liu et al., 2023).</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>extract the final
+numerical answer from the boxed expression or
+final-answer marker and compare it with the refer-
+ence answer after removing formatting differences
+such as commas. For MATH, we extract the final
+boxed expression and determine correctness after
+LaTeX normalization, numerical comparison, and
+symbolic-equivalence checking. For code gener-
+ation, we use the direct-completion prompts pro-
+vided by EvalPlus (Liu et al., 2023) and greedily
+generate one completion per problem with at most
+1,024 new tokens. EvalPlus executes the gener-
+ated programs against the base and augmented test
+suites for all 164 HumanEval and 378 sanitized
+MBPP problems. We report pass@1 accuracy on
+HumanEval, HumanEval+, MBPP, and MBPP+,
+where a completion is counted as correct only if
+it passes all the corresponding tests. For the main
+experiments, we report the mean and standard de-
+viation over three </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>random seeds for each distilla-
+tion method. For each seed, we compute the arith-
+metic mean of the accuracies across the evaluation
+benchmarks for each model pair. The Avg. column
+reports the mean and standard deviation of these
+per-seed averages across the three seeds.</blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Runtime analysis.The proposed RCD requires
+one additional forward pass through each model to
+measure the logit variations induced by attenuating
+the reasoning circuit. Despite this additional com-
+putation, the computational overhead of our RCD
+remains competitive with that of baseline methods.
+Fig. 10 compares the performance and runtime for
+all methods, both averaged across the four teacher–
+student model pairs. In this figure, we can observe
+that ABKD + RCD achieves the highest overall
+performance of 62.50 with an average runtime of
+1.49 hours, substantially faster than Causal Distil-
+lation (1.88 hours), ResidualKD (2.45 hours), and
+SFT (2.76 hours). It therefore lies on the empiri-
+cal Pareto frontier and offers a favorable trade-off
+between performance and runtime.
+Notably, the reported runtime for our method
+excludes the time spent on circuit discovery. For a
+fixed task and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +422,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +438,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:30</li><li>Last seen by Paper Scout: 2026-12-07 08:14:09</li></ul>
+            <ul><li>Metadata sources: arxiv, openalex</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:30</li><li>Last seen by Paper Scout: 2026-12-07 14:51:03</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2612.03091</li><li>arXiv: 2612.03091</li><li>OpenAlex: W7242346146</li><li>arXiv IDs: 2612.03091</li><li>OpenAlex IDs: W7242346146</li></ul>
           </section>
           <section class="detail-panel">

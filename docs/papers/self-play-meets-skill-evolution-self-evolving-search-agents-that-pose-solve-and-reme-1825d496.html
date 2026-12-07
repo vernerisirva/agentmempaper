@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Self-Play Meets Skill Evolution: Self-Evolving Search Agents that Pose, Solve, and Remember</h1>
           <p class="hero-copy">Zenghuang Fu, Zhaoyang Li, Qiuyuan Ai, Haoyu Wu, Minghui Wu, Chenxu Zhao, Ante Wang, Guannan He, Changwei Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,319 @@
             <p>Self-play agents can generate training problems without questions from target benchmarks, but their curricula lack persistent state: failures affect gradients yet do not explicitly shape future practice. External skill memories preserve procedural experience but are typically learned from fixed task distributions. W...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The work addresses a clear gap between transient self-play exploration and static skill libraries with a well-motivated formulation and sound experimental validation across multiple models and benchmarks, demonstrating convincing parametric and overall performance improvements.</p>
+      <p>The authors note that improvements are not uniformly monotonic across all individual sub-benchmarks and that test-time retrieval can occasionally introduce distracting context.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-07T07:44:33+00:00.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:03:14.533253+00:00.</p>
+        <p>Coverage: 40694 of 40694 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Self-playagentscangeneratetrainingproblemswithoutques-
+tions from target benchmarks, but their curricula lack persis-
+tent state: failures affect gradients yet do not explicitly shape
+future practice. External skill memories preserve procedural
+experience but are typically learned from fixed task distribu-
+tions. We introduceSESA(Self-Evolving Skill-Augmented
+Agent), which makes procedural memory an evolving state
+of tool-augmented search self-play. A challenger poses prob-
+lems, while a separately parameterized solver alone retrieves
+skills. Informative failures are distilled into reusable skills
+and written back to memory. The updated memory changes
+solver behavior and success, which changes the challenger&#x27;s
+reward and the distribution of future problems; the result-
+ing frontier produces new failures that rewrite memory. This
+bidirectional loop makes task generation and skill </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory
+co-evolve. Because retrieved skills shape on-policy training
+trajectories, their benefits can enter the model parameters as
+wellasremainintheexternalbank,enablingmemory-freede-
+ployment and optional inference-time retrieval. Across seven
+open-domainandmulti-hopquestion-answeringbenchmarks,
+SESA improves average accuracy over SSP by 1.2–3.2 points
+across multiple backbones and surpasses the skill-augmented
+SkillRLbaselineby0.9pointsunderaunifiedevaluationpro-
+tocol. On Qwen3 models, SESA-Off retains 1.8–2.2 points
+of improvement over SSP, while the final skill bank adds
+a further 0.5–1.0 points. These results show that evolving
+skill memory is not merely an inference-time plug-in: it
+changes policy learning and the future training distribution
+while retaining value as optional external memory. Our code
+is available at </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup and Notation
+SESAtrainsatool-augmentedsearchagentthroughself-play,
+withnoexternalquestionset.Aproposer(challenger)policy
+πp generates a search problem; asolver(learner) policyπs
+attempts it by issuing retrieval queries to a fixed search tool
+and producing a final answer; and a verifiable reward com-
+parestheansweragainsttheproposer-providedtarget.Ontop
+ofthisself-playbackbone,SESAmaintainsanon-parametric
+skill memoryB: a set of retrievable, human-readable strate-
+gies that the solver consults during training and can option-
+allyretainatinferencetime,andthatgrowsfromthesolver&#x27;s
+own failures. Each skill is stored as
+s= (u, c, a, z, m),(1)
+whereuis its description,cthe trigger conditions,aavoid-
+ance cues (anti-patterns or common confusions),zreusable
+query templates, andmthe retrieval, helpfulness, and hurt
+counts used for maintenance. The training loop is organized
+into four </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gives the solver&#x27;s success rate a stable in-
+terpretation as the difficulty of proposer-generated problems
+and, crucially, lets SESA expose retrieved skills only to the
+solver. The proposer therefore adapts through reward feed-
+back without directly observing solution-oriented memory.
+Additionalmotivationandimplementationdetailsforthisin-
+formation asymmetry appear in the supplementary material.
+Agentic RL Objective
+SESAoptimizesbothroleswithacritic-freepolicy-gradient
+backend built on Group Relative Policy Optimization
+(GRPO). The solver uses the standard grouped form: for
+each generated problemx= (q, a∗), it samplesGindepen-
+dent search rollouts
+τi ∼π s(· |q,T, R(q;Bt)), i= 1, . . . , G,(3)
+whereTis the search tool andR(q;B t)is the solver-only
+retrieved skill context. Each rollout produces a final answer
+ˆai. The solver receives a verifiable answer reward,
+rs(τi, a∗) =1{Judge(ˆai, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a∗) = 1},(4)
+where the judge first checks exact match after normalization
+andotherwiseusesamodel-basedsemanticmatchagainstthe
+target answer. This reward is sparse but reliable, and is as-
+signed to the terminal response token. Because the retrieved
+contextR(q;B t)enterstheon-policyrolloutsinEq.(1),skills
+donotmerelyconditionasingleinferencepass:theyreshape
+the trajectory distribution on which the policy gradient is
+computed. Retrieved guidance is thus internalized into the
+solver parameters during training rather than acting only as
+an inference-time prompt, which is why the trained solver
+retainsmostofitsadvantageevenwiththebankdisabled(cf.
+Table 2).
+The proposer is optimized against a difficulty-shaped re-
+wardderivedfromthesamesolvergroup(definedinthenext
+section), so that it learns to pose problems near the solver&#x27;s
+competence frontier. For solver updates, GRPO normalizes
+rewards </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1G
+GX
+i=1
+1{rs(τi, a∗)&gt;0},(6)
+thefractionoftheGsolverrolloutsthatsucceedonproblem
+x.
+Rather than hard-filtering batches, SESA shapes the pro-
+poser&#x27;s reward so that the challenger is trained togener-
+atefrontier-difficulty problems in the first place. A naïve
+complement-of-accuracyreward1−ˆps(x)encouragesharder
+questions but over-rewards unsolvable ones and destabi-
+lizes self-play. SESA instead uses a bell-shaped, endpoint-
+penalized reward,
+rp(x) =
 
-        <ul><li>The contribution is stated explicitly.</li><li>The available text identifies data or a benchmark used by the work. — page 1</li><li>A baseline or comparison system is described.</li><li>Quantitative evaluation signals were detected. — page 1</li><li>Limitations or threats to validity are acknowledged. — page 1</li><li>Code, data, or research artifacts are described as available. — page 1</li></ul>
+−λ,ˆp s(x)∈ {0,1},
+4(ℓ+ ˆps(x))(h−ˆps(x)),otherwise,
+(7)
+withℓ= 0,h= 1, and endpoint penaltyλ &gt;0. The re-
+ward peaks at intermediate success rates and penalizes both
+trivial (ˆps = 1) and unsolvable (ˆps = 0) questions, so the
+proposeriscontinuallypushedtoposeproblemsjustbeyond
+the solver&#x27;s current ability. As the solver improves, the same
+reward drives the challenger toward a new frontier. Failures
+sampled from this shaped distribution </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to memory.
+The updated bank strengthens the solver and raises the frontier for subsequent challenger-generated problems.
+Failure Distillation
+Failure distillation turns transient failures into durable, re-
+trievable knowledge; it is what the self-play line lacks. It
+runsasathree-phaselifecyclesynchronizedwitheachtrain-
+ing step.
+Retrieval.Beforethesolverattemptsaproblem,SESAem-
+beds the question and retrieves the top-kmost similar skills
+fromBusing a dense encoder,
+R(q;B t) = TopKs∈Bt sim(e(q), e(s)),(8)
+andprependsthemtothesolver&#x27;spromptasreferencestrate-
+gies. Retrieval is read-only and deterministic given the cur-
+rent bank, and—by asymmetric self-play—happens for the
+solver only.
+Failure collection.Afterrewardcomputation,failedsolver
+rolloutsaresummarizedintocompactrecordscontainingthe
+problem,target,retrievedevidence,prediction,andretrieved
+skill identifiers:
+Ft ={(q, a∗,ˆa, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>R(q;Bt))|r(ˆa, a∗) = 0}.(9)
+Onlyinformativefrontierfailuresentera300-recordpending
+queue. Every 10 steps, once at least 20 have accumulated,
+consolidationselectsatmost30,prioritizingrepeatedfailures
+and those unsolved despite retrieved guidance.
+Consolidation.Ajudgeabstractseachselectedfailureinto
+its trigger, distinguishing evidence, avoidance cues, and
+query templates, targeting what prior guidance missed. A
+candidate is admitted only if its E5-base-v2 cosine similar-
+ity is at most 0.93 against the bank and candidates already
+admitted in the same update:
+max
+s′∈Bt∪∆B&lt;st
+sim(e(s), e(s′))≤0.93.(10)
+After admission, the maintained bank becomes
+Bt+1 = Maintain(Bt ∪∆B t).(11)
+Seed skills are retained. A non-seed skill is evicted af-
+ter at least three retrievals if its helpful count minus hurt
+count is negative; overflow beyond 800 entries removes the
+lowest-scoring non-seed skills. At </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training data.SESAfollowsthezero-datasettingofSSP:
+training does not consume questions from any evaluation
+benchmark. We use the released SSP pool of 50,000 tar-
+get answers paired with one-, two-, or three-hop require-
+ments (16,547/16,729/16,724 seeds). Preprocessing inserts
+each pair into the challenger prompt without revealing the
+target. At every iteration, the challenger must use the search
+enginetoturnasampledseedintoaconcise,uniquelyanswer-
+able question whose solution requires the specified number
+of hops. The solver then attempts the generated question,
+and informative failures produced under the frontier-shaped
+objective enter the skill-distillation queue. This separation
+ensures that improvements on the test benchmarks reflect
+transfer from self-generated search experience rather than
+supervised exposure to their questions.
+Evaluation datasets.We evaluate on 3,125 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>held-out
+questions from seven benchmarks. Natural Questions
+(NQ)(Kwiatkowskietal.2019),TriviaQA(Joshietal.2017),
+and PopQA (Mallen et al. 2023) primarily test open-domain
+factual retrieval; HotpotQA (Yang et al. 2018), 2WikiMulti-
+HopQA(2Wiki)(Hoetal.2020),andMuSiQue(Trivedietal.
+2022)emphasizecompositionalmulti-hopsearch;andBam-
+boogle(Pressetal.2023)providesacompact,challengingset
+of 125 questions that are difficult to answer without explicit
+decomposition. We use 500 examples from each of the first
+sixdatasetsandall125Bamboogleexamples.Thismixtests
+whethertheskillslearnedfromself-posedproblemstransfer
+across both fact-oriented and multi-hop distributions.
+Models and baselines.We study Qwen3-4B, Qwen3-4B-
+Instruct, and Qwen3-8B (Yang et al. 2025); Qwen2.5-7B-
+BaseandQwen2.5-7B-Instruct(Qwenetal.2025);LLaMA-
+3.1-8B (Grattafiori et al. 2024); and the search-specialized
+Search-R1-7B (Jin </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>et al. 2025). For each backbone,Base
+denotes the pretrained checkpoint before continual training,
+SSPdenotes self-posed self-play (Lu et al. 2026) without
+a skill bank, andSESAadds the closed-loop skill evolution
+describedinourmethod.Base,SSP,andSESAusethesame
+searchbackendandanswerformat.SSPandSESAaretrained
+from the same corresponding initialization; SESA differs
+only in the skill path unless stated otherwise.
+Metrics and evaluation protocol.The main metric is an-
+swer accuracy (%), averaged equally over the seven dataset-
+level scores. We first apply normalized exact match; predic-
+tions that do not match lexically are checked for semantic
+equivalence by Qwen2.5-32B-Instruct (Qwen et al. 2025).
+Weusegreedydecodingwithonerolloutperquestionandat
+most 10 assistant/search turns. Exact match and token-level
+F1 are retained as diagnostic metrics but are not mixed into
+the main-table </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmark.
+Where Do Skill Gains Reside?
+Toseparateimprovementscarriedbythetrainedpolicyfrom
+improvements that require retrieval at inference time, we
+Method NQ TriviaQA PopQA HotpotQA 2Wiki MuSiQue Bamboogle Avg.
+Continual Training on Qwen3 Backbones
+Qwen3-4B 46.4 65.8 45.0 42.8 43.0 20.0 54.4 45.3
++ SSP 54.4 76.8 53.6 56.452.825.4 57.6 53.9
++ SESA56.2 +9.8 80.4+14.6 55.2+10.2 57.8+15.0 51.8+8.8 27.2+7.2 64.8+10.4 56.2+10.9
+Qwen3-4B-Instruct 48.8 71.8 42.6 52.0 35.6 21.8 50.4 46.1
++ SSP 57.6 75.4 51.659.249.828.6 64.055.2
++ SESA63.6 +14.8 80.4+8.6 56.0+13.4 59.2+7.2 54.0+18.4 28.6+6.8 63.2+12.8 57.9+11.8
+Qwen3-8B 53.6 76.0 50.8 54.2 48.0 26.6 58.4 52.5
++ SSP 56.0 78.2 55.0 58.0 51.5 28.067.256.3
++ SESA62.2 +8.6 82.8+6.8 57.0+6.2 64.0+9.8 54.6+6.6 32.6+6.0 63.2+4.8 59.5+7.0
+Continual Training on Qwen2.5 Backbones
+Qwen2.5-7B-Base 32.0 33.2 25.0 18.0 10.8 11.0 26.4 22.3
++ SSP 54.273.656.0 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benefit(SESA-Onover
+SESA-Off),i.e.theresidualvalueoftheexternalbankattest
+time.
+Table2showsthattheparametricpathisconsistentlypos-
+itive.RelativetoSSP,SESA-Offgains1.8pointsonQwen3-
+4B and 2.2 points on Qwen3-8B, even though no skills are
+retrievedatevaluationtime.Re-enablingthesamefinalbank
+adds another 0.5 and 1.0 points, respectively. The dataset-
+level effect of retrieval is mixed: relevant guidance can help,
+but irrelevant context can also distract the solver. Thus most
+of SESA&#x27;s average gain resides in the trained policy, while
+the bank is best viewed as an optional, model- and task-
+dependent augmentation.
+Mode NQ TQA PQA HQA 2Wi MSQ BBL Avg.
+Qwen3-4B
+SSP (no mem.) 54.4 76.8 53.6 56.4 52.8 25.4 57.6 53.9
+SESA-Off57.878.456.6 58.2 53.625.0 60.0 55.7
+SESA-On 56.280.455.2 57.8 51.827.2 64.8 56.2
+Qwen3-8B
+SSP (no mem.) 56.0 78.2 55.0 58.0 51.5 28.067.256.3
+SESA-Off 57.8 </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>81.457.660.256.431.2 64.8 58.5
+SESA-On62.2 82.857.064.054.632.663.259.5
+Table 2:Dual-path ablation.SSP uses no memory; SESA-
+Off and SESA-On share identical weights and differ only
+in whether the skill bank is enabled at inference. Best per
+column within each backbone is in bold.
+Thisdirectlysupportsoursecondclaim:skill-conditioned
+self-play is not a prompt-time trick but a training mecha-
+nism, since its gains persist in the policy underSESA-Off,
+while the retained bank remains available as an optional,
+0 25 50 75 100 125 150
+Training step
+0.48
+0.50
+0.52
+0.54
+0.56
+0.58
+0.60Judge score
+(a) Validation performance
+0 25 50 75 100 125 150
+Training step
+0.4
+0.5
+0.6
+0.7
+0.8Success rate
+(b) Extraction success rate
+0 25 50 75 100 125 150
+Training step
+125
+150
+175
+200
+225
+250
+275# skills used
+(c) Active skills in bank
+Figure 3:Self-evolution dynamics during training(Qwen3-4B).(a)Validation judge </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>score rises early and plateaus at a high
+level.(b)The challenger&#x27;s problem-extraction success rate increases steadily, indicating progressively more solvable, well-
+formed self-play problems.(c)The count of active skills (retrieved at least once) expands as new skills are distilled and then
+contracts under deduplication and negative-utility eviction, reflecting a self-refining memory rather than unbounded growth.
+Light lines are raw per-step values; solid lines are smoothed.
+Variant NQ TQA PQA HQA 2Wi MSQ BBL Avg.
+SESA (full) 56.2 80.4 55.2 57.8 51.8 27.2 64.8 56.2
+−memory priming 59.2 76.4 56.0 58.0 47.8 26.4 59.2 54.7
+−frontier shaping 53.2 76.4 57.2 55.8 51.4 25.6 58.4 54.0
+−failure distillation 56.4 75.8 57.2 55.4 50.0 23.8 56.0 53.5
+Table3:Component leave-one-outonQwen3-4B.Eachrow
+removesonecomponentwhilekeepingtherestfixed;alarger
+average drop indicates a more critical </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>component.
+lightweight enhancement at deployment.
+Component Ablations
+Table3usesleave-one-outretrainingtotestmemorypriming,
+frontier shaping, and failure distillation. Solver-only access
+is treated as a design constraint because the stored skills
+areproceduralsolvingguidance;thesupplementarymaterial
+discusses this choice in detail.
+Removing every component lowers the overall average.
+Without memory priming, performance drops from 56.2 to
+54.7,indicatingthataninitialretrievalandschemaanchorre-
+mainsusefulevenafteronlineskillgrowthbegins.Removing
+frontier shaping produces a larger 2.2-point drop, consistent
+with the need to concentrate learning and consolidation on
+solvable failures. The largest decrease, 2.7 points, occurs
+without failure distillation, directly supporting the central
+claimthatpersistinglessonsaddsvaluebeyondself-playup-
+dates. Individual datasets vary, but the aggregate </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluate
+thereleasedSkillRL-Search-7B(Xiaetal.2026)checkpoint
+under the same search backend, decoding, and semantic-
+judgingprotocol.AsshowninTable4,SkillRLreaches50.1
+average accuracy, exceeding the Qwen2.5-7B-Instruct SSP
+baseline by 0.6 points. SESA reaches 51.0 under the same
+protocol and outperforms SkillRL by 0.9 points. This con-
+trolled comparison indicates that coupling skill evolution to
+an endogenous task frontier provides additional value over
+fixed-dataset skill learning.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

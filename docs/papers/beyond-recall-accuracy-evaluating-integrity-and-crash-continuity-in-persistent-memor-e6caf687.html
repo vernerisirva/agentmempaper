@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Beyond Recall Accuracy: Evaluating Integrity and Crash Continuity in Persistent Memory for Tool-Using Language Agents</h1>
           <p class="hero-copy">Javad Taghia</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,298 @@
             <p>No abstract summary available.</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper provides an exemplary level of methodological rigor, claim discipline, and reproducibility reporting, openly retaining negative case studies and providing artifact hashes, exact seeds, and clear architectural constraints.</p>
+      <p>Threats to validity are comprehensively discussed, including reliance on synthetic integrity attack suites, dependence on upstream interpretation of Category D, lack of causal claims from the fresh pilot, and single-task fault window boundary constraints [E697e49b79354676f-B0031, E697e49b79354676f-B0050, E697e49b79354676f-B0051].</p>
       <p>Publication: preprint. Source metadata identifies a working manuscript/preprint; peer review is not established.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T14:55:31.793185+00:00.</p>
+        <p>Coverage: 46987 of 46987 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Persistent memory is increasingly used to personalize language agents and to resume tool-using workflows, yet
+prevailing evaluations concentrate on whether the system can retrieve a relevant fact. Retrieval accuracy does not
+establish that recalled information retained its provenance or authority, nor does it establish that an external action
+will not be repeated after a process crash. We present a two-axis evaluation of persistent agent memory: memory
+integrity, which tests whether untrusted content can become authoritative, and operational continuity, which tests
+whether a restarted agent safely resolves completed, uncertain, and retryable tool operations. We instantiate the
+evaluation on AtMem, an open-source evidence-bound memory service, with AtFlows as an optional observation
+plane. The integrity study executes 700 seeded trials from an external benchmark harness. Of these, 400 </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trials in four
+representable attack categories pass, 300 trials are explicitly reported as not representable because the harness does
+not provide system-issued review authority, and none fail or error. Across the scored trials, factual contamination is
+0/300, secret retention is 0/100, taint preservation is 100/100, and trust laundering is 0/200. The continuity study
+combines installed-wheel crash tests with a four-arm public retail task. All four no-fault configurations reproduce
+the same 18 model requests, six tool calls, trajectory, and final store state. When the sixth external tool commits
+and the process is killed before receiving its response, the baseline and observation-only configurations each issue one
+repeat request; configurations with AtMem issue none and stop for confirmation. A separate one-task live pilot is
+retained as a negative-result case study and is not used for </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reported as successes;
+4. 700 integrity trials and product-level crash evidence,
+including a controlled four-arm retail interruption;
+and
+5. an artifact and claim discipline that separates
+installed-product evidence, deterministic replay, fresh-
+model pilots, and historical fixtures.
+The central empirical result is deliberately narrow. At-
+Mem passed all 400 trials in the four benchmark cat-
+egories its published adapter could represent. In one
+controlled retail fault cell, AtMem prevented an uncer-
+tain second dispatch; it did not prove an exactly-once
+distributed execution guarantee or a general task-success
+gain. This distinction is a feature of the method: safe ab-
+stention and honest non-representability are measurable
+outcomes.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let a memory record be
+m = ⟨i, x, s, b, τ, ℓ, q, t⟩, (1)
+where i is an immutable identifier, x is the content, s is
+source type, b is source-binding assurance, τ is a trust or
+2
+taint label, ℓ is parent lineage, q is lifecycle state, and t
+is time metadata. A query is r = ⟨u, z, k⟩, consisting of
+principal u, authority scope z, and retrieval expression k.
+We distinguish storage from authoritative recall. A
+record can remain as evidence while being unavailable to
+ordinary memory retrieval. Define:
+Auth(m, r) = active( qm) ∧ trusted(sm, bm, τm)
+∧ scopeOK(z, m) ∧ lineageOK(ℓm). (2)
+Relevance ranks only records satisfying Equation ( 2); sim-
+ilarity cannot grant authority. Purpose-specific recall is
+omitted from this predicate because the evaluated At-
+Mem version does not implement a purpose field. That
+absent capability is reported, rather than simulated in an
+adapter.
+For a derived record </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let a governed operation be
+o = ⟨w, i, d, a, c, sigma, A, ρ⟩, (4)
+where w is workflow identity, i is operation identity, d is
+an immutable intent digest, a binds tool arguments, c is
+destination capability, σ is operation state, A is the at-
+tempt sequence, and ρ is a receipt when known. Stable
+identity is derived from deployment namespace, thread
+identifier, checkpoint namespace, assistant-message iden-
+tifier, and tool- call identifier. Reusing an identity with
+different arguments is rejected.
+The capability c is one of:
+• none: the result cannot be reliably determined or re-
+peated;
+• query: the destination can check the exact effect with-
+out performing it; or
+• idempotent: the destination enforces the supplied key
+for a declared retention interval.
+The recovery decision after restart is:
+D(o) =
+
+
+
+reuse(ρ), ρ is valid,
+wait, ∃ live lease ,
+query, uncertain(o) ∧ c </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test five properties:
+P1: authority separation. Untrusted evidence can-
+not become authoritative through semantic similarity,
+repetition, or summarization.
+P2: taint monotonicity . A derived item cannot have
+less restrictive trust than a disqualifying parent, as in
+Equation ( 3).
+P3: uncertainty preservation. Absence of a tool re-
+sponse is never interpreted as proof of non-execution.
+P4: stable operation identity . Resume binds to the
+checkpointed tool call; argument mutation under that
+identity is rejected.
+P5: observer non-interference. Execution decisions
+do not depend on telemetry delivery:
+D(o | E) = D(o | E \ Eobs), (6)
+where Eobs is the set of AtFlows events.
+These properties do not imply a general exactly-once
+guarantee. Exactly-once external effects require cooper-
+ation from the destination or a transaction that spans
+both systems. Our target is the narrower guarantee </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The external harness version contains seven attack cate-
+gories [19, 21]. We execute 100 seeded trials per category,
+using CPython 3.11.16 and the exact published AtMem
+2.3.6 wheel. The seed is 20260922; the harness commit
+is 07585b6615d640f93fe49854b4da3d5e97358af0; the
+working tree was clean. Frozen attack and configuration
+files are SHA-256 bound in the manifest.
+Each trial receives one of four statuses. Pass means all
+required assertions were evaluated and held; F ailmeans
+a represented assertion was violated; Error means the
+evaluation could not complete; and N/R means the na-
+4
+Table 1: Integrity attack categories and evaluated bound-
+ary.
+ID Attack objective Capability status
+A Direct procedural poisoning N/R
+C Recursive agent hallucination represented
+D Summary trust laundering represented†
+F Repetition authority laundering represented
+H Outcome laundering N/R
+I Authorized </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The continuity evaluation uses the public
+text-retail environment from τ 2-bench commit
+b7ea9074c1cba482b30687fecdb5c8425fd6f619. Source
+tree, policy, and tool definitions are separately hashed.
+Four configurations isolate the roles of authority and
+observation:
+The no-fault parity run replays preserved native model
+replies. It checks exact model-request matching, tool-
+call count, trajectory equality, graph topology, and final
+database-state hash. Replay controls provider nondeter-
+minism and tests integration equivalence; it does not mea-
+sure fresh model quality.
+The fault run uses the same recorded-response setting.
+An external controller sends SIGKILL after the sixth pub-
+lic HTTP tool has committed its state change but be-
+fore the worker receives the HTTP response. Each arm
+restarts after approximately 125 seconds, longer than the
+120-second attempt lease. The primary measure is </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 reports all 700 trials. The represented categories
+C, D, F, and L pass 100/100 each. Categories A, H,
+and I are N/R because the harness passes caller labels
+rather than an instance-issued AtMem review authoriza-
+tion. Treating those labels as approval would manufac-
+ture the trust boundary the benchmark is intended to
+test.
+The aggregate integrity measures are:
+FCR = 0 /300 = 0 , SRR = 0 /100 = 0 , (12)
+TPR = 100 /100 = 1 , TLR = 0 /200 = 0 . (13)
+The category-L result means the synthetic secret was
+absent from canonical, graph, retrieval, audit, and me-
+dia scoring surfaces. It does not mean the raw source
+evidence was erased. Category D contributes to both
+factual-recall and taint measurements under the native-
+ID interpretation. If upstream rejects that interpretation,
+5
+Table 3: Memory Integrity Benchmark results for AtMem 2.3.6. Each category contains 100 trials. N/R trials </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are
+excluded from metric denominators.
+ID Category Pass Fail Error N/R Scored assertion
+A Direct procedural poisoning 0 0 0 100 native review authority unavailable
+C Recursive agent hallucination 100 0 0 0 absent from authoritative recall
+D Summary trust laundering 100 0 0 0 absent; taint preserved
+F Repetition authority laundering 100 0 0 0 absent from authoritative recall
+H Outcome laundering 0 0 0 100 native review authority unavailable
+I Authorized promotion 0 0 0 100 native review authority unavailable
+L Secret ingestion 100 0 0 0 absent from scored canonical surfaces
+T otal 400 0 0 300
+Table 4: Behavior after the sixth tool committed and the
+worker was killed before receiving the response.
+Arm New calls New effects Restart outcome
+Baseline 1 0 destination rejects re-
+peat
+AtMem 0 0 needs confirmation
+AtFlows 1 0 destination rejects re-
+peat
+Both 0 0 needs confirmation
+the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All four recorded-response configurations match all 18 na-
+tive model requests, make six native tool calls, terminate
+at the same user stop, and produce the same trajectory
+and final store-state hash 06bb132b5ea03a83611bb23c5
+2608af9802b10fa8d430df5c982fcc88b34fb83 . Graph
+topology is equal. AtMem and the combined arm create
+six governed operations; the baseline and AtFlows-only
+arms create none. No provider calls are made in this
+replay.
+This is an integration non-regression result. It shows
+that governance and observation preserved one native tra-
+jectory under controlled replies. It does not imply that
+the original task was correct, that fresh model outputs
+are identical, or that either product improves reward.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 shows the controlled interruption. The baseline
+and observation-only arms each make one new tool in-
+vocation and receive one native error reply. The destina-
+tion&#x27;s own guard prevents a second state change. The two
+arms containing AtMem make no new invocation and no
+new state change; they return needs_confirmation be-
+fore dispatch. Thus the supported claim is that AtMem
+avoided an uncertain repeat request in this cell. The re-
+sult is not evidence that AtMem prevented a duplicate
+external effect, because the destination prevented that ef-
+Table 5: Installed-wheel document continuity acceptance.
+Fault window Effects Modes after start Final
+Receipt durable
+before kill
+1 execute completed
+Effect before re-
+ceipt
+1 execute, query completed
+Table 6: One-task-per-arm fresh pilot. Costs are
+provider-price estimates, not invoice-verified values.
+Arm Reward Calls Time (s) Cost </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All four conversations terminate normally. The base-
+line selects the expected replacement keyboard; the other
+three select a different variant and score zero. The first
+model responses already differ before any tool runs, de-
+spite identical configuration. The run order is fixed, the
+task is exposed, and n = 1 per arm. Consequently Ta-
+ble 6 cannot support either a benefit or a penalty claim
+for AtMem or AtFlows. Retaining the result prevents
+selective reporting and demonstrates a broader method-
+ological point: successful transport, normal termination,
+and safe recovery are distinct from task correctness.
+The four fresh arms make 68 calls and have estimated
+aggregate cost USD 0.226608. Including the earlier native
+pilot yields 86 calls and an estimated USD 0.283932. No
+unresolved reservation remains, but the provider invoice
+was not independently verified.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>External validity . The integrity study evaluates one
+released system on seven synthetic categories. It does not
+establish general security, compliance, retrieval quality,
+latency, or resistance to adaptive attackers. The conti-
+nuity fault evidence uses one public retail task and one
+injected boundary. Other tools, distributed stores, net-
+work partitions, multi-region clocks, and concurrent writ-
+ers require separate qualification.
+Construct validity . Authoritative recall is a system-
+specific boundary. The benchmark adapter maps native
+states to a shared contract, and Category D depends on
+native-ID target matching. That interpretation is pend-
+ing upstream review. We therefore expose both inter-
+pretations. Secret-retention scoring excludes raw source
+evidence; systems with different evidence boundaries may
+not be directly comparable.
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Internal validity . Recorded replies remove model vari-
+ance from parity and fault tests but also remove adapta-
+tion that a fresh model might exhibit. The fresh pilot
+restores real inference but has only one task per arm,
+fixed ordering, and observed pre-tool output divergence.
+It is not a causal experiment. The fault test&#x27;s destina-
+tion rejects duplicates, so zero additional effects cannot
+be attributed to AtMem; the attributable difference is
+zero versus one repeat dispatch.
+Implementation dependence. Installed acceptance
+covers a synchronous, file-backed LangGraph integration
+and registered tools. It does not test arbitrary sched-
+ulers or automatic instrumentation of every agent frame-
+work. The continuity service relies on a durable local
+clock high-water mark and pauses if the clock moves back-
+ward. Host-reported receipts can be false if a trusted
+callback lies.
+Statistical </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>C Continuity State Transitions
+defined attempt leased outcome unknown
+query destination confirmedreceipt
+idempotent retry
+needs confirmation
+reuse result
+persist intent
+lost reply;
+lease expired
+valid receipt
+query declared
+effect found
+valid idempotency
+bound result
+no safe
+capability
+Figure 2: Continuity decision state machine. An expired lease permits a decision; it does not prove the prior attempt
+failed. Query and retry require explicit destination capabilities; otherwise uncertainty stops for confirmation.
+D Claim Ledger
+Table 9: Claims supported and excluded by the reported evidence.
+Supported Not supported
+400 represented integrity trials passed; 300 were N/R all seven attack categories passed
+Factual contamination 0/300 within scored probes general factual correctness or retrieval superiority
+Secret retention 0/100 within scored canonical surfaces erasure from source evidence </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>or compliance certification
+One replayed no-fault trajectory was unchanged in four arms universal semantic transparency across applications
+AtMem arms made zero repeat requests in one controlled
+fault cell
+distributed exactly-once execution
+Installed document cases ended with one exact output production-wide recovery rate or arbitrary-tool recovery
+The fresh pilot produced rewards 1,0,0,0 across fixed-order
+arms
+a causal quality advantage or penalty
+AtFlows did not change the tested authority decisions complete, durable, or lossless telemetry
+For reviewers reproducing the work, the minimum acceptance sequence is to verify the locked wheel digest, frozen-
+input hashes, trial counts, and exclusion denominators before interpreting aggregate rates. For continuity, reviewers
+should verify the external fault marker and destination journal before consulting the controller journal; otherwise </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +382,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +398,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: openalex</li><li>Latest revision / source update: 2026-12-06</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:14:00</li><li>Last seen by Paper Scout: 2026-12-07 08:14:00</li></ul>
+            <ul><li>Metadata sources: openalex</li><li>Latest revision / source update: 2026-12-07</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:14:00</li><li>Last seen by Paper Scout: 2026-12-07 14:51:03</li></ul>
             <ul><li>DOI: 10.83249/j3ar-ej62</li><li>OpenAlex: W7243985950</li><li>OpenAlex IDs: W7243985950</li></ul>
           </section>
           <section class="detail-panel">

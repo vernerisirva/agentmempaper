@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>TransMem: Transforming Hidden States into Memory for Large Language Models</h1>
           <p class="hero-copy">Haodong Lei, Junming Liu, Yirong Chen, Pinlong Cai, Botian Shi, Ding Wang, Hongsong Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,344 @@
             <p>Large language model (LLM) agents increasingly operate over long interaction histories, where effective reasoning requires identifying and exploiting task-relevant evidence distributed across past observations and actions. However, useful information encoded in previously computed representations is often underutili...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a clearly designed, well-isolated architectural module with sound mathematical formulation, strong empirical comparisons against representative baselines, and thorough ablation studies validating its design choices [E84bd9049c7f88eb1-B0019, E84bd9049c7f88eb1-B0030, E84bd9049c7f88eb1-B0037].</p>
+      <p>The framework relies on pre-segmented chunking when sequence lengths exceed backbone limits [E84bd9049c7f88eb1-B0022], and effectiveness scales with the representation quality of deeper layers in the frozen student [E84bd9049c7f88eb1-B0036].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-09-14T13:07:17+00:00.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T14:59:00.954502+00:00.</p>
+        <p>Coverage: 53036 of 53036 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Largelanguagemodel(LLM)agentsincreasinglyoperateover
+long interaction histories, where effective reasoning requires
+identifying and exploiting task-relevant evidence distributed
+across past observations and actions. However, useful infor-
+mationencodedinpreviouslycomputedrepresentationsisof-
+ten underutilized during subsequent generation. We propose
+TransMem, a lightweight inference-time parametric mem-
+ory module that transforms sparse historical hidden states
+from a frozen LLM backbone into reusable memory repre-
+sentations. TransMem uses a lightweight gating network to
+dynamically apply the latent intervention to the current hid-
+den states, without repeatedly encoding the preceding con-
+text.Tolearntransferablememoryutilizationratherthantask-
+specific knowledge, we introduce evidence-conditioned self-
+distillation. A memory-augmented student processes the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>full
+contextandmatchesthepredictivedistributionofanevidence-
+only teacher that shares the same frozen backbone. Exper-
+iments on LoCoMo, HotpotQA, and MemoryAgentBench
+demonstrate consistent improvements across different model
+architectures and scales. TransMem yields gains of 11.58–
+29.25F 1 on LoCoMo and 10.20–13.03F 1 on HotpotQA,
+while improving the average MemoryAgentBench accuracy
+from 29.54% to 40.00%. These results establish sparse his-
+toricalhiddenstatesasaneffectiveandefficientmemorysub-
+strate for long-context LLM agents. Our code is available at
+https://github.com/Haodong-Lei-Ray/TransMem.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contextual representations of the preceding sequence. (b)Transformer representations are
+region-sensitive.Excluding the initial sink position, evidence appearing later in the context generally receives higher attention,
+reflecting a recency bias.
+TransMem learns the memory capability itself through
+an evidence-conditioned self-distillation training method.
+Specifically,itlearnshowtoextractusefulinformationfrom
+existinghiddenstatestoanswerthecurrentquery.Asaresult,
+TransMem does not memorize knowledge tied to a specific
+long context, but instead acquires a general capability for
+processingandreasoningoverlongcontexts.Itoffersascal-
+ableroutetowardimprovingmemorycapacityindependently
+of the backbone model size.
+Our contributions are summarized as follows:
+•We proposeTransMem, a lightweight inference-time
+parametric memory modulethat transforms previously
+computed sparse hidden states from </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inthissection,wepresenttheTransMemframework,includ-
+ing its inference and training procedures. Figure 2 provides
+an overview of the framework. During inference, the frozen
+backbone performs its standard forward computation, while
+TransMem abstracts a small set of historical hidden states
+intoamemoryshift.Thisshiftinfluencescurrentoutputhid-
+den states to better preserve key information from long con-
+texts.WetrainTransMemthroughself-distillationtorecover
+the predictive distribution of a teacher model conditioned
+on gold evidence, enabling the memory module to preserve
+crucial information while suppressing contextual noise.
+Preliminaries
+During the prefill stage, the input long context is denoted as
+C. LetQ⊆Cdenote the question andE⊆Cdenote the
+evidencethatsupportstheanswer.Atpositiont,thetokenized
+inputisx 1:t = [C;A ≤t],whereC=x 1:L isthelongcontext
+andA ≤t = (y L+1, . . . , yt)is the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>aim
+to encourage the model to suppress irrelevant information
+and focus on evidence that supports the answer. To achieve
+this goal, we construct the teacher by providing only the ev-
+idenceEand queryQ. Since the teacher has access to the
+evidencewithoutirrelevantcontextnoise,itsoutputdistribu-
+tion represents a great behavior on evidence. In contrast, the
+studentisequippedwithlearnableTransMem.Itreceivesthe
+full contextCand learns to recover the teacher&#x27;s evidence-
+conditioned predictions through distillation.
+The teacher runs the frozen backbone on(E, Q), while
+the student runs the TransMem-augmented backbone onC.
+The teacher generates the answer trajectoryA, and the stu-
+dent follows its answer prefix during teacher forcing. Both
+paths share the same frozen LLM backbone, so no separate
+teacher model is introduced. LetpT (· |A&lt;i, E, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Q)denote
+theteacherdistributionalongitsanswertrajectory.Astudent
+model augments the frozen backbone with TransMem and
+producesp S(· |A&lt;i, C).AsshowninFigure2(b),thetrain-
+ing objective is the forward KL divergence at the language
+model output. We optimize the TransMem module by mini-
+mizing the forward KL divergence between the teacher and
+student distributions:
+LSD = 1|A|
+|A|X
+i=1
+KL(pT (· |A&lt;i, E, Q)∥pS(· |A&lt;i, C)).
+(3)
+Since the teacher provides soft supervision, we use the
+teacher distribution as the target distribution. The student
+distributionisreadthroughthefrozenlanguagemodelhead.
+Gradients from Eq. (3) pass through the frozen upper layers
+into every lower TransMem module. The backbone receives
+noparameterupdates,whileeachcorrectionisoptimizedfor
+its final token-level effect.
+A correction at layerKchanges the input distribution of
+every higher layer. Training modules against </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>independently
+cachedlayertargetsthereforecreatesamismatchoncelower-
+layer corrections become active. In-loop training keeps the
+frozen backbone in the computation graph and optimizes all
+memorymodulesjointly.Theresultingupper-layerstatesin-
+cludethecorrectionsfromeveryactivelowermodule(Zhang
+et al. 2026).
+Inference with TransMem
+TheTransMemmoduleattheK-thlayerconsistsofaTrans-
+formerblockf Km,alearnableprojectionW K∆ ,andalearnable
+gating networkfKg .
+TransMem applies its correction only while generating
+A≤t. Onceh Kt is obtained, we divideHC into segments of
+sizenand use the final hidden state of each segment as a
+memory feature. This givesH M =h Kn , hK2n, ..., hKL. The
+sizeofH M remainssmall,withtheoptimalvaluebeingonly
+5, which ensures the sparsity of the memory representation.
+As illustrated in Figure 2(a), we feedHM andH A into
+TransMem. They first undergo standard autoregressive </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at-
+tentiontoproducethememoryfeatureh m fromthedifferent
+segments. A learnable projectionWK∆ ∈R d×d then trans-
+formsh m into the final memory shift∆hm. The complete
+process is
+hm =f Km (HM , hA1:t),(4)
+∆h=W K∆ hm.(5)
+Not every memory shift∆his useful, and noisy shifts may
+adversely affect the output. Therefore, we use the learnable
+gating networkfKg to scale the memory shift. Specifically,
+gm =f Kg (hm) =α·σ
+ Wghm
+τ
 
-        <ul><li>The contribution is stated explicitly.</li><li>Quantitative evaluation signals were detected.</li><li>Code, data, or research artifacts are described as available.</li></ul>
+,(6)
+whereσ(x) = 11+e−x,α= 2,τis gate temperature, and
+Wg ∈R d×d is learnable gate weight. The core correction
+Figure 2: The overall architecture of the TransMem framework. (a) Inference with TransMem. TransMem is applied after the
+frozen LLM backbone produces the hidden states at theK-th layer. The selected historical hidden states are transformed into
+memory representations by the TransMem module. (b) Evidence-conditioned self-distillation. The student model consists </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of
+the frozen LLM backbone augmented with TransMem and receives the full long contextC. The teacher model shares the same
+frozen backbone parameters but receives only the evidenceEand questionQ, providing an evidence-conditioned supervision
+signal. The student is trained to recover the teacher prediction distribution from the full long context.
+formula is
+ˆhKt =h Kt +g m ⊙∆h,(7)
+wheret≥L+ 1, indicating that the memory correction is
+applied only during answer generation. Inference with the
+TransMem memory correction then becomes:
+hK+1t =f K+1θ (ˆhKt ).(8)
+Therefore, our method enhances long-context reasoning
+through a lightweight network without extensively recom-
+puting long text segments. Our method does not store ad-
+ditional information from the preceding context. Instead, its
+contextualawarenessreliesonthealreadycomputedvectors
+inH M.ThefeaturesinH M canserveasmemorybecauseof
+the </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>computation.
+To construct sparse memory representations, we adopt a
+dynamicsegmentationstrategy.Specifically,wepartitionthe
+long context intoBsegments and set the segment length to
+n= LB. We note that this choice is not necessarily optimal,and the segment length can be adapted to different tasks or
+application scenarios.
+When the long contextCexceeds the maximum context
+window of the frozen backbone model, we adopt a chunk-
+wise memory extraction strategy. Specifically,Cis divided
+intoSchunks according to the backbone context window,
+denoted as{C 1, . . . , CS}. Each chunk independently pro-
+duces a sparse memory representationHiM. During answer
+generation, the final memory is formed by aggregating all
+chunk-level memories:
+HM = Concat(H 1M , . . . , HSM ).
+This strategy enables TransMem to exploit information be-
+yondthebackbonecontextwindowwhileintroducingonlya
+small amount of </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation and Benchmarks.We evaluate both general
+reasoning ability and memory effectiveness. We evaluate
+multi-hop question answering performance on the Hot-
+potQA test set (Yang et al. 2018), which assesses multi-hop
+reasoning. Memory effectiveness is evaluated on LoCoMo
+(Maharana et al. 2024) and MemoryAgentBench (Hu,
+Wang, and McAuley 2026), which measure the retention,
+retrieval, and use of information over extended interaction
+histories. LoCoMo contains contexts with an average
+length of approximately 16K tokens, making it suitable for
+evaluating long-context reasoning capabilities. In contrast,
+MemoryAgentBench includes many scenarios with context
+lengths exceeding 256K tokens, providing a more challeng-
+ingevaluationoflatent-spacememoryutilization.Following
+mem0 (Chhikara et al. 2025), we exclude the adversarial
+question category from LoCoMo. LoCoMo comprises 841
+single-hop </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>components to encode
+or transform contextual information into memory represen-
+tations. All experiments are conducted with a fixed random
+seed of 42.
+Implementation Details.To evaluate the generality of
+TransMem, we conduct experiments on LLM backbones
+with different architectures and parameter scales, includ-
+ing Qwen3-4B-Instruct (Qwen Team 2025b), Qwen2.5-
+14B-Instruct (Qwen Team 2025a), and Llama3.1-8B-
+Instruct (Grattafiori et al. 2024). TransMem is a learnable
+memorycomponent,whichistrainedonlyontheHotpotQA
+training set. We follow the same data processing strategy as
+AgeMem (Yu et al. 2026c) to ensure the effective utiliza-
+tion of the HotpotQA training set. Notably, we ensure that
+the HotpotQA training set contains no content overlapping
+with the test set, thereby avoiding unfair performance gains
+due to test-set leakage. TransMem is inserted into the final
+four transformer </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layers of the student LLM model. Its trans-
+formerblockconsistsofasinglelayerthatfollowstheQwen3
+transformer architecture. Training uses one NVIDIA A100
+Tensor Core GPU and 15 gradient accumulation steps per
+rank, resulting in a global batch size of 30.
+Main Results
+We evaluate TransMem on models with different scales
+and architectures. As shown in Table 1, TransMem consis-
+tently improves long-context reasoning performance across
+all evaluated models. On LoCoMo, it achieves relative im-
+provementsofatleast27%overthecorrespondingbackbone
+models. On HotpotQA, TransMem yields relative EM im-
+provements of approximately 14%. We further observe that
+the effectiveness of TransMem may depend on the underly-
+ingcapabilityofthebackbonemodel.Forexample,although
+Qwen3-4B-Instruct has fewer parameters than Qwen2.5-
+14B-Instruct, its more advanced architecture enables com-
+parable performance on </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the proposed memory mechanism
+remains effective under ultra-long-context reasoning.
+Notably, although TransMem is trained only on the Hot-
+potQAtrainingset,itgeneralizeseffectivelytobothLoCoMo
+and Memory Agent Bench. This phenomenon demonstrates
+that the learned memory capability transfers well across di-
+verse long-context reasoning tasks, rather than memorizing
+knowledge specific to the HotpotQA dataset.
+Ablation Studies
+To investigate the contribution of each component in Trans-
+Mem, we conduct an ablation study by removing individual
+modules. As shown in Table 3, the results demonstrate that
+theproposedtransformerblockistheprimarycontributorto
+the overall performance of TransMem. Although the Gating
+Network provides a relatively modest improvement in the
+overall score, it yields a noticeably larger gain on multi-hop
+reasoning. This observation suggests that the gating </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mecha-
+nismfacilitatestheretrievalandutilizationofrelevantmem-
+oryrepresentations,therebyimprovingthemodel&#x27;sabilityto
+exploit stored information during complex reasoning.
+Table 1:Main benchmark results comparing different memory mechanisms.
+Model LoCoMo HotpotQA
+Avg. Multi-Hop Temporal OpenDomain Single-Hop EM F1
+Qwen3-4B-Instruct40.79 38.39 32.89 10.77 48.05 42.35 56.00
+External Memory
++ BM25 RAG 36.68 -4.11 38.12-0.27 20.34-12.55 9.99-0.78 45.47-2.58 40.35-2.00 52.83-3.17
++ LLMLingua-2 40.98 +0.19 39.07+0.68 30.13-2.76 10.98+0.21 49.19+1.14 36.93-5.42 50.03-5.97
++ MemoryBank 38.14 -2.65 37.88-0.51 21.76-11.13 13.35+2.58 47.31-0.74 39.16-3.19 51.25-4.75
+Parametric Memory
++ Context2LoRA 48.11 +7.32 37.95-0.44 34.99+2.10 16.75+5.98 60.11+12.06 37.85-4.50 50.88-5.12
++ MemGen 40.05 -0.74 32.93-5.46 33.30+0.41 12.67+1.90 48.13+0.08 5.36-36.99 16.27-39.73
++ MLP Memory 40.21 -0.58 32.87-5.52 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>21.72-11.17 13.81+3.04 52.75+4.70 44.92+2.57 59.23+3.23
++δ-Mem 46.53 +5.74 42.14+3.75 37.20+4.31 13.35+2.58 55.36+7.31 49.41+7.06 63.66+7.66
++TransMem (Ours) 54.11 +13.32 52.04+13.65 45.62+12.73 20.64+9.87 61.87+13.82 48.55+6.20 66.20+10.20
+Qwen2.5-14B-Instruct42.74 32.59 27.36 13.50 55.35 50.75 60.20
+External Memory
++ BM25 RAG 42.25 -0.49 32.17-0.42 30.77+3.41 23.21+9.71 52.19-3.16 50.46-0.29 61.2+1.00
++ LLMLingua-2 43.43 +0.69 34.12+1.53 31.15+3.79 19.48+5.98 53.98-1.37 45.45-5.30 59.10-1.10
++ MemoryBank 44.64 +1.90 34.50+1.91 44.70+17.34 23.86+10.36 50.39-4.96 46.66-4.09 58.51-1.69
+Parametric Memory
++ Context2LoRA 48.28 +5.54 35.16+2.57 28.34+0.98 17.23+3.73 63.85+8.50 48.15-2.60 59.98-0.22
++ MemGen 43.64 +0.90 29.36-3.23 29.47+2.11 17.54+4.04 56.83+1.48 10.56-40.19 21.45-38.75
++ MLP Memory 45.33 +2.59 35.65+3.06 25.46-1.90 21.39+7.89 58.90+3.55 47.35-3.40 58.84-1.36
++δ-Mem 47.83 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+5.09 34.99+2.40 27.47+0.11 27.37+13.87 62.25+6.90 51.38+0.63 65.36+5.16
++TransMem (Ours) 54.32 +11.58 41.20+8.61 41.44+14.08 30.38+16.88 66.38+11.03 58.01+7.26 72.34+12.14
+Llama3.1-8B-Instruct22.39 20.30 19.42 25.86 23.84 49.77 58.60
+External Memory
++ BM25 RAG 19.25 -3.14 12.28-8.02 11.58-7.84 31.02+5.16 23.18-0.66 44.95-4.82 55.12-3.48
++ MemoryBank 23.53 +1.14 23.31+3.01 13.01-6.41 31.05+5.19 26.77+2.93 50.15+0.38 65.97+7.37
++ SimpleMem 27.47 +5.08 30.44+10.14 18.77-0.65 31.23+5.37 29.37+5.53 52.06+2.29 66.15+7.55
++ Memory-R1-GRPO 26.84 +4.45 32.87+12.57 16.72-2.70 8.81-17.05 30.75+6.91 48.54-1.23 62.15+3.55
++ TriMem 38.70 +16.31 34.56+14.26 32.36+12.94 32.71+6.85 43.20+19.36 55.36+5.59 68.11+9.51
+Parametric Memory
++δ-Mem 46.21 +23.82 36.64+16.34 31.28+11.86 24.87-0.99 57.56+33.72 56.27+6.50 69.47+10.87
++TransMem (Ours) 51.64 +29.25 47.27+26.97 37.29+17.87 28.69+2.83 61.21+37.37 </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>performance, and earlier inserted
+layers are not necessarily beneficial. The Last-2 to Last-8
+settings denote inserting TransMem into the last 2 to 8 lay-
+Table2:ResultsonMemoryAgentBenchcomparingdiffer-
+ent memory mechanisms.
+Model Avg. AR TTL LRU SF
+Qwen3-4B-Instruct29.54 35.30 26.1447.0814.37
+External Memory
++ BM25 RAG 24.43 32.20 9.74 37.86 15.00
++ LLMLingua-2 15.63 21.45 1.43 38.45 8.62
++ MemoryBank 17.65 22.65 7.67 36.36 9.88
+Parametric Memory
++ Context2LoRA 32.53 40.00 29.86 25.15 17.75
++ MemGen 29.61 34.85 28.45 44.30 14.38
++ MLP Memory 28.80 35.35 26.00 31.19 14.38
++δ-Mem 38.8544.4047.29 41.55 17.00
++TransMem (Ours) 40.0041.6054.6436.1924.00
+Table3:ModuleAblationResultsonLoCoMowithQwen3-
+4B-Instruct as the backbone.
+Model Avg. MH TP OD SH
+TransMem54.11 52.04 45.6220.6461.87
+w/o Gating Network 53.09 48.04 45.0921.5761.45
+w/o Transformer Block 40.79 38.39 32.89 10.77 48.05
+ers of </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evidence-conditioned
+self-distillation(ECSD),weexploredsupervisedfine-tuning
+(SFT) (Ouyang et al. 2022) and two subsequent policy-
+optimization objectives. As illustrated in Table 5, direct
+SFT on golden answers performs substantially worse than
+Table4:LoCoMoF 1underdifferentTransMeminjection
+depths and layer positions.Experiments are conducted on
+Qwen3-4B-Instruct.
+Model Avg. MH TP OD SH
+Last-2 53.14 49.91 44.70 18.35 61.41
+Last-454.11 52.04 45.62 20.64 61.87
+Last-8 53.27 50.29 44.31 20.44 61.43
+Middle 28-31 52.85 50.18 43.74 20.07 60.96
+Middle 22-25 52.32 47.24 43.26 20.67 61.09
+Middle 18-21 51.54 45.18 44.48 20.17 59.96
+Middle 12-16 51.11 44.00 42.92 20.57 60.11
+Figure 3: Efficiency comparison in terms of computation
+costandinferencelatency.(a)Additionalcomputationalcost
+introduced by the memory module, shown on a logarithmic
+scale.(b)Averageadditionalinferencelatencyintroducedby
+the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory module.
+Table 5: Effect of different training objectives on LoCoMo
+F1. Experiments are conducted on Qwen3-4B-Instruct. All
+training sets are from HotpotQA.
+Method Avg. MH TP OD SH
+SFT 48.82 47.06 40.66 19.45 55.89
+GRPO 53.18 51.36 43.92 17.42 61.40
+OPD 52.80 51.17 45.01 18.96 60.19
+ECSD54.11 52.04 45.62 20.64 61.87
+ECSD. Starting from the SFT checkpoint, both on-policy
+distillation (OPD) (Li et al. 2026) and group relative pol-
+icy optimization (GRPO) (Shao et al. 2024) improve cross-
+domain LoCoMo performance, reaching 52.80 and 53.18
+F1, respectively. However, neither matches ECSD, which
+achieves 54.11 F1. The best GRPO variant reaches 53.18
+F1,comparedwith54.11forECSD.Thisresultsuggeststhat
+answer-levelreinforcementlearningdoesnotcompensatefor
+a weaker memory-representation objective: ECSD&#x27;s token-
+levelsupervisionfromaprivileged-evidenceteacherremains
+important for learning </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +428,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

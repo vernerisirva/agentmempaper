@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Test-Time Scaling for Diffusion Language Models with Frequency-Aware Remasking</h1>
           <p class="hero-copy">Bowen Zuo, Yue Yu, Dongruo Zhou, Yinglun Zhu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,280 @@
             <p>Diffusion language models (DLMs) generate text through iterative denoising, where decisions about which tokens to commit or remask strongly affect output quality. Existing certainty-aware strategies rely on instantaneous confidence or entropy, but these local signals can be misleading on difficult reasoning problems...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents an original, well-motivated inference-time technique for diffusion language models with thorough theoretical formulation, clear pseudocode, extensive baseline comparisons, and rigorous validation on standard benchmarks.</p>
+      <p>The authors clearly delineate the method&#x27;s scope, acknowledging that tracking token change frequencies specifically mitigates false-confidence traps rather than solving intrinsically impossible problems, and note hyperparameter dependencies like the warm-up ratio.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:07:34.661249+00:00.</p>
+        <p>Coverage: 64597 of 64597 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Diffusion language models (DLMs) generate text through iterative denoising, where the choice of which
+tokens to commit and which to remask drives output quality. Existing certainty-aware strategies rely on
+instantaneous confidence or entropy to guide this choice, but these local signals can be misleading on hard
+reasoning problems. We therefore formulate DLM test-time scaling as an adaptive allocation over both
+compute and decoding strategy. Our two-stage method uses a fast base sampler to solve easy questions,
+then applies frequency-aware remasking to the remaining hard questions. Frequency-aware remasking
+tracks how often each token&#x27;s prediction changes across denoising steps and commits the frequently
+changing tokens first, so that samples diverge at the undecided positions rather than collapsing onto the
+model&#x27;s preferred reasoning path. Experiments with LLaDA-8B-Instruct and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>step. To
+address this limitation, we propose frequency-aware remasking, which augments certainty-aware remasking
+with a trajectory-level signal based on how often token predictions change across denoising steps and reverses
+the usual commitment order: frequently changing tokens are committed first, so that different samples make
+different choices at the positions where the model is still undecided and go on to explore different solution paths.
+We incorporate this signal into a two-stage adaptive method: a fast base sampler first resolves easy questions,
+and frequency-aware remasking is then applied only to the remaining unresolved questions. We evaluate our
+approach on mathematical reasoning and code generation benchmarks, examining both standard test-time
+scaling behavior and the recovery of challenging questions left unresolved by certainty-based decoding. The
+results show that </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adaptive allocation and frequency-aware remasking improve the efficiency–accuracy tradeoff
+by combining the speed of certainty-based decoding with the robustness of frequency-aware remasking.
+Our contributions are summarized as follows:
+• We formulate DLM test-time scaling as an adaptive allocation problem over thenumber of responses
+anddecoding strategies, and propose a two-stage algorithm that switches decoding strategy for the
+questions the fast base sampler fails to solve.
+• We identifyfalse confidenceas a motivation for trajectory-level decoding signals, and introduce
+frequency-aware remasking to complement instantaneous confidence- and entropy-based token update
+rules.
+• We show that frequency-aware remasking recovers solutions for up to 18 .75% of challenging reasoning
+questions, while also yielding up to 7 .33% absolute accuracy gains on MATH-500 and 11 .39% coverage
+gains on </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We attribute the failure above to the commitment order: a certainty-aware sampler commits the positions it is
+most sure about first, and these early commitments steer every sample down the same path. Frequency-aware
+remasking reverses this order. It tracks how often each position&#x27;s proposal changes across denoising steps
+and commits the frequently changing positions first, so that different samples make different choices at the
+positions where the model is still undecided and branch into different reasoning paths, while the positions the
+model has already settled on are filled in afterwards. The sampler first follows a certainty-aware warm-up rule
+during a per-block warm-up phase to collect this statistic, then applies Support-Aware Frequency Selection
+(SAFE) to choose the high-frequency positions to commit.
+For each generated position i, we record token proposals while that position </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>remains masked. Let N (t)i denote
+the number of proposals observed up to denoising step t, including the current proposal, and let ˆxi,j denote
+thej-th observed proposal. We initialize ˆx i,0 = [M] and define the change frequency as
+f (t)i =
+PN (t)i
+j=1 1[ˆxi,j ̸= ˆxi,j−1]
+max
 
-        <ul></ul>
+N (t)i ,1  .
+5
+This statistic includes the initial comparison against the mask token. A high frequency indicates that a
+position&#x27;s proposal changes often, while a low frequency indicates that it remains stable.
+Frequency statistics are maintained independently for each generated response and accumulated across
+its denoising trajectory. They are not reset at block boundaries. Masked positions in future blocks also
+accumulate observations, although they are not yet eligible for commitment. Once a position is committed,
+its frequency statistics stop updating.
+W arm-up phase.Let S denote the prescribed number of </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>First, SAFE looks for a clear separation in the support of the frequency values: the high-frequency group
+is defined by the largest gap between adjacent raw frequency levels, subject to a size constraint. Second, it
+commits this group only when it is consistent with the group found at the preceding step in the same block.
+Whenever either check fails, SAFE falls back to the warm-up rule, so it only overrides that rule when the
+frequency signal is both well separated and stable.
+Gap-based candidate selection.SAFE is applied after the current proposals have been incorporated into
+the cumulative frequency statistics. Let At denote the currently masked positions eligible for commitment in
+the active block, and let their distinct raw frequency values be
+u(t)1 &lt;· · ·&lt; u(t)m .
+Whenm≥3, SAFE forms a high-frequency candidate for each adjacent split:
+H (t)j = ni∈ At |f (t)i ≥u (t)j+1o .
+Only </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>splits with a nonempty tail containing at most half of the active positions are admissible:
+Jt =
+n
+j: 1≤j &lt; m,0&lt;|H (t)j | ≤ |At|/2o .
+IfJ t is nonempty, SAFE selects
+j⋆t ∈arg max
+j∈Jt
+
+u(t)j+1 −u (t)j
+
+, H t =H (t)j⋆t .
+Ties are resolved in favor of the larger split index, which produces the smaller high-frequency tail. If m &lt;3
+orJ t is empty, no valid candidate is formed, and SAFE uses the warm-up rule at that step.
+6
+Algorithm 1Two-Stage Test-Time Scaling for DLM Sampling
+Input: Question set S, total generation rounds K, base-stage rounds Kbase, correctness oracle O : X × Y →
+{0,1}, base samplerπ base, and frequency-aware samplerπ freq.
+1: For each question x∈ S, maintain a response set g(x), a selected response ˇy(x), and its correctness value
+ˇo(x).
+2:Initializeg(x)← ∅, ˇo(x)←0, and ˇy(x)← ∅for allx∈ S.
+3:Initialize the active setA ← S.
+4:Stage 1: Base DLM sampling.
+5:forr= 1 toK </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>base do
+6:if|A|= 0then
+7:break
+8:forx∈ Ado
+9:Generate one responsey∼π base(· |x).
+10:Updateg(x)←g(x)∪ {y}.// Fast stage: use the base sampler to solve easy questions.
+11:ifO(x, y) = 1then
+12:Update ˇy(x)←yand ˇo(x)←1.
+13:UpdateA ← A \ {x}.// Eliminate once a correct response is found.
+14:Stage 2: F requency-aware DLM sampling.
+15:forr=K base + 1 toKdo
+16:if|A|= 0then
+17:break
+18:forx∈ Ado
+19:Generate one responsey∼π freq(· |x).
+20:Updateg(x)←g(x)∪ {y}.// Frequency-aware stage: target unresolved questions.
+21:ifO(x, y) = 1then
+22:Update ˇy(x)←yand ˇo(x)←1.
+23:UpdateA ← A \ {x}.
+Output: For each x∈ S, output response set g(x) and selected response ˇy(x). // A question is solved once
+Oaccepts a response; otherwise it remains unsolved.
+Candidate consistency .Let Ht−1 be the valid candidate from the preceding eligible decision in the same
+block, and let
+It =A t ∩ At−1
+contain positions </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We now incorporate frequency-aware remasking into a two-stage test-time scaling procedure, shown in
+Algorithm 1. Let S = {x1, . . . , xn} denote the set of evaluation questions. For each question x∈ S, we
+7
+maintain a response set g(x) and a selected response ˇy(x). A correctness oracle O : X × Y → {0, 1} determines
+whether a generated response correctly solves the question.
+The first stage performs adaptive allocation (Manvi et al., 2024; Zuo and Zhu, 2026) using a base DLM
+sampler πbase, instantiated as confidence-thresholding in our experiments. At each round, the algorithm
+samples one new response for every active question. If the oracle finds a correct response for a question, that
+question is removed from the active set. This stage exploits the efficiency of the base sampler and avoids
+spending additional compute on questions that are already solved.
+The second stage applies the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frequency-aware sampler πfreq only to the remaining active questions. These
+questions were not solved in the base stage, so the base sampler&#x27;s commitment order is unlikely to reach
+a different reasoning path. The frequency-aware sampler πfreq denotes a DLM sampler whose warm-up rule
+is an uncertainty-aware remasking rule (low-confidence forLLaDA, entropy-based forDream) and which
+then applies SAFE (Section 4.3) in the remaining denoising steps of each block. Thus, frequency-aware
+remasking is reserved for unresolved questions, rather than being applied uniformly to all inputs. By default,
+the algorithm performs one inference per question per round, for a total ofKrounds.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models, baselines, and metrics.We evaluate our approach on two representative diffusion language
+models: LLaDA-8B-Instruct and Dream-7B-Instruct. For brevity, we refer to them asLLaDAandDream,
+respectively. These models allow us to study how different token update and remasking strategies affect
+iterative decoding under test-time scaling. We report two metrics: coverage@k and accuracy. Coverage@k
+measures whether at least one of the generated responses for a question is correct after k rounds, as deter-
+mined by a ground-truth checker. We report coverage rather than pass@ k (Chen et al., 2021) because our
+adaptive algorithm may allocate different numbers of inference calls to different questions, which violates the
+fixed-n sampling assumption used by the unbiased pass@ k estimator. For mathematical reasoning, we report
+oracle-measured accuracy: the fraction of questions for which the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correctness oracle accepts a response within
+the allocated budget. We use Gemini-2.5-Flash-Lite to judge each response independently. In Algorithm 1,
+the first accepted response becomes the selected answer and sampling stops for that question; questions
+with no accepted response count as unsolved. Thus, when the same oracle is used, this accuracy equals
+oracle-measured coverage rather than the accuracy of a separate candidate-ranking procedure. Additional
+oracle-related experiments are presented in Appendix F.
+We evaluate compute budgets of K∈ {10, 20, 30, 40, 50, 60} generation rounds per question, with each point
+in the figures corresponding to one value of K. ForUniform, we report results at the same budgets
+for comparison. ForOurs (Freq)andOurs (Cert), we set Kbase = 0 .7K for K∈ {10, 20, 30} and
+Kbase = 0.6K for K∈ {40, 50, 60}, reserving a larger fraction of compute for the second </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MA TH-500 results.We report MATH-500 results in Fig. 1. Each point corresponds to a compute budget
+K∈ {10, 20, 30, 40, 50, 60}. In this setting, we use an LLM-as-a-judge as the correctness oracle O. Across
+both DLM backbones,Ours (Freq)outperforms theEliminationbaseline. ForLLaDA, we use a warm-up
+ratio of ρ = 0.5.Ours (Freq)performs similarly toEliminationat smaller compute budgets, K∈ {10, 20},
+but shows increasing gains as the budget grows. For K∈ {30, 40, 50, 60}, frequency-aware remasking
+provides a consistent advantage, with the largest improvement reaching an absolute accuracy gain of 3 .73%
+at K = 50. ForDream, we use a warm-up ratio of ρ = 0.125. Here, the improvement appears earlier and
+is more pronounced. This is consistent with the observation that, forDream, entropy-based remasking and
+confidence-thresholding can differ substantially in performance (Li et al., 2026a). In </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>this case,Ours (Freq)
+achieves its largest gain at K = 40, improving accuracy by an absolute 7 .33% overElimination. Compared
+withOurs (Cert), which shares the two-stage allocation but keeps the certainty-aware rule in Stage 2,
+Ours (Freq)is indistinguishable at small budgets and pulls ahead onLLaDAfrom K = 40 onward while
+using fewer inferences. ForDream, the two variants remain within one standard deviation of each other at
+every budget, so the gain overEliminationon this benchmark comes mainly from the switch of the decoder.
+HumanEval results.We report HumanEval results in Fig. 2. Since code generation is directly verifiable,
+we use the official code execution tests as the correctness oracle O (Chen et al., 2021).Ours (Freq)
+outperformsEliminationon both DLM backbones. ForLLaDA, we use a warm-up ratio of ρ = 0.5. The
+gains are most pronounced at larger compute budgets: at K = 60,Ours </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Freq)achieves an absolute
+coverage gain of 11 .39% over the baseline. ForDream, we use a warm-up ratio of ρ = 0.125. In this setting,
+Ours (Freq)achieves its largest improvement at K = 60, with an absolute coverage gain of 10 .98% over
+Elimination. On HumanEval,Ours (Freq)also improves overOurs (Cert)at the larger budgets on
+both backbones, by about one coverage point atK= 60, while using fewer inferences.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>6,000 7,000
+# Inferences
+30
+40
+50
+60
+70Coverage@k (%)
+Unif
+Elim
+Ours (Cert)
+Ours (Freq)
+Figure 2: Scaling results on HumanEval.Left:LLaDA.Right:Dream. Given Algorithm 1, different
+questions can receive different numbers of inferences under identicalK.
+which differs from our scaling setting. Results are shown in Table 2. Additional experimental details are
+provided in Appendix D.
+Table 2: Representative results on challenging questions. The frequency-aware variant uses the same base
+strategy as its warm-up strategy and is evaluated with 16 samples. Results are reported as coverage.
+Dataset Model Base strategy Base @100 + Freq. @16
+MATH-500DreamEntropy 0.0% 3.75%
+HumanEvalLLaDAConfidence-threshold 0.0% 10.39%
+GSM8KLLaDALow-confidence 0.0% 18.75%
+Table 2 shows that frequency-aware remasking solves challenging questions on all three benchmarks that the
+aligned certainty-aware strategy </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Warm-up ratio ρ.The warm-up ratio ρ controls the fraction of denoising steps that follow the base
+remasking rule before switching to frequency-aware remasking: a small ρ leaves most steps to the frequency
+signal, while a large ρ preserves a strong base decoder for longer. We study this tradeoff in two cases. First,
+LLaDAon the hard HumanEval subset with confidence-thresholding as the base strategy, where the base
+and frequency-aware rules behave differently and a larger ρ may help preserve the base strategy. Second,
+Dreamon the hard MATH-500 subset with entropy-based remasking, where the two samplers differ only
+by whether frequency-aware remasking is applied, which isolates the frequency signal. Results in Fig. 3 show
+thatρprovides a flexible way to balance base-strategy behavior with frequency-aware remasking.
+Frequency-aware remasking on a strong base strategy.We further test whether </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frequency-aware
+remasking can complement an already strong base strategy. We focus on hard MATH-500 questions identified
+by runningLLaDAwith confidence-thresholding, and compare standard low-confidence remasking with the
+same strategy augmented by frequency-aware remasking. This setting tests whether the frequency signal can be
+added without disrupting the base sampler. Results in Fig. 3 show that frequency-aware remasking preserves
+the strength of low-confidence remasking while further improving performance on challenging questions.
+10
+10 20 30
+Rounds
+5
+10
+15
+20
+25
+30Coverage@k (%)
+ = 0.125
+ = 0.5
+ = 0.125
+  = 0.5
+2
+4
+6
+8
+10Accuracy@16 (%)
+Low-Confidence Low-Confidence
++ Frequency (Ours)
+5
+10
+15
+20Accuracy@16 (%)
+Figure 3: Ablation studies.Left:Warm-up ratio ρ, case 1.Middle:Warm-up ratio ρ, case 2 (@16).Right:
+Frequency-aware remasking on a strong base strategy (@16).</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preferred reasoning path, which is why the second stage
+recovers questions that further samples from the base decoder do not. Adapting both where compute is spent
+and how decoding is performed improves performance on difficult instances while preserving efficiency. The
+framework is training-free but introduces hyperparameters such as the warm-up ratio ρ. In addition, our
+signal tracks only changes in token identity, so it is most effective when the difficulty stems specifically from
+false confidence. The two-stage formulation is agnostic to the second-stage decoder, leaving richer signals and
+more adaptive commitment rules to future work.
+11</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a mechanism for recovering from false-confidence failures, rather than a solution for questions that are
+intrinsically unsolvable for the underlying model.
+C SAFE Algorithm
+Algorithm 2 gives the per-step commitment procedure of SAFE described in Section 4.3. It takes the frequency
+statistics after the current proposals have been incorporated, together with the warm-up commitment set
+B and the candidate state from the preceding eligible step in the same block, and returns the positions to
+commit and the updated candidate state. The candidate state is reset to (⊥,∅) at each block boundary.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Oracle.Table 4 compares the ground-truth oracle with the LLM judge on MATH-500 withLLaDA.
+Agreement between the two oracles exceeds 93% forLLaDAand 95% forDream, producing nearly identical
+baseline accuracy. Gemini-2.5-Flash-Lite ranks second on mathematics among reward models in Malik et al.
+(2026), so we consider it a close proxy for ground-truth correctness. The LLM judge is slightly more lenient
+than the ground truth.
+Table 4: Oracle comparison forLLaDAon MATH-500: accuracy (%) under ground-truth (GT) and LLM
+judging. These results are reported separately from the three-run scaling averages in Fig. 1. The ground-truth
+and LLM-judged results forEliminationcoincide at every budget.
+Method @10 @20 @30 @40 @50 @60
+Elim (GT) 54.8 59.4 62.6 64.2 65.8 67.4
+Elim (LLM) 54.8 59.4 62.6 64.2 65.8 67.4
+Ours (GT) 54.2 59.8 64.8 68.2 69.4 71.0
+Ours (LLM) 53.2 60.0 64.8 68.4 69.6 71.4
+Second-stage </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model&#x27;s preferred reasoning path. Temperature sampling, low-frequency-first commitment, and confidence
+dynamics each add diversity, while SAFE roughly quadruples the number of distinct answers and spreads the
+samples across them. Diversity alone is not sufficient: low-frequency-first produces as many distinct answers
+as confidence dynamics but recovers far fewer questions, so the branching must happen at positions where
+the model is still undecided.
+Table 5: Second-stage strategies on the GSM8K hard subset withLLaDAat 16 samples.Distinct answers:
+mean number of different final answers per question.Dominant share: mean fraction of samples giving the
+most common answer.Coverage@16: fraction of questions with at least one correct answer.
+Method Distinct answers Dominant share (%) Coverage@16 (%)
+Low-confidence 2.4 78.8 17.74
+Temperature sampling (T= 1.2) 5.3 58.8 25.81
+Low-frequency-first </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>7.7 45.5 25.81
+Confidence dynamics 7.5 47.1 37.10
+SAFE10.2 31.2 45.16
+20</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +364,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

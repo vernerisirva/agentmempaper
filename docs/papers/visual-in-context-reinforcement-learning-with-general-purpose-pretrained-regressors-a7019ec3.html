@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Eligible for a technical retry</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors</h1>
           <p class="hero-copy">Heng-Zhuang Li, Zhen Xu, Hao-Run Cai, Si-Yang Liu, Jun-Peng Jiang, Han-Jia Ye</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,296 @@
             <p>Interactive visual environments such as games and embodied control require decisions over high-dimensional visual observations and long decision horizons, making policies costly to train and tune for each new task. In-context reinforcement learning avoids per-task training by conditioning a pretrained model on past...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific response or integrity validation failed; technical review pending.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents an original, principled, and rigorously evaluated framework that bridges tabular foundation models and visual reinforcement learning without task retraining or expensive bootstrapping queries. The scope, methods, baselines, and ablation analyses are complete, clear, and statistically sound across multiple seeds.</p>
+      <p>The authors clearly delineate scenarios where base FIFO outperforms prioritized curation (e.g., highly non-stationary dense reward streams like PacMan and one-shot combinatorial boards like Minesweeper) and note representation limits under global topological spatial rescaling (such as in enlarged Maze grids).</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-12-05T21:52:17.740880+00:00.</p>
+        <p>Assessed: 2026-12-07T15:01:48.139504+00:00.</p>
         <p>Coverage: 112177 of 112177 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Interactive visual environments such as games and em-
+bodied control require decisions over high-dimensional vi-
+sual observations and long decision horizons, making poli-
+cies costly to train and tune for each new task. In-context
+reinforcement learning avoids per-task training by con-
+ditioning a pretrained model on past interactions. Sev-
+eral methods rely on domain-specific pretraining or label
+historical interactions using repeated value updates or a
+trained teacher. We show that neither is necessary for high-
+dimensional visual tasks and introduceVisualIn-context
+MonteCarlo (VIMC) reinforcement learning, a simple
+baseline that utilizes Monte Carlo returns from completed
+episodes as labels. Starting with an empty first-in, first-
+out (FIFO) buffer, VIMC learns competitive visual policies
+by conditioning a general-purpose pretrained regressor on
+these examples as they accumulate. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ping can also carry errors in successor-action values into
+earlier estimates [20, 55].
+We find that a frozen, general-purpose pretrained re-
+gressor [28] can already learn competitive visual policies
+from trajectories collected through direct interaction with
+the visual environment with high efficiency. For each vi-
+sual embedding-action pair, the rewards observed from that
+step onward provide a Monte Carlo (MC) estimate of re-
+turn [60]. We store these labeled examples in a first-in,
+first-out (FIFO) buffer. By linking past decisions to their
+observed long-term outcomes, these examples give the re-
+gressor the context to rank candidate actions by predicted
+return in the current visual state. The buffer is then updated
+with the new transition using the selected action. We term
+this minimalist baselineVisualIn-ContextMonteCarlo
+(VIMC) reinforcement learning.
+Closer inspection of this </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their visual embed-
+dings and rotates baseline slots across groups to cover dis-
+tinct scenarios with less redundancy. Groups receive addi-
+tional slots according to how much their rollout predictions
+differ from observed returns on average. Within each group,
+VIMC-Pro balances transitions with varied returns to cap-
+ture diverse outcomes in similar visual states.
+We evaluate VIMC and VIMC-Pro using TabPFN
+v3.5 [28], a frozen general-purpose regressor pretrained
+entirely on synthetic tabular data. Our tasks span Ju-
+manji [6], MiniGrid [9], and first-person driving in Don-
+key [32], which requires complex decision making based
+on visual states. On the training tasks, VIMC outperforms
+competitive baselines. VIMC-Pro further improves, partic-
+ularly when the visual environment offers sparse rewards.
+The policies show superior generalizability to unseen lev-
+els, and ablation experiments </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A frozen vision encoderϕ[58] accepts and encodes an im-
+age observation asϕ(o t)∈R d. For each candidate action
+a∈ A, we append the remaining horizon fraction [46] and
+the one-hot action embedding to form the input features as
+follows:
+xi,t(a) =
+
+ϕ(oi,t),1− tH ,onehot(a)  ∈R d+1+|A|.(1)
+At episode end, we label the row for each executed ac-
+tion,x i,t =x i,t(ai,t), with its Monte Carlo returnG i,t =PTi−1
+k=t γk−tri,k [60], whereγ∈(0,1]is the discount fac-
+tor. The contextC i ⊆
+
+(xt, Gt)}is a bounded table of
+feature-return pairs from historical episodes. We fix it dur-
+ingτ i and use the new labeled rows to constructC i+1.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(illustrated in Fig. 2), which
+labels each executed rowx i,t once with its realized Monte
+Carlo (MC) return [60]. When an episode ends afterTi tran-
+sitions, it setsG i,Ti = 0and computes in a single pass:
+Gi,t =r i,t +γG i,t+1.(4)
+Labeling takes constant work per row,O(T i)work per
+episode, and requires zero additional model queries, even
+though in high-dimensional visual feature space. Fig. 3a
+compares the measured update times between FQI and MC,
+with the largest measured speedups at high feature dimen-
+sions and long context lengths. The FIFO buffer accepts
+every labeled pair(x i,t, Gi,t)to a FIFO buffer of capacity
+K. The retained rows in the buffer form the next episode&#x27;s
+contextC i+1.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Repeated visits to similar states can monopolize a flat
+context, while hard deduplication or return-quantile filter-
+ing [55] can discard informative negative outcomes. We
+instead partitionDintoMdisjoint scenario groups, each
+denoted byG, to balance context capacity across scenarios.
+Grouping uses the executed action, temporal stage, and
+the cosine similarity of visual embeddings. To distinguish
+temporal stages, we discretize the remaining stepsH−t
+into bins of width∆via⌊(H−t−1)/∆⌋. Each group&#x27;s
+first transition supplies a fixed visual anchor. An incoming
+transition joins the group with the highest cosine similar-
+ity between its visual feature and the anchor among groups
+sharing its action and time bin, provided that similarity is
+at leastψ= 0.995; otherwise, it creates a new group.
+Fixed anchors prevent transitive drift across visually distinct
+states, and FIFO removals update group </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Uniform allocation across groups suppresses frequency im-
+balance but gives the same context weight to groups with
+different systematic prediction errors. Prioritized experi-
+ence replay uses per-transition TD errors as a sampling sig-
+nal [54]. We combine a rotating base allocation with extra
+slots for groups whose observed returns differ most from
+their recorded predictions on average, enabling the regres-
+sor to predict more precisely in rare visual scenarios.
+Prediction-Bias Prioritization.To favor recent experience
+without a decay hyperparameter, each transition from tra-
+jectoryireceives weighti+1. Letµ G be the weighted mean
+return of all current members of groupG. Over transitions
+inGwith recorded predictions (i.e.,i≥1), we define the
+magnitude of the weighted mean prediction bias as:
+dG =
+ P(i,t)∈G(i+ 1) Gi,t − ˆQi,tP(i,t)∈G(i+ 1)  .(5)
+Let ¯dbe the unweighted mean </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each groupG, we selectm G rows by alternating be-
+tween returns above and belowµG, keeping the original MC
+Table 1. Main-experiment results. Each entry reports the mean with the sample standard deviation across 8 independent training seeds. All
+metrics are higher-is-better.Boldand underlining mark the best and second-best means in each column.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks.We evaluate on MiniGrid [9], five Jumanji games [6]
+(Cleaner, Minesweeper, Maze, Tetris, and PacMan), and
+first-person driving in Donkey [32]. For each of the six dis-
+crete tasks, we use a fixed split of 64 training instances and
+32 held-out test instances across 8 seeds. We train for 1,000
+episodes per seed on these tasks, increasing the budget to
+2,000 on Tetris and PacMan. On Donkey, all methods re-
+ceive the same 5 expert trajectories for warm-start before
+training online for 1,000 episodes per seed. We then evalu-
+ate each run on 32 held-out driving episodes.
+Baselines.We compare VIMC and VIMC-Pro with two
+value-based RL methods (DQN [42] and Rainbow [26]) and
+two policy-gradient methods (PPO [57] and TRPO [56]).
+Among the in-context RL baselines, KNN-TD [40] uses
+nearest-neighbor temporal-difference learning, ExtraTrees-
+MC fits randomized trees [21] to Monte Carlo returns, </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+ICR-RL [55] uses fitted Q-iteration [16]. In the main com-
+parison, all methods encode images with a frozen DINOv3
+ViT-S/16 [58]. ICR-RL and both VIMC variants use frozen
+TabPFN 3.5 [28] as the default regressor.
+Metrics.After training, we freeze model parameters and
+contexts and act greedily. We report episodic return on all
+test splits and on the training splits for discrete tasks. Task-
+specific test metrics are success rate (MiniGrid and Maze),
+lines cleared (Tetris), maximum track progress per episode
+(Donkey), and the percentages of traversable cells cleaned
+(Cleaner), safe cells revealed (Minesweeper), and pellets
+collected (PacMan). We average over instances within each
+seed, then report the mean and sample standard deviation
+Table 2.Performance vs. latency and ablations on within-group sampling strategies, and return targets.End-to-end time and full-capacity update
+time are </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>geometric means over seven environments. The 5-step estimator uses ann-step SARSA target [60] with predictions frozen at collection.
+(a) Performance and cost
+Method MiniGrid Time↓
+Success (%) E2E (h) Update (s)
+ICR-RL7.81 ±2.36 6.68 1615
+VIMC 8K48.44 ±12.05 3.79 9.84
+VIMC 32K52.34 ±28.63 5.58 28.89
+VIMC-Pro 8K73.05 ±10.95 3.88 9.89
+(b) Within-group sampling
+Sampling MiniGrid Cleaner
+Success (%) Coverage (%)
+Uniform68.75 ±17.44 38.21±2.08
+Nearest-to-mean62.89 ±12.21 39.32±3.40
+Mean relabeling66.02 ±11.26 38.11±1.75
+Balanced73.05 ±10.95 37.26±0.87
+(c) Return targets
+Method Target MiniGrid Cleaner
+Success (%) Coverage (%)
+VIMC MC48.44 ±12.05 36.13±1.66
+5-step49.61 ±13.20 35.36±2.34
+VIMC-Pro MC73.05 ±10.95 37.26±0.87
+5-step76.95 ±13.87 38.27±2.93
+Random Groupingonly Priorityonly Full Pro
+40
+60
+80MiniGrid success (%)
+56.17 56.64
+67.97
+73.05
+(a) Curation component ablations.
+4 8 16 32 0 2 4 6 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VIMC-Pro ranks first in both mean test return and task-
+specific score on MiniGrid, Tetris, Maze, and Cleaner, with
+smaller gains over base VIMC on Maze and Cleaner. Base
+VIMC leads on Minesweeper and PacMan. It outperforms
+every in-context baseline on all test measures and gradient-
+based methods on five of six tasks. PPO is the strongest
+baseline on MiniGrid and ExtraTrees-MC on PacMan.
+On MiniGrid, ExtraTrees-MC and VIMC share a frozen
+visual encoder, Monte Carlo targets, and FIFO budget.
+Their training returns are similar (0.82 and 0.80), yet test
+success rises from 27.34% with ExtraTrees-MC to 48.44%
+with VIMC&#x27;s pretrained regressor and to 73.05% with
+VIMC-Pro&#x27;s prioritized context. On Tetris, prioritization
+raises test return and lines cleared per test episode even as
+training return falls from 104.61 to 71.29 (Fig. 4).
+MiniGrid rewards only goal completion [9] and Tetris
+only </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3.Donkey driving.Progress uses the simulator metric on Warren and the
+course centerline on Mini Monaco and Circuit Launch. Bold and underlining
+mark the best and second-best means in each column.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FIFO capacity and context curation.Expanding FIFO
+from 8K to 32K rows improves test return on MiniGrid,
+Maze, Tetris, and PacMan, with identical reported means
+on Cleaner and Minesweeper (Fig. 6, right). PacMan re-
+turn rises by nearly a third, and Tetris clears more lines per
+episode. On MiniGrid, however, VIMC-Pro achieves sub-
+stantially higher success with the smaller curated context
+than FIFO does with the larger one. Across seven environ-
+ments, VIMC-Pro also cuts the geometric mean update time
+at full capacity by two thirds relative to the larger FIFO.
+Zero-shot generalization.TRPO and Rainbow each aver-
+age over 90% simulator progress on Warren but less than
+7% centerline progress across the unseen Mini Monaco and
+Circuit Launch courses. On these unseen courses, VIMC
+earns the highest mean return and ranks second to KNN-TD
+in centerline progress (Tab. 3). On harder MiniGrid </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each discrete task uses the same 64 training and 32 held-out
+instances across methods and seeds. Training samples with-
+out replacement in shuffled cycles. Cleaner, Minesweeper,
+and Maze split by layout, and Tetris and PacMan by ran-
+dom stream. MiniGrid deduplicates maps and rooms under
+rotations and reflections, ignoring initial heading. Train/test
+counts for3,4,5-action shortest paths are 22/11, 22/11, and
+20/10. Each seed trains for 1,000 episodes and 2,000 on
+Tetris and PacMan. Discrete-task in-context policies start
+with a uniform-random episode, then useϵ-greedy explo-
+ration decaying multiplicatively from0.7to a floor of0.1.
+In-context methods.The standard store and context capac-
+ities areK= 8,192rows on discrete tasks and32,768on
+Donkey. KNN-TD maintains FIFO prototypes with TD(0)
+updates andk= 5across all environments. ExtraTrees-MC
+and VIMC maintain FIFO contexts labeled </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At evaluation, we freeze parameters and contexts, act greed-
+ily, and disable Rainbow&#x27;s exploration noise. Each discrete-
+task policy runs once on each training and test instance.
+ThusTrain Rewardevaluates the final policy on the train-
+ing split. Donkey uses 32 held-out resets and reports peak
+progress per episode, measured by the simulator on Warren
+and along the course centerline on unseen tracks (Sec. G.1).
+Reported episode return is the undiscounted sumPTi−1
+t=0 ri,t (corresponding to official game score on Tetris
+and PacMan), whereas MC training targets useγ= 0.99
+with zero terminal continuation value. On Tetris, the re-
+portedLinesmetric records the environment&#x27;s cumulative
+full linescounter per episode; because the Jumanji
+Tetris implementation incrementsfull linesprior to
+applying terminal action-validity masks to the step reward,
+episodes ending on a line-completing boundary </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>placement
+can register an unrewarded line clear, allowing40×E[Lines]
+to slightly exceedE[Return]. For all tables, we first average
+each metric across the 32 evaluation episodes within each
+training seedj∈ {0, . . . ,7}, and report the across-seed
+Table 11. Return estimation ablation for VIMC and VIMC-Pro on the held-out test sets. We use then-step SARSA target [60] withn= 5,
+freezing action-value predictions at collection for the actions actually taken and using an MC fallback when the bootstrap prediction is
+unavailable.
+Method Return estimator
+MiniGrid Cleaner
+Reward↑Success (%)↑Reward↑Coverage (%)↑
+VIMC MC0.39 ±0.12 48.44±12.05 2.79±0.15 36.13±1.66
+Frozen 5-step SARSA0.40 ±0.11 49.61±13.20 2.73±0.25 35.36±2.34
+VIMC-Pro MC0.60 ±0.10 73.05±10.95 2.93±0.10 37.26±0.87
+Frozen 5-step SARSA0.64 ±0.15 76.95±13.87 3.01±0.29 38.27±2.93
+Table 12. Foundation model ablation for VIMC and VIMC-Pro </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Time↓Peak memory↓
+End-to-end (h) Full-capacity update (s) VRAM (GiB) RAM (GiB)
+KNN-TD 0.57 0.076 0.72 1.45
+ExtraTrees 4.14 23.85 0.72 1.52
+ICR-RL 6.68 1615 8.52 3.62
+VIMC (8192) 3.79 9.84 8.52 2.80
+VIMC (32,768) 5.58 28.89 8.74 3.33
+VIMC-Pro (8192) 3.88 9.89 8.52 3.40
+Table 16. Held-out performance and end-to-end runtime on MiniGrid and Cleaner. Both ICR-RL variants use fitted Q-iteration [55]. ICR-
+RL w. 95% admits episodes whose returns exceed the 95th percentile, while the ICR-RL w.o. 95% variant admits every episode. VIMC
+and VIMC-Pro use Monte Carlo targets.
+
+MiniGrid Cleaner
+Reward↑Success (%)↑End-to-end (h)↓Reward↑Coverage (%)↑End-to-end (h)↓
+ICR-RL w. 95%0.07 ±0.02 7.81±2.36 10.34±0.06 0.27±0.53 12.29±4.95 8.67±0.16
+ICR-RL w.o. 95%0.51 ±0.16 66.80±12.36 953.23±15.77 2.91±0.2 36.20±1.8 508.92±18.21
+VIMC 0.39±0.12 48.44±12.05 5.12±0.11 2.79±0.15 36.13±1.66 3.26±0.04
+VIMC-Pro </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate each frozen policy on its held-out in-
+distribution (ID) test set and on 32 out-of-distribution
+(OOD) episodes per training seed (Tab. 14). In MiniGrid
+FourRooms (H= 50), the ID split evaluates 3–5 action op-
+timal paths, whereas the OOD split evaluates longer 6–10
+action horizons. Cleaner and Maze expand from6×6grids
+to 16 new7×7and 16 new8×8layouts (with 8–12 step
+shortest paths in Maze). In Donkey [32], policies trained on
+Warren (with 980 permanently retained expert transitions)
+are evaluated zero-shot on Mini Monaco and Circuit Launch
+under 16 reset perturbations per track.
+The OOD evaluations highlight strong zero-shot general-
+ization under horizon and local layout extrapolation, while
+delineating the boundary where global pixel-space rescaling
+alters frozen whole-image embeddings:
+•Horizon and grid-size extrapolation (MiniGrid and
+Cleaner):When test episodes require </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -116,7 +396,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:17</li><li>Last seen by Paper Scout: 2026-12-07 08:12:05</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 11:52:17</li><li>Last seen by Paper Scout: 2026-12-07 14:49:20</li></ul>
             <ul><li>arXiv: 2612.01153</li><li>Hugging Face Daily Papers IDs: 2612.01153</li><li>arXiv IDs: 2612.01153</li></ul>
           </section>
           <section class="detail-panel">

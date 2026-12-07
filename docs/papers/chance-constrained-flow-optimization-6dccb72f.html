@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Chance-Constrained Flow Optimization</h1>
           <p class="hero-copy">Zifan Wang, Riccardo De Santi, Michael M. Zavlanos, Andreas Krause, Karl H. Johansson</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,189 @@
             <p>Adapting pre-trained diffusion and flow models to optimize downstream utilities is central to their real-world deployment. Existing steering methods typically optimize average rewards or impose constraints on average properties. However, downstream requirements often concern the probability of generating samples tha...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper presents a solid theoretical contribution with closed-form derivations, perturbation analyses, and practical algorithmic translations. Experiments span synthetic and high-dimensional domain applications with appropriate baselines, ablation studies, and independent corroborating metrics.</p>
+      <p>The authors explicitly acknowledge that the closed-form dual derivation relies on the binary structure of a single chance constraint, and that extending the framework to multiple simultaneous chance constraints remains future work.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T14:57:44.432088+00:00.</p>
+        <p>Coverage: 84899 of 84899 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Adapting pre-trained diffusion and flow models to optimize downstream utilities
+is central to their real-world deployment. Existing steering methods typically op-
+timize average rewards or impose constraints on average properties. However,
+downstream requirements often concern the probability of generating samples that
+meet particular criteria, which cannot be represented by average rewards or con-
+straints. To address this gap, we proposeChance-ConstrainedFlowOptimization
+(CCFO), a distributional steering framework that maximizes expected reward
+while explicitly controlling the probability of constraint satisfaction. For such
+a constrained optimization problem, we theoretically derive a closed-form ex-
+pression for the optimal dual variable, which allows to directly characterize the
+optimal distribution. This characterization decomposesCCFOinto a scalable
+two-stage procedure: a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>requirement. We proposeChance-ConstrainedFlowOptimization
+(CCFO), an efficient method to steer generative models under chance constraints. Our key theoret-
+ical result shows that the resulting distributional optimization problem admits an exact reduction to
+a one-dimensional convex optimization over a nonnegative dual multiplier. Moreover, the optimal
+multiplier has a closed-form expression that depends only on expectations under the pre-trained dis-
+tribution and can therefore be estimated efficiently from pre-trained samples. Given this multiplier,
+the optimal primal distribution takes a Boltzmann form and coincides with the solution of a standard
+KL-regularized fine-tuning problem under a modified pseudo-reward. As a result, once a single
+scalar multiplier is estimated, the original chance-constrained problem can be solved with one call to
+an off-the-shelf entropy-regularized </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Starting from a pre-trained model with terminal distributionp pre, we seek a fine-tuned distribution
+pπ that maximizes reward while ensuring that the generated sample is feasible with probability at
+least1−β. We consider the following generative optimization problem
+max
+pπ Epπ [r(X)]−αD KL(pπ||ppre),s.t.P[g(X)≤0, X∼p π]≥1−β(2)
+Using the indicators(x) =1{g(x)≤0}, we may equivalently rewrite (2) as
+max
+pπ EX∼p π [r(X)]−αD KL(pπ∥ppre) s.t.E X∼p π [s(X)]≥1−β.(3)
+The constraint is thus an expectation of a binary indicator function. Unlike a constraint on an
+average property value, it directly lower-bounds the probability mass assigned to the feasible set.
+As we show next, this binary structure is what makes the problem tractable in closed form.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Since the constraint in (3) is affine in the optimizing distribution, we introduce a Lagrange multiplier
+λ≥0and write the Lagrangian
+L(p, λ) =Ep[r(X) +λs(X)]−αD KL(p∥ppre)−λ(1−β).
+For any fixedλ≥0, maximizingL(p, λ)overpis a standard KL-regularized fine-tuning problem
+with modified rewardr(x) +λs(x). The following result shows that the resulting dual problem is
+a one-dimensional convex program whose solution is available in closed form.
+Theorem 1.Letα &gt;0,β∈(0,1), andE ppre
 
-        <ul></ul>
+er(X)/α  &lt;∞. DefineA:=
+Eppre
+
+er(X)/α 1{g(X)&gt;0}  andB:=E ppre er(X)/α 1{g(X)≤0}  &gt;0. Then, the problem(2)
+is equivalent to
+min
+λ≥0
+G(λ) :=αlogE ppre
+
+exp
+ r(X) +λs(X)
+α
+
+−λ(1−β),(4)
+whose optimal solution isλ ∗ =α hlog (1−β)AβB i+, where[u] + := max{u,0}. The optimal distribu-
+tion of(2)satisfiesp ∗(x)∝p pre(x) exp r(x)+λ∗s(x)α .
+Theorem 1 admits a simple interpretation. The quantityAis the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Theorem 1 naturally yields the two-stage procedure: estimate the multiplier from pre-trained
+samples, then run a single KL-regularized fine-tuning with a modified reward.
+Algorithm 1:Chance Constrained Flow
+Optimization
+1:Input:Pre-trained modelu pre, reward
+r(x).
+2:// Stage 1: Multiplier estimation
+3:GenerateNsamplesx i ∼P pre
+4:Evaluate the constraint satisfaction atx i
+and obtain a noisy feedback1{g(x i)≤0}
+5:Compute ˆA, ˆBby (5)
+6:Compute ˆλ=α
+h
+log (1−β) ˆAβ ˆB i+
+7:// Stage 2: Fine-tuning with a feasibility
+bonus
+8:Seter(x) =r(x) + bλs(x).
+9:u ∗ ←FineTune(u pre,er), solving (6).
+10:Outputu ∗
+Stage 1: Multiplier estimation.Draw
+x1, . . . , xN
+i.i.d.
+∼p pre and evaluater(x i)and
+ˆs(xi). Compute
+bA= 1N
+NX
+i=1
+er(xi)/α1−s(x i),
+bB= 1N
+NX
+i=1
+er(xi)/αs(xi).(5)
+If bA= 0&lt; bB, set bλ= 0. If bB= 0,
+there are no feasible samples collected, and this
+calls for a larger batch size and more </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Becausestakes only two values, the target family is a one-parameter mixture of twofixedcondi-
+tional distributions.
+Proposition 1(Mixture structure).Forλ≥0, we have
+pλ = (1−h λ)µ(· |Fc) +h λµ(· |F), h λ = eλ/αh1−h+e λ/αh .(9)
+Moreover, the constrained optimump ⋆ =p λ⋆ satisfiesp ⋆(F) = max{h,1−β}.
+The two mixture components do not depend onλ. Varying the feasibility bonus therefore changes
+only how often feasible samples are generated. In this senseCCFOenforces feasibility by
+reallocating probability mass betweenFandF c, while leaving the reward-driven preferences on
+each side untouched. The second claim makes the role ofβexplicit. If the nominal target already
+meets the requirement, that ish≥1−β, thenλ ⋆ = 0andp ⋆ =µ. Otherwise the optimal bonus
+raises the feasible mass fromhto exactly1−β. This contrasts with an expected-value constraint
+E[g(X)]≤c, where the induced feasibility </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Approximate dual multiplier.Stage 1 replacesAandBby empirical estimates, so bλ̸=λ ⋆ in
+general. The next result shows the ideal target is Lipschitz in the multiplier.
+Proposition 2(Sensitivity to the multiplier).Letα &gt;0,β∈(0,1),λ ⋆ =α
+&quot;
+log (1−β)AβB
+#
++
+,and
+bλ=α
+h
+log (1−β) bAβ bB i+. Then, we have∥p ˆλ −p λ⋆ ∥TV ≤ |ˆλ−λ⋆|4α ≤ 14 log ˆAA −log ˆBB  .
+Two consequences are worth noting. First, only the relative errors of bAand bBmatter, and a com-
+mon multiplicative bias in both estimates cancels exactly. Second, since total variation bounds the
+difference of any event probability, taking the event to beFgives a direct guarantee on the realized
+feasibility of the ideal target,p bλ(F)≥(1−β)−
+
+
+pbλ −p λ⋆
+
+TV. Under a boundedness condition
+one r(X)/α , the right-hand side of Proposition 2 isO(N −1/2)with high probability, whereNis the
+Stage 1 sample size. Appendix A.4 states the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mean OCR↑
+(all)
+Feasibility (%)↑
+P(aesthetic≥5.3)
+Mean OCR↑
+(given feasible) ImageReward↑ HPS↑ ClipScore↑
+Pre-trained0.114 ±0.010 54.03±0.34 0.091±0.004 −0.342±0.012 0.203±0.001 0.265±0.001
+GatedREWARDFT0.617 ±0.006 93.20±0.69 0.621±0.007 0.293±0.008 0.239±0.001 0.282±0.001
+AUGMENTEDCGM-RELAX0.568 ±0.005 81.75±0.61 0.517±0.007 0.293±0.019 0.243±0.001 0.278±0.001
+CFO0.782 ±0.009 89.26±1.34 0.789±0.007 0.418±0.015 0.242±0.006 0.285±0.007
+CCFO0.789 ±0.009 90.67±0.88 0.795±0.003 0.431±0.016 0.244±0.001 0.278±0.001
+tributions; tighteningCFO&#x27;s threshold instead favors more negative constraint values, which can
+sacrifice reward within the feasible set.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 3: Reward–feasibility trade-offs in text-
+to-image generation.CCFOachieves a better
+Pareto frontier thanCFO.
+To assess the efficacy of ourCCFOin real-world
+applications, we apply it to high-dimensional
+text-to-image generation using Stable-Diffusion
+3.5 (Esser et al., 2024). We optimize the optical
+character recognition (OCR) score, which mea-
+sures the accuracy of visual text rendering, while
+imposing a chance constraint on the Aesthetic
+score (Schuhmann, 2022). Writinga(x)for the
+Aesthetic score, we setg(x) =τ−a(x)with
+τ= 5.3, so a sample is feasible whena(x)≥τ;
+the threshold is selected as the median Aesthetic
+score of pre-trained samples (5.3). This is a set-
+ting where the two objectives genuinely conflict,
+since sharpening text rendering tends to degrade
+visual quality, as shown in (Jin et al., 2025). We
+adopt DiffusionNFT (Zheng et al., 2025) as the
+solver. All fine-tuning </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further evaluateCCFOon protein sequence generation using the continuous ESM diffusion
+model from SGPO (Yang et al., 2026). We consider the TrpB enzyme dataset (Johnston et al., 2024),
+in which each protein has a length of 389 and 15 residues are designable. The task is to maximize
+the protein fitness, which measures the catalytic activity of TrpB for its native reaction. We require
+the generated sequences to be sufficiently novel relative to the wild type (WT), and declare a sample
+feasible when its mutation distance from WT satisfiesd≥8. Our goal is therefore to improve
+fitness while maintaining a high probability of generating sufficiently mutated sequences.
+We evaluate each method using 4096 generated samples over three independent runs. Besides mean
+fitness (over all and over feasible samples) and feasibility, we report sequence diversity as the per-site
+entropy over the 15 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mean fitness↑
+(all)
+Feasibility↑
+(%)
+Mean fitness↑
+(given feasible) pLDDT↑ Diversity↑(all; bits/site) Diversity↑(given feasible; bits/site) Distinct designs↑(feasible &amp; hit)
+Pre-trained0.318 ±0.005 34.64±0.75 0.175±0.006 92.46±0.04 1.656±0.010 2.024±0.013 12±2.3
+GatedREWARDFT0.369 ±0.005 44.15±0.61 0.345±0.011 92.37±0.04 1.390±0.008 1.727±0.015 46±4.4
+AUGMENTEDCGM-RELAX0.358 ±0.007 74.61±0.69 0.348±0.006 92.33±0.05 1.688±0.008 1.752±0.008 94±10.2
+CFO0.331 ±0.005 79.57±0.65 0.312±0.005 92.41±0.04 1.763±0.007 1.802±0.007 84±7.8
+CCFO0.392 ±0.005 82.30±0.60 0.384±0.006 92.34±0.05 1.657±0.007 1.703±0.007 142±16.3</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>our closed-
+form characterization exploits the binary structure of a single chance constraint. ExtendingCCFOto
+multiple simultaneous chance constraints, where the dual variables become coupled, is an important
+direction for future work.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +273,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +289,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-03</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 04:58:15</li><li>Last seen by Paper Scout: 2026-12-07 08:11:15</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-03</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 04:58:15</li><li>Last seen by Paper Scout: 2026-12-07 14:48:22</li></ul>
             <ul><li>arXiv: 2612.05770</li><li>arXiv IDs: 2612.05770</li></ul>
           </section>
           <section class="detail-panel">

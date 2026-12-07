@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>$δ$-APO: Domain Adaptive Policy Optimization for Large Multimodal Learning</h1>
           <p class="hero-copy">Thanh-Dat Truong, Huu-Thien Tran, Vinh-Tiep Nguyen, Ashley Dowling, Bhiksha Raj, Khoa Luu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,198 @@
             <p>Large Multimodal Models (LMMs) encounter distribution shifts when deployed in environments without target response annotations. Unsupervised domain adaptation addresses this setting, but adapting variable-length responses requires feedback that guides transfer while preserving multimodal correctness. To address this...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a rigorous and novel formulation of unsupervised domain adaptation for generative multimodal policies, substantiated by sound theoretical analysis and thorough empirical benchmarks.</p>
+      <p>The authors transparently discuss dependency on the reference representation&#x27;s transferability, quality of source negatives, computational overhead from multiple rollouts, and testing limited to image-based tasks and Qwen-VL backbones.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:16:43.051477+00:00.</p>
+        <p>Coverage: 56184 of 56184 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large Multimodal Models (LMMs) encounter distribution
+shifts when deployed in environments without target re-
+sponse annotations. Unsupervised domain adaptation ad-
+dresses this setting, but adapting variable-length responses
+requires feedback that guides transfer while preserving mul-
+timodal correctness. To address this problem, we propose
+Domain-Adaptive Policy Optimization (D-APO orδ-APO),
+which derives sequence-level rewards from labeled source
+pairs and unlabeled target inputs without a learned reward
+model. Ourδ-APO approach presents two complementary
+signals: a domain discrepancy reward that guides target be-
+havior toward correct source behavior, and a compatibility
+reward that discourages input-inconsistent alignment. Both
+arise as analytical witnesses of explicit Maximum Mean
+Discrepancy objectives over frozen reference-model repre-
+sentations. Group Relative Policy </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>without know-
+ing their correct answers?
+To address these challenges, we proposeDomain-
+Adaptive Policy Optimization(D-APO orδ-APO)method,
+deriving sequence-level adaptation rewards fromMaximum
+Mean Discrepancy(MMD)without target annotations or
+learned reward models. Our key insight is to leverage an-
+alytical MMD feedback to guide generated target behav-
+iors using labeled source knowledge. Specifically, we in-
+troduce two complementary rewards: theDomain Discrep-
+ancy Rewardr D, encouraging target behaviors to approach
+the correct source-behavior distribution, and theCompat-
+ibility Rewardr C, promoting input–response consistency
+by contrasting compatible and incompatible source behav-
+iors. Whiler D determineswhere target behavior should
+move,r C encourages alignment toward meaningful multi-
+modal relationships. Together, these rewards enable GRPO-
+based adaptation without human </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learning.Inspired by RLHF [27], we
+reformulate UDA as sequence-level policy optimization.
+Given a scalar rewardr(x t, yt)for a generated target re-
+sponse, the objective and its policy gradient are
+J(θ) =E xt∼pt, yt∼πθ(·|xt)[r(xt, yt)],
+∇θJ(θ) =E[r(x t, yt)∇θ logπ θ(yt |x t)]. (3)
+This formulation optimizes discrete responses through se-
+quence probabilities rather than differentiating through
+sampled tokens, with the reward held fixed during each up-
+date. However, conventional RLHF relies on human prefer-
+ences or learned reward models that are unavailable for un-
+labeled target data. Moreover, PPO-based approaches com-
+monly require an additional learned value function, increas-
+ing computational overhead.
+Group Relative Policy Optimization.To avoid a learned
+value model, we adopt GRPO [28]. For each target input
+xt, GRPO samplesK≥2responses and estimates their
+relative </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>discrep-
+ancy objective in Eqn. (1) withL adapt =D adapt/2.
+Empirical Analytical Rewards.In practice, we esti-
+mate Eqns. (9) and (12) by averaging kernel similarities
+over cached behavior banks. LetS +D,S +C containM + cor-
+rect source behaviors each, andS −C containM − incompat-
+ible behaviors. At each round,T D containsNbehaviors
+generated by the base model on target inputs sampled inde-
+pendently of the update groups. For candidatek, we define
+zka,t =B a(xt, ykt )and compute
+ˆrD,k = 1M+ X
+u∈S+D
+kD(u,z kD,t)− 1N Xu∈TD kD(u,z kD,t),
+ˆrC,k = 1M+ X
+u∈S+C
+kC (u,z kC,t)− 1M− X
+u∈S−C
+kC (u,z kC,t).
+(15)
+The hats denote finite-bank estimates. The weighted sum,
+ˆrk =λ D ˆrD,k +λ C ˆrC,k, implements Eqn. (14). We use
+Gaussian RBF kernels with source-calibrated bandwidths
+and hold banks and rewards fixed within each update.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Theorem 1.Dual-Reward Policy-Gradient Equivalence.
+Under the fixed-representation and regularity conditions in
+Appendix A.1, the objective in Eqn.(13)satisfies
+∇θJadapt(θ) =E
 
-        <ul></ul>
+rθ(xt, yt)∇θ logπ θ(yt |x t)
+
+,(23)
+where the expectation is overp t(xt)πθ(yt |x t)andr θ =
+λDrθD(BD(xt, yt)) +λ CrC(BC(xt, yt)).
+Interpretation.Theorem 1 establishes that the proposed
+rewards are not heuristic: their policy gradient exactly cor-
+responds to optimizing the MMD-based adaptation objec-
+tive. Specifically,r D guides target responses toward cor-
+rect source behaviors, whiler C favors compatible input–
+response relationships. Thus, source-derived feedback
+enables policy adaptation without target annotations or
+pseudo-label supervision. For a fixed reward atθ 0, defin-
+ing eJ(θ;θ 0) =E ptπθ [rθ0 (x, y)]yields∇ θ eJ(θ;θ 0)
+
+θ=θ0
+=
+∇θJadapt(θ0). This establishes a locally consistent adapta-
+tion </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>five specialized domains. By adapting from four la-
+beled domains to an unseen unlabeled domain, we examine
+whether diverse source knowledge supports transfer without
+introducing incompatible response behaviors.
+Implementation.We use Qwen2.5-VL-3B [5], Qwen3-
+VL-4B, and Qwen3-VL-8B [4] for the main comparisons.
+We report the Accuracy metric in our experiments. We op-
+timize rank-32 LoRA adapters using AdamW with learning
+rate 2e-5, and effective batch size 192. The size of each be-
+havior bank (S +D,S +C , andS −C ) is512. We use 12 NVIDIA
+L40S in our experiments. Unless otherwise stated, we use
+K= 8,λ D =λ C =η= 1, KL weightβ= 0.01,ε= 0.2,
+and Gaussian RBF MMD kernel.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare with the pretrained backbone, Source-only
+SFT, Self-training, Entropy Minimization [37], Direct Fea-
+ture MMD [22], and adversarial alignment [36].
+VQAv2→VizWiz.Table 1 shows thatδ-APO achieves
+66.15%, 68.77%, and 70.93% Accuracy with Qwen2.5-VL-
+3B, Qwen3-VL-4B, and Qwen3-VL-8B. These results ex-
+ceed the strongest comparator for each backbone by 4.58%,
+4.31%, and 4.35%. SFT falls below the pretrained model,
+indicating that additional source supervision alone does not
+resolve this shift. Our performance gains support adapting
+the response policy using the target observations when im-
+age and question context differ from the source.
+OCR-VQA→TextVQA.On scene-text questions,δ-APO
+obtains 70.86%, 73.08%, and 75.77% Accuracy across the
+three backbones, improving over the strongest respective
+comparators by 3.88%, 4.22%, and 4.02%. In particular,
+Qwen3-VL-4B reaches 73.08%, </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three transfers, supporting the use
+of multimodal context for domain comparison and input–
+response interactions for compatibility feedback.
+Effectiveness of the Kernel.Table 4 compares linear and
+Gaussian RBF MMD. The RBF kernel improves Accuracy
+by 1.28%, 0.15%, and 1.01%. Linear MMD compares mean
+behavior features, whereas RBF MMD captures differences
+beyond their first moments. The results favor the nonlinear
+comparison, although the small TextVQA gap indicates that
+its benefit varies across domain shifts.
+7
+Table 1.Comparison Across Multimodal Domain Shifts.Accuracy (%) across three backbones. Left: Three VQA/OCR transfers.
+Right: each MLLM target uses the other four domains as labeled sources. (SFT: Supervised Fine-tuning).
+VQA and OCR Transfers Heterogeneous Multi-Source Transfer
+Method VQAv2→VizWiz OCR-VQA→TextVQA TextVQA→DocVQA AutonomousDriving Finance Medical RemoteSensing </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Science
+Qwen2.5-VL-3B
+Pretrained 60.93 63.88 88.51 61.82 65.88 67.16 71.34 63.17
+Source-only SFT 60.82 64.85 87.68 61.94 65.30 68.42 72.44 65.57
+Self-training 61.57 66.98 89.08 64.43 67.45 69.53 73.57 67.20
+Entropy Minimization [37] 59.55 65.29 86.73 61.96 66.25 68.21 72.01 66.23
+Direct Feature MMD [22] 60.05 65.42 89.00 63.42 66.20 69.83 72.69 66.24
+Adversarial Alignment [36] 59.90 65.66 86.80 61.95 66.71 69.03 72.39 65.21
+δ-APO66.15 70.86 93.02 68.03 71.90 73.77 77.61 71.08
+Qwen3-VL-4B
+Pretrained 62.70 66.49 90.17 63.01 66.89 69.48 73.97 66.55
+Source-only SFT 61.66 67.14 88.91 63.74 68.35 70.77 74.64 66.83
+Self-training 64.46 68.73 90.66 65.04 70.13 71.93 75.61 68.33
+Entropy Minimization [37] 62.30 68.86 87.74 64.97 68.54 71.05 75.52 67.63
+Direct Feature MMD [22] 63.58 67.82 89.49 66.21 69.19 71.76 74.81 68.33
+Adversarial Alignment [36] 62.58 68.30 89.46 64.87 69.95 71.46 75.39 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>68.83
+δ-APO68.77 73.08 94.09 70.55 74.46 76.74 80.38 73.78
+Qwen3-VL-8B
+Pretrained 65.14 69.87 92.99 66.05 69.67 72.55 76.52 69.59
+Source-only SFT 65.00 70.32 88.85 66.77 70.54 73.97 77.86 69.00
+Self-training 65.79 71.75 90.55 68.14 73.08 75.00 78.02 71.77
+Entropy Minimization [37] 65.65 71.49 88.77 67.13 70.73 74.14 77.89 69.52
+Direct Feature MMD [22] 66.58 70.61 90.44 68.41 72.70 73.14 77.88 70.58
+Adversarial Alignment [36] 66.22 71.10 90.12 68.50 70.75 74.45 77.46 71.21
+δ-APO70.93 75.77 95.51 72.89 77.46 78.67 82.54 76.08
+Table 2.Effectiveness of Dual Domain Feedback (Accuracy).
+Transfer Pretrainedr D rC rD +r C
+VQAv2→VizWiz 62.70 67.38 65.4468.77
+OCR-VQA→TextVQA 66.49 71.00 69.7573.08
+TextVQA→DocVQA 90.17 91.82 90.5394.09
+Effectiveness of Group-Relative Optimization.Table 5
+varies group sizeK. IncreasingKfrom 2 to the default 8
+improves Accuracy by 3.11%, 2.19%, and 2.55%.K= </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>72.72
+TextVQA→DocVQA94.0993.38 92.38 93.10 93.49
+8
+complementary benefits of the two rewards and the impor-
+tance of contextual and relational behavior representations.
+Limitations.Although we adopted learning hyperparame-
+ters aligned with theoretical analysis, this choice introduces
+certain limitations. Our feedback depends on the reference
+representation and source negatives capturing compatibil-
+ity distinctions that transfer to the target domain. Severe
+semantic shifts, missing knowledge, or ambiguous nega-
+tives can weaken this signal. Multiple response rollouts and
+reference-model encoding introduce computational over-
+head. Our method is only evaluated on the image-based
+tasks and three Qwen-VL backbones.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +282,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +298,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-01</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:11:52</li><li>Last seen by Paper Scout: 2026-12-07 08:11:52</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-01</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:11:52</li><li>Last seen by Paper Scout: 2026-12-07 14:49:03</li></ul>
             <ul><li>arXiv: 2612.02008</li><li>arXiv IDs: 2612.02008</li></ul>
           </section>
           <section class="detail-panel">

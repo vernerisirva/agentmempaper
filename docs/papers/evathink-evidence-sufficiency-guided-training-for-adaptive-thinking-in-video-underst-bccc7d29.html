@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>EVAThink: Evidence Sufficiency-Guided Training for Adaptive Thinking in Video Understanding</h1>
           <p class="hero-copy">Changti Wu, Ruizhe Fan, Bin Wang, Lei Zhang, Yuxiang Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,382 @@
             <p>Under a fixed frame budget, video understanding with vision-language models (VLMs) depends on whether the sampled frames provide sufficient evidence for the question. Sufficient frame evidence supports direct answering, whereas less informative observations may benefit from reasoning that connects the available cues...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a scoped and technically sound contribution that effectively addresses response-mode collapse in adaptive reasoning models. The empirical evaluation across six standard benchmarks is methodologically rigorous, with solid ablation baselines supporting each design decision.</p>
+      <p>The paper relies on an external stronger model to provide candidate evidence intervals during data curation and focuses specifically on multiple-choice formats under uniform frame sampling.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:09:26.941866+00:00.</p>
+        <p>Coverage: 69891 of 69891 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Under a fixed frame budget, video understanding with
+vision-language models (VLMs) depends on whether the
+sampled frames provide sufficient evidence for the ques-
+tion. Sufficient frame evidence supports direct answer-
+ing, whereas less informative observations may benefit
+from reasoning that connects the available cues. We in-
+troduce EVAThink, which enhances video understanding
+through evidence sufficiency-guided training for adaptive
+thinking. First, Recoverable Evidence Gap Mining con-
+structs evidence-dense and evidence-sparse video views
+that share the same question and answer under an identi-
+cal frame budget. It retains pairs where sparse views yield
+lower direct-answer accuracy than dense views but benefit
+from explicit reasoning, providing supervision for response-
+mode selection. Second, Evidence-Guided Two-Stage Re-
+inforcement Learning uses stage-specific rewards to </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>guide
+training with evidence-based mode preferences and then re-
+fine response efficiency, while first-token advantage regu-
+larization mitigates mode collapse. Trained on only 6.7K
+curated samples, EVAThink consistently improves upon the
+base model across video understanding benchmarks under
+both 32- and 64-frame budgets, while outperforming strong
+baselines on average. The code, model, and datasets are
+available at EVAThink.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Gap Miningconstructs evidence-contrastive
+pairs of dense and sparse video views that share the same
+question and answer under a fixed frame budget. We retain
+pairs with higher direct-answer accuracy on the dense view,
+lower direct-answer accuracy on the sparse view, and a suf-
+ficient accuracy gain from explicit reasoning on the sparse
+view. These pairs capture a recoverable evidence gap, link-
+ing differences in frame evidence sufficiency to the benefit
+of reasoning. Building on these pairs, we developEvidence-
+Guided Two-Stage Reinforcement Learning, which requires
+no SFT cold start. Using stage-specific rewards, the first
+stage guides response-mode training with evidence-based
+mode preferences from high-confidence pairs while re-
+warding answer correctness; the second removes view-
+dependent mode preferences and adds a small bonus for
+correct direct answers to improve efficiency. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>First-token ad-
+vantage regularization mitigates mode collapse.
+With only 6.7K curated samples, EV AThink consistently
+improves over the base model across six video understand-
+ing benchmarks and outperforms a range of strong baselines
+overall. Its adaptive thinking policy outperforms direct-only
+and think-only mode by 2.3 and 3.6 percentage points, re-
+spectively, while reducing average output length by approx-
+imately 62% compared with think-only inference. Our main
+contributions are as follows:
+• We proposeRecoverable Evidence Gap Miningto con-
+struct evidence-contrastive pairs comprising evidence-
+dense and evidence-sparse views of the same question-
+answer pair. These pairs link a decline in direct-answer
+accuracy on the sparse view to a gain from explicit
+reasoning, providing targeted supervision for evidence-
+guided adaptive thinking.
+• We developEvidence-Guided Two-Stage </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>viewSparse view + QADense viewSparse view + QA
+Stage 2
+Direct answer: &lt;answer&gt;A&lt;/answer&gt;
+Think: Alright, …&lt;answer&gt;A&lt;/answer&gt;
+First-token advantage regularization
+threshold: 0.85 for all responses
+Answer
+Reward:
+√+direct: +1.1
+√+think: +1
+×: +0
+𝐴𝑐𝑐. &lt; 0.5
+High-Confidence
+Contrastive Pairs
+Remaining
+Contrastive Pairs
+Evidence-
+Contrastive Pairs
+0.5 ≤ 𝐴𝑐𝑐. &lt; 1.0
+Figure 2. Overview of EV AThink. Recoverable Evidence Gap Mining constructs the evidence-contrastive pairs through video cropping
+or concatenation, retaining pairs with a direct-answer accuracy gap and a reasoning gain on the sparse view. Evidence-Guided Two-
+Stage Reinforcement Learning first trains response-mode selection using preferences derived from evidence-contrastive pairs, then refines
+response efficiency on the remaining pairs, using stage-specific rewards and first-token advantage regularization.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>construct the sparse view by concate-
+nating another video from the same data source, placing it
+randomly before or after the original video. For questions
+involving temporal intervals, we restrict cropping and con-
+catenation to the portion after the annotated segment to pre-
+serve the original timestamps.
+2) Evidence-gap filtering.For each candidate pair, we
+evaluate the newly constructed view using eight direct-
+answer rollouts and retain pairs satisfying
+∆evi =A densedir −A sparsedir &gt;0.125,(1)
+whereA densedir andA sparsedir denote the direct-answer accura-
+cies on the dense and sparse views, respectively. We use
+this accuracy gap as an empirical proxy for the difference in
+how reliably the two views support direct answering.
+3) Recoverability filtering.For each pair retained after
+evidence-gap filtering, we prompt the model to use explicit
+reasoning on the sparse view and retain </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pairs satisfying
+∆think =A sparsethink −A sparsedir &gt;0.125,(2)
+whereA sparsethink denotes the reasoning accuracy on the sparse
+view. These pairs exhibit a recoverable evidence gap: di-
+rect answering is less accurate on the sparse view than on
+the dense view, but explicit reasoning improves accuracy
+on the sparse view using the same sampled frames. Here,
+recoverability refers to improved answer accuracy, not the
+recovery of unobserved visual information. The resulting
+evidence-contrastive pairs are used for subsequent training.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B.4.
+Building on the Group Relative Policy Optimization
+(GRPO) [12, 29], we develop a two-stage RL framework
+that first guides training with evidence-based mode pref-
+erences and then refines response efficiency. Our train-
+ing incorporates two key designs: (i) stage-specific rewards
+that guide mode selection in Stage 1 and refine response-
+efficiency in Stage 2; (ii) a first-token advantage regulariza-
+tion mechanism to mitigate entropy collapse during train-
+ing and discourage premature concentration on a single re-
+sponse mode; To maintain balanced exposure to paired ev-
+idence conditions, we additionally use paired sampling, in-
+cluding the dense and sparse views of each selected pair in
+the same training batch. Besides, following DAPO [45], we
+omit the KL-divergence penalty and adopt token-level mean
+loss aggregation throughout both training stages.
+In both training stages, we </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uniformly sample 32 frames
+from each video, consistent with data curation. We next
+describe the reward design and first-token advantage regu-
+larization for each stage.
+Stage 1 RL.In this stage, we aim to use high-confidence
+evidence-contrastive pairs to guide response-mode training.
+From the evidence-contrastive pairs obtained through Re-
+coverable Evidence Gap Mining, we select high-confidence
+pairs satisfyingA densedir ≥0.75and∆ think ≥0.5. These
+pairs motivate training preferences for direct answering on
+dense views and explicit reasoning on sparse views, based
+on the evaluated rollout accuracies.
+Reward design.Letx= (v, q)denote a video-question
+input,z∈ {dense,sparse}its view type, ando i a sampled
+response with modem i ∈ {direct,think}. The preferred
+response mode is defined as
+m⋆(z) =
+(
+direct, z= dense,
+think, z= sparse. (3)
+The answer reward jointly encourages answer </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correct-
+ness and alignment with the preferred mode:
+Ransi =
+
+
+
++2,correct answer, m i =m ⋆(z),
++1,correct answer, m i ̸=m ⋆(z),
+0,incorrect answer, m i =m ⋆(z),
+−1,incorrect answer, m i ̸=m ⋆(z).
+(4)
+The format reward penalizes violations of the response for-
+mats specified above:
+Rfmti =
+(
+0,valid response format,
+−1,otherwise. (5)
+4
+The total Stage 1 reward is
+R(1)i =R ansi +R fmti .(6)
+First-token advantage regularization.For responses fol-
+lowing the prescribed formats, the distinct first tokens (&lt;
+andAlrightfor Qwen3-VL) identify the response mode.
+We regularize the first-token advantage to mitigate entropy
+collapse and premature concentration on a single mode. Let
+Ai denote the GRPO group-relative advantage of response
+oi, and letp i =π old(oi,1 |x)be the probability of its first
+generated token. The regularized token-level advantage is
+eAi,t =A i −I[t= 1]βmax(logp i </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>−logc i,0),(7)
+wherec i is a probability threshold andβcontrols the regu-
+larization strength. This adjustment reduces the first-token
+advantage whenp i exceedsc i, leaving all subsequent to-
+ken advantages unchanged. In Stage 1, we setc i = 0.85
+whenm i =m ⋆(z)and0.50otherwise, applying stronger
+regularization to confident selections of the non-preferred
+mode. We useβ= 5in both stages.
+For each inputx, we sampleGresponses{o i}Gi=1 from
+πold and optimize the clipped surrogate objective with
+token-level mean aggregation and no KL penalty:
+J(θ) =E x∼D,{oi}Gi=1∼πold(·|x)
+&quot;
+1PG
+i=1 |oi|
+GX
+i=1
+|oi|X
+t=1
+min
 
-        <ul></ul>
+ρi,t(θ) eAi,t,clip ρi,t(θ),1−ε,1 +ε  eAi,t#,
+(8)
+whereDis the training set for the current stage,εis the
+clipping parameter, andρ i,t(θ) = πθ(oi,t|x,oi,&lt;t)πold(oi,t|x,oi,&lt;t) .
+Stage 2 RL.This stage aims to refine response effi-
+ciency while maintaining answer accuracy. Starting </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from
+the Stage 1 policy, we continue training on the remain-
+ing evidence-contrastive pairs after excluding the high-
+confidence pairs used in Stage 1.
+Reward design.As Stage 1 updates the policy, the view-
+based mode preferences inferred during data curation may
+become less reliable for the remaining, lower-confidence
+pairs. We therefore remove the view-dependent mode pref-
+erence used in Stage 1 and introduce a small bonus for cor-
+rect direct answers:
+Ransi =
+
+
+
++1.1,correct answer, m i = direct,
++1,correct answer, m i = think,
+0,incorrect answer.
+(9)
+Building on evidence sufficiency-guided data curation and
+Stage 1 training, this reward further refines response-mode
+selection through answer correctness, with a small bonus
+favoring correct direct answers. Using the same format re-
+ward as in Stage 1, the total Stage 2 reward is
+R(2)i =R ansi +R fmti .(10)
+First-token advantage </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training Setup.After the Recoverable Evidence Gap Min-
+ing, we obtain 1.76K high-confidence contrastive pairs (i.e.,
+3.5K samples) and 4.17K remaining contrastive pairs (i.e.,
+8.3K samples). EV AThink is initialized from Qwen3-VL-
+8B-Instruct and trained on 32 Ascend 910B NPUs with a
+batch size of 32. Stage 1 uses the high-confidence pairs
+for 110 steps, corresponding to approximately one epoch.
+Stage 2 continues training on the remaining pairs for 100
+steps, using 3.2K samples. In total, the two stages use 6.7K
+training samples (See Appendix C for more details).
+Baselines.We compare EV AThink with the Qwen2.5-
+VL-7B-Instruct [2] and Qwen3-VL-8B-Instruct [1], as well
+as representative video reasoning methods: Temporal-RLT
+[20], Video-RTS [35], VITAL [46], LongVILA-R1 [4],
+LOVR-R1 [11], VideoChat-R1.5 [43], Video-R1 [8], Vide-
+oRFT [34], VideoAuto-R1 [25], AdaThinkV [31], and
+Video-FLAIR </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[19]. We distinguish results reported un-
+der the respective original evaluation protocols from those
+obtained under a controlled visual budget. For the latter,
+we evaluate available baseline checkpoints using uniformly
+sampled 32 or 64 frames, with a fixed per-frame pixel bud-
+get of256×28×28. VideoAuto-R1 supports adaptive think-
+ing and serves as a strong baseline evaluated under these
+same visual budgets. For adaptive-thinking methods Ada-
+ThinkV and Video-FLAIR, we report published results un-
+der their original evaluation protocols because their check-
+points are unavailable. Notably, AdaThinkV allows up to
+256 frames, compared with our fixed budgets of 32 and</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>60.1 - - - -
+VideoChat-R1.5 80K 65.2 70.6 61.4 - 49.6 - -
+AdaThinkV† 40.7K 72.1 72.5 68.1 71.4 65.3 - -
+Video-FLAIR 140K - - - - 60.5 58.2 -
+32 frames, fixed 256×28×28 pixels per frame
+Qwen2.5-VL-7B-Instruct - 55.4 60.5 58.2 63.5 49.4 33.3 53.4
+Qwen3-VL-8B-Instruct - 62.6 65.3 58.4 71.4 63.8 55.6 62.9
+Video-R1 169K 59.3 63.9 - 63.8 52.3 35.8 -
+VideoRFT 110K 59.8 62.1 - 68.5 51.1 36.8 -
+VideoAuto-R1-Qwen2.5 83K 62.170.052.1 66.4 55.3 36.6 57.1
+VideoAuto-R1-Qwen3 83K 63.468.5 53.0 69.9 63.6 52.1 61.8
+EV AThink 6.7K 62.8 65.6 58.5 71.7 64.9 57.2 63.5
+(think ratio) - (44.8%) (7.2%) (56.8%) (76.6%) (91.9%) (0.0%)
+64 frames, fixed 256×28×28 pixels per frame
+Qwen2.5-VL-7B-Instruct - 62.6 67.5 60.1 64.5 55.1 38.6 58.1
+Qwen3-VL-8B-Instruct - 64.9 65.8 60.4 70.4 65.6 58.3 64.2
+VideoAuto-R1-Qwen2.5 83K 64.169.853.3 67.0 55.1 39.2 58.1
+VideoAuto-R1-Qwen3 83K 66.0 69.0 54.6 69.6 64.3 54.6 63.0
+EV </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AThink 6.7K 66.3 66.5 60.7 72.8 67.4 59.9 65.6
+(think ratio) (34.4%) (5.1%) (46.1%) (59.4%) (85.7%) (0.0%)
+Table 1. Performance across video understanding benchmarks.Boldand underlined values indicate the best and second-best scores within
+each fixed-budget group, respectively. Avg. is the unweighted mean over all six benchmarks and is reported only for complete results.
+†AdaThinkV allows up to 256 input frames.
+Model Think Mode Avg. Tok.
+EV AThink Direct 63.3 8
+EV AThink Think Only 62.0 560
+EV AThink Auto Think 65.6 213
+Table 2. Effect of adaptive thinking under the 64-frame setting.
+Tok. denotes the average number of generated tokens per response.
+Model Think Ratio Overall Acc. (%)Dense Sparse
+EV AThink 22% 83% 65.3
+Table 3. Evaluation on held-out dense/sparse pairs sharing the
+same question and answer, evaluated under the 64-frame setting.
+all six, computing the average only when all </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 shows performance on six video understanding
+benchmarks, including results under the original evalua-
+tion protocols and controlled comparisons with fixed bud-
+gets of 32 and 64 frames. Under both fixed-budget settings,
+EV AThink achieves the highest average accuracy among
+the evaluated baselines with results on all six benchmarks.
+With 32 frames, EV AThink reaches 63.5%, outperforming
+Qwen3-VL-8B-Instruct and VideoAuto-R1-Qwen3 by 0.6
+and 1.7 percentage points, respectively. With 64 frames, its
+average accuracy increases to 65.6%, extending these mar-
+gins to 1.4 and 2.6 percentage points. These improvements
+are achieved using only 6.7K training samples, compared
+with 83K for VideoAuto-R1, demonstrating effective train-
+ing with a small trainset. Beyond the average gains, EV A-
+Think consistently improves upon base model Qwen3-VL-
+8B-Instruct on every benchmark under both frame </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>budgets,
+demonstrating benefits across video understanding tasks.
+Increasing the frame budget from 32 to 64 also reveals
+a consistent shift in response-mode selection. Increasing
+the frame budget from 32 to 64 improves EV AThink&#x27;s ac-
+curacy on all six benchmarks while reducing its thinking
+ratio on all five benchmarks where explicit reasoning is
+used. This pattern is consistent with the motivation for ev-
+idence sufficiency-guided training: a larger frame budget
+may provide more question-relevant evidence and make di-
+rect answering more effective. Meanwhile, the thinking ra-
+tio remains highest on Video-MMMU, consistent with its
+demands for concept understanding and knowledge appli-
+cation. Conversely, the lowest thinking ratio on VSI-Bench
+6
+Model MMBench-En MMBench-Cn MME-P MME-C AI2D POPE Rel.
+Qwen3-VL-8B-Instruct 83.7 82.2 1671.9 546.4 81.9 88.2 100%
+EV AThink 85.1 82.9 1723.1 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Effect of adaptive thinking.We compare direct-answer,
+think-only, and default adaptive inference using the same
+EV AThink checkpoint under the 64-frame setting. As
+shown in Table 2, adaptive thinking achieves 65.6% aver-
+age accuracy, exceeding the two fixed modes by 2.3 and
+3.6 percentage points, respectively, while reducing output
+length by 62% relative to think-only inference.
+We further evaluate response-mode selection on held-out
+dense/sparse pairs with matched questions and answers un-
+der the same 64-frame setting. We randomly sample 200
+crop-constructed pairs from the evidence-contrastive pairs,
+excluding any pair whose source video was used in training.
+Each pair shares the same question and answer, with the
+original video as the sparse view and an evidence-centered
+crop as the dense view, evaluated under the same frame
+budget and resolution. EV AThink&#x27;s thinking ratio </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>increases
+from 22% on dense views to 83% on sparse views, while its
+overall accuracy reaches 65.3%. These paired results sug-
+gest that EV AThink&#x27;s mode selection is sensitive to evidence
+conditions, consistent with its training motivation.
+More results across image understanding tasks.To
+assess generalization beyond video understanding, we eval-
+uate EV AThink on four image benchmarks without addi-
+tional image-task training. As shown in Table 4, beyond its
+consistent gains on video benchmarks, EV AThink also out-
+performs Qwen3-VL-8B-Instruct on every reported image-
+understanding metric, achieving an average relative perfor-
+mance of 101.7%. These results suggest that the benefits of
+EV AThink also transfer to image understanding.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on training dynamics. Without first-token advantage
+regularization, average accuracy decreases to 64.6%, with
+the largest decline on Video-MMMU. Its effect is also evi-
+dent in the training dynamics: without regularization, pol-
+icy entropy rapidly approaches zero in both stages, accom-
+panied by mode collapse in which all rollouts shift to di-
+7
+Method Video-MME MVBench LongVideoBench MMVU(mc) Video-MMMU VSI-Bench Avg. Tok.
+w/o Recoverability filtering 65.9 65.6 60.2 72.3 67.2 58.5 65.0 247
+w/o Evidence-gap &amp; Recoverability filtering 64.8 65.1 59.5 69.8 63.3 58.2 63.5 198
+w/o Stage 1 mode preference reward 63.2 62.7 56.4 68.2 59.7 56.7 61.2 392
+w/o Stage 2 direct-answer bonus reward 66.0 65.9 60.5 72.6 68.1 58.6 65.3 465
+w/o First-token advantage regularization 66.1 65.2 60.2 72.2 63.8 60.1 64.6 52
+w/o Stage1 training 66.2 66.8 60.0 71.5 63.2 58.9 64.4 80
+w/o Stage2 training 65.4 65.2 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>61.3 73.4 66.7 60.3 65.4 331
+EV AThink 66.3 66.5 60.7 72.8 67.4 59.9 65.6 213
+Table 5. Ablation study under the 64-frame setting. RL optimization settings are held fixed; data-curation changes are described in the text.
+Where does the first bunny hide?
+A. In a hole. B. In grass. C. Behind a rock. D. Under
+a car.
+Think: Let&#x27;s  analyze  the video  step by step  to
+determine where the first bunny hides.\n\n1. At the
+beginning of the video (0:00-0:06), the camera is
+focused on the rear wheel of a blue truck parked on
+gravel. The bunny is not visible in these frames.\n\n2.
+At 0:07, a hand picks up the bunny, revealing it for
+the first time. The bunny is small, with brown and
+black fur, and appears to be very young.\n\n3. ......6.
+At 0:31, the bunny is seen running under the truck,
+which is the only time it is not visible.\n\nTherefore,
+based on the video, the first bunny hides </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +466,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

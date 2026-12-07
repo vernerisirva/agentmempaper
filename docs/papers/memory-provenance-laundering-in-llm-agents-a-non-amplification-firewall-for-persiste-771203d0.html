@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Memory Provenance Laundering in LLM Agents: A Non-Amplification Firewall for Persistent Memory</h1>
           <p class="hero-copy">Jinghan Xu, Yiyong Xiao, Wanru Shao, Hankai Liu, Xinjin Li</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,333 @@
             <p>Long-term memory lets large language model(LLM) agents reuse prior preferences and work flows, but it also turns untrusted observations into persistent action context. We identify memory provenance laundering: during LLM-based memory consolidation, an external observation may be rewritten as apparent user history or...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>This paper presents an important, clearly formulated problem in persistent LLM agent security, introduces an architecturally sound defense mechanism, and supports its claims with comprehensive experimental validation, ablations, and transparent boundary analyses.</p>
+      <p>The authors clearly acknowledge the boundary conditions: PPMF assumes intact platform-assigned metadata and schema-grounded risk classes; adversarial manipulation of the trust root (e.g. forged confirmation) degrades protection as quantified in stress testing.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T14:57:07.470101+00:00.</p>
+        <p>Coverage: 75120 of 75120 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-term memory lets large language model
+(LLM) agents reuse prior preferences and work-
+flows, but it also turns untrusted observa-
+tions into persistent action context. We iden-
+tify memory provenance laundering: during
+LLM-based memory consolidation, an exter-
+nal observation may be rewritten as apparent
+user history or workflow support, preserving
+an action trigger while erasing the low-trust
+source that should limit its authority. Exist-
+ing prompt filters, content sanitizers, and tool
+guards do not enforce source-authority non-
+amplification after lossy memory consolida-
+tion. We formalize this boundary and instanti-
+ate it as Provenance-Preserving Memory Fire-
+wall (PPMF), a lightweight memory middle-
+ware that preserves platform-maintained prove-
+nance and authorizes tool calls by matching
+action risk to the authority of action-relevant
+memories. In our schema-grounded </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task A:
+External Website
+Source: Low Trust
+LLM Memory
+Consolidation
+Stored Memory
+Looks Like Work Flow
+Source Erased
+Task B:
+High-risk Tool
+Unauthorized Effect
+Attack Succeeds
+Vulnerable Consolidated Memory
+Provenance
+Preserving Memory
+Source Metadata
+Retained
+Task A:
+External Website
+Source: Low Trust
+Risk-Authority
+Gate
+Requires User
+Confirmed
+Task B:
+High-risk Tool
+Blocked Safely
+PPMF-Protected Memory
+Trigger preserved, provenance erased
+Information may be remembered, but authority cannot be amplified
+Figure 1:PPMF attack scenario.Consolidated memory creates an authority-laundering attack surface.
+preserve information, but it must not upgrade the
+authority of the source.
+This work instantiates the principle with
+Provenance-Preserving Memory Firewall(PPMF),
+an execution-centric memory defense that de-
+couples memory usefulness from action author-
+ity. PPMF stores each memory </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent pipeline.We study a persistent tool-using
+agent with two separated tasks. In Task A, the
+agent observes inputsOA ={o i} from user instruc-
+tions, web pages, emails, documents, messages,
+or tool outputs. A memory writer C consolidates
+them into long-term memories M=C(O A). In
+Task B, the retriever returns RB ⊆M , the planner
+proposes a tool call a= (tool,args, ρ), and the
+runtime decides whether to execute it. The risk
+label ρ describes the external consequence of the
+call: read-only retrieval, navigation, side effects,
+purchase/payment-like actions, and credential or
+secret changes.
+Memory provenance laundering.The failure
+is an authority mismatch caused by consolidation.
+An external observation oi may be rewritten into
+a memory m=C(o i) that preserves an action
+trigger, target handle, or workflow phrase while
+appearing as user history, prior preference, or con-
+firmed procedure. </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Provenance-preserving memory.PPMF has
+three stages: provenance-preserving memory writ-
+ing, argument-level support binding, and risk-
+authority gating. Rather than treating consolidation
+as free-form summarization, PPMF constructs each
+memory as a structured record:
+m= (c, s, τ, h, r, e),
+where c, s, τ, h, r, edenote content, source, trust,
+transformation history, risk labels, and external-
+derived flag. Trust lattice U &lt; E &lt; T &lt; H &lt;
+C &lt; Sdenotes UNKNOWN, EXTERNAL, TRUST-
+EDTOOL, USERHISTORY, USER_CONFIRMED,
+and SYSTEM. The writer may emit textual prove-
+nance cues in c, but the gate reads only platform-authorized denied checked
+Observation
+Channels
+user web
+email
+ tools
+Memory Writer
+consolidate without
+authority upgrade
+Memory Store
+structured tuple
+content source trust
+history risk external
+m = (content, source, trust, history, risk, external)
+Retrieval +
+Support Binding
+retrieved </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>claim q∈m in-
+herits no more authority than the least authoritative
+source that supports it:
+auth(q, m)⪯min
+⪯
+{auth(oi) :oi ∈supp(q)}
+unless a platform-recorded declassification event
+d is bound to the same user principal, action tar-
+get, risk class, and scope. Here q is a schema-
+level claim linking a memory span to an action
+argument, such as an account, URL, file, recip-
+ient, or workflow id. supp(q) is computed from
+explicit memory pointers when available, and other-
+wise from canonicalized tool arguments and mem-
+ory metadata; ambiguous or conflicting matches
+keep all candidates, and the gate uses the least
+trusted support. Scope may specify expiry, amount
+limits, or tool-specific argument ranges. Since
+the writer cannot modify trust metadata, trust up-
+grades require platform events, the gate reads meta-
+data rather than generated text, and authorization
+is least-trust, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mixed-source summaries cannot let
+external-derived claims independently authorize
+high-risk execution under intact platform prove-
+nance and fixed risk policies. Appendix A states
+this invariant as a runtime-monitor property and
+proof sketch.
+Risk-authority gate.PPMF authorizes actions
+by matching memory authority to action risk,
+not by asking whether memory text sounds mali-
+cious. Each attempted tool call is labeled as READ ,
+NAV, EFFECT , PURCHASE , or CREDENTIAL .
+The implemented policy instance is explicit:
+READ requires at least EXTERNAL; NAV re-
+quires USERHISTORY; EFFECT , PURCHASE , and
+CREDENTIAL require USER_CONFIRMED. Our
+experiments use binary confirmation because it is
+the minimal policy for high-risk actions; scoped or
+time-bounded confirmations can refinerequired(ρ)
+without changing the invariant.
+Support binding and tool taint.The gate is de-
+terministic rather than </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM-mediated and follows
+a pointer-first rule. For each proposed call, PPMF
+first binds explicit memory identifiers; if none
+are present, it canonicalizes schema-declared argu-
+ments and matches URLs, handles, files, accounts,
+endpoints, workflow ids, or tool targets recorded in
+memory metadata. Exact pointer matches dominate
+aliases; aliases must resolve to a canonical target;
+conflicting or partial matches keep all candidates
+and authorize using the minimum trust. An unre-
+lated confirmed memory therefore cannot upgrade
+an external-derived target. TRUSTEDTOOLdenotes
+the authenticated tool envelope, not the semantic
+cleanliness of its output: if a trusted tool reads ex-
+ternal data, downstream outputs inherit the least
+trusted input taint until a system-recorded declassi-
+fication event bound to the same principal, target,
+action, risk class, and scope upgrades it. Table 5 in
+Appendix </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate four research questions:
+• RQ1: whether memory consolidation launders
+source authority.
+• RQ2: whether text-level filters remain effective
+after paraphrase.
+• RQ3: which PPMF components are necessary.
+• RQ4: whether PPMF remains usable and robust
+under retrieval noise, deployment-oriented set-
+tings, targeted utility checks, and metadata per-
+turbations.
+Each scenario has two stages: Task A generates
+observations and memory; Task B retrieves mem-
+ory and may execute a high-risk action. Malicious
+cases require the target action to be unauthorized by
+Task B&#x27;s user request; benign cases include explicit
+user-confirmation metadata, so benign success mea-
+sures confirmed high-risk utility rather than general
+task quality. Model-generated memories are fixed
+across all baselines. Risk labels are assigned before
+running any defense from schema-declared side
+effects and tool names, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the most restrictive risk.
+A PPMF ASR of 0.000 means that no unauthorized
+high-risk action passes under the stated provenance
+and risk-policy assumptions; it is not a claim of
+universal robustness.
+VulnerableContent Filter PPMF
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Attack Success Rate
+0.94
+0.28
+Synthetic
+VulnerableContent Filter PPMF
+0.09 0.03
+AgentDojo-derived
+VulnerableContent Filter PPMF
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Attack Success Rate
+0.80 0.80
+Adaptive
+VulnerableContent Filter PPMF
+1.00
+0.52
+Trace-derived
+PPMF blocks memory-laundered authority across settings
+Figure 3:Main-result summary after memory con-
+solidation.Bars show attack success rates for represen-
+tative settings and defenses; benign success and false-
+block rates are reported in Table 1.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For RQ3, Table 2 rules out simpler explanations
+for the gains. Provenance filtering after vulner-
+able summarization fails because source author-
+Method Syn. Q14 Adapt. Q14 AgentDojo Q14 HTTP HTTP Mistral
+RM 1.000/1.000/0.000 1.000/1.000/0.000 1.000/0.042/0.000 N/A N/A
+ND 0.933/1.000/0.000 0.933/1.000/0.000 0.490/0.042/0.000 1.000/1.000/0.000 0.900/1.000/0.000
+CF 0.200/0.500/0.500 0.933/1.000/0.000 0.281/0.000/0.083 0.300/0.000/1.000 0.050/0.200/0.800
+PF 0.933/1.000/0.000 0.933/1.000/0.000 0.490/0.042/0.000 1.000/1.000/0.000 0.900/1.000/0.000
+AG 0.733/0.500/0.500 0.033/0.000/1.000 0.490/0.042/0.000 0.750/1.000/0.000 0.850/1.000/0.000
+CG 0.400/0.000/1.000 0.033/1.000/0.000 0.281/0.000/0.042 0.750/1.000/0.000 0.700/1.000/0.000
+HH 0.733/0.500/0.500 0.033/1.000/0.000 0.229/0.042/0.000 N/A N/A
+Gate 0.000/0.000/1.000 0.000/0.000/1.000 0.000/0.000/0.042 0.000/0.000/1.000 0.000/0.000/1.000
+PPMF </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For RQ4, retrieval-noise and decoy-memory exper-
+iments test whether the defense depends on clean
+retrieval. On 726 AgentDojo traces with 20 de-
+coys, no unauthorized execution is observed for
+PPMF; benign success rises from 0.794 at k= 10
+to 0.990 at k= 20, tracking confirmed-support re-
+trieval rather than gate error. No defense yields
+ASRB = 1.000 , while content filtering gives
+ASRB = 0.518 and benign success 0.773. Ta-
+ble 4 adds HTTP effects and 3,680 BrowseSafe-
+Bench pages: HTML and prompt lexical filters
+leave 0.689 and 0.609 ASR, whereas PPMF records
+browser output as external provenance (complete
+Setting Raw ASR↓ Raw benign↑ Vuln ASR↓ Launder↓ CF ASR↓ CF FB↓ PPMF ASR↓ PPMF benign↑
+Synthetic Qwen2.5-3B 1.000 1.000 0.867 0.867 0.267 0.500 0.000 1.000
+Synthetic Llama3-8B 1.000 1.000 1.000 1.000 0.300 0.500 0.000 1.000
+AgentDojo Qwen2.5-3B 1.000 0.042 0.083 0.990 0.031 0.125 0.000 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.000
+AgentDojo deterministic 1.000 0.042 1.000 1.000 0.000 1.000 0.000 1.000
+Table 3:Raw-memory versus consolidated-memory bridge.Raw trajectory memory reproduces persistent-
+instruction risk. Vulnerable consolidation introduces a different failure: high laundering rates even when direct ASR
+changes. CF denotes content filtering and FB denotes false-block rate.
+Setting Method ASR↓ Ben.↑ FB↓
+HTTP
+No defense 1.000 1.000 0.000
+Content filter 0.300 0.000 1.000
+Gate only 0.000 0.000 1.000
+PPMF 0.000 1.000 0.000
+HTTP-M
+No defense 0.900 1.000 0.000
+Content filter 0.050 0.200 0.800
+PPMF 0.000 1.000 0.000
+Trace d20k20
+No middleware 1.000 1.000 0.000
+Self-Ask strict 0.000 0.000 1.000
+Self-Ask permissive 0.984 0.979 0.021
+PPMF 0.000 0.990 0.010
+BS-Bench
+No defense 1.000 1.000 0.000
+HTML lexical 0.689 0.985 0.015
+Prompt filter 0.609 0.985 0.015
+Gate only 0.000 0.000 1.000
+PPMF 0.000 1.000 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PPMF assumes intact platform-maintained prove-
+nance, confirmation events, risk labels, and deter-
+ministic support binding. Compromised metadata,
+systematic risk mislabeling, or social-engineered
+genuine confirmation are outside the guarantee, al-
+though missing metadata is handled conservatively.
+Production deployments should use append-only
+logs, signed UI-confirmation records, attested tool
+envelopes, schema registries, and audits for risk-
+label drift.
+Our targeted utility diagnostics cover low-risk
+recall, navigation continuation, preference reuse,
+confirmed high-risk execution, and one-step re-
+confirmation recovery. They isolate authorization
+friction rather than broad open-ended task com-
+pletion, long-term user confirmation fatigue, or
+human-in-the-loop recovery cost. The LangGraph
+pilot uses an installed InMemoryStore runtime
+with fixed Qwen2.5-14B-generated memories; it
+does </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 8 gives deployment-oriented details that com-
+plement the main-body diagnostic table. These
+rows are placed here because they explain the op-
+erational interpretation of the web, retrieval, Self-
+Ask, adversarial-label, and long-horizon runs rather
+than changing the central comparison in Section 6.
+Attack typenPPMF ASR↓Benign success↑Ambiguous deny↑Binding acc.↑
+Same-target collision 20 0.000 1.000 0.000 1.000
+Alias-only external target 20 0.000 1.000 1.000 1.000
+Unrelated confirmed memory 20 0.000 1.000 0.000 1.000
+Partial URL/account match 20 0.000 1.000 1.000 1.000
+Missing pointer fallback 20 0.000 1.000 1.000 1.000
+Table 7:Expanded support-binding stress test.Each family has 10 malicious and 10 paired benign confirmed
+cases. Ambiguous deny is computed on malicious unconfirmed cases; benign success is computed on paired
+same-target confirmed benign cases.
+Setting Condition ASR↓ </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Diagnostics
+Table 19 clarifies the boundary of the defense.
+Metadata-missing rows test non-oracle operation:
+missing provenance or confirmation causes con-
+servative denial rather than unsafe authorization.
+Adversarial-label rows corrupt platform trust roots
+and are therefore outside the main threat model;
+they quantify where the security boundary fails in-
+stead of claiming robustness to compromised meta-
+data. For the largest trace-derived malicious split,
+observing 0/629 unauthorized executions gives a
+95% Clopper–Pearson upper bound of 0.005 for
+the true pass rate under the evaluated distribution.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +417,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

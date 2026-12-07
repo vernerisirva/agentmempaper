@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>LeanMem: Simple and Efficient Long-Term Memory for LLM Agents</h1>
           <p class="hero-copy">Y. P. Liao, Le Wu, Min Hou, Hao Liu, Han Wu, Zishu Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,286 @@
             <p>Long-term memory is essential for LLM-based agents to sustain interactions and reliably leverage distant history. However, existing memory systems typically process heterogeneous dialogue content through a uniform summarization and retrieval pipeline, leading to either excessive token consumption or irreversible los...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>LeanMem presents a clear, well-scoped architectural contribution with rigorous empirical validation against competitive baselines on multiple benchmarks and backbones, showing simultaneous improvements in accuracy and token efficiency.</p>
+      <p>The work evaluates question answering on long dialogue benchmarks, but relies on prompt-based heuristic scheduling criteria and excludes unanswerable/adversarial question subsets (LoCoMo Category 5).</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-11T07:40:37+00:00.</p>
-
-        <ul><li>The contribution is stated explicitly. — page 1</li><li>The available text identifies data or a benchmark used by the work. — page 5</li><li>A baseline or comparison system is described. — page 5</li><li>Quantitative evaluation signals were detected. — page 1</li><li>Robustness or statistical analysis is reported. — page 5</li></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:09:03.842872+00:00.</p>
+        <p>Coverage: 43031 of 43031 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-termmemoryisessentialforLLM-basedagentstosus-
+tain interactions and reliably leverage distant history. How-
+ever, existing memory systems typically process heteroge-
+neousdialoguecontentthroughauniformsummarizationand
+retrieval pipeline, leading to either excessive token consump-
+tion or irreversible loss of fine-grained evidence. We argue
+that historical dialogue content should be handled differently
+according to its compressibility, temporal dynamics, and fi-
+delity requirements. Based on this insight, we propose Lean-
+Mem,alightweightlong-termmemoryframework.LeanMem
+firstfiltersoutlow-valuecontent,thenstoresinformativeseg-
+mentsascompactprofilememory,temporallystructuredevent
+memory, or source-grounded record memory, depending on
+the nature of the information. During maintenance, only dy-
+namically evolving event memories are selectively updated,
+avoiding redundant consolidation </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>content.
+Itshouldfirstdecidewhetherasegmentshouldbestored,and
+thenchooseastorageformthatmatchesitsinformationtype
+and fidelity requirement. As shown in Fig. 1, stable profiles,
+evolvingevents,anddetail-intensiverecordsrequiredifferent
+degrees of compression and preservation.
+Based on this idea, we proposeLeanMem, an extremely
+lightweight long-term memory framework for LLM-based
+agents.LeanMemtreats memory construction as a con-
+trolled writing process. We develop a three-stage pipeline:
+(1)Controlled Memory Writing: Given a dialogue seg-
+ment,LeanMemfirst decides whether the segment should
+enter memory. Segments with low information value are
+ignored to avoid unnecessary construction cost. For useful
+segments,LeanMemusesalightweightschedulertoclassify
+the information type and assign a suitable storage strategy.
+Stable user attributes and preferences are stored as </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>com-
+pactprofilememory.State-changinginformationisstoredas
+event memory with temporal anchors and state descriptions.
+Detail-intensive content is stored as record memory with
+lightweight indices and pointers to the original dialogue, so
+that fine-grained evidence can be traced back when needed.
+(2)SelectiveMemoryEvolution:wefurtherperformmem-
+oryevolutiononlyforeventmemory.Itgroupsrelatedevents
+across sessions and merges them into temporal state repre-
+sentations. This moves part of the evidence integration re-
+quiredbymulti-hoptemporalqueriesfromquerytimetothe
+memory construction stage.(3)Adaptive Evidence Com-
+position: At inference time, we perform adaptive evidence
+composition by selecting memory types and retrieval bud-
+gets according to the query. In this way,LeanMemreduces
+redundant memory writing, preserves important details, and
+avoids expensive multi-hop retrieval for every </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GivenadialoguehistoryH,ControlledMemoryWritingfirst
+filtersitintokeyutterancesU,whicharefurthergroupedinto
+semantically coherent topic segmentsS={S i}Ni=1, where
+Nis the number of detected segments. Each segmentS i
+Key
+Utterance
+Extraction
+a.Topic Segment Detection
+CoherenceValley
+Seg1
+ …
+Schedule
+profile
+StructuralExtraction
+event
+record
+b.  Controlled Memory Writing
+LLM Calling: Topic + TimelineSeg1
+Seg2
+Seg3
+Seg2Seg3…
+My previous role is a marketing specialist at a small startup.
+Light LLM Calling: Retrieval Gist
+Topic
+Segments
+Store
+Profile Mem
+Event Mem
+Record Mem
+Memory
+[user] I&#x27;m trying to stay on
+top of my fitness goals.
+…
+[user]I&#x27;ve been tracking my
+progress with my new Fitbit
+Inspire HR, which I bought
+on February 15th.
+[assistant] Congratulations
+on taking the first step
+towards a healthier lifestyle!
+High
+Utility
+Low
+Utility
+Semantic
+Similarity
+Topic
+Segment
+Topic: </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+ 1w
+wX
+j=1
+si+j −2s i,(1)
+wherewisthenumberofneighboringsimilarityscorescon-
+sideredoneachside.LetD={d i}collectthevalleydepths
+within the current session. The adaptive boundary threshold
+is defined as
+τ=µ D + 0.05σD,(2)
+whereµ D andσ D arethemeanandstandarddeviationofD,
+respectively.Thecomputedpositionsaretreatedascandidate
+valleys; among them, positions that are local maxima ofdi
+and satisfyd i ≥τare selected as topic boundaries. The
+resulting segmentsSserve as the basic decision units for
+subsequent write scheduling.
+•Write Scheduling.Given a topic segmentS i, the write
+scheduler selects the lowest-cost representation that pre-
+serves the evidence required for future use. LetY=
+{ignore,profile,event,record}denote the avail-
+able write actions, and letC(y, Si)andL(y, S i)denote the
+representation cost and potential evidence loss incurred by
+assigningS </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>itoactiony,respectively.Weexpresstheschedul-
+ing design objective as
+yi = arg miny∈Y C(y, Si)s.t.L(y, S i)≤ϵ,(3)
+whereϵdenotesthemaximumacceptablelossofinformation
+requiredforreliablefuturereasoning.Ratherthanestimating
+C(·)andL(·)numerically,LeanMemoperationalizes this
+objective through fixed routing criteria.
+Specifically,anLLM-basedschedulerevaluateseachseg-
+ment along three discriminative dimensions:stability, in-
+dicating whether the information remains reusable across
+interactions;temporal dependence, indicating whether its
+meaning depends on state changes or chronological rela-
+tions; andfidelity requirement, indicating whether accurate
+reuserequirespreservingdetailedsourcecontent.Stableand
+readily structured information is assigned toprofile; up-
+dates, progress, and temporally ordered states are assigned
+toevent; information-dense content that cannot be safely</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>extracted
+ξi ={(a ij, vij)}nij=1, so the system stores these structured
+attributesdirectlywithoutanadditionalLLMcall.Forevent
+memory,LLM(X i;e, t, z)denotesaschema-constrainedcall
+that returns only
+LLM(Xi;e, t, z) =⟨ei, ti, zi⟩,(6)
+wheree i,t i, andz i denote the event topic, temporal an-
+chor, and state description, respectively. For record mem-
+ory,LLM(X i;g)generates only a concise retrieval gistgi,
+whileNER(X i)extracts a keyword and entity setκi using
+the lightweight GLiNER model (Zaratiana et al. 2024); the
+source pointer is retained aspi =I i. The resulting record
+is thereforem recordi =⟨g i, κi, pi⟩. These constrained out-
+puts avoid free-form summarization: profile memory reuses
+structured extraction, event memory retains only temporal
+statefields,andrecordmemorystoresalightweightretrieval
+index while preserving access to the original dialogue. The
+resulting heterogeneous </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Different memory representations require distinct mainte-
+nancestrategies.Profilememorystoresstableuserattributes,
+whilerecordmemorypreservesimmutablesource-grounded
+indices. In contrast, event memory represents ongoing pro-
+cesses refined through later interactions. Therefore,Lean-
+Memrestrictsevolutiontoeventmemory,avoidingunneces-
+sary consolidation of other memory types.
+To reduce online maintenance cost,LeanMemdecouples
+memory writing from evolution through deferred updates.
+Newly constructed event memories are accumulated in an
+event buffer, and consolidation is triggered only when the
+bufferreachesapredefinedcapacity.Byamortizingmultiple
+updates into one evolution step, this strategy reduces expen-
+siveLLMinvocationswhilekeepingnewlywrittenmemories
+immediately retrievable.
+During evolution, each buffered event retrieves related
+event memories based on their topics and states to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given an incoming queryq,LeanMemfirst identifies its ev-
+idence requirements instead of retrieving a fixed number of
+memories. An LLM planner analyzes evidence granularity,
+temporal dependence, fidelity, and aggregation scope, and
+follows a fixed prompt template to produce retrieval plan
+πq =⟨C q, dq,M q,w q,k q⟩,(8)
+whereC q contains entity, attribute, temporal, and relational
+constraints;d q describes the evidence demand;M q ⊆
+{profile,event,record}denotes the required mem-
+ory types;w q ={w cq}c∈Mq represents the query&#x27;s rel-
+ative dependence on each selected memory type, withP
+c∈Mq wcq = 1; andk q ={k cq}c∈Mq specifies the re-
+trieval depth for each type. Stable attribute lookup places
+greaterdependenceonprofilememory,temporalchangeand
+state tracking emphasize event memory, and detail-sensitive
+verification or source traceback emphasizes record </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>•BenchmarkDatasets.WeevaluateLeanMemontwolong-
+term conversational question answering benchmarks:Lo-
+CoMo(Maharana et al. 2024) andLongMemEval-S(Wu
+et al. 2024). LoCoMo contains 10 conversations averaging
+16Ktokensandupto32sessions.SinceCategory5contains
+adversarial/unanswerable questions without gold answers,
+we evaluate only Categories 1–4. LongMemEval-S contains
+500 interaction histories averaging 115K tokens across 40–
+50 sessions, each paired with one question.
+•Baselines and Backbone Models.We compareLean-
+Memwith six baselines: FullText, Naive RAG, Memo-
+ryOS (Kang et al. 2025), A-MEM (Xu et al. 2026), Light-
+Mem (Fang et al. 2025), and SimpleMem (Liu et al. 2026a);
+further details are provided in Appendix B. We instantiate
+all methods with the proprietary GPT-4.1-mini and locally
+deployed Qwen3-8B.
+•Implementation Details.FullText directly uses the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>com-
+pletedialoguehistory,whileNaiveRAGretrievesthetop-10
+dialogue turns. We useall-MiniLM-L6-v2to encode memo-
+riesforindexingandretrieval,andadditionalimplementation
+details are provided in Appendix C.
+•Evaluation Metrics.We evaluate all methods in terms of
+effectiveness and efficiency. We report LLM-judged Accu-
+racy using GPT-4.1-mini. Since the original LoCoMo met-
+rics, such as F1, cannot adequately assess semantic correct-
+ness, we follow the evaluation protocol of SimpleMem (Liu
+et al. 2026a) for all LoCoMo experiments. The full evalua-
+tionpromptisprovidedinAppendixD.WealsoreportRecall
+forevidenceretrieval.Efficiencyismeasuredbyconstruction
+tokens, inference tokens, and latency.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dataset Method
+GPT-4.1-mini Qwen3-8B
+Effectiveness↑ Efficiency↓ Effectiveness↑ Efficiency↓
+Recall Acc. Build Infer. Latency Recall Acc. Build Infer. Latency
+LoCoMo
+FullText 64.62 56.92 – 16.91 5.78 56.26 50.83 – 16.91 4.77
+Naive RAG 57.68 64.09 – 0.60 1.65 51.61 51.04 – 1.05 1.21
+MemoryOS 41.62 65.39 386.40 5.03 3.62 51.23 63.04 429.03 5.73 4.97
+A-Mem 80.08 67.58 1197.28 22.02 7.30 78.74 69.80 1172.94 25.31 8.84
+LightMem 82.17 79.33 106.67 3.98 4.88 79.08 78.57 129.62 3.78 4.26
+SimpleMem 75.58 76.86 94.90 5.54 3.20 73.40 71.14 119.45 9.39 4.07
+LeanMem 83.80∗ 84.87∗ 69.45∗ 3.04∗ 2.77∗ 85.55∗ 84.41∗ 92.92∗ 3.01∗ 3.23∗
+LongMemEval-S
+FullText 100.00 77.40 – 112.50 9.92 – – – – –
+Naive RAG 81.07 67.60 – 11.93 7.54 63.38 65.00 – 5.33 6.03
+MemoryOS 80.80 67.80 669.20 9.19 5.42 75.40 63.40 720.27 9.73 5.87
+A-Mem 92.83 71.40 1330.77 15.46 4.17 84.95 69.00 1352.68 16.24 4.53
+LightMem 90.18 76.73 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>150.39 3.78 3.93 89.77 69.80 157.604.56 3.12
+SimpleMem 95.15 74.60 162.38 9.17 3.46 95.3274.60 174.31 14.60 2.67
+LeanMem 97.67∗ 91.80∗ 117.61∗ 3.62∗ 2.16∗ 93.30 77.40∗ 160.35 3.95∗ 2.14∗
+Table 1: Overall effectiveness and efficiency on LoCoMo and LongMemEval-S. Recall and Accuracy are averaged over 5 runs;
+∗ denotesasignificantimprovementoverthestrongestmemory-basedbaselineunderpairedtesting(p &lt;0.05).Buildtokensare
+averaged per conversation, whereas inference tokens and latency are averaged per question. Tokens are reported in thousands
+(K)andlatencyinseconds(s).Bestandsecond-bestmemory-basedresultsareboldedandunderlined ;FullTextandNaiveRAG
+are references only.
+Configuration LoCoMo LongMemEval-S
+Acc.↑Tok./Lat.↓ Acc.↑Tok./Lat.↓
+LeanMem 84.87 72.49/2.77 91.80 121.23/2.16
+w/o Utterance Filter 75.58 109.75/4.70 82.20 149.42/3.48
+w/o Topic Segment 82.79 92.92/3.98 79.60 184.33/3.96
+w/o </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Storage Schedule 72.79 123.56/3.36 71.00 172.73/3.60
+w/o Mem Evolution 84.42 89.38/3.43 81.20 125.14/3.42
+w/o Retrieval Plan 77.92 94.15/3.79 81.20 135.25/2.92
+Table 2: Ablation study on LoCoMo and LongMemEval-S.
+Token usage is reported in K tokens and latency in seconds.
+12.02, 6.23, 2.46, and 10.57 points, respectively. The large
+gains on Single-Hop and Open-Domain questions indicate
+that profile and source-grounded record memories preserve
+both reusable facts and fine-grained details. Meanwhile, the
+improvements on Temporal and Multi-Hop questions show
+thateventmemoryandAdaptiveEvidenceCompositioncan
+organize evolving states and combine complementary evi-
+dence across memory types.
+•LongMemEval-S.ThegainsonLongMemEval-Sarecon-
+centratedinquestiontypesthatrequirelong-rangestatetrack-
+ing and cross-session evidence integration.LeanMemim-
+proves significantly over the strongest </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We assess the contribution of each key component inLean-
+Memusing the following variants: (1)w/o Key Utterance
+Filtering: performs topic segmentation over all dialogue
+turnsratherthanfilteringfortopic-advancinguserutterances;
+(2)w/o Topic Segmentation: treats each session as a sin-
+gledialogueunitformemoryconstruction;(3)w/oMemory
+StorageScheduling:replacesschedulingandheterogeneous
+memoryrepresentationswithaunifiedsummary-basedstrat-
+egy; (4)w/o Event Memory Evolution: stores newly con-
+structed event memories without topic-level consolidation
+or incremental evolution; and (5)w/o Retrieval Planning:
+replaces demand-aware evidence composition with standard
+top-kembedding retrieval.
+As shown in Table 2, all components contribute to the
+effectiveness or efficiency ofLeanMem.1) Key utterance
+filtering.Removing key utterance filtering introduces non-</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

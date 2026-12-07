@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>From Large Language Models to Efficient System One Models via Adaptive Computation</h1>
           <p class="hero-copy">Minh-Anh Nguyen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,299 @@
             <p>Transferring LLMs into System One decision models typically replaces the language modeling head with a decision head while retaining the full backbone, making every decision pay for all layers. Yet it remains unclear how much depth such decisions require. We find that decision information is concentrated in intermed...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper provides a principled mechanistic investigation that directly informs an effective engineering architecture. The experiments are controlled, include baselines across seeds, and evaluate on established ground-truth decision benchmarks, meeting all rigorous scientific criteria.</p>
+      <p>The authors transparently note limitations, including sensitivity to traffic distribution mix, threshold variation across splits requiring calibration, degradation on three very small macro-averaged benchmarks, and the need for future exploration of end-to-end wall-clock serving latency and scaling to larger backbones [Ee6b81122cceff2e4-B0046, Ee6b81122cceff2e4-B0052].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:08:19.094321+00:00.</p>
+        <p>Coverage: 42871 of 42871 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preserving accuracy.
+We find that decision computation is concen-
+trated in intermediate layers, while independently
+trained smaller models largely replicate the full
+model rather than develop specialized decision
+capabilities (Section 3). First, decisions emerge
+within a narrow band of middle layers: integrated-
+gradient attribution places 50% of the decision by
+layer 20 and 80% by layer 23. Consistently, ablat-
+ing layers 24–29 leaves accuracy unchanged, while
+ablating layers 15–23 eliminates the decision mar-
+gin (Section 3.1). Second, independently trained
+smaller models behave more like truncated full
+models than independent specialists: 89–92% of
+their correct decisions are already made by the full
+model, and their distinct wins exceed full-model
+seed disagreement by only 2–3 points, mostly on
+low-confidence decisions (Section 3.2). These find-
+ings show that training smaller </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model&#x27;s output head.
+Figure 2(a,b) shows a consistent pattern across
+the base model and Intern-Decision-4B. At layer
+15, the probe substantially outperforms the logit
+lens (76.1% vs. 26.2% for the base model; 77.9%
+vs. 38.3% for Intern-Decision-4B), indicating that
+decision information is already encoded but not
+yet accessible to the model&#x27;s readout. This gap
+closes over layers 19–23: for Intern-Decision-4B,
+the probe reaches 90.1% at layer 20, matching its
+final accuracy (90.0%), while the logit lens rises
+from 64.4% at layer 19 to 89.4% at layer 23. The
+two readouts then differ by only 0.1 points (vs. 2.8
+points for the base model). Neither improves be-
+yond layer 23, suggesting that layers 24–31 add no
+linearly recoverable decision information. Fine-
+tuning raises the probe plateau by about seven
+points (89.5% vs. 83.2% at layer 23) without shift-
+ing the depth at which decisions </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>78.5−11.6[−14.1,−9.3]
+(b) Mean ablation (full32)
+Ablated Margin∆Acc
+095%−46.6
+631%−7.8
+24–29−6% +1.7
+20–2334%−2.3
+19 + 2353%−5.5
+15–23102%−57.8
+Table 1: (a) Accuracy after removing layers without
+retraining. (b) Share of the mean decision margin re-
+moved, and accuracy change, when the contribution of a
+single early layer (0, 6) or jointly of a group of layers is
+replaced by its mean (348 decisions, 50 per benchmark).
+raising the running margin to 1.6× its final value,
+before layer 29 reverses this increase (−63%). Con-
+sequently, layers 24–29 contribute only 5% net,
+primarily rescaling the margin without changing
+the preferred option. Overall, the middle layers
+play the dominant role in shaping the final decision
+distribution of a fine-tuned System One model.
+Which Layers Can Be Removed?Table 1 eval-
+uates layer importance through two complementary
+interventions. First, we remove </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next examine what independently trained
+smaller models learn relative to full32. We fine-
+tune M24, M16, and M12 using the same data
+and recipe as full32, obtaining 83.5%, 73.8%, and
+62.9% accuracy, respectively. We compare their
+predictions with full32 decision by decision, cate-
+gorizing each as both correct, only full32 correct,
+only the smaller model correct, or both incorrect.
+To establish a noise floor, we also compare full32
+against two independently trained seeds (43 and
+44), which uniquely solve 1.4–2.0% of decisions
+missed by the reference seed (Table 2, top).
+Smaller Models Mostly Reproduce Full32&#x27;s De-
+cisions.Table 2 shows that M24 rarely makes a
+correct prediction that full32 misses: 1.9% of de-
+cisions, within the noise floor of 1.4–2.0%, and its
+subset score (.967) matches that of another full32
+Only correct Acc|p full
+Model Acc full small Sub. Rec.≥.8&lt;.2
+Noise floor: </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let f0, . . . , f31 be the layers of the decision model,
+and let h(e) =f e ◦· · ·◦f0(x) be the residual stream
+after layer e. We call the last two layers together
+with the decision head thecodaC= head◦f 31 ◦
+f30. Anexitafter layer e reads out the decision
+distribution
+pe(· |x) = softmax
 
-        <ul></ul>
+C(h (e))O/Te,
+where O is the set of option symbols and Te is a
+temperature fitted per exit. The sub-model Sk with
+k layers uses the exit after layerek =k−3 , eg. S12,
+S16, and S24 exit after layers 9, 13, and 21, andS32
+is the full model. This design follows Section 3.1.
+Prefixes keep the early feature-building layers that
+no smaller model can do without, andS 24 reaches
+into the decision band while dropping the late lay-
+ers that carry no decision. The coda is shared so
+that every exit reads out through the same final lay-
+ers and head. Because each sub-model is a prefix of
+the next, the states </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following Section 3.2, we train all sub-models
+jointly with the full model, so that they share its
+weights and learn from its output. Let y be the gold
+option and pk the distribution of Sk. At each step
+we compute
+L= CE(p 32, y) +
+X
+k∈Kt
+h
+(1−α t) CE(pk, y)
++α t KL
+
+sg(p32)∥p k
+i
+,
+where sg stops the gradient and the KL term is
+taken over the options of the decision. The full
+model is trained only on the gold option, and each
+sub-model learns both from the gold option and
+from the full model&#x27;s distribution (Hinton et al.,
+2015). This self-distillation term makes each sub-
+model imitate the full model, as Section 3.2 sug-
+gests. We linearly increase αt from 0 to 0.5 over
+the first half of training, so that the full model&#x27;s
+distribution becomes a target only once it is infor-
+mative. The full model serves as its own teacher, so
+NESTONEneeds no external decision signal. All
+parameters are </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A single checkpoint now offers exits at intermedi-
+ate depths, as well as the full model. To choose
+an exit for each decision, we attach a lightweight
+gate to each intermediate exit. The gate reads the
+hidden state ze at the readout position immediately
+after the corresponding middle layer:
+ge(x) =σ
+
+w⊤e ze +b e,
+where σ is the sigmoid function. Each gate is a lo-
+gistic regression model trained to predict whether
+its corresponding exit answers correctly, using la-
+bels ce =1[arg maxp e =y] and class-balanced
+weights. At inference, the model runs layer by
+layer. At each intermediate exit, it stops if ge(x)≥
+τ, runs the coda, and returns arg maxpe; other-
+wise, it continues from the saved states. The final
+exit always answers.
+Answering at exit e costs e+ 3 layers: the pre-
+fix plus the coda. Because the gate reads the hid-
+den state before the coda, evaluating it requires
+only a dot </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate NESTONEon three questions: (i) Does
+one nested checkpoint match models trained sepa-
+rately at each depth (Section 5.1)? (ii) Can the gate
+Layers Separate NESTONE∆[95% CI]
+3284.3 ±0.2 84.0±0.6 −0.3[−1.3,+0.8]
+2483.5 ±0.8 83.7±0.3 +0.2[−1.1,+1.5]
+1672.8 ±0.9 74.7±0.9 +1.8[−0.1,+3.8]
+1261.5 ±1.5 64.4±0.4 +2.9[+0.7,+5.3]
+Table 3: Benchmark average (%) of separately trained
+models and of the exits of one NESTONEcheckpoint
+(mean±sd over 3 seeds). ∆: NESTONEminus separate,
+with a CI that resamples decisions and seeds.
+choose depth per decision without losing accuracy
+(Section 5.2)? (iii) Why does nested training help
+(Section 5.3)?
+Setup.All models start from Qwen3.5-4B and
+use the data, recipe, and benchmark of Section 3.
+We compare NESTONEwith full32, M24, M16,
+and M12, each trained separately on its own. Ev-
+ery model, nested or separate, is trained with three
+seeds, which </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>change the data order and, for NE-
+STONE, which sub-models are sampled. One NE-
+STONErun takes 80 minutes on a single H200,
+against 94 minutes for training the four separate
+models. At batch size one, the 12-, 16-, 24-, and
+32-layer exits take 18.4, 23.8, 34.7, and 46.5 ms
+per decision. For early exit, we count cost as the
+mean number of layers run per decision, including
+the coda. We fit each gate and its threshold on
+one benchmark-stratified half of the benchmark to-
+gether with the calibration split, and report results
+on the other half. Each half is used once for testing.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One Checkpoint Matches or Outperforms Sepa-
+rate Models at Every Depth.Table 3 compares
+the four exits of NESTONEwith independently
+trained models at matching depths. No exit per-
+forms significantly worse, while the shallower exits
+achieve higher accuracy. The largest gain occurs
+at 12 layers (64.4% vs. 61.5%, +2.9 points), with
+a confidence interval excluding zero even when re-
+sampling seeds. At 16 layers, the gain is 1.8 points
+but does not reach significance. The 24-layer exit
+achieves 83.7%, comparable to M24 (+0.2 points)
+and full32 (−0.6 points), while using 25% fewer
+layers and reducing latency from 46.5 to 34.7 ms.
+At 32 layers, accuracy is only 0.3 points below
+full32, indicating that joint training imposes little
+cost on the full model. Thus, a single 80-minute
+training run replaces four separate runs while yield-
+ing the best accuracy at 12, 16, and 24 layers.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mean layers
+Ruleδ∆Avg∆L4 All Easy Hard
+Fixed exit 13 –−9.89−4.4916.0 16.0 16.0
+Fixed exit 21 – 0.00 0.00 24.0 24.0 24.0
+Max-prob 0.25−0.30−0.0423.8 23.4 27.8
+Confidence gate 0.25−0.39−0.0623.2 22.3 27.5
+State + confidence 0.25−0.26 +0.1123.4 19.7 27.9
+State gate (ours)0.25−1.56 +0.0821.620.224.0
+Max-prob 2−1.35−0.1221.3 19.4 26.9
+Confidence gate 2−1.36−0.1321.1 19.0 26.6
+State + confidence 2−1.37−0.0920.215.427.3
+State gate (ours)2−1.68 +0.0320.217.523.9
+Table 4: Early exit over exits 9, 13, and 21 of NESTONE
+(seed 42). ∆Avg: change in benchmark average relative
+to always exiting after layer 21 (83.8%). ∆L4: accuracy
+change on the four largest benchmarks (AGNews, Wild-
+Jailbreak, Typed, J-Hard; 96% of decisions), weighted
+by decisions. Mean layers include the coda and every
+readout computed. Easy: AGNews and WildJailbreak;
+hard: Typed and J-Hard. Max-prob stops when the
+calibrated top </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ze. All rules use the same train-
+ing labels, class-balanced weights, and fitting data.
+They evaluate exits 9, 13, and 21 in order, stop-
+ping at the first score above τ or answering at exit
+21 otherwise; τ is selected as in Section 4.3. The
+key difference is inference cost: distribution-based
+rules must run the coda to obtain pe, adding two
+layers at each checked exit, whereas the state gate
+reads ze before the coda and runs it only once, at
+the selected exit. Fixed exits 13 and 21 serve as
+references.
+The State Gate Gives the Best Trade-off.Ta-
+ble 4 compares the gating rules at two accuracy
+thresholds. The state gate achieves the lowest av-
+erage depth at both δ= 0.25 and δ= 2 , using
+21.6 and 20.2 layers, respectively, compared with
+24 layers for the fixed exit. On hard benchmarks, it
+uses 23.9–24.0 layers, whereas confidence-based
+rules incur two additional layers per readout, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decisions but account
+for three of seven macro-averaged benchmarks. At
+δ= 0.25 , it misses seven additional decisions on
+these benchmarks but loses none on larger ones.
+Compute savings depend on traffic mix: average
+depth ranges from 24 layers on hard-only traffic to
+20.2 on easy-only traffic (22.1 for an even mix),
+and to 17.5 layers at δ= 2 (20.7 for an even
+mix; Figure 1, right). Since the selected thresh-
+old varies across training splits (0.80 vs. 0.92), it
+should be calibrated on held-out deployment-like
+traffic. Adding the full model as a final exit further
+improves the trade-off: at δ= 2 , the gate matches
+its accuracy on the four largest benchmarks (−0.01
+points) while using 23.9 layers on average, 19.8 on
+easy decisions, and 31.3 on hard ones.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Shallow Exits Keep More of the Full Model&#x27;s
+Skill.Section 3.2 found that separately trained
+small models are degraded copies of the full model.
+Table 5 shows that nesting reduces this degradation
+rather than adding new skills. At 12 layers, the
+Only correct Acc|p full
+Model Acc full small Rec.≥.8&lt;.2
+full32, seeds 43/44 84.3 1.6 1.7 .975 100.0 0.8
+M12 61.5 26.5 3.8 .657 69.5 15.8
+NESTONE12 64.423.43.6.688 72.814.8
+M16 72.8 15.1 3.6 .785 83.3 17.3
+NESTONE16 74.713.23.5.810 86.017.9
+M24 83.5 2.9 2.2 .956 99.4 3.8
+NESTONE24 83.7 3.4 2.8 .950 98.8 3.4
+NESTONE32 84.0 2.7 2.4 .961 99.3 2.8
+Table 5: Decision-by-decision comparison with full32
+(seed 42), as in Table 2, averaged over 3 seeds of each
+model. NESTONEkis thek-layer exit.
+exit wins no more decisions of its own than M12
+does (3.6% vs. 3.8%). Instead, it loses fewer of
+full32&#x27;s correct decisions (23.4% vs. 26.5%), so
+its recall of </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layers up to ℓ, measured with integrated
+gradients on 348 decisions. The 24-layer exit of NE-
+STONEreads out after layer 21. The shaded band marks
+layers 15–23.
+peaks at 2.5× the final margin before layer 29 re-
+moves the excess. Jointly ablating layers 24–29
+increases the margin by 4% and reduces accuracy
+by only 0.6 points. The 24-layer exit follows a sim-
+ilar pattern: layers 15–21 form its decision, with
+layer 20 alone contributing 48%. Thus, nested
+training concentrates decision formation in layers
+shared across deeper exits.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for
+aligning shallow exits with full-model decisions.
+Future work will investigate end-to-end latency,
+gate calibration under real-world traffic, and scal-
+ing to larger models and finer-grained exits.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +383,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

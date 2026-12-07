@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Instability of Meta-Learning Intrinsic Rewards for Policy Gradient Reinforcement Learning</h1>
           <p class="hero-copy">Dilith Jayakody, Domenic Rosati, Janarthanan Rajendran</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,158 @@
             <p>Meta-learned intrinsic rewards are a powerful tool for shaping policy learning in reinforcement learning, particularly when extrinsic rewards are sparse, delayed, or unavailable. Learning Intrinsic Rewards for Policy Gradient (LIRPG) RL methods introduced this paradigm and serves as the foundation on which subsequen...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The work presents a clear, well-scoped diagnostic contribution supported by solid theoretical modeling and empirical validation across standard benchmarks. The paper provides transparent reporting and sound experimental design.</p>
+      <p>The authors explicitly acknowledge limitations, including restricting experiments to discrete action spaces, hyperparameter sensitivity introduced by phasic decoupling schedules, and the remaining performance gap between alternate magnitude/direction balancing methods.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:17:17.973586+00:00.</p>
+        <p>Coverage: 114560 of 114560 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Meta-learned intrinsic rewards are a powerful tool for shaping policy learning in
+reinforcement learning, particularly when extrinsic rewards are sparse, delayed, or
+unavailable. Learning Intrinsic Rewards for Policy Gradient (LIRPG) RL meth-
+ods introduced this paradigm and serves as the foundation on which subsequent
+meta-learned intrinsic reward methods are built. While LIRPG and LIRPG-based
+methods have shown strong results in low-dimensional domains, their behavior in
+high-dimensional domains, where the policy and value networks use a shared en-
+coder, remains poorly understood. In this work, we analyze meta-learned intrinsic
+rewards in high-dimensional domains and uncover a consistent failure mode, partic-
+ularly when training with intrinsic rewards alone, where performance collapses to
+near-random behavior. We identify the root cause as dense, non-stationary intrinsic
+rewards </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inducing large and high-variance value losses that dominate shared en-
+coder updates, suppressing policy learning. We further demonstrate that decoupling
+policy and value optimization, using existing phasic policy gradient methods, is
+one simple and effective approach to addressing this issue.1</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>between
+the policy and value networks. In LIRPG, the value function is trained on targets that include the
+intrinsic reward. Because the learned intrinsic reward is both dense and continually changing, the
+resulting value targets become large and highly non-stationary, leading to high variance, and thereby
+producing large value losses. In high-dimensional settings with a shared encoder, this value loss
+dominates updates to the shared representation, significantly suppressing updates from the policy
+loss. Guided by this analysis, we provide a simple but effective solution: decoupling policy and value
+optimization using phasic policy gradient methods [13, 14]. By separating policy learning from value
+learning, we prevent large value gradients from overwhelming shared representations, while leaving
+the intrinsic reward objective and meta-learning formulation unchanged. We validate our </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solution
+through experiments on the high-dimensional Atari [11] and ProcGen [15] environments. Our results
+show that decoupling significantly improves intrinsic-only performance.
+Concretely, we provide the first systematic analysis of LIRPG in high-dimensional environments,
+showing that intrinsic-only learning fails consistently despite prior success in low-dimensional
+environments (Section 4). We identify the underlying failure mechanism as the value loss dominating
+updates to the encoder shared by the policy and value networks, thereby suppressing effective policy
+learning (Section 5). We then demonstrate that decoupled optimization is one simple and effective
+remedy for this failure mode (Section 6), and explore several alternate strategies for handling it.
+Through experiments on Atari and ProcGen, we show that the proposed solution yields substantial
+improvements over the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in practice.
+Direct encoder gradient measurements.We measure the two gradients the shared encoder receives
+during training. The policy loss gives gπ =∇ θe Lπ and the value loss gives gV =λ V ∇θeLV , and
+the encoder is updated by their sum g=g π +g V . Aggregated over the seven Atari analysis
+environments, we measure the dominance ratio ρ=∥g V ∥/∥gπ∥ and the alignment of the realized
+encoder update g with each contribution. In the intrinsic-only setting the value gradient is far larger
+than the policy gradient (ρ≈84 ) and the update is almost entirely the value gradient (cos(g, gV ) =
+0.999, cos(g, gπ) = 0.078). The same quantities under extrinsic-only training are balanced ( ρ≈
+0.36, cos(g, gπ) = 0.828, cos(g, gV ) = 0.411), so the policy retains its share of the update. Per-
+environment gradients and the measured value-loss-to-encoder ratios are given in Appendix D. In the
+next </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following the findings of Wang et al. [20], who analyzed the sensitivity of DCPG to design choices
+and hyperparameters, in our main experiments, we set the value regularization coefficient during the
+policy phase to zero (βv = 0) and retain the policy regularization term in the value phase (βπ = 1).
+This makes the policy phase update solely aligned with improving the policy. Wang et al. [20] show
+that the value regularization term can be safely removed without much loss of performance.
+Figure 6 summarizes the main results. Figure 6(a) compares the per-environment normalized
+performance on the seven Atari tasks for standard PPO/LIRPG and their DCPG variants. Figure 6(b)
+reports the aggregate normalized performance averaged across environments. The results show that
+incorporating DCPG consistently improves intrinsic-only LIRPG across all environments. Consistent
+with the per-environment </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>match performance under the practice-match setting.
+Additional experiments on Atari
+and ProcGen environments with
+PPO-LIRPG ( rin).To assess whether
+the improvements observed on the
+seven-game subset from Mnih et al. [11]
+generalize, we additionally evaluate
+PPO-LIRPG (rin) with DCPG across the</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the first 5 ProcGen environments [15]
+as listed in Cobbe et al. [13] (CoinRun,
+StarPilot, CaveFlyer, Dodgeball, Fruit-
+Bot). Following Agarwal et al. [23], we
+report the rliable mean for both suites
+in Figures 7 (a) and (b). Across both
+suites, DCPG produces substantial and
+statistically reliable gains over standard
+PPO-LIRPG in the intrinsic-only setting.
+Per-environment scores for all 49 Atari
+and 5 ProcGen environments are provided
+in Appendix E.7.
+Practice-match setting.We additionally evaluate the practice-match algorithm of Rajendran et al.
+[9], in which the agent alternates betweenmatchperiods, where the agent learns from just the extrinsic
+reward, andpracticeperiods, where extrinsic rewards are unavailable and the agent learns from
+the meta-learned intrinsic rewards alone. Therefore, the practice phases are in the exact regime
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Beyond decoupling, we evaluate several alternate strategies that target the value-loss domination
+through other means. We group them into value-loss scaling, reducing reward non-stationarity, and
+gradient balancing. Figure 9 reports the aggregate normalized performance of all of these against
+PPO-LIRPG (rin) with DCPG on the 7 Atari analysis environments.
+baseline
+DCPGrin @rex
+scaled rin
+scaled value
+=0.9
+ PopArt
+target rin PCGradGradNorm
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Normalized Score
+Figure 9: Normalized mean scores of the alternate strate-
+gies, spanning value-loss scaling (density restriction, density-
+based scaling, value-loss scaling, discount-factor reduc-
+tion, and PopArt), reducing reward non-stationarity (target-
+network reward), and gradient balancing (PCGrad, Grad-
+Norm), compared to PPO-LIRPG (rin) with DCPG.
+Value-loss scaling.We first eval-
+uate strategies that reduce the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While our findings provide strong empirical evidence, several limitations remain. Our evaluation
+focuses on discrete action spaces, and it remains an open question how these results generalize to
+pixel-based continuous control settings such as DM Control Suite [28]. While we demonstrate DCPG
+as one effective solution, it introduces additional computational overhead due to its two-phase update
+schedule, and adds new hyperparameters (the distillation frequency tfreq, the value- and policy-phase
+regularization coefficients βv and βπ) that must be set. The alternate strategies evaluated in Section 7
+offer complementary directions but do not fully close the gap with decoupling. Combining alignment-
+based and magnitude-based corrections is a promising direction for future work. A further open
+direction is the non-stationarity of the learned intrinsic reward itself. Rajendran et al. [9] note </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Theorem 1(Suppression of Policy-Gradient Alignment at the Encoder).Assume (A1) through (A6), and let
+Bπ &gt;0be such thatE[∥g π∥]≤B π. Then:
+1. (Value loss.)E[L V ]≥ σ2
+1−γ 2 .
+2. (Encoder value-gradient norm.)E[∥g V ∥]≥ λV α σ2
+1−γ 2 .
+3. (Expected dominance ratio.) The ratio of expected norms ¯ρ:=E[∥g V ∥]/E[∥gπ∥] satisfies ¯ρ≥
+λV α σ2
+Bπ(1−γ 2) .
+4. (Encoder gradient direction, conditional on a realized large ratio.) On any realization where ρ:=
+∥gV ∥/∥gπ∥&gt;1 , the encoder update direction satisfies the cosine identities of Eqs. (24) and (25); in
+particular, asρ→ ∞,cos(g, gV )→1and|cos(g, g π)| ≤c0 by (A6).
+A sufficient condition for the expected-ratio regime¯ρ≫1is
+σ2 ≫ Bπ(1−γ 2)λV α .
+The realized-ratio regime needed for point 4 is a strictly stronger condition; we do not derive it from points 1 to
+3, but in our experiments it holds empirically (see Remark 2 and Appendix D).
+Proof. </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy and
+value gradients are near-orthogonal (cos(gV , gπ)≤0.056 ), satisfying assumption (A6). The dominance ratio is
+well above one (ρ≫1 ), as Proposition 3 requires, and the realized update is almost entirely the value gradient
+(cos(g, gV )≥0.997 , cos(g, gπ)≤0.113 ). This directly verifies the realized-ratio dominance regime that point
+4 of Theorem 1 depends on, rather than only the expected-ratio regime that points 1–3 establish. For comparison,
+the final row of Table 8 gives the aggregate for the extrinsic-only setting (PPO(rex)), where the realized update
+is balanced between the two contributions (ρ≈0.36 , cos(g, gπ) = 0.828) rather than dominated by the value
+gradient.</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>isolates
+representation sharing from observation dimensionality: the failure follows from value-gradient dominance at
+the shared encoder, not from high-dimensional observations. Decoupling with DCPG on the shared encoder
+recovers the lost performance ( 0.663±0.040 ), showing that decoupling keeps the benefit of sharing while
+avoiding the value-gradient dominance.
+Table 10: Separate-encoder control in the intrinsic-only setting, on the 7 Atari analysis environments.
+Normalized score, mean±s.d. over 3 seeds. Giving the policy a separate encoder pretrained on the
+extrinsic reward recovers performance, as does decoupling on the shared encoder, whereas the plain
+shared-encoder setup fails.
+Setting Normalized score
+Shared encoder0.099±0.053
+Separate encoder (policy-pretrained)0.638±0.226
+Shared encoder + DCPG0.663±0.040</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +242,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +258,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-01</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:12:13</li><li>Last seen by Paper Scout: 2026-12-07 08:12:13</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-01</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:12:13</li><li>Last seen by Paper Scout: 2026-12-07 14:49:30</li></ul>
             <ul><li>arXiv: 2612.00694</li><li>arXiv IDs: 2612.00694</li></ul>
           </section>
           <section class="detail-panel">

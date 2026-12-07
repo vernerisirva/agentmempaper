@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Coupling Planning with Episodic Memory in LLM Agents for Software Issue Resolution</h1>
           <p class="hero-copy">Jiahao Zhang, Yifan Zhang, Yu Huang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,369 @@
             <p>Resolving a real software issue with a large language model (LLM) agent is a long repair episode, often tens to hundreds of steps spanning exploration, hypothesis, implementation, and verification. Success depends on both the base model&#x27;s local reasoning and the agent&#x27;s ability to maintain an evolving plan and remem...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a scoped and well-engineered system contribution with clear methodological formulation, comprehensive empirical validation using official benchmark harnesses over multiple runs, and rigorous ablation isolating the core interaction claim.</p>
+      <p>The authors clearly delineate limitations including reliance on mechanically reproducible issues for grounding, potential test-overfitting risks inherent to SWE-bench Verified, and single-run evaluations for external model and benchmark generality probes.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-15T07:00:09+00:00.</p>
-
-        <ul><li>The contribution is stated explicitly. — page 1</li><li>A baseline or comparison system is described. — page 1</li><li>An ablation analysis is reported. — page 1</li><li>Robustness or statistical analysis is reported. — page 7</li><li>No quantitative, user, expert, or operational evaluation was detected in the available text.</li></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:24:18.320512+00:00.</p>
+        <p>Coverage: 64597 of 64597 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>issue-
+resolution agent that couples a hierarchical phase planner with
+episodic memory. The coupling is bidirectional: the current plan
+phase conditions memory retrieval, while memory-derived trajec-
+tory statistics inform stuck detection and replanning. When avail-
+able, issue-reproduction verdicts ground verification progress
+in execution evidence rather than self-reported completion. On
+SWE-bench Verified, PMCoder resolves an average of25more
+cases (+5.0pp) than a harness-matched baseline, with gains
+persisting even where the reproduction gate never fires. Further
+Verified-500 evaluations show the same positive direction across
+Claude Haiku 4.5, DeepSeek-V4-Flash, and an OpenHands port,
+with at least14additional resolved cases (+2.8pp). Separately,
+evaluation on TerminalWorld&#x27;s official sample suggests that the
+plan–memory substrate transfers beyond issue reports. Ablation
+and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory-derived
+recovery signals must be attached to a trajectory state that the
+agent can trust. PMCoder therefore grounds verification-phase
+transitions in issue-reproduction outcomes rather than in self-
+reported completion signals, which are often unreliable [17],
+[18]. These checks serve the coupling by keeping the shared
+plan–memory state accountable to execution evidence as the
+two structures exchange context and recovery signals.
+We evaluate PMCoder against a harness-matched baseline
+agent [3] on SWE-bench Verified [19], [20]. The baseline
+has no planner, episodic memory, or execution-grounding
+gates, so the primary comparison tests the complete PMCoder
+design. Because served FP8 models at temperature0are
+not fully run-reproducible, we repeat the evaluation three
+times and assess significance at the instance level. Across
+runs, PMCoder resolves167.3/500issues (33.5%) </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>versus
+142.3/500(28.5%) for the baseline on Qwen3-Coder-30B,
+an average improvement of+25.0resolved issues (+5.0pp),
+with a per-instance cluster-bootstrap95%confidence interval
+of[+14.3,+35.7](p &lt;0.001). A repeated2×2component
+ablation further isolates planning, memory, and their interac-
+tion: the plan–memory interaction contributes+10.3resolved
+instances (+2.1pp;F(1,8) = 10.92,p= 0.011; Section V-D).
+A behavioral mechanism analysis shows fewer failed action
+recurrences, empty-patch exits, and context-window failures,
+including on instances where no reproduction script exists.
+Additional evaluations across other models, a framework port,
+and a terminal-task benchmark provide generality evidence
+beyond the headline configuration.
+This paper makes the following contributions:
+•Design insight.We identify bidirectional plan–memory
+coupling as a design principle for long-horizon </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>withheld
+tests. This output-level grading matters: a noisy trajectory that
+ends in a correct patch ties a clean one, while a confident
+trajectory that ends wrong scores zero. The official grade
+ignores how the agent reached its patch, but the path is
+determined by trajectory-level state the agent keeps for itself.
+B. Coupled Planning and Memory
+Resolving one issue often takes tens to hundreds of steps
+across exploration, hypothesis formation, implementation, and
+verification. A flat transcript of that episode neither fits the
+context window nor stays navigable, so agents need structured
+state: a plan of the current phase and sub-task [22], and
+episodic memory of what they have read, tried, and observed.
+Recent repair agents also retrieve past repair experience to
+steer the next attempt [8]–[10].
+Prior SWE repair agents commonly treat planning and
+memory as separate capabilities. Planners </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>through tool results preserves the
+message history, and execution grounding keeps verification-
+phase updates tied to issue-reproduction behavior. The four
+boundary-crossing couplings are summarized at the end of the
+section.
+Two invariants hold throughout. First, PMCoder delivers
+added state through channels a tool-calling model already
+expects, without reordering or rewriting prior turns. Second,
+the added signals are advisory for the model and internal
+to PMCoder: they may update internal plan state, mark a
+verification sub-task incomplete, or suggest recovery, but they
+do not block actions, directly revert edits, or participate
+in official SWE-bench grading. The benchmark grader sees
+only the submitted patch, while RQ2 measures whether these
+advisory signals change observable repair behavior.
+B. Hierarchical Phase Planner
+a) Plan state.:The planner maintains plan state as a </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>de-
+terministic state machine (Figure 3) over four progress phases
+(EXPLORATION,HYPOTHESIS,IMPLEMENTATION,VERIFI-
+CATION) ordered by a scalar rank, plus aBACKTRACKevent
+held outside the ordering, since backtracking is a recovery
+transition. A single start-of-task LLM call decomposes the
+issue into typed sub-tasks, each tagged with its target phase,
+such as a verification sub-task to re-run the failing test; a
+parse failure falls back to a fixed skeleton instead of failing
+silently. This is the planner&#x27;s only LLM call. Per-step phase
+detection, sub-task bookkeeping, backtracking, and replanning
+are deterministic.
+b) Phase detection.:Each step, a zero-cost rule-based
+detector proposes a phase from the last shell command and
+the model&#x27;s stated reasoning. The detector normalizes shell
+wrappers and then applies ordered rules over four signal
+classes: file-inspection behavior and exploratory </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>toVERIFICATION. Ordered rules prioritize
+mutating actions over inspection and treat diagnostic one-
+off executions as hypothesis-building. Because the detector
+is cheap but noisy, the planner accepts forward phase moves
+immediately but requires repeated evidence before backward
+or lateral moves take effect.
+c) Backtracking and replanning.:After a minimum-step
+floor, the planner declares the agent stuck on any of several
+signals: persistently nonzero return codes, a single file edited
+too many times, file reads saturated without edits, or one
+normalized action repeated past a threshold. The memory
+subsystem computes several of these signals and passes them
+to the planner as aggregate statistics. When a backtrack is
+triggered, the planner marks the active sub-task as failed. It
+then pushes recovery sub-tasks onto a goal stack, including ex-
+ecution grounding&#x27;s revert-then-refix template, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the current query focus seeded from the
+active sub-task keywords. A beam search adds the rest, scoring
+each candidatevby marginal gain
+g(v) =λ·rel(v)−(1−λ)·max
+u∈S
+sim(v, u),
+whereλis the relevance-diversity tradeoff,Sis the selected
+set, andsimis IDF-weighted Jaccard overlap. Relevance fuses
+two signals,
+rel(v) =w c ·lex(v) +w g ·graph(v).
+Here,w c andw g are the lexical and graph weights.lexis an
+IDF-weighted lexical score over anchor words, whilegraph
+scores proximity in a code-structure file graph built incre-
+mentally from the trajectory (same-file co-occurrence, Python
+import edges, and trajectory adjacency). Import edges are
+extracted from observed Python snippets by AST parsing, with
+a conservative regex fallback when parsing fails. Fusing code
+structure on top of lexical match makes retrieval structure-
+aware rather than purely textual. Section IV-E reports the fixed
+retrieval </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mode this needs care: the API pairs each assistant tool
+call with the tool-result message that answers it. Reordering
+those messages separates the pair and can push the request
+off-distribution. PMCoder therefore leaves history untouched
+and instead appends a compact, marker-delimited block to the
+most-recent tool-result message (Figure 4): a plan-state header
+(phase, active sub-task, progress) and the top retrieved nodes,
+system
+ user
+ assistant
+(tool call)
+inserted
+working set
+ tool result
+system
+ user
+ assistant
+(tool call)
+ tool result
+ ⟦ PLANMEM ⟧  block
+plan state + top-k memory
+Rewrite message history before each query (swap in the working set)
+tool_call ↔  tool result pair
+✓   PMCoder: append a marker-delimited block to the latest tool result
+append
+Fig. 4. PMCoder delivers plan–memory state by appending a marker-
+delimited block to the latest tool result.
+bounded by the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layer
+replaces them with a behavioral check that keeps the coupled
+state tied to execution evidence without changing what the
+agent may do.
+For each instance with a validated issue-reproduction script
+(Section IV-F), the grounding layer reruns the script after a
+file-mutating edit. The verdict is pass if the issue no longer
+reproduces and fail if it still does; instances without a validated
+script use the ungated completion predicate while retaining
+the same plan–memory substrate (the coupled planner and
+memory). The verdict has two consumers. As advisory text
+on the current tool result, it tells the model whether the once-
+failing reproduction now passes or still fails. As an update to
+internal plan state, it hardens the completion predicate. In a
+verification step, a zero return code counts as evidence only if
+the latest verdict is not a fail. A terminal verification </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mid-trajectory, the same
+state that conditions memory retrieval and completion checks,
+rather than on a finished patch.
+F . Co-Design Couplings
+The preceding subsections define the planner, memory,
+delivery channel, and grounding layer. The design depends
+on four explicit couplings between them, each crossing a
+component boundary and together realizing the bidirectional
+plan–memory design.
+a) Phase→retrieval.:The planner&#x27;s phase selects the
+retrieval budget, diversity pressure, and graph weights, reduc-
+ing irrelevant or stale recall.
+b) Sub-task→retrieval.:Keywords from the active
+sub-task enter the retrieval anchor, countering goal-agnostic
+recency bias.
+c) Memory statistics→plan.:Edit counts, read satura-
+tion, and repeated actions inform stuck detection and replan-
+ning, reducing repeated failed work.
+d) Verdict→plan.:Issue-reproduction pass/fail verdicts
+update verification-phase </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state, reducing premature verifica-
+tion.
+The first three couplings run between planner and memory:
+plan state conditions what memory surfaces, while memory
+statistics reshape the plan. The fourth ties execution evidence
+into that same plan state. These dependencies make the planner
+and memory a co-designed control structure rather than two
+independent add-ons.
+IV. EXPERIMENTALSETUP
+A. Benchmark and Metric
+We evaluate on SWE-bench Verified, the human-validated
+500-instance slice of SWE-bench [19], [20], abbreviated
+Verified-500. Each instance is graded only by the official
+SWE-bench harness: a submitted patch isresolvedif it passes
+the instance&#x27;s fail-to-pass and pass-to-pass tests. All arms
+use the full 500-instance denominator; errored runs and non-
+applicable patches count as unresolved.
+B. Research Questions
+Our evaluation answers four questions:
+•RQ1 (Effectiveness):Does PMCoder </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tests.
+Candidates are validated on the unmodified repository in
+the same Docker environment used by the agent and admitted
+only if they reproduce the pre-edit failure within the configured
+timeout. Otherwise the verdict is undefined and PMCoder falls
+back to the ungated completion predicate.
+During a run, reproduction checks use their own timeout
+(Table II) and verdicts are cached by (instance, patch sig-
+nature). These verdicts only affect internal verification-phase
+state and recovery choices; all reported resolution numbers
+come from the official SWE-bench harness.
+G. Statistical Protocol
+The headline Qwen comparison uses three runs per arm
+because FP8 serving is not bit-reproducible even at tempera-
+ture 0. We therefore treat each run as a replicate and aggregate
+the headline comparison at the instance level.
+For the headline confidence interval, we use an instance-
+level cluster </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bootstrap. Each replicate samples 500 instance
+identifiers with replacement, averages each sampled instance&#x27;s
+resolved indicator across the three runs per arm, and computes
+the mean paired difference. The reported 95% confidence
+interval is the percentile interval; thepvalue is the two-sided
+bootstrap tail probability around zero.
+As a complementary paired test, McNemar tests compare
+matched runs and count instances solved by only one arm.
+RQ4 fits a standard run-level2×2factorial model with
+planning, memory, and their interaction as fixed effects. RQ2
+trajectory signatures are averaged per instance before paired
+intervals are formed. The difficulty breakdown is reported as
+a supporting analysis; RQ3 evaluations are costlier single-
+run supporting generality probes. All grading uses the official
+Docker harness; errored agent trajectories are retained and
+scored unresolved.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE III
+RESOLVED COUNTS AND RATES ONVERIFIED-500ACROSS THREE RUNS.
+Arm Run 1 Run 2 Run 3 Mean Mean rate
+Baseline 139 144 144 142.3 28.5%
+PMCoder 170 164 168 167.3 33.5%
+Improvement+31 +20 +24 +25.0 +5.0pp</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TRAJECTORY-LEVEL STATE-MANAGEMENT SIGNATURES OVER THE THREE
+RQ1RUNS PER ARM.
+Signature Baseline PMCoder ratio
+Failure rates (lower is better)
+Failed-action recurrence rate 0.0137 0.0069 0.50×
+Give-up / empty-patch rate 8.3% 2.7% 0.33×
+Context-window exhaustion rate 6.7% 3.0% 0.45×
+Recovery count (higher is better)
+Revert-then-refix recoveries 2.89 4.23 1.46×
+47.3steps). PMCoder re-issues failed commands about half
+as often, gives up with empty or no-op patches about one
+third as often, and exhausts its context window less often. It
+also shows more revert-then-refix recoveries, indicating that
+the agent more often returns to a clean state after a failed
+edit.
+The final row reports a positive recovery behavior rather
+than a failure rate: revert-then-refix recoveries count trajec-
+tories where PMCoder returns to a clean edit state before
+continuing. The Django case at the end of this </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VI
+CROSS-MODEL RESOLVED COUNTS AND RATES ONVERIFIED-500.
+Model Baseline PMCoder Improvement
+DeepSeek-V4-Flash 341 (68.2%) 357 (71.4%)+16(+3.2pp)
+Claude Haiku 4.5 313 (62.6%) 327 (65.4%)+14(+2.8pp)</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OPENHANDS FRAMEWORK-PORT RESULTS ONVERIFIED-500WITH
+QWEN.
+Agent Solved Rate Improvement
+OpenHands 146 29.2% —
+PMCoder 169 33.8%+23(+4.6pp)
+the next injected tool result combines two state-management
+signals: edit-integrity statistics trigger a revert to a clean file,
+and memory recall re-surfaces the earlierOutputWrapper
+diagnosis. With the diagnosis restored to context, PMCoder
+addsflush()at the gold location and resolves the issue.
+This trajectory instantiates two of the signatures in Table V:
+PMCoder stops re-issuing the corrupting edit and keeps its
+earlier diagnosis in view. PMCoder resolves the instance in
+two of three runs, while the baseline fails it in all three.
+C. RQ3: Does the effect persist beyond the headline configu-
+ration?
+RQ3 uses single-run generality checks beyond the headline
+Qwen configuration.
+a) Across LLMs:Table VI reports cross-model checks
+using the served </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model identifiers in Table I. PMCoder
+improves over both matched baselines: DeepSeek-V4-Flash
+gains+16instances (+3.2pp), and Claude Haiku 4.5 gains
++14instances (+2.8pp). These smaller but positive gains are
+consistent with PMCoder addressing state loss rather than
+replacing the base model&#x27;s reasoning.
+b) Framework port:Table VII adds a framework di-
+mension by porting PMCoder&#x27;s plan–memory substrate to
+OpenHands V1 SDK [21] while keeping the Qwen model,
+step budget, and official harness matched. PMCoder improves
+from146/500solved instances (29.2%) to169/500(33.8%),
+a gain of+23cases (+4.6pp), showing that the effect is not
+tied to the original mini-SWE-agent loop.
+c) Terminal-task benchmark:On TerminalWorld [34],
+using the benchmark&#x27;s official 20-task sample from its human-
+verified subset, PMCoder resolves7/20tasks (35%) versus
+5/20(25%) for the matched Qwen baseline. Because </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE VIII
+COMPONENT ABLATION ONVERIFIED-500USING THREE-RUN MEANS.
+Configuration Mean Rate Improvement
+Baseline 142.33 28.5% —
+Plan-only 148.67 29.7%+6.3(+1.3pp)
+Memory-only 150.67 30.1%+8.3(+1.7pp)
+Plan+memory 167.33 33.5%+25.0(+5.0pp)
+Means are over three runs; effect sizes and the2×2factorial test are computed from
+unrounded resolved counts.
+off on
+Episodic memory
+135
+140
+145
+150
+155
+160
+165
+170
+175Resolved (mean of 3 runs, /500)
++10.3 interaction
+F(1, 8) = 10.92
+p = 0.011
+142.3
+150.7148.7
+167.3
+157.0
+Planner off
+Planner on
+Additive expectation
+Fig. 5. Plan–memory interaction on Verified-500 (three-run means); the
+dashed line marks the additive expectation from isolated components.
+baseline, plan-only, memory-only, and the full plan+memory
+system under the identical harness, model, and budget, tog-
+gling only the plan and memory components (Table VIII).
+The factorial test for </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>coupling is whether the plan+memory
+gain exceeds the additive contribution of the two isolated
+components. We fit a balanced2×2run-level factorial
+model to the resolved counts, with planning, memory, and
+their interaction as fixed effects and the three repeated runs
+in each cell as replicate observations. Let ¯Ypm denote the
+mean resolved count with planningpand memorymenabled
+(p, m∈ {0,1}). We compute the interaction contrast as
+¯Y11 − ¯Y10 − ¯Y01 + ¯Y00.
+Using the unrounded cell means, this contrast is+10.3re-
+solved instances (+2.1pp); Figure 5 visualizes this as the gap
+between the plan+memory point and the additive expectation.
+This interaction is significant at the run level (F(1,8) =
+10.92,p= 0.011). Equivalently, the integrated gain over
+baseline is+25.0instances (+5.0pp), larger than the+14.7
+instances (+2.9pp) expected from stacking the unrounded
+single-component gains. The </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

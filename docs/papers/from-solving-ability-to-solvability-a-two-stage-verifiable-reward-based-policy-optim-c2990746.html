@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>From Solving Ability to Solvability: A Two-Stage Verifiable Reward-based Policy Optimization Framework for Math Word Problem Generation</h1>
           <p class="hero-copy">Zhuoxuan Jiang, Jing Chen, Tianyang Zhang, Wen Si, Shaohua Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,195 @@
             <p>Automatically generating reliable math word problems (MWPs) is both important and challenging. Although recent approaches based on large language models (LLMs) have shown promising progress, they still struggle to guarantee the solvability of generated problems. In this paper, we investigate how the intrinsic proble...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript provides a well-structured contribution addressing problem invalidity in automated generation using verifiable RL rewards. Empirical evaluations are corroborated by external solver benchmarks and multi-expert human evaluations with explicit scoring criteria.</p>
+      <p>The work notes that experiments are conducted on 7B-8B parameter backbones and relatively small curated datasets (1,000 samples), leaving larger-scale models and automated joint training for future work.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T14:56:47.429031+00:00.</p>
+        <p>Coverage: 36777 of 36777 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>propose a novel Two-stage Verifiable Reward-based Policy Op-
+timization framework (TVRPO) for training a more reliable problem generation
+model. In Stage 1, we introduce Solver-Enhanced Policy Optimization (SEPO)
+to train a Problem Solver Model, termed ProSolver, with substantially enhanced
+problem-solving ability. In Stage 2, ProSolver is repurposed as a calibration re-
+ward model to guide the training of a Problem Generator Model, termed ProGen-
+erator, through our proposed Generation-Calibrated Policy Optimization (GCPO)
+method. For both stages, we design new verifiable reward functions and use
+carefully curated small-scale datasets to guide the training process. Extensive
+experiments using various LLM backbones demonstrate that TVRPO consis-
+tently improves the generation of solvable MWPs compared with strong base-
+lines. Our work highlights the promising potential of explicitly </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solvable, problems with LLMs. From our preliminary
+study, we argue that the inherent problem-solving capability of LLMs influences the
+solvability of newly generated MWPs (This is verified by the experiments in Section
+4). Building on this assumption, we propose a novel Two-stage Verifiable Reward-based
+Policy Optimization framework (TVRPO), designed to train a reliable problem genera-
+tion model by explicitly leveraging the problem-solving ability of LLMs.
+More specifically, in Stage 1, we propose a Solver-Enhanced Policy Optimization
+(SEPO) method to train a significantly improved Problem Solver Model (ProSolver)
+with a specially designed reward function. In Stage 2, the trained ProSolver is used as
+the calibration reward model to guide the training on a Problem Generator Model (Pro-
+Generator), through our proposed Generation-Calibrated Policy Optimization (GCPO)
+method, enabling it </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To investigate whether problem-solving ability can influence problems&#x27; solvability, we
+propose the Two-stage Verifiable Reward-based Policy Optimization framework (TVRPO)
+to enhance the reliability of generated MWPs. Inspired by the RLVR [40] and GRPO [8]
+Solvable Math Word Problem Generation 5
+Fig. 2: Construction process of the two datasets used for training ProSolver and ProGenerator
+respectively.
+methods, we introduce Solver-Enhanced Policy Optimization (SEPO) to train a Prob-
+lem Solver Model (ProSolver) and Generation-Calibrated Policy Optimization (GCPO)
+to train a Problem Generator Model (ProGenerator). This two-stage framework is il-
+lustrated in Figure 3. In the following, we describe the datasets and the methods for
+training.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To train the ProSolver model with the SolverQA dataset, various open-sourced LLMs
+can be adopted as the backbones. We define a policyπθ(y|x)that outputs a step-by-step
+solutionyfor a given questionx. We employ GRPO [8] with PPO-style clipping. For
+eachx, we drawGroll-outs{y i}Gi=1 from the behavior policyπ old(· |x)and compute
+Solvable Math Word Problem Generation 7
+the group-centered advantage (Ai) and probability ratio (ri):
+Ai =R(x, yi)− 1G
+GX
+j=1
+R(x, yj), r i = πθ(yi |x)πold(yi |x) . (1)
+The SEPO objective applies PPO clipping with a KL penalty toward the frozen base
+policyπ θ0:
+JSEPO(θ) =Ex∼V1
+h 1
+G
+GX
+i=1
+min (riAi,clip(r i,1−ϵ,1 +ϵ)A i)
+−βD KL(πθ(·|x)∥πθ0 (·|x))
+i
+.
+(2)
+The overall solver reward consists of three components—answer accuracy, format
+correctness, and adherence to ReasonFlux templates—computed by averaging three bi-
+nary sub-rewards:
+Rsolver(x, y) = 13 (Racc(x, y) </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+Rformat(y) +Rtemplate(x, y)), (3)
+whereR acc(x, y) = 1if the final answer extracted fromymatches the ground-truth
+answer ofx, otherwise0;R format(y) = 1ifyconforms to the required tags and con-
+tains exactly one placeholder\boxed{...}in the final answer, otherwise0; and
+Rtemplate(x, y) = 1if the reasoning inyadheres to the ReasonFlux template ID asso-
+ciated withx, otherwise0. This composite reward design encourages solutions that are
+correct, well-formatted, and consistent with the specified template.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To train the ProGenerator model, the same LLM is used again as the backbone model.
+A policyπ ϕ(p|z)that generates MWPspconditioned on prompt/context instructions
+zfrom the GeneratorQA dataset can be defined. For eachz, we draw a group{p i}Gi=1
+from the behavior policyπ ϕold (· |z)and computeAi andr i as in Eq. (1). The generator
+model is optimized using the clipped–KL GRPO objective in Eq. (2), with the current
+policyπ ϕ and the frozen base generatorπ ϕ0 serving as the KL prior. The total reward
+function is also three-fold, computed by averaging three binary sub-rewards:
+Rgen(p) = 13 Rgenacc (p) +Rgenformat(p) +Rsolv(p) , (4)
+whereR solv(p) = 1if ProSolver returns a valid\boxed{...}final answer forpun-
+der the same format constraints, otherwise0;R genacc (p) = 1if the generated final answer
+matches the ProSolver&#x27;s final answer, otherwise0; andR genformat(p) = 1ifp(and any
+provided </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solution) satisfies required tags, balanced math markup, and contains exactly
+one\boxed{...}final answer, otherwise0. This aligns generation with solvability,
+answer consistency, and format compliance.
+8 Z. Jiang et al.
+Table 1: Performance comparison on the metric of solution accuracy (SA, %) of ProSolver.
+Backbone Model SEPO SolverQA CMM-Math Gaokao-MathQA
+Qwen2.5-7B-Instruct ✗ 43.00 63.16 43.31✓ 68.69 70.68 63.95
+Qwen3-8B ✗ 71.00 56.02 40.99✓ 83.00 70.68 62.50
+DeepSeek-Math-7B-RL ✗ 35.00 52.26 40.99✓ 54.00 53.01 45.93
+DeepSeek-R1-Distill-Qwen-7B ✗ 16.00 47.74 18.90✓ 42.00 75.56 55.52
+LLaMA-3-8B-Instruct ✗ 17.00 26.69 13.08✓ 45.00 37.22 28.78
+The models listed below are not compatible with the SEPO training and are provided for reference only.
+InternLM2.5-7B-Chat✗ 37.00 39.85 36.63
+GLM-4-9B-Chat✗ 32.00 43.98 28.49
+GLM-4.5 (Closed-source)✗ 89.00 89.85 82.85
+DeepSeek-R1 (Closed-source)✗ </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To conduct the experiments, as described in Section 3, we construct two datasets:
+SolverQA and GeneratorQA. Each dataset contains 1,000 samples. For training the
+ProSolver and ProGenerator models, SolverQA is divided into training, validation, and
+testing sets with a ratio of 8:1:1. GeneratorQA is split into training and testing sets at a
+ratio of 9:1. To further assess the problem-solving capability of the ProSolver model in
+terms of generalization and robustness, in addition to the SolverQA test set, we incorpo-
+rate two public benchmark datasets: CMM-Math6 [17] and Gaokao-MathQA7 [44]. All
+datasets are processed using a unified pipeline. Specifically, multiple-choice questions
+are converted into a standardized QA format, and all math expressions are normalized
+into LATEX format.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>nation (Gaokao). We select 344 multiple-choice questions from its test set for evaluation.
+https://github.com/ruixiangcui/AGIEval.
+Solvable Math Word Problem Generation 9
+Table 2: Performance comparison on MWP generation with various open-source LLMs as back-
+bones. Values in parentheses indicate the variances in ten times for each experiment. &quot;–&quot; denotes
+variance&lt;0.1. † denotes the second-best value, and ‡ denotes the third-best value.
+Backbone Model SEPO GCPO Readability Solvability DiversityLF (1-5)↑LC (1-5)↑ BS (0-1)↑CS (1-5)↑ DV (1-5)↑
+Qwen2.5-7B-Instruct
+✗ ✗ 3.99(0.73) 2.32 (1.73) 0.55 (0.25) 2.70 (1.63) 2.53 (0.55)
+✗ ✓ 4.44(0.49)4.16(1.57) 0.92(0.07) 4.24(1.96) 1.96(0.14)
+✓ ✗ 3.43(1.07) 2.94(2.68) 0.56(0.25) 2.19(1.92) 2.00(0.57)
+✓ ✓ 3.93 (0.41) 2.30 (1.50) 0.66 (0.23)‡ 2.96 (1.69)† 2.35 (0.49)
+✗(w/ GPT-5)✓ 3.72(0.48) 1.88(0.96) 0.67(0.20)† 2.93(1.14)‡ 1.79(0.37)
+Qwen3-8B
+✗ ✗ 2.80 </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>truth. To assess
+MWP generation ability, we conduct manual evaluation. Drawing on the metric frame-
+work proposed in [10], we define three evaluation dimensions: readability, solvability,
+and diversity, with particular emphasis on solvability in this study. Two human experts
+independently score each dimension on a scale from 1 to 5 (with 5 being the highest). If
+10 Z. Jiang et al.
+Table 3: Study on ablating reward component for MWP generation performance with Qwen2.5-
+7B-Instruct.
+Model SolverQA CMM-Math Gaokao-MathQA
+ProSolver 83.00 70.68 62.50
+w/o template reward 76.00 67.67 60.17
+w/o accuracy reward 48.00 56.02 38.95
+w/o format reward 74.00 62.78 58.14
+Table 4: Study on ablating reward component for problem-solving (SA, %) with Qwen2.5-7B-
+Instruct.
+Model Readability Solvability DiversityLF(1-5) LC(1-5) BS(0-1) CS(1-5) DV(1-5)
+ProGenerator 3.93 2.30 0.66 2.96 2.35
+w/o solvability </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward 3.92 2.22 0.61 2.68 2.22
+w/o accuracy reward 3.88 2.48 0.61 2.82 2.30
+w/o format reward 3.22 1.75 0.29 2.02 1.80
+the absolute difference between their scores exceeds 1 point, a third, more experienced
+expert provides the final adjudication. The detailed evaluation criteria are as follows:
+(1) Readability: language fluency (LF) and logical consistency (LC) in both linguistic
+expression and mathematical notation; (2) Solvability: whether the problem admits a
+valid basic solution (BS), and whether the generated reasoning process is consistent
+with the final answer (i.e., consistent solvability, CS); (3) Diversity: the degree of varia-
+tion (DV) among problems generated under the same template. Notably, BS is evaluated
+as a binary metric, whereas the other criteria are scored on a five-point scale.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The evaluation results for problem-solving ability are presented in Table 1. We com-
+pare the performance of the ProSolver models built on various open-source backbones.
+The results consistently demonstrate that the proposed SEPO method significantly en-
+hances problem-solving performance, particularly for relatively small-scale models. In
+most cases, the ProSolver models outperform their open-source counterparts. Although
+a performance gap remains compared with the latest closed-source models, the consis-
+tent improvements achieved on open-source backbones highlight the practical value of
+our method and its potential to further benefit other larger models.
+Table 2 reports the evaluation results for MWP generation ability of the ProGener-
+ator models. After training with TVRPO, all backbone models exhibit substantial and
+consistent improvements across all evaluation metrics, with </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>especially notable gains in
+solvability. These improvements are observed when applying SEPO, GCPO, or both.
+For example, using GPT-5 as the ProSolver, which provides much stronger problem-
+solving ability, mostly yields the best solvability performance. However, the ProGen-
+erator trained with the full SEPO and GCPO pipeline achieves either the second- or
+third-best results. In particular, DeepSeek-Math-7B-RL obtains a BS score of 0.93 and
+a CS score of 4.58, closely approaching the performance of leading closed-source mod-
+els despite having only 7B parameters.
+The results in Table 1 and 2 underscore the effectiveness of the RLVR training
+paradigm, together with small-scale but carefully curated training datasets and the pro-
+12 Z. Jiang et al.
+posed reward design, in significantly improving MWP generation capability. Moreover,
+the relatively small variance observed in BS scores </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct ablation studies to analyze the training effectiveness of both the ProSolver
+and ProGenerator models. For ProSolver, we remove each reward component individ-
+ually to construct three variant models: without the template reward (w/o template re-
+ward), without the accuracy reward (w/o accuracy reward), and without the format re-
+ward (w/o format reward). The results in Table 4 indicate that all reward components
+positively contribute to improving problem-solving performance, with the accuracy re-
+ward exerting the most significant impact. Specifically, removing the format reward
+leads to an increase in invalid or missing answers, while excluding the template reward
+reduces compliance with multi-step reasoning structures.
+Solvable Math Word Problem Generation 13
+Table 3 presents the ablation results for ProGenerator. Similarly, we construct vari-
+ant models by removing the </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solvability reward, the accuracy reward, and the format
+reward, respectively. The findings show that eliminating the accuracy reward increases
+mismatches between solver and generator answers. Removing the format reward sub-
+stantially decreases consistent solvability (CS) and results in more malformed outputs.
+Excluding the solvability reward preserves readability to some extent but produces a
+higher proportion of unsolvable problems. Furthermore, without the solvability reward,
+the model tends to generate easier and less diverse problems, indicating a bias toward
+lower-complexity outputs.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +279,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +295,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:11:33</li><li>Last seen by Paper Scout: 2026-12-07 08:11:33</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:11:33</li><li>Last seen by Paper Scout: 2026-12-07 14:48:43</li></ul>
             <ul><li>arXiv: 2612.03981</li><li>arXiv IDs: 2612.03981</li></ul>
           </section>
           <section class="detail-panel">

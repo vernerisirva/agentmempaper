@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>LCM-Promo: An LLM-Based Uplift Model for Promotion Allocation</h1>
           <p class="hero-copy">Nesta Midavaine, Floris Fok, Paulo Mendes, Joao Silva, Önder Akaçık, Dimas Lima, Zülküf Genç</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,104 @@
             <p>We present LCM-Promo, an LLM-based uplift model for promotion allocation. LCM-Promo is a task-specific Large Commerce Model (LCM): a finetuned LLM trained on transactional commerce data to predict user intent and promotion response. It learns monotonic promotion-response curves from production logs by interpreting s...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper provides a coherent industrial application paper with clear formulation, reproducible algorithmic decoding details, and dual online/offline empirical validation with real production outcome metrics.</p>
+      <p>The authors explicitly note that validation is restricted to a single platform (iFood) and one customer lifecycle stage (churn reactivation), alongside computational constraints handled via cluster sampling.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:10:32.673873+00:00.</p>
+        <p>Coverage: 10028 of 10028 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We formulate promotion response estimation as single-token prediction. Each
+prompt contains a system prompt, session context, an LCM-generated user rep-
+resentation, and discount options mapped to alphabetic identifiers. The LCM
+representation model converts raw historical logs into structured behavioural
+summaries.
+LCM-Promo uses a 4B parameter dense model as the base model architecture
+and predicts a single discount option through its identifier. LetD={d0, . . . , dK}
+be ordered by increasing discount depth, letak be the identifier assigned todk,
+andleta ∅ denotenopurchase.Themodelistrainedwithcross-entropyontheob-
+served conversion-discount label, usinga∅ for non-converters. At inference time,
+we restrict the next-token distribution to these valid identifiers and renormalize:
+qi(x) = pθ(ai |x)PK
+j=0 pθ(aj |x) +p θ(a∅ |x)
+, i∈ {0, . . . , K,∅}.(1)
+We interpret this as a probability </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mass function (PMF) over a latent conversion
+thresholdT, whereT=d k means thatd k is the minimum discount at which the
+user would convert, andT=∞corresponds to no purchase under any available
+discount. In our churn-reactivation setting, users may see multiple offers across
+one month but typically convert at most once, so the observed conversion dis-
+count is used as a proxy for this threshold. The predicted conversion probability
+for offerd k is the cumulative response curve,
+rk(x) =P(T≤d k |x) =
+kX
+j=0
+qj(x),(2)
+which is monotone non-decreasing by construction. The no-purchase mass allows
+rK(x)&lt;1. Model-implied uplift relative to no discount follows directly.
+We also evaluate awaterfall augmentationthat encodes the threshold or-
+dering in the labels. If a user converts atdk, all discountsd j ≥d k are labelled
+positive; non-converters are positive only fora∅. These labels are smoothed </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare against Segment-EMA, iFood&#x27;s prior production policy, which fore-
+casts orders per segment-promotion cell using an exponentially weighted moving
+average. Because each new discount, segment, or context requires exploration
+within the cell, Segment-EMA limits segmentation granularity. We conducted a
+one-month production A/B test on churn reactivation users across Brazil. Users
+were randomly assigned to a 90% control group running Segment-EMA and a
+10% treatment group running LCM-Promo. Both arms used the same global
+budget constraint and the same linear-optimization allocator [1]. Only the re-
+sponse model differed.
+T able 1.Online A/B test. Lifts rel-
+ative to Segment-EMA baseline.
+Metric Relative lift
+Conversion+1%
+Promotion cost−6%
+LCM-Promo runs inference twice daily,
+for lunch and dinner. Users are grouped into
+city, session, and lifecycle clusters, and mean
+response </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>curves are estimated by random
+sampling with bootstrap-determined sample
+sizes. Productionalization was made feasi-
+ble by this sampling. Prompts use precom-
+puted LCM-generated user representations
+and are submitted to a self-hosted vLLM
+deployment of the 4B parameter model via
+BESH [4], our open-source batch endpoint
+for self-hosted GPUs, running 1 hour daily on 8 H200s.
+Because delivery shift and other session contexts are prompt inputs rather
+than separate Segment-EMA forecasting cells, LCM-Promo expanded allocation
+from about 50 segments to over 1,000 clusters and from 10 wallet configurations
+to over one million promotion combinations. Table 1 shows a 1% relative conver-
+sion lift and 6% lower total promotion cost. The system was subsequently rolled
+out to all churn users.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Before deployment, we evaluated LCM-Promo on randomized controlled trial
+(RCT) data with a fixed promotion. We compare against a Uplift Random Forest
+implemented withcausalml[5,3], a strong baseline trained on previous months
+of RCT data. LCM-Promo is trained on historical production logs and is only
+evaluated on the RCT. This fixed-promotion benchmark is narrower than the
+production setting, which spans multiple promotion depths, session contexts,
+and wallet configurations. We therefore treat it as validation for online testing
+rather than evidence of offline superiority.
+Table 2 shows that LCM-Promo is comparable on AUUC and Qini and below
+the random forest on Uplift@30. The waterfall variant performs worse, likely be-
+cause its multi-label soft targets conflict with the LLM&#x27;s next-token pretraining
+objective.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4 N. Midavaine et al.
+T able 2.Offline uplift metrics on churn users.
+Model AUUC Qini Uplift@30
+Uplift Random Forest0.0578±0.0064 0.0466±0.00530.1708±0.0064
+LCM-Promo (post-processing)0.0608±0.0032 0.0490±0.00280.1626±0.0035
+LCM-Promo (waterfall)0.0278±0.0036 0.0226±0.0029 0.1208±0.0026</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WepresentedLCM-Promo,atask-specificLargeCommerceModelforpromotion
+allocation. It learns promotion-response curves from production logs and con-
+verts them into monotonic uplift estimates through threshold-based PMF decod-
+ing.InaproductionA/BtestoniFoodchurnreactivation,LCM-Promoincreased
+conversion by 1% and reduced promotion cost by 6% relative to Segment-EMA,
+while expanding the allocation space by orders of magnitude. The system was
+subsequently rolled out to all churn users.
+These results are limited to one lifecycle stage and one platform. Extending
+the approach to other lifecycle stages and commerce platforms is ongoing work.
+More broadly, LCM-Promo shows how Large Commerce Models can be special-
+ized into compact production models for commerce decisions such as targeting,
+and merchant operations.
+Disclosure of Interests.The authors have no competing interests to declare.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +188,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

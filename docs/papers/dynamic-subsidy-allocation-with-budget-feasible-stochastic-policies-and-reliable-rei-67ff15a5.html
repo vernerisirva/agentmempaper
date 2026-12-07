@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Dynamic Subsidy Allocation with Budget-Feasible Stochastic Policies and Reliable Reinforcement Learning</h1>
           <p class="hero-copy">Qianglin Wen, Xiangkun Wu, Ting Li, Niansheng Tang, Chengchun Shi, Yingying Zhang, Hongtu Zhu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,239 @@
             <p>Online marketplaces increasingly rely on subsidy allocation as a key mechanism to regulate marketplace dynamics, stimulate participation, and improve service efficiency. In ride-hailing platforms, allocating a shared subsidy budget across heterogeneous cities and time periods requires sequential decisions, where cur...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The work provides a scoped, theoretically sound, and empirically verified RL architecture that directly solves the dynamic budget-feasibility problem without post-hoc projection. Baselines, ablations, and diagnostics are comprehensive, well-executed, and transparently reported.</p>
+      <p>The manuscript candidly acknowledges that evaluation takes place in simulated target DGPs rather than live production A/B systems, that theoretical one-step error bounds do not imply multi-step neural convergence, and that intervention curves for real-calibrated panels are synthetic specifications.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:15:43.978607+00:00.</p>
+        <p>Coverage: 114099 of 114099 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fea-
+sible without post-hoc projection. Figure 1 shows one outer round
+𝑞. SAC-SA fits the simulator to the cumulative logD𝑞−1 and trains
+a policy 𝜋𝑞 in that simulator. Starting from 𝜋𝑞, SAC-SA collects
+trajectories in the controlled target environment for actor–critic
+updates and adds them to the log to formD𝑞. The critic updates use
+observed rewards, and SAC-SA refits the simulator to the expanded
+log in the next round. Our main contributions are summarized as
+follows:
+• We formulate multi-city dynamic subsidy allocation in
+ride-hailing platforms as a budget-constrained sequential
+decision-making problem. Unlike static allocation ap-
+proaches, our formulation captures the coupling between
+current subsidy decisions, future marketplace dynamics,
+and remaining budget across cities and time periods.
+• We develop SAC-SA, an uncertainty-aware simulator-based
+policy learning framework for </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reliable subsidy optimization
+under limited online feedback. The proposed reserve-gated
+Beta–Dirichlet actor factorizes subsidy decisions into two
+components: how much budget to spend at the current
+2</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At step𝑡, the remaining budget𝐻𝑡 couples all city allocations and
+determines the feasible set
+A(𝑆𝑡)={𝑎∈R 𝑀+ :1⊤𝑎≤𝐻 𝑡},
+and the remaining budget evolves as 𝐻𝑡+1 =𝐻 𝑡− 1⊤𝐴𝑡. There-
+fore, a feasible policy must satisfy supp𝜋(·|𝑆 𝑡)⊆A(𝑆 𝑡), for every
+decision step. This state-dependent feasible action space distin-
+guishes our problem from standard continuous-action control and
+motivates the reserve-gated Beta–Dirichlet actor in Section 4.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main challenge is that the feasible action space depends on
+the remaining budget. We therefore parameterize each action by a
+spending fraction and city shares, avoiding post-hoc corrections
+of infeasible actions. For 𝐻𝑡 &gt; 0, the ideal actor draws an inte-
+rior action almost surely and its support is the closed feasible set.
+This statement describes the distribution before numerical clipping.
+Write any feasible action inA(𝑆𝑡)={𝑎∈R 𝑀+ :1⊤𝑎≤𝐻 𝑡} as𝐴𝑡 =
+𝐻𝑡𝐺𝑡𝑃𝑡 . Here𝐺𝑡∈[ 0, 1] is the fraction spent and 𝑃𝑡∈Δ 𝑀 gives
+the city shares. A point on the simplex Δ𝑀 ={𝑝∈R 𝑀+ :1⊤𝑝= 1}
+has𝑀components, and the simplex has dimension𝑀−1.
+Proposition 1 (Feasible action factorization).For any 𝐻𝑡 &gt;
+0and any feasible action𝑎∈A(𝑆 𝑡), there exist𝑔∈[ 0, 1] and𝑝∈Δ 𝑀
+such that 𝑎=𝐻 𝑡𝑔𝑝. Therefore, the mapping(𝑔,𝑝)↦→𝐻 𝑡𝑔𝑝 covers
+the entire feasible subsidy allocation space. Conversely, every vector of
+the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>form𝐻𝑡𝑔𝑝 is feasible. If𝐻1 =𝐵 and the remaining budget follows
+the stated update, every generated trajectory satisfies ˝𝑇𝑡=1 1⊤𝐴𝑡≤𝐵 .
+A Beta gate sets how much to spend, and a Dirichlet draw divides
+that amount among cities.
+Beta gate for spending decisions.Given the state, the actor
+draws a spending fraction
+𝐺𝑡|𝑆 𝑡∼Beta(𝜅 1𝑡,𝜅 2𝑡),
+where the actor network maps the current state𝑆𝑡 to positive pa-
+rameters
+(𝜅1𝑡,𝜅 2𝑡)=(𝜅 1(𝑆𝑡 ;𝜑),𝜅 2(𝑆𝑡 ;𝜑)).
+The Beta distribution keeps𝐺𝑡∈[ 0, 1], and its shape can represent
+different spending preferences. Its conditional mean
+E[𝐺𝑡|𝑆 𝑡]= 𝜅1𝑡𝜅1𝑡+𝜅 2𝑡
+is the expected fraction spent. Increasing𝜅1𝑡 relative to𝜅2𝑡 favors
+current spending, while increasing the second relative to the first
+favors saving. At a fixed mean, a larger concentration 𝜅1𝑡+𝜅 2𝑡
+reduces spending variability.
+Dirichlet distribution for city-level allocation.The actor
+divides spending among </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cities by drawing shares from a Dirichlet
+distribution,
+𝑃𝑡|𝑆 𝑡∼Dirichlet(𝜼 𝑡),
+where the actor network outputs the positive concentration param-
+eters
+𝜼𝑡 =𝜼(𝑆 𝑡 ;𝜑)=(𝜂 1𝑡,...,𝜂 𝑀𝑡),
+and𝑃𝑡∈Δ 𝑀 =
 
-        <ul></ul>
+𝑝∈R 𝑀+ :1⊤𝑝=1 	 denotes the allocation propor-
+tions across the𝑀 cities. The final subsidy allocation is therefore
+constructed as𝐴𝑡 =𝐻𝑡𝐺𝑡𝑃𝑡. Conditional on𝑆𝑡 , the actor samples
+𝐺𝑡 and𝑃𝑡 independently. The Dirichlet distribution places proba-
+bility directly on the simplex. Dirichlet policies have been used for
+power and portfolio allocation [23, 30]. This distribution matches
+the nonnegative city-share vector 𝑃𝑡 , whose entries sum to one.
+The expected allocation proportion of city𝑚is
+E[𝑃𝑚𝑡|𝑆 𝑡]= 𝜂𝑚𝑡˝𝑀
+𝑗=1𝜂𝑗𝑡
+,
+so the expected share is city 𝑚&#x27;s concentration divided by the
+total across cities. Meanwhile, the total concentration parameter˝𝑀
+𝑚=1𝜂𝑚𝑡 controls variability at fixed mean city shares. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dynamic Subsidy Allocation with Budget-Feasible Stochastic Policies and Reliable Reinforcement Learning
+where e𝑃0𝑡 represents the reserved budget fraction and the remain-
+ing components represent city-level spending fractions. In both
+constructions, the spending fraction and the relative city shares are
+independent given the state. The joint Dirichlet links their shape pa-
+rameters. The following proposition characterizes the relationship
+between the two parameterizations.
+Proposition 2 (Dirichlet nesting).For 𝑀≥ 2and any fixed
+state𝑆𝑡 =𝑠 with 𝐻𝑡 &gt; 0, consider the ideal distributions before
+numerical clipping, with shape parameters free to take any positive
+finite value. The action laws induced by a joint (𝑀+ 1)-component
+Dirichlet over the cities and reserve form a strict subset of the Beta–
+Dirichlet action laws. Specifically, a joint Dirichlet distribution corre-
+sponds to the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because online experiments are costly and operationally con-
+strained, we fit a simulator to historical logs and train the policy
+on synthetic trajectories. Let Ξ𝑡 denote the stochastic response-
+transition variables required for simulator rollouts. Specifically, Ξ𝑡
+includes the current marketplace response 𝑍𝑡 and the next-state
+components that cannot be updated deterministically. Known
+quantities, such as the remaining budget and time index, are
+updated according to their deterministic transition rules. At round
+𝑞, we fit a predictorb𝜇𝑞 on the cumulative logD𝑞−1 . In the Synthetic
+and A/A settings, weighted squared error targets the conditional
+mean,
+b𝜇𝑞(𝑆𝑡,𝐴𝑡)≈E[Ξ 𝑡|𝑆𝑡,𝐴𝑡].
+Grid fits the predictor with a Smooth-L1 loss. The learned simula-
+tor cM𝑞 combines the fitted predictor with the deterministic state
+updates, a residual-path sampler, and the response ensemble used
+to estimate </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To discourage the policy from exploiting unreliable predictions
+for rarely observed subsidies, we use the bootstrap ensemble from
+Section 4.3 to penalize the simulated training reward,
+𝑅pess𝑡 =1⊤e𝑍𝑡−1⊤𝐴𝑡−𝜆 pess𝑢(𝑆𝑡,𝐴𝑡).(1)
+The first two terms give the simulated net reward. The last term
+penalizes actions for which the response models disagree. Let𝑅train𝑡
+denote the reward stored in the replay buffer. In Synthetic and
+A/A it is 𝑅pess𝑡 for a simulated transition and 𝑅𝑡 for an observed
+transition. Grid centers and rescales both rewards, then subtracts a
+support penalty only for simulated transitions (Appendix B.2).
+SAC-SA policy optimization.We optimize the Beta–Dirichlet
+actor and twin critics following the Soft Actor-Critic framework
+[12, 13]. Let𝑄𝜓1 and𝑄𝜓2 be the critics and𝑄 ¯𝜓1 and𝑄 ¯𝜓2 their target
+networks. The temporal-difference target is
+𝑦𝑡 =𝑅 train𝑡 +(1−𝛿 term𝑡 )
+
+min
+𝑗=1,2
+𝑄 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>full log density
+of an interior action before clipping.
+Algorithm 2Dyna-style simulator-policy learning
+Require: Initial logD0, target environment, maximum round𝑄out,
+Beta-Dirichlet actor, and twin critics.
+1:for𝑞=1,...,𝑄 out do
+2: Fit b𝜇𝑞 onD𝑞−1 . Reconstruct the initial-state and residual-
+path samplers, refit the response bootstrap ensemble, and
+combine these components to obtain cM𝑞.
+3: Continue SAC-SA training in cM𝑞 with Algorithm 1 using
+pessimistic synthetic rewards.
+4: Start collection from the simulated-training policy𝜋𝑞. Col-
+lectDnew𝑞 with the current behavior policy and use a separate
+observed buffer for actor–critic updates.
+5: Evaluate the retained policy, denoted by 𝜋 eval𝑞 , using the
+action rule in Section 5.1.
+6:SetD 𝑞 =D𝑞−1∪D new𝑞 .
+7:end for
+Dyna-style simulator-policy refinement.Simulator accuracy
+depends on which actions the log covers. To reduce model bias, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Protocol.We evaluate policies on the Synthetic, A/A, and Grid
+benchmarks. For each policy in the main comparisons, we esti-
+mate𝐽(𝜋) by averaging the episode net return ˝𝑇𝑡=1𝑅𝑡 over 2,000
+target episodes (Section 3). At evaluation, SAC-SA multiplies the
+remaining budget by the mean Beta spending fraction and the mean
+Dirichlet city shares. For repeated training runs, we report the mean
+and sample standard deviation (SD) of the per-run estimates. We
+organize the experiments around four questions:
+• Does SAC-SA earn higher episode net returns than the
+one-step decision-focused comparator and the operational
+heuristics? (Section 5.2)
+• How much do pessimistic optimization and online refine-
+ment contribute to policy improvement? (Section 5.3)
+• How does the reserve-gated Beta–Dirichlet actor compare
+with other stochastic actors and policies that enforce feasi-
+bility by projection? </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Synthetic
+𝑇=6
+Synthetic
+𝑇=12
+A/A
+𝑇=6
+A/A
+𝑇=12
+Grid
+𝑇=20
+SAC-SA70.12±0.37 160.76±0.96 158.18±0.61 164.52±0.72893.10±0.90
+TD3-Feasible66.93±0.79 155.34±7.10 156.15±1.07 161.64±2.33897.85±3.34
+TD3-Projection66.80±0.14 144.33±9.87 152.38±9.16 132.95±14.86 883.62±11.08
+DFL-PTO69.29±0.33 156.24±0.32 151.38±0.31 154.95±0.28 886.88±0.98
+Best operational67.57 157.74 155.05 157.11 891.06
+CQL-FT67.33±0.27 144.13±0.44 136.94±0.75 149.00±4.78 874.26±0.64
+MOPO-FT69.07±1.35 159.74±0.68 157.16±1.11 163.47±1.51 890.92±10.26
+SAC-Lag+Filter68.05±0.46 160.47±0.27 158.11±0.46 163.84±0.43 884.11±1.56
+TD3-Πnet66.62±0.36 144.23±9.69 143.70±10.38 136.65±16.30 885.67±12.04
+Bold indicates the highest reported mean in each column. The operational row takes the best mean among the four reference rules.
+1 2 3
+Training round
+140
+145
+150
+155Mean episode net return
+(a) T = 6
+1 2 3
+Training round
+140
+150
+160
+(b) T = </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduce SAC-SA for dynamic subsidy allocation under a
+shared budget. Its Beta–Dirichlet actor separates total spending
+from city shares, ensuring feasibility without projection. We prove
+pathwise budget feasibility and compare the actor&#x27;s distribution
+with those of joint Dirichlet and projected Gaussian policies. SAC-
+SA achieves the highest mean episode net return in most tested
+settings. The A/A data capture only background market dynam-
+ics. In both the A/A and Grid benchmarks, the intervention model
+specifies the subsidy effects. Our results apply to those models and
+the tested feedback budgets. Validation in live markets requires
+intervention data.</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+reference whenever the test fails and use the accepted decision as
+the next reference. If, conditional on the past, each round&#x27;s envelope
+failure probability is at most 𝛿𝑞 and ˝𝑞𝛿𝑞≤𝛿 , total probability
+and a union bound give simultaneous coverage with probability at
+least1−𝛿 . The displayed inequalities then apply at every accepted
+update.□
+Interpretation for the training procedure.Lemma 1 requires held-
+out outcomes at specified actions, a known reward range and a
+known Lipschitz constant. The synthetic model&#x27;s unbounded noise
+violates the range assumption. The distance term𝐿𝑟∥𝑎−𝑎 (𝑗)∥2 can
+make the bound loose far from the calibration actions. For Proposi-
+tion 4, the penalty must bound reward error at every feasible action.
+Scaling the bootstrap disagreement or adding the Grid support
+penalty does not establish this bound.
+The tolerance 𝜀𝑞 must cover any gap to the maximum of </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>𝐿𝑞
+due to a different training objective, entropy regularization, the
+actor class or incomplete optimization. The neural training runs
+do not establish the convergence conditions of Corollary 1. Grid
+checkpoint selection uses simulated returns. Corollary 2 requires
+bounds on the expected net rewards in the target environment.
+24</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +323,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +339,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:24</li><li>Last seen by Paper Scout: 2026-12-07 08:11:38</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:24</li><li>Last seen by Paper Scout: 2026-12-07 14:48:48</li></ul>
             <ul><li>arXiv: 2612.03654</li><li>arXiv IDs: 2612.03654</li></ul>
           </section>
           <section class="detail-panel">

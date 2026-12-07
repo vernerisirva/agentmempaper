@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Rethinking Text-First Pretraining for Audio Language Models</h1>
           <p class="hero-copy">Joosung Lee, Shukjae Choi, Cheonbok Park, Shinyoung Joo, Hwiyeol Jo, Soyoon Kim, Joonsuk Park, Jeonghoon Kim</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,248 @@
             <p>How should a fixed pretraining budget be allocated when extending a language model from text to audio? Large Audio Language Models (LALMs) are often built by starting from a pretrained text-only language model and then adding audio tokens through continued pretraining. This text-first strategy reuses an already capa...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript addresses an important foundational question in multimodal curriculum design through exceptionally clean, budget-matched experimental controls and fair ablations without reliance on circular or synthetic evaluators.</p>
+      <p>The authors clearly acknowledge that their comparison applies primarily when the text backbone must be trained as part of the overall compute budget, noting that off-the-shelf strong foundation checkpoints make CPT a practical alternative.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:19:08.457736+00:00.</p>
+        <p>Coverage: 79029 of 79029 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>How should a fixed pretraining budget be allocated when extending a language
+model from text to audio?Large Audio Language Models (LALMs) are often built
+by starting from a pretrained text-only language model and then adding audio to-
+kens through continued pretraining. This text-first strategy reuses an already ca-
+pable linguistic backbone, but it also commits part of the total training budget to a
+text-only objective before the model begins joint text–audio learning. Determining
+whether this sequential allocation is more effective than learning both modalities
+from the beginning requires a controlled comparison. We therefore compare text-
+first continued pretraining (CPT) with joint text–audio pretraining from scratch
+(SPT) under matched end-to-end training budgets. We conduct a controlled sweep
+over training budgets, text–audio mixture ratios, and model scales while hold-
+ing the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decoder-only architecture and data sources fixed across CPT and SPT.
+Across the evaluated settings, SPT generally achieves a better balance between
+text and audio performance than CPT. Because cumulative text–audio allocations
+are matched, the observed gap cannot be explained by the budget consumed by
+text replay alone. Instead, the results highlight the importance of when the text-
+only and audio-side objectives are introduced during training. SPT&#x27;s advantage,
+however, does not appear to arise from simple positive cross-modal transfer, as
+the two objectives can still interfere. Together, these findings are consistent with
+the view that allowing both objectives to shape the model throughout training sup-
+ports a better balance between text and audio capabilities. This trend extends to
+a Mixture-of-Experts architecture and a speech-generation objective, and persists
+after supervised </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>text-
+backbone pretraining. For each CPT configuration, we construct an SPT counterpart with the same
+cumulative text and audio token allocation so that the comparison differs in training order. We vary
+the end-to-end training budget, cumulative text–audio allocation, text backbone, and model scale,
+and further examine sensitivity to the optimization strategy at the CPT transition and the duration of
+text-only pretraining. We additionally test whether the training-order effect extends to a Mixture-of-
+Experts architecture, a speech-generation objective, and downstream supervised fine-tuning.
+Across the budget and scale sweeps, SPT generally achieves a better text–audio trade-off than CPT
+and exhibits more consistent audio performance across random seeds than Default CPT. Transition-
+specific optimization and earlier audio introduction can narrow the gap between CPT and SPT, as can
+the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We model text-only sequences and ASR sequences, consisting of audio tokens followed by transcript
+tokens, with a single decoder-only Transformer. LetL t andL a denote their autoregressive next-
+token losses, respectively; training minimizesL λ =λL t + (1−λ)L a, whereλcontrols the data
+mixture.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the model by separately measuring text reasoning ability and speech understanding
+ability.
+Text benchmarks.Text performance is evaluated with lm-evaluation-harness (Gao et al., 2024).
+We choose the benchmarks by referring to the evaluation protocols of public pretrained LLMs from
+the Qwen (Qwen et al., 2025), Gemma (Gemma Team et al., 2025), and Llama (Touvron et al., 2023)
+families. The benchmark suite focuses on commonsense and reasoning tasks. Table 2 summarizes
+the benchmarks, few-shot settings, and metrics. We report the final text performance as the average
+score over the five benchmarks.
+Speech benchmarks.Audio performance is evaluated with AudioBench ASR tasks (Wang et al.,
+2025). Given a discrete audio token sequence, the model generates the corresponding transcript, and
+performance is measured by word error rate (WER) against the reference transcript. We use </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three
+English ASR test sets: LibriSpeech test-clean, Common V oice 15 English test, and GigaSpeech test.
+All speech benchmarks are evaluated in the zero-shot setting. We report the final audio performance
+as the average WER over the three ASR benchmarks. In the experimental results, we use100−WER
+as the audio performance score so that higher values indicate better performance.
+Unless otherwise noted, all experimental results are averaged over three random seeds. The MoE
+and speech-generation extensions are evaluated using a single random seed due to computational
+cost.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 1a compares how CPT and SPT affect the final text–audio trade-off. In this experiment, we
+limit the end-to-end training budget to 200B tokens. Text-first CPT first trains a text-only backbone
+for 100B tokens and then uses the remaining 100B tokens for CPT on a text–audio mixture. For
+our 1.5B-parameter model, this backbone pretraining corresponds to approximately 67×text tokens
+per parameter. In contrast, SPT trains on text and audio together from the beginning for the full
+200B-token budget. Here,T s andA s denote the numbers of text-only and paired ASR-sequence
+tokens used during from-scratch pretraining. In text-first CPT, onlyT s is used to train the text-only
+backbone, whereas SPT uses bothT s andA s.T c andA c denote the corresponding token counts used
+during the subsequent CPT stage. Text-first CPT starts from aTs(100B)backbone, and we vary the
+Tc:Ac ratio within the </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>100B-token CPT stage from 3:7 to 7:3. For each CPT configuration, we
+construct an SPT counterpart with the same cumulative text and audio token counts. For example,
+Ts(100B) + Tc(30B)Ac(70B)is compared withT s(130B)As(70B). Consequently, the cumulative
+text–audio allocations range from13 : 7to17 : 3for both training strategies.
+The results show that starting from a strong text model does not guarantee a strong final text–audio
+trade-off. Text-first CPT struggles to form a consistent text–audio trade-off across different alloca-
+tions after audio is introduced. Although it can preserve some of the initial text capability, it has
+difficulty integrating audio while maintaining balanced performance across the two modalities.
+4
+(a) 67×text tokens per parameter
+ (b) 20×text tokens per parameter
+(Chinchilla)
+(c) 0.5B model
+Figure 1: Text–audio trade-offs between text-first CPT and SPT under </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strong text backbone.
+Beyond the mean text–audio trade-off, we observe a substantial difference in performance variability
+across random seeds. Table 3 reports the mean and standard deviation of text and audio performance
+under the same 200B-token end-to-end training budget. While both Default CPT and SPT exhibit
+relatively small variability in text performance, Default CPT shows larger variability in audio per-
+formance, with standard deviations ranging from 1.96 to 12.76, compared with 0.70 to 2.51 for SPT.
+These results suggest that joint pretraining from scratch provides not only a better overall text–audio
+trade-off but also more consistent audio performance across random seeds. We further examine
+whether transition-specific optimization can mitigate this variability in Section 4.3.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In our default training setup (Appendix B), CPT treats text–audio adaptation as a new training stage
+following text-only pretraining. Because this stage introduces the audio-side objective together with
+2https://huggingface.co/Qwen/Qwen2.5-0.5B
+5
+(a) 67×tokens per parameter.
+ (b) 20×tokens per parameter
+(Chinchilla).
+0 25% 50% 75% 100%
+Training Progress (fraction of token budget)
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0Learning Rate (×10 4)
+phase 1  phase 2
+Default CPT
+LR-matched CPT
+Low-LR CPT
+SPT
+T ext-only backbone
+(c) Learning-rate schedules.
+Figure 2: Sensitivity to the learning-rate schedule at the CPT transition under (a) a 200B-token end-
+to-end budget and (b) a 60B-token end-to-end budget. Transition tuning generally improves the CPT
+trade-off, although its effectiveness varies across text–audio allocations. SPT generally achieves a
+favorable text–audio balance without transition-specific </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overall
+Backbone
+Ts(30B)
+Ts(100B)
+Qwen2.5
+Tc/Ac
+30:70
+40:60
+50:50
+60:40
+70:30
+Figure 5: CPT text–audio
+trade-offs acrossT s(30B),
+Ts(100B), and Qwen2.5 back-
+bones.
+Table 3: Text and audio performance across three random seeds under the 200B-token end-to-end
+training budget. Results are reported as mean±standard deviation for different cumulative text–
+audio allocations and CPT transition strategies.
+Default CPT LR-Matched CPT Low-LR CPT SPT
+Text:Audio Text Audio Text Audio Text Audio Text Audio
+130:70 45.33±0.25 83.77±1.96 45.93±0.15 84.47±2.84 45.77±0.81 78.90±0.9048.30±0.60 85.90±1.15
+140:60 46.60±0.62 74.90±8.09 46.97±0.55 82.53±3.46 47.27±0.15 81.80±1.6148.37±0.32 85.40±0.70
+150:50 47.30±0.46 75.37±8.89 47.67±0.4585.13±0.7047.80±0.36 72.53±16.2348.73±0.4283.93±2.20
+160:40 48.33±0.35 57.57±12.76 48.53±0.29 71.60±9.14 48.27±0.32 77.20±3.2249.80±0.26 81.57±2.51
+170:30 48.70±0.36 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>70.10±6.32 48.90±0.44 48.70±23.80 49.27±0.42 78.30±2.2749.60±0.30 82.97±0.93
+As shown in Figure 3, introducing joint text–audio training earlier improves both mean text and au-
+dio performance at every evaluated allocation, substantially narrowing the gap with SPT. SPT, which
+jointly optimizes both objectives from the beginning, achieves higher mean text performance at all
+five allocations and higher mean audio performance at three. At 39:21 and 48:12, the 15B-prefix
+CPT achieves slightly higher mean audio performance but lower mean text performance. These re-
+sults suggest that allowing both objectives to shape the model earlier during pretraining supports a
+better text–audio trade-off, even when the cumulative modality allocations remain unchanged.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Text-first CPT assumes that additional text-only pretraining provides a better initialization for
+LALM training. To test this assumption, we compare ourTs(30B)andT s(100B)backbones, which
+share the same architecture, text distribution, and training recipe, together with the released Qwen2.5
+checkpoint as a practical initialization. For each backbone, we fix the CPT-stage budget to 100B to-
+7
++As(10B) +As(30B) +As(100B)
+42.0
+42.5
+43.0
+43.5
+44.0
+44.5
+45.0
+45.5
+T ext Performance
+(Average Score)
+-0.7
+-1.0
+-2.6Ts(30B) only
+(a) AddingA s toT s
++Ts(10B) +Ts(30B) +Ts(100B)
+85.0
+85.5
+86.0
+86.5
+87.0
+87.5
+88.0
+Audio Performance
+(100 - Average WER)
+-2.2
+-2.0 -2.0
+As(30B) only (b) AddingT s toA s
+Figure 6: Cross-modal interference under SPT. We fix one modality at 30B tokens and add the
+other at different scales. Dashed lines denote the corresponding single-modality baselines, and the
+numbers </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a complete explanation; detailed measurements are provided in Appendix D.
+Qwen2.5 forms a smoother and stronger frontier while exhibiting a non-negligible replay-text gradi-
+ent and lower text-side curvature along the audio-gradient direction. These results suggest that CPT
+effectiveness depends on the relationship between the initialization and the CPT objectives, rather
+than on text pretraining quantity or initial text performance alone. Because Qwen2.5 also differs
+in pretraining scale, data distribution, and optimization recipe, however, the comparison does not
+isolate the cause of its stronger frontier. Our claims thus concern cases where the backbone must
+be trained, while CPT remains a practical option when a strong released checkpoint matches the
+desired architecture, scale, and tokenizer, although its effectiveness is difficult to predict from the
+checkpoint alone.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>active parameters per token. The full configuration is provided in Table 8.
+Figure 7a shows that SPT still achieves a better balance between text and audio performance than
+CPT, although the gap is smaller than in the dense model. One possible explanation is that sparse
+expert routing allows different subsets of parameters to specialize, thereby reducing interference
+between modalities. Prior work has shown that MoE sparsification can mitigate interference between
+modalities in multimodal models (Akbari et al., 2023), while modality-specific experts can emerge
+even without explicitly enforcing modality-dependent routing (Mustafa et al., 2022). Although we
+do not directly analyze expert specialization in our model, the reduced CPT–SPT gap is consistent
+with the possibility that sparse routing partially isolates text and audio updates. SPT nevertheless
+retains an overall advantage, </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finally, we test whether the difference between SPT and CPT remains after downstream supervised
+fine-tuning. We compareT s(100B) + Tc(70B)Ac(30B)andT s(170B)As(30B), which have the
+same 200B-token end-to-end training budget and final 17:3 text–audio allocation. For CPT, we eval-
+uate both Default CPT (D-CPT) and LR-Matched CPT (LM-CPT). We fine-tune all parameters of
+all three models on LibriSQA (Zhao et al., 2025) using the same training settings. For each back-
+9
+Table 4: Speech question answering performance after LibriSQA fine-tuning (P1: ROUGE-L; P2:
+EM). All models use the same 200B-token end-to-end training budget and final cumulative 17:3
+text–audio allocation. D-CPT and LM-CPT denote Default CPT and LR-Matched CPT, respectively.
+Task Dataset D-CPT-FT LM-CPT-FT SPT-FT
+P1
+LibriSQA P1 56.6 56.757.2
+PublicSG (Wang et al., 2025) 36.237.537.3
+SLUE-SQA5 (Shon et al., 2023) 14.7 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>15.816.1
+SpokenSQuAD (Lee et al., 2018) 11.211.4 11.4
+P2
+LibriSQA P2 57.6 59.967.5
+CN College (Hu et al., 2024) 35.5 35.435.7
+DREAM-TTS (Sun et al., 2019) 36.1 35.440.3
+bone, we fine-tune separate models for Part I (P1), an open-ended generation task, and Part II (P2),
+a multiple-choice task. Further details are provided in Appendix F.
+As shown in Table 4, SPT generally achieves better speech question answering performance than
+both CPT variants after identical supervised fine-tuning. SPT performs best on five of the seven
+evaluation sets and ties for best on one, with generally small differences on P1 and larger gains on
+LibriSQA P2 and DREAM-TTS. These results suggest that the advantage observed in the pretraining
+evaluation can carry over to downstream speech question answering, even when CPT uses a matched
+learning-rate schedule.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>architecture.
+Nevertheless, SPT achieves a favorable text–audio balance without stage-specific tuning. The same
+overall trend extends to speech generation and remains after identical supervised fine-tuning on
+speech question answering. When the text backbone must be trained as part of the end-to-end train-
+ing budget, our results favor SPT. When a suitable pretrained text checkpoint is already available,
+however, CPT remains a practical alternative.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>81.97±0.42
+51:9 45.57±0.06 43.53±19.40 46.17±0.25 79.67±1.70 45.23±0.45 67.50±4.8846.57±0.35 80.80±0.61</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>G DETAILEDRESULTS FOR THE30B-TOKENTEXTBACKBONE
+Table 9 provides the corresponding multi-seed results for the Chinchilla-style 60B-token setting.
+Consistent with the 200B-token results, SPT exhibits lower audio performance variability than De-
+fault CPT across all evaluated allocations. LR-Matched CPT also reduces audio performance vari-
+ability relative to Default CPT across all evaluated allocations in the 60B-token setting. Low-LR
+CPT reduces audio variability at four of the five allocations, but its effect is less consistent than that
+of LR-Matched CPT. Nevertheless, SPT achieves higher mean text and audio performance than all
+three CPT variants at every evaluated allocation.
+22</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +332,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +348,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-04</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:11:05</li><li>Last seen by Paper Scout: 2026-12-07 08:11:05</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-04</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:11:05</li><li>Last seen by Paper Scout: 2026-12-07 14:48:10</li></ul>
             <ul><li>arXiv: 2612.06721</li><li>arXiv IDs: 2612.06721</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Hierarchical Long-Term Semantic Memory for LinkedIn&#x27;s Hiring Agent</h1>
           <p class="hero-copy">Zhentao Xu, Shangjin Zhang, Emir Poyraz, Yvonne Li, Ye Jin, Xie Lu, Xiaoyang Gu, Karthik Ramgopal, Praveen Kumar Bodigutla, Xiaofeng Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,273 @@
             <p>Large Language Model (LLM) agents are increasingly used in real-world products, where personalized and context-aware user interactions are essential. A central enabler of such capabilities is the agent&#x27;s long-term semantic memory system, which extracts implicit and explicit signals from noisy longitudinal behavioral...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The paper demonstrates exceptional engineering and scientific rigor, addressing real-world deployment challenges of LLM agent memory with clear architectural choices, comprehensive comparative evaluations against diverse state-of-the-art baselines, human validation of evaluation metrics, and verified production utility.</p>
+      <p>The work acknowledges scope boundaries including focus on text data within hierarchical business schemas, the need for domain schemas to guide the tree topology, and plans to explore richer cross-entity reasoning and multimodal signals in future work.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-12T09:34:31+00:00.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:19:58.496878+00:00.</p>
+        <p>Coverage: 61180 of 61180 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large Language Model (LLM) agents are increasingly used in real-
+world products, where personalized and context-aware user inter-
+actions are essential. A central enabler of such capabilities is the
+agent&#x27;s long-term semantic memory system, which extracts implicit
+and explicit signals from noisy longitudinal behavioral data, stores
+them in a structured form, and supports low-latency retrieval. Build-
+ing industrial-grade long-term memory for LLM agents raises five
+challenges: scalability, low-latency retrieval, privacy constraints,
+adaptability, and observability. We introduce theHierarchical Long-
+Term Semantic Memory(HLTM) framework, which organizes tex-
+tual data into a schema-aligned memory tree that captures semantic
+knowledge at multiple levels of granularity, enabling scalable inges-
+tion, privacy-aware storage, low-latency retrieval, and transparent
+provenance;HLTMfurther </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loss-
+less incremental updates. The system has been deployed in
+LinkedIn&#x27;s Hiring Assistant and serves production hiring
+workflows.
+• Hierarchical, tree-based memory representation:We
+propose a tree-structured memory topology with multi-view
+memory representation, enabling massively parallel index-
+ing, privacy-preserving retrieval scoping, and low-latency
+serving.
+• Adaptive ingestion via workload feedback:We design
+a lightweight adaptation loop that mines historical query
+patterns to continuously refine memory content and improve
+retrieval quality and efficiency.
+The remainder of the paper is organized as follows. Section 2
+reviews related research and industrial practices in agent memory.
+Section 3 presents the design and methodology ofHLTM. Sec-
+tion 4 provides a comparative evaluation against existing memory
+techniques. Section 5 describesHLTM&#x27;s production use case in
+LinkedIn&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Most hierarchical memory systems adoptsemantic hierarchies, clus-
+tering embeddings of text segments into progressively coarser
+nodes [19, 21]. While effective for organizing free-form text, this ap-
+proach is ill-suited to multi-tenant enterprise privacy requirements:
+clustering can mix content across business scopes, creating pri-
+vacy and compliance risks under strict isolation and access-control
+policies [9, 29]. Semantic hierarchies are also brittle under incre-
+mental updates: new data often triggers re-clustering and topology
+changes, while keeping the topology fixed can lead to quality drift
+and periodic full re-indexing.
+Hierarchical schemasare ubiquitous in enterprise data (owner-
+ship chains), documents (structural nesting), and conversations
+(sessions and messages).HLTMexploits this by constructing a
+schema-aligned hierarchywhose topology is dictated by the enter-
+prise data </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model and ownership boundaries. In the hiring domain,
+for example, leaf nodes represent fine-grained work units (e.g., hir-
+ing projects), intermediate nodes represent recruiter seats, and root
+nodes represent organizational accounts. We formalize this as a
+tree indexT=(V,E) , whereV contains business entities and
+edgesE follow schema-defined parent–child relations. Each node
+𝑣∈V owns the memory for its entity, and retrieval is restricted to
+subtrees consistent with the query scope and access-control policy.
+This schema-aligned design provides three deployment-critical
+benefits: (i)privacy-aware scopingvia subtree-restricted retrieval,
+enabling per-entity isolation and controlled sharing; (ii)localized
+incremental updatesthat touch only affected leaves and their
+ancestor nodes, reducing update cost from𝑂(|V|) to the tree height;
+and (iii)topology stabilityover time, avoiding drift and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rather than storing raw data at each node, we transform node
+content𝐷𝑣 for node𝑣∈V into a compact, multi-view memory
+representation𝑀𝑣:
+𝑀𝑣 = 𝐹𝑣,𝑄𝑣,𝑆𝑣
+where𝐹𝑣,𝑄𝑣, and𝑆𝑣 denote the facet, QA, and summary views at
+node𝑣∈V , respectively. The full prompt templates for the three
+agents are provided in Appendix A.
+• Facet (Key–Value) Representation.Key–value pairs pro-
+vide a structured and interpretable view of salient facts, mak-
+ing them easy to index, filter, and retrieve. We prompt an
+LLM to extract a set of facet pairs𝐹𝑣 ={(key,value)} from
+𝐷𝑣 and store them in a document database. To support se-
+mantic retrieval, we linearize each pair (e.g.,location: SF
+Bay Area) and compute an embedding for indexing.
+• Answerable-QA Representation.Question–answer pairs
+align with how users naturally phrase queries, so embedded
+questions often lie closer to user queries in embedding space,
+improving </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>issued under an explicit identity scope that maps to a node𝑣 in our
+schema-aligned hierarchy (Section 3.2). We enforce this scope via
+hard filtering: retrieval candidates are restricted to the subtreeT𝑣
+rooted at node𝑣, guaranteeing strict tenant isolation. For example,
+a recruiter-scoped query may access only the recruiter node and
+its descendants; nodes owned by other recruiters are excluded.
+Formally,
+T𝑣 =T
 
-        <ul><li>The contribution is stated explicitly. — page 1</li><li>The available text identifies data or a benchmark used by the work. — page 6</li><li>A baseline or comparison system is described. — page 6</li><li>Quantitative evaluation signals were detected. — page 1</li><li>Dataset documentation, quality control, licensing, or ethics is discussed. — page 1</li></ul>
+{𝑣}∪Desc(𝑣)
+
+3.5.2 Multi-signal Retrieval.Within the privacy-scoped subtree T𝑣,
+we build on RAPTOR&#x27;s collapsed-tree retrieval method [19] and ex-
+tend it with multi-retriever scoring. Rather than relying on a single
+similarity signal, we rank candidates using three complementary
+retrievers tied to the node representations in Section 3.3: the facet-
+based retriever capturing structured constraints, the answerable-QA
+retriever capturing query-like intents, and the summary-based </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To remain adaptive under continuously shifting production query
+patterns and an evolving document corpus, we introduce a periodic
+adaptation step that distills historical query workloads into signals
+for memory construction, rather than relying solely on an LLM&#x27;s
+world knowledge to determine what is important to memorize. Over
+a sliding window of past queries, the module extracts (i) frequently
+recurring query patterns and (ii) salient facet names. The query
+patterns act as priors for the Answerable-QA Generation Agent,
+guiding it to synthesize answerable questions from node raw data
+𝐷𝑣, while facet names provide optional hints for the Facet Extraction
+Agent and Summary Agents to emphasize coverage of high-impact
+attributes during memory construction and tree aggregation. To
+reduce overfitting, we apply minimum-support thresholds (i.e., only
+patterns/facets supported by multiple queries </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Data freshness is critical for user-facing agents; for example, re-
+cruiter memories in LinkedIn&#x27;s Hiring Assistant should reflect new
+interactions within minutes. Full indexing that re-runs all LLM-
+based summarization and embedding steps is too expensive; incre-
+mental updates such as GraphRAG [6] are typicallylossyand still
+require periodic full re-indexing.
+HLTMnatively supports lossless incremental nearline indexing,
+keeping large-scale memories fresh without full re-indexing. As
+shown in Figure 4, we maintain a set𝑉 ★ of leaf nodes newly created
+or modified since the last cycle; for each𝑣∈𝑉 ★, we recompute its
+memory representation𝑀𝑣 as discussed in Section 3.3, and then
+update only its ancestor path {𝑢∈𝑉|𝑣⪯𝑢} up to the root.
+Because each parent is always recomputed from its latest children,
+the resulting tree is identical to a full rebuild over the latest data
+snapshot. This </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LinkedIn&#x27;s Hiring Assistant Dataset.We constructed a human-
+labeled benchmark dataset derived from LinkedIn&#x27;s Hiring Assis-
+tant usage logs. The dataset spans diverse hiring domains, with
+gold reference answers curated by domain experts. Each data point
+contains (i)raw hiring documents, including a recruiter&#x27;s histori-
+cal hiring projects, within-project interactions on candidates, and
+anonymized candidate and project data; (ii)memory queriesis-
+sued by the Hiring Assistant, spanning bothsummary-stylequeries
+that aggregate signals across projects to infer preferences (e.g., typ-
+ical titles, locations, and qualifications) andretrieval-stylequeries
+that request targeted projects or evidence snippets for downstream
+reasoning; and (iii)gold answers, which are personalized to the
+underlying hiring documents. To improve label reliability, each
+answer is independently annotated by at least </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4.2.1 Performance Metrics.
+Lexical Similarity Metrics.Prior work in conversational AI and
+agent memory evaluation [4, 15, 26] commonly reports lexical over-
+lap metrics. We report token-level F1 to balance spurious content
+and missing coverage, and BLEU-1 to provide a complementary,
+precision-oriented lexical similarity signal.
+Semantic Correctness Metrics.To evaluate answer correctness
+beyond surface-form overlap, we additionally employ an LLM-as-
+a-judge score. The judge is given the query, the system-generated
+answer, and the gold reference answer, and scores factual con-
+sistency with the reference by checking key constraints such as
+numbers and named entities. The judge is instructed to rely only on
+the gold reference and outputs a scalar score in[0, 1] along with a
+brief rationale. To validate reliability, we conducted a human align-
+ment study to ensure the LLM judge agrees with </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>expert judgment.
+Specifically, we collected approximately 200 query–answer triples
+independently annotated by 2–4 domain experts; inter-annotator
+agreement (Quadratic Weighted Cohen&#x27;s𝜅) exceeded 0.8, and the
+LLM judge benchmarked against majority-vote consensus labels
+achieved the same threshold, confirming strong alignment with
+human judgment.
+4.2.2 Deployment Metrics.
+Latency.We measure bothoffline indexing latencyandonline
+query latency. Offline indexing latency indicates whether a method
+can refresh and maintain memory at production scale (e.g., millions
+of documents ingested daily for LinkedIn&#x27;s Hiring Assistant). Online
+query latency directly affects end-user experience in interactive,
+chat-based workflows. When a method supports parallelism, we run
+indexing and retrieval with a fixed concurrency setting to reflect
+realistic deployment conditions.
+LLM Invocation Counts and Token </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>latency trade-off on our benchmark, delivering the highest cor-
+rectness (0.892) at low query latency (≈3 s). Methods with similar
+latency (e.g., RAG) are substantially less accurate, whereas higher-
+performing baselines such as HippoRAG [ 10] achieve improved
+correctness only at a substantially higher latency (≈7 s).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Assistant dataset usingGPT-4o mini.HLTMconsistently outper-
+forms all ten baselines across both query types 1. For summary-
+style queries,HLTMimproves semantic correctness by more than
+5% over the strongest baseline, HippoRAG (0.833). For retrieval-
+style queries,HLTMimproves retrieval F1 by more than 10% over
+the best baseline, ReadAgent (0.617), demonstrating a favorable
+precision–recall trade-off. Both gains are statistically significant un-
+der a Wilcoxon signed-rank test (𝑝&lt; 10−7), with Cliff&#x27;s𝛿=+ 0.058
+for summary-style queries against HippoRAG and𝛿=+ 0.328for
+retrieval-style queries against ReadAgent. Table 5 in Appendix B.1
+further shows that these improvements are consistent across four
+open-source language models ranging from 27B to 106B parameters.
+Table 3 reports results on LongMemEval-s, which probes long-term
+memory across six question types spanning knowledge </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct an ablation study to quantify the contributions of
+tree aggregation, adaptation, and each memory representation.
+Table 4 shows that disablingtree aggregation(i.e., restricting
+retrieval to leaf nodes only) causes a clear drop in summary-style
+correctness (0.892→0.850;≈4 points) and a large drop in retrieval-
+style F1 (0.782→0.618;≈16 points). Removingadaptationalso
+degrades quality (correctness 0.892→0.829;≈6 points; retrieval F1
+0.782→0.593;≈19 points), indicating that aligning aggregation with
+workload-specific query patterns remains important even when
+the core hierarchy is intact. Finally, single-representation variants
+suggest thatsummarymemory contributes most to overall per-
+formance, whilefacetandQAmemories provide complementary
+gains; combining all three yields the best correctness on summary-
+style queries and the best F1 on retrieval-style queries.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Filter0.352±0.011 0.269±0.010 0.513±0.016 0.541±0.022 0.575±0.022 0.546±0.021
+A-Mem0.523±0.007 0.391±0.007 0.779±0.010 0.498±0.017 0.719±0.019 0.549±0.017
+HippoRAG0.453±0.005 0.329±0.005 0.833±0.010 0.515±0.018 0.718±0.019 0.560±0.017
+RAPTOR0.539±0.008 0.423±0.008 0.715±0.012 0.332±0.018 0.425±0.021 0.348±0.018
+GraphRAG0.114±0.003 0.074±0.002 0.381±0.013 0.082±0.011 0.112±0.014 0.084±0.011
+SimpleMem0.150±0.006 0.032±0.003 0.518±0.015 0.445±0.019 0.570±0.022 0.470±0.020
+Mem00.470±0.008 0.372±0.008 0.521±0.013 0.376±0.020 0.412±0.022 0.369±0.020
+ReadAgent0.473±0.007 0.347±0.008 0.796±0.009 0.542±0.016 0.861±0.014 0.617±0.015
+HLTM(ours) 0.724±0.008 0.588±0.008 0.892±0.007 0.761±0.016 0.874±0.014 0.782±0.014
+Table 3: LongMemEval-s answer accuracy, overall and per query type; Values are mean±SEM.
+By Question Type
+Methods Overall know-update multi-sess single-sess-asst single-sess-pref </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that can be inferred from past behavior.2
+We assessHLTM&#x27;s online impact by analyzing user satisfaction
+across 3,000+ eligible production conversations from the initial roll-
+out. The supervisor agent autonomously decides when to invoke
+the memory module based on conversational context, triggering it
+2Disclaimer: All memory data is scoped to the recruiter&#x27;s environment and is not used
+for training content-generating AI models; customers retain full control over their
+stored memory with robust privacy and management options.
+in over 40% of sessions — a strong signal that a large fraction of re-
+cruiter interactions benefit from long-term preference recall. Across
+1,000+ recruiter seats, sessions in whichHLTMwas invoked show
+a5–10 percentage-point reduction in negative feedback rate
+during the hiring-calibration phase, statistically significant under a
+two-proportion𝑧-test (𝑝&lt; 0.01). This </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3 GLM-4 GLM-4.5
+mini 27B 32B 32B Air (106B) mini 27B 32B 32B Air (106B)
+Full-context0.791 0.629 0.677 0.638 0.735 0.544 0.440 0.451 0.422 0.482
+RAG0.770 0.717 0.738 0.738 0.759 0.604 0.648 0.617 0.581 0.646
+Schema Filter0.513 0.741 0.723 0.744 0.791 0.546 0.562 0.484 0.412 0.558
+A-Mem0.779 0.739 0.789 0.774 0.779 0.549 0.514 0.517 0.475 0.581
+HippoRAG0.833 0.801 0.819 0.830 0.841 0.560 0.589 0.549 0.480 0.535
+RAPTOR0.715 0.717 0.712 0.730 0.722 0.348 0.505 0.535 0.408 0.516
+Mem00.521 0.475 0.613 0.473 0.501 0.369 0.368 0.336 0.285 0.366
+ReadAgent0.796 0.744 0.762 0.785 0.813 0.617 0.575 0.518 0.485 0.730
+HLTM(ours) 0.892∗∗∗ 0.850∗∗∗ 0.874∗∗∗ 0.867∗ 0.893∗∗∗ 0.782∗∗∗ 0.722∗∗∗ 0.751∗∗∗ 0.674∗∗∗ 0.833∗∗∗</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conducted leakage experiments on LinkedIn&#x27;s Hiring Assis-
+tant dataset. We indexed each memory system with a cross-tenant
+dataset comprising hiring projects from multiple recruiter seats
+and contracts, then queried each system with natural-language
+tenant-scope constraints. We measure leakage on two dimensions:
+(i)Query-wise Leakage Ratio: the fraction of queries returning at
+least one out-of-scope hiring project, (ii)Entity-wise Leakage Ra-
+tio: the average fraction of returned entities that are out-of-scope.
+As shown in Table 7, baseline methods exhibit substantial leakage,
+with RAPTOR and GraphRAG reaching 90%.HLTMachieves 0%
+leakage on both metrics, owing to its hierarchical tenant-scoped
+indexing that structurally enforces isolation boundaries rather than
+relying on post-hoc filtering.
+Table 7: Privacy leakage rates across memory systems on a
+cross-tenant hiring dataset.↓ indicates </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>paths.
+We ran both strategies in parallel over two weeks on real produc-
+tion data, measuring alignment between the two resulting indices in
+terms of both memory content and tree topology. The outputs were
+found to be identical and fully overlapping (accounting for LLM
+non-determinism), directly confirming losslessness. Beyond correct-
+ness, incremental indexing reduces end-to-end latency from over 7
+days to approximately 12 hours, enabling frequent re-indexing and
+ensuring production data freshness. Having been deployed in the
+production pipeline for more than six months, it achieves an80–
+90% reduction in LLM invocations and costwith no measurable
+degradation in output structure or memory quality.
+Table 8: Incremental indexing evaluation on LinkedIn&#x27;s pro-
+duction dataset.
+Metric Full Incremental
+Indexing Latency∼7 days∼12 hrs
+LLM call reduction — 80–90%
+Topology overlap — </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

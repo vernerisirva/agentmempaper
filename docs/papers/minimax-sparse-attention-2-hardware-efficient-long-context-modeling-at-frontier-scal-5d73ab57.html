@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</h1>
           <p class="hero-copy">Xunhao Lai, Vito Zhang, Yufeng Yang, Weiqi Xu, Xiaoyu He, Xiaolong Li, Yanxi Wu, Haichao Zhu, Qingliang Zhang, Da Chen, Zihang Ma, Xingyi Han, Yulong Ao, Songquan Zhu, Jinkai Hu, Zhaowu Pan, Zekun Li, Jiayao Li, Ziyao Ren, Simin Xiong, Jingkai Zhou, Haohai Sun, Pengyu Zhao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,479 @@
             <p>Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function hardware throughput, and the orchestration of computatio...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper provides exceptional depth in both algorithmic design and hardware-software co-design, backed by rigorous derivations, detailed ablations, kernel microbenchmarks, and successful frontier-scale model training validation.</p>
+      <p>The authors identify and analyze limitations including sensitivity to fixed-window boundaries during single-token retrieval, and propose and analyze inference mitigations such as leaving selected critical layers uncompressed.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:01:17.804070+00:00.</p>
+        <p>Coverage: 151609 of 151609 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(MSA2),
+which is co-designed with these hardware constraints. The Main Branch introduces a shared-KV MQA
+with expanded query heads and larger head dimensions, which elevates arithmetic intensity, amortizes
+softmax exponential costs, and enables fine-grained block selection. The Index Branch scores blocks
+by a simple maximum over multi-head logits using only low-precision matrix multiplications and max
+reductions, and compresses its keys with a learned softmax pooling. A 2-layer lookahead further feeds
+each indexer from earlier hidden states, moving index scoring and KV loading off the critical path and
+enabling full KV-cache offloading during decoding. On the systems side, we develop highly efficient
+kernels for sparse attention, Top-𝑘 selection, and the KL loss that achieve high hardware utilization. For
+training, our context-parallel system, MagiSparse, balances causal workloads and </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>overlaps mask-aware,
+hierarchical KV communication with computation at low compute-unit cost. Deployed in every attention
+layer of MiniMax-M4, MSA2 reduces the per-token, per-layer KV cache by4× over MiniMax-M3 and
+achieves4.48×and8.00×the sparse attention TFLOP/s of MSA in FP8 prefill and decoding.
+Attn Norm
+n
+Attn
+n
+MoE Norm
+n
+−1
+MoE
+n
+−1
+Attn Norm
+n
+−1
+Attn
+n
+−1
+MoE Norm
+n
+−2
+MoE
+n
+−2
+Attn Norm
+n
+Indexer
+n
+T op-k idx
+Apply RoPE
+Indexer
+X
+n
+−2
+Linear
+Norm &amp; RoPE
+Linear
+Norm &amp; RoPE
+Q
+idx
+K
+idx
+learnable
+query
+Softmax
+Pool
+K
+idx
+Block Score
+heads
+block
+max
+T op-k idx
+X
+n
+Linear
+Norm &amp; RoPE
+Linear
+Norm &amp; RoPE
+KV
+Q
+Sparse Attention
+K
+Softmax(
+QK
+T
+)
+V
+O
+Linear
+Figure 1| Overview of MSA2. Left: 2-layer lookahead, where the Index Branch of layer𝑛 reads
+the pre-MoE hidden states𝑋′𝑛−2. Middle: the Index Branch with Softmax Pool key compression and
+max-based block scoring. Right: sparse </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>single cached vector serving as
+both the key and the value. This design ensures higher arithmetic intensity, making our attention
+kernel return to a Q-outer formulation, while simultaneously enabling fine-grained 16-token blocks.
+A larger head dimension of 256 amortizes the softmax exponentials and gives the shared vector
+enough capacity to serve both roles, while a rotary-free value keeps the FP8 KV cache numerically
+safe (Section 3.1). The Index Branch is similarly streamlined to eliminate SFU bottlenecks. It scores
+each block via a max-pooling over the logits of 16 index heads, relying solely on low-precision matrix
+multiplications and max reductions. To stabilize large-scale training, a shared normalizer across heads
+keeps raw logits comparable during KL-divergence alignment (Section 3.2). A learned Softmax Pool
+further compresses every four index keys into one, reducing both the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>index-key cache and the scoring
+cost by4× (Section 3.4). Furthermore, a 2-layer lookahead feeds the Index Branch of each layer from
+the hidden state of an earlier layer. Index scoring then overlaps with the MoE and expert-parallel
+communication of the preceding layers, and the selected KV blocks are prefetched in parallel, which
+moves both off the critical path and enables full KV-cache offloading during decoding (Section 3.3).
+Notably, both lookahead and index-key compression can be introduced in the middle of training,
+rapidly recovering full long-context capability after a brief continual pre-training phase.
+On the systems side, we develop kernels for sparse attention, Top-𝑘 selection, and the sparse
+KL loss that attain the highest sparse attention TFLOP/s among the compared implementations,
+3
+MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scale
+reaching3 .98× and1 .54× that of MSA in BF16 forward and backward, and4.48× and8 .00× in FP8
+prefill and decoding (Section 4.2). For training, our context-parallel system, MagiSparse, balances
+causal workloads without padding and exchanges only mask-selected KV blocks via hierarchical
+inter-node communication, overlapping data transfer with computation at minimal compute-unit cost.
+On 512K-token pre-training batches, this design reduces total KV communication volume per layer by
+68.7%and remaining inter-node traffic by a further77.2%(Section 4.3).
+Main contributions.
+• Hardware-aligned sparse attention.We propose MSA2, a sparse attention architecture
+designed around the hardware constraints of modern GPUs. It raises matrix-unit arithmetic
+intensity, removes exponentials limited by special-function throughput from index scoring, and
+moves index scoring and KV loading off the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MSA2 keeps the two-branch structure of MSA while redesigning both branches (Figure 1).
+Main Branch.The Main Branch is a shared-KV MQA with 128 query heads and a single key-value
+head. Each token caches a single vector𝒄𝑗∈ℝ 𝑑ℎ with𝑑ℎ = 256that serves as both the key and the
+value. RoPE (Su et al., 2024) is applied to𝑑𝑅 = 64dimensions, which splits 𝒄𝑗 =[𝒄 𝑅𝑗 ; 𝒄𝑁𝑗] into a rotary
+and a non-rotary part; the key uses the full vector, whereas the value keeps only the non-rotary part
+of dimension𝑑ℎ−𝑑 𝑅 =192:
+𝒌𝑗 =[𝑹 𝑗𝒄𝑅𝑗 ;𝒄 𝑁𝑗]∈ℝ 𝑑ℎ,𝒗 𝑗 =𝒄 𝑁𝑗 ∈ℝ 𝑑ℎ−𝑑𝑅,(2)
+where 𝑹𝑗 is the rotary transformation at position𝑗. Given the selected block setI𝑖, all𝐻𝑞 query heads
+attend to the same token setS𝑖 =
 
-        <ul></ul>
+𝑗:𝑗≤𝑖, 𝑗∈ —𝑏∈I𝑖B𝑏	:
+𝒐ℎ,𝑖 =
+∑︁
+𝑗∈S𝑖
+softmax𝑗∈S𝑖
+⟨𝒒ℎ,𝑖,𝒌 𝑗⟩√
+𝑑ℎ
+
+𝒗𝑗, ℎ=1,...,𝐻 𝑞.(3)
+MSA2 uses𝐵=16and𝑘=128, with a token budget of𝑘𝐵=2048.
+Index Branch.The Index Branch has 𝐻𝐼 = 16index query heads and a </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>single index key head of
+dimension𝑑𝐼 = 128. Under 2-layer lookahead, the Index Branch of layer𝑛 reads the residual stream
+𝒙′𝑛−2 of layer𝑛− 2after its attention block and before its MoE block, while the Index Branches of the
+first two layers read their own layer inputs. For each token,
+𝒒𝐼ℎ =RoPE Norm(𝑾𝑄ℎ 𝒙𝐼),𝒌 𝐼 =RoPE Norm(𝑾𝐾 𝒙𝐼),𝒙 𝐼 =RMSNorm 𝑛𝒙′𝑛−2.(4)
+Along the sequence, Softmax Pool partitions the index keys into non-overlapping windowsW𝑔 of
+𝐶= 4consecutive tokens and merges each window into one compressed key¯𝒌𝐼𝑔 = ˝𝑗∈W𝑔𝑤𝑗𝒌𝐼𝑗, with
+weights𝑤𝑗 =softmax 𝑗∈W𝑔(⟨ˆ𝒒,𝒌𝐼𝑗⟩/√𝑑𝐼) produced by a learnable per-layer probe queryˆ𝒒∈ℝ𝑑𝐼. Each
+blockB𝑏 contains 𝐵/𝐶 windows and is scored in FP16 by taking the maximum logit over the𝐻𝐼 index
+heads and its compressed keys:
+𝑠𝑖,𝑏 =maxℎ≤𝐻𝐼 maxW𝑔⊆B𝑏
+⟨𝒒𝐼ℎ,𝑖, ¯𝒌𝐼𝑔⟩√
+𝑑𝐼
+,I 𝑖 =TopK𝑏
+
+𝑠𝑖,𝑏, 𝑘
+
+.(5)
+The selectionI𝑖 is shared by all𝐻𝑞 query heads.
+In Section </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(𝑖=𝑗 ), its angle
+spread vanishes across all frequencies at the largest position angle, pushing relative gradient errors
+on𝑑𝒄𝑗 past10 3%in BF16 and10 4%in MXFP8 at𝜌= 104, versus below1%and10%without value
+rotation (Appendix B.2). By contrast,𝑄𝐾⊤ sums across each pair so|𝑏| dominates the dot product,
+keeping relative logit error atO(𝑢)for any𝜌.
+7
+MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale
+Table 1| Ablations of head dimension and intra-layer KV sharing on a small-scale model under
+matched compute, activated parameters, and KV cache (512 elements per token and layer):𝑑ℎ = 128
+(𝐻𝑞 = 64; 𝐻𝑘𝑣 = 2separate vs.4shared) and 𝑑ℎ = 256( 𝐻𝑞 = 32; 𝐻𝑘𝑣 = 1separate vs.2shared). The
+best value within each head dimension is in bold.
+Category Benchmark 𝑑ℎ =128𝑑 ℎ =256
+Separate Shared Separate Shared
+General
+MMLU48.046.8 48.850.3
+BBH41.539.9 42.543.0
+GSM8K35.231.6 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>34.334.8
+BigCodeBench18.916.3 19.720.6
+Long-Context Retrieval
+RULER-32K MK 70.078.279.080.5
+RULER-32K QA1 41.851.244.145.3
+RULER-32K QA2 37.337.638.039.5
+RULER-32K FWE80.880.6 85.493.4
+Long-Context PPL (↓) 32K AgentCompany1.2381.243 1.2391.23832K SWE1.1541.157 1.1561.155
+MSA2 eliminates this vulnerability by construction via a rotary-free value (Equation 2), keeping
+the full vector𝒌𝑗 =[𝑹 𝑗𝒄𝑅𝑗 ; 𝒄𝑁𝑗]∈ℝ 𝑑ℎ as the key while retaining only the non-rotary slice𝒗𝑗 =𝒄 𝑁𝑗 ∈ℝ 𝑑𝑣
+(𝑑𝑣 =𝑑 ℎ−𝑑𝑅) as the value. With𝑑ℎ = 256and 𝑑𝑅 = 64, keys use all 256 dimensions while values retain
+𝑑𝑣 = 192dimensions, shrinking the attention output and output projection accordingly. Because no
+rotated tensor is ever inverted, low-precision BF16 and FP8 attention remains numerically safe.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale
+Table 2| Comparison of VO-RoPE and the rotary-free value on a small-scale ablation model with
+𝐻𝑞 = 128query heads and one shared 256-dimensional key-value vector, trained for 300B tokens.
+The best value in each row is in bold.
+Category Benchmark VO-RoPE (𝑑 𝑣 =256) Rotary-free (𝑑 𝑣 =192)
+General
+MMLU41.541.3
+BBH38.1 38.1
+GSM8K 24.525.5
+BigCodeBench19.219.0
+Long-Context Retrieval
+RULER-32K MK89.382.3
+RULER-32K QA147.947.4
+RULER-32K QA235.434.1
+RULER-32K FWE 61.275.8
+Long-Context PPL (↓) 32K AgentCompany1.2501.25232K SWE1.1601.161
+narrow. Consistent with this hypothesis, doubling the head dimension to𝑑ℎ = 256eliminates the
+sharing penalty completely (−3× 10−4 loss difference at 15K steps), with shared KV matching </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1𝐻𝐼
+𝐻𝐼∑︁
+ℎ=1
+∑︁
+𝑗∈S
+𝑝ℎ,𝑗 log
+𝑝ℎ,𝑗
+𝐻𝐼𝜋ℎ ˆ𝑝ℎ,𝑗
+.
+Let ˜𝑝ℎ,𝑗 =𝐻 𝐼𝜋ℎ ˆ𝑝ℎ,𝑗 denote the effective student score in the denominator. Substituting𝜋ℎ and
+ˆ𝑝ℎ,𝑗 =exp(𝑠 ℎ,𝑗−𝐿 ℎ)gives
+˜𝑝ℎ,𝑗 =𝐻 𝐼· exp(𝐿ℎ)˝𝐻𝐼
+𝑟=1 exp(𝐿𝑟)
+· exp(𝑠ℎ,𝑗)exp(𝐿ℎ) =exp
+
+𝑠ℎ,𝑗−log
+ 1
+𝐻𝐼
+𝐻𝐼∑︁
+𝑟=1
+exp(𝐿𝑟)
+!
+.
+Notably, the head-specific factorexp(𝐿ℎ) cancels out, leaving a single shared log-normalizer
+¯𝐿=log
+
+1
+𝐻𝐼
+˝𝐻𝐼
+𝑟=1 exp(𝐿𝑟)
+
+that places all heads on a common logit scale, i.e.,˜𝑝ℎ,𝑗 =exp(𝑠 ℎ,𝑗− ¯𝐿).
+Substituting˜𝑝ℎ,𝑗 back gives the final objective:
+LKL = 1𝐻𝐼
+𝐻𝐼∑︁
+ℎ=1
+∑︁
+𝑗∈S
+𝑝ℎ,𝑗 log
+𝑝ℎ,𝑗
+˜𝑝ℎ,𝑗
+.(12)
+As summarized in Figure 2a, cross-head LSE regularization thus reduces to a drop-in modification
+ofLdistill (Equation 10): against the same fixed teacher𝑝ℎ, the objective keeps the exact same
+functional form while replacing each per-head normalizer𝐿ℎ with the shared¯𝐿, aligning raw-logit
+Max-Max with softmax selection (Figure </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at a 32K context length. The best value in
+each row is in bold.
+Category Benchmark Exact LSE Raw Max-Max
+General
+MMLU47.947.7
+BBH 40.542.1
+GSM8K37.436.8
+BigCodeBench 20.821.5
+Long-Context Retrieval
+RULER-32K MK83.082.8
+RULER-32K QA1 36.045.6
+RULER-32K QA2 35.440.0
+RULER-32K FWE84.983.3
+Long-Context PPL (↓) 32K AgentCompany1.236 1.23632K SWE 1.1551.153
+4
+6
+8
+10
+ln
+0
+5
+10
+Index LSE
+Layer 24
+4
+6
+8
+10
+ln
+2
+4
+6
+8
+10
+Layer 48
+0
+50
+100
+Training tokens (B)
+0.2
+0.3
+0.4
+0.5
+0.6
+Score</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>candidates on a large-scale model. The
+best value in each column is in bold.
+Configuration
+Agent-trajectory
+PPL↓
+RULER-32K</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>initializing each layer&#x27;s shared probeˆ𝒒from the calibration query mean
+and continuing training with the window-level KL objective (Section 3.4.2). As shown in Figure 9,
+relative to the pre-switch trajectory, the switch introduces only a minor transient in the LM loss before
+it resumes its downward trajectory, while the global gradient norm briefly rises as the Index Branch
+adapts to the compressed keys and returns to its pre-switch level within∼160B training tokens. Across
+256K and 512K long-context benchmarks (Figure 10), RULER-256K, RULER-512K, and LongBio-
+512K (Yang et al., 2025) experience a brief dip immediately after the switch but recover within∼420B
+training tokens to match or slightly exceed their pre-switch levels, while MRCR-512K (OpenAI, 2025b;
+Vodrahalli et al., 2024) remains stable throughout. We provide further experiments and analysis
+20</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale
+Before compression With Softmax Pool (4×) Switch Compressed training
+0 200 400 600 800
+T raining tokens (B)
+0.68
+0.69
+0.70
+0.71
+Loss
+(a) LM loss
+0 200 400 600 800
+T raining tokens (B)
+0.05
+0.10
+0.15
+0.20Grad norm
+(b) Gradient norm
+Figure 9| Training dynamics when switching to4× Softmax Pool compression (vertical dotted line at
+0B tokens; pre-switch trajectory shown on the left): (a) LM loss; (b) global gradient norm.
+Before compression With Softmax Pool (4×) Switch Compressed training
+0 200 400 600 800
+T raining tokens (B)
+76
+78
+80
+Score (%)
+(a) RULER-256K
+0 200 400 600 800
+T raining tokens (B)
+70
+75
+80
+(b) RULER-512K
+0 200 400 600 800
+T raining tokens (B)
+64
+68
+72
+(c) LongBio-512K
+0 200 400 600 800
+T raining tokens (B)
+8
+10
+12
+(d) MRCR-512K
+Figure 10| Long-context evaluations across 256K and 512K </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmarks when switching to4×
+Softmax Pool compression (vertical dotted line at0B tokens; pre-switch baseline shown on the left):
+(a) RULER-256K average; (b) RULER-512K average; (c) LongBio-512K; (d) MRCR-512K.
+on the behaviors of the compressed indexer, including edge cases such as single-token retrieval, in
+Appendix F.</blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 13 compares the achieved sparse attention kernel TFLOP/s of QSA (Qiu et al., 2026), GLM
+DSA (GLM-5-Team et al., 2026), DeepSeek-V4-Pro Compressed Sparse Attention (CSA) (DeepSeek-AI,
+2026), MSA (Lai et al., 2026), and MSA2, with each method evaluated under its respective model&#x27;s
+head configuration. Throughput is calculated from useful attention FLOPs, including probability
+recomputation during the backward pass. MSA2 reaches3.98× and1 .54× the BF16 forward and
+backward TFLOP/s of MSA, respectively, and4.48× and8 .00× its FP8 prefill and decoding TFLOP/s.
+Across all four workloads, MSA2 achieves the highest throughput among the implementations and
+configurations evaluated.
+Forward Backward Prefill Decode
+0×
+2×
+4×
+6×
+8×
+TFLOP/s relative to MSA
+0.23× 0.09×
+0.96× 0.70×
+2.32×
+0.83×
+2.41×
+3.88×
+3.57×
+0.96×
+3.26×
+6.30×
+1× 1× 1× 1×
+3.98×
+1.54×
+4.48×
+8.00×
+Training (BF16) Inference </blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Contiguous sequence sharding can produce uneven workloads across CP ranks under a causal mask,
+especially for the indexer. Conventional per-document zigzag sharding (Liu et al., 2024; Zhu, 2024)
+uses2×CP equal-sized splits, potentially incurring substantial padding overhead at large CP sizes.
+26
+MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale
+We therefore adopt a chunk-based CP dispatcher to shard sequences across CP ranks, including
+min-heap and topology-aware dispatch algorithms, both of which ensure even per-rank token budgets
+and balance compute workloads. Under the min-heap dispatch algorithm, chunks are ordered by
+decreasing causal-mask area and greedily assigned to the least-loaded CP rank with remaining token
+capacity, while the topology-aware dispatch algorithm keeps short documents within a single node to
+reduce inter-node </blockquote></details></li><li><strong>Contribution clarity — pages 28–29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bottleneck by first striping outgoing inter-node traffic
+across the intra-node interconnect so that all NICs within the same scale-up domain transmit almost
+equal volume concurrently.
+Figure 18 quantifies both stages across 1,000 512K packing microbatches (CP= 64). On top
+28
+MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale
+Index Q/K
+projection
+Main Q/K/V
+projection
+Index scoring
++ TopK
+Sparse
+attention
+Output
+projection
+Index
+exchange
+Main KV
+exchange
+Main Q/K/V
+recompute
+Index Q/K
+recompute
+Sparse attn.
+recompute
+Output proj.
+backward
+Sparse attn.
+backward
+Indexer KL
+backward
+Main Q/K/V
+proj. bwd.
+Index proj.
+backward
+Main KV
+exchange
+Index
+exchange
+Main dKV
+reduce
+Index dK
+reduce
+(a) Forward
+Compute
+Transfer
+(b) Backward with core-attention recomputation, without KL prefetch
+Compute
+Transfer
+Execution order
+Data / readiness dependency
+Figure 15| </blockquote></details></li><li><strong>Contribution clarity — page 47</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>et al., 2026), we evaluate single-token
+key retrieval in MSA2 and observe two effects: (i)4× compression lowers overall retrieval accuracy
+on single-token keys relative to uncompressed inference, and (ii) accuracy fluctuates periodically
+with a period equal to the four-token compression stride as the target key shifts within a compression
+window. This periodicity stems from fixed-window pooling (W𝑔 in Section 3.4.2): shifting the target
+key alters which neighboring tokens share its window, perturbing the compressed key&#x27;s score and
+thus whether its block is selected.
+Phase-diagnostic benchmark.To quantify this effect, we construct a diagnostic NIAH benchmark
+from 1,000 base prompts at a 128K context length (Figure 26a). Each prompt embeds concatenated
+four-token records of the form &quot;key : value . &quot; between natural-text prefix and suffix padding,
+where the key, colon, value, and period </blockquote></details></li><li><strong>Contribution clarity — page 49</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>time
+without retraining by leaving a small number of critical indexer layers uncompressed. To identify the
+most critical layers, we evaluate single-layer interventions on a 200-prompt calibration subset drawn
+from an 800-prompt single-token-key NIAH benchmark at 128K context. Let𝐴comp and 𝐴raw denote
+subset accuracy when all indexer layers are compressed and uncompressed, respectively. For each
+layer𝑛, we measure its recovery gainΔ+𝑛 =𝐴(only𝑛uncompressed)−𝐴 comp and its compression loss
+Δ−𝑛 =𝐴 raw−𝐴(only𝑛compressed), and rank layers by their sum𝑆𝑛 =Δ+𝑛+Δ−𝑛.
+Table 11| Single-token-key NIAH accuracy with selected indexer layers left uncompressed (800
+prompts, 128K context). The top five layers ranked by𝑆𝑛 =Δ+𝑛+Δ−𝑛 are left uncompressed at inference
+time.
+Configuration Uncompressed layers Accuracy
+All layers compressed — 596/800 = 74.50%
+Recovery gain + compression loss 32, 21, 15, 28, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +563,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +579,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:10:13</li><li>Last seen by Paper Scout: 2026-12-07 08:13:47</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:10:13</li><li>Last seen by Paper Scout: 2026-12-07 14:50:52</li></ul>
             <ul><li>arXiv: 2612.07395</li><li>Hugging Face Daily Papers IDs: 2612.07395</li><li>arXiv IDs: 2612.07395</li></ul>
           </section>
           <section class="detail-panel">

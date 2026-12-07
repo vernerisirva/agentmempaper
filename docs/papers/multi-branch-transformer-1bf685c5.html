@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Multi-Branch Transformer</h1>
           <p class="hero-copy">Gaotang Li, Lingjie Chen, Chunyuan Deng, Zhiwei Xu, Hongzheng Chen, Christopher De Sa, Jingrui He, Yingheng Wang, Hanghang Tong</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,304 @@
             <p>Transformer language models are commonly scaled by making their blocks wider or stacking them deeper. In this work, we explore a complementary path: branching, the parallel composition of full Transformer blocks. We introduce the Multi-Branch Transformer (MBT), which processes the input through shared initial layers...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The study presents a substantial, well-isolated architectural innovation with clear scaling laws, matched-compute controls, downstream validation on established benchmarks, and hardware-level profiling. The evidence fully substantiates the performance and efficiency claims.</p>
+      <p>The manuscript transparently discusses tradeoffs, noting cases where 2-branch MBTs at the smallest scale (W1) with short inputs incur overhead and lag sequential models in decode throughput [Ee9518d82b130aa04-B0138, Ee9518d82b130aa04-B0143], and acknowledges that full-depth Narrow-Deep branching degrades when scaled beyond two branches without widening [Ee9518d82b130aa04-B0044].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:02:27.085643+00:00.</p>
+        <p>Coverage: 90478 of 90478 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Transformer language models are commonly scaled by making their blocks wider or stacking them deeper. In this work,
+we explore a complementary path:branching, the parallel composition of full Transformer blocks. We introduce the
+Multi-Branch Transformer(MBT), which processes the input through shared initial layers, executes independently
+parameterized branches of sequential blocks in parallel, and fuses their outputs before passing the result through
+shared final layers. At comparable training compute relative to a standard transformer, we study three MBT variants:
+Wide-Shallow preserves block width, Narrow-Deep preserves sequential depth, and Balanced interpolates between these
+designs. Across controlled pretraining experiments at four mixture-of-experts model scales, ranging from 0.8B to 2.1B
+total parameters, we show that 2-branch Wide-Shallow MBTs consistently outperform sequential </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Transformers under
+matched parameter and training-compute budgets. Balanced MBTs further improve modeling performance over their
+Wide-Shallow counterparts. These models retain comparable quality as the number of branches increases from 2 to 3 or
+4. To further improve inference efficiency at long contexts, we introduceJoint-KV, which constructs a shared KV cache
+from branch representations at each depth. Our final model recipe combines Balanced MBTs with Joint-KV, supported
+by an inference engine that exploits branch grouping and shared-cache reuse. Fitted scaling curves indicate that standard
+Transformers require up to1.26× as much training body compute to match our final models&#x27; validation loss. Across
+evaluated configurations, these models reduce full-model KV-cache storage by up to34%and deliver up to51.4%higher
+decoding throughput on a single H200 GPU. Extensive ablation studies </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>design.
+Relative to a standard Transformer, an MBT can be defined in three ways at comparable compute: Wide-Shallow
+MBTs preserve the baseline&#x27;s block width and distribute its blocks across branches; Narrow-Deep MBTs preserve
+the baseline&#x27;s depth along each branch using narrower blocks; and Balanced MBTs interpolate between these
+choices by jointly adjusting branch width and depth.
+To further exploit the parallel branch structure of MBTs, we proposeJoint-KV, which constructs a shared
+key-value (KV) cache from all branch representations at each depth while retaining separate queries for each
+branch (Figure 4). For𝐾 branches, this reduces cache storage in the branch region to1/𝐾 of Independent-KV at
+fixed branch depth and KV dimensions. We combine Joint-KV with Balanced MBTs as our final model recipes
+(Figure 1(b)). To translate our architectural design into practical inference gains, we </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>develop an inference engine
+based on nano-vLLM [17,18] that exploits the parallel branches and shared KV caches throughbranch grouping
+and head folding, reducing sequential execution steps and redundant KV reads during decoding.
+Extensive experiments validate the effectiveness and efficiency of MBT. First, branching improveslanguage
+modeling performance. Across a scaling ladder of mixture-of-experts models (0.8B-2.1B total parameters), our
+scaling laws first indicate that the best 2-branch Wide-Shallow MBT matches a standard Transformer trained with
+1.23×as much compute, while allocating approximately 79% of blocks to parallel branches yields performance
+on par with the standard Transformer. Balanced MBTs achieve the strongest performance among the studied
+allocations and maintain comparable quality as the number of branches increases. Second, Joint-KV MBTs,
+together with our inference </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let𝑥=(𝑥 1,...,𝑥 𝑇) be an input token sequence and𝐻∈R 𝑇×𝑑 its hidden states at a block&#x27;s input, where𝑑 is
+the residual width. Each blockTℓ applies causal attention followed by a mixture-of-experts (MoE) feed-forward
+module [19]:
+𝐻′=𝐻+Attn ℓ(𝐻),T ℓ(𝐻)=𝐻 ′+MoEℓ(𝐻′).(1)
+Here𝐻′ is the hidden state after the attention residual update; the blocks&#x27; pre-normalization is omitted for clarity.
+A standard Transformer embeds the tokens and composes𝐿blocks before decoding:
+𝑋=Emb(𝑥), b𝑌=Dec (T𝐿◦···◦T 1)(𝑋) .(2)
+The decoderDecapplies final normalization, the LM head, and softmax;b𝑌𝑡 is the predicted distribution of𝑥𝑡+1.
+AnMBTreplacestheserialmiddlestackwith 𝐾≥2 independentlyparameterizedbranchstacks G𝑖. Theprelude
+P, fusionF, andcodaCconnect them:
+𝐻=P(𝑋), 𝑍 𝑖 =G𝑖(𝐻), b𝑌=Dec C(F(𝑍 1,...,𝑍 𝐾)).(3)
+Here 𝐻 is the sharedprelude output, andG𝑖 is a stack of𝐿𝑖 blocks (𝑖=1,...,𝐾 ). When widths </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>differ,P
+includes a shared input projection to the branch width.
+Fusion.At each token position, we normalize the branch outputs, concatenate them along the hidden dimension,
+and project the result back to the shared width𝑑:
+F(𝑍 1,...,𝑍 𝐾)=Concat N1(𝑍 1),...,N 𝐾(𝑍𝐾)𝑊𝐹.(4)
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let𝑃 and𝐶 denote the numbers ofprelude and coda blocks (𝐿in and𝐿out in Figure 1(a)), and𝐿𝑖 denote the
+number of blocks in branch𝑖. The total block count𝐿physical and depth𝐷of an MBT are
+𝐿physical=𝑃+
+𝐾∑︁
+𝑖=1
+𝐿𝑖+𝐶, 𝐷=𝑃+max 𝑖=1,...,𝐾 𝐿𝑖+𝐶.(5)
+With the sharedprelude and coda fixed, we compare three branch width–depth allocations under matched
+training compute:
+• Wide–Shallow:preserve the original block width and redistribute the middle blocks across parallel branches.
+•Narrow–Deep:preserve the original sequential depth along each branch while reducing block width.
+•Balanced:use intermediate branch width and depth between these two endpoints.
+For Narrow–Deep and Balanced, we adjust the residual width and MoE dimensions within each branch to match
+the training FLOPs of the Standard reference. All other configurations (e.g.,total expert, top-𝑘) remain unchanged.
+Figure 3 illustrates these </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stage. (2) We call the KV cache of one KV projection
+aKV bank. Independent-KV stores one bank per branch block, and Joint-KV stores one bank per branch depth. (3) All
+branches read a shared KV bank in one attention call. More details are in Figure 12 in Appendix B.1.
+Joint-KV.In Joint-KV, all branches share one KV cache at each depth, constructed jointly from their pre-attention
+inputs, while queries remain local to each branch. Formally, let¯𝑆𝑖,ℓ∈R 𝑇×𝑑𝑏 denote the RMS-normalized input to
+branch𝑖at depthℓ. The two KV-cache constructions are
+KVind𝑖,ℓ = ¯𝑆𝑖,ℓ𝑊ind𝑖,ℓ,KV sharedℓ = 1√𝐾[ ¯𝑆1,ℓ ;...; ¯𝑆𝐾,ℓ]𝑊 sharedℓ .(6)
+Let 𝑑𝑏 denote the branch width,ℎKV the number of KV heads, and𝑑ℎ the head dimension. At each depth,
+Independent-KV uses𝐾 learned projection matrices𝑊ind𝑖,ℓ ∈R 𝑑𝑏×(2ℎ KV𝑑ℎ), whereas Joint-KV uses a single
+𝑊sharedℓ ∈R(𝐾𝑑𝑏)×(2ℎ KV𝑑ℎ). The factor2 accounts for keys and values. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We pretrain standard Transformers and MBTs at four scales, W1–W4, with standard models ranging from 0.80B
+to 2.07B total parameters (139M–394M active-body parameters). All models use FineWeb-Edu [21], the Llama 3
+tokenizer [22], and a context length of 4,096 tokens. Our scaling ladder is comparable in scale to that of Attention
+Residuals [12], a recent industrial technical report. Our training recipes, experimental protocols, and backbone
+components also draw on recent technical reports [23–26]. At each scale, Standard and MBT models share a
+training-token budget of approximately 200 tokens per parameter (TPP) [23], using active-body parameter count
+and excluding embeddings and the LM head. A brief overview of our ladder is provided in Table 1.
+Ourbackboneusespre-RMSNorm[ 27]blockswithfullcausalGQA[ 20],a2:1query-to-KVheadratio,andahead
+dimension of 64. We apply headwise Q/K </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-Branch Transformer
+Table 1.Scaling ladder and best Wide–Shallow 2-branch MBTs from Figure 5. Standard and MBT share the backbone
+dimensions, physical block count, and training tokens at each scale.
+Shared backbone Tokens Selected MBT Parameters (B / M) Loss↓
+Scale𝐿 𝑑 model 𝑑ffn (B) Allocation Standard MBT Standard MBT
+W1 12 1024 512 27.8454/(2+2)/40.799 / 139.2 0.801 / 141.3 2.6532.622
+W2 14 1152 576 41.0885/(2+2)/51.134 / 205.4 1.136 / 208.1 2.5542.525
+W3 16 1280 640 57.9425/(3+3)/51.555 / 289.7 1.558 / 293.0 2.4712.444
+W4 18 1408 704 78.8416/(3+3)/62.074 / 394.2 2.077 / 398.2 2.3922.367
+𝐿: physical attention–MoE blocks;𝑃/(𝐴+𝐵)/𝐶 : prelude/branches/coda. Parameter pairs give total (B) / active-body (M), including/excluding the tied
+embedding/head, respectively. The MoE latent width equals𝑑ffn. Bold marks lower validation loss.
+T wo-branch allocation across scales Best Standard </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-Branch Transformer
+(a) Scaling laws
+2.40
+2.50
+2.60
+0.4 0.8 1.6 2.8
+Validation loss ↓
+Body compute (PFLOP-days; log scale)
+Standard: 2.5204 𝐶 −0.0513
+2-branch MBT :2.4939 𝐶 −0.0509
+1.23×
+fit-implied
+(b) Downstream performance
+HS
+ARC-E
+ARC-C
+OBQA
+SciQWG
+BoolQ
+LMDA
+PIQA 52.97
+51.52
+64.84
+62.24
+35.9634.39
+39.10
+36.95
+82.58
+80.33
+56.33
+55.6059.13
+54.98
+41.11 40.36
+72.23
+71.69
+Standard 2-branch MBT
+Figure 6. Compute scaling and downstream performance.Best Wide-Shallow two-branch MBTs versus Standard across
+W1–W4. (a) Validation loss versus training body compute, with power-law fits. (b) Zero-shot task scores averaged over
+W1–W4. MBTs improve compute efficiency and mean accuracy on all nine tasks.
+loss by 0.025–0.031 relative to Standard. Larger parallel regions also retain Standard-level quality: the largest
+measured ratios no worse than Standard are 66.7%, 71.4%, 75.0%, and 77.8% for </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-Branch Transformer
+Table 2.W3 width–depth allocations at comparable compute. Full configurations appear in Table 9.
+Model𝐾(# branches) Allocation𝑑 𝑚 𝑓 𝐿/𝐷Body Loss↓
+Standard —16(serial) 1280 640 640 16/16 1.5032 2.471
+Wide–Shallow 24/(4+4)/41280 640 640 16/12 1.5164 2.445
+Wide–Shallow 34/(3+3+2)/41280 640 640 16/11 1.5230 2.457
+Wide–Shallow 44/(2+2+2+2)/41280 640 640 16/10 1.5296 2.451
+Balanced 24/(6+6)/41024 512 512 20/14 1.5301 2.436
+Balanced 34/(5+5+5)/4896 432 448 23/13 1.5160 2.446
+Balanced 44/(4+4+4+4)/4896 400 400 24/12 1.5148 2.449
+𝑑,𝑚, 𝑓: residual, MoE latent, and expert FFN widths;𝐿/𝐷: physical blocks / depth. Body compute: PFLOP-days.
+Standard Wide–Shallow MBT Balanced MBT
+2 branches
+2.40
+2.50
+2.60
+0.4 0.8 1.6 2.8
+LWS = 2.49837𝐶 −0.05125
+LBal = 2.49011𝐶 −0.05127
+3 branches
+0.4 0.8 1.6 2.8
+LWS = 2.50446𝐶 −0.05136
+LBal = 2.49605𝐶 −0.05163
+4 branches
+0.4 0.8 1.6 2.8
+LWS = </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-Branch Transformer
+Table 3.W4 Balanced MBTs with Independent-KV and Joint-KV. Cache capacity and savings are for Joint-KV relative to
+Standard; full W1–W4 results appear in Table 11.
+Architecture Block widths Loss↓KV cache
+Model Allocation𝑑 𝑚 𝑓Independent Joint KiB/token Saved
+Standard 18 (serial) 1408 704 704 2.392 – 49.50 –
+𝐾=2 4/(7+7)/41152 592 592 2.3632.36137.75 23.74%
+𝐾=3 4/(6+6+6)/5896 496 496 2.366 2.366 35.25 28.79%
+𝐾=4 4/(6+6+6+6)/5768 432 432 2.3672.36433.75 31.82%
+𝐾: number of branches. Widths apply to Standard blocks or MBT branches; shared outer blocks use Standard widths. Cache capacity uses BF16.
+Standard Independent-KV Joint-KV
+2 branches
+2.40
+2.50
+2.60
+0.4 0.8 1.6 2.8
+Lstd = 2.52043𝐶 −0.05134
+Lind = 2.49011𝐶 −0.05127
+Ljoint = 2.49078𝐶 −0.05221
+3 branches
+0.4 0.8 1.6 2.8
+Lind = 2.49605𝐶 −0.05163
+Ljoint = 2.49880𝐶 −0.05149
+4 branches
+0.4 0.8 1.6 2.8
+Lind = 2.49786𝐶 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Standard
+beforeandaftertheMBTsandusethemeanofthetwoStandardruns. Onaverage,thetwoStandardmeasurements
+differ by 2.0% at𝑁=1 and 0.6% for𝑁≥8 . With the 1K generated tokens, every sequence exceeds the 4K
+training context, so these runs measure speed only.
+Figure9showstheresults. Averagedoverthefourscales,the4-branchJoint-KVMBTdecodesfasterthanStandard
+in every setting. Its speedup ranges from1.12× with a single 4K-token request to1.50× with 16 concurrent
+128K-token requests. It is at least1.08× faster at every scale and setting. Averaged over scales, two branches
+range from1.01× to 1.32×. Four branches outperform two at every scale and in every setting, since they need
+fewer serial steps and read fewer KV bytes. These speedups come without a quality cost: at every scale, both
+models reach lower validation loss than Standard (Table 11).
+Sources of the Speedup.The time of a decode step has </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Standard&#x27;s
+middle stack. It thus serves as a depth-matched ablation against Standard models. Table 4 gives a W1 example.
+Full configurations appear in Table 13.
+Result and Interpretation.Figure 10 shows that Wide–Shallow MBT outperforms both widening baselines
+(Global Wide–Shallow and Local Wide–Core) at all four scales, with a consistently better-fitted scaling curve.
+Narrow–Deep MBT also outperforms Standard across all scales and exhibits the steepest scaling exponent
+(𝛼=0.0548 , versus0.0515 for Wide–Shallow), suggesting that branching improves modeling quality even when
+the original sequential depth is preserved. Together, these results demonstrate benefits beyond sequential widening
+at matched depth, while indicating that the best MBT can be tuned by jointly considering width and depth.
+11</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per branch depth, shared by both branches.
+All other settings, including training tokens and LR candidates, are identical within each pair (Appendix A.7).
+Table5.Joint-KVversusIndependent-KVacrossW1–W4atmatchedKV-cachecapacity. Eachpairsharesblockallocations,
+widths, query heads, and training tokens. Training body compute is in PFLOP-days; full configurations in Table 14.
+Q/KV heads Body compute Validation loss↓
+Scale Allocation Outer (ratio) Independent-KV Joint-KV
+KV/token
+(KiB) Independent-KV Joint-KV Independent-KV Joint-KVΔ
+W13/(5+5)/3 16/2(8:1)16/1 16/25.5 0.3848 0.3867 2.6572.646−0.011
+W23/(6+6)/3 18/2(9:1)16/1 16/26.0 0.7723 0.7763 2.5682.557−0.011
+W34/(6+6)/4 20/2(10:1)16/1 16/27.0 1.4436 1.4499 2.4992.487−0.012
+W44/(7+7)/4 24/3(8:1)18/1 18/29.5 2.6551 2.6664 2.3922.380−0.012
+Joint-KV&#x27;s KV heads are shared by both branches; Independent-KV heads are per branch, so both store 2 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-Branch Transformer
+Result and Interpretation.Joint-KV achieves lower validation loss at all four scales, by 0.011–0.012 (Table 5).
+Its larger KV projection adds less than 0.6% body compute, far too little to explain the gap. This result shows that,
+atafixedcachesize, sharingKVacrossbranchesismoreeffectivethankeepingaprivateKVcacheineachbranch.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sigmoid gate and𝛽is a tokenwise softmax over
+branches;⊙denotes elementwise multiplication. The last row tests parameter-free aggregation.
+Fusion Fused output𝑧Loss↓
+Concat–projection [35]𝑊[ℎ 1;ℎ 2] 2.445
+Channel competition [32]2[𝑔⊙𝑊 1ℎ1+(1−𝑔)⊙𝑊 2ℎ2]2.446
+Joint MLP [33]𝑊[ℎ 1;ℎ 2]+𝑃𝜙(𝑎 1+𝑎 2)2.445
+Low-rank bilinear [34]𝑊[ℎ 1;ℎ 2]+𝑃(𝑎 1⊙𝑎 2)2.446
+Joint SwiGLU [36]𝑊[ℎ 1;ℎ 2]+𝑃[𝜙(𝑎 1+𝑎 2)⊙(𝑏 1+𝑏 2)]2.444
+Token softmax [15]2(𝛽 1𝑊1ℎ1+𝛽 2𝑊2ℎ2)2.448
+Normalized sum (no projection)(ℎ 1+ℎ 2)/
+√
+2 2.458
+Result and Interpretation.Across the six learned fusion operators, the final loss varies by less than 0.005. The
+projection-free normalized sum reaches 2.458, compared with 2.445 for concat–projection. We therefore retain
+concat–projection as a simple, effective default: removing the projection hurts quality in this setting, while more
+elaborate learned fusion offers little benefit.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ablation Goal and Setup.We testwhere to branchby placing the parallel blocks in the early, middle (ours), or
+late layers. We use a 2-branch Wide–Shallow MBT at scale W3, with 16 blocks in total, 8 of which are distributed
+across the parallel branches.
+Result and Interpretation.As shown in Figure 11, middle placement achieves the lowest loss (2.445),
+outperforming both early (2.458) and late (2.464) branching. The advantage of early over late branching suggests
+that retaining a sharedcoda is more beneficial than retaining a sharedprelude in this setting. Overall, these
+results favor placing the parallel region in the middle layers.</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This subsection details the downstream evaluation in Sections 3.2.1 and 3.3 (Figure 6 and Table 12) and the
+compute-accounting and fitting conventions used throughout Sections 3 and 4.
+Downstream evaluation.We use lm-evaluation-harness v0.4.12 with frozen task definitions and dataset revisions.
+All nine tasks are zero-shot and use the native BF16 model with a 4,096-token context limit. Requests of equal
+length are batched without padding; batch shapes that fail numerical equivalence checks use single-request
+evaluation. When a request exceeds the context limit, only the left context is truncated, preserving the scored
+continuation. The nine tasks are HellaSwag (HS); the Easy and Challenge subsets of the AI2 Reasoning
+Challenge (ARC-E and ARC-C); OpenBookQA (OBQA); SciQ; WinoGrande (WG); Boolean Questions (BoolQ);
+LAMBADA (LMDA); and Physical Interaction: Question Answering (PIQA). We </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>W1 W2 W3 W4
+Task Standard MBT Standard MBT Standard MBT Standard MBT
+HellaSwag 45.1546.4450.2952.1553.3054.6557.3458.63
+ARC-E 57.3760.8262.4663.7263.4767.1765.6667.63
+ARC-C 31.0631.4033.4535.1535.5838.9137.4638.40
+OBQA 34.4036.2035.2039.2037.6039.2040.6041.80
+SciQ 75.2077.0080.5082.5084.5084.7081.1086.10
+WG54.8554.38 53.2855.33 57.8557.62 56.4358.01
+BoolQ 56.3658.6547.2258.0757.5558.8458.7860.95
+LMDA37.4237.05 38.9539.4740.5641.8444.5246.07
+PIQA69.8069.53 71.0071.65 72.3672.25 73.6175.46
+Average 51.2952.3952.4855.2555.8657.2457.2859.23
+We report normalized accuracy for HellaSwag, ARC-E/C, OBQA, SciQ, and PIQA; accuracy for WG, BoolQ, and LMDA (LAMBADA). Average weights
+the nine tasks equally. All metrics use lm-eval 0.4.12.</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Standard 50.29 62.46 33.45 35.20 80.50 53.28 47.22 38.95 71.00 52.48
+Joint-KV,𝐾=252.2961.1135.6737.0082.7053.51 58.04 40.03 70.67 54.56
+Joint-KV,𝐾=351.71 62.12 34.98 35.00 81.0056.99 61.2839.49 71.27 54.87
+Joint-KV,𝐾=451.7964.6534.6438.0081.80 53.28 60.7640.36 71.71 55.22
+W3 Standard 53.30 63.47 35.58 37.60 84.5057.8557.55 40.56 72.36 55.86
+Joint-KV,𝐾=255.6565.24 36.35 38.0085.0057.54 56.4844.1572.1456.73
+Joint-KV,𝐾=354.7665.78 37.2038.80 83.40 54.93 58.99 43.20 71.82 56.54
+Joint-KV,𝐾=454.54 63.97 36.0939.4082.20 55.7261.7742.1172.6956.50
+W4 Standard 57.34 65.66 37.46 40.60 81.10 56.43 58.78 44.52 73.61 57.28
+Joint-KV,𝐾=259.17 68.86 40.6139.0086.8057.85 61.93 48.1374.86 59.69
+Joint-KV,𝐾=358.54 66.54 38.1441.0085.7058.09 62.1746.24 74.81 59.03
+Joint-KV,𝐾=459.04 66.75 38.65 40.20 84.90 57.85 56.8248.5274.65 58.60
+Mean Standard 51.52 62.24 34.39 36.95 80.33 55.60 54.98 40.36 71.69 </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Shared infrastructure.The engine extends nano-vLLM [18]. Standard and MBTs share the same infrastructure:
+a paged KV cache [17], FlashAttention-3 [53] for attention, and FlashInfer [54] for sampling. Each decode step is
+captured once as a CUDA graph and replayed.
+Branch grouping.At each depth of the branch region, the engine stacks the weights of the𝐾 branches into one
+tensor. It also stacks their hidden states into a𝐾×𝑇×𝑑 𝑏 tensor, where𝑇 is the number of tokens in the step and
+𝑑𝑏 is the branch width. Each operator of a block then runs once for all branches, including a single attention call
+(see head folding below). In the MoE layer, the expert indices selected by branch𝑖are offset into a concatenated
+expert table of all branches. A single MoE kernel call thus serves the tokens of every branch.
+Head folding.All models use two query heads per KV head. Head folding reshapes the queries </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>W1 W2 W3 W4
+Input𝑁 𝐾=4𝐾=3𝐾=2Drift𝐾=4𝐾=3𝐾=2Drift𝐾=4𝐾=3𝐾=2Drift𝐾=4𝐾=3𝐾=2Drift
+4K 11.121.04 0.96−4.21.121.03 1.02−3.01.151.07 0.99 +0.51.091.08 1.06−1.8
+81.101.03 0.93 +6.21.181.09 1.11 +2.01.211.15 1.11 +1.6 1.08 1.101.03 +3.3
+641.231.15 1.08 +0.31.261.19 1.13 +0.71.241.17 1.12−0.11.261.23 1.19−0.2
+16K 11.151.06 0.98 +3.11.151.05 1.05 +0.91.171.10 1.01 +2.81.101.09 1.06 +2.3
+81.211.13 0.95 +0.61.331.18 1.20 +1.11.301.23 1.22−0.5 1.17 1.181.08 +0.3
+641.401.30 1.19−0.21.421.32 1.24−0.11.381.30 1.21−0.31.371.30 1.22−0.6
+64K 11.211.11 1.01 +2.41.201.10 1.09 +0.71.231.15 1.06 +1.71.161.14 1.11 +2.0
+81.371.27 0.98−0.51.511.27 1.30 +0.31.411.33 1.35 −0.2 1.28 1.291.14−0.6
+321.401.27 1.15 +0.71.451.35 1.35 +0.21.461.39 1.28 +0.61.361.35 1.21 +1.0
+128K 11.271.17 1.07 +4.01.281.17 1.16 +1.11.321.24 1.13−0.61.251.23 1.19−0.9
+81.451.34 0.99 +0.21.601.31 1.36 +0.71.461.37 1.40 −0.5 1.32 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +388,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

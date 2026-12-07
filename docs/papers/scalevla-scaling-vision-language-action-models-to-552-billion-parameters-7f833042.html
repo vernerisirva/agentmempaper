@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>ScaleVLA: Scaling Vision-Language-Action Models to 552 Billion Parameters</h1>
           <p class="hero-copy">Ruixi Yu, Dairu Liu, Xuchuan Chen, Zekun Qi, Zekai Li, Zhuo Cao, Luyang Niu, Yingsheng Zhang, Sikai Liang, Ke Fan, He Wang, Li Yi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,239 @@
             <p>Frontier Vision-Language Models (VLMs) such as GPT-6 Astra have demonstrated remarkable capabilities in robot control, suggesting that broad pretraining provides knowledge valuable for physical action. Yet most Vision-Language-Action (VLA) policies still rely on much smaller VLM backbones, leaving this potential lar...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript executes a thorough, rigorous, and clearly scoped investigation into scaling VLM backbones for robot control without circular evaluation dependencies. The methodology is clearly reported, the controls are robust, and the claims directly match the empirical results.</p>
+      <p>The work notes reliance on multi-GPU resources (4 H200 GPUs) for serving the 552B backbone, evaluations conducted with a single policy-training seed, and that normalization retained statistics from the full dataset during demo-count sweeps.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:04:36.483119+00:00.</p>
+        <p>Coverage: 78254 of 78254 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to a trainable action DiT, and systematically compare VLMs from 2B to 552B under a shared
+training setup. We evaluate three fundamental capabilities of robot foundation models. Insample
+efficiency, just 10 demonstrations outperform a 2B backbone trained with 50 (87.8% vs. 85.6%). In
+generalization, LIBERO-PRO success reaches 45.1%, compared with at most 31.3% for smaller backbones.
+Inprecise manipulation, real-world charger insertion improves from 4/10 to 9/10 successes, with gains
+concentrated in contact-sensitive alignment. Despite its scale, ScaleVLA achieves 216ms median latency
+per action chunk. Our findings suggest that frontier VLMs can serve not only as reasoning agents, but
+also as powerful representational foundations for efficient and generalizable robot policies.
+Date:November 17, 2026
+Project Page:https://galaxygeneralrobotics.github.io/scalevla/</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>effective,
+thesemodelsmaynotfullycapturetherichknowledge
+emerging in frontier VLMs. This raises a fundamental
+question:can frontier-scale representations unlock
+greater potential in learned robot policies?
+To investigate this question, we introduce ScaleVLA,
+which scales the VLM backbone of a learned robot
+policy to 552 billion parameters using DeepSeek-V4.1-
+Flash-1017 [15]. Inspired by the action-expert archi-
+tecture of GR00T [4], we connect a VLM to a train-
+able diffusion transformer (DiT) that converts multi-
+modal representations into continuous robot actions.
+Rather than relying on explicit reasoning at every
+control step, the policy learns to directly translate
+pretrained representations into actions. We system-
+atically compare VLM backbones ranging from 2B to
+552B parameters, holding the action architecture, ini-
+tialization, robot demonstrations, and optimization
+budget </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ScaleVLA has two parts (figure 2): a frontier vision-
+language backbone that encodes the camera images
+and the language instruction, and an action head
+trained from scratch that turns these representations
+and the robot state into a chunk of continuous actions
+with flow matching. Evaluations of GPT-6 Astra
+show useful manipulation through feedback-guided
+interaction and cooperation with learned policies,
+but repeated reasoning and action review make each
+decision slow and costly [20]. ScaleVLA does not
+reason in text: it reads the backbone once per action
+chunk and maps its representations directly to actions.
+The backbone supplies the knowledge of frontier-scale
+pretraining, and the action head learns continuous
+controlfromrobotdemonstrations. Thelanguageand
+visual backbones are frozen, while the feature adapter,
+state and action encoders, diffusion transformer, and
+action decoder are </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens, each withDvlm = 5120
+dimensions. Computation stops at this interface, so
+the decoder never runs. We keep every token in order,
+with its modality label, so the action head can attend
+to image and non-image tokens separately.
+Action head.The action head follows the GR00T
+N1.7 architecture [58] and consists of a feature
+adapter, state and action encoders, a diffusion trans-
+former (DiT), and an action decoder, all initialized
+randomly and trained on robot demonstrations. The
+feature adapter applies layer normalization and a
+two-layer linear projection that maps each backbone
+token from Dvlm to a common width of 2048, fol-
+lowed by a four-layer self-attention transformer in
+which visual and language features interact under
+action supervision. Embodiment-specific multilayer
+perceptrons encode the robot state and the noisy
+actions, padded to a common layout; each future
+action becomes </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Flow matching.We train the action head with flow
+matching [46]. Given a demonstration chunkA, we
+sample Gaussian noiseϵ∼ N(0, I)and a flow time
+τ∈ [0, 1], and form the noisy chunk Aτ = (1 −
+τ ) ϵ + τ A, which moves linearly from noise to the
+demonstration. The action head learns the velocity
+A−ϵof this path,
+LFM =E
+h
+∥vθ(Aτ , τ|Z, s, e)−(A−ϵ)∥ 2valid
+i
+,(1)
+where Z denotes the adapted backbone features,s
+the robot state, and e the embodiment. The loss
+averages squared error over valid action dimensions
+and timesteps. We normalize state and action values
+using the 1st and 99th percentiles of the training
+data. Gradients update only the action head, so we
+precompute the backbone features once and reuse
+them during training.
+Action chunk generation.At inference, the action
+head starts from Gaussian noise and integrates the
+predicted velocity in four steps to produce an action
+chunk. All </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3. Evaluation
+settings are listed in section C.
+VLM backbones.We compare DeepSeek-V4.1-Flash-
+1017 with Qwen3-VL and Cosmos-Reason2 back-
+bones [1, 57], listed in table 1. Cosmos-Reason2-2B,
+used by GR00T N1.7 [58], is the main small-backbone
+reference. Within each benchmark, we keep the ac-
+tion DiT, its initialization, and the training data
+fixed across backbones. Only the input width of the
+feature adapter follows the backbone. No pretrained
+robot-action expert is loaded in these comparisons.
+Training.Optimization updates only the action-side
+components, using the benchmark-specific recipes in
+section A. For each benchmark, we use the same
+training budget and checkpoint selection rule across
+backbones unless a training variant is marked sep-
+arately. We evaluate policies from the same initial
+states where the benchmark provides them.
+Table 1 VLM backbones used in the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ScaleVLA had the highest average success rate on
+each simulation benchmark. The largest gain in av-
+erage success was on LIBERO-PRO.
+LIBERO.Among our policies, success on Spatial and
+Object is near saturation. The larger differences are
+on Goal and Long (table 2). ScaleVLA is the best
+backbone on both, with 96.8 on Goal and 90.2 on
+Long. The four-suite average rises with backbone
+size in both dense families, from 90.7 for Cosmos-
+Reason2-2B and 91.2 for Qwen3-VL-2B to 94.0 and
+93.6 at 32B, and reaches 96.1 for ScaleVLA, above
+the three policies from prior work. Goal requires
+grounding the instruction and Long requires chaining
+several steps, so the gains concentrate where success
+depends on understanding the task rather than on
+grasping alone.
+LIBERO-PRO.Perturbations test whether a policy
+holds up outside its training conditions (table 3). Ev-
+ery policy drops sharply, but ScaleVLA </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Average
+π0 [5] 96.8 98.8 95.8 85.2 94.2
+OpenVLA [36] 84.7 88.4 79.2 53.7 76.5
+CoT-VLA [93] 87.5 91.6 87.6 69.0 83.9
+Qwen3-VL-2B 98.4 98.2 90.4 77.8 91.2
+Cosmos-Reason2-2B 98.8 97.6 83.2 83.2 90.7
+Cosmos-Reason2-8B 99.8 99.0 88.6 87.2 93.7
+Qwen3-VL-32B 98.8 99.4 93.2 83.0 93.6
+Cosmos-Reason2-32B 98.4 98.4 95.2 83.8 94.0
+ScaleVLA (552B) 98.6 98.6 96.8 90.2 96.1
+Table 3 LIBERO-PRO success rates (%).We test our
+LIBERO policies from table 2 under environment (Env.)
+and object (Obj.) perturbations without retraining [100].
+Goal Object
+Backbone Env. Obj. Env. Mean
+Qwen3-VL-2B 24.2 38.4 25.2 29.3
+Cosmos-Reason2-2B 20.6 37.6 11.8 23.3
+Cosmos-Reason2-8B 32.6 37.6 23.6 31.3
+Qwen3-VL-32B 11.6 44.2 12.6 22.8
+Cosmos-Reason2-32B 19.2 38.8 32.4 30.1
+ScaleVLA (552B) 47.8 56.4 31.2 45.1
+tensor and expert parallelism; the smaller backbones
+use one GPU each. ScaleVLA also receives more
+input tokens per </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>yield-
+ing substantial improvements on LIBERO-Long. No-
+tably, ScaleVLA requires only one-fifth of the demon-
+strations to surpass the 2B baseline on LIBERO-Goal.
+7
+Table 5 DexJoCo success rates (%).We train one policy on all five bimanual tasks for each backbone and randomization
+setting (object or full). Bold marks the best of our backbones.
+DP-T [13] π0.5 [64] Qwen3-VL-2B Cosmos-Reason2-2B Cosmos-Reason2-8B Qwen3-VL-32B ScaleVLA (552B)
+Task Obj. Obj. Obj. Full Obj. Full Obj. Full Obj. Full Obj. Full
+Unlock iPad 0.0 0.0 17.3 8.7 15.3 4.7 26.7 6.0 26.7 14.0 31.3 15.3
+Hanoi 8.0 4.7 11.3 8.7 24.0 4.7 24.0 13.3 24.0 10.7 28.0 14.0
+Assembly 1.3 4.0 4.7 0.0 10.0 0.7 10.7 0.0 4.0 0.0 11.3 1.3
+Microwave 42.7 34.7 84.7 61.3 81.3 62.7 82.0 62.0 89.3 62.7 73.3 67.3
+Photograph 28.0 7.3 41.3 32.0 54.7 30.7 47.3 24.0 46.7 22.7 66.7 24.0
+Avg. 16.0 10.1 31.9 22.1 37.1 20.7 38.1 21.1 38.1 22.0 42.1 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>24.4
+Table 6 RoboCasa inference latency.Times are medians per action chunk on H200 GPUs. Bold marks the lowest latency
+in each timing column.
+Median latency (ms)
+Backbone GPUs Tokens Backbone Action head Total
+Qwen3-VL-2B 1 212 44.0 69.8 117.2
+Cosmos-Reason2-2B 1 212 44.7 67.1 114.7
+Cosmos-Reason2-8B 1 212 52.3 69.3 124.8
+Qwen3-VL-32B 1 212 69.7 70.5 143.3
+Cosmos-Reason2-32B 1 212 68.4 69.0 140.7
+ScaleVLA (552B) 4 568 140.7 72.1 215.8
+Table 7 LIBERO success rates (%) by demonstration count.
+On Goal and Long, we vary the number of demonstrations
+per task (N) and keep the training budget fixed. The
+2B, 8B, and 32B backbones are Cosmos-Reason2 models.
+Bold marks the best backbone at each demonstration
+count within each suite.
+Goal Long</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three policies grasp and hand over the charger from in-domain layouts.
+ScaleVLA aligns and inserts the plug; the other two policies reach the socket but fail to insert the plug. Right: success
+rates in the in-domain and OOD settings.
+Table 8 Real-robot success rates and timing.Successes are counted over ten in-domain and fifteen out-of-distribution
+(OOD) trials. Insertion and completion times are medians over successful in-domain trials. Latency is the median
+round trip per action chunk at the robot client. Bold marks the most successes or the shortest time.
+Successes In-domain, median (s) Latency
+Policy In-domain OOD Insertion Completion (ms)
+Cosmos-Reason2-2B + Action Head 4/10 5/15 85.9 147.1 311
+π0.5 + Action Head 8/10 7/15 81.2 132.0 262
+ScaleVLA (552B) 9/10 8/15 58.1 114.4 384
+robot data as part ofπ0.5, so it tests whether robot
+pretraining of a smaller backbone can substitute </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the embodiment-specific velocity decoder follow
+section 3.1. These action-side components are ran-
+domly initialized; no pretrained robot-action expert
+is loaded. The action DiT follows the GR00T N1.7
+architecture [58].
+Optimization and normalization.Policies are trained
+on 64 NVIDIA H200 GPUs (eight nodes with eight
+GPUs each), with a global batch size of 640 and
+policy-training seed 42. For LIBERO, the initial full-
+data recipe uses 5,000 AdamW steps at learning rate
+10−4 with cosine decay and 5% warmup. The sample-
+efficiency experiment holds this training budget fixed
+and varies demonstrations per task (table 7); a sepa-
+rate study varies update count at five demonstrations
+per task (table 9). DexJoCo uses 20,000 optimizer
+steps at learning rate10−4, with cosine decay and
+5% warmup. State and action normalization uses the
+1st and 99th percentiles of the corresponding train-
+ing </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>episodes are kept
+for validation. Most full demonstrations place the
+charger within a few centimeters of one reference po-
+sition, with a minority shifted by up to about 13cm.
+After 40,000 training steps, the Cosmos-Reason2-2B
+and ScaleVLA policies both reach a training loss of
+0.0016. Validation mean absolute action errors are
+0.0095 for the 2B policy and 0.0094 for ScaleVLA.
+π0.5 + Action Head reads features from layer 10 of the
+PaliGemma backbone ofπ0.5 [64] and trains the same
+action DiT on the same data for 40,000 steps. All
+policies execute 16-step action chunks with identical
+safety limits on the same client.
+Each policy runs ten in-domain trials and fifteen
+out-of-distribution (OOD) trials. In the in-domain
+trials, the charger is within a few centimeters of the
+dominant training position. OOD layouts shift the
+charger up to about 16cm toward the robot or the
+workspace center, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +323,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

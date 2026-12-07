@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Depth-Wise Reasoning Trajectory Alignment for Extending Large Language Models to Speech</h1>
           <p class="hero-copy">Weidong Chen, Jiankun Zhao, Yuanyuan Wang, Dongrui Han, Rongjie Huang, Helen Meng, Xixin Wu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,229 @@
             <p>Leveraging large language models (LLMs) as backbones and extending them to speech is a common way to develop speech language models (SLMs), yet effectively transferring the capabilities of LLMs to SLMs remains challenging. To address this issue, we first define the layer-wise evolution of hidden representations as t...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The study offers a solid, well-scoped contribution with clearly described implementation details, robust controlled baseline comparisons, and rigorous empirical validation on standard benchmarks.</p>
+      <p>The manuscript lacks a dedicated limitations section, leaving constraints regarding computational overhead, context length restrictions, and broader complex multi-turn audio interactions unaddressed.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:24:56.345228+00:00.</p>
+        <p>Coverage: 28925 of 28925 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>depth-wise reasoning trajecto-
+ries in SLMs. The proposed trajectory alignment loss is inte-
+grated with the conventional CE loss, jointly constraining SLMs
+to produce both correct final predictions and reliable internal
+reasoning, thereby improving performance on both speech and
+text tasks. The main contributions of this paper are as follows:
+• We formulate depth-wise reasoning trajectories based on the
+layer-wise evolution of hidden representations and leverage
+the trajectories for extending LLMs to the speech modality.
+• We propose a trajectory alignment loss to align the trajecto-
+ries of the backbone LLMs and SLMs, facilitating the direct
+transfer of internal reasoning behaviors from LLMs to SLMs.
+• Experiments on multiple benchmarks verify that the pro-
+posed method effectively extends LLMs to the speech modal-
+ity while mitigating text capability degradation. Our code
+will be </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The proposed depth-wise reasoning trajectory alignment frame-
+work for extending an LLM to the speech modality, as shown
+in Fig. 1, comprises two main stages: input preparation for the
+LLM and SLM, and SLM fine-tuning with trajectory alignment
+loss. Specifically, for each speech input, we construct its task-
+dependent textual description. The well-trained LLM takes the
+task-specific prompt and textual description as inputs to gener-
+ate the target text, while the SLM receives the corresponding
+task-specific prompt and speech representations. The SLM is
+initialized from the LLM. The LLM, serving as the provider
+of reference reasoning trajectories, remains frozen throughout
+SLM training. In the following subsections, we first formally
+define the depth-wise reasoning trajectory, then describe the
+construction of textual descriptions for different tasks, and fi-
+nally present the proposed </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>internal reasoning and comprehension process.
+Given a well-trained LLMf θllm parameterized byθ llm,
+which typically consists of an embedding layerE, anN-layer
+Transformer [18] module, and a prediction head. Letxdenote
+the speech input andydenote the target text output. For a given
+task, we construct a task-instruction-aware textual promptP
+and a task-dependent textual descriptionD(x)of the speech
+inputx, as detailed in Section 2.2. Formally, the hidden repre-
+sentation at each layer of the LLM is defined as follows:
+hiP ⊕h iD(x) ⊕h iy =f iθllm (E(P)⊕E(D(x))⊕E(y))(1)
+where⊕denotes the concatenation operation,h i represents the
+hidden representation produced by thei-th Transformer layer
+of the LLM, andi∈[1, N]. The subscript ofhindicates the
+component to which the hidden representation belongs. Subse-
+quently, theh iy corresponding to the targety, which characterize
+how the LLM implicitly </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Letf θslm denote an SLM initialized from the backbone LLM
+fθllm,i.e.,θ slm =θ llm at the beginning of training. Following
+the standard training paradigm for SLMs [3], we first employ a
+feature extractorFto obtain continuous speech representations
+F(x). Together with the task promptPand the targety, these
+inputs are fed into the SLM to produce the speech-conditioned
+depth-wise reasoning trajectoryΓ x→yslm . Formally, the calcula-
+tion flow is as follows:
+ˆhiP ⊕ ˆhiF(x) ⊕ ˆhiy =f iθslm (E(P)⊕F(x)⊕E(y))(3)
+Γx→yslm = [ˆh1y, ˆh2y,· · ·,ˆhNy ](4)
+where ˆhi represents the hidden representation produced by the
+i-th Transformer layer of the SLM.
+The proposed trajectory alignment lossL T A, which aims
+to align the speech-conditioned trajectoryΓ x→yslm with the text-
+conditioned trajectoryΓ x→yllm , is formulated as:
+LT A= 1N
+NX
+i=1
+LiT A= 1N
+NX
+i=1
 
-        <ul></ul>
+1
+m
+mX
+j=1
+Distij
+!
+(5)
+whereL iT Adenotes the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alignment loss at thei-th layer,mis the
+number of tokens in the target sequencey, andDist ij computes
+the distance between thej-th token in ˆhiy and the corresponding
+j-th token inh iy. Note that althoughF(x)andD(x)may differ
+in length, ˆhiy andh iy always have the same length because they
+correspond to the same target sequencey. This property enables
+fine-grained token-wise alignment between the two trajectories.
+The loss computation procedure is also illustrated in Figure. 2.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model details.We employ backbone LLMs of different scales
+and from different model families to validate the effectiveness
+of the proposed method, including Llama-3.2-1B-Instruct (de-
+noted as Llama-1B), Llama-3.2-3B-Instruct (Llama-3B) [19],
+and Qwen2.5-3B-Instruct (Qwen-3B) [20]. The Whisper-large-
+v3 [21] model is adopted as the feature extractorFto obtain
+continuous speech representations from raw audio signals. The
+proposed SLM is initialized from a well-trained LLM and opti-
+mized using both the proposed trajectory alignment lossL T A
+and the conventional cross-entropy lossL CE . For compari-
+son, the baseline SLM is initialized from the same LLM but is
+trained using only the cross-entropy lossL CE . All other train-
+ing configurations are kept identical to ensure a fair comparison.
+Training details.We adopt Low-Rank Adaptation (LoRA) [22]
+to fine-tune the SLM, with the LoRA rank </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>set to 8, the scaling
+factorαset to 32, and the dropout rate set to 0.1. Both the
+feature extractor and the backbone LLM are frozen throughout
+training, and only the LoRA parameters are updated. The max-
+imum context length is set to 512 tokens. We use a batch size of
+8 for 3B models and 12 for 1B models. All models are trained
+for a maximum of 100k iterations, with the first 1k iterations
+serving as warm-up. AdamW [23] optimizer with a learning
+rate of2×10 −4 and a weight decay of 0.01 is employed. The
+learning rate is decayed based on a cosine annealing schedule
+[24]. All experiments are conducted using bfloat16 precision on
+4 NVIDIA H100 NVL 94G GPUs.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training data.We train the SLM on four understanding tasks,
+including speech emotion recognition (SER), automatic speech
+recognition (ASR), speech question answering (SQA), and
+spoken-query-based question answering (SQQA). For ASR, we
+randomly select about 1.8k hours of data from the English sub-
+set of Emilia [25]. For SER, we use Sessions 1–4 of IEMO-
+CAP [26], retaining only samples labeled as Happiness, Sad-
+ness, Anger, Neutral, and Excitement. For SQA, we adopt the
+dataset provided by SALMONN [1], in which both questions
+and answers are automatically generated based on LibriSpeech
+[27] transcripts using ChatGPT. For SQQA, we use the Web
+Questions dataset [28], where spoken queries are synthesized
+from textual questions using a text-to-speech (TTS) engine 1.
+The total duration of the training data is about 2.8k hours.
+Testing data.For ASR, we evaluate our model and the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>baseline
+models on the test-clean test set of LibriSpeech [27]. For SER,
+we use Session 5 of IEMOCAP [26] as the test set. For SQA, we
+randomly select 400 data pairs from the SQA dataset provided
+by SALMONN [1] to construct a held-out test set that does not
+overlap with the SQA training data. For SQQA, we use the test
+sets of Web Questions [28] and LLaMA-Questions 2 [29]. All
+models are evaluated in a zero-shot setting. All speech samples
+are resampled to 16k Hz. Samples longer than 20s are removed.
+Evaluation metrics.For ASR, performance is measured using
+the word error rate (WER). For SER, we adopt classification
+accuracy (ACC) as the evaluation metric, where the model is
+required to correctly predict the corresponding emotion label.
+For both SQA and SQQA, ACC is also used to assess response
+correctness. The generated response for QA task is considered
+correct as long as it contains </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the ground-truth answer.
+1https://huggingface.co/datasets/fixie-ai/
+spoken-web-questions
+2https://huggingface.co/datasets/fixie-ai/
+llama-questions
+Table 2:Performance comparison between the baseline SLM trained withL CE and the proposed SLM trained withLCE +L T Aacross
+different speech understanding tasks.∅denotes the well-trained LLM without any updates. S indicates that the speech signal is used as
+input, while T indicates that the transcript of the speech signal is used as input.∆T denotes the performance degradation of the SLM
+on text inputs compared with the backbone LLM. LQ and WQ refer respectively to the LLaMA-Questions and Web Questions datasets.
+Backbone Loss ASR↓ SER↑ SQA↑ SQQA (LQ)↑ SQQA (WQ)↑S S T∆T S T∆T S T∆T S T∆T
+Llama-1B
+∅ - - 37.4 - -22.5- -57.7- -34.0-
+LCE 3.85 67.1 36.9−0.5 30.5 11.5−11.0 14.3 26.0−31.7 20.7 18.2−15.8
+LCE +L T A 3.30 70.3 45.6+8.2 33.017.3−5.2 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>20.740.7−17.0 26.026.3−7.7
+Llama-3B
+∅ - - 46.8 - - 25.5 - -68.3- -44.7-
+LCE 3.78 63.8 44.6−2.2 29.8 17.5−8.0 28.0 50.0−18.3 18.8 21.6−23.1
+LCE +L T A 3.18 65.1 47.7+0.9 32.5 27.5+2.0 34.156.7−11.6 28.029.3−15.4
+Qwen-3B
+∅ - - 45.9 - -30.3- -67.7- -41.0-
+LCE 3.86 52.0 38.9−7.0 30.3 15.8−14.5 39.7 41.7−26.0 20.0 23.7−17.3
+LCE +L T A 3.50 61.5 46.9+1.0 33.025.5−4.8 41.250.0−17.7 21.731.9−9.1</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The performance of SLMs trained with different losses is sum-
+marized in Table 2. Compared with the conventional SLM
+trained solely with the cross-entropy lossLCE , the SLM trained
+with an additional trajectory alignment lossL T Aconsistently
+achieves superior performance across all benchmarks. Specif-
+ically, incorporatingL T Aleads to an absolute WER reduction
+of 0.36%∼0.60% on ASR task, an absolute ACC improvement
+of 1.3%∼9.5% on SER task, an absolute ACC improvement of
+2.5%∼2.7% on SQA task, and an absolute ACC improvement
+of 1.5%∼6.4% (1.7%∼9.2%) on SQQA task using LLaMA-
+Questions dataset (Web Questions dataset). These observations
+indicate that, regardless of the choice of backbone LLM, the
+proposed reasoning trajectory alignment method effectively fa-
+cilitates the extension of LLMs to the speech modality. It en-
+ables SLMs to more faithfully inherit the capabilities of </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Since SLM is initialized from pretrained LLM, SLM inherently
+preserves the capability to process text. To investigate how dif-
+ferent SLM training strategies affect the original text capability,
+we evaluate the fine-tuned SLM using text as input and compare
+its performance with that of the backbone LLM. The results are
+presented in Table 2. Compared with the backbone LLM, the
+conventional training strategy leads to an absolute degradation
+in SER accuracy of 0.5%∼7.0%, whereas incorporatingL T A
+instead results in an absolute improvement of 0.9%∼8.2%. For
+the SQA and SQQA tasks, although the text-input SLM gen-
+erally underperforms the backbone LLM, incorporating the tra-
+jectory alignment lossL T Asubstantially mitigates the degra-
+dation in textual performance. In the worst case, the conven-
+tionally trained Llama-1B-based SLM suffers a performance
+drop of 31.7% on the SQQA </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLaMA-Questions, whereas the
+proposed SLM reduces this degradation to 17.0%. Moreover,
+the proposed Llama-3B-based SLM even surpasses its back-
+bone LLM on the SQA task when evaluated with textual inputs,
+achieving an absolute improvement of 2.0%. These results sug-
+gest that the proposed trajectory alignment method enables the
+SLM to achieve improved speech understanding performance
+while reducing catastrophic forgetting of textual knowledge.
+Table 3:Ablation study on different training settings. Llama-1B
+is employed as the backbone LLM. LQ and WQ refer respec-
+tively to the LLaMA-Questions and Web Questions datasets.
+Model ASR↓SER↑SQA↑ SQQA↑(LQ) SQQA↑(WQ)
+V1 3.40 68.1 32.3 19.7 22.0
+V2 3.44 65.1 30.5 18.3 22.9
+V3 3.42 66.3 31.3 18.3 23.2
+V4 3.30 70.3 33.0 20.7 26.0</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct an ablation study to investigate how trajectory
+alignment lossL T Ashould be applied, focusing on the align-
+ment granularity and the choice of aligned layers. Specifically,
+we aggregate the representations at each layer of the trajectories
+Γx→yslm andΓ x→yllm into one token per layer, and conduct coarse-
+grained alignment accordingly (V1). We also consider two vari-
+ants that align only partial trajectories: aligning the trajectories
+formed by the first half of the layers (V2) and aligning those
+formed by the second half of the layers (V3). For comparison,
+the full model (V4) applies theL T Ato all layers and performs
+fine-grained, token-wise alignment. The experimental results
+are reported in Table 3. Comparing V1 and V4, we observe that
+finer-grained supervision provides richer and more informative
+guidance, leading to better performance. Comparing V2, V3,
+and V4 further </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>indicates that applying trajectory alignment loss
+across all layers yields the largest performance gains.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +313,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +329,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-01</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:12:01</li><li>Last seen by Paper Scout: 2026-12-07 08:12:01</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-01</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:12:01</li><li>Last seen by Paper Scout: 2026-12-07 14:49:14</li></ul>
             <ul><li>arXiv: 2612.01443</li><li>arXiv IDs: 2612.01443</li></ul>
           </section>
           <section class="detail-panel">

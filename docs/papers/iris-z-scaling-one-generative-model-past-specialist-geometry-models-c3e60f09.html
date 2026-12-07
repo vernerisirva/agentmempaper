@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Iris-Z: Scaling One Generative Model Past Specialist Geometry Models</h1>
           <p class="hero-copy">Alejandro Cañada, Chema Garabito</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,397 @@
             <p>Language moved from many task-specific models to one unified model: a single generative model with a single generative training task that handles all of them within the same backbone, and keeps improving with data, parameters and compute. We believe the bitter lesson applies just as much to computer vision, 3D and s...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The technical report delivers a substantive conceptual and empirical contribution with clear architectural formulations, transparent implementation parameters, and comprehensive comparative evaluations on standardized external benchmarks. The claims are well aligned with the data, limitations are honestly acknowledged, and code/models are provided.</p>
+      <p>The work explicitly discusses primary limitations: predictions are relative (up to log scale and shift) rather than metric, inference is roughly 37x slower than specialized feed-forward networks due to 40 diffusion passes, high-resolution sets above ~1024x1024 were excluded from evaluation, and slight generative quality drift occurs [Ecbcf34d9f6c7fba5-B0031, Ecbcf34d9f6c7fba5-B0040, Ecbcf34d9f6c7fba5-B0041].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:11:56.285388+00:00.</p>
+        <p>Coverage: 37184 of 37184 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A B S T R A C T
+We present Iris-Z, a single generative model that produces images and their depth together. The same set of
+weights generates an image and its depth from a prompt, estimates depth from a photograph and paints an image
+onto a given depth map. Monocular depth estimation has long been the domain of specialised architectures, and
+we ask whether a general generative model can match them without any task-specific design. Iris-Z adds no
+specialised layers and is trained with one generative objective. With enough scale it surpasses state-of-the-art
+specialist models on established depth benchmarks while keeping the image-generation abilities of the backbone
+it started from. These results suggest that, as in language, effort in visual and spatial understanding is better spent
+on general models trained at scale than on task-specific architectures. We release two models to the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ahead of MoGe-3 on aver-
+age on MoGe-3&#x27;s own benchmarks at the resolutions
+it was trained for, and it still performs the generation
+tasks it handled before our training. Each step of scale
+we added (more data, a full fine-tune, a larger back-
+bone) lowered the error without any depth-specific
+layer Fig. 2b). We read this as evidence that general
+generative models can overtake specialized geometry
+models as they scale.
+Our contributions are:
+Iris-Z, a generative model that denoises image and
+depth jointly in one sequence and serves four tasks
+with one set of weights, released in two sizes, Iris-
+Z-big and Iris-Z-small.
+State-of-the-art affine-invariant depth perfor-
+mance on Marigold&#x27;s and MoGe-3&#x27;s benchmarks
+Sec. 6).
+Evidence that the improvement in depth estimation
+comes from scale rather than task design. Across
+three runs we changed only the training data and
+the backbone size, and </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each run lowers the depth
+error Sec. 6).
+P R E P R I N T · 2 0 2 6 · S P E R I D L A B S R E S E A R C H I R I S - Z T E C H N I C A L R E P O R T · 2
+2.5 3.0 3.5 4.0 4.5
+AbsRel × 100
+Marigold V2
+MoGe-3
+Iris-Z-small
+Iris-Z-big
+4.10
+3.12
+3.11
+2.92
+a  Depth accuracy on Marigold&#x27;s benchmarks
+LoRA
+9B · 0.2M
+Iris-Z-small
+9B · 3.8M
+Iris-Z-big
+32B · 3.6M
+3.00
+3.25
+3.50
+3.75
+4.00
+4.25AbsRel × 100
+MoGe-3
+Marigold V2
+3.99
+3.27
+3.13
+3.83
+3.11
+2.92
+b  Scaling data and model capacity
+10 passes
+40 passes
+1 4 10 40
+Transformer passes per image
+2.9
+3.0
+3.1
+3.2
+3.3
+3.4
+MoGe-3
+c  Accuracy vs. cost
+Iris-Z-small
+Iris-Z-big
+F I G . 2 Iris-Z on Marigold V2&#x27;s benchmarks, mean AbsRel ×100 (lower is better). a: Our two models vs Marigold V2 and MoGe-3. b: scal-
+ing: a LoRA on Iris-Z-small&#x27;s backbone that saw 0.2M frames, a full fine-tune of it Iris-Z-small) that saw 3.8M unique frames, then Iris-Z
+big, a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>visual encoders for understanding and genera-
+tion [44], and BAGEL and PixelUMM train such models
+at larger scale [ 7, 8].
+Scaling visual generators. Diffusion transformers
+improve predictably with compute [ 45], and rectified-
+flow transformers show smooth scaling of validation
+loss that tracks human preference up to billions of
+parameters [ 46]. Whether the geometry a genera-
+tor learns scales the same way is less studied. Our
+scaling path Fig. 2b) is a first data point for the depth
+modality.
+03 · Method
+Iris-Z starts from a pretrained text-to-image diffusion
+transformer, and the only parameters we add are a
+learned modality embedding, with no depth head and
+no second network. Depth is encoded as an image
+by the same autoencoder that encodes the image and
+placed in the same token sequence, and training uses
+the base model&#x27;s flow-matching loss together with a
+loss on the decoded </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>depth. Below we describe how
+image and depth share one sequence Fig. 3), how
+depth is represented, which tasks are trained, and
+how we sample. The backbones, training settings and
+data are in Sec. 4.
+Image and depth in one sequence. The image and
+depth latents form one token sequence together with
+the prompt. Each token carries three embeddings that
+identify it. The spatial position embedding (the back-
+bone&#x27;s rotary row and column) is the same for the
+image token and the depth token of a patch, so the
+model can match tokens that describe the same point
+of the scene. The sequence position embedding , an
+extra rotary coordinate the backbone already uses to
+tell several input images apart, is 0 for image tokens
+and 1 for depth tokens. A learned modality embed-
+ding labels each token as generated image, gener-
+ated depth, given image or given depth. In addition,
+image and depth each carry </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their own flow-matching
+time t. Whichever is generated follows the rectified-
+flow objective of the base model [ 20, 46] at its own t,
+and whichever is given is fed clean and modulated
+with t = 0 . Because attention runs over the whole
+sequence, image and depth condition each other at
+every step of denoising.
+Depth as an image. Depth is stored as per-image
+normalized log ray distance. The 2nd to 98th per-
+centile of an image&#x27;s log distance is mapped to
+[−1, 0.95], so every image uses the same range and
+the prediction is defined up to a scale and shift in log
+space. Sky is set to +1, which leaves a margin be-
+tween the farthest real depth and the sky. The normal-
+ized map is copied into three channels and encoded
+by the unchanged image autoencoder, and decod-
+ing averages the three channels. At inference, pixels
+above 0.975, halfway between the depth range and
+the sky value, are marked </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as sky. These values are
+for Iris-Z-big. Iris-Z-small uses the full range [−1, 1],
+with no margin reserved for sky.
+Multiple tasks with the same weights. Each train-
+ing sample draws one of five tasks. In the joint task,
+image and depth are noised to the same time and both
+are scored (prompt → RGBD. With the image given ,
+only the depth is denoised (image → depth), and with
+the depth given, only the image is (depth → image). In
+the independent task, image and depth are noised to
+independent times. In the image-only task, the depth
+stays pure noise and only the image is scored (prompt
+→ image), which keeps plain text-to-image genera-
+tion in training and prevents the model from drifting
+away from the base model&#x27;s images. A second loss
+decodes the depth the model currently predicts and
+compares it with the target in pixel space. Captions
+are dropped for a share of samples, so image → </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use two open text-to-image transformers from
+the FLUX.2 family as backbones [ 18, 19]. Iris-Z-big
+starts from FLUX.2 [dev] 32B parameters, Mistral
+Small 24B text encoder) and Iris-Z-small from FLUX.2
+[klein] Base 9B Qwen38B text encoder). Both are
+full fine-tunes of the transformer, with the autoen-
+coder and the text encoder frozen. FLUX.2 [dev] is
+guidance-distilled, so we remove its guidance embed-
+ding and train classifier-free guidance back through
+caption dropout. The modality embedding is initial-
+ized at zero, so training starts from the unchanged
+base model.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both models are trained with AdamW in bf16 mixed
+precision and with sharded data parallelism. The
+decoded-depth loss takes the clean depth latent im-
+plied by the prediction, ˆx0 = xt − t v, decodes it with
+the frozen autoencoder and computes an L1 to the tar-
+get over valid pixels, weighted by (1 − t) so that near-
+clean steps count most. It is added with weight 1 to
+the flow-matching loss of every sample whose depth
+is scored. On sources with sparse or holed depth Li-
+DAR, stereo, relative reconstructions), depth is super-
+vised only by this decoded loss, on measured pixels
+only. We keep two exponential moving averages of
+the weights. The slower one is better on every bench-
+mark for both models, and it is the one we release.
+Iris-Z-big trains at a constant learning rate that is an-
+nealed linearly to zero at the end of training, while
+Iris-Z-small keeps a constant learning rate </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Iris-Z-small was trained on about 3.8M unique RGB
+D frames and Iris-Z-big on about 3.6M, drawn from
+real indoor captures, driving scenes with LiDAR and
+stereo, multi-view reconstructions, rendered scenes
+and generated images. Every source was converted
+to ray distance, in meters where the source has a met-
+ric scale. Sensor holes and sparse LiDAR are kept
+as holes rather than filled. Sky follows one rule per
+source and is stored as a fixed far value. Every frame
+has a dense caption, used as the prompt, and images
+are stored at about 5122 and 10242 pixels. Validation
+frames are held out per source and split by scene, and
+we do not train on the benchmark datasets.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Image → depth runs 4 steps from each of 10 seeds.
+Each seed&#x27;s prediction is the average of the clean-
+depth estimates ˆx0 = xt − t v from its last two steps.
+The seeds are aligned to a reference by least-squares
+scale and shift in log space and reduced by the per-
+pixel median, for 40 transformer passes per image.
+Images under 0.5 MP run at about 5122 pixels, larger
+ones at about 10242 (with one exception on MoGe-3&#x27;s
+benchmarks, Sec. 5). The benchmark then fits its own
+alignment to the result, as for any model.
+Prompt → image and prompt → RGBD use 50 steps
+P R E P R I N T · 2 0 2 6 · S P E R I D L A B S R E S E A R C H I R I S - Z T E C H N I C A L R E P O R T · 5
+with classifier-free guidance 3.5 for Iris-Z-big, 4.0 for
+Iris-Z-small). For prompt → RGBD the depth of the
+joint generation can be used as is, or re-estimated
+from the finished image with the image → depth sam-
+pler, which is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A depth estimator that forgets how to draw would be
+just another specialist. We generate with fixed held-
+out prompts and seeds and compare with the un-
+touched base model on the same inputs Tab. 1, Fig. 4)
+to ensure that Iris-Z is in fact a general model.
+Prompt adherence holds as CLIP stays within 0.4 of
+the base model, slightly above it for Iris-Z-small. Im-
+ages keep the base model&#x27;s subject and composi-
+tion (similarity 0.88–0.89. Preference scores drop
+HPSv2.1 24.3 against 26.7 for Iris-Z-big) as the mod-
+els drift a little toward the look of their training data.
+That same drift makes Iris-Z-big&#x27;s images more pho-
+tographic 0.48 against 0.38.
+T A B . 1 Prompt → image against the untouched base model,
+same prompts and seeds, 50 steps with guidance. CLIP [ 21]:
+100× the image–prompt cosine. Sim.: CLIP cosine to the base
+model&#x27;s image 1 = identical). Photoreal: CLIP&#x27;s zero-shot </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FLUX.2 [klein] 27 .46 – 0.41 24.50
+Iris-Z-small 27 .74 0.875 0.34 24.01
+FLUX.2 [dev] 27 .85 – 0.38 26.71
+Iris-Z-big 27 .42 0.888 0.48 24.30
+F I G . 4 Same prompt and seed. Top: the untouched base model.
+Bottom: Iris-Z, the image from a joint RGBD generation.
+05 · Evaluation
+Benchmarks. We evaluate on two benchmark
+suites, each run exactly as its paper defines it.
+Marigold&#x27;s uses NYUv2, KITTI, ETH3D, ScanNet and
+DIODE with Marigold V2&#x27;s split lists and masks 3,331
+images), scored after RANSAC scale-and-shift align-
+ment in log depth. MoGe-3&#x27;s uses NYUv2, KITTI,
+ETH3D, iBims-1, Sintel, DIODE and HAMMER with
+MoGe&#x27;s masks 4,470 images), scored after MoGe&#x27;s
+relative-error L1 alignment. We report AbsRel ×100.
+Sets and resolution. We leave out two of MoGe-3&#x27;s
+nine sets, Spring 2 MP and Synth4K 8 MP, because
+both models were trained at up to about 10242 pixels
+and these sets test </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>resolutions we did not train for.
+ETH3D, also high resolution, stays because it is one
+of Marigold V2&#x27;s benchmarks too. On Marigold&#x27;s suite
+we keep the rule of Sec. 4.4 (under 0.5 MP at about
+5122, larger at about 10242). On MoGe-3&#x27;s suite, KITTI,
+whose ground truth is sparse LiDAR, also runs at about
+10242.
+Baselines. We run Marigold V2 (a single-step model
+by design, one pass) and MoGe-3 ViTG, resolution
+level 9, 3 refinement steps) with our code on the same
+pixels. Each table also lists the numbers published in
+that benchmark&#x27;s paper, for the models it reports.
+06 · Results
+MoGe-3&#x27;s protocol. On MoGe-3&#x27;s own benchmarks
+and alignment Tab. 3, Fig. 5), Iris-Z-big is the most
+accurate model on average 3.56 against 3.70 for
+MoGe-3 and on six of the seven sets, while MoGe-
+3 keeps DIODE. Iris-Z-small is ahead of MoGe-3 on
+NYUv2 and HAMMER and behind on average 3.84.
+Marigold&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MP)
+−16%
+−13%
+−13%
+−7%
+−4%
+−2%
++20%
+F I G . 5 Iris-Z-big against MoGe-3 on MoGe-3&#x27;s benchmarks and
+alignment, per set. Black bars mark sets where ours is better.
+Scale. The same recipe was run three times with
+more scale each time Fig. 2b). A LoRA that saw
+0.2M frames scored 3.83 with 40 passes, already
+ahead of Marigold V2. A full fine-tune that saw about
+3.8M unique frames, Iris-Z-small, brought it to 3.11,
+and moving to the 3.5 × larger backbone, Iris-Z-big,
+brought it to 2.92 with fewer unique frames (about
+3.6M. With 10 passes the same three runs score 3.99,
+3.27 and 3.13 Iris-Z-big at an earlier checkpoint). The
+larger backbone is better on both tables, and the
+depth representation and losses were the same in all
+three runs.
+Cost. Tab. 2 sets accuracy against cost. One step of
+Iris-Z-big takes 0.35 s at5122 and 1.4 s at 10242 on one
+H200, so one prediction 40 passes) takes </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Iris-Z-big 2.92 3.56 15 s
+Iris-Z-small 3.11 3.84 4.8 s
+MoGe-3 3.12 3.70 0.4 s
+T A B . 3 MoGe-3&#x27;s protocol: relative-error L1 alignment, AbsRel ×100 (lower is better), on seven of its nine sets Sec. 5). Reported: as pub-
+lished in MoGe-3&#x27;s paper [ 11] Table C.1, affine-invariant depth). Our runs: run and scored by our code on the same pixels. The ten models
+with the lowest mean, plus the reference model as its own paper reports it. Shaded bold: best per column.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reported
+Depth Pro 3.67 5.12 4.97 3.23 15.8 3.30 4.66 5.82
+InfiniDepth 3.97 5.13 4.62 3.13 14.4 3.77 4.94 5.71
+Pixel-Perfect Depth 3.29 4.66 3.27 2.94 14.1 2.99 3.95 5.03
+UniDepth V2 2.96 3.85 2.94 2.64 13.4 2.48 4.04 4.62
+UniK3D 2.81 3.81 2.98 2.54 13.6 2.47 3.57 4.54
+MoGe-2 2.88 3.74 2.80 2.37 13.4 2.72 3.12 4.43
+MoGe-3 ViTG 2.62 3.42 2.03 2.08 10.9 2.34 2.65 3.72
+Our runs
+Marigold V2 3.34 4.96 4.83 2.81 14.88 2.80 4.18 5.40
+MoGe-3 2.63 3.41 2.01 2.07 10.85 2.30 2.65 3.70
+Iris-Z-small 2.40 3.53 2.18 2.20 11.50 2.22 2.88 3.84
+Iris-Z-big 2.28 2.98 1.87 1.99 10.67 1.93 3.18 3.56
+P R E P R I N T · 2 0 2 6 · S P E R I D L A B S R E S E A R C H I R I S - Z T E C H N I C A L R E P O R T · 7
+T A B . 4 Marigold&#x27;s protocol: RANSAC alignment in log depth, AbsRel ×100 (lower is better). Reported: as published in Marigold V2&#x27;s pa-
+per [16] Table 1, one decimal; † π3 trains on ScanNet, not </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>zero-shot). Our runs: run and scored by our code on the same pixels. The ten
+models with the lowest mean, plus the reference model as its own paper reports it. Shaded bold: best per column.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reported
+InfiniDepth 4.3 6.1 4.7 8.7 6.4 6.04
+MoGe-2 3.1 5.0 3.1 6.9 9.6 5.54
+PPD 1024 4.1 4.3 4.6 7 .0 6.8 5.36
+Lotus-2 3.7 4.1 4.0 6.7 6.5 5.00
+FE2E 3.8 3.8 4.3 6.5 5.6 4.80
+Marigold V2 3.6 2.8 3.7 5.4 5.2 4.14
+π3 2.9 2.9 2.1 † 5.9 4.4 3.64 †
+Our runs
+Marigold V2 3.58 2.78 3.65 5.41 5.07 4.10
+MoGe-3 2.65 2.06 2.86 3.98 4.03 3.12
+Iris-Z-small 2.07 2.12 2.56 4.58 4.22 3.11
+Iris-Z-big 1.90 1.76 2.25 4.16 4.50 2.92
+07 · Discussion
+Toward one model. We set out to test whether a
+model that only knew RGB could learn the geometry
+of what it paints while remaining a generator. Iris-
+Z-big now beats MoGe-3, a model built for this one
+task, at the resolutions we trained on, and it still gen-
+erates images close to those of its base model. Video
+and image generators show the same pattern on other
+tasks [ 5, 6], which suggests that one model could
+learn every modality of a scene together and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>keep
+improving with data and compute. Depth is the first
+modality we added, and normals, segmentation and
+multi-view geometry are next.
+Limitations. Depth is still relative. The prediction is
+defined up to a scale and shift in log space, so Iris-Z
+gives neither metric distances nor the camera, while
+MoGe-3 predicts both. We plan to close this gap by
+adding one more group of tokens to the same se-
+quence that predicts the camera intrinsics. With the
+camera known, the depth map becomes a point cloud
+from which the shift can be recovered, leaving a sin-
+gle global scale. Resolution. We train at up to about
+10242 pixels and do not evaluate on 2 to 8 MP im-
+ages Spring, Synth4K. Cost. Each prediction takes
+40 passes of a 9B or 32B transformer, about 37 times
+slower than MoGe-3 Sec. 6). We accepted that trade
+on purpose, because the open question was whether
+one generative model could </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>match the specialists at
+all, and image generation has already shown how to
+make such models faster through distillation. Gener-
+ation drift. Generated images move toward the look
+of the training data. The human preference score of
+Iris-Z-big falls from 26.71 to 24.30, prompt adherence
+drops slightly CLIP 27 .42 against 27 .85 and photore-
+alism rises. Single images. We evaluate one image at
+a time, so consistency across video frames or views
+is not measured.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reported
+Depth Pro 98.2 96.8 96.4 98.3 80.1 99.6 95.6 95.00
+InfiniDepth 97 .7 96.2 96.5 98.5 81.8 99.1 95.2 95.00
+Pixel-Perfect Depth 98.4 97 .3 98.6 98.6 82.0 99.2 96.6 95.81
+UniDepth V2 98.6 98.1 98.5 98.4 83.2 99.6 96.5 96.13
+UniK3D 98.6 98.1 98.6 98.4 83.2 99.6 97 .0 96.21
+MoGe-2 98.6 98.1 99.1 98.9 82.3 99.5 97 .6 96.30
+MoGe-3 ViTG 98.7 98.4 99.5 98.9 86.9 99.6 98.0 97 .14
+Our runs
+Marigold V2 98.44 96.64 97 .71 98.49 80.01 99.46 95.82 95.22
+MoGe-3 98.66 98.40 99.54 98.86 86.86 99.58 98.13 97 .15
+Iris-Z-small 98.76 98.48 99.13 98.80 85.30 99.59 97 .59 96.81
+Iris-Z-big 98.85 98.85 99.34 99.10 86.64 99.38 97 .05 97 .03
+T A B . 6 Marigold&#x27;s protocol, δ1 in % (higher is better). Reported: as published in Marigold V2&#x27;s paper [ 16] Table 1, one decimal; † π3 trains
+on ScanNet, not zero-shot). Our runs: run and scored by our code on the same pixels. Same models as Tab. 4. Shaded bold: </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reported
+InfiniDepth 97 .6 95.4 96.9 92.3 95.8 95.60
+MoGe-2 98.4 96.2 98.3 89.9 84.5 93.46
+PPD 1024 97 .7 98.0 97 .2 95.5 95.9 96.86
+Lotus-2 97 .6 98.6 97 .2 94.1 95.5 96.60
+FE2E 97 .6 98.7 97 .1 96.0 96.4 97 .16
+Marigold V2 98.0 99.2 97 .9 97 .4 97 .1 97 .92
+π3 98.7 98.9 99.1 † 96.7 96.8 98.04 †
+Our runs
+Marigold V2 98.01 99.15 97 .89 97 .42 97 .05 97 .90
+MoGe-3 98.49 99.62 98.31 98.30 97 .57 98.46
+Iris-Z-small 99.25 99.53 98.71 98.04 98.00 98.71
+Iris-Z-big 99.28 99.56 98.85 98.59 97 .65 98.78
+P R E P R I N T · 2 0 2 6 · S P E R I D L A B S R E S E A R C H I R I S - Z T E C H N I C A L R E P O R T · 1 4</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +481,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

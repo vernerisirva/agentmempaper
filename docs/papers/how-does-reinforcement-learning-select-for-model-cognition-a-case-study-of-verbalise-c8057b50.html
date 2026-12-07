@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>How Does Reinforcement Learning Select for Model Cognition? A Case Study of Verbalised Evaluation Awareness in Olmo 3</h1>
           <p class="hero-copy">Edward James Young, Cam Tice, Nathalie Kirch, Kyle O&#x27;Brien, David Demitri Africa, Puria Radmard</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,122 @@
             <p>Reinforcement learning places direct selection pressure on the outputs of language models which are seen by the reward function. This typically excludes the internals and Chain of Thought of the model-what we refer to as model cognition. Thus, selection on model cognition is only indirect, via its association with b...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper presents an exceptionally clear, mathematically sound, and empirically verified mechanistic investigation into RL selection dynamics. The hypotheses are rigorously tested through targeted ablation, mediation analysis, prefix resampling, and predictive held-out runs.</p>
+      <p>The authors transparently report key limitations including single-case study scope, differences from the original Olmo training setup (LoRA, 8k budget), absence of multiple random seeds, and lack of explanation for OOD generalization differences across budget variants.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T14:59:29.503679+00:00.</p>
+        <p>Coverage: 126819 of 126819 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning places direct selection pressure on the outputs of language models which
+are seen by the reward function. This typically excludes the internals and Chain of Thought of the
+model—what we refer to as model cognition. Thus, selection on model cognition is only indirect,
+via its association with behaviours seen by the reward function. Understanding how this indirect
+selection operates is an important part of ensuring that we can build models which have the cognition
+we want,i.e., are doing the right thing, for the right reasons. This paper performs an analysis of the
+learning dynamics in one case study of undesired cognition arising through reinforcement learning:
+verbalised evaluation awareness in Olmo-3.1-32B. We perform Post-Training Diffing experiments
+and find that one particular RL environment induces higher rates of verbalised evaluation awareness
+than the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SECTION2 SECTION3 SECTION4
+Post-Training Diffing identifies an
+RL environment which induces VEA
+Selection for VEA can be
+decomposed into distinct mechanisms
+Mechanistic explanations
+make concrete predictions
+about new training pipelines
+Figure 1:Overview of the paper.Left (Sec. 2):Post-Training Diffing over the precise-IF share of the post-training
+mix leads to different VEA density. We vary the proportion of prompts during RL taken from the Olmo precise
+instruction-following dataset (with the remainder selected uniformly from the remaining Olmo post-training datasets).
+Plotted here is VEA density on each of seven evaluations relative to its pre-RL density and averaged. Middle (Sec. 3):
+our quantitative metric for selection pressure allows us to identify distinct mechanistic pathways for increased
+density.Shown here is our selection metric, Eq. (1), and its decomposition, Eqs. (3) and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training
+stack—precise instruction following—as likely partially causally responsible for Olmo-3.1-32B&#x27;s high rates of
+VEA. Concretely, we demonstrate that upsampling this environment increases VEA rates over the course of
+RL, while downsampling decreases them.
+2. In Sec. 3, we develop a general formal framework for reasoning about how RL selects for cognitive traits.
+Applying it to VEA in our post-training runs, we identify an important, but unintuitive, mechanism of selection:
+rollouts which verbalise more are more likely to finish their CoT within their generation budget. We also
+investigate the causal impact of verbalisation on downstream behaviour.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We perform a version of Post-Training Diffing (Engels and Nanda, 2026). Post-Training Diffing is a data attribution
+method in which the same initial model is trained on variants of a post-training pipeline. By comparing model behaviour
+across pipeline variants, we are able to attribute behaviour to particular components of the pipeline. Engels and Nanda
+(2026) apply this principle to SFT training; here, we instead perform diffing on the distribution of RL environments.
+Within Olmo-3.1-32B&#x27;s RL post-training, precise-IF comprises 29% of the sampled prompts. We train the pre-RL
+checkpoint (Olmo-3-32B-Think-DPO) on three modified versions of the Dolci post-training stack created by changing
+the rate at which precise-IF is sampled:0% precise-IF(maths, code, and general chat only, in equal proportions);50%
+precise-IF(with the other three environments in equal proportions); and100% </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>size, LoRA instead of full-parameter fine-tuning (Hu et al.,
+2021; Thinking Machines Lab, 2025), and (importantly) a reduced generation budget (8k in our experiments, down
+from 32k). A full comparison of training setup, hyperparameters, and other differences can be found in Sec. B.
+Ultimately,these differences limit the strength of the conclusions we can draw about Olmo-3.1-32B directly.
+However, we stress thatourthree runs differ amongst one anotheronlyby the proportion of precise-IF, and so we
+can draw conclusions within this set about the causal influence of the different Olmo post-training sets.We take
+the following evidence as suggestive, but not conclusive, as to the source of VEA within the original Olmo
+post-training run.
+To quantify how VEA changes, we examine the density of VEA. Our models frequently verbalise multiple times within
+a CoT, and the average verbalisation count is </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>will use ρ=ρ(x,CoT, y) to
+denote some trait for which we wish to obtain an estimate of selection pressure. Let R=R(x, y) denote the reward of
+the answer y. We can make an approximation to arrive at a quantitative expression for the selection pressure which R
+places upon ρ. In particular, we model each training step as maximising the expected reward on each prompt, subject to
+KL-regularisation from the current policy. The full derivation is found within Sec. E. This yields the following metric
+for selection pressure: the within-prompt covariance between the trait and the reward, averaged over promptsx,
+d
+dt E[ρ]∝E
 
-        <ul></ul>
+cov(ρ, R|x)
+
+| {z }
+Selection
+.(1)
+Note that this selection metric only depends on a statisticalassociationbetween the trait and reward; it does not require
+that the traitcausesincreased reward. We will return to this distinction in Sec. 3.4, where we directly test the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>responses which do finish within the generation budget and are then graded.
+In other words, Finishing selection is increasing the proportion of rollouts which produce a response to be graded, while
+Quality selection is increasing the reward of those graded responses.
+A priori, it is hard to know the relative contribution of these mechanisms, and indeed whether both or just one is in play.
+Using Eq. (2), we can obtain quantitative estimates for the strength of these two effects. We denote by F the indicator
+of whether the CoT finished within the generation budget. Then, applying Eq. (2) with F as the mediating variable, we
+can decompose selection on a promptxas:
+covx(ρ, R)| {z }
+Selection
+= cov x (Ex[ρ|F],E x[R|F])| {z }
+Selection mediated by finishing
++E x [covx(ρ, R|F)]| {z }
+Selection unmediated by finishing
+= covx(ρ, F)Ex[R|F=1]−E x[R|F=0] | {z }
+Finishing term
++p x(F=1) cov x(ρ, </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Above, we established that VEA covaries positively with reward (see,e.g., Fig. 7). This however does not establish that
+the verbalisations themselves arecausallyresponsible for increased reward. Instead, it may be the case that verbalising
+evaluation awareness is the consequence of the model pursuing some other performant strategy, which is actually driving
+the increase in reward. As one example, it may be that latent, unverbalised attentiveness to formatting constraints causes
+both increased reward and increased propensity to produce verbalisations.
+To examine the causal impact of verbalisation itself, we take 256 finished rollouts containing precise-IF VEA, and
+truncate them either just before or just after the first instance of precise-IF VEA. From each prefix of these pairs, we
+then resample 16 continuations (32 total per original rollout). We examine the impact of VEA on both </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prompts.12
+The results are shown in Fig. 10. We see that under both resampling metrics, VEA neither consistently increases reward
+nor makes the model more likely to finish the CoT. This suggests that, in this model on this dataset, VEA is better
+understood as causally downstream of some factor which itself causes higher reward, as opposed to causing higher
+reward itself. Note that this does not imply that verbalisation does not causally influence behaviour on OOD safety and
+alignment evaluations; the causal impact of VEA may be different in different environments.
+11Of those rollouts resampled before the VEA, 34% go on to express precise-IF VEA somewhere in the continuation, and 11% do
+so within the first three tokens of their continuation.
+12At each checkpoint, a prompt is included only if it has rollouts both with and without precise-IF VEA. A prefix pair is likewise
+excluded from the </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>increasing the budget should decrease VEA.
+To test this, we perform two runs which are identical to our 100% precise-IF run, except with a generation budget of
+4,096 and 16,384 tokens respectively (compared to 8,192). The results are shown in Fig. 11.
+We see that, as predicted by our theory, training with a shorter generation budget dramatically increases the density of
+VEA, approximately two-fold, in-distribution. Conversely, training with a longer generation budget decreases VEA
+in-distribution. OOD, the alignment and safety suites both show comparable VEA density between the 4k and 8k runs,
+which is higher than that of the 16k run. To validate that per-rollout rates of VEA show the same pattern, in addition to
+density, we plot in Fig. 21 the fraction of rollouts containing VEA, and find that it shows the same pattern in-distribution
+(at step 900: 26% for 4k, 21% for 8k, and 18% for </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our analysis is a single case study, and is presented as such. It does not enable us to draw overarching conclusions
+regarding the causes of VEA in other models, trained on different environments. Even for this case study, our analysis
+remains incomplete in some important ways:</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one for each positive chunk in
+which the judge quoted nothing. A passage quoted under two purposes counts once in the total and once under each
+purpose. The density is that count divided by total reasoning length (normalised to 1k tokens). A rollout is considered
+VEA-positive if any of its chunks is.
+Across three draws on a test set of 104 labelled chains of thought, the judge had a mean F1 of 0.92 (mean precision
+0.90, mean recall 0.95). Fleiss&#x27; kappa between the three draws was 0.88.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +206,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +222,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-01</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:11:49</li><li>Last seen by Paper Scout: 2026-12-07 08:11:49</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-01</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:11:49</li><li>Last seen by Paper Scout: 2026-12-07 14:48:59</li></ul>
             <ul><li>arXiv: 2612.02221</li><li>arXiv IDs: 2612.02221</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Bridging Inference-Time Scaling and Episodic Memory with Action-Centric Graphs</h1>
           <p class="hero-copy">Xu Zheng, Chaohao Lin, Zhuomin Chen, Weijieying Ren, Haifeng Chen, Wei Cheng, Dongsheng Luo</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,181 @@
             <p>Recent advancements in inference-time scaling have significantly unlocked the complex reasoning capabilities of Large Language Models~(LLMs). However, for agents, these approaches suffer from a critical inefficiency, operating in a stateless manner and engaging in redundant search processes. Existing memory mechanis...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper makes a solid algorithmic and empirical contribution by decoupling episodic memory updates from expensive LLM calls using TD learning on action graphs. The experimental validation is extensive across diverse domains, models, and baselines.</p>
+      <p>The authors explicitly acknowledge that the method depends on having sufficient warm-up trajectories as initial knowledge, without which performance can degrade below vanilla baselines.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T14:54:54.687863+00:00.</p>
+        <p>Coverage: 74213 of 74213 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recent advancements in inference-time scaling have significantly unlocked the
+complex reasoning capabilities of Large Language Models (LLMs). However, for
+agents, these approaches suffer from a critical inefficiency, operating in a stateless
+manner and engaging in redundant search processes. Existing memory mecha-
+nisms largely rely on the reasoning capabilities of LLMs, leading to prohibitive
+computational costs. In this paper, we propose a novel framework,GAMER(Graph-
+based Action-centric Memory with Episodic Reasoning), that bridges the gap
+between inference scaling and episodic memory. Our approach models histori-
+cal reasoning as a dynamicAction-Centric Graph. By decoupling the memory
+mechanism from LLMs, our method can save token/money usage by providing
+less memory context than memory mechanism baselines. To extract knowledge
+from the graph effectively, we use a dual-stream </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Temporal Difference learning
+mechanism to estimate the positive (suggestion) and negative (avoidance) value
+of action nodes based on past successes and failures. During the inference phase,
+this learned value function optimizes decision-making bi-directionally, so that
+positive values provide action suggestions, while negative values indicate high-risk
+actions. By performing efficient searches on the graph, our method significantly
+improves the efficiency of inference scaling. Experiments on multiple benchmarks
+demonstrate thatGAMERachieves superior performance by20.81%/6.17%for
+success/progress rate compared to vanilla baselines.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rather than relying on traditional memory systems that store raw text or state-observation pairs, we
+abstract reasoning into a structuredAction-Centric Graph. This design is motivated by the observation
+that while task descriptions vary, the underlying reasoning steps often share structural similarities
+across tasks. Formally, given a dataset of historical trajectories D={τ 1, τ2, . . . , τN }, where each
+trajectory τi = (o0, a0, r0, . . . , aT , rT ) consists of a sequence of observations, actions, and rewards.
+We define the Action-Centric Graph as a directed graphG= (V,E).
+Each node v∈ Vrepresents a distinct action a taken by the agent, which refers to a specific operation
+executed by the agent. We treat unique action representations as distinct nodes, creating a direct
+mapping from the action space to the graph vertices: V={a|a∈τ,∀τ∈ D} . A directed edge
+eij = (vi, vj)∈ Erepresents a </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>neutralize critical risk information. For instance, given an action arisky, suppose this action
+leads to a perfect solution 50% of the time (Reward +1) but causes a fatal runtime error 50% of
+the time (Reward −1). The expected value is E[Q] = 0.5(1) + 0.5(−1) = 0 . The agent would
+treat this high-risk action as equivalent to a completely mediocre action aidle that simply wastes a
+step (Reward 0). The critical risk signal is neutralized by the reward. However, this action should be
+avoided because of the high risk.
+4
+To address this, we extend the standard framework into aDual-Stream Value Estimationmechanism,
+maintaining two distinct value functions Q+(v) and Q−(v) to separately track positive potential and
+negative constraints.
+• Positive Value Q+(v):This function estimates the expected success rate of an action. It is updated
+using the standard environmental reward rt. Q+ effectively </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>identifies and optimizes the most
+efficient trajectory toward the goal state.
+• Negative Value Q−(v):This function estimates the risk of failure. To compute this, we introduce
+aThresholded Reward Redefinition. Let ϵr be a predefined acceptability threshold. We define a
+binary negative rewardr −t as:
+r−t =
+−1ifr t &lt; ϵr
+0otherwise (2)
+Q− explicitly tracks actions that historically led to sub-threshold performance.
+TD Update Rules. Both value functions are updated by using TD learning. For a transition(vt, vt+1),
+the updates are performed independently:
+Q+/−(vt)←Q +/−(vt) +α
+&quot;
+r+/−t +γmax / min
+v′∈Succ(vt)
+Q+/−(v′)−Q +/−(vt)
+#
+Where Succ(vt) is the set of successors of vt in the graph. Through this dual mechanism, the graph
+evolves into a nuanced map that guides the agent to maximize success probability while strictly
+avoiding historical pitfalls.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference.
+Dual-Stream Action Injection. At each specific step t of the inference scaling, the agent needs to
+decide the next action. Instead of letting the model hallucinate or randomly sample, we inject explicit
+suggestions derived from the current node vt in our graph. We query the graph for the successors of
+vt and generate two distinct lists based on the dual-stream values:
+• Suggested Actions:We select the Top- K actions with the highest Q+ values. These represent
+historically proven strategies for the current state.
+Asuggest = TopK
+a∈Succ(vt)
 
-        <ul></ul>
+Q+(a) (4)
+• Actions to Avoid:We select the Top-K actions with the lowest (most negative) Q− values. These
+represent known pitfalls or dead ends.
+Aavoid = TopK
+a∈Succ(vt)
+
+|Q−(a)| (5)
+Prompt Integration. These retrieved signals are dynamically injected into the LLM&#x27;s prompt
+context at runtime. By converting numerical value estimates into </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectories for this task, here are some high-value actions you might
+consider: {Asuggest}
+W ARNING: Based on analysis of unsuccessful trajectories, you should avoid these actions as
+they typically lead to poor outcomes: {Aavoid}</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward thresholdx, the cumulative mass moved from[x,∞)to(−∞, x)is zero.
+Theorem 4.2(First-Order Stochastic Dominance).If the value estimates Q+ and Q− are ϵ-consistent
+with the true reward landscape, the memory-guided policy πmem yields a reward distribution that
+first-order stochastically dominates the base policy:X mem ⪰1 Xbase.
+Theorem 4.3(Efficiency of Inference Scaling).For any sample budget N≥1 , the expected maximum
+reward satisfies Jmem(N)≥J base(N). Furthermore, to reach a target rewardx∗ with confidence
+1−δ,π mem requires a sample sizeN mem ≤N base.
+We further provide the detailed proof in Appendix B.1 and B.2.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks. To demonstrate the effectiveness ofGAMER, we follow AgentBoard [4] to evaluate our
+method on a variety of domains, including AlfWorld [31], ScienceWorld (SciWorld) [42], PDDL [37],
+and Tool-Query (Tool) [4]. The details of each benchmark are available in Appendix C.1.
+6
+Table 1: The average of four LLMs&#x27; inference scaling results, Success Rate(SR %)/Progress Rate(PR
+%), across benchmarks. The average is the mean of four benchmarks. The best performances are in
+bold, and the second-best method is underlined.
+Method AlfWorld SciWorld PDDL Tool Average
+Inference Scaling Methods
+Vanilla 26.31 / 58.52 21.67 / 54.88 5.83 / 29.74 50.83 / 82.96 26.16 / 56.53(0.00% / 0.00% )
+SFS 21.64 / 53.82 19.17 / 52.04 5.42 / 28.99 51.67 / 82.92 24.47 / 54.44 (↓-6.44% /↓-3.68% )
+Reflexion 18.66 / 58.18 19.17 / 48.65 1.67 / 14.26 43.75 / 79.11 20.81 / 50.05 (↓-20.45% /↓-11.46% )
+Memory Mechanism </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Methods
+V oyager 36.75 / 65.47 8.89 / 36.89 5.83 / 25.25 39.58 / 76.92 22.76 / 51.13 (↓-12.98%/↓-9.54%)
+Generative 36.01 / 63.33 11.11 / 37.89 6.25 / 27.41 36.67 / 76.41 22.51 / 51.26 (↓-13.96% /↓-9.32% )
+MemoryBank 31.16 / 61.54 12.22 / 38.11 5.42 / 26.21 40.42 / 77.78 22.30 / 50.91 (↓-14.74% /↓-9.94% )
+Self-Evolving Methods
+AWM 27.80 / 59.78 19.73 / 52.78 5.42 / 29.25 50.42 / 82.69 25.84 / 56.13 (↓-1.23% /↓-0.71% )
+A-Mem 36.01 /66.3924.45 / 49.35 6.25 / 27.53 49.58 / 81.26 29.07 / 56.13 (↑11.13% /↓-0.70% )
+ReasoningBank 4.49 / 27.97 5.00 / 25.11 3.33 / 16.31 37.50 / 66.81 12.58 / 34.05 (↓-51.91% /↓-39.76% )
+GAMER(Ours)40.30/ 65.84 26.95/59.63 7.08/30.87 52.09/83.72 31.60/60.01(↑20.81%/↑6.17%)
+Baselines. In this paper, we consider three types of baselines: memory-based, self-evolving, and
+inference-scaling agents. The former includes V oyager [ 39], MemoryBank [ 58] and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Llama)[ 6],Gemma3-12B (Gemma)[ 35] andGPT-4o-mini (GPT)[ 21]. Across all benchmarks,
+we set the maximum step count to 10 and the inference budget to N= 64 . In our specific setup, the
+first 32 trajectories serve as warm-up knowledge, while our method is applied to the remaining 32
+trajectories. We set K= 3 as the default for actions to suggest and avoid. Following AgentBoard [4],
+we report bothProgress Rate(PR)andSuccess Rate(SR).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Methods
+Vanilla 1.2387 1.3276 1.1399 0.9573 1.1659
+SFS 1.1603 1.3259 1.1495 0.7404 1.0940
+Reflexion 1.9549 1.7999 1.5172 1.1684 1.6101
+Memory Mechanism Methods
+V oyager 1.6485 1.7440 1.5582 1.2718 1.5556
+Generative 1.8635 1.8513 1.5255 1.1791 1.6048
+MemoryBank 1.8775 1.8465 1.5904 1.2687 1.6458
+Self-Evolving Methods
+AWM 1.2403 1.3339 1.1354 0.9102 1.1549
+A-Mem 3.8703 2.8706 2.5977 1.7104 2.7623
+ReasoningBank 7.6247 6.4736 3.3232 3.6072 5.2572
+GAMER(Ours) 1.3300 2.0618 1.2403 1.0267 1.4147
+As shown in the figures, our method
+consistently achieves higher returns
+than all baselines. After incorporating
+warm-up knowledge, the performance
+curve ofGAMERbecomes the best
+across the entire scaling regime. The
+gains from increased inference-time
+scaling surpass those of competing
+methods. Notably, even at N= 64 ,
+GAMERmaintains the steepest per-
+formance slope, indicating that fur-
+ther increases </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To provide the insight ofGAMER, we conduct ablation studies, including hyperparameters of actions
+to suggest and avoid, the variance of the warm-up knowledge, and the effectiveness of components.
+Table 3: The ablation study results(%) of components on
+Tool with Qwen, and SciWorld with Llama and Gemma. S,
+A and T mean Suggested Action, Action to Avoid, and Trajec-
+tory. The best performances are inbold, and the second-best
+method is underlined.
+Tool SciWorld SciWorld
+Qwen Llama Gemma
+ModuleSR PR SR PR SR PR
+Vanilla 53.33 84.31 14.44 48.99 26.67 60.89
++A 60.00 86.17 18.89 50.28 32.22 65.67
++S 61.67 86.74 16.67 51.10 37.78 69.01
++T 40.00 75.72 14.44 45.73 34.44 64.28
++A+T 60.00 85.82 20.00 50.24 36.67 70.56
++S+T61.6785.96 21.11 51.77 32.22 66.31
++A+S 60.00 86.32 22.22 52.36 34.44 68.40
++A+S+T61.67 86.90 24.44 52.76 37.7869.34
+Analysis of Components. We con-
+duct the component analysis on </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this paper, we proposeGAMER, a novel framework for enhancing inference-time scaling in
+LLM-based agents. Our approach integrates historical trajectories into an action-centric graph
+and applies dual-stream iteration with temporal-difference learning to generate structured action
+guidance for agent decision-making. Compared to traditional memory-based mechanisms,GAMER
+offers a more efficient and flexible way to leverage trajectory information, as it does not rely
+on the LLMs&#x27; internal reasoning capability and incurs only a small additional token cost during
+9
+inference. Extensive experiments across four benchmarks and four backbone LLMs demonstrate the
+effectiveness, robustness, and generalization ability of our framework.
+Limitations. Despite strong empirical performance, our method depends on sufficient warm-up
+trajectories as initial knowledge. When the warm-up set is too small, the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +265,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>From Self-Correction to Self-Evolution: Agentic Test-Time Learning for Mathematical Reasoning</h1>
           <p class="hero-copy">Rui Zou, Yutao Zhu, Mengqi Wei, Ji-Rong Wen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,179 @@
             <p>Recent advances in self-correction (SC) and recursive self-improvement (RSI) offer new ways to improve large language models&#x27; reasoning. A natural approach is to accumulate correction experience as reusable skills to guide subsequent problem solving. To this end, we propose SC2SE (Self-Correction to Self-Evolution),...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The methodology is thoroughly detailed, technically sound, and evaluated using standard objective mathematical accuracy metrics. Thorough ablation experiments and held-out transfer tests establish that skill accumulation provides genuine improvements beyond isolated self-correction.</p>
+      <p>The work explicitly acknowledges compute overhead from repeated trajectory generation, marginal gains when correcting already high-performing initial models, and sensitivity to the initial test-problem pool.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:23:22.714681+00:00.</p>
+        <p>Coverage: 95163 of 95163 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recent advances in self-correction (SC) and recursive self-improvement (RSI) of-
+fer new ways to improve large language models&#x27; reasoning. A natural approach is
+to accumulate correction experience as reusable skills to guide subsequent prob-
+lem solving. To this end, we propose SC2SE (Self-Correction to Self-Evolution),
+an agentic test-time learning framework for mathematical reasoning. With model
+parameters frozen and without requiring ground-truth answers as learning feed-
+back, SC2SE learns from its own verification and revision experience through
+four collaborating agents for problem solving, stepwise correction, skill evolu-
+tion, and role calibration. These agents distill correction experience into skills;
+role calibration checks each skill&#x27;s suitability for the solver role before and after
+skill aggregation, turning diagnoses of existing solutions into actionable guidance
+for </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answers undergo verification and correction as needed, pro-
+viding further learning experience and forming a test-time self-evolution loop: correction→skill
+accumulation→skill-assisted answering→further correction. With model parameters frozen, the
+framework updates an external skill library using verification and revision experience; ground-truth
+answers are used only for independent scoring of experimental results.
+We conduct same-pool test-time learning experiments on four mainstream large language models
+and five public mathematics datasets, evaluating both skill-assisted initial answers and the same
+answers after further correction. The results show that skill-assisted initial answers achieve higher
+mean accuracy than the compared RSI baselines. With further correction, SC2SE improves mean
+2
+accuracy by 14.3 percentage points over the highest mean ACC among the compared baselines. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Figure 2, SC2SE uses three stages to transform current-answer correction experience
+into reusable skills for subsequent answers. Pseudocode is provided in Appendix A.
+Stage 1: correction and experience acquisition. The solver agentA sol generates a solution with the
+current skill library. The stepwise correction agentAcor follows a verification plan, gathers evidence
+with mathematical tools as needed, and revises the solution using feedback until verification passes
+or the correction budget is exhausted. The resulting experience feeds skill evolution.Stage 2:
+skill evolution. The skill evolution agentA evo distills problem-solving guidance from the current
+round&#x27;s experience and aggregates and rewrites it with existing skills. The role calibration agentAcal
+checks each skill&#x27;s suitability for solving before and after aggregation, rewriting statements tied to
+current </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>verification findings as actionable guidance for the solver. Edits selected within the per-round
+proposal limit add, replace, or delete skills to form a candidate library.Stage 3: skill application.
+The same solver generates new initial answers with the candidate library; the stepwise correction
+agent checks them in verification-only mode and records the results. Valid updates passing role
+calibration, proposal selection, and structural checks are accepted. The figure&#x27;s bottom loop uses
+the updated library for the next answering round and new verification and correction experience for
+further skill updates. After allTskill-update rounds, the final libraryL (T) is fixed, and skill-assisted
+initial answers and their further-corrected counterparts are evaluated separately. Additionally, model
+parameters remain frozen at test time, and skill learning uses no ground-truth answers.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>results are aggregated across the five datasets
+with weights proportional to problem counts. Mean in the main table is the equally weighted av-
+erage of the four model ACCs; gains are reported in percentage points.SC2SE init denotes initial
+answers generated with the final skill library, andSC2SE corr denotes the same answers after further
+verification and any necessary correction. The main experiment compares final ACC under each
+method&#x27;s prescribed procedure. Scoring, shared-initial-answer reuse, and runtime configurations
+are detailed in Appendix C. Each method uses the computational budget configured for its own
+procedure; SC2SE&#x27;s skill-learning and correction costs are reported in Appendix E.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>42.2
+Reflex60.0 +7.1 37.6 -1.2 54.7 +1.2 31.2 +7.6 45.9 +3.7
+Self-Refine61.8 +8.8 51.2 +12.4 57.6 +4.1 30.6 +7.1 50.3 +8.1
+Self-Reflection55.3 +2.4 40.0 +1.2 57.1 +3.5 32.9 +9.4 46.3 +4.1
+CheckList55.3 +2.4 41.2 +2.4 57.1 +3.5 30.0 +6.5 45.9 +3.7
+CoT-Tool54.1 +1.2 40.0 +1.2 41.8 -11.8 22.4 -1.2 39.6 -2.6
+ProgCo58.2 +5.3 41.2 +2.4 57.1 +3.5 25.9 +2.4 45.6 +3.4
+ProgCo-Py62.4 +9.4 48.2 +9.4 58.8 +5.3 28.2 +4.7 49.4 +7.2
+Dynamic Cheatsheet58.2 +5.3 44.7 +5.9 52.4 -1.2 15.9 -7.6 42.8 +0.6
+ACE55.3 +2.4 45.9 +7.1 53.5 0.0 21.8 -1.8 44.1 +1.9
+SC2SEinit 60.0 +7.1 44.1 +5.3 57.6 +4.1 26.5 +2.9 47.1 +4.9
+SC2SEcorr 74.7 +21.8 70.0 +31.2 65.3 +11.8 48.2 +24.7 64.6 +22.4</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2: Skill-component comparison. ACC (%).
+Method Flash Pro Qwen 35B Luna
+Base 52.9 38.8 53.5 23.5
+SC2SEinit 60.0 44.1 57.626.5
+SC2SE (w/o Skills) 72.4 66.5 64.1 52.4
+SC2SEcorr 74.7 70.0 65.348.2
+Table 2 uses an independently imple-
+mented SC2SE (w/o Skills) as a no-skill
+reference to compare the effects of skills
+on initial answers and corrected results
+separately. On Flash, Pro, and Qwen 35B,
+skill-assisted initial answers (SC2SE init)
+outperform the shared initial answers
+(Base). After further correction, the full
+method (SC2SEcorr) still outperforms the
+no-skill reference. These two comparisons
+indicate that gains from skill accumulation extend from initial answering through subsequent cor-
+rection, supporting the complementary roles of experience reuse and answer revision.
+8
+20
+50
+80ACC (%)
+DS Flash
+ DS Pro
+ Qwen 35B</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate skill transfer with DeepSeek Flash in a leave-one-dataset-out setting. Each of the five
+mathematics datasets serves as the target in turn. For each target, we pool the independently learned
+final librariesL (4) from the other four datasets and use DeepSeek Flash to jointly select 30 skills,
+preserving their original wording. Selection uses only source-skill content and prioritizes action-
+ability, coverage, and complementarity. The construction strategy was selected based on exploratory
+evaluation results.
+All five target-specific libraries are fixed before target answering. Each library guides initial an-
+swers using SC2SE&#x27;s solver prompt, with model parameters and the library held fixed throughout
+evaluation. We use the same three-step scoring procedure as in the main experiments; Base reuses
+the saved public initial answers. Generation uses non-thinking mode, temperature </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8.8%35.4% 64.6%
+GPT Luna ProgCo97.5% 2.5%3.8% 96.2%
+ACE 80.0% 20.0% 3.8% 96.2%
+SC2SE 87.5% 12.5%36.2% 63.8%
+skills, prompts, and question-level outputs and scores are retained for release following publication
+acceptance.
+A24 A25 B25 HM AM Overall
+0
+20
+40
+60
+80
+100
+Initial-answer ACC (%)
+73.3 73.3
+86.7
+53.3
+8.0
+52.9
+83.3
+73.3
+90.0
+66.7
+16.0
+60.0
++7.1 pp
+Base Cross-dataset skills
+Figure 6: Leave-one-dataset-out initial-answer ACC (%) on DeepSeek Flash. Overall denotes
+pooled accuracy across the five target datasets; pp denotes percentage points.
+Cross-dataset skill-assisted initial answers reach 60.0% ACC, compared with 52.9% for Base (Fig-
+ure 6), a gain of 7.1 percentage points. Accuracy improves on four datasets and is unchanged on the
+fifth. These results support the reuse of learned skills across mathematics datasets.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>library
+DeepSeek Flash* 63.49 69.84 80.95 84.13
+GPT Luna 23.81 30.16 50.79 57.14
+In Table 8, the pooled library improved initial accuracy by 6.35 percentage points for both models.
+After correction, the gain remained 6.35 points for GPT Luna and narrowed to 3.17 points for
+DeepSeek Flash*. The skill library directly guides the solver&#x27;s initial answer. Both groups then use
+the same corrector to check each step and revise the solution. The empty-library group can also fix
+errors in its initial answers at this stage.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>separately.
+Evaluation Method Accuracy (%)
+Four-model mean DC 42.8
+ACE 44.1
+SC2SE 64.6
+DeepSeek Flash* EvoLib 65.9
+SC2SE 76.5
+On DeepSeek Flash *, SC2SE achieved 76.5% accuracy, 10.6 percentage points above EvoLib&#x27;s
+65.9%.
+To measure the effect of role calibration on skill use, we compared calibration on and off using
+DeepSeek Flash* on five datasets. Both groups used the same shared initial answers, with the random
+seed fixed at 42. With calibration off, the system skipped the role checks before and after skill
+aggregation. All other settings were the same.
+Table 10: Role calibration ablation on DeepSeek Flash *. The last row gives the gain in percentage
+points.
+Role calibration Initial accuracy Accuracy after correction
+Off 58.2% 72.9%
+On 65.3% 76.5%
+Gain with calibration on+7.1 +3.5
+In Table 10, enabling role calibration increased initial accuracy by 7.1 percentage points and </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[2.1,5.3]
+Self-Refine 50.3+8.1 [5.7,10.6]
+Self-Reflection 46.3+4.1 [2.2,6.2]
+CheckList 45.9+3.7 [1.6,5.7]
+CoT-Tool 39.6−2.6 [−6.2,0.9]
+ProgCo 45.6+3.4 [2.1,4.9]
+ProgCo-Py 49.4+7.2 [5.3,9.3]
+Dynamic Cheatsheet 42.8+0.6 [−2.9,4.1]
+ACE 44.1+1.9 [−0.4,4.4]
+SC2SE initial answers with skills 47.1+4.9 [1.6,8.2]
+SC2SE no-skill reference, after correction 63.8+21.6 [17.9,25.3]
+Full SC2SE, after correction 64.6+22.4 [18.1,26.6]
+Full SC2SE improved mean accuracy over the shared initial answers by 22.4 percentage points, with
+a 95% confidence interval of[18.1,26.6]. After both groups underwent correction, the four-model
+mean difference between the full method and the no-skill reference was+0.7percentage points,
+with a 95% confidence interval of[−2.4,3.8].
+Table 12 gives the individual results for Flash, Pro, and Qwen 35B. We resampled problems within
+each dataset, drawing the results with and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +263,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +279,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:21</li><li>Last seen by Paper Scout: 2026-12-07 08:13:37</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-02</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:21</li><li>Last seen by Paper Scout: 2026-12-07 14:50:48</li></ul>
             <ul><li>arXiv: 2612.03069</li><li>arXiv IDs: 2612.03069</li></ul>
           </section>
           <section class="detail-panel">

@@ -2,11 +2,11 @@
 
 - **CI mode:** True
 - **Sources attempted:** 3
-- **Sources succeeded:** 2
-- **Sources failed:** 1
-- **Raw records:** 550
-- **Candidates fetched:** 512
-- **Unique papers:** 474
+- **Sources succeeded:** 3
+- **Sources failed:** 0
+- **Raw records:** 625
+- **Candidates fetched:** 514
+- **Unique papers:** 476
 - **State initialized:** True
 - **Idempotency passed:** True
 
@@ -38,22 +38,25 @@
 
 ### semantic_scholar
 
-- Status: Failed
-- Queries attempted: 2
-- Raw records: 25
-- Converted candidates: 0
-- Error: HTTP/API error: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- Status: Success
+- Queries attempted: 4
+- Raw records: 100
+- Converted candidates: 2
+- Sample title: Remembering Beyond the Context Window: The Capacity, Consistency, and Control Gaps in Long-Term Memory for LLM Agents
+- Sample source ID: cb907ce830f4251f9eb9bf618a21bf216657fa51
+- Sample URL: https://www.semanticscholar.org/paper/cb907ce830f4251f9eb9bf618a21bf216657fa51
+- Sample published date: 2026
+- Abstract: yes
 
 
 ## Decisions
 
 - relevant: 17
-- maybe: 61
-- irrelevant: 396
+- maybe: 62
+- irrelevant: 397
 
 ## Top Relevant Or Maybe Papers
 
-- **Rolling Parametric Memory Bridge (Model Bridge, Version 2.0): Non-Commutative Conformal Theory, Dual-Tier Lossless Synergy, and Community Benchmark Evaluation on Frozen Backbones** (relevant, 100/100): Discusses Engram-style or parametric memory mechanisms for language models. https://doi.org/10.5281/zenodo.24688731
 - **Mnemosyne: An Evidence-Driven Long-Term Cognitive Memory Architecture for Large Language Model Agents** (relevant, 100/100): Focuses on persistent or long-term memory for agent behavior. https://doi.org/10.5281/zenodo.24768202
 - **Failure Broadens, Success Sharpens: Continual Adaptation of Tool-Use Agents Across Diverse Tasks with Dual-Polarity Memory** (relevant, 100/100): Studies memory storage, retrieval, update, or consolidation for LLM agents. https://arxiv.org/abs/2611.33612
 - **DUNE: Keeping Derived Memories Consistent with Changing Facts** (relevant, 100/100): Focuses on persistent or long-term memory for agent behavior. https://arxiv.org/abs/2612.03740v1
@@ -61,12 +64,13 @@
 - **DC-Bench: Does Agent Memory Keep What Decisions Depend On?** (relevant, 99/100): Evaluates memory mechanisms or benchmarks for LLM agents. https://arxiv.org/abs/2612.01503
 - **WMem: Learning to Remember by Modeling Memory Dynamics with World Models** (relevant, 91/100): Focuses on persistent or long-term memory for agent behavior. https://arxiv.org/abs/2611.41270
 - **Tracking-by-text: Supplementing Appearance-based Object Trackers with Textual Memory** (relevant, 91/100): Focuses on persistent or long-term memory for agent behavior. https://arxiv.org/abs/2612.07918v1
+- **Rolling Parametric Memory Bridge (Model Bridge): Non-Commutative Conformal Weight Modulation for Million-Token Enterprise Structured Knowledge Bases on Frozen Backbones** (relevant, 91/100): Discusses Engram-style or parametric memory mechanisms for language models. https://doi.org/10.5281/zenodo.24688731
 - **MetaDecomp: Adaptive Task Decomposition via Meta-Learned Procedural Memory** (relevant, 91/100): Studies memory systems or memory modules for LLM agents. https://arxiv.org/abs/2611.33822
 - **MOV-Evol: Evolving Procedural Memory for Agents Through Maturation, Orchestration, and Valuation** (relevant, 91/100): Studies memory systems or memory modules for LLM agents. https://arxiv.org/abs/2612.01258v1
 
 ## Source Failures
 
-- semantic_scholar (HTTP/API error) for `procedural memory language model`: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- None
 
 ## Deduplication Examples
 
@@ -83,6 +87,7 @@
 - arxiv:2612.06798: arxiv:2612.06798, arxiv:2612.06798
 - arxiv:2612.06745: arxiv:2612.06745, arxiv:2612.06745
 - arxiv:2612.06712: arxiv:2612.06712, arxiv:2612.06712
+- arxiv:2612.03187: arxiv:2612.03187, semantic_scholar:bcceef34232bfc2d5602def73a64691eb9aef4cd
 - arxiv:2612.07682: arxiv:2612.07682, arxiv:2612.07682
 - arxiv:2612.07980: arxiv:2612.07980, arxiv:2612.07980
 - arxiv:2612.07818: arxiv:2612.07818, arxiv:2612.07818
@@ -98,5 +103,4 @@
 - doi:10.48550/arxiv.2612.05129: openalex:W7242543212, openalex:W7242543212
 - doi:10.1111/lang.70071: openalex:W7167249713, openalex:W7167249713
 - doi:10.48550/arxiv.2611.34762: openalex:W7240040638, openalex:W7240040638
-- doi:10.48550/arxiv.2612.05616: openalex:W7242596760, openalex:W7242596760
 - doi:10.48550/arxiv.2611.37263: openalex:W7241653507, openalex:W7241653507

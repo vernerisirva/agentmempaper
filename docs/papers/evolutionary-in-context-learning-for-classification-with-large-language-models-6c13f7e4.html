@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Evolutionary In-Context Learning for Classification with Large Language Models</h1>
           <p class="hero-copy">María Peñasco, Fernando Jiménez</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,178 @@
             <p>Large language models (LLMs) offer an alternative approach to supervised classification through in-context learning, without requiring parameter fine-tuning. However, their predictive performance depends heavily on how the classification task is formulated and which labeled examples are provided as demonstrations. I...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The study offers an exceptionally clear, disciplined, and self-critical investigation into evolutionary in-context tabular learning, complete with strict cross-validation controls, proper statistical testing accounting for fold dependencies, and honest disclosure of negative results.</p>
+      <p>The manuscript explicitly addresses its empirical limitations, including the severe generalization gap on local compact models, extreme runtime overhead compared to classical classifiers, and evaluation confined to two small tabular benchmarks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-07T15:13:18.931450+00:00.</p>
+        <p>Coverage: 109044 of 109044 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>proposes an LLM-based evolution-
+ary framework for supervised classification with tabular data. Instead of training or fine-tuning the LLM parameters, the
+proposed approach treats the LLM as a fixed classifier operating through in-context learning. The central hypothesis is
+that the behavior of such a classifier can be improved by evolutionary search over the information supplied in its context.
+To this end, each evolutionary individual jointly represents two complementary components: a textual instruction,
+defining how the LLM should perform the classification task and a subset of labeled training instances to be included as
+demonstrations. The resulting representation can be expressed as
+X= (P,B)
+Evolution therefore operates simultaneously at two different levels. On the one hand, the algorithm searches the space
+of natural-language instructions through LLM-based semantic crossover </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ity while preserving the stochasticity required by evolutionary search. Fitness evaluation uses deterministic
+inference settings and a fixed seed, whereas LLM-based crossover and mutation use independently generated
+seeds to promote semantic diversity. These variation seeds are generated from the experiment-level pseudoran-
+dom number generator, allowing the sequence of LLM requests to be reproduced when the global experimental
+seed is fixed. This strategy provides controlled stochasticity throughout the evolutionary process, subject to
+the best-effort reproducibility guarantees provided by the underlying LLM inference system.
+6. A rigorous outer cross-validation protocol is adopted to obtain an unbiased estimate of predictive performance.
+All methods share exactly the same stratified outer test folds, which remain completely isolated from optimiza-
+tion and model-selection decisions. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Within each outer training set, the proposed framework uses mutually
+disjoint demonstration and fitness subsets for evolutionary optimization, whereas conventional classifiers use
+an inner stratified cross-validation procedure for hyperparameter selection. This design prevents information
+from the outer test folds from influencing either evolutionary search or conventional model selection and
+provides a common basis for performance comparison.
+The proposed framework is evaluated on tabular classification and compared against consolidated machine learning
+classifiers representing different learning paradigms, including decision trees, random forests, SVMs, MLPs, kNN and
+XGBoost. Besides predictive accuracy, computational runtime is considered explicitly because repeated LLM inference
+constitutes an important practical aspect of evolutionary LLM-based methods. The experimental design </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let
+D= (X D,y D) ={(x i, yi)}Mi=1
+be a labeled dataset composed of M instances, where XD ∈R M×d is the feature matrix, d is the number of
+features, xi ∈R d denotes the i-th instance and yD = (y 1, . . . , yM ) is the vector of class labels, with yi ∈ Cand
+C={c 1, . . . , cC}denoting the set of possible classes.
+The dataset is divided into three mutually disjoint subsets:
+D=D demo ∪D fitness ∪D test,
+such that
+Ddemo ∩D fitness =D demo ∩D test =D fitness ∩D test =∅.
+Each subset has a different role in the proposed framework. Ddemo contains the labeled instances that can be selected as
+in-context demonstrations for the LLM, whereas Dfitness is used to evaluate candidate solutions during the optimization
+process. Dtest remains completely isolated from the optimization process and is used exclusively to assess the predictive
+performance of the final solution.
+A solution to the optimization </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fitness)
+denote the classification accuracy achieved by the LLM on Dfitness when using instruction P and the demonstrations
+selected byB. The optimization problem is formulated according to the following lexicographic objective:
+max
+lex
+(ACC(X;D fitness),−N B),
+subject to
+P∈ P,B∈ {0,1} nd ,1≤N B ≤K.
+Under this lexicographic formulation, two feasible solutions are compared first according to their classification accuracy.
+The number of selected demonstrations is considered only when both solutions achieve exactly the same accuracy,
+in which case the solution using fewer demonstrations is preferred. Therefore, predictive performance has absolute
+priority over context size, while the secondary objective promotes more compact in-context configurations without
+requiring a weighting parameter to balance the two criteria.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The optimization problem formulated above is addressed by means of an evolutionary algorithm specifically designed
+to handle the heterogeneous structure of the solution X= (P,B) . The algorithm evolves a population of candidate
+solutions by combining conventional evolutionary operators for the binary component B with LLM-based semantic
+variation operators for the textual componentP. Algorithm 1 summarizes the overall evolutionary process.
+Algorithm 1LLM-based Evolutionary Algorithm for Classification
+Input:D demo,D fitness
+Input:Population sizeN, number of generationsG, maximum number of demonstrationsK
+Input:Crossover probabilitiesp Pc ,p Bc , mutation probabilitiesp Pm,p Bm
+Output:Best solutionX ∗ = (P ∗,B ∗)
+1:P 0 ←InitializePopulation(N, Ddemo, K)
+2:Evaluate(P 0, Ddemo, Dfitness)
+3:t←0
+4:whilet &lt; Gdo
+5:M t ←BinaryTournamentSelection(P t, N)
+6:Q t ←Crossover(M t, pPc , pBc )
+7:Q t </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predefined set of allowed classes. Once all batches have been
+successfully processed, their predictions are concatenated while preserving the original instance order. The batch
+classification strategy employed in each experiment is specified in the experimental setup.
+Let
+byfitness = (ˆy1, . . . ,ˆynf )
+denote the predictions obtained for then f =|D fitness|fitness instances. Classification accuracy is computed as
+ACC(X;D fitness) = 1nf
+nfX
+i=1
+I(ˆyi =y i),
+whereI(·)is the indicator function.
+Since the evolutionary algorithm is implemented as a minimization procedure, the scalar fitness assigned to a successfully
+evaluated solution is
+F(X) =−ACC(X;D fitness).
+For both batch classification strategies, if the corresponding recovery mechanism fails to obtain valid predictions for all
+fitness instances, an InvalidBatchClassificationError is raised and caught during fitness evaluation. In </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both experimental studies employ a stratified 10-fold outer cross-validation protocol (kouter = 10). The outer folds
+are generated once for each dataset and shared by the proposed framework and all conventional classifiers, so that all
+approaches are ultimately evaluated using exactly the same test instances. In each outer iteration, nine folds constitute
+the outer training set and the remaining fold constitutes the outer test set Dtest. The latter is kept completely isolated
+from all optimization, model-selection and training procedures until the final evaluation.
+For the proposed LLM-based evolutionary framework, the outer training set is further partitioned by stratified sampling
+into two mutually disjoint subsets. Specifically, 60% of the outer training instances constitute Ddemo, whereas the
+remaining 40% constitute Dfitness. Thus, approximately 54%, 36% and 10% of the complete </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across the ten outer test folds.
+LLM Iris-I Iris-II Iris-III
+Qwen3-8B0.8800±0.1363 0.8400±0.1481 0.9133±0.0632
+Qwen3.5-9B0.8733±0.1275 0.8067±0.1456 0.8067±0.0814
+Qwen3.8-27B0.9667±0.05670.9667±0.0471 0.9733±0.0344
+Table 5: Runtime (in seconds) of the proposed framework for the three LLMs and the three Iris representations. Values
+are reported as mean±standard deviation across the ten outer test folds.
+LLM Iris-I Iris-II Iris-III
+Qwen3-8B14189.58±237.20 14729.85±590.85 9173.57±534.04
+Qwen3.5-9B15527.59±193.50 17749.23±690.08 10501.79±572.45
+Qwen3.8-27B457.02±22.40 419.75±23.88 354.66±26.45
+For the Seeds experiment, the best-performing combination of locally deployed LLM and semantic representation is
+selected independently of the commercial model, using only the results obtained on Iris. The selected(LLM∗local, R∗local)
+configuration is then evaluated on Seeds using the Bounded Batch </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with the selection protocol defined in Section 4.3.1.
+18
+An LLM-based Evolutionary Framework for Classification Peñasco and Jiménez
+Table 6: Classification accuracy obtained by the proposed framework and the conventional classifiers. Values are
+reported as mean±standard deviation across the ten outer test folds.
+Method Iris Seeds
+LLM-based EA0.9733±0.0344 0.6714±0.1318
+LR0.9667±0.0471 0.9381±0.0712
+DT0.9467±0.0689 0.9000±0.0760
+RF0.9533±0.0450 0.9333±0.0751
+SVM0.9533±0.0549 0.9476±0.0524
+kNN0.9600±0.0466 0.9190±0.0596
+MLP0.9600±0.0466 0.9429±0.0585
+XGB0.9467±0.0526 0.9286±0.0514
+Table 7: Runtime (in seconds) of the proposed framework and the conventional classifiers. Values are reported as mean
+±standard deviation across the ten outer test folds.
+Method Iris Seeds
+LLM-based EA354.66±26.45 8998.13±122.42
+LR0.49±0.85 0.49±0.79
+DT0.30±0.04 0.32±0.04
+RF10.02±0.42 10.77±0.50
+SVM0.26±0.01 </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gen (Gap)N B Runtime (s)
+Baseline0.8592±0.0233 0.6714±0.1318 0.1878±0.1297 14.90±0.32 8998.13±122.42
+Demo limit0.7539±0.0241 0.5524±0.1274 0.2016±0.1358 5.00±0.00 7723.56±79.94
+Fitness regularization0.8605±0.0257 0.6905±0.0817 0.1701±0.0881 14.80±0.42 8923.44±173.85
+Class coverage repair0.8671±0.0201 0.6571±0.1184 0.2100±0.1154 15.00±0.00 9602.53±274.80
+The empirical results reveal markedly different effects across the three mechanisms. Constraining the demonstration
+budget to Kmax = 5 reduces computational runtime to 7723.56 s because prompts become shorter, yet it severely
+degrades predictive accuracy on both the fitness partition (0.7539) and the outer test folds (0.5524), while increasing
+the generalization gap to 0.2016. On a three-class numerical dataset such as Seeds, five demonstrations fail to provide
+sufficient exemplars per class to characterize the decision boundaries.
+In </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because outer cross-validation folds share training instances across iterations, standard paired tests assume independence
+and systematically underestimate variance, leading to inflated Type I error rates. To account for this overlap, pairwise
+comparisons within each dataset were conducted using the Nadeau-Bengio corrected two-tailedt-test:
+t=
+¯d
+sd
+q
+1
+n + 1kouter−1
+,df =n−1,
+where df denotes the degrees of freedom, ¯d and sd denote the sample mean and standard deviation of the pairwise
+accuracy differences across then= 10outer test folds, and1/(k outer −1)approximates the test-to-training ratio.
+23</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>statistical significance is enforced through the Nadeau-Bengio test and Holm adjustment (Table 12), a more
+nuanced picture emerges. On Iris-III, all adjusted pairwisep-values equal 1.0000, yielding 0 statistically significant wins
+or losses for every method. Because Iris is a small, well-separated benchmark where all models achieve mean accuracies
+between 0.9467 and 0.9733 across ten folds, the conservative variance correction combined with the multiplicity penalty
+prevents declaring any single classifier statistically superior. Consequently, the LLM-based evolutionary framework is
+statistically indistinguishable from established parameter-fitting algorithms on this task.
+On Seeds, no statistically significant differences appear among the seven conventional classifiers (all pairwise adjustedp-
+values equal 1.0000), as their mean accuracies cluster tightly between 0.9000 (DT) and 0.9476 </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(SVM). However, every
+conventional baseline achieves a statistically significant victory over the local Qwen3-8B evolutionary configuration,
+with Holm-adjusted p-values ranging from p= 9.91×10 −5 against SVM to p= 0.0226 against DT. Globally, all
+24</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>out-of-sample stability with respect to the unregularized evolutionary search, the
+predictive performance remains statistically inferior to that of conventional machine learning classifiers.
+These results suggest that the effectiveness of the proposed framework may depend on both the characteristics of the
+classification problem and the capabilities of the underlying language model. Nevertheless, since the experiments
+on Iris and Seeds involve different language models and datasets, the individual contribution of these factors cannot
+be isolated from the current experimental results. Further experimentation under controlled conditions is therefore
+necessary to better understand their influence.
+Although the experimental results are not uniformly satisfactory, the proposed framework represents a first step
+towards the development of a new family of evolutionary classifiers based on large </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +262,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -116,7 +278,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-04</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:10:53</li><li>Last seen by Paper Scout: 2026-12-07 08:13:47</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-04</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:10:53</li><li>Last seen by Paper Scout: 2026-12-07 14:50:52</li></ul>
             <ul><li>arXiv: 2612.07400</li><li>arXiv IDs: 2612.07400</li></ul>
           </section>
           <section class="detail-panel">

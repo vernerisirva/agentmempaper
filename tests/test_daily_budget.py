@@ -81,13 +81,30 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
     def test_unsettled_private_claim_survives_crash_and_only_its_owner_can_run_it(self):
         names = {"arxiv:2611.21885", "canonical:arxiv:2611.21885"}
         owner = daily_budget.reserve_day(self.path, self.day, names)
-        self.assertEqual(daily_budget.assessment_claims(self.path, owner), (set(), names))
-        self.assertEqual(daily_budget.assessment_claims(self.path, None), (names, None))
+        self.assertEqual(daily_budget.assessment_claims(self.path, owner, self.day), (set(), names))
+        self.assertEqual(daily_budget.assessment_claims(self.path, None, self.day), (names, None))
         daily_budget.start_day(self.path, self.day, owner)
-        other = daily_budget.reserve_day(self.path, self.day + timedelta(days=2), {"different"})
-        self.assertEqual(daily_budget.assessment_claims(self.path, other), (names, {"different"}))
+        tomorrow, later = self.day + timedelta(days=1), self.day + timedelta(days=2)
+        self.assertEqual(daily_budget.assessment_claims(self.path, None, tomorrow), (names, None))
+        other = daily_budget.reserve_day(self.path, later, {"different"})
+        # The crashed claim is never settled, but it withholds its nominees only as long
+        # as it holds the allowance; afterwards they return to ordinary selection.
+        self.assertEqual(daily_budget.assessment_claims(self.path, other, later), (set(), {"different"}))
+        self.assertEqual(daily_budget.assessment_claims(self.path, owner, later), ({"different"}, names))
+
+    def test_a_settled_claim_releases_its_nominees_at_once(self):
+        names = {"arxiv:2611.21885"}
+        owner = daily_budget.reserve_day(self.path, self.day, names)
+        daily_budget.start_day(self.path, self.day, owner)
         daily_budget.settle_day(self.path, self.day, owner, 0, .01, self.day, 1)
-        self.assertEqual(daily_budget.assessment_claims(self.path, other), (set(), {"different"}))
+        self.assertEqual(daily_budget.assessment_claims(self.path, None, self.day), (set(), None))
+
+    def test_assessment_starts_the_claimed_day_even_after_midnight(self):
+        owner = daily_budget.reserve_day(self.path, self.day, {"a"})
+        self.assertEqual(daily_budget.reservation_day(self.path, owner), self.day)
+        self.assertEqual(daily_budget.start_day(self.path, daily_budget.reservation_day(self.path, owner), owner), 0)
+        with self.assertRaises(ValueError):
+            daily_budget.reservation_day(self.path, "unknown-owner")
 
     def test_midnight_and_invalid_provider_usage_fail_closed(self):
         owner = daily_budget.reserve_day(self.path, self.day)
@@ -125,6 +142,33 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
                         daily_budget.provider_daily_budget()
                 else:
                     self.assertEqual(daily_budget.provider_daily_budget(), (.25, .01))
+
+    def test_other_clients_spend_on_a_shared_key_during_the_walk_counts(self):
+        readings = iter([(.10, None), (.70, None), (.95, .02)])
+        budget = RunBudget(prior_daily_spend_usd=.10, usage_probe=lambda: next(readings))
+        budget.reserve("agent_memory")
+        budget.record("agent_memory", openrouter_usd=.01)
+        # Another client spent about $0.59 on the same key while this run walked.
+        budget.reserve("agent_memory")
+        self.assertAlmostEqual(budget.prior_daily_spend_usd, .69)
+        budget.record("agent_memory", openrouter_usd=.01)
+        # The provider's own remaining allowance is tighter still: $0.02 left.
+        with self.assertRaises(CostCeilingExceeded):
+            budget.reserve("agent_memory")
+        self.assertAlmostEqual(budget.openrouter_ceiling_usd, .97)
+
+    def test_an_unreadable_usage_refresh_stops_paid_work(self):
+        def broken():
+            raise ValueError("invalid usage")
+        budget = RunBudget(usage_probe=broken)
+        with self.assertRaises(CostCeilingExceeded):
+            budget.reserve("agent_memory")
+        self.assertEqual(budget.stopped_reason, "provider_daily_usage_unavailable")
+        for malformed in ((None, 1.0), (float("nan"), None), (0.2, "unknown")):
+            budget = RunBudget(usage_probe=lambda value=malformed: value)
+            with self.assertRaises(CostCeilingExceeded):
+                budget.reserve("agent_memory")
+            self.assertEqual(budget.stopped_reason, "provider_daily_usage_unavailable")
 
     def test_spending_refusal_does_not_retire_a_manuscript(self):
         from paper_scout.operational_eligibility import retry_state

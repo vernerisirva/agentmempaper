@@ -369,9 +369,6 @@ class OperationalMetrics:
     deepseek_cost_usd: float = 0.0
     unknown_cost_calls: int = 0
     unattributed_calls: int = 0
-    state_restore_sha256: dict = field(default_factory=dict)
-    state_persist_sha256: dict = field(default_factory=dict)
-    pages_deployment: str = "not_attempted"
     preflight: dict = field(default_factory=dict)
     budget: dict = field(default_factory=dict)
     tracks: dict = field(default_factory=dict)
@@ -427,9 +424,6 @@ class OperationalMetrics:
                 "unknown_cost_calls": self.unknown_cost_calls,
                 "unattributed_calls": self.unattributed_calls,
             },
-            "state": {"restore_sha256": self.state_restore_sha256,
-                      "persist_sha256": self.state_persist_sha256},
-            "pages_deployment": self.pages_deployment,
             "preflight": self.preflight,
             "budget": self.budget,
         }

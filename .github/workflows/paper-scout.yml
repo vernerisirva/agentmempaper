@@ -248,7 +248,7 @@ jobs:
           PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "1.00"
         run: |
           set -o pipefail
-          metrics="reports/paper_scout/operational-metrics-$(date -u +%F).json"
+          metrics="reports/paper_scout/operational-metrics-$(date -u +%F)-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
           python -m paper_scout operational-assess \
             --max-per-run "$MAX_ATTEMPTS" \
             --metrics "$metrics" \
@@ -357,7 +357,13 @@ jobs:
             echo "No paper scout changes to commit."
           else
             git commit -m "chore: update paper scout digest"
-            git push
+            for attempt in 1 2 3; do
+              if git push; then break; fi
+              if [ "$attempt" = 3 ]; then echo "::error::Could not push generated output after rebasing three times."; exit 1; fi
+              # Another commit reached main while this run worked. Generated files are
+              # rebuilt every run, so replaying this commit on top of it is safe.
+              git pull --rebase --no-edit origin "${GITHUB_REF_NAME}"
+            done
           fi
 
       - name: Configure GitHub Pages

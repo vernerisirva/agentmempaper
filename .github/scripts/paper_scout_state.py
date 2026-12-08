@@ -8,8 +8,8 @@ repository at all, so a missing configuration cannot silently fall back to the o
 public-release behaviour.
 
 Destination
-    A dedicated private GitHub repository, named by PAPER_SCOUT_STATE_REPO, holding one
-    mutable release asset per snapshot tag. Privacy comes from the repository's own
+    A dedicated private GitHub repository, named by PAPER_SCOUT_STATE_REPO, holding a
+    short history of immutable, generation-numbered release assets under one tag. Privacy comes from the repository's own
     access control: an unauthenticated request for a private repository's release asset
     is rejected by GitHub, so the archive is not readable without the token. The token is
     a fine-grained PAT scoped to that one repository with Contents: read and write, and
@@ -26,8 +26,10 @@ Fail-closed
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -49,7 +51,19 @@ TRACK_FOR_STATE_PATH = {
     "data/computer_vision/paper_scout.sqlite3": "computer_vision",
 }
 
-ASSET_NAME = "paper-scout-state.tar.gz"
+#: The single mutable asset used before snapshots were numbered. It is read as generation 0
+#: and is never written again.
+LEGACY_ASSET = "paper-scout-state.tar.gz"
+ASSET_NAME = LEGACY_ASSET
+#: Each persist uploads a new asset rather than replacing the current one, because
+#: `gh release upload --clobber` deletes the existing asset before uploading: a failed
+#: upload would then leave no snapshot at all. A unique name also makes a concurrent
+#: writer's upload fail instead of silently replacing another run's receipts.
+GENERATION_ASSET = re.compile(r"^paper-scout-state-g(\d{8})\.tar\.gz$")
+KEEP_GENERATIONS = 5
+#: Which generation this job restored or last persisted. Restore and persist run in the
+#: same job, so the runner's temporary directory carries it between the two steps.
+GENERATION_MARKER = "paper-scout-state-generation.json"
 DEFAULT_TAG = "paper-scout-runtime-state"
 STATE_REPO_ENV = "PAPER_SCOUT_STATE_REPO"
 STATE_TOKEN_ENV = "PAPER_SCOUT_STATE_TOKEN"
@@ -121,16 +135,76 @@ def assert_private(repo: str, token: str) -> None:
         raise StateError(f"refusing to write runtime state: {repo} is {detail.get('visibility')}, not private")
 
 
+def generation_asset(generation: int) -> str:
+    return f"paper-scout-state-g{generation:08d}.tar.gz"
+
+
+def _asset_generation(name: str) -> int | None:
+    if name == LEGACY_ASSET:
+        return 0
+    match = GENERATION_ASSET.match(name)
+    return int(match.group(1)) if match else None
+
+
+def latest_snapshot(names) -> tuple[int, str] | None:
+    """The newest snapshot among a release's asset names, or None when there is none."""
+    found = [(_asset_generation(name), name) for name in names]
+    found = [item for item in found if item[0] is not None]
+    return max(found) if found else None
+
+
+def _release_assets(repo: str, tag: str, token: str) -> list[str] | None:
+    """Asset names on the snapshot release, or None when the release does not exist."""
+    view = _run(["gh", "release", "view", tag, "--repo", repo, "--json", "assets"], token, check=False)
+    if view.returncode != 0:
+        if not _is_missing_release(view.stderr):
+            raise StateError(f"cannot determine whether private state exists: {view.stderr.strip()[:400]}")
+        return None
+    try:
+        return [asset["name"] for asset in json.loads(view.stdout).get("assets", [])]
+    except (ValueError, KeyError, TypeError) as exc:
+        raise StateError("unreadable private state release metadata") from exc
+
+
+def _marker_path() -> Path:
+    return Path(os.environ.get("RUNNER_TEMP", "/tmp")) / GENERATION_MARKER
+
+
+def _write_marker(generation: int | None) -> None:
+    _marker_path().write_text(json.dumps({"generation": generation}) + "\n")
+
+
+def _read_marker() -> int | None:
+    try:
+        value = json.loads(_marker_path().read_text())
+    except (OSError, ValueError) as exc:
+        raise StateError("no restored state generation is recorded in this job; persist "
+                         "only after a restore, so a stale copy cannot replace newer state") from exc
+    generation = value.get("generation") if isinstance(value, dict) else None
+    if generation is not None and (not isinstance(generation, int) or generation < 0):
+        raise StateError("the recorded state generation is invalid")
+    return generation
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 def restore(tag: str, allow_initialize: bool, report_path: Path | None) -> int:
     repo, token = _destination()
     assert_private(repo, token)
     temp = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
-    archive = temp / ASSET_NAME
 
-    view = _run(["gh", "release", "view", tag, "--repo", repo, "--json", "id"], token, check=False)
-    if view.returncode != 0:
-        if not _is_missing_release(view.stderr):
-            raise StateError(f"cannot determine whether private state exists: {view.stderr.strip()[:400]}")
+    assets = _release_assets(repo, tag, token)
+    latest = latest_snapshot(assets or [])
+    if assets is not None and latest is None:
+        # The release exists but holds no snapshot: state was lost, not never created.
+        raise StateError(f"private state release '{tag}' in {repo} holds no snapshot asset")
+    if assets is None:
         # No snapshot exists. This is only legitimate on a deliberate first
         # initialization; on any later run it means the state was lost.
         if not allow_initialize:
@@ -144,14 +218,17 @@ def restore(tag: str, allow_initialize: bool, report_path: Path | None) -> int:
             path.parent.mkdir(parents=True, exist_ok=True)
             if not path.exists():
                 PaperStore(path)
+        _write_marker(None)
         if report_path:
             report_path.write_text(json.dumps({"restored": False, "initialized": list(STATE_PATHS)},
                                               indent=2) + "\n")
         return 0
 
+    generation, name = latest
+    archive = temp / name
     archive.unlink(missing_ok=True)
     download = _run(["gh", "release", "download", tag, "--repo", repo,
-                     "--pattern", ASSET_NAME, "--dir", str(temp)], token, check=False)
+                     "--pattern", name, "--dir", str(temp)], token, check=False)
     if download.returncode != 0:
         raise StateError(f"private state download failed: {download.stderr.strip()[:400]}")
     if not archive.exists():
@@ -164,14 +241,21 @@ def restore(tag: str, allow_initialize: bool, report_path: Path | None) -> int:
         # Corrupt, partial, or manifest-mismatched state. restore_snapshot validates the
         # staged copy before replacing anything, so the databases on disk are untouched.
         raise StateError(f"private state failed verification and was not installed: {exc}") from exc
+    finally:
+        # The downloaded archive is a plaintext copy of the databases.
+        archive.unlink(missing_ok=True)
 
+    _write_marker(generation)
+    report["generation"] = generation
     verification = report.get("verification", {})
-    print(f"Restored private state from {repo}:{tag} (manifest v{verification.get('manifest_version')}, "
+    print(f"Restored private state generation {generation} from {repo}:{tag} "
+          f"(manifest v{verification.get('manifest_version')}, "
           f"created {verification.get('created_at')})")
     for name, detail in sorted(verification.get("databases", {}).items()):
         print(f"  {name} sha256={detail['sha256']} rows={detail['row_counts']}")
     if report_path:
         report_path.write_text(json.dumps({"restored": True, **report}, indent=2, sort_keys=True) + "\n")
+    _emit_output("state_restore_generation", str(generation))
     _emit_output("state_restore_manifest_version", str(verification.get("manifest_version", "")))
     _emit_output("state_restore_created_at", str(verification.get("created_at", "")))
     for name, detail in sorted(verification.get("databases", {}).items()):
@@ -188,7 +272,8 @@ def persist(tag: str, report_path: Path | None) -> int:
     repo, token = _destination()
     assert_private(repo, token)
     temp = Path(os.environ.get("RUNNER_TEMP", "/tmp"))
-    archive = temp / ASSET_NAME
+    restored = _read_marker()
+    archive = temp / "paper-scout-state-outgoing.tar.gz"
     archive.unlink(missing_ok=True)
 
     # Build and verify the snapshot before it leaves the runner. pack_snapshot refuses a
@@ -212,13 +297,17 @@ def persist(tag: str, report_path: Path | None) -> int:
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
 
-    view = _run(["gh", "release", "view", tag, "--repo", repo, "--json", "id"], token, check=False)
-    if view.returncode != 0:
-        # Only an absent release justifies creating one. An auth, network or rate-limit
-        # failure must surface as itself rather than as a confusing create error.
-        if not _is_missing_release(view.stderr):
-            raise StateError(f"cannot determine whether the private state release exists: "
-                             f"{view.stderr.strip()[:400]}")
+    # Only an absent release justifies creating one. An auth, network or rate-limit
+    # failure surfaces from _release_assets as itself rather than as a create error.
+    assets = _release_assets(repo, tag, token)
+    current = latest_snapshot(assets or [])
+    if (current[0] if current else None) != restored:
+        archive.unlink(missing_ok=True)
+        raise StateError(
+            f"private state advanced since this job restored it (restored generation "
+            f"{restored}, remote generation {current[0] if current else None}); refusing to "
+            "replace another run's receipts. Rerun the workflow to start from the newer state.")
+    if assets is None:
         create = _run(["gh", "release", "create", tag, "--repo", repo, "--prerelease",
                        "--title", "Paper Scout runtime state",
                        "--notes", "Private mutable runtime state. Never publish. "
@@ -226,22 +315,54 @@ def persist(tag: str, report_path: Path | None) -> int:
                       token, check=False)
         if create.returncode != 0:
             raise StateError(f"cannot create the private state release: {create.stderr.strip()[:400]}")
+    generation = (restored or 0) + 1
+    name = generation_asset(generation)
+    check = temp / "paper-scout-state-check"
     try:
-        upload = _run(["gh", "release", "upload", tag, f"{archive}#{ASSET_NAME}",
-                       "--repo", repo, "--clobber"], token, check=False)
+        expected = _sha256(archive)
+        # No --clobber: the previous generation stays intact if this upload fails, and an
+        # upload racing another writer for the same generation fails rather than replacing it.
+        upload = _run(["gh", "release", "upload", tag, f"{archive}#{name}", "--repo", repo],
+                      token, check=False)
         if upload.returncode != 0:
-            raise StateError(f"private state upload failed: {upload.stderr.strip()[:400]}")
+            # A concurrent run may have uploaded this generation first; then its
+            # snapshot, not this job's restored one, is current. Either way nothing
+            # of this job's was published, and the run must be retried from a restore.
+            raise StateError(f"private state upload of {name} failed; nothing was replaced "
+                             f"(an existing asset means a concurrent run advanced the state): "
+                             f"{upload.stderr.strip()[:400]}")
+        shutil.rmtree(check, ignore_errors=True)
+        check.mkdir(parents=True)
+        download = _run(["gh", "release", "download", tag, "--repo", repo, "--pattern", name,
+                         "--dir", str(check)], token, check=False)
+        if download.returncode != 0 or not (check / name).exists() or _sha256(check / name) != expected:
+            # Withdraw the unverifiable upload so the previous generation stays current.
+            _run(["gh", "release", "delete-asset", tag, name, "--repo", repo, "--yes"], token, check=False)
+            raise StateError(f"uploaded state generation {generation} did not read back intact; "
+                             f"generation {restored} remains current")
     finally:
-        # The local archive is a plaintext copy of the databases; do not leave it behind.
+        # Local archives are plaintext copies of the databases; do not leave them behind.
         archive.unlink(missing_ok=True)
+        shutil.rmtree(check, ignore_errors=True)
+    _write_marker(generation)
+    for old in sorted(assets or []):
+        old_generation = _asset_generation(old)
+        if old_generation is not None and old_generation <= generation - KEEP_GENERATIONS:
+            pruned = _run(["gh", "release", "delete-asset", tag, old, "--repo", repo, "--yes"],
+                          token, check=False)
+            if pruned.returncode != 0:
+                print(f"::warning::Could not prune old state snapshot {old}; it is harmless.")
 
-    print(f"Persisted private state to {repo}:{tag} (manifest v{manifest['version']})")
+    print(f"Persisted private state generation {generation} to {repo}:{tag} "
+          f"(manifest v{manifest['version']})")
     for name in manifest["databases"]:
         print(f"  {name} sha256={manifest['sha256'][name]} rows={manifest['row_counts'][name]}")
     if report_path:
-        report_path.write_text(json.dumps({"persisted": True, "manifest": manifest,
+        report_path.write_text(json.dumps({"persisted": True, "generation": generation,
+                                           "manifest": manifest,
                                            "roundtrip": verify.get("verification", {})},
                                           indent=2, sort_keys=True) + "\n")
+    _emit_output("state_persist_generation", str(generation))
     _emit_output("state_persist_manifest_version", str(manifest["version"]))
     for name in manifest["databases"]:
         _emit_output(f"persist_sha256_{_track_label(name)}", manifest["sha256"][name])

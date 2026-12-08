@@ -1227,7 +1227,8 @@ class PrivateDestinationGuards(unittest.TestCase):
             env = {"PAPER_SCOUT_STATE_REPO": "owner/state",
                    "PAPER_SCOUT_STATE_TOKEN": "synthetic", "RUNNER_TEMP": tmp}
             scratch = Path(tmp) / "paper-scout-state-verify"
-            archive = Path(tmp) / module.ASSET_NAME
+            archive = Path(tmp) / "paper-scout-state-outgoing.tar.gz"
+            Path(tmp, module.GENERATION_MARKER).write_text('{"generation": 3}')
             with patch.dict("os.environ", env, clear=True), \
                  patch.object(module, "_run", return_value=private), \
                  patch.object(module, "pack_snapshot", return_value={"version": 2}), \
@@ -1280,7 +1281,8 @@ class PrivateDestinationGuards(unittest.TestCase):
         private = type("R", (), {"returncode": 0, "stdout": '{"isPrivate": true,'
                                                             ' "visibility": "PRIVATE"}',
                                  "stderr": ""})()
-        found = type("R", (), {"returncode": 0, "stdout": '{"id": 1}', "stderr": ""})()
+        found = type("R", (), {"returncode": 0, "stdout": '{"assets": [{"name": "paper-scout-state-g00000004.tar.gz"}]}',
+                               "stderr": ""})()
         failed = type("R", (), {"returncode": 1, "stdout": "", "stderr": "network error"})()
         env = {"PAPER_SCOUT_STATE_REPO": "owner/state", "PAPER_SCOUT_STATE_TOKEN": "synthetic"}
         with patch.dict("os.environ", env, clear=True), \

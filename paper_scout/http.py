@@ -76,7 +76,13 @@ class HttpClient:
                             self._retry_until[urlsplit(url).netloc] = time.monotonic() + delay
                             break
                 if attempt < self.retries:
-                    time.sleep(self.pause_seconds * attempt)
+                    pause = self.pause_seconds * attempt
+                    if (isinstance(exc, HTTPError) and exc.code == 429
+                            and urlsplit(url).netloc == "api.semanticscholar.org"):
+                        # Its gateway throttles per key at about one request a second and
+                        # rejected every retry made one or two seconds later.
+                        pause = max(pause, 5.0 * attempt)
+                    time.sleep(pause)
         kind = _classify_request_error(last_error)
         message = str(last_error) if last_error else "unknown request failure"
         raise HttpRequestError(kind, url, f"request failed after {self.retries} attempts: {message}",

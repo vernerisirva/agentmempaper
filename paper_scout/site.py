@@ -26,7 +26,7 @@ from .publication import publication_status
 from .quality import combined_rank_score
 from .quality_models import QualityAssessment, QualityEvidence, recommendation_for_score
 from .relevance import classify_with_rules
-from .structured_cards import SCHEMA_VERSION, paper_card_schema, related_topics_for_paper, structured_card_for_paper
+from .structured_cards import NOT_EXTRACTED, SCHEMA_VERSION, paper_card_schema, related_topics_for_paper, structured_card_for_paper
 
 
 @dataclass(frozen=True)
@@ -2108,7 +2108,7 @@ def _render_about_page(
           </article>
           <article>
             <h2>Structured paper cards</h2>
-            <p>The cumulative library links each paper to a structured detail page and sidecar JSON. These static records support reading and automated research workflows; fields are provenance-aware, incomplete extraction is shown as “Not extracted yet”, and the sidecar schema is published at <a href="data/paper-card.schema.json">paper-card.schema.json</a>.</p>
+            <p>The cumulative library links each paper to a structured detail page and sidecar JSON. These static records support reading and automated research workflows; fields are provenance-aware, fields nothing has extracted are left off the page and marked <code>not_extracted</code> in the sidecar, and the sidecar schema is published at <a href="data/paper-card.schema.json">paper-card.schema.json</a>.</p>
             <p>Structured cards are generated from title, abstract or summary, metadata, deterministic screening, and curation notes. They do not claim that Paper Scout has deeply read the full paper.</p>
           </article>
           <article>
@@ -2122,7 +2122,8 @@ def _render_about_page(
     )
 
 
-def _structured_card_html(card: dict[str, dict[str, str]], relevance_profile: str = "agent_memory") -> str:
+def _structured_card_html(card: dict[str, dict[str, str]], relevance_profile: str = "agent_memory",
+                          research_topics: list[str] | None = None) -> str:
     relation_label = (
         "Relation to Engram / conditional memory"
         if relevance_profile == "engram"
@@ -2143,8 +2144,25 @@ def _structured_card_html(card: dict[str, dict[str, str]], relevance_profile: st
         ("relation_to_agentic_memory", relation_label),
         ("limitations_or_uncertainty", "Limitations / uncertainty"),
     ]
+    if research_topics:
+        # The unified library admits papers by research category; the legacy
+        # memory-relation rule would contradict that scope.
+        labels = [(k, l) for k, l in labels if k != "relation_to_agentic_memory"]
+        rows.append(
+            f"""
+            <div>
+              <dt>Research categories</dt>
+              <dd>{escape(", ".join(research_topics))}</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+            """
+        )
     for key, label in labels:
         field = card.get(key, {})
+        if field.get("provenance") == "not_extracted" or field.get("value", NOT_EXTRACTED) == NOT_EXTRACTED:
+            # Placeholders for fields nothing extracts read as missing work; the
+            # sidecar JSON still records them as not_extracted.
+            continue
         value = field.get("value", "Not extracted yet")
         confidence = field.get("confidence", "unknown")
         provenance = field.get("provenance", "unknown")
@@ -2163,11 +2181,12 @@ def _structured_card_html(card: dict[str, dict[str, str]], relevance_profile: st
 
 def _render_paper_detail_page(paper: LibraryPaper, relevance_profile: str = "agent_memory", navigation: tuple[tuple[str, str], ...] = ()) -> str:
     sources = paper.sources or [paper.source]
-    source_items = "".join(f"<li>{escape(_source_label(source))}</li>" for source in sources)
+    source_items = "".join(f"<li>{escape(label)}</li>" for label in dict.fromkeys(_source_label(source) for source in sources))
     alternate_links = _secondary_links(paper) or '<p class="muted">No alternate source links recorded.</p>'
     identifiers = "".join(f"<li>{item}</li>" for item in _identifier_list(paper)) or "<li>No additional identifiers recorded.</li>"
     structured_card = structured_card_for_paper(paper, relevance_profile=relevance_profile)
-    structured_card_html = _structured_card_html(structured_card, relevance_profile=relevance_profile)
+    structured_card_html = _structured_card_html(structured_card, relevance_profile=relevance_profile,
+                                                 research_topics=paper.research_topics)
     research_note = (
         f"""
         <section class="detail-panel">

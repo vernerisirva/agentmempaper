@@ -31,7 +31,9 @@ def write_paper_quality_report(
         "",
         "## Summary",
         "",
-        f"- Papers assessed or reused: {len(assessments)}",
+        f"- Papers assessed or reused by this library run: {len(assessments)}",
+        "- Automatic scientific assessment runs in a separate stage; its attempts, outcomes and "
+        "spending are in `operational-metrics-<date>-<run>.json` in this folder.",
         f"- Scientific quality statuses: {_counts(Counter(item.quality_status for item in assessments))}",
         f"- Publication statuses: {_counts(Counter(item.publication_status for item in assessments))}",
         f"- Repository-only manuscripts inspected: {sum(item.publication_status == 'repository_only' and item.full_text_assessed for item in assessments)}",
@@ -53,7 +55,7 @@ def write_paper_quality_report(
         "",
     ]
     if not assessments:
-        lines.append("No papers required assessment in this run.")
+        lines.append("No papers were assessed by this library run. See the operational metrics for the automatic assessment stage.")
     for item in assessments:
         score = str(item.overall_quality_score) if item.overall_quality_score is not None else "not enough evidence"
         lines.extend(

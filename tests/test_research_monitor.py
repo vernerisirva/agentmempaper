@@ -155,6 +155,18 @@ class ResearchMonitoringTests(unittest.TestCase):
         self.assertIn("public attention", rows[0][2])
         self.assertEqual(report["new_relevant"], 1)
 
+    def test_attention_is_read_from_both_observation_tables(self):
+        import sqlite3
+        from paper_scout.trending import attended_keys
+        db = sqlite3.connect(":memory:")
+        self.assertEqual(attended_keys(db), set())
+        db.execute("CREATE TABLE popularity(canonical_key TEXT, signal TEXT, value INTEGER)")
+        db.execute("CREATE TABLE attention_samples(canonical_key TEXT, signal TEXT, value INTEGER)")
+        db.executemany("INSERT INTO popularity VALUES(?,?,?)",
+                       [("old", "hf_upvotes", 3), ("ranked", "hf_rank", 4), ("zero", "openalex_citations", 0)])
+        db.execute("INSERT INTO attention_samples VALUES('posted', 'bluesky_engagement', 2)")
+        self.assertEqual(attended_keys(db), {"old", "posted"})
+
     def test_provider_aliases_and_manuscript_provenance(self):
         hf = candidate(FIXTURES[0])
         oa = parse_openalex_works(json.dumps({"results": [{"id": "https://openalex.org/W123",

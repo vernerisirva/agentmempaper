@@ -20,7 +20,7 @@ from paper_scout.models import ClassificationResult
 from paper_scout import research
 from paper_scout.research import SemanticScreen, settings
 from paper_scout.state import PaperStore
-from paper_scout.trending import attention_gated, has_attention, measurements, record
+from paper_scout.trending import attended_keys, attention_gated, has_attention, measurements, record
 
 
 def discovery_routes(end, days, config):
@@ -64,6 +64,9 @@ def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, o
     screen = screen or SemanticScreen()
     store = PaperStore(path)
     run = store.start_run(days)
+    with store._connect() as db:
+        # Attention recorded earlier counts as well, as it does at the assessment re-screen.
+        attended = attended_keys(db)
     queries = []
     audit = {}
     counts = Counter()
@@ -127,7 +130,7 @@ def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, o
             existing = store.existing_key(paper)
             key = existing or canonical_key(paper)
             values = measurements(paper)
-            if has_attention(values):
+            if has_attention(values) or key in attended:
                 match = attention_gated(match)
             if match.decision == "relevant":
                 relevant_keys.add(key)

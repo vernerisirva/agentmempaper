@@ -24,12 +24,14 @@ def has_attention(values):
 
 
 def attended_keys(db: sqlite3.Connection):
+    """Papers with any stored positive attention, in either observation table."""
     tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-    table = next((t for t in ("attention_samples", "popularity") if t in tables), None)
-    if table is None:
-        return set()
-    return {row[0] for row in db.execute(
-        f"SELECT DISTINCT canonical_key FROM {table} WHERE value > 0 AND signal != 'hf_rank'")}
+    keys = set()
+    for table in ("attention_samples", "popularity"):
+        if table in tables:
+            keys.update(row[0] for row in db.execute(
+                f"SELECT DISTINCT canonical_key FROM {table} WHERE value > 0 AND signal != 'hf_rank'"))
+    return keys
 
 
 def attention_gated(match):

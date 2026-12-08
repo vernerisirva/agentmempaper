@@ -133,7 +133,8 @@ def credential_preflight(primary_model: str | None = None,
 #: Defined beside may_assess so a caller classifying a refusal cannot drift from the
 #: strings it actually returns; the walk imports this rather than repeating the literals.
 RUN_LEVEL_STOP_REASONS = frozenset({"daily_paper_limit_reached", "provider_rate_limited", "scientific_provider_unavailable", "run_paper_limit_reached", "daily_reservation_expired", "openrouter_ceiling_reached",
-                                    "openrouter_projection_exceeds_ceiling", "unknown_model_cost"})
+                                    "openrouter_projection_exceeds_ceiling", "unknown_model_cost",
+                                    "provider_daily_usage_unavailable"})
 #: Reasons that end only the track they were raised for.
 TRACK_LEVEL_STOP_REASONS = frozenset({"track_paper_limit_reached"})
 
@@ -168,6 +169,9 @@ class RunBudget:
     gemini_calls: int = 0
     openrouter_calls: int = 0
     stopped_reason: str | None = None
+    #: Re-reads the shared key's provider-reported UTC usage before each paper, so spend
+    #: by other clients during a long walk still counts against the daily ceiling.
+    usage_probe: Any = field(default=None, repr=False, compare=False)
 
     @classmethod
     def from_env(cls, environ: dict | None = None) -> "RunBudget":
@@ -268,6 +272,24 @@ class RunBudget:
             # A shorter paper may still fit. Keep the shared walk open.
             raise CostCeilingExceeded("request_price_exceeds_remaining_budget")
 
+    def refresh_provider_usage(self) -> None:
+        """Count other clients' spend on a shared key that appeared since the run began.
+
+        The provider's daily usage includes this run's own settled calls, so only the
+        excess over them is attributed to earlier or concurrent use. A usage read that
+        fails stops paid work rather than continuing on a stale figure.
+        """
+        if self.usage_probe is None:
+            return
+        try:
+            observed, available = self.usage_probe()
+        except (OSError, KeyError, ValueError, TypeError):
+            self._stop("provider_daily_usage_unavailable")
+            raise CostCeilingExceeded(self.stopped_reason)
+        self.prior_daily_spend_usd = max(self.prior_daily_spend_usd, observed - self.openrouter_spend_usd)
+        if available is not None:
+            self.openrouter_ceiling_usd = min(self.openrouter_ceiling_usd, observed + available)
+
     def reserve(self, track: str, projected_usd: float | None = None) -> None:
         """Check the projected cost of the next paper before it is assessed.
 
@@ -284,6 +306,7 @@ class RunBudget:
         allowed, reason = self.may_assess(track)
         if not allowed:
             raise CostCeilingExceeded(reason)
+        self.refresh_provider_usage()
         if not math.isfinite(projected_usd) or projected_usd < 0:
             raise ValueError("projected cost cannot be negative")
         if round(self.remaining_usd - projected_usd, 12) < 0:

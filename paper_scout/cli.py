@@ -547,6 +547,7 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
         metrics.nominees_not_walked = len(selected)
         return finish(0)
     try:
+        day = daily_budget.reservation_day(path, owner)
         prior = daily_budget.start_day(path, day, owner)
         budget.prior_daily_attempts = daily_budget.attempts_used(path, day)
         budget.prior_daily_spend_usd = prior
@@ -566,6 +567,7 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
             budget.prior_daily_spend_usd = max(prior, observed)
             if available is not None:
                 budget.openrouter_ceiling_usd = min(budget.openrouter_ceiling_usd, observed + available)
+            budget.usage_probe = daily_budget.provider_daily_budget
         token = active_run_budget.set(budget)
         try:
             _assess_selected(selected, configs, budget, metrics, summaries)

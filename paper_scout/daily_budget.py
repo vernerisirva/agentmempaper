@@ -46,22 +46,45 @@ def reserve_day(path, day, candidates=None):
         return owner if claimed.rowcount else None
 
 
-def assessment_claims(path, owner):
-    """Retain unresolved manuscript identities after an interrupted private checkpoint."""
+def assessment_claims(path, owner, today=None):
+    """Retain unresolved manuscript identities after an interrupted private checkpoint.
+
+    An unsettled claim withholds its nominees for the same window that it holds the
+    allowance: its own UTC day and the following one, which covers a call spanning
+    midnight. After that the nominees return to ordinary selection, where their own
+    retry history still applies. Without this expiry a single timeout or crash would
+    withhold an entire nomination list indefinitely, because nothing else settles it.
+    """
     blocked = set()
     own = None
     if not Path(path).exists():
         return blocked, own
+    cutoff = ((today or utc_day()) - timedelta(days=1)).isoformat()
     with closing(sqlite3.connect(path)) as db:
         if "candidates" not in {row[1] for row in db.execute("PRAGMA table_info(operational_daily_budget)")}:
             return blocked, own
-        for claim, raw in db.execute("SELECT owner,candidates FROM operational_daily_budget WHERE owner IS NOT NULL AND candidates IS NOT NULL"):
+        for claim, raw, day in db.execute("SELECT owner,candidates,day FROM operational_daily_budget WHERE owner IS NOT NULL AND candidates IS NOT NULL"):
             aliases = set(json.loads(raw))
             if claim == owner:
                 own = aliases
-            else:
+            elif day >= cutoff:
                 blocked.update(aliases)
     return blocked, own
+
+
+def reservation_day(path, owner):
+    """The UTC day an existing reservation was claimed for.
+
+    The assess step must start the reservation that was claimed, not whatever day the
+    clock shows when it begins: a run that claims just before midnight would otherwise
+    fail to start its own reservation and leave it held. Starting the claimed day lets
+    the ordinary expiry check stop paid work and settle the reservation cleanly.
+    """
+    with closing(sqlite3.connect(path)) as db:
+        row = db.execute("SELECT day FROM operational_daily_budget WHERE owner=?", (owner,)).fetchone()
+    if row is None:
+        raise ValueError("no matching unused daily reservation")
+    return datetime.fromisoformat(row[0]).date()
 
 
 def start_day(path, day, owner):

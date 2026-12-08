@@ -132,6 +132,24 @@ jobs:
             *.log
           if-no-files-found: ignore
 
+      - name: Prepare consistent Paper Scout state snapshot
+        if: success()
+        # Every database in the snapshot has to be checkpointed, including the tracks this
+        # workflow does not backfill: persist packs all of them, and an unflushed WAL on
+        # any one of them refuses the snapshot.
+        run: python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
+
+      - name: Persist private Paper Scout state
+        id: persist-backfill-state
+        if: success()
+        env:
+          # Scoped to this step only. A fine-grained PAT in a workflow- or job-level env
+          # block is handed to every step, including third-party actions, which is a far
+          # wider blast radius than the transport needs.
+          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
+          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
+        run: python .github/scripts/paper_scout_state.py persist --report "${RUNNER_TEMP}/state-persist.json"
+
       - name: Commit backfill updates
         id: commit-backfill-updates
         if: success()
@@ -148,26 +166,14 @@ jobs:
             echo "No paper scout backfill changes to commit."
           else
             git commit -m "chore: update paper scout backfill"
-            git push
+            for attempt in 1 2 3; do
+              if git push; then break; fi
+              if [ "$attempt" = 3 ]; then echo "::error::Could not push generated output after rebasing three times."; exit 1; fi
+              # Another commit reached main while this run worked. Generated files are
+              # rebuilt every run, so replaying this commit on top of it is safe.
+              git pull --rebase --no-edit origin "${GITHUB_REF_NAME}"
+            done
           fi
-
-      - name: Prepare consistent Paper Scout state snapshot
-        if: ${{ steps.commit-backfill-updates.outcome == 'success' }}
-        # Every database in the snapshot has to be checkpointed, including the tracks this
-        # workflow does not backfill: persist packs all of them, and an unflushed WAL on
-        # any one of them refuses the snapshot.
-        run: python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
-
-      - name: Persist private Paper Scout state
-        id: persist-backfill-state
-        if: ${{ steps.commit-backfill-updates.outcome == 'success' }}
-        env:
-          # Scoped to this step only. A fine-grained PAT in a workflow- or job-level env
-          # block is handed to every step, including third-party actions, which is a far
-          # wider blast radius than the transport needs.
-          PAPER_SCOUT_STATE_REPO: ${{ vars.PAPER_SCOUT_STATE_REPO }}
-          PAPER_SCOUT_STATE_TOKEN: ${{ secrets.PAPER_SCOUT_STATE_TOKEN }}
-        run: python .github/scripts/paper_scout_state.py persist --report "${RUNNER_TEMP}/state-persist.json"
 
       - name: Upload public recovery site
         uses: actions/upload-pages-artifact@v3

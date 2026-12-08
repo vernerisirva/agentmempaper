@@ -32,6 +32,19 @@ class AutomaticSelection(unittest.TestCase):
             self.assertEqual((summaries["t"].eligible, summaries["t"].scope_deferred), (3, 1))
             screen.assert_called_once()
 
+    def test_public_attention_keeps_a_possible_match_eligible(self):
+        from paper_scout.models import ClassificationResult
+        batch = [paper("popular", "2026-10-16"), paper("quiet", "2026-10-16")]
+        maybe = ClassificationResult(70, "maybe", "Possible match", ["Agentic AI"], classifier="research")
+        with patch("paper_scout.operational_run.SemanticScreen") as screen, \
+                patch("paper_scout.operational_run._paper_to_candidate", side_effect=lambda p: p), \
+                patch("paper_scout.operational_run._attended", return_value={"popular"}) as attended:
+            screen.return_value.classify.return_value = maybe
+            selected, summaries = self.select({"t": batch}, screen_automatic=True)
+        self.assertEqual([(c.canonical_id, c.topics) for c in selected], [("popular", ("Agentic AI",))])
+        self.assertEqual(summaries["t"].scope_deferred, 1)
+        attended.assert_called_once_with("t")
+
     def test_reviewed_ids_restrict_both_lanes_before_nomination(self):
         papers = {"t": [paper("old-" + str(i), "2026-09-01") for i in range(20)]
                        + [paper("recent", "2026-10-16"), paper("done", "2026-10-16")]}

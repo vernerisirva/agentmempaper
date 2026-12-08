@@ -1,6 +1,8 @@
 """CPU-only topical screening. The inputs intentionally exclude all popularity metadata."""
 from __future__ import annotations
 
+import json
+import math
 import os
 from pathlib import Path
 import re
@@ -9,6 +11,9 @@ import tomllib
 from paper_scout.models import ClassificationResult, PaperCandidate
 
 SETTINGS = Path(__file__).resolve().parents[1] / "config/research.toml"
+#: Per-category logistic heads trained on labelled arXiv abstracts; see
+#: experiments/topic_screen/README.md for the data, labels and held-out evaluation.
+HEAD = Path(__file__).resolve().parents[1] / "config/topic_head.json"
 MODEL = "minishlab/potion-base-8M"
 REVISION = "bf8b056651a2c21b8d2565580b8569da283cab23"
 
@@ -18,38 +23,64 @@ def settings():
         return tomllib.load(stream)
 
 
+def load_encoder():
+    from huggingface_hub import snapshot_download
+    from model2vec import StaticModel
+    path = os.environ.get("PAPER_SCOUT_SCREEN_MODEL")
+    if not path:
+        path = snapshot_download(MODEL, revision=REVISION, token=False,
+                                 allow_patterns=["config.json", "model.safetensors", "tokenizer.json"])
+    return StaticModel.from_pretrained(path, normalize=True)
+
+
+def features(encoder, papers):
+    """Title and title-plus-abstract embeddings side by side, as the heads were trained.
+
+    The title carries more information about the primary contribution than a passing
+    mention in the background. Unusually long provider text is bounded.
+    """
+    import numpy as np
+    titles = encoder.encode([title[:600] for title, _ in papers])
+    full = encoder.encode([title + ". " + abstract[:3500] for title, abstract in papers])
+    return np.hstack([titles, full])
+
+
 class SemanticScreen:
+    """Assigns research categories from per-category probabilities.
+
+    ``relevant`` means at least one category reaches its admission threshold;
+    ``maybe`` means the best category reaches only the lower attention floor, where a
+    paper is admitted when public attention supplies independent evidence of interest.
+    """
+
     def __init__(self, encoder=None):
         import numpy as np
-        if encoder is None:
-            from huggingface_hub import snapshot_download
-            from model2vec import StaticModel
-            path = os.environ.get("PAPER_SCOUT_SCREEN_MODEL")
-            if not path:
-                path = snapshot_download(MODEL, revision=REVISION, token=False,
-                                         allow_patterns=["config.json", "model.safetensors", "tokenizer.json"])
-            encoder = StaticModel.from_pretrained(path, normalize=True)
-        self.encoder = encoder
+        self.encoder = encoder or load_encoder()
         config = settings()
-        self.thresholds = config["screen"]
-        self.labels = list(config["topics"])
-        descriptions = [*config["topics"].values(), config["background"]["descriptions"]]
-        self.ends = np.cumsum([len(group) for group in descriptions])[:-1]
-        self.broad_references = encoder.encode(config["broad_ai"]["descriptions"])
-        self.references = encoder.encode([text for group in descriptions for text in group])
+        head = json.loads(HEAD.read_text(encoding="utf-8"))
+        if (head["encoder"]["model"], head["encoder"]["revision"]) != (MODEL, REVISION):
+            raise ValueError("topic head was trained on a different encoder")
+        self.labels = list(head["categories"])
+        if self.labels != list(config["topics"]):
+            raise ValueError("topic head categories differ from config/research.toml")
+        self.weights = np.asarray(head["weights"], dtype=np.float64)
+        self.bias = np.asarray(head["bias"], dtype=np.float64)
+        screen = config["screen"]
+        self.admit = np.asarray([screen["admission"][label] for label in self.labels])
+        self.floor = float(screen["attention_floor"])
+        self.broad = config["broad_ai"]
+        self.broad_references = self.encoder.encode(self.broad["descriptions"])
+        self.background = self.encoder.encode(config["background"]["descriptions"])
+
+    def probabilities(self, paper: PaperCandidate):
+        import numpy as np
+        x = features(self.encoder, [(paper.title, paper.abstract)])[0]
+        return 1 / (1 + np.exp(-(self.weights @ x + self.bias)))
 
     def classify(self, paper: PaperCandidate) -> ClassificationResult:
-        import numpy as np
-        # Title carries more information about the primary contribution than a
-        # passing mention in the background. Bound unusually long provider text.
-        texts = [paper.title[:600], (paper.title + ". " + paper.abstract[:3500])]
-        vectors = self.encoder.encode(texts)
-        similarities = (vectors[0] * 0.35 + vectors[1] * 0.65) @ self.references.T
-        groups = [float(values.max()) for values in np.split(similarities, self.ends)]
-        best = max(groups[:-1])
-        threshold = max(self.thresholds["minimum"], groups[-1] + self.thresholds["margin"],
-                        best - self.thresholds["secondary_gap"])
-        labels = [label for label, score in zip(self.labels, groups) if score >= threshold]
+        p = self.probabilities(paper)
+        labels = [label for label, value, bar in zip(self.labels, p, self.admit) if value >= bar]
+        best = float(p.max())
         # An explicit claim of self-directed parameter modification is strong
         # mechanism evidence even for a short record without an abstract.
         if re.search(r"\b(?:rewrite|edit|update|modify|alter|adjust)(?:s|d|ing)? "
@@ -57,13 +88,22 @@ class SemanticScreen:
             if "Self-improving AI" not in labels:
                 labels.append("Self-improving AI")
             best = max(best, 0.9)
-        decision = "relevant" if labels else "maybe" if best >= self.thresholds["minimum"] and best > groups[-1] else "irrelevant"
-        reason = "Semantic topic match: " + ", ".join(labels) if labels else "No clear in-scope primary contribution."
-        return ClassificationResult(round(100 * best), decision, reason, labels, classifier="research")
+        if labels:
+            decision = "relevant"
+            reason = "Topic classifier: " + ", ".join(labels)
+        elif best >= self.floor:
+            decision = "maybe"
+            labels = [label for label, value in zip(self.labels, p) if value >= self.floor]
+            reason = "Possible topic match, admitted only with public attention: " + ", ".join(labels)
+        else:
+            decision = "irrelevant"
+            reason = "No clear in-scope primary contribution."
+        # Floor rather than round: a score of 80 must not describe a probability below 0.80.
+        return ClassificationResult(math.floor(100 * best), decision, reason, labels, classifier="research")
 
     def broad_ai(self, paper: PaperCandidate) -> bool:
         """A separate semantic comparison for popular AI research outside the taxonomy."""
         vector = self.encoder.encode([paper.title[:600] + ". " + paper.abstract[:3500]])[0]
         broad = float((vector @ self.broad_references.T).max())
-        background = float((vector @ self.references[self.ends[-1]:].T).max())
-        return broad >= self.thresholds["minimum"] and broad >= background + self.thresholds["margin"]
+        background = float((vector @ self.background.T).max())
+        return broad >= self.broad["minimum"] and broad >= background + self.broad["margin"]

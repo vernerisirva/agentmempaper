@@ -1,55 +1,31 @@
-# Scores are cosine similarities to descriptions of research contributions.
+# Category names, in the order of config/topic_head.json. Their scope is defined in
+# config/topic_rubric.md, which was also the labelling instruction for the training data.
+topics = ["Agentic AI", "Agentic memory", "Deep research", "Self-improving AI",
+          "Reinforcement learning", "Continual learning", "Foundational advances",
+          "LLM training and reasoning"]
+
 [screen]
-minimum = 0.53
-margin = 0.055
-secondary_gap = 0.11
+# Probability a category must reach for a paper to enter the library. The four
+# agentic categories are the project's core and are admitted more readily; the
+# broader categories need high confidence so that general machine learning does not
+# swamp the library. Held-out recall and precision for these values are in
+# experiments/topic_screen/README.md.
+attention_floor = 0.6
 
-[topics]
-"Agentic AI" = [
-  "Language models plan sequences of actions, call tools, and reason over long horizons to accomplish tasks.",
-  "Autonomous software assistants collaborate, coordinate, delegate and interact with environments to solve complex tasks.",
-  "Vision-language assistants interpret observations to choose tools and plan multi-step interactions with a changing environment.",
-  "A reasoning system searches possible solutions, revises plans and executes multistep decisions.",
-]
-"Agentic memory" = [
-  "Persistent episodic and procedural memory lets language assistants retain useful experiences across sessions and correct obsolete facts.",
-  "Hierarchical memory consolidation retrieves, revises and forgets stored knowledge over long interactions.",
-  "Conditional memory and Engram architectures use learned sparse lookup tables to extend language model memory.",
-]
-"Deep research" = [
-  "An autonomous scientist proposes hypotheses, designs and runs experiments, checks results and reproduces scientific findings.",
-  "A research assistant searches scholarly literature, verifies citations and synthesizes grounded reports using multiple sources.",
-]
-"Self-improving AI" = [
-  "A language model edits its own parameters, learning how to update its weights from experience without an external trainer.",
-  "A system generates its own training data and repeatedly improves its own reasoning procedure, prompts or code using feedback.",
-  "Self-evolving language assistants autonomously adapt their behavior by reflecting on successes and failures.",
-]
-"Reinforcement learning" = [
-  "Reinforcement learning for reasoning language models optimizes policies using verifiable rewards, credit assignment and selected experience.",
-  "On-policy distillation trains a student on its own generated trajectories with feedback from a teacher.",
-  "A teacher scores student-generated solutions and reinforces successful rollouts to transfer reasoning ability to a smaller policy.",
-  "Reward design and exploration improve multi-turn decision making by language agents.",
-]
-"Continual learning" = [
-  "A learner acquires skills sequentially, transfers knowledge across tasks and retains earlier abilities while adapting to new information.",
-  "Continual adaptation and lifelong learning preserve previous capabilities and reduce catastrophic forgetting after parameter updates.",
-]
-"Foundational advances" = [
-  "A general architecture for efficient long-context inference enables extended multi-step reasoning and persistent interaction.",
-  "Test-time compute allocation and search improve deliberate reasoning on difficult tasks.",
-]
-
-"LLM training and reasoning" = [
-  "Language model pretraining and post-training improve reasoning capabilities through data curricula and better optimization.",
-  "On-policy knowledge distillation trains a smaller language model on its own trajectories with teacher feedback.",
-  "Reasoning models allocate test-time compute, search over intermediate steps and learn to verify answers.",
-  "Policy optimization, reward modeling and credit assignment improve the reasoning of large language models.",
-  "Sparse mixture-of-experts routing and efficient transformer architectures improve scaling and training of language models.",
-  "Test-time training and inference-time scaling adapt language models to challenging reasoning problems.",
-]
+[screen.admission]
+"Agentic AI" = 0.8
+"Agentic memory" = 0.8
+"Deep research" = 0.8
+"Self-improving AI" = 0.8
+"Reinforcement learning" = 0.9
+"Continual learning" = 0.9
+"Foundational advances" = 0.9
+"LLM training and reasoning" = 0.9
 
 [broad_ai]
+# Cosine similarity to these descriptions, against the background descriptions below.
+minimum = 0.53
+margin = 0.055
 descriptions = [
   "A new foundation language model advances general reasoning, multilingual understanding or capabilities across tasks.",
   "Mechanistic interpretability explains how language models learn, represent knowledge and generalize.",

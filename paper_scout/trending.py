@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from dataclasses import replace
 from datetime import date
 import math
 import sqlite3
@@ -15,6 +16,30 @@ def measurements(paper):
               "semantic_scholar": {"citationCount": "semantic_scholar_citations"}}
     return {signal: value for field, signal in fields.get(paper.source, {}).items()
             if type(value := paper.raw.get(field)) is int and value >= (1 if signal == "hf_rank" else 0)}
+
+
+def has_attention(values):
+    """Positive public attention: votes, stars, posts or citations, not a listing rank alone."""
+    return any(value > 0 for signal, value in values.items() if signal != "hf_rank")
+
+
+def attended_keys(db: sqlite3.Connection):
+    """Papers with any stored positive attention, in either observation table."""
+    tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    keys = set()
+    for table in ("attention_samples", "popularity"):
+        if table in tables:
+            keys.update(row[0] for row in db.execute(
+                f"SELECT DISTINCT canonical_key FROM {table} WHERE value > 0 AND signal != 'hf_rank'"))
+    return keys
+
+
+def attention_gated(match):
+    """Admit a likely in-scope paper when public attention supplies independent interest."""
+    if match.decision != "maybe" or not match.tags:
+        return match
+    return replace(match, decision="relevant",
+                   reason="Topic classifier with public attention: " + ", ".join(match.tags))
 
 
 def record(db, key, observed_at, values):

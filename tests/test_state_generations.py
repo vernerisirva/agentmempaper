@@ -122,7 +122,7 @@ class StateGenerations(unittest.TestCase):
         release.fail_upload = True
         with self.assertRaises(self.module.StateError) as caught:
             self.persist(release)
-        self.assertIn("generation 4 remains current", str(caught.exception))
+        self.assertIn("nothing was replaced", str(caught.exception))
         self.assertEqual(release.assets, {"paper-scout-state-g00000004.tar.gz": b"four"})
         self.assertEqual(self.marker(), 4)
         self.assertFalse(list(self.tmp.glob("*.tar.gz")))

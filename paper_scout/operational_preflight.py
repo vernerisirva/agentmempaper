@@ -283,6 +283,10 @@ class RunBudget:
             return
         try:
             observed, available = self.usage_probe()
+            observed = float(observed)
+            available = None if available is None else float(available)
+            if not math.isfinite(observed) or (available is not None and not math.isfinite(available)):
+                raise ValueError("non-finite provider usage")
         except (OSError, KeyError, ValueError, TypeError):
             self._stop("provider_daily_usage_unavailable")
             raise CostCeilingExceeded(self.stopped_reason)

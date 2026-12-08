@@ -164,6 +164,11 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         with self.assertRaises(CostCeilingExceeded):
             budget.reserve("agent_memory")
         self.assertEqual(budget.stopped_reason, "provider_daily_usage_unavailable")
+        for malformed in ((None, 1.0), (float("nan"), None), (0.2, "unknown")):
+            budget = RunBudget(usage_probe=lambda value=malformed: value)
+            with self.assertRaises(CostCeilingExceeded):
+                budget.reserve("agent_memory")
+            self.assertEqual(budget.stopped_reason, "provider_daily_usage_unavailable")
 
     def test_spending_refusal_does_not_retire_a_manuscript(self):
         from paper_scout.operational_eligibility import retry_state

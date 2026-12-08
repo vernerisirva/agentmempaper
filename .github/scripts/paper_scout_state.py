@@ -325,8 +325,12 @@ def persist(tag: str, report_path: Path | None) -> int:
         upload = _run(["gh", "release", "upload", tag, f"{archive}#{name}", "--repo", repo],
                       token, check=False)
         if upload.returncode != 0:
-            raise StateError(f"private state upload failed; generation {restored} remains "
-                             f"current: {upload.stderr.strip()[:400]}")
+            # A concurrent run may have uploaded this generation first; then its
+            # snapshot, not this job's restored one, is current. Either way nothing
+            # of this job's was published, and the run must be retried from a restore.
+            raise StateError(f"private state upload of {name} failed; nothing was replaced "
+                             f"(an existing asset means a concurrent run advanced the state): "
+                             f"{upload.stderr.strip()[:400]}")
         shutil.rmtree(check, ignore_errors=True)
         check.mkdir(parents=True)
         download = _run(["gh", "release", "download", tag, "--repo", repo, "--pattern", name,

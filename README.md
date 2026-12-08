@@ -25,7 +25,7 @@ Engram generates the same index, latest, archive, about, JSON/CSV/BibTeX exports
 
 The [research feed](https://vernerisirva.github.io/agentmempaper/) supports shareable category, assessment status, search and sorting selections. The eighth category, LLM training and reasoning, includes post-training, distillation, reasoning, reward modeling, inference-time scaling and model architectures. The [Trending AI & LLM view](https://vernerisirva.github.io/agentmempaper/trending.html) also admits broadly relevant AI research with observed attention. Hugging Face votes, rank and growth complement scholarly citation growth. A paper can appear as soon as discovery publishes it.
 
-Quality screened requires a current, validated dual-model manuscript receipt. Queued papers pass the automatic topical, suppression and retry checks. Discovered papers are visible outside the queue. Assessment unavailable identifies technical blockers, with separate cooldown and exhausted-retry reasons. Inconclusive and scientifically insufficient describe completed scientific judgments. These automated reviews do not establish human peer review or independent replication.
+"Passed AI screen" requires a current, validated receipt in which two models of different families each passed the full manuscript without seeing the other's verdict. Queued papers pass the automatic topical, suppression and retry checks. Discovered papers are visible outside the queue. Assessment unavailable identifies technical blockers, with separate cooldown and exhausted-retry reasons. Inconclusive and scientifically insufficient describe completed scientific judgments. These automated reviews do not establish human peer review or independent replication.
 
 ### Historical Computer Vision records
 
@@ -325,16 +325,41 @@ The existing versioned `QualityAssessment` and SQLite assessment history are reu
 
 A manuscript-based pass requires located evidence of contribution clarity, methods, validation addressing the central claims, appropriate comparisons or a justified absence, claim/evidence alignment, and limitations. Expectations depend on paper type: theory, surveys and conceptual work need suitable scientific argument or synthesis, not necessarily experiments. Public code is helpful, not mandatory. Author identity, affiliation, employer, university, country and prestige are not quality criteria. Strong independent preprints and repository manuscripts can pass; weak institutional or peer-reviewed work can fail. Screening does not prove scientific correctness.
 
-New assessments use `quality-promotion-v2` / `dual-promotion-v3`. The primary assessor
-and an independent adjudicator interpret the manuscript. Admission requires high
+New assessments use `quality-promotion-v2` / `dual-promotion-v4`. The primary assessor
+and an independent adjudicator each read the manuscript on their own. Admission requires high
 relevance, primary pass, adjudicator pass, valid canonical provenance and no suppression.
 Disagreement or an unsupported overclaim leaves a review candidate; it is not a technical
 failure. There is no target pass rate and no obligation to classify every paper.
 
 The assessor returns compact contribution, method, evaluation, alignment, limitations,
-rationale and evidence-ID fields. The adjudicator receives the canonical context and
-only the primary final structured assessment, independently checking support and
-counterevidence. No hidden reasoning is shared or retained. Historical claim parsers,
+rationale and evidence-ID fields. Under `dual-promotion-v4` the adjudicator is blind:
+its request carries the canonical context and nothing of the primary's, so agreement
+between the two is evidence rather than deference. Under `dual-promotion-v3` the
+adjudicator read the primary's final assessment and vetoed 3% of primary passes (8 of
+246). Eight recent arXiv papers the primary passed were each also given two planted
+defects: test-set tuning with the best of 20 seeds reported, and an admitted loss to the
+strongest baseline. The primary withheld every defective version, so no gate
+configuration passed one; alone, the blind adjudicator passed 2 of 14 judged defective
+versions and the anchored one 1 of 15. On the unmodified manuscripts the anchored
+adjudicator passed all 8, and the blind one 2 of 7, with manuscript-specific blockers
+such as a headline gain that is not significant after correction, or training and
+evaluation on the same pool. Those papers have no ground truth, so this measures
+deference, not accuracy; expect a markedly lower pass rate than v3's. Hidden reasoning
+for the blind adjudicator passed 4 of 8 unmodified and 1 of 13 defective versions,
+moving verdicts in both directions for about 40% more cost, so it stays off. The
+scripts and raw results are in [experiments/blind_adjudication](experiments/blind_adjudication/README.md). Passes written under v3 keep their
+decision and are labelled as passes of the earlier gate; the feed's screened status is
+reserved for the current gate. No hidden reasoning is shared or retained.
+
+A deterministic scan looks in the extracted text, hidden white text included, for
+instructions addressed to AI reviewers: a request for a positive review, to recommend
+acceptance, or not to mention weaknesses, and "ignore previous instructions" when review
+vocabulary follows it. Both models read the same text, so they cannot be relied on to
+resist it together. A match blocks promotion and is recorded in the receipt, which is
+rescanned when the row is read. It checks known phrasings only; a reworded instruction
+passes it and is left to the models. Over 103 cached manuscripts and 28 recent papers on
+prompt injection and AI-assisted review, the only matches were four papers about hidden
+reviewer prompts, which quote them; such papers need a manual decision. Historical claim parsers,
 numeric matching, role keywords and score caps do not control this admission path.
 
 `probe_promotion_schema.py` asks each configured provider whether it accepts the
@@ -424,31 +449,37 @@ auditable under their original configuration. A retired receipt cannot borrow th
 provenance, and the newer gate cannot omit it.
 
 The evaluation-independence dimension is versioned the same way. `dual-promotion-v3`
-receipts record `independence_contract: evaluation-independence-v1`; `dual-promotion-v1`
+and `dual-promotion-v4` receipts record `independence_contract: evaluation-independence-v1`; `dual-promotion-v1`
 and `dual-promotion-v2` rows predate the dimension, must not carry it, and are reread
 under the schema and contract that produced them. Their stored decisions are historical
 records and are never reinterpreted under the newer rubric. Because the rubric and
 response schema changed, the assessment and rubric versions moved with them, so a routine
 reassessment run no longer treats a historical **non-pass** row as current; a stored pass
-is still excluded on its own. The promotion rule itself — high relevance, primary pass,
+is still excluded on its own. The reviewer-directed instruction scan belongs to
+`dual-promotion-v4` alone in the same way: its receipts must carry the scan and earlier
+receipts must not. The promotion rule itself — high relevance, primary pass,
 adjudicator pass, valid provenance, not suppressed — is unchanged.
 
 There are at most three calls per paper: one primary and at most two adjudications.
-Only an adjudicator final-response syntax/schema violation permits one fresh adjudication
-from the original canonical context and primary final assessment. The failed judgment
+Only an adjudicator final-response contract violation (syntax, schema, structure, or a
+misquoted manuscript identifier, which was 6 of 116 calls in the v4 probes) permits one
+fresh adjudication from the original canonical context. The failed judgment
 is never supplied to the retry, repaired, sliced or used to force the retry's conclusion.
 An independently valid retry decides promotion normally; another invalid response fails
 closed. Primary, transport, returned-model and provenance failures are not retried.
 HTTP transport still allows exactly one attempt per call. Each request is
-bounded to 300,000 serialized bytes and 4,096 output tokens. OpenRouter provider price
+bounded to 600,000 serialized bytes and 4,096 output tokens. OpenRouter provider price
 caps are enforced; unsupported schema/price parameters fail closed. The 180-second HTTP
 socket timeout is not a total wall-clock deadline. Usage records retain unknown costs as
 unknown. Before live work, freeze a manifest and reserve the bounded cost under an
 approved batch ceiling, including any retry. The
 [original cost manifest](experiments/manifests/quality-promotion-gate-2026-09-17.json)
-retains its historical two-call protocol. Current maximum-size per-paper reserves are
-$2.6304432 (one primary plus two adjudicators), using one input token per wire byte and
-the capped output. This is a conservative reservation, not an expected invoice.
+retains its historical two-call protocol. A maximum-size adjudication reserves about
+$1.02 at the broad DeepSeek price caps, using one input token per wire byte and the
+capped output, so the run budget offers such a manuscript only the restricted route,
+about $0.16. This is a conservative reservation, not an expected invoice. Manuscripts of
+up to 450,000 eligible characters are assessed whole; at 180,000, 14 of 400
+assessments failed coverage, including the flagship regression paper 2611.21885.
 
 Both response schemas retain a maximum of 24 distinct evidence IDs. The constant was
 introduced with the dual gate without a recorded numerical derivation. It is retained

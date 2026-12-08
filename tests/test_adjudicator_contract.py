@@ -114,8 +114,7 @@ class ContractTests(unittest.TestCase):
         with patch.dict('os.environ', ENV, clear=True):
             settings = role_settings(ADJUDICATOR_MODEL)
         for retry in (False, True):
-            payload = request_payload('adjudicator', settings, context, text.coverage,
-                                      {'decision': 'pass'}, retry=retry)
+            payload = request_payload('adjudicator', settings, context, text.coverage, retry=retry)
             instruction = payload['messages'][0]['content']
             self.assertIn('blocking_reasons', instruction)
             self.assertIn('cannot be pass', instruction)

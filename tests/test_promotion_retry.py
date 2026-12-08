@@ -154,11 +154,14 @@ class RetryTests(unittest.TestCase):
         self.assertEqual(self.run_gate(models).execution['outcome'], 'success')
         self.assertEqual(len(models.payloads), 3)
 
-    def test_first_identity_failures_are_not_retryable(self):
-        for key, value in [('canonical_id', 'foreign'), ('evidence_ids', ['invented'])]:
+    def test_invented_evidence_is_not_retryable_but_a_misquoted_identity_is(self):
+        # An invented evidence ID is a judgment citing nothing; it fails closed. A
+        # misquoted manuscript identifier is a copying slip, so it earns the one retry.
+        for key, value, outcome, calls in [('evidence_ids', ['invented'], 'protocol_failure', 2),
+                                           ('canonical_id', 'foreign', 'success', 3)]:
             models = RetryModels(counts=(3,), mutate=lambda v, i: v.update({key: value}) if i == 1 else None)
-            self.assertEqual(self.run_gate(models).execution['outcome'], 'protocol_failure')
-            self.assertEqual(len(models.payloads), 2)
+            self.assertEqual(self.run_gate(models).execution['outcome'], outcome)
+            self.assertEqual(len(models.payloads), calls)
 
     def test_schema_and_json_retry_but_primary_and_transport_are_not_retried(self):
         for raw in (lambda s: 'not json', lambda s: s[:-1] + ',"context_id":"duplicate"}',

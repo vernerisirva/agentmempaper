@@ -161,6 +161,11 @@ class PromotionTests(unittest.TestCase):
                 def mutate(v, r):
                     if r == role: v[key] = value
                 result, _ = self.run_gate(Models(change=mutate))
+                if role == 1 and key != 'evidence_ids':
+                    # A misquoted identity is rejected and adjudicated afresh, never accepted.
+                    self.assertEqual(result.execution['calls'][1]['contract_error'], 'identity')
+                    self.assertEqual(result.execution['outcome'], 'success')
+                    continue
                 self.assertEqual(result.quality_status, 'uncertain')
                 self.assertEqual(result.execution['outcome'], 'protocol_failure')
                 self.assertFalse(result.full_text_assessed)

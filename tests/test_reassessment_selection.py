@@ -54,7 +54,7 @@ class RoutineSelectionTests(unittest.TestCase):
         self.assertEqual(result.quality_status, status)
         execution = deepcopy(result.execution)
         for field in ('independence_contract', 'model_pair', 'primary_provider',
-                      'adjudicator_provider', 'generation'):
+                      'adjudicator_provider', 'generation', 'injection_scan'):
             execution.pop(field, None)
         for call in execution['calls']:
             call.pop('provider', None)

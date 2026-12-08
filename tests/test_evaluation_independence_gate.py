@@ -211,6 +211,7 @@ class HistoricalShapeTests(unittest.TestCase):
             result = run_gate(PairModels(decision, decision, independence=None))
         execution = deepcopy(result.execution)
         execution.pop('independence_contract', None)
+        execution.pop('injection_scan', None)
         return replace(result, assessment_version=assessment_version,
                        quality_gate_version=gate_version, execution=execution).to_dict()
 

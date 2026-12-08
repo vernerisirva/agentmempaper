@@ -1426,7 +1426,7 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
                 quality_full_text_assessed=quality.full_text_assessed if quality else False,
                 quality_promotion={k: quality.execution[k] for k in
                     ("primary_model", "adjudicator_model", "primary_provider", "adjudicator_provider",
-                     "model_pair", "primary", "adjudicator", "outcome", "provenance_status")
+                     "model_pair", "primary", "adjudicator", "outcome", "provenance_status", "injection_scan")
                     if k in quality.execution} if quality and quality.quality_gate_version in DUAL_PROMOTION_GATE_VERSIONS else {},
                 quality_coverage=quality.coverage if quality else {},
                 quality_full_text_url=quality.full_text_url if quality else None,
@@ -2098,7 +2098,7 @@ def _render_about_page(
           </article>
           <article>
             <h2>Scholarly-quality assessment</h2>
-            <p>Paper Scout separates topical relevance from scientific-quality assessment. Queued papers have passed the automatic eligibility checks. Discovered papers remain available outside the queue. Technical failures show their retry status. The quality-screened view requires a manuscript-based pass. Pending papers are assessed automatically. Inconclusive results and possible topical matches remain available without requiring manual review.</p>
+            <p>Paper Scout separates topical relevance from scientific-quality assessment. Queued papers have passed the automatic eligibility checks. Discovered papers remain available outside the queue. Technical failures show their retry status. The AI-screened view requires a pass from two language models of different families, each reading the full manuscript on its own; neither sees the other's verdict. Text addressed to AI reviewers blocks a pass. Passes from an earlier gate, where the second model read the first one's verdict, are marked as such. Pending papers are assessed automatically. Inconclusive results and possible topical matches remain available without requiring manual review.</p>
             <p>Institutional affiliation, employer, country, author identity and prestige are not quality criteria. Peer review is informative metadata but is not sufficient. Preprints and repository-only manuscripts can pass with adequate methods, evidence, comparisons appropriate to the claims, and limitations. Missing full text leaves quality uncertain.</p>
             <p>Deterministic text patterns and legacy scores cannot earn pass. Research cards retain concise rationale, limitations, full-text provenance and versioned assessments. Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
           </article>
@@ -2737,7 +2737,11 @@ def _library_paper_card(
 
 def _assessment_label(paper: LibraryPaper) -> str:
     if paper.quality_status == "pass":
-        return "Quality reviewed"
+        # A pass is two language models reading the manuscript, not peer review. Passes
+        # from a superseded gate keep their decision but say which standard they met.
+        return "Passed AI screen" if paper.quality_gate_version == GATE_VERSION else "Passed earlier AI screen"
+    if (getattr(paper, "quality_promotion", None) or {}).get("injection_scan", {}).get("matches"):
+        return "Held: text addressed to AI reviewers"
     if paper.quality_status == "insufficient":
         return "Scientifically insufficient"
     outcome = paper.quality_promotion.get("outcome")

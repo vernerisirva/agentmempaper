@@ -217,8 +217,7 @@ class SchemaAndPromptTests(unittest.TestCase):
                         'adjudicator': role_settings(ADJUDICATOR_MODEL)}
         instructions = {}
         for role in ('primary', 'adjudicator'):
-            payload = request_payload(role, settings[role], context, text.coverage,
-                                      {'decision': 'pass'} if role == 'adjudicator' else None)
+            payload = request_payload(role, settings[role], context, text.coverage)
             instructions[role] = payload['messages'][0]['content']
             self.assertIn(INDEPENDENCE_FIELD, instructions[role])
             self.assertIn('materially', instructions[role])
@@ -229,9 +228,11 @@ class SchemaAndPromptTests(unittest.TestCase):
             # providers were probed live with this name and the nested dimension, and
             # each returned all seven fields; nothing here can verify that again.
             self.assertEqual(declared['name'], 'promotion_' + role + '_v2')
-        self.assertIn('never inherit', instructions['adjudicator'])
+        # The adjudication is blind: nothing of the primary's is in its request.
+        self.assertIn('No other assessment is supplied', instructions['adjudicator'])
+        self.assertNotIn('primary', payload['messages'][1]['content'])
         retry = request_payload('adjudicator', settings['adjudicator'], context, text.coverage,
-                                {'decision': 'pass'}, retry=True)['messages'][0]['content']
+                                retry=True)['messages'][0]['content']
         self.assertIn(INDEPENDENCE_FIELD, retry)
 
     def test_the_rubric_is_general_and_names_no_paper_system_or_banned_technology(self):

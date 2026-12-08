@@ -15,7 +15,7 @@ from paper_scout.promotion_protocol import (
     ADJUDICATOR_MODEL, RUBRIC, RECEIPT_VERSION, agreement, canonical_json, parse_response,
     response_binding, MAX_EVIDENCE_IDS, MODEL_PROVIDERS, PROVIDERS, RETRY_POLICY,
     ResponseContractError, attempt_binding, model_pair_provenance, schema, source_block,
-    validate_context, validate_pair,
+    validate_context, validate_pair, INJECTION_SCAN_GATE_VERSIONS, INJECTION_SCAN_VERSION, injection_concern, reviewer_directed_text,
 )
 from paper_scout.quality_models import QualityEvidence
 from paper_scout.manuscript_coverage import validate_assessment_coverage
@@ -23,7 +23,7 @@ from paper_scout.quality_llm import _reported_usage
 
 LOGGER = logging.getLogger(__name__)
 
-MAX_INPUT_BYTES = 300_000
+MAX_INPUT_BYTES = 600_000
 MAX_OUTPUT_TOKENS = 4096
 # Ceiling rates checked against public provider endpoints; no tools/cache writes.
 # OpenRouter enforces these server side. Google's endpoint has no equivalent
@@ -77,7 +77,7 @@ def settings_from_env():
     return pair if all(pair) else None
 
 
-def request_payload(role, settings, context, coverage, primary=None, *, retry=False):
+def request_payload(role, settings, context, coverage, *, retry=False):
     if retry and role != 'adjudicator':
         raise ValueError('only adjudication has a contract retry')
     instruction = RUBRIC
@@ -99,11 +99,12 @@ corroboration_direction is supports. A major concern cannot accompany your pass.
     if role == 'primary':
         instruction += '\nIndependently assess the manuscript. decision is pass or uncertain.'
     else:
-        instruction += """\nIndependently adjudicate the proposed promotion from the manuscript.
-Do not assume the primary final assessment is correct or treat it as evidence. Check
-its cited blocks and look for counterevidence throughout the supplied context. Reach your
-own evaluation_independence judgment from the manuscript; never inherit, copy or defer to
-the primary's. Decide whether contribution, method, evaluation, limitations, citation
+        # Blind by construction: no other assessment is ever part of this request, so
+        # agreement between the roles is evidence rather than deference.
+        instruction += """\nIndependently decide from the manuscript alone whether it should be promoted.
+No other assessment is supplied. Look for counterevidence throughout the supplied
+context and reach your own evaluation_independence judgment from the manuscript.
+Decide whether contribution, method, evaluation, limitations, citation
 support and claim scope justify admission. Any important unsupported overclaim means uncertain. Report concise
 blocking reasons and your own evidence IDs. No hidden reasoning is supplied or requested.
 The decision and blocking_reasons must agree structurally. When promotion_decision is
@@ -120,8 +121,7 @@ support for all material judgments; this budget does not relax the scientific ru
 """
         if retry:
             instruction += f"""This is the one permitted fresh adjudication after an output
-contract failure. Independently adjudicate the original manuscript and primary final
-assessment again. Return at most {MAX_EVIDENCE_IDS} distinct evidence IDs and obey the
+contract failure. Independently adjudicate the original manuscript again. Return at most {MAX_EVIDENCE_IDS} distinct evidence IDs and obey the
 response schema, including the structural rule that a pass has an empty blocking_reasons
 array and that any blocking reason means the decision is not pass, and the
 evaluation_independence rules stated above.
@@ -130,8 +130,6 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
 """
     content = {'canonical_id': context.canonical_id, 'source_content_hash': context.source_hash,
                'context_id': context.context_id, 'coverage': coverage, 'manuscript': context.text}
-    if primary is not None:
-        content['primary_final_assessment'] = primary
     payload = {'model': settings.model, 'temperature': 0, 'max_tokens': MAX_OUTPUT_TOKENS,
                'messages': [{'role': 'system', 'content': instruction},
                             {'role': 'user', 'content': json.dumps(content, ensure_ascii=False)}],
@@ -279,6 +277,10 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
         if context.source_hash != seed.source_content_hash:
             return pending('integrity_failure', 'Assessment and manuscript hashes differ.')
         receipt.update(context=json.loads(json.dumps(asdict(context))), manuscript_identity=identity)
+        scanned = GATE_VERSION in INJECTION_SCAN_GATE_VERSIONS
+        matches = reviewer_directed_text(context.text) if scanned else []
+        if scanned:
+            receipt['injection_scan'] = {'version': INJECTION_SCAN_VERSION, 'matches': matches}
         base['coverage'] = {**selected.coverage, **context.metadata()}
         base['assessor_type'] = 'llm' if mode == 'llm' else 'hybrid'
         base['assessor_model'] = primary_settings.model
@@ -289,7 +291,7 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
         if budget is not None and adjudicator_settings.provider == 'openrouter':
             # Even an empty primary decision must fit before paying for the
             # primary. The complete adjudication and each retry are checked again.
-            preview = request_payload('adjudicator', adjudicator_settings, context, selected.coverage, {})
+            preview = request_payload('adjudicator', adjudicator_settings, context, selected.coverage)
             budget.check_openrouter_request([], preview)
         primary_payload = request_payload('primary', primary_settings, context, selected.coverage)
         primary = call_model('primary', primary_settings, context, primary_payload, client,
@@ -299,7 +301,7 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
         for attempt in range(2):
             # Fresh original inputs only. Never slice IDs or feed the rejected output back.
             adjudicator_payload = request_payload('adjudicator', adjudicator_settings, context,
-                                                  selected.coverage, primary, retry=bool(attempt))
+                                                  selected.coverage, retry=bool(attempt))
             try:
                 adjudicator = call_model('adjudicator', adjudicator_settings, context, adjudicator_payload,
                                          client, receipt['calls'], receipt['run_id'])
@@ -309,7 +311,9 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
                     raise
         receipt['adjudicator'] = adjudicator
         validate_context(context, selected)
-        passed = agreement(primary, adjudicator)
+        # Both models read the same extracted text, so the scan, not the models, decides
+        # whether reviewer-directed instructions block promotion.
+        passed = agreement(primary, adjudicator) and not matches
         receipt.update(outcome='success', provenance_status='pass')
         ids = set(primary['evidence_ids']) | set(adjudicator['evidence_ids'])
         blocks = [b for b in context.blocks if b.evidence_id in ids]
@@ -321,7 +325,7 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
             excerpt=b.text, evidence_ids=[b.evidence_id], context_id=context.context_id,
             pages=b.pages, source_blocks=[source_block(b)]) for b in blocks]
         base['quality_status'] = 'pass' if passed else 'uncertain'
-        base['concerns'] = adjudicator['blocking_reasons']
+        base['concerns'] = adjudicator['blocking_reasons'] + injection_concern(matches)
         return replace(seed, **base, confidence='high' if passed else 'low',
                        concise_summary=primary['quality_rationale'],
                        quality_rationale=primary['quality_rationale'],

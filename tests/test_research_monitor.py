@@ -316,10 +316,10 @@ class ResearchMonitoringTests(unittest.TestCase):
                        {"assessor_type": "manual_override"}, {"manual_override": True}, {"promotion": {}},
                        {"promotion": {"outcome": "transport_failure"}}, {"assessed_at": None}):
             with self.subTest(change):
-                bad = dict(assessed, assessment_label="Quality screened", scholarly_quality={**baseline, **change})
+                bad = dict(assessed, assessment_label="Passed AI screen", scholarly_quality={**baseline, **change})
                 [entry] = feed_entries([[("agent_memory", row), ("deep_research", bad)]], {})
                 self.assertFalse(entry["passed"])
-                self.assertNotEqual(entry["status"], "Quality screened")
+                self.assertNotEqual(entry["status"], "Passed AI screen")
                 self.assertIsNone(entry["quality"])
         extra = dict(row, research_topics=["Self-improving AI"])
         [entry] = feed_entries([group + [("engram", extra)]], {})

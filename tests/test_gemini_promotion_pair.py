@@ -116,7 +116,7 @@ def legacy_receipt(models=None):
         result = run_gate(models or PairModels(independence=None), LEGACY_ENV)
     execution = deepcopy(result.execution)
     for key in ('model_pair', 'primary_provider', 'adjudicator_provider', 'generation',
-                'independence_contract'):
+                'independence_contract', 'injection_scan'):
         execution.pop(key, None)
     for call in execution['calls']:
         call.pop('provider', None)

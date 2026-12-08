@@ -389,10 +389,20 @@ class ProviderFailureKeepsPapersEligible(unittest.TestCase):
 
 
 class RunBudgetBounds(unittest.TestCase):
+    def test_the_scheduled_workflow_requests_exactly_the_daily_limit(self):
+        import re
+        from pathlib import Path
+        from paper_scout.operational_preflight import MAX_PAPERS_PER_DAY
+        text = (Path(__file__).resolve().parents[1] / ".github/workflows/paper-scout.yml").read_text()
+        scheduled = re.findall(r"MAX_ATTEMPTS: \$\{\{ github.event_name == 'schedule' && '(\d+)'", text)
+        self.assertEqual(scheduled, [str(MAX_PAPERS_PER_DAY)] * 2)
+        self.assertIn(f"default: {MAX_PAPERS_PER_DAY}", text)
+        self.assertEqual(MAX_PAPERS_PER_DAY, 100)
+
     def test_default_limits_allow_backlog_and_recent_papers(self):
         budget = RunBudget()
-        self.assertEqual(budget.max_per_track, 50)
-        self.assertEqual(budget.max_per_run, 50)
+        self.assertEqual(budget.max_per_track, 100)
+        self.assertEqual(budget.max_per_run, 100)
         self.assertEqual(budget.openrouter_ceiling_usd, 1.0)
 
     def test_four_bounded_assessments_stay_under_the_unchanged_cost_ceiling(self):
@@ -555,7 +565,7 @@ class OperationalSelection(unittest.TestCase):
 
     def test_idle_engram_capacity_is_available_to_other_tracks(self):
         from paper_scout.operational_run import MAX_PAPERS_PER_RUN as run_cap
-        self.assertEqual(MAX_PAPERS_PER_TRACK, 50)
+        self.assertEqual(MAX_PAPERS_PER_TRACK, 100)
         self.assertEqual(run_cap, MAX_PAPERS_PER_RUN)
         budget = RunBudget()
         budget.record("agent_memory", openrouter_usd=0.0)
@@ -956,9 +966,9 @@ class AcquisitionWalk(unittest.TestCase):
 class WalkNomination(unittest.TestCase):
     def test_nomination_is_capped_by_the_walk_limit_not_the_assessment_bound(self):
         from paper_scout.operational_preflight import MAX_ACQUISITION_WALK, MAX_PAPERS_PER_TRACK
-        self.assertEqual(MAX_PAPERS_PER_TRACK, 50)
+        self.assertEqual(MAX_PAPERS_PER_TRACK, 100)
         self.assertGreater(MAX_ACQUISITION_WALK, MAX_PAPERS_PER_TRACK)
-        self.assertLessEqual(MAX_ACQUISITION_WALK, 100)
+        self.assertLessEqual(MAX_ACQUISITION_WALK, 200)
 
     def test_a_zero_assessment_bound_nominates_nothing(self):
         from paper_scout.operational_run import select_operational_candidates

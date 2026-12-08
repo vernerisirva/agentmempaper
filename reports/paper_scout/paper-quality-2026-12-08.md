@@ -4,7 +4,8 @@
 
 ## Summary
 
-- Papers assessed or reused: 0
+- Papers assessed or reused by this library run: 0
+- Automatic scientific assessment runs in a separate stage; its attempts, outcomes and spending are in `operational-metrics-<date>-<run>.json` in this folder.
 - Scientific quality statuses: none
 - Publication statuses: none
 - Repository-only manuscripts inspected: 0
@@ -24,4 +25,4 @@
 
 ## Per-paper assessment
 
-No papers required assessment in this run.
+No papers were assessed by this library run. See the operational metrics for the automatic assessment stage.

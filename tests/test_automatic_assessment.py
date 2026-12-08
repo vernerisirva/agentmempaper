@@ -114,12 +114,12 @@ class AutomaticSelection(unittest.TestCase):
         self.assertEqual(set(first_tracks), {"a", "b", "c", "d"})
 
     def test_bounded_nominations_report_the_full_backlog_and_do_not_duplicate(self):
-        selected, summaries = self.select({"t": [paper(str(i), "2026-09-01") for i in range(125)]})
-        self.assertEqual(len(selected), 100)
-        self.assertEqual(len({c.canonical_id for c in selected}), 100)
-        self.assertEqual(sum(c.queue == "backlog" for c in selected), 100)
-        self.assertEqual(summaries["t"].eligible, 125)
-        self.assertEqual(summaries["t"].backlog_eligible, 125)
+        selected, summaries = self.select({"t": [paper(str(i), "2026-09-01") for i in range(250)]})
+        self.assertEqual(len(selected), 200)
+        self.assertEqual(len({c.canonical_id for c in selected}), 200)
+        self.assertEqual(sum(c.queue == "backlog" for c in selected), 200)
+        self.assertEqual(summaries["t"].eligible, 250)
+        self.assertEqual(summaries["t"].backlog_eligible, 250)
 
     def test_missing_and_future_discovery_dates_cannot_jump_the_queue(self):
         selected, _ = self.select({"t": [paper("missing", None), paper("bad", "unknown"),

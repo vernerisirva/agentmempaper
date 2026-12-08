@@ -154,7 +154,7 @@ def plan_workflow_batch():
             {t:configs[t] for t in ACTIVE_TRACKS}, day.isoformat(),
             assessment_sources={t:c.sqlite_path for t,c in configs.items()},
             reviewed_ids=None if scope == "automatic" else frozenset(scope.split()), screen_automatic=True,
-            walk_limit=min(MAX_PAPERS_PER_DAY, max(0, int(os.getenv("MAX_ATTEMPTS", "50")))) * 2)
+            walk_limit=min(MAX_PAPERS_PER_DAY, max(0, int(os.getenv("MAX_ATTEMPTS", str(MAX_PAPERS_PER_DAY))))) * 2)
     except ResearchScreenUnavailable:
         import sys
         print("::warning::Automatic assessment scope unavailable.", file=sys.stderr)

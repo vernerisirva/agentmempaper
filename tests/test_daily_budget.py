@@ -66,7 +66,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         day = self.day + timedelta(days=1)
         owner = daily_budget.reserve_day(self.path, day)
         daily_budget.start_day(self.path, day, owner)
-        daily_budget.settle_day(self.path, day, owner, 0, .11, day, 49)
+        daily_budget.settle_day(self.path, day, owner, 0, .11, day, 99)
         owner = daily_budget.reserve_day(self.path, day)
         prior = daily_budget.start_day(self.path, day, owner)
         budget = RunBudget(prior_daily_attempts=daily_budget.attempts_used(self.path, day))

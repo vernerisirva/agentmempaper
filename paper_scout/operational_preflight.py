@@ -33,8 +33,10 @@ from paper_scout.promotion_protocol import MODEL_PROVIDERS, PROVIDERS
 PREFLIGHT_VERSION = "credential-preflight-v1"
 BUDGET_VERSION = "operational-budget-v4"
 
-#: One shared pool. The optional CLI track limit can only tighten this bound.
-MAX_PAPERS_PER_DAY = 50
+#: One shared pool. The optional CLI track limit can only tighten this bound. Raised from 50
+#: to 100 on 2026-12-09: 50 left about half of each day's eligible papers unassessed. The
+#: $1.00 OpenRouter ceiling is unchanged and stops a run first if it is reached.
+MAX_PAPERS_PER_DAY = 100
 MAX_PAPERS_PER_RUN = MAX_PAPERS_PER_DAY
 MAX_PAPERS_PER_TRACK = MAX_PAPERS_PER_RUN
 

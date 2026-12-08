@@ -602,8 +602,8 @@ date_overrides:
             self.assertIn("Provenance", detail_html)
             self.assertIn("Download paper JSON", detail_html)
             self.assertIn("Structured research card", detail_html)
-            self.assertIn("Key contribution", detail_html)
-            self.assertIn("Not extracted yet", detail_html)
+            self.assertNotIn("Key contribution", detail_html)  # nothing extracts it; omitted from the page
+            self.assertEqual(detail_json["structured_card"]["key_contribution"]["provenance"], "not_extracted")
             self.assertEqual(detail_json["schema_version"], "paper-scout-card-v2")
             self.assertIn("publication", detail_json)
             self.assertIn("relevance", detail_json)
@@ -775,12 +775,12 @@ date_overrides:
             self.assertIn("Structured research card", detail_html)
             self.assertIn("Research relevance", detail_html)
             self.assertIn("Method / system type", detail_html)
-            self.assertIn("Key contribution", detail_html)
-            self.assertIn("Evidence / evaluation", detail_html)
+            self.assertNotIn("Key contribution", detail_html)
+            self.assertNotIn("Evidence / evaluation", detail_html)
             self.assertIn("Relation to deep research / autonomous research", detail_html)
             self.assertIn("Limitations / uncertainty", detail_html)
             self.assertIn("Review metadata", detail_html)
-            self.assertIn("Not extracted yet", detail_html)
+            self.assertNotIn("Not extracted yet", detail_html)
             detail_json = json.loads(sorted((docs_dir / "papers").glob("*.json"))[0].read_text(encoding="utf-8"))
             self.assertIn("relation_to_agentic_memory", detail_json["structured_card"])
 
@@ -1890,3 +1890,39 @@ date_overrides:
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DetailPageScopeTest(unittest.TestCase):
+    def test_categorised_paper_shows_its_categories_once_and_no_legacy_memory_relation(self):
+        from paper_scout.site import LibraryPaper, _render_paper_detail_page
+        paper = LibraryPaper(
+            canonical_id="arxiv:2612.00001", title="An agent harness study", authors=["A. Author"],
+            abstract_summary="Agents call tools.", reason="Research topics: Agentic AI", score=91,
+            decision="relevant", tags=["Agentic AI"], source="arxiv", source_id="2612.00001", doi=None,
+            arxiv_id="2612.00001", semantic_scholar_id=None, openalex_id=None,
+            url="https://arxiv.org/abs/2612.00001", published_date="2026-12-01",
+            first_seen_at="2026-12-02", last_seen_at="2026-12-02", notified_at=None, notified_date=None,
+            sources=["arxiv", "arxiv", "huggingface"], research_topics=["Agentic AI"], research_score=91)
+        html = _render_paper_detail_page(paper)
+        self.assertIn("<dt>Research categories</dt>", html)
+        self.assertNotIn("Relation to agentic memory", html)
+        self.assertNotIn("Not extracted yet", html)
+        self.assertEqual(html.count("<li>arXiv</li>"), 1)
+
+
+class SemanticScholarBackoffTest(unittest.TestCase):
+    def test_throttled_semantic_scholar_retries_wait_longer(self):
+        from email.message import Message
+        from urllib.error import HTTPError
+        from unittest.mock import patch
+        from paper_scout.http import HttpClient, HttpRequestError
+        def throttled(request, timeout):
+            raise HTTPError(request.full_url, 429, "Too Many Requests", Message(), None)
+        for host, expected in (("api.semanticscholar.org", [5.0, 10.0]), ("api.openalex.org", [1.0, 2.0])):
+            client = HttpClient(retries=3, pause_seconds=1.0)
+            with patch("paper_scout.http.urlopen", side_effect=throttled), \
+                    patch("paper_scout.http.time.sleep") as sleep, \
+                    patch.object(HttpClient, "_throttle"):
+                with self.assertRaises(HttpRequestError):
+                    client.get_text(f"https://{host}/x")
+            self.assertEqual([c.args[0] for c in sleep.call_args_list], expected, host)

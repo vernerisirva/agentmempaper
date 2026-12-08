@@ -1909,6 +1909,13 @@ class DetailPageScopeTest(unittest.TestCase):
         self.assertNotIn("Not extracted yet", html)
         self.assertEqual(html.count("<li>arXiv</li>"), 1)
 
+    def test_an_extracted_value_without_provenance_still_renders(self):
+        from paper_scout.site import _structured_card_html
+        html = _structured_card_html({"key_contribution": {"value": "A new harness"},
+                                      "method_or_system_type": {"value": "Not extracted yet"}})
+        self.assertIn("A new harness", html)
+        self.assertNotIn("Method / system type", html)
+
 
 class SemanticScholarBackoffTest(unittest.TestCase):
     def test_throttled_semantic_scholar_retries_wait_longer(self):

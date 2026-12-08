@@ -26,7 +26,7 @@ from .publication import publication_status
 from .quality import combined_rank_score
 from .quality_models import QualityAssessment, QualityEvidence, recommendation_for_score
 from .relevance import classify_with_rules
-from .structured_cards import SCHEMA_VERSION, paper_card_schema, related_topics_for_paper, structured_card_for_paper
+from .structured_cards import NOT_EXTRACTED, SCHEMA_VERSION, paper_card_schema, related_topics_for_paper, structured_card_for_paper
 
 
 @dataclass(frozen=True)
@@ -2159,7 +2159,7 @@ def _structured_card_html(card: dict[str, dict[str, str]], relevance_profile: st
         )
     for key, label in labels:
         field = card.get(key, {})
-        if field.get("provenance", "not_extracted") == "not_extracted":
+        if field.get("provenance") == "not_extracted" or field.get("value", NOT_EXTRACTED) == NOT_EXTRACTED:
             # Placeholders for fields nothing extracts read as missing work; the
             # sidecar JSON still records them as not_extracted.
             continue

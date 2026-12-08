@@ -17,7 +17,7 @@ from paper_scout.fetchers.openalex import OpenAlexFetcher
 from paper_scout.http import HttpClient, HttpRequestError
 from paper_scout.research import SemanticScreen
 from paper_scout.state import PaperStore
-from paper_scout.trending import measurements, record
+from paper_scout.trending import attention_gated, measurements, record
 
 ARXIV = r"\d{4}\.\d{4,5}"
 DOI = r"10\.\d{4,9}/[-._;()/:a-z0-9]+"
@@ -176,7 +176,8 @@ def collect_attention(path, *, observed=None, http=None, screen=None):
             db.execute("INSERT OR REPLACE INTO attention_runs VALUES(?,?,?,?,?)", (source, stamp, state, n, detail))
 
     def admit(paper):
-        match = screen.classify(paper)
+        # Every paper reaching this point was surfaced by public attention.
+        match = attention_gated(screen.classify(paper))
         if match.decision != "relevant" and not screen.broad_ai(paper):
             return None
         existing = store.existing_key(paper)

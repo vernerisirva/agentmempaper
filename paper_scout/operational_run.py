@@ -39,6 +39,7 @@ import sqlite3
 from paper_scout.batch_population import identities, paper_identities, ranked_candidates, _row_identities
 from paper_scout.config import ScoutConfig
 from paper_scout.research import SemanticScreen
+from paper_scout.trending import attended_keys, attention_gated
 from paper_scout.site import _paper_to_candidate
 from paper_scout.operational_eligibility import (
     OPERATIONAL_POLICY_VERSION, RETRY_POLICY, RetryState, retry_state,
@@ -80,6 +81,13 @@ class OperationalCandidate:
                 "title": self.title, "queue": self.queue, "relevance": self.relevance, "trend": self.trend,
                 "screen_topics": list(self.topics), "selection": self.retry.to_dict()}
 
+
+
+def _attended(path) -> set[str]:
+    if not Path(path).exists():
+        return set()
+    with closing(sqlite3.connect(path)) as db:
+        return attended_keys(db)
 
 def _stored_assessments(path: Path) -> dict[str, list[dict]]:
     """Every stored assessment payload for one track, grouped by canonical id."""
@@ -244,6 +252,7 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
         summary.ranked = len(papers)
         ranked = [p for p in papers if p.decision == ELIGIBLE_RELEVANCE]
         summary.high_relevance = len(ranked)
+        attended = None
         eligible = []
         for rank, paper in enumerate(ranked, start=1):
             aliases = paper_identities(paper)
@@ -283,6 +292,12 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                     if screen is None:
                         screen = SemanticScreen()
                     match = screen.classify(_paper_to_candidate(paper))
+                    if match.decision == "maybe":
+                        # The same attention gate that admitted the paper keeps it eligible.
+                        if attended is None:
+                            attended = _attended(configs[track].sqlite_path)
+                        if attended.intersection(aliases) or paper.canonical_id in attended:
+                            match = attention_gated(match)
                 except Exception as exc:
                     raise ResearchScreenUnavailable("Could not complete the topical screen") from exc
                 if match.decision != ELIGIBLE_RELEVANCE:

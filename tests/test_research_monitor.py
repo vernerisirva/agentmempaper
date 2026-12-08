@@ -43,13 +43,40 @@ class ResearchMonitoringTests(unittest.TestCase):
             with self.subTest(row["title"]):
                 paper = candidate(row)
                 result = screen.classify(paper)
-                if "topic" in row or "topics" in row:
+                if "known_error" in row:
+                    # Documented in the fixture so that a fix shows up as a changed expectation.
                     self.assertEqual(result.decision, "relevant")
+                elif "topic" in row or "topics" in row:
+                    self.assertEqual(result.decision, "maybe" if "attention_only" in row else "relevant")
                     self.assertTrue(set(row.get("topics") or [row["topic"]]).issubset(result.tags))
                 else:
                     self.assertNotEqual(result.decision, "relevant")
                 popular = replace(paper, raw={"upvotes": 30000, "citationCount": 1000})
                 self.assertEqual(result, screen.classify(popular))
+
+    @unittest.skipUnless(os.getenv("PAPER_SCOUT_SCREEN_MODEL") or os.getenv("PAPER_SCOUT_VALIDATE_ENCODER"),
+                         "needs pinned public embedding weights")
+    def test_recall_on_two_complete_heldout_arxiv_days(self):
+        # Every cs.AI/cs.CL/cs.LG/cs.MA submission of two days, labelled under
+        # config/topic_rubric.md by two model families with disagreements adjudicated.
+        # The heads never saw these days. Floors sit just under the recorded result.
+        path = Path(__file__).parents[1] / "experiments/topic_screen/heldout.jsonl"
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        screen = SemanticScreen()
+        truth = admitted = hits = core_truth = core_hits = 0
+        core = {"Agentic AI", "Agentic memory", "Deep research", "Self-improving AI"}
+        for row in rows:
+            result = screen.classify(PaperCandidate(row["title"], [], row["abstract"], "arxiv", row["id"]))
+            relevant = result.decision == "relevant"
+            truth += bool(row["categories"])
+            admitted += relevant
+            hits += relevant and bool(row["categories"])
+            core_truth += bool(core & set(row["categories"]))
+            core_hits += relevant and bool(core & set(row["categories"]))
+        self.assertEqual((len(rows), truth), (940, 368))
+        self.assertGreaterEqual(hits / truth, 0.65)
+        self.assertGreaterEqual(hits / admitted, 0.80)
+        self.assertGreaterEqual(core_hits / core_truth, 0.78)
 
     @unittest.skipUnless(os.getenv("PAPER_SCOUT_SCREEN_MODEL") or os.getenv("PAPER_SCOUT_VALIDATE_ENCODER"),
                          "needs pinned public embedding weights")
@@ -90,7 +117,7 @@ class ResearchMonitoringTests(unittest.TestCase):
         offline = Mock(side_effect=HttpRequestError("http", "test", "unavailable"))
         # No model download in the offline test. This forces the short-metadata path.
         encoder = Mock()
-        encoder.encode.side_effect = lambda texts: np.zeros((len(texts), 2))
+        encoder.encode.side_effect = lambda texts: np.zeros((len(texts), 256))
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "monitor.db"
             for _ in range(2):
@@ -109,6 +136,24 @@ class ResearchMonitoringTests(unittest.TestCase):
             self.assertEqual((paper.decision, paper.research_topics, paper.quality_status),
                              ("relevant", ["Self-improving AI"], "not_assessed"))
             self.assertGreaterEqual(paper.score, 85)
+
+    def test_public_attention_admits_a_possible_match(self):
+        maybe = ClassificationResult(70, "maybe", "Possible match", ["Agentic AI"], classifier="research")
+        screen = Mock()
+        screen.classify.return_value = maybe
+        screen.broad_ai.return_value = False
+        listed = [PaperCandidate(title, [], "An abstract.", "huggingface", key, arxiv_id=key,
+                                 published_date="2026-11-20", raw={"upvotes": votes})
+                  for title, key, votes in (("Voted", "2611.00002", 7), ("Unvoted", "2611.00003", 0))]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "monitor.db"
+            report = run_monitor(path, 1, screen=screen, observed=DAY,
+                                 routes=[("huggingface", "2026-11-20", lambda: (2, listed))])
+            with PaperStore(path)._connect() as db:
+                rows = db.execute("SELECT canonical_key, relevance_decision, relevance_reason FROM papers").fetchall()
+        self.assertEqual([tuple(r)[:2] for r in rows], [("arxiv:2611.00002", "relevant")])
+        self.assertIn("public attention", rows[0][2])
+        self.assertEqual(report["new_relevant"], 1)
 
     def test_provider_aliases_and_manuscript_provenance(self):
         hf = candidate(FIXTURES[0])

@@ -78,7 +78,7 @@ def verified_promotion(quality):
 
 
 STATUS = {
-    "screened": "Quality screened",
+    "screened": "Passed AI screen",
     "queued": "Queued for assessment",
     "discovered": "Discovered",
     "inconclusive": "Assessment inconclusive",

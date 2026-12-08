@@ -2098,7 +2098,7 @@ def _render_about_page(
           </article>
           <article>
             <h2>Scholarly-quality assessment</h2>
-            <p>Paper Scout separates topical relevance from scientific-quality assessment. Queued papers have passed the automatic eligibility checks. Discovered papers remain available outside the queue. Technical failures show their retry status. The quality-screened view requires a manuscript-based pass. Pending papers are assessed automatically. Inconclusive results and possible topical matches remain available without requiring manual review.</p>
+            <p>Paper Scout separates topical relevance from scientific-quality assessment. Queued papers have passed the automatic eligibility checks. Discovered papers remain available outside the queue. Technical failures show their retry status. The AI-screened view requires a pass from two language models of different families, each reading the full manuscript on its own; neither sees the other's verdict. Text addressed to AI reviewers blocks a pass. Passes from an earlier gate, where the second model read the first one's verdict, are marked as such. Pending papers are assessed automatically. Inconclusive results and possible topical matches remain available without requiring manual review.</p>
             <p>Institutional affiliation, employer, country, author identity and prestige are not quality criteria. Peer review is informative metadata but is not sufficient. Preprints and repository-only manuscripts can pass with adequate methods, evidence, comparisons appropriate to the claims, and limitations. Missing full text leaves quality uncertain.</p>
             <p>Deterministic text patterns and legacy scores cannot earn pass. Research cards retain concise rationale, limitations, full-text provenance and versioned assessments. Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
           </article>
@@ -2737,7 +2737,9 @@ def _library_paper_card(
 
 def _assessment_label(paper: LibraryPaper) -> str:
     if paper.quality_status == "pass":
-        return "Quality reviewed"
+        # A pass is two language models reading the manuscript, not peer review. Passes
+        # from a superseded gate keep their decision but say which standard they met.
+        return "Passed AI screen" if paper.quality_gate_version == GATE_VERSION else "Passed earlier AI screen"
     if paper.quality_status == "insufficient":
         return "Scientifically insufficient"
     outcome = paper.quality_promotion.get("outcome")

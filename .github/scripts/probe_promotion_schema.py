@@ -40,8 +40,7 @@ def payload(role, settings):
     Generation parameters and the strict schema come from request_payload, so the probe
     cannot drift from what a real call sends. Only the content is substituted.
     """
-    body = request_payload(role, settings, _Context(), {}, {'decision': 'pass'}
-                           if role == 'adjudicator' else None)
+    body = request_payload(role, settings, _Context(), {})
     body['messages'] = [{'role': 'system', 'content': 'Return only structured output.'},
                         {'role': 'user', 'content': PROMPT}]
     return body

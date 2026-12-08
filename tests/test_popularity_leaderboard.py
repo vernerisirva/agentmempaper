@@ -42,6 +42,28 @@ class LeaderboardTests(unittest.TestCase):
         self.assertGreater(scored([("hf_upvotes",start,100),("hf_upvotes",END,115)])["score"],0)
         self.assertIsNone(scored([("hf_upvotes",start-timedelta(seconds=1),100),("hf_upvotes",END,115)]))
 
+    def test_a_weak_second_source_adds_little_and_trivial_attention_is_unranked(self):
+        start = END-timedelta(hours=20)
+        votes = [("hf_upvotes",start,10),("hf_upvotes",END,60)]
+        alone = scored(votes)
+        one_star = scored(votes + [("github_stars/a/b",start,100),("github_stars/a/b",END,101)])
+        many_stars = scored(votes + [("github_stars/a/b",start,100),("github_stars/a/b",END,400)])
+        self.assertLess(one_star["score"] - alone["score"], 5)  # previously 12 points of bonus alone
+        self.assertGreater(many_stars["score"] - alone["score"], 100*CFG["breadth_bonus"])
+        self.assertIsNone(scored([("hf_upvotes",start,10),("hf_upvotes",END,11)]))
+
+    def test_a_window_longer_than_the_observation_history_is_flagged(self):
+        samples = {KEY: [("hf_upvotes",END-timedelta(days=2),5)]}
+        board = leaderboard([], (samples, {}, {}), END, CFG)["windows"]
+        self.assertEqual(board["48h"]["history"], dict(first_observation="2026-12-03", days=2, complete=True))
+        self.assertEqual(board["7d"]["history"], dict(first_observation="2026-12-03", days=3, complete=False))
+        with tempfile.TemporaryDirectory() as tmp:
+            write_leaderboards(Path(tmp), leaderboard([], (samples, {}, {}), END, CFG), "")
+            self.assertNotIn("Short history", (Path(tmp)/"leaderboard-48h.html").read_text())
+            self.assertIn("this window currently reflects 3 of its 7 days",
+                          (Path(tmp)/"leaderboard.html").read_text())
+            self.assertNotIn("$history", (Path(tmp)/"leaderboard-14d-age-30.html").read_text())
+
     def test_only_new_increments_become_fresh(self):
         def series(vals):
             return [("hf_upvotes",END-timedelta(days=d),v) for d,v in vals]

@@ -182,7 +182,13 @@ def score_paper(snapshots, events, begin, end, days, cfg):
     weighted = {k:v*cfg["weights"][k] for k,v in parts.items() if v>0}
     if not weighted:
         return None
-    score = 100*(sum(weighted.values()) + cfg["breadth_bonus"]*(len(weighted)-1))
+    # Independent sources add a bonus only in proportion to their own strength, so a
+    # repository that gained one star cannot outweigh a strong single-source signal.
+    secondary = sorted(weighted.values(), reverse=True)[1:]
+    breadth = sum(min(1.0, v / cfg["breadth_full_strength"]) for v in secondary)
+    score = 100*(sum(weighted.values()) + cfg["breadth_bonus"]*breadth)
+    if score < cfg["min_score"]:
+        return None
     return dict(score=round(score,3), reason=reasons[max(weighted,key=weighted.get)], signals={k:round(v,5) for k,v in sorted(weighted.items(),key=lambda kv:-kv[1])},
                 metrics=metrics, links=links)
 
@@ -243,6 +249,12 @@ def leaderboard(entries, evidence, end, cfg):
         def view(age):
             papers = [r for r in ranking if r["max_age_days"] <= age]
             return dict(eligible=len(papers), papers=[dict(rank=i, **r) for i,r in enumerate(papers[:20],1)])
+        observed = [c["earliest"] for c in coverage.values() if c["earliest"]]
+        first = min(observed) if observed else None
+        # Observation history shorter than the window: say so rather than imply a full window.
+        history_days = (end.date() - date.fromisoformat(first)).days + 1 if first else 0
         result["windows"][window] = dict(start_utc=begin.isoformat(), coverage=coverage, **view(90),
+                                         history=dict(first_observation=first, days=min(history_days, days),
+                                                      complete=history_days >= days),
                                          publication_filters={str(age):view(age) for age in (30,60)})
     return result

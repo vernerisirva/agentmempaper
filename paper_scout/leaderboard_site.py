@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from string import Template
 
-from paper_scout.leaderboard import NAMES
+from paper_scout.leaderboard import NAMES, WINDOWS
 
 PAGES = {"48h":("Trending now · 48 hours","leaderboard-48h.html"),
          "7d":("Top 7 days","leaderboard.html"), "14d":("Top 14 days","leaderboard-14d.html")}
@@ -49,6 +49,11 @@ def write_leaderboards(root, board, nav):
         for source,c in w["coverage"].items():
             period = f'{c["earliest"]} to {c["latest"]}' if c["sample_dates"] else "no observations"
             coverage.append(f'<li><b>{NAMES[source]}</b> · {c["status"]} · {c["collection_dates"]} UTC collection dates, {c["sample_dates"]} dates with matched observations ({period}). Longest collection gap {c["largest_gap_hours"]:g} hours. {escape(c["detail"])}</li>')
+        h = w["history"]
+        history = "" if h["complete"] else (
+            f'<p class="notice"><b>Short history.</b> Observations began on {escape(str(h["first_observation"] or "no date"))}, '
+            f'so this window currently reflects {h["days"]} of its {WINDOWS[window]} days. '
+            'Rankings will stabilise as the window fills.</p>')
         def page(url, age):
             return url if age == 90 else url.replace(".html", f"-age-{age}.html")
         for age in (30, 60, 90):
@@ -58,7 +63,7 @@ def write_leaderboards(root, board, nav):
             rows = "".join(paper_html(p) for p in view["papers"]) or "<li>No papers have qualifying observations in this window.</li>"
             html = template.substitute(nav=nav, tabs=tabs, filters=filters, age=age, label=label, start=w["start_utc"][:16].replace("T"," "),
                 end=board["as_of_utc"][:16].replace("T"," "), eligible=view["eligible"],count=len(view["papers"]),
-                rows=rows, coverage="".join(coverage))
+                rows=rows, coverage="".join(coverage), history=history)
             (root/page(filename,age)).write_text(html,encoding="utf-8")
     (root/"data").mkdir(exist_ok=True)
     (root/"data/leaderboard.json").write_text(json.dumps(board,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

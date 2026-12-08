@@ -284,7 +284,9 @@ def build_feed(root, state_path, as_of=None, *, allow_partial=False):
         ("index.html", "Research feed", entries, "date", ""),
         ("trending.html", "Trending AI &amp; LLM", sorted((r for r in entries if r["trending_view"]),
               key=lambda r:r["trend"]["score"], reverse=True), "trending",
-         "<p><a href='leaderboard.html'>Popularity leaderboard</a> · Ranked attention over 48 hours, seven days and 14 days.</p>")):
+         "<p>Ordered by a decaying score of Hugging Face upvotes, trending-list positions and citation growth. "
+         "The <a href='leaderboard.html'>popularity leaderboard</a> instead combines Hugging Face, GitHub, "
+         "Bluesky, Hacker News and citations over 48 hours, seven days and 14 days.</p>")):
         counts = Counter(r["status_key"] for r in papers)
         html = template.substitute(heading=heading, description=description, navigation=navigation(""),
             default_sort=order, count=f"{len(papers):,}",

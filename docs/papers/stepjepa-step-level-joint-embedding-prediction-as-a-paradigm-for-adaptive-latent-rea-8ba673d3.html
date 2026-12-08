@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
+          <h1>StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models</h1>
+          <p class="hero-copy">Ahmed Elshabrawy, Masao Utiyama, Alham Fikri Aji</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2611.40377">Open paper</a>
+            <a class="paper-detail-link" href="stepjepa-step-level-joint-embedding-prediction-as-a-paradigm-for-adaptive-latent-rea-8ba673d3.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Ahmed Elshabrawy, Masao Utiyama, Alham Fikri Aji</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-07</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-07</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <p class="muted">No alternate source links recorded.</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: LLM training and reasoning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Chain-of-thought (CoT) reasons one token at a time, and latent methods that skip the tokens think in a fixed number of slots, so neither can simply think longer when a problem is deeper than anything seen in training. We introduce StepJEPA, which makes one logical step the unit of latent reasoning. A single causal t...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a conceptually clear and technically rigorous investigation into latent reasoning without fixed slot bottlenecks. The experimental design is thorough, employing strict controls, causal interventions, ablations, and transparent error analyses across diverse scales.</p>
+      <p>The authors document key limitations: reliance on step-segmented supervision traces during training, increased training compute from multi-role rollouts, memory bottlenecks for large numbers or unstructured lexical knowledge, and soft planning horizons on extreme depths.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:30:01.524055+00:00.</p>
+        <p>Coverage: 157731 of 157731 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A B S T R A C T
+Chain-of-thought (CoT) reasons one token at a time, and latent methods that skip the tokens think
+in a fixed number of slots, so neither can simply think longer when a problem is deeper than any-
+thing seen in training. We introduce StepJEPA, which makes one logical step the unit of latent rea-
+soning. A single causal transformer trained with a Joint-Embedding Predictive Architecture (JEPA)
+objective predicts the next step in representation space, adds one latent step per logical step, halts
+when done, and can decode any step back to text, with under 1% extra parameters. Trained from
+scratch, a StepJEPA with 19M non-embedding parameters learns deductive proofs (ProntoQA) to
+98.6% across five seeds, while CoT and every latent baseline stay at chance. On arithmetic prob-
+lems deeper than any seen in training, its lead grows with scale: with a 1B Llama-3.2 backbone it
+beats </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>representa-
+tion space. In vision, I-JEPA [7] predicts the representations of hidden image regions and V-JEPA [8] those
+of hidden video regions. StepJEPA carries the same principle to reasoning by predicting the representation
+of the next reasoning step (Figure 1, bottom, and Figures 3 and 4).
+Specifically, StepJEPA compresses each logical step into a compact 𝐾-vector latent step and trains one
+shared strictly causal autoregressive transformer [9] to play four roles: step encoder, latent transition predic-
+tor, step decoder, and answer readout, separated only by role embeddings and causal masks ( &lt; 1% added
+total parameters). By employing direct step-to-step prediction in representation space, paired with collapse
+regularization, dynamic halting, and a mechanism-backed training recipe, we contribute the following
+(Figure 2):
+– Novel paradigm that enables latent thinking to compete with </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>StepJEPA requires a supervised training example that consists of a problem𝑥, an ordered sequence of logical
+textual reasoning steps 𝑠0, 𝑠1, … , 𝑠𝑇 (where 𝑠0 represents the initial state or a neutral start marker), and a
+final answer 𝑦. Our formulation directly operationalizes the central hypothesis of this work by compressing
+each logical step 𝑠𝑡 into a compact latent step 𝑧𝑡 ∈ ℝ 𝐾×𝑑 consisting of 𝐾 continuous vectors of hidden
+dimension 𝑑 per step instead of tokens. We supervise step-to-step transitions in latent space via JEPA, and
+unify all roles inside a single autoregressive transformer (Figures 3, 4 and 8).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rather than maintaining separate networks, a single autoregressive transformer 𝑓𝜃 of hidden width 𝑑 per-
+forms four distinct roles separated solely by learned input-type role embeddings (𝑒prob, 𝑒step, 𝑒lat, 𝑒canv, 𝑒ans ∈
+ℝ𝑑, plus 𝑒draft ∈ ℝ 𝑑 for inner refinement) added to input vectors, and by structured attention masks inter-
+sected with the backbone&#x27;s causal mask (building on attention-mask-unified architectures such as UniLM
+[12] and causal-bidirectional Transfusion [13], and single-backbone causal multimodal transformers such
+as LatentLM [14]). Because the backbone remains a standard causal transformer, StepJEPA applies directly
+to off-the-shelf pretrained models (e.g., GPT-2 via LoRA [ 15]) with no fundamental architectural changes.
+Specifically, StepJEPA performs the following four roles:</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ual stream input embedding space via a bias-free linear input map 𝑊in𝑧𝑗 + 𝑒lat (𝑊in ∈ ℝ 𝑑×𝑑). It then
+concatenates the problem tokens 𝑥 (with 𝑒prob added) and the projected prior latent steps 𝑧0, … , 𝑧𝑡−1
+(paired with 𝐾 private draft slots for the current step being predicted, refined over 𝑀 passes with de-
+fault 𝑀=2; see Section 2.3), and runs 𝑓𝜃 under a block-causal mask, in which vectors within latent step
+𝑡 attend to the problem, all preceding committed latent steps, and prior slots within their own step, never
+to future latent steps or earlier steps&#x27; private draft slots (Figure 8). A bias-free linear output projection
+𝑊out ∈ ℝ 𝑑×𝑑 maps the output states ℎ𝑡 ∈ ℝ 𝐾×𝑑 of step 𝑡 back onto the canonical latent sphere space,
+̂ 𝑧𝑡 = LN(𝑊outℎ𝑡). In parallel, a linear halting head takes the slot-mean hidden state ̄ℎ𝑡 = 1𝐾 ∑𝐾𝑘=1 ℎ𝑡,𝑘
+and outputs a stopping probability 𝑝done𝑡 = 𝜎(𝑤 ⊤ℎ ̄ℎ𝑡 + </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>directly at the input embedding layer (Layer 0, with no separate cross-attention or mid-network re-
+injection) before the shifted answer tokens (tagged with 𝑒ans), so every layer of 𝑓𝜃 attends causally
+over the prefix and emits only the concise final answer 𝑦 (Figure 8d). Concise-answer benchmarks
+read from the full chain [𝑥; ̂ 𝑧1∶𝑇 ], while long variable-length path answers (Mazes) use a sliding two-
+chunk Markov readout to avoid memorizing training answer length (SectionA.1). Because standard full-
+history autoregressive baselines do not share this sliding window, we evaluate forward-readout mazes
+strictly against matched w/o JEPA controls.
+Training execution and parameter overhead. During training, the four roles execute as separate
+batched forward passes through 𝑓𝜃 (Section A.1). Unifying all roles adds only lightweight projections
+(𝑊in, 𝑊out), role embeddings, pooling queries, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given encoded latent steps 𝑧0∶𝑇 = {𝐸(𝑠 𝑡)}𝑇𝑡=0, the predictor forecasts next latent steps ̂ 𝑧1∶𝑇 and halting
+probabilities 𝑝done1∶𝑇 . Our objective combines six loss groups (unit default weights, with rollout summation
+in Section A and ablations in Table 10):
+ℒStepJEPA = 𝜆 𝐽ℒJEPA + 𝑤dec(ℒrec + ℒpdec) + ℒdone + ℒans
++ ̄ℒSIGReg(𝑧, ̂ 𝑧) + 𝑤cotℒcot. (1)
+Step-to-step JEPA transition loss ( 𝓛JEPA). Because both encoder outputs 𝑧𝑡 and predictor outputs ̂ 𝑧𝑡
+are already canonicalized by parameter-free LayerNorm LN(⋅), predicted latent steps are trained directly to
+match stop-gradient target encodings in normalized representation space:
+ℒJEPA = 1𝑇𝐾𝑑
+𝑇
+∑
+𝑡=1
+𝐾
+∑
+𝑘=1
+‖
+‖ ̂ 𝑧𝑡,𝑘 − sg(𝑧𝑡,𝑘)‖‖22,
+where slots are matched one-to-one by index without pooling, and sg(⋅) stops target gradients while context
+inputs retain encoder gradients (Section A.1).
+Isotropy and collapse prevention ( 𝓛SIGReg). </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following LeJEPA [6] and LeWorldModel [ 17], we pre-
+vent representational collapse without an exponential moving average (EMA) target network via Sketched
+Isotropic Gaussian Regularization (SIGReg), which projects latent slot vectors onto random unit directions
+and matches their empirical characteristic functions to 𝒩(0, 1) (exact Epps–Pulley [ 18] quadrature form
+in Section A). We apply SIGReg to gold encodings 𝑧 and, in our full depth-extrapolation recipe, also to pre-
+dicted latent steps ̂ 𝑧, averaging ̄ℒSIGReg evenly across the regularized gold and predicted trajectories (total
+SIGReg ablation in Table 10 and exact averaging in Section A).
+Functional step decodability ( 𝓛rec + 𝓛 pdec). Standard teacher-forced autoregressive cross-entropy
+trains the shared step decoder 𝐷 to reconstruct step text 𝑠𝑡 from gold encodings and predicted latent steps,
+with default 𝑤dec = 1:
+ℒrec = 1𝑇 + </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>step ( 𝑡 = 𝑇 ) and 0 on all earlier steps ( 𝑡 &lt; 𝑇 , exact formula in Section A), with the halting head acting
+as a binary signal on whether to stop or continue predicting. To prevent memorizing maximum training
+depth, we omit absolute step-index embeddings [ 22], add random positional jitter 𝛿 ∼ Uniform{0, … , 𝐽}
+[23, 24] during training, and assign latent steps a shared RoPE [ 25] base position on rotary backbones
+(rather than compact RoPE, which increments rotary positions across steps; exact indexing and earlier
+𝐽 = 0 in-distribution cohorts in Section A.1 and Table 16).
+Closing exposure bias in rollout and readout ( 𝓛ans). To prevent compounding errors when the pre-
+dictor conditions on its own imperfect outputs at test time, we run 𝑆ro-pass multi-step self-rollouts ( 𝑆ro ∈
+{1, 2, 3}, Figure 4b). After the teacher-forced pass ̂ 𝑧(1)1∶𝑇 = 𝑃(𝑥, 𝑧 0∶𝑇−1 ), each subsequent pass feeds </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At test time, StepJEPA runs adaptive sequential latent inference on the shared causal backbone (Algo-
+rithm 1, Section A):
+Adaptive sequential refinement and inner drafting. Beginning from the initial state encoding 𝑧0 =
+𝐸(𝑠0), the predictor generates latent steps ̂ 𝑧1, ̂ 𝑧2, … one step at a time. To add effective computation depth
+at no additional parameter cost per logical step, we take inspiration from looped transformer approaches
+[20, 27–30], where each latent step 𝑡 is paired with 𝐾 private draft slots initialized from a learned null
+draft 𝑢(0) ∈ ℝ 𝐾×𝑑 and refined over 𝑀 weight-tied passes of 𝑓𝜃 (default 𝑀 = 2 , Figure 4a). Just as looped
+transformers recycle shared layers before emitting a token, StepJEPA recycles the full causal backbone 𝑀
+times locally on each step&#x27;s 𝐾 private draft slots before committing ̂ 𝑧𝑡, while the outer JEPA rollout advances
+horizontally across logical </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1. StepJEPA leads fixed-budget latent baselines and surpasses Explicit CoT across several shortcut-free
+depth-extrapolation and from-scratch setups from 19M to 1B. Multi-seed (%) test accuracy (mean ±std across 3
+seeds, 5 seeds on ProntoQA). Within each row, the best latent method is bold (ties share bold), second-best among
+latent methods is italicized, StepJEPA scores that exceed Explicit CoT are underlined , Δ is StepJEPA minus the
+strongest prior latent baseline, and Explicit CoT is shown for reference.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Beyond training depth (deeper-than-training test splits)
+1B Llama-3.2, LoRA (3 seeds)
+iGSM-Small 8-step 80.5±3.6 +51.6 28.9±1.0 22.9±0.7 23.5±1.0 55.5±3.5
+10-step 39.3±4.2 +19.9 19.4±1.4 16.7±0.9 17.6±1.6 31.7±2.3
+Sym. Deduction 7–8 hop 85.3±12.8 +34.2 44.8±1.1 51.1±4.1 50.3±3.1 99.9±0.1
+9–10 hop 60.5±20.6 +9.0 51.5±0.5 49.7±1.2 51.3±1.9 99.9±0.2
+ProsQA-Hard 7–8 hop 79.1±1.8 +23.3 55.8±4.0 52.1±0.4 51.3±4.3 92.9±0.4
+9–10 hop 46.5±3.1 −4.2 46.2±3.6 49.7±2.2 50.7±0.5 88.9±0.9
+124M GPT-2, LoRA (3 seeds)
+iGSM-Small 8-step 59.6±5.0 +37.4 6.8±1.4 16.7±1.3 22.2±1.4 55.7±8.3
+10-step 32.7±3.4 +16.8 6.1±0.8 14.8±0.4 15.9±6.4 31.4±3.8
+Sym. Deduction 7–8 hop 90.4±7.0 +37.3 48.9±3.8 53.1±0.4 51.1±1.6 99.9±0.1
+9–10 hop 51.3±2.4 +0.8 50.0±0.7 50.5±2.3 50.1±2.4 99.7±0.3
+19M non-emb. (44–52M total), trained from scratch (3 seeds)
+iGSM-Small 8-step 24.4±2.1 +15.3 8.0±0.7 9.1±0.6 8.7±0.3 30.3±2.2
+10-step </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Markov two-chunk readout reaches 75.5% in distribution, 48.5% on unseen 14-cell paths, and 21.7%
+on 18-cell paths (Figure 11). Because the Markov two-chunk readout resets emitted-path positions across
+chunks, an invariance not shared by standard full-history autoregressive baselines, we do not draw head-
+to-head comparisons against external baselines on mazes. Against its strictly matched control sharing the
+identical Markov readout, removing only the JEPA loss component, ℒJEPA, collapses accuracy to 1.9% in
+distribution and 0.0% on every deeper-than-training split (Table 8). Furthermore, this collapse is not
+an optimization failure because across all three seeds, w/o JEPA converges cleanly to 99.9% gold-step re-
+construction and 97.2% teacher-forced halting accuracy, yet without ℒJEPA its predicted states drift off the
+encoder manifold (predicted-step decoding drops to 23.9% vs. 87.4% </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for StepJEPA), causing closed-loop
+rollouts to diverge. This result indicates that step-to-step transition supervision induces transferable path
+dynamics rather than memorized trajectories [ 7, 17].
+Learning from scratch. With readout problem-dropout ( 𝑝drop = 0.5 , Section 2.4), a 19M non-
+embedding StepJEPA model learns deductive logic reliably from random initialization where every
+matched baseline stays at chance . Across five random seeds over 60 matched epochs on ProntoQA,
+StepJEPA achieves replicable grokking [11] at 98.6% ± 2.5% test accuracy (Figure 2a, per-seed breakdown
+in Table 6), whereas matched Explicit CoT, CODI, PCCoT, SIM-CoT, Direct Answer, and w/o JEPA all
+remain trapped in the 49%–52% chance floor across every seed. Training-loss curves confirm that ev-
+ery baseline optimizes cleanly rather than failing to train (Figure 9). On from-scratch 19M iGSM-Small,
+StepJEPA </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2. GSM8k accuracy and inference cost on 124M GPT-2 under matched 40-epoch training. Three-seed (%)
+test accuracy (mean±std) and inference cost on an A100-40GB (fp32, merged LoRA). Sequential forward passes (NFE),
+emitted BPE tokens [40], and latency (ms/ex.) at batch sizes 1 and 64. Within the matched latent suite, the best value
+per column is bold and second-best is italicized. Non-matched official-repository reference scores appear in Table 12;
+latency/NFE for Explicit CoT, CODI, and PCCoT ( †) are measured on those checkpoints.
+C O S T / E X . ( A 1 0 0 - 4 0 G B , F P 3 2 )
+M E T H O D T H I N K I N G K V A C C . ↑ N F E ↓ T O K . ↓ B = 1 ↓ B = 6 4 ↓
+Matched 40-epoch LoRA suite (3 seeds; 𝑤distill=1 for KD baselines)
+Explicit CoT (ref.)† writes every step ✓ 48.5±1.3 31.3 31.3 195.2 9.88
+StepJEPA adaptive, 3.3 steps ✓ 45.4±0.5 9.9 2.2 67.7 4.11
+StepJEPA adaptive, 3.3 steps × </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cross-scale necessity of 𝓛JEPA. Removing only the JEPA loss component, ℒJEPA, degrades accuracy in
+11 of 14 shortcut-free multi-seed settings on primary deeper-than-training or test splits across 19M–1B
+models (Figure 6 and Table 8). Beyond the from-scratch Maze and ProntoQA collapses noted in Section4.1,
+removing JEPA cuts pretrained GSM8k by 19.4 points at 124M (45.4% to 26.0%) and 10.5 points at 1B (going
+from 46.7% to 36.2%), and more than halves 8-step iGSM-Small accuracy at both 124M (59.6% to 25.5%) and
+1B (80.5% to 39.1%) despite nearly unchanged step counts. The only two settings where w/o JEPA leads
+across all splits are graph-reachability tasks where every candidate entity appears verbatim in the prompt.
+Namely, 124M ProsQA (94.3% vs. 97.1%) and 1B ProsQA-Hard at 9–10 hops (46.5% vs. 56.9%, tying at 7–
+8 hops). On 1B ProsQA-Hard, w/o JEPA retains 98.4% within-training-depth </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>even with zeroed latents), indicating heavier reliance on
+computation happening in the prompt rather than the latents.
+Table 3. Causal dissection of JEPA, auxiliary CoT, and step-decoder grounding on 1B Llama-3.2 iGSM-Small.
+Shared latent RoPE; †single-seed causal probe; best per column is bold and second-best is italicized. Three-seed 19M
+component, SIGReg, and latent-bandwidth (𝐾∈{1, 2, 4}) ablations appear in Tables 10 and 11.
+VA R I A N T ( 1 B L L A M A - 3 . 2 I G S M - S M A L L ) 3 – 6 S T E P ( % ) ↑ 8 - S T E P ( % ) ↑ 1 0 - S T E P ( % )↑
+Full StepJEPA (3 seeds) 98.8±0.0 80.5±3.6 39.3±4.2
+No auxiliary CoT (𝑤cot=0)† 91.2 51.6 28.4
+w/o JEPA (𝜆𝐽 =0, 3 seeds) 90.7±2.9 39.1±2.4 20.6±2.1
+Step decoder detached† 42.4 15.4 13.2
+decoder (dec. detached, single-seed probe) collapses accuracy even more sharply than removing JEPA, caus-
+ing a 57.1% relative degradation within training </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Why StepJEPA uniquely dominates iGSM-Small. StepJEPA&#x27;s largest margin over both Explicit CoT and
+fixed-budget latent methods occurs on iGSM-Small, and step-level probing exposes why. iGSM-Small com-
+bines numerical working memory with no shortcuts and near-lossless step compression (99.9% gold recon-
+struction and 97.9% predicted-step decoding at 1B). Unlike symbolic graph tasks whose entities all appear
+verbatim in the prompt, iGSM-Small requires carrying unseen intermediate integer variables across deep
+arithmetic graphs. Each reasoning step evaluates one variable equation (e.g., c = a + b = 14), requir-
+ing three distinct skills: variable planning (choosing the next valid variable in the dependency graph rather
+than a decoy or premature target),conditional arithmetic (computing the right numerical value given a valid
+variable), and halting (stopping right after computing the target </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>t=1 t=2 t=3 t=4 t=5 t=6 t=7 t=8
+Reasoning hop on unseen 8-step split (n=200)
+0
+25
+50
+75
+100Step accuracy (%) ↑
++41.1
+w/o JEPA
+var. plan
+StepJEPA
+arith. | var
+w/o JEPA
+arith. | var
+register preserved
+register decay
+(a) Planning vs. numerical register
+d=2 d=3 d=4 d=5 d=6 8-op
+Serial dependency depth (124M)
+0
+25
+50
+75
+100Problem accuracy (%) ↑
+training depth beyond training
+StepJEPA
+PCCoT
+CODI
+(b) Fixed-budget serial-depth cliff
+Figure 7. On iGSM-Small, JEPA protects a latent numerical register across hops while adaptive halting avoids
+fixed-budget serial-depth collapse. (a) Hop-by-hop probing on 124M unseen 8-step problems. Removing JEPA
+preserves the ability of the model to predict the right intermediate variable to process yet lets conditional arithmetic
+accuracy decay from 100% to 12.5%, whereas StepJEPA retains 53.6% (+41.1 pts), indicating that without JEPA
+models fail to carry </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>97.6% on 10-step) are caused by skipping intermediate variable computations and
+jumping straight to the target variable. Furthermore, we find that the exact same failure mode replicates
+on pretrained 34M and 48M Explicit CoT, where intermediate computation skips account for over 94%
+of 8- and 10-step errors with virtually zero arithmetic mistakes. This is triggered when generation hits
+the six-step training boundary (freezing at mean length 78.7 tokens despite a 192-token budget), causing
+CoT to &quot;panic&quot; and jump prematurely to the target variable. Fixed-budget 124M PCCoT and CODI hit an
+even sharper serial-depth cliff, collapsing to 0–11% by depth 6 even in distribution. By compressing each
+arithmetic update into 𝐾 = 2 latent slots and decoupling termination into a learned halting head, 124M
+StepJEPA scales smoothly to 8.00 mean steps (98.0% exact halting) andreaches the right final </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Typically, continuous latent reasoning trades interpretability or explainability for speed, leaving intermedi-
+ate work hidden inside opaque vectors. Because StepJEPA shares one causal backbone across its encoder,
+predictor, and step decoder, any predicted latent step ̂ 𝑧𝑡 can be decoded into plain text on demand
+without altering latent inference (Figure 1, Table 4). On GSM8k, verbatim reconstructions 𝐷( ̂ 𝑧𝑡) trace
+clean intermediate equations (4*20=80 →2*80=160 →80+160+20=260), while on zero-shot SV AMP prob-
+lems the halting head stops cleanly after a single logical step , providing further evidence that adaptive
+compute tracks semantic completion rather than a memorized length or superficial pattern.
+Readability comes without sacrificing accuracy and grounds symbolic states.A concern that arises
+is that constraining latents to be decodable may constrain latent space and hurt </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Four practical limitations merit note (Sections E and F): (i) StepJEPA currently relies on step-segmented
+training traces, making automatic boundary discovery from raw reasoning traces a natural direction to-
+ward self-supervised step structure; (ii) multi-role encoding and multi-step self-rollouts increase training
+cost substantially relative to standard fine-tuning (Table 17), even though inference is fast. However, this
+trade-off is practical in modern training pipelines, much like reinforcement learning with verifiable rewards
+(RLVR), which is training-compute-intensive yet widely justified by the reasoning gains it unlocks during
+a compact post-training phase, and our 19M from-scratch results further show that StepJEPA can substi-
+tute for substantial pretraining rather than purely adding compute overhead; (iii) a fixed 𝐾 = 2 latent state
+paired with deterministic mean-squared </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 8. Controlled causal ablation removing only 𝓛JEPA across the shortcut-free multi-seed suite. StepJEPA vs.
+w/o JEPA (𝜆𝐽 =0) with identical architecture, data, latent loop, step decoder, readout, and 𝑤cot across 14 shortcut-free
+multi-seed settings (19M–1B, reporting mean ±std across 3 seeds, 5 seeds on ProntoQA). Higher per split is bold. On
+124M iGSM-Small, all three w/o JEPA seeds trained at micro-batch 32 (effective batch 128) with tighter step/answer
+canvases (𝐿𝑠=16, 𝐿𝑎=6) vs. micro-batch 16 ( 𝐿𝑠=28, 𝐿𝑎=8) for StepJEPA (Table 16).
+Legacy shortcut/backtrack ablations are quarantined in Section F.</blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>F Negative results, legacy benchmarks, and shortcut audits
+Negative results and premature JEPA-ramp diagnosis. (i) Training a reinforcement-learning router via
+REINFORCE [127] to alternate between writing text and thinking latently traced a modest accuracy–token
+Pareto frontier on graph tasks without improving out-of-distribution depth extrapolation. (ii) Compressing
+the JEPA linear ramp prematurely via a short fractional schedule (reaching 𝜆𝐽=1 at step 1,173 on 48M
+pretrained iGSM-Small) crushed first-epoch encoder reconstruction from 99.3% to 31.9% and dropped in-
+distribution accuracy from 86.4% to 55.4% (Section 2.4).
+Quarantined shortcut-affected and legacy benchmarks (Table 19). To prevent prompt shortcuts or
+bespoke readouts from confounding our main claims, we isolate five retired suites here:
+– Legacy Asymmetric Multi-Hop Deduction:In an earlier generator version, all four </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: LLM training and reasoning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Method / system type</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Key contribution</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Evidence / evaluation</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Relation to agentic memory</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 57/100</li>
+              <li>Screening category: LLM training and reasoning</li>
+              <li>Tags: LLM training and reasoning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:15:49</li><li>Last seen by Paper Scout: 2026-12-08 15:15:49</li></ul>
+            <ul><li>arXiv: 2611.40377</li><li>Hugging Face Daily Papers IDs: 2611.40377</li><li>arXiv IDs: 2611.40377</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="stepjepa-step-level-joint-embedding-prediction-as-a-paradigm-for-adaptive-latent-rea-8ba673d3.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models. Ahmed Elshabrawy, Masao Utiyama, Alham Fikri Aji. 2026-12-07. https://arxiv.org/abs/2611.40377</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

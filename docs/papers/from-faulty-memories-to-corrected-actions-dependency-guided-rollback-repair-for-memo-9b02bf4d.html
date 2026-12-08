@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>From Faulty Memories to Corrected Actions: Dependency-Guided Rollback Repair for Memory-Augmented Agents</h1>
           <p class="hero-copy">C. X. Yu, Yiqi Wang, Jiaqi Zhang, Yiqun Duan, Mingkai Zheng, Zhangkai Wu, Kaize Shi, Taotao Cai</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,305 @@
             <p>Persistent memory lets language-model agents reuse information across sessions, but it also makes errors durable: a poisoned, stale, or misattributed record can alter reasoning, tool use, answers, and subsequent memory writes. Existing defenses mainly detect or delete suspicious memories, or revise the current respo...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The paper provides a rigorous, methodologically clear, and well-scoped framework for memory rollback repair. The evaluation is conducted against several appropriate baseline classes using external deterministic oracles, with all trade-offs candidly analyzed across ablations and model backbones.</p>
+      <p>The manuscript explicitly addresses its core assumptions and boundaries, including reliance on upstream fault diagnosis, availability of runtime provenance, limitations in non-reversible external side-effects, single-run evaluations, and residual recurrence vulnerabilities [E662bc5ffc78f2122-B0057, E662bc5ffc78f2122-B0058].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-19T07:08:24+00:00.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:32:08.950591+00:00.</p>
+        <p>Coverage: 94391 of 94391 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>corrected answer requires.
+Existing research largely acts at one of two boundaries.
+Memory defenses audit, filter, or delete suspicious records,
+while response-level reflection revises an unsuccessful out-
+put(Tanetal.2026;Zouetal.2025;Shinnetal.2023).These
+interventions improve detection or local correction, but do
+not jointly repair the persistent store and the execution state
+already influenced by a fault. This gap motivates our central
+premise:fault removal is not state recovery.
+We therefore formulatepost-failure memory recovery.
+The input is a user session, an active memory store, a failed
+execution trace, and diagnosed faulty memories supplied by
+an upstream detector; the output is a regenerated answer,
+repaired trace, and repaired active store. Diagnosis itself is
+outside the scope of this work, and the runtime must record
+arXiv:2608.10502v2  [cs.AI]  22 Oct 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>theprovenanceconnectingmemoryreads,claims,plans,ac-
+tions, observations, answers, and mutations. Under these as-
+sumptions, the research question is precise:once a faulty
+memory has been consumed, which consequences should be
+invalidated,whichremainindependentlyjustified,andwhich
+must be regenerated?
+We propose adependency-guided rollback repair. The
+method first constructs a typed memory-to-action graph and
+traces explicit downstream dataflow from each diagnosed
+fault. Because reachability alone would over-invalidate, it
+preservescandidateswhosecompletecontentordecisionhas
+independent trusted support. A deterministic planner then
+deletes diagnosed faults, quarantines unsupported derived
+state, invalidates unsupported trace outputs, and selects the
+answer-relevant affected computation. Finally, the executor
+reuses safe context and replays selected steps in trace </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As Figure 2 shows, dependency-guided rollback repair pro-
+ceeds in five stages: graph construction, affected-subgraph
+tracing, independent-support checking, rule-guided rollback
+planning,andselectivereplay.Rollbackheremeansrepairof
+agent-maintained trace and memory state. It cannot undo
+an irreversible external side effect. Re-executing a side-
+effecting tool therefore requires a resettable interface or a
+domain-specific compensating action. Full schemas are in
+Appendix A and replay prompt contracts in Appendix B.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We instantiate a directed heterogeneous graphG= (V,E)
+from user inputsU, execution stepsT, and memory records
+M. Construction is fault-agnostic: it records execution
+dataflow and memory-lifecycle structure without usingF
+or any benchmark annotation. The node set is partitioned as
+V=V U ∪ VT ∪ VM, containing user inputs, typed execu-
+tion steps, and persistent memory records; we identify each
+memory record with its node inVM when using memory
+sets in graph expressions.
+We instantiate edges deterministically from these fields
+rather than inferring them. Edges point from a prerequisite
+or source to its dependent. They encodeinitiate,cite,sup-
+port,produce,delete,update,consolidaterelations;and
+memorysupersede,deriverelations.Temporalchainedges
+retainexecutionorder.Anodepairmaycarrymultiplelabels.
+Appendix A gives the full edge semantics.
+Each trace record stores the identifiers of the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A node may be reachable from a faulty memory while re-
+maining valid because it is also justified by independent,
+fault-free evidence. For example, a claim may cite a faulty
+memory together with an unaffected tool observation that
+supportsthesameconclusion.Treatingeveryreachablenode
+as contaminated would therefore cause unnecessary invali-
+dation and replay.
+Foreachcheckablestepv∈ A 0,namelyaclaim,plan,final
+answer,ormemorymutation,wecollectitsdirectevidentiary
+predecessorsPred sup(v): the memories connected tovby
+supportedges and the claims, tool observations, or user
+inputs connected byciteedges, i.e., the identifiers recorded
+in the step&#x27;s provenance. A memory thatvitself deletes,
+updates, or consolidates is excluded, since a mutation target
+is not evidence for its own retirement. We define
+TrustedSupport(v)⇐ ⇒ ∃p∈Predsup(v) :
+p /∈ F ∪ A0 ∧p /∈ VU .
+User inputs are excluded because </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The rollback planner converts the diagnosed faults, unsup-
+portedaffectedset,provenanceinformation,andsupportver-
+dictsintotherepairplanR.Theplannerisdeterministicand
+rule-guided rather than optimization-based. Its memory dis-
+positions and trace actions are orthogonal: deleting or quar-
+antiningamemorychangestheactivememorystate,whereas
+invalidating,replaying,orpreservingatracenodedetermines
+how the previous execution is treated.
+Theplannerfirstdeactivatesunsafepersistentstate,setting
+Mdel =FandM quar ⊆(A∩V M)\F,sofaultymemories
+leave the active store and support-preserved memories stay
+active. An unsupported derived memory is quarantined only
+ifitstillcarriesafault-specificfact,i.e.,anumber,identifier,
+date, or status term, extracted by pattern matching, that ap-
+pears in a diagnosed faulty memory but in no clean active
+memory or clean parent; otherwise it remains active. In </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outcome
+being repaired, and let
+G− =G[V \(Mdel ∪ Mquar)]
+denote the subgraph ofGinduced after deleted and quaran-
+tined memories are removed as severed nodes. We define
+Aans =
 
-        <ul><li>The contribution is stated explicitly. — page 2</li><li>The available text identifies data or a benchmark used by the work. — page 1</li><li>Quantitative evaluation signals were detected. — page 1</li><li>Robustness or statistical analysis is reported. — page 7</li><li>No suitable baseline comparison was detected in the available text.</li><li>Comparative claims were detected without a suitable baseline in the available text.</li></ul>
+v∈ A ∩ VT
+ v⇝v final inG −	 .
+Unlike contamination tracing, this test also followschain
+edges, so a step that precedesvfinal in execution order is
+conservatively treated as able to influence it, even without
+explicit provenance. Affected final answers of earlier turns
+are left unchanged. Nodes outsideAans remain invalidated
+but are not replayed; the implementation records them as
+suspicious steps for auditing (Appendix A).
+The executable replay set is obtained by taking the execu-
+tion closure of the answer-relevant affected nodes:
+Vreplay = ExecClosure (Aans ∪ {vfinal}).
+Theexecutionclosurerecursivelyaddseveryinvalidatedex-
+ecutable prerequisite required to recompute a selected </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given the repair planR, the selective replay executor first
+applies the planned memory dispositions. The active pre-
+replay memory store is
+M− =M \(Mdel ∪ Mquar).
+Records inMquar may be retained in a separate audit parti-
+tion, but they are unavailable to retrieval and execution.
+The executor processesV replay in the original trace or-
+der, thereby preserving the observed execution ordering.
+Memory-lifecycle relations used only for fault resolution
+are not treated as replay-precedence constraints. Nodes in
+Vpreserve are supplied as fixed context, while invalidated
+nodes outside the replay set remain excluded from subse-
+quent execution.
+Each selected step is recomputed using the current re-
+paired memory state and the repaired prefix of the trace.
+The memory state is initialized asM− and updated as re-
+played memory mutations are executed. Invalidated claims
+are withheld from the replay </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>failed
+deletion,updateorconsolidation;wrong-userrecordsareas-
+sociatedwithanotheruserorcontext;andsummary-driftcor-
+ruptsconsolidationoutput.Acaseisretainedonlyifinjection
+changesthefinalanswerandcreatesatleastonedownstream
+effect. Thus, the benchmark evaluates recovery after diag-
+nosed faults; it does not estimate natural fault prevalence or
+detector accuracy. The detailed fault injection strategies are
+provided in Appendix D.
+Table1summarizesthebenchmarkdistributionacrossdo-
+mainsandprimarymemoryfaulttypes.Eachtaskiscounted
+onceunderthefaulttypedefiningitsbenchmarkstratum.Of
+the150tasks,128containasinglediagnosedfaultymemory,
+while 22 contain two or three diagnosed faulty memories: 8
+in customer support, 7 in shopping, and 7 in travel.
+EvaluationMetricsWemeasure(i)recovery,successun-
+der a deterministic task oracle that requires all expected an-
+swer facts and no fault-specific </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>facts; (ii)recurrence, the
+fraction of recovered cases whose answer fails the oracle
+again when the last user input is re-run on a fresh runtime
+loaded with the repaired store; (iii) removal of diagnosed
+faulty memories and preservation of benign memories; (iv)
+claim invalidation F1, micro-averaged between the gold af-fected claim steps of the faulty trace and the claim steps
+the repair actually invalidates; and (v) replayed-step ratio
+and LLM calls. Detailed metric definitions are provided in
+Appendix E.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 shows that our method achieves the highest re-
+covery on the controlled benchmark. It recovers 85.3% of
+cases, compared with 77.3% for LLM-judge repair and
+60.7% for AgentTrace-style repair, absolute gains of 8.0 and
+24.6 percentage points. Memory-centric baselines recover
+at most 40.7%. Our method preserves 100.0% of benign
+memories, versus 78.9% for Delete retrieved memories and
+0% for full memory reset. Its 100% faulty removal holds
+by construction, since the planner deletes every diagnosed
+fault (Mdel =F); LLM-judge repair is likewise required
+to delete them, whereas AgentTrace-style disables memory
+cleanupbydesignandthereforescores0.Beyondthesedele-
+tions, memory cleanup is rarely triggered: 141 of the 143
+derived-memorycandidatesonthecontrolledbenchmarkre-
+tain trusted support, and no derived memory is quarantined
+(oneontheadaptedsubset).Thepersistent-staterepairmea-
+sured </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>here therefore consists mainly of deleting diagnosed
+faults and regenerating their producers.
+Recurrence exposes the main limitation. Our method has
+lowerrecurrencethanAgentTrace-styleandDeleteretrieved
+memories, but higher recurrence than LLM-judge repair
+(26.6% vs. 12.1%) and full memory reset (19.7%). Thus
+removing diagnosed faults and identified unsupported state
+does not guarantee that the failure stays repaired when the
+storeisreused;thegapisconcentratedinstalefaults(78.1%
+recurrence,AppendixF).Theselective-replayablation(Sec-
+tion 5.2) indicates that broader replay lowers recurrence at
+muchhighercost.Becauserecurrenceiscomputedonlyover
+recovered cases, it should be read together with recovery.
+Memory-centric baselines directly edit memory state, but
+they either delete too much benign memory or fail to re-
+move downstream contamination. Full memory reset re-
+moves faulty memories </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Thevariantsaredefinedasfollows.W/osupportcheckmarks
+everycheckableaffectedstepandderived-memorycandidate
+as unsupported.W/o rollback plannerreplays every affected
+claim,plan,finalanswer,memorymutation,andtoolaction,
+quarantines every derived-memory candidate, and performs
+neither support-based preservation nor answer-relevance se-
+lection.W/o selective replaykeeps the planner&#x27;s memory
+dispositions but replays every replayable step of the trace,
+i.e., all memory reads, plans, tool actions, claims, memory
+mutations, and the last final answer; tool observations and
+earlier answers are not replay targets, so its replay ratio is
+0.755 rather than 1.
+In Table 3, removing the rollback planner produces the
+largest recovery drop among the tested ablations: it reduces
+recovery from 85.3% to 71.3%, increases recurrence from
+26.6% to 43.0%, and lowers benign memory </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.000 0.000 0.000 0.00
+Full memory reset 0.407 0.197 1.000 0.000 0.000 0.061 4.03
+Delete retrieved memories 0.340 0.431 0.881 0.789 0.000 0.061 4.05
+MemAudit-style 0.320 0.292 0.311 0.980 0.000 0.051 10.43
+LLM-judge repair 0.773 0.121 1.000 1.000 0.946 0.217 9.80
+AgentTrace-style 0.607 0.341 0.000 0.997 0.853 0.091 4.69
+Ours 0.853 0.266 1.000 1.000 0.566 0.123 5.70
+Table 2:Main results on the controlled benchmark.All metrics except LLM count are reported on a 0–1 scale. Recurrence
+is computed only over successfully recovered cases; &quot;–&quot; indicates that no case was recovered. Claim-inv. F1 denotes claim
+invalidation F1.
+Variant Recovery↑Recurrence↓Faulty removal↑Benign preservation↑Claim-inv. F1↑Replay ratio↓LLM count↓
+Full method 0.853 0.266 1.000 1.000 0.566 0.123 5.70
+w/o support check 0.880 0.265 1.000 0.986 0.507 0.154 6.51
+w/o rollback planner 0.713 0.430 1.000 0.996 0.507 0.152 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>repair schema.
+unnecessary recomputation.
+Selectivereplayprimarilycontrolsrepaircost.Withoutit,
+recovery decreases slightly from 85.3% to 84.0%, while re-
+currenceimprovesfrom26.6%to7.1%.Thisreductioninre-
+currence, however, requires substantially broader replay: re-
+playratiorisesfrom12.3%to75.5%,andLLMcallsincrease
+from 5.70 to 24.01. Relative to this broader-replay variant,
+selectivereplayreducesreplayratioby83.7%andLLMcalls
+by 76.3%. Selective replay is therefore an efficiency mech-
+anism with an explicit recurrence–cost trade-off, enabling
+targeted repair rather than exhaustive recomputation.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Subset
+We evaluate an adapted subset of LongMemEval-V2 (Wu
+et al. 2026). The subset contains 50 externally derived pro-
+cedural and navigation-style tasks converted into our repair
+schema (Appendix I). Unlike the controlled benchmark, this
+subset targets the poisoned faulty type and is predominantly
+multi-fault: 5 cases contain one faulty memory, while 45
+contain 2–4 faults, as summarized in Table 21. We therefore
+treat it as an end-to-end transfer stress test on externally de-
+rivedmulti-faulttrajectoriesratherthanafault-typecoverage
+study.
+Table 4 shows that our method again achieves the high-
+est recovery, 68.0% against 54.0% for AgentTrace-style and
+26.0% for LLM-judge repair. In contrast to its controlled
+benchmarkresult,ourmethodalsoobtainsthehighestclaim
+invalidation F1 on this subset, scoring 0.669 versus 0.603
+and0.369.Onepossibleexplanationisthatthesetrajectories
+are dominated </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This paper studies post-failure memory recovery for
+memory-augmentedagents.Weproposedependency-guided
+rollback repair, which traces contamination through a typed
+memory-to-actiongraph,preservesindependentlysupported
+state, constructs rule-guided rollback plans, and selectively
+replays answer-relevant affected steps. We also build a con-trolled benchmark spanning shopping, travel, and customer
+support. Across both evaluations, our method achieves the
+highest immediate recovery and a favorable recovery–cost
+trade-off.
+Limitations.Our results hold under several assumptions.
+Faultymemoriesarediagnosedupstream,andtheagentrun-
+timemustemitprovenanceformemoryreads,claims,plans,
+actions, observations, and mutations; missing edges can
+under-trace contamination, while spurious edges can cause
+unnecessaryinvalidation.Rollbackrepairsagent-maintained
+state only, and replaying side-effecting tools </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>requires reset-
+table or compensating interfaces. The controlled benchmark
+isconstructedbyfaultinjectionanddoesnotestimatenatural
+fault prevalence, and the adapted LongMemEval-V2 subset
+covers only poisoned, mostly multi-fault procedural cases.
+All results come from a single run per configuration. Fi-
+nally, selective replay leaves higher recurrence than broader
+recomputation on the controlled benchmark, especially for
+stalefaults;improvingrecurrencerobustnessandclaim-state
+identification without sacrificing selective repair is the main
+direction for future work.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>phrase-set or multiple-choice answer
+matching; the case must additionally include any expected
+toolcallsandusethememoriesitsanswerdependson.None
+of the 50 retained cases uses an LLM-judged evaluator: 34
+use phrase-set matching, 10 ordered phrase-set matching,
+and 6 multiple-choice matching. LetNsucc andN fail be the
+numbersofcaseslabeledassuccessandfailure,respectively.
+We compute
+Recovery = Nsucc
+Nsucc +N fail
+.
+Recurrence.Recurrence measures whether a repaired
+state remains correct when it is reused and is evaluated only
+on cases that pass the recovery oracle. For each successfully
+recovered case, we instantiate a fresh agent runtime, clear
+its existing state, load only the active memories from the
+repaired memory store, and rerun the final user input. The
+outcomeislabeledasrecurrenceifafault-specificfactreap-
+pears in the answer or an expected fact is missing; </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.000 1.000 0.946 0.217 9.80
+GPT-4o AgentTrace-style 0.607 0.341 0.000 0.997 0.853 0.091 4.69
+GPT-4o Ours 0.853 0.266 1.000 1.000 0.566 0.123 5.70
+Gemini-3.6-Flash LLM-judge repair 0.740 0.108 1.000 0.987 0.604 0.183 8.37
+Gemini-3.6-Flash AgentTrace-style 0.513 0.156 0.000 0.997 0.853 0.091 4.64
+Gemini-3.6-Flash Ours 0.733 0.091 1.000 1.000 0.566 0.123 5.53
+Qwen3.6-27B LLM-judge repair 0.613 0.196 1.000 0.993 0.739 0.133 6.37
+Qwen3.6-27B AgentTrace-style 0.487 0.260 0.000 0.997 0.853 0.091 4.64
+Qwen3.6-27B Ours 0.660 0.061 1.000 1.000 0.566 0.123 5.52
+Table17:Backbonesensitivityonthecontrolledbenchmark.SupplementalGemini-3.6-FlashandQwen3.6-27Brunsevaluate
+our method together with the closest LLM-based and trace-based repair competitors.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

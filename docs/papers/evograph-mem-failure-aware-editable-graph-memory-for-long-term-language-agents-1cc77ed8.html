@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>EvoGraph-Mem: Failure-Aware Editable Graph Memory for Long-Term Language Agents</h1>
           <p class="hero-copy">Yuxi Qian, Yuxiang Ren</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,237 @@
             <p>Long-term memory is essential for language agents operating across extended interactions and evolving tasks. Existing memory-augmented agents mainly focus on storing and retrieving past experience, but the quality of stored memories may degrade over time. In particular, previously distilled insights can become outda...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The work provides a well-defined conceptual mechanism addressing memory pollution in long-horizon LLM agents. Empirical validation is conducted on standard benchmarks using objective task metrics rather than circular self-evaluations, supported by informative ablations.</p>
+      <p>The authors explicitly address limitations regarding reliance on post-task feedback quality, the simplicity of discrete evidence sets, scope restricted to three benchmark domains, and computational token overhead.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-30T10:41:15+00:00.</p>
-
-        <ul><li>An ablation analysis is reported.</li><li>No suitable baseline comparison was detected in the available text.</li><li>No quantitative, user, expert, or operational evaluation was detected in the available text.</li><li>Comparative claims were detected without a suitable baseline in the available text.</li></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:33:52.328130+00:00.</p>
+        <p>Coverage: 36319 of 36319 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-term memory is essential for language
+agents operating across extended interac-
+tions and evolving tasks. Existing memory-
+augmented agents mainly focus on storing and
+retrieving past experience, but the quality of
+stored memories may degrade over time. In par-
+ticular, previously distilled insights can become
+outdated, over-generalized, or harmful under
+new task contexts, causing memory pollution
+when repeatedly reused. To address this issue,
+we study insight-level memory maintenance
+for long-term language agents and propose
+a failure-aware memory maintenance frame-
+work based on an editable insight graph. Each
+insight node tracks positive evidence, nega-
+tive evidence, and an activation state, enabling
+the agent to distinguish reusable insights from
+conflicting or invalid ones. We further intro-
+duce a utility-aware retrieval mechanism and a
+graph controller that updates the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent methods. Ablation studies further
+demonstrate that append-only memory is insuffi-
+cient, while evidence-aware retrieval and graph-
+level editing contribute to stronger long-horizon
+performance.
+Our contributions are summarized as follows:
+• Identify insight-level memory maintenance
+as a challenge for long-term language agents,
+where useful insights may later become over-
+generalized, conflicting, or harmful.
+• Propose an editable insight graph that tracks
+positive evidence, negative evidence, and acti-
+vation states for failure-aware retrieval.
+• Introduce a graph controller that performs
+corrective memory updates through keeping,
+archiving, revising, and adding insights.
+• Experiments demonstrate consistent improve-
+ments over representative memory-based
+agent baselines, with ablations validating the
+importance of graph-level editing.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A central limitation of existing insight memories
+is that they typically store only the queries that
+contributed to the creation of an insight. Such a
+representation implicitly assumes that an insight
+remains valid once generated. In long-term agent
+deployment, however, this assumption can lead
+to memory pollution: an insight that was useful
+for one query may be repeatedly retrieved for se-
+mantically similar but incompatible tasks, thereby
+degrading future reasoning.
+To make insight validity explicitly controllable,
+we represent each insight node as
+ιk = (κk,Ω +k ,Ω −k , zk),(6)
+where κk denotes the insight content, Ω+k denotes
+the set of queries for which the insight provides
+positive support,Ω −k denotes the set of queries for
+which the insight is ineffective or harmful, and
+zk ∈ {0,1}denotes the activation state of the node.
+An active node (zk = 1) can be retrieved for future
+memory </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given the expanded query subgraph ˜QS, we re-
+trieve insights that are both active and supported
+by at least one structurally related historical query:
+I candt = nιk |z k = 1,Ω +k ∩ ˜QS ̸=∅ o .(7)
+However, positive relevance alone is insufficient:
+an insight may be useful for some historical queries
+while conflicting with others. To suppress polluted
+or non-generalizable insights, we score each candi-
+date using both positive and negative evidence:
+rt,k =s t,k −λc t,k,(8)
+where
+st,k =|Ω +k ∩ ˜QS|, c t,k =|Ω −k ∩ ˜QS|.(9)
+Here, st,k measures the amount of relevant positive
+evidence, while ct,k measures the amount of con-
+flicting historical evidence. The coefficient λ≥0
+controls the strength of conflict penalization. We
+then select the top-Binsights:
+I rett = TopBιk∈I candt rt,k.(10)</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>After the agent completes the current task, the
+retrieved insights are no longer treated as static
+memories. Instead, the graph controller evaluates
+whether each insight retrieved was helpful, harmful,
+or insufficient for the current query. This post-task
+feedback enables corrective memory maintenance.
+We instantiate the graph controller as a prompt-
+constrained LLM. Given the current query, execu-
+tion trajectory, task feedback, and retrieved insight
+nodes, the controller is required to output a valid
+object whose operations are restricted to KEEP,
+ARCHIVE, and REVISE for existing insights, with
+a separate binary ADD decision for new insight
+creation.
+For each retrieved insight ιk ∈I rett , the con-
+troller predicts an edit operation:
+ok =C edit(Q,Ψ, Irett , ιk),
+ok ∈{Keep,Archive,Revise}, (11)
+where Ψ denotes the final task feedback. In addi-
+tion, the controller separately decides </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets.We conduct our experiments on PDDL
+(Ma et al., 2024), HotpotQA (Yang et al., 2018) and
+FEVER (Thorne et al., 2018).The PDDL dataset is
+a collection of strategic games—including Gripper,
+Barman, Blocksworld, and Tyreworld—adapted
+to evaluate agents in multi-turn scenarios. It re-
+quires multiple rounds of planned actions to fin-
+ish a single subgoal, testing the agent&#x27;s ability to
+plan strategically and avoid repetitive steps. The
+HotpotQA dataset challenges systems to find and
+reason over multiple supporting documents to ar-
+rive at an answer, providing sentence-level sup-
+porting facts to facilitate explainable predictions.
+The FEVER dataset is a large-scale benchmark
+for fact extraction and verification. It evaluates a
+model&#x27;s ability to retrieve necessary textual evi-
+dence and classify claims into SUPPORTED, RE-
+FUTEDor NOTENOUGHINFOcategories.
+Evaluation Metrics.For the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FEVER and Hot-
+potQA datasets, we useexact matchaccuracy. For
+the PDDL datasets, we usethe progress rateto
+measure the progress of a task.
+Compared Methods.We compare ours with sev-
+eral representative memory methods, including:
+MemoryBank (Zhong et al., 2024) :The frame-
+work is a long-term memory mechanism tailored
+for Large Language Models. It enables AI to store,
+recall, and update past interactions. Inspired by the
+Ebbinghaus Forgetting Curve, it continually adapts
+to a user&#x27;s personality.
+V oyager (Wang et al., 2023) :This method is
+the first LLM-powered embodied lifelong learning
+agent in Minecraft that continuously explores the
+world, acquires diverse skills, and makes novel
+discoveries without human intervention. It features
+an automatic curriculum, a skill library, and an
+iterative prompting mechanism.
+Generative Agents (Park et al., 2023) :It op-
+erates on a system comprising </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>foundational obser-
+vational records and higher-order cognitive reflec-
+tions. By deducing patterns and logically synthe-
+sizing fragmented interactions, the reflection layer
+distills abstract beliefs—ultimately elevating raw
+experiences into a highly structured and conceptu-
+ally deep knowledge representation.
+5
+Model GPT-4o-mini Qwen2.5-7B
+Method PDDL HotpotQA FEVER Avg. PDDL HotpotQA FEVER Avg.
+None 23.53 28.57 57.13 36.41 16.17 33.33 58.74 36.08
+MemoryBank 20.41 33.67 61.22 38.43 14.83 32.67 59.45 35.65
+V oyager 24.56 32.32 63.27 40.05 12.00 34.29 52.44 32.91
+Generative 25.53 31.63 60.20 39.12 17.88 34.17 61.25 37.77
+G-Memory 27.77 35.67 66.24 43.23 21.01 37.34 64.34 40.90
+Ours 30.67 43.43 68.32 47.47 23.40 39.22 65.35 42.66
+Improvement (%) 10.44 21.75 3.14 9.81 11.38 5.03 1.57 4.30
+Table 1: Performance comparison of different memory methods on PDDL, HotpotQA, and FEVER </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>representations. To prevent
+interference of different queries, we partition the
+supporting queries into positive (Ω+k ) and negative
+(Ω−k ) subsets , utilizing a conflict penalty mecha-
+nism to dynamically score and rank memory util-
+ity. This ensures that only the most task-aligned,
+highly generalizable insights are retrieved while
+mitigating the adverse impact of irrelevant data. By
+explicitly addressing the structural flaws of prior
+methods, our approach yields a 10.44% and 11.38%
+progress rate improvement on the multi-turn PDDL
+dataset, alongside a 21.75% and 5.03% exact match
+accuracy enhancement on the complex HotpotQA
+dataset across the two respective models.
+(3) We further analyze the token consumption of
+different memory methods in Table 2. As expected,
+memory-augmented methods generally consume
+more tokens than the no-memory baseline, since
+they introduce additional retrieval, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>summarization,
+or memory-update steps. Among them, our method
+incurs the highest overall token usage, with a rela-
+tive increase of 73.0% on GPT-4o-mini and 72.7%
+on Qwen2.5-7B compared with the no-memory set-
+ting. This overhead mainly comes from evidence-
+aware insight retrieval and graph-controller-based
+memory correction. However, compared with G-
+Memory, which is the strongest graph-based base-
+line, the additional token cost of our method is
+relatively moderate: token usage increases from
+6.2M to 6.4M on GPT-4o-mini and from 5.3M to
+5.7M on Qwen2.5-7B. Considering the consistent
+performance gains reported in Table 1, these re-
+sults suggest that our framework trades a limited
+amount of additional computation for more reli-
+able memory utilization. These results indicate a
+performance-cost trade-off: while corrective mem-
+ory maintenance introduces additional token over-
+head, it </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To evaluate the contribution of different opera-
+tions in the proposed graph controller, we com-
+pare three variants:add+keep, which only ap-
+pends new insights and retains existing ones;
+add+keep+archive, which further allows the con-
+troller to deactivate outdated or harmful insights;
+andall, which uses the complete graph-controller
+design.
+As shown in Figure 3, the complete con-
+troller generally achieves the strongest perfor-
+mance across both backbone models. On GPT-4o-
+mini, the full variant obtains 44%, 31%, and 68%
+on HotpotQA, PDDL, and FEVER, respectively.
+Compared with the simpleadd+keepvariant, this
+corresponds to gains of 4 points on HotpotQA, 5
+points on PDDL, and 5 points on FEVER. A simi-
+lar trend can be observed on Qwen2.5-7B, where
+the full controller achieves 39%, 23%, and 65%,
+outperformingadd+keepby 4, 4, and 4 points on
+the three benchmarks, respectively.
+The </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our framework has several limitations. First, the
+graph controller depends on post-task feedback,
+and noisy or incomplete feedback may lead to sub-
+optimal edits, such as archiving useful insights or
+revising memories prematurely. Second, the pos-
+itive and negative evidence sets provide a simple
+validity signal but do not fully capture the con-
+text or degree of an insight&#x27;s usefulness. Third,
+our experiments focus on PDDL, HotpotQA, and
+FEVER, leaving broader long-term agent scenar-
+ios, such as web interaction, software engineering,
+and personalized assistants, for future evaluation.
+Finally, maintaining and editing an insight graph
+introduces additional computational and storage
+overhead, which may require more efficient prun-
+ing and controller invocation strategies in large-
+scale deployments.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +321,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

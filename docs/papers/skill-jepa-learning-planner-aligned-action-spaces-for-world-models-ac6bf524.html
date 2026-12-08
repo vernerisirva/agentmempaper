@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Skill-JEPA: Learning Planner-Aligned Action Spaces for World Models</h1>
           <p class="hero-copy">Tomás Couso Coddou, Christ Devia, Rex G. Liu, Rodrigo Toro Icarte</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,428 @@
             <p>World models based on Joint-Embedding Predictive Architectures (JEPAs) learn from pixels to predict the outcome of actions in a latent space. To reach a goal, a planner samples many candidate action sequences, uses the model to predict where each one leads, and executes the best one. However, standard planners draw...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The work presents a clean, theoretically substantiated, and empirically validated technique addressing a well-known vulnerability in model-predictive control with learned latent dynamics. The experiments isolate confounding factors with precise controls and across multiple model families and planners.</p>
+      <p>The manuscript transparently discusses key limitations, noting that the theoretical bound applies strictly to the initial proposal distribution rather than subsequent MPC refinement iterations, that prediction error reductions do not fully explain gains across every task, and that testing was restricted to simulated domains and fixed chunk lengths.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:44:24.799838+00:00.</p>
+        <p>Coverage: 65488 of 65488 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>World models based on Joint-Embedding Predictive Archi-
+tectures (JEPAs) learn from pixels to predict the outcome
+of actions in a latent space. To reach a goal, a planner
+samples many candidate action sequences, uses the model
+to predict where each one leads, and executes the best one.
+However, standard planners draw their candidates from a
+Gaussian, while the model has only seen the structured,
+state-dependent actions of its training data. Its predictions
+for such candidates are unreliable, and planning fails more
+often as goals move farther away. We propose Skill-JEPA,
+which learns an action space aligned with the planner. A
+variational autoencoder conditioned on the current state
+encodes short action sequences into latent skills with a stan-
+dard Gaussian prior, and decodes them back into actions.
+The world model predicts the effect of skills rather than
+raw actions, and the planner </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>searches over skills starting
+from that same Gaussian, so its candidates resemble the
+model&#x27;s training data. Skill-JEPA adds a single module,
+trained end-to-end with the world model, and leaves the
+planner untouched, with no subgoals, hierarchy, or hand-
+designed skills. Across three JEPA world models and four
+benchmarks, average success on goals 80 steps away rises
+from 42% with raw actions to 62%; the gains grow with
+goal distance and hold across four planners. On AntMaze,
+a quadruped locomotion task, success on goals two maze
+cells away rises from 0.4% to 38%. This suggests that part
+of the difficulty of reaching distant goals lies in the action
+space, and can be removed without changing the planner.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>attractive.
+We take a different route: we change neither the planner
+nor the data, but the action space that connects them. Recent
+JEPA world models learn their state representation end-to-
+end [17, 22, 33]. We let them learn their action space as
+well, so that the planner&#x27;s samples fall where the model was
+trained. Our method, Skill-JEPA (Figure 2), adds a vari-
+ational autoencoder [20] to the world model. Conditioned
+on the current state, it encodes short action sequences into
+latent codes with a standard Gaussian prior, and decodes
+them back into actions. We call these codesskills, follow-
+ing Pertsch et al. [29]. The world model is trained to predict
+the effect of skills rather than raw actions, and the planner
+searches over skills, starting from that same Gaussian. Be-
+cause the decoder sees the state, the same sample becomes
+a different action sequence in each state, one that </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>used in imitation and
+reinforcement learning (Section 2).
+What we add is a precise role for the prior. We make it
+the distribution that a sampling-based planner starts from,
+so that the term that regularizes the autoencoder also lim-
+its how much worse the model can be on the planner&#x27;s ini-
+tial candidates than on its training data (Section 3.3). We
+note that the prior is Gaussian because that is where such
+planners start, not because the idea requires it: the analysis
+holds for any initial distribution, and a planner that starts
+elsewhere would call for a different prior.
+In summary, our contributions are:
+•Method.Skill-JEPA aligns the action space of a JEPA
+world model with its planner through a state-conditioned
+action autoencoder whose prior is the planner&#x27;s initial
+sampling distribution. The planner is left unchanged.
+•Analysis.We bound the model&#x27;s excess prediction er-
+ror on the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>planner&#x27;s initial candidates through the autoen-
+coder&#x27;s KL term, and show with controlled experiments
+that the gains vanish without this term.
+•Evaluation.On three JEPA world models, five tasks and
+four planners, the gains grow with goal distance and hold
+for every planner. Average success on goals 80 steps away
+rises from 42% to 62%, and on AntMaze goals two maze
+cells away, from 0.4% to 38%.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>34]. Writingafor a chunka t:t+k−1 and
+zfor the latent observation at which it starts, the encoder
+maps the chunk to a Gaussian over skillsl∈R d,
+qθ(l|a, z) =N
 
-        <ul></ul>
+µθ(a, z),diagσ 2θ (a, z) ,(2)
+and the decoderˆaθ(l, z)maps a skill back to a chunk. Both
+are conditioned onz, so the same skill can stand for dif-
+ferent actions in different states. The prior over skills, in
+contrast, is the same in every state,p(l) =N(0, I). A con-
+ditional V AE would normally learn a state-dependent prior
+p(l|z)[34]. Like ACT [44], we keep it fixed, because a
+fixed Gaussian is exactly what a planner samples from.
+Training objective.All modules are trained jointly, with-
+out stopping gradients, with three terms defined on the data,
+Lpred :=E
+h
+
+gθ(zt, lt)−z t+k
+
+22i ,(3a)
+Lrec :=E
+h
+
+ˆaθ(lt, zt)−a t:t+k−1
+
+22i ,(3b)
+LKL :=E[KL(q θ(l|a t:t+k−1, zt)∥p(l))],(3c)
+wherel t ∼q θ(· |at:t+k−1, zt), and a fourth termL </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reg that
+keeps the latent observations from collapsing:
+L :=L pred +L rec +βL KL +λL reg.(4)
+The prediction term trains the model to predict the effect
+of skills. The reconstruction term makes skills decodable
+into actions. The KL term pulls the skills produced by the
+encoder toward the prior; together with the reconstruction
+term, it forms theβ-V AE objective [14] (Appendix B). The
+regularizerL reg is the one of the base world model (Sec-
+tion 4). A raw-action model dropsL rec andL KL, and its
+predictor takes the action chunk as input.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We plan with standard sampling-based optimizers, which
+we do not modify (Figure 2b). To reach a goals g from a
+states t with a horizon ofHsteps, the planner searches over
+sequences ofM=H/kskills – wherekis the length of
+the action chunk. It maintains a Gaussian over such se-
+quences,π ϕ(l1:M ) = QMj=1 N(µ j,diagσ 2j ), and repeats
+three steps forIiterations. First, it samplesKcandidate
+sequences fromπ ϕ. Second, it scores each candidate: start-
+ing fromz t =f θ(st), it applies the predictor once per skill
+and measures how far the last prediction is from the goal,
+J=∥ˆz t+H −f θ(sg)∥22. Third, it refitsπ ϕ to theEcandi-
+dates with the lowest cost. The final meanµ 1:M is the plan
+(Algorithm 1 in Appendix C).
+The plan is a sequence of skills,l ⋆1:M =µ 1:M , which we
+decode into actions one skill at a time. The decoder needs
+the latent observation at which each skill starts. The first
+skill </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The predictor is trained only on skills produced by the en-
+coder. At a stateswithz=f θ(s), these skills follow the
+aggregate posterior
+qagg(l|z) =E a∼pdata(a|s)[qθ(l|a, z)],(5)
+wherep data(a|s)is the distribution of the action chunks
+that followsin the dataset. A planner knows nothing of
+this distribution. If it proposes skills to whichq agg(· |z)
+gives little mass, the predictor is queried away from its
+training data, and its predictions, and with them the costs
+used to rank candidates, become unreliable. We call this the
+sampling-prior mismatch.
+Formally, lete(s, l)be the error that the predictor makes
+when skilllis used at states, measured against the state that
+is actually reached by executing the decoded chunk:
+e(s, l) =Es′
+
+
+ gθ(z, l)−fθ(s′)
+
+2,(6)
+wheres ′ ∼ Tk(· |s,ˆaθ(l, z))andT k applies the dynamics
+forksteps. This error bounds how far the predicted distance
+of a candidate </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to the goalz g can be from its true distance.
+By the triangle inequality,
+ ∥gθ(z, l)−zg∥2 −E s′∥fθ(s′)−z g∥2  ≤e(s, l),(7)
+so a smallere(s, l)means the planner ranks candidates more
+reliably. Since encoder and predictor outputs are layer-
+normalized, latents have bounded norm, soe(s, l)≤Bfor
+some constantB. (Appendix A).
+Proposition 1For every states, withz=f θ(s), and every
+initial distributionπ 0,
+El∼π0 [e(s, l)]≤E l∼qagg(·|z)[e(s, l)]
++B
+q
+1
+2 KL(qagg(· |z)∥π0).
+(8)
+In other words, on the candidates that the planner sam-
+ples first, the model is at most as wrong as on the skills it
+was trained on, plus a penalty that grows with the mismatch
+between the two distributions and vanishes when they coin-
+cide. The first term averaged over states is equivalent to the
+prediction loss Eq. (3a) and is minimized through training.
+Settingπ 0 =psimilarly puts the penalty under the control
+of </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training: averaged over states, it is bounded through the
+KL term of Eq. (3c) (Corollary 1, Appendix A). That term
+equals the mismatch plus the information that skills carry
+about the actions, which cannot be negative [15]. The term
+that regularizes the autoencoder is therefore also the one
+that limits the mismatch.
+We note that this result concerns the planner&#x27;s first candi-
+dates and a single prediction step. It assumes nothing about
+π0 or about how the planner refines its search, so it applies
+Cube
+ Push-T
+ Reacher
+ T wo-Rooms
+Figure 3. The four standard tasks. AntMaze is shown in Figure 1.
+to the first candidates of any planner that starts from the
+prior, sampling-based or not. As the planner refits its dis-
+tribution, the bound no longer applies directly (Section 5).
+Nor is the bound meant to be tight: its role is to identify
+the quantity that training should control. Section 4 </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>term, and the Sensori-Motor World Model
+(SMWM) [17] relies on inverse dynamics. This tests
+whether the effect of skills is tied to one regularizer.
+Each skill model is compared with the same world model
+trained on raw actions. The two share the encoder and pre-
+dictor architectures, the regularizer, the data and the chunk
+length,k= 4: the baseline&#x27;s predictor takes the chunk
+of four actions, standardized to zero mean and unit vari-
+ance, whereas ours takes a skill. They are planned with the
+same planner and settings, which searches over standard-
+ized chunks in one case and over skills in the other. Both
+5
+0
+25
+50
+75
+100
+LeWM
+Cube
+ Push-T
+ Reacher
+ T wo-Rooms
+0
+25
+50
+75
+100
+PLDM
+20 40 60 80
+0
+25
+50
+75
+100
+SMWM
+20 40 60 80
+ 20 40 60 80
+ 20 40 60 80
+Goal distance (steps)
+Success rate (%)
+Raw actions VAE skills
+Figure 4.Success falls more slowly with goal distance when planning over </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>skills.Success rate on the four standard tasks (columns)
+for three JEPA world models (rows), with CEM searching over raw actions (dashed) or over V AE skills (solid); the shaded area is the gap
+between them. Mean and standard deviation over3training seeds, with100episodes each.
+models thus make one decision every four steps, and the
+comparison isolates how that decision is represented. Fig-
+ures label the two asraw actionsandVAE skills.
+The agent is given a goal image and plans with CEM [31]
+unless stated otherwise. Since prediction errors compound
+along a rollout, we expect the action space to matter most
+for distant goals, and we vary the goal distance. On the four
+standard tasks, goals are20,40,60and80steps away; the
+shortest distance is close to the25steps of the standard pro-
+tocol [22]. On AntMaze, following Zhang et al. [42], goals
+are one to four maze cells away. We report </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 4 compares the two action spaces as goals move
+away. With raw actions, success falls with distance for ev-
+ery world model: averaged over tasks and models, from
+87%at20steps to42%at80steps. With skills it falls
+more slowly, from92%to62%. The gap (shaded) there-
+fore grows with distance, from5percentage points at20
+steps to20at80steps, where skills are better in10of the
+12combinations of task and world model (Appendix E). In
+addition, all three world models benefit. At80steps, the av-
+erage gain is13points for PLDM and about24for LeWM
+and SMWM. The exception is Reacher, where raw actions
+degrade little with distance and skills make no difference.
+Our most demanding task is the AntMaze. In this task,
+each action chunk has32dimensions, the legs must move in
+coordination for the robot to advance, and goals are several
+maze cells away (Figure 1). Over raw actions, the planner
+reaches </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only the nearest goals: averaged over world models,
+success is49%at one cell,0.4%at two, and zero beyond.
+Over skills, the same planner reaches83%at one cell,38%
+at two and21%at three, and still succeeds occasionally at
+four (6%). We stress that nothing else changed: the data,
+the architectures, the planner and its settings are the same
+in both cases. The action space alone thus decides whether
+goals beyond the nearest cell are within the planner&#x27;s reach.
+6
+20 40 60 80
+0
+25
+50
+75
+100
+Cube
+20 40 60 80
+Push-T
+20 40 60 80
+0
+25
+50
+75
+100
+Reacher
+20 40 60 80
+T wo-Rooms
+Goal distance (steps)
+Success rate (%)
+Raw actions
+AE skills
+AE skills (whitened)
+VAE skills
+VAE skills (whitened)
+Figure 5.The gains require the KL term.Success rate of LeWM
+with CEM over raw actions, over skills learned without the KL
+term (AE skills), and over V AE skills. Dotted lines start CEM from
+a Gaussian fitted to the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 3.3 attributes the benefit of skills to the KL term,
+which aligns the skills seen in training with the distribution
+π0 that the planner starts from. But a skill model differs
+from a raw-action model in other ways: it has an extra en-
+coder and decoder, whose losses also shape the observation
+encoder throughz t. We separate these factors with three
+experiments on LeWM and the four standard tasks.
+Without the KL term, skills do not help.We replace
+the V AE by a deterministic autoencoder (AE skills), which
+shares every training setting with it except the KL term. The
+AE model keeps the extra encoder and decoder, so if these
+were the source of the gains, AE skills should help as well.
+They do not: planning over AE skills matches raw actions
+on Cube and is clearly worse on the other three tasks (Fig-
+ure 5). What the AE lacks is alignment with the planner: a
+Gaussian fitted to its </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>skills is3.5to12.6nats away fromπ 0
+per skill, against less than10 −3 for V AE skills (Table 1).
+Matching the mean and variance is not enough.The mis-
+match measured in Table 1 is one of mean and variance, and
+it can be removed after training: we start CEM from the
+Gaussian fitted to the AE skills (&quot;whitened&quot; in Figure 5).
+If the KL term helped only by fixing these two moments,
+whitened AE skills would match V AE skills. They stay
+well below them: at the level of raw actions on Cube and
+Two-Rooms, and under it on Push-T and Reacher. Raw ac-
+tions show the same thing: they are standardized, so they
+also matchπ 0 in mean and variance, yet V AE skills outper-
+form them. What V AE skills add is alignment at every state.
+Skills can look Gaussian when pooled over the dataset while
+each state uses only a small part of that Gaussian. At such a
+state, most of the planner&#x27;s samples fall where the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predictor
+was never trained. Whitening cannot repair this, because it
+corrects the planner&#x27;s Gaussian once, for all states. The KL
+term acts on each training pair. It therefore reduces the mis-
+match state by state, and this per-state mismatch is the one
+that Proposition 1 penalizes (Corollary 1).
+Skills make the model accurate where the planner sam-
+ples.We measure along whole rollouts the two predic-
+tion errors that Proposition 1 relates (Eq. 8): on the action
+chunks of the dataset, and on the planner&#x27;s initial candidates
+(Figure 6). If skills simply made the world model more ac-
+curate, the V AE model would have the lowest error on both.
+It does not: on the dataset, the three models are comparable,
+and the V AE model is at times the least accurate. On the
+planner&#x27;s candidates, the errors of the raw-action and AE
+models are several times larger than on the dataset, while
+that of the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>If the benefit comes from where the planner starts, it should
+not depend on how the planner refines its distribution after-
+wards. We repeat the comparison for LeWM with iCEM,
+MPPI and Predictive Sampling (PS). These planners start
+from the sameπ 0 as CEM, but differ from it in how they
+weight candidates, whether they adapt the variance, and
+how many iterations they run. Skills help all four: aver-
+aged over tasks and distances, the gain is17.5points with
+CEM,29.8with iCEM,28.1with MPPI and20.8with PS
+(Figure 7). The one exception among the16pairs of plan-
+ner and task is CEM on Reacher, where raw actions already
+do well; with the other planners, skills help on Reacher too.
+PS takes this test to its limit: it keeps the best of the
+candidates sampled fromπ 0 and never refines, so its gain
+can only come from these candidates. On Two-Rooms at
+80steps, it reaches94%with skills, </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>against44%with raw
+7
+20 40 60 80
+0.0
+0.1
+0.2
+0.3
+Cube
+20 40 60 80
+Push-T
+20 40 60 80
+0.0
+0.1
+0.2
+0.3
+Reacher
+20 40 60 80
+T wo-Rooms
+Env steps
+Predicted vs. executed error / persistence
+Raw actions AE skills VAE skills
+(a) Action sequences from the dataset.
+20 40 60 80
+0.00
+0.25
+0.50
+0.75
+1.00
+Cube
+20 40 60 80
+Push-T
+20 40 60 80
+0.00
+0.25
+0.50
+0.75
+1.00
+Reacher
+20 40 60 80
+T wo-Rooms
+Env steps
+Predicted vs. executed error / persistence
+Raw actions AE skills VAE skills (b) Candidates sampled fromπ 0 by the planner.
+Figure 6.Skills make the model accurate where the planner samples, not on the data.Prediction error of LeWM along rollouts of up to
+80steps: distance between the predicted latent observation and the encoding of the state actually reached, relative to a persistence baseline
+that predicts no change (lower is better). (a) On the dataset, the three models are comparable. (b) On the </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the plan-
+ner samples, not on its training data. A learned action space
+thus helps planning when its prior is the distribution that the
+planner samples from, so that the world model is trained
+where the planner queries it.
+Our study has three limitations. First, the analysis cov-
+ers only the planner&#x27;s first candidates and a single pre-
+8
+diction step. It says nothing about refinement, which did
+not always help: on Two-Rooms, one round of sampling
+over skills outperformed iterative CEM over the same skills
+(94%against69%at80steps). Second, prediction error
+does not fully explain the gains. On Push-T, success im-
+proved although the model was not more accurate at long
+horizons (Figure 6). Skills may also help by focusing the
+search on behaviors found in the data. Third, our experi-
+ments were limited to simulation, a fixed skill length, raw-
+action baselines and planners that start from a </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +512,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

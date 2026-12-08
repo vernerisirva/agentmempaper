@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>ReKAP: Residual Koopman Adaptation of Pretrained World Models</h1>
           <p class="hero-copy">Yinhong Qin, Sriram S. K. S. Narayanan, Umesh Vaidya, Luyang Zhao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,238 @@
             <p>A pretrained world model can become inaccurate when a robot changes policy, encounters new terrain, or carries an unknown load. Retraining the world model can be costly, raising two research questions: when is lightweight online correction sufficient to adapt a pretrained world model, and when does improved predicti...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>This paper exhibits high scientific quality through transparent negative results, careful baseline comparisons, clear formalization, and honest scope boundaries distinguishing improved open-loop forecasting from downstream control success.</p>
+      <p>The manuscript thoroughly details limitations: all evaluations are conducted in simulation, single pretrained models are used per quadruped, planning relies on paused simulation without latency modeling, and sequential shifts are spliced without physical transients.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:36:25.339616+00:00.</p>
+        <p>Coverage: 55085 of 55085 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A pretrained world model can become inaccurate when a robot changes policy, encounters new
+terrain, or carries an unknown load. Retraining the world model can be costly, raising two research
+questions: when is lightweight online correction sufficient to adapt a pretrained world model, and
+when does improved prediction translate into better robot performance? To explore these questions,
+we introduce a compact error-feedback predictor that is fitted by ridge regression and adapted using
+recursive least squares, with corrected states fed back into the model&#x27;s recurrent history. Our exper-
+iments first evaluate the effectiveness of online correction for quadruped locomotion. On simulated
+ANYmal D and Unitree Go1, affine correction reduces the cumulative squared base-state error over
+50-step forecasts by 62% and 49% respectively under a held-out policy. However, the benefits of
+correction </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are not universal. Under friction shifts, gains depend on the robot and prediction hori-
+zon; terrain changes can make correction harmful at longer horizons. Nonlinear polynomial, RBF,
+and Koopman-autoencoder dictionaries do not consistently improve on affine correction, whereas
+access to the world model&#x27;s hidden state improves prediction. Beyond forecasting accuracy, we
+further investigate whether correction improves downstream planning and policy adaptation. In
+Franka FR3 planning, correction reduces the number of unsafe plans accepted under an unknown
+payload, with the greatest closed-loop benefits under compliant control or slower replanning. For
+policy adaptation, polynomial correction improves ANYmal return with a frozen model and 24-step
+imagination, but retraining or longer imagination reduces its additional benefit. These results iden-
+tify useful operating conditions for </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>initial
+ridge fit
+xt−31:t
+ut−31:t
+ˆxt+1
+measured xt+1
+error et+1
+(b) Correct inside a multi-step rollout (no measurements)
+measured
+window,
+ˆe0 = e0
+frozen world model
+Fϕ(˜xj−31:j , uj−31:j )
+error-feedback residual
+Θ [ψ(ˆej , ˜xj ); uj ; ˜xj ; 1]
+guard
+clipγ
++
+ˆej+1
+˜xj+1
+corrected state re-enters the history
+fed back
+Θ
+ψ: affine (main), polynomial, RBF, Koopman autoencoder
+(c) Where the forecast is used
+state prediction,
+1–64 steps
+optional switch, per horizon:
+Fϕ alone where correction
+has recently been worse
+planning
+(MPPI, robot arm)
+policy training
+in imagination
+Figure 1: Overview. (a) RLS updates the residual weightsΘonline from measured one-step errors
+of the frozen world model. (b) In a rollout the residual predicts the next error from its last
+prediction, the corrected state and the action; the guarded correction re-enters the model&#x27;s
+history (Eq. (4)). (c) Uses (Secs. 4–6); </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the switch is tested offline only.
+weights remain frozen and a small corrector adapts from measured prediction errors. This raises two
+research questions:when is online correction sufficient to improve forecasting with a frozen world
+model, and when do these improvements translate into better downstream robot performance?
+Our corrector (Fig. 1) predicts the next one-step error from the previous error, state, and action.
+Its coefficients are updated by recursive least squares (RLS). During an imagined rollout, predicted
+errors feed the corrector and corrected states re-enter the world model&#x27;s history. We compare affine,
+polynomial, radial basis function (RBF), and learned Koopman dictionaries, then vary what the
+corrector can access: the model&#x27;s inputs and outputs, its hidden features, or its gradients. Main-
+text quadruped results use RWM; the manipulator study uses an MLP world model. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We predict the next error using
+vt =
+
+
+ψ(et, xt)
+ut
+xt
+1
+
+ ,ˆe t+1 = Θvt.(2)
+The dictionary containse t itself. We compare:
+•Affine:ψ(e, x) =e.
+•Polynomial:eplus degree-2 monomials of standardized error.
+•RBF:eplus 128 Gaussian features.
+•Koopman autoencoder:eplus learned features trained on source data with a controlled
+linear latent-transition objective (Azencot et al., 2020).
+These are linear readouts of fixed dictionaries, following the finite-dimensional observable perspec-
+tive of EDMD (Williams et al., 2015). The autoencoder is frozen during adaptation. Its features
+are re-evaluated at every forecast step: the main implementation updates the error readout rather
+than propagating all latent coordinates through a square Koopman matrix. For the affine quadruped
+corrector,v t ∈R 103 andΘ∈R 45×103.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>REKAP: RESIDUALKOOPMANADAPTATION
+updates the readout from measured errors only; predicted errors are never training targets. During a
+forecast, the readout is fixed and the recursion is
+ˆej+1 = clipγ
 
-        <ul></ul>
+Θv(ˆej,˜xj, uj)
+
+,(3)
+˜xj+1 =F ϕ(˜hj, uj) + ˆej+1.(4)
+Rollouts start from measured state, history and error. The corrected state is appended to ˜hj, so later
+predictions depend on it. The norm guard rescales corrections exceedingγ, fixed to three times the
+source residual-norm p99.9. Contact and termination heads are not corrected.
+When hidden features are available, the same RLS estimator can instead usev t = [e⊤t , q⊤t ,1] ⊤,
+whereq t is the top recurrent hidden state, not the input historyh t.
+Why correction can stop helping.The next correction depends on a predicted error and a pre-
+dicted state. Consequently, errors in either quantity can influence later corrections. Clipping </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the fraction of squared base-state error removed:
+GH = 1− SSEcorr(1:H)SSEuncorr(1:H) .(5)
+SSE sums the squared error of nine normalized base coordinates over steps 1 toHand all scored
+windows. Positive gain is beneficial; negative gain means correction hurts. Intervals resample the 12
+held-out environments, not individual windows. Ridge strength and forgetting memory are selected
+on source validation and a development friction shiftµ= 0.4, then frozen. Selection rejects 50-step
+gain below−0.10or guard activity at least 1% on development data.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Under the held-out policy, affine RLS removes 62% and 49% of the squared base-state error over
+50-step forecasts on ANYmal and Go1 (Table 1, Fig. 3). Friction results differ substantially: Go1
+atµ= 0.5gains 75% over 50 steps, while ANYmal&#x27;s gain at that horizon is only 6%. At 24 steps,
+ANYmal gains 25% atµ= 0.5and 17% atµ= 0.3, although the latter interval includes zero.
+5
+QINNARAYANANVAIDYAZHAO
+Table 1: Main affine-RLS prediction results. Brackets are 95% bootstrap intervals forG 24;G 50 is
+the fraction of squared base-state error over steps 1–50 removed (Eq. 5). A fixed source fit
+is shown to distinguish source bias correction from target-data adaptation.
+Robot Condition FixedG 24 RLSG 24 [95% CI] RLSG 50
+ANYmal source policy 0.48 0.48 [0.38,0.57] 0.64
+held-out policy 0.47 0.51 [0.42,0.58] 0.62
+µ= 0.50.03 0.25 [0.15,0.35] 0.06
+µ= 0.3−0.120.17 [−0.01,0.37] 0.05
+rough 0.02 0.04 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Nonlinear lifting does not consistently outperform affine correction (Fig. 4). The polynomial dic-
+tionary improves ANYmal atµ= 0.3(G 24 = 0.37versus 0.17), but worsens other conditions. The
+Koopman autoencoder improves Go1&#x27;s held-out-policyG 50 from 0.49 to 0.57, yet performs worse
+on terrain at longer horizons. RBF features are close to affine. These mixed results do not support
+presenting the autoencoder as the principal performance contribution.
+A low-dimensional diagnostic helps interpret this outcome. Under a Duffing stiffness shift,
+nominally trained residual features giveG 24 = 0.51for the autoencoder and 0.49 for affine cor-
+rection. Training the observables on shifted data yields 0.83; a cubic state polynomial yields 0.91.
+The shifted-data encoder is an oracle diagnostic. It shows that adapting readout coefficients cannot
+supply information absent from a fixed dictionary, but </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.A simulated Franka FR3 uses joint-impedance control and an MPPI planner with a 0.5 s
+horizon. It uses a 3-layer, joint-state input MLP as world model, which is trained on the unloaded
+arm then frozen. The first task shuttles a 3 kg payload between free space and a station above a box,
+past a cylinder 4–10 cm below the carry; the second puts B on a cylindrical pedestal and the cylinder
+1.5–4 cm below. The payload is either fixed or attached and released during the episode. We cross
+default/half stiffness with 0.1/0.2 s replanning, using 90 episodes per method and condition. The
+residual is calibrated at 1.5 kg and then updated by RLS. Comparisons are a tuned EMA bias and a
+privileged model retrained at 3 kg. Simulation pauses during planning, so latency is not evaluated.
+Better predictions change planning judgments.The corrected model reduces payload-position
+error and unsafe </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>acceptance substantially (Table 2b). This is direct evidence that improved forecasts
+can improve a planner&#x27;s evaluation of candidate actions.
+Closed-loop benefit depends on feedback.Across both tasks and all 1,440 loaded episodes per
+method, affine RLS, EMA bias, and the frozen planner collide in 3, 59, and 397 episodes, respec-
+tively (Table 7). This aggregate spans operating conditions with very different difficulty. In the
+first task (Fig. 7) with stiff joints and 0.1 s replanning, the frozen planner already collides in only
+1/90 fixed-load and 4/90 changing-load episodes; affine RLS has no collisions in either. The frozen
+planner also arrives closer, so correction is not uniformly better on task success.
+With half stiffness and 0.2 s replanning, the first-task frozen planner collides in 86–89% of
+episodes. For changing loads in that condition, affine RLS collides in 1/90 and the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>paired gain over its uncorrected arm in
+separate sweeps (RLS memory 30 s in the retraining sweep, else 100 s). Bold: ours.
+Method or comparisonµ= 0.5µ= 0.3
+Starting policy 12.5−8.4
+Frozen model + PPO8.3±1.7−8.0±1.8
+Fixed polynomial correction + PPO12.3±1.3 1.8±2.1
+RLS polynomial correction + PPO (ours)17.9±0.7 9.3±1.7
+RLS gain over frozen model+9.5±1.9 +17.3±3.4
+RLS gain with model retraining every 50 iterations−1.7±1.3−3.0±4.1
+RLS gain with frozen model, 64-step imagination+0.2±4.7 +4.7±4.9
+while tracking about 1.1 cm worse. With fixed loads, both corrections avoid collisions across the
+four first-task conditions.
+Limits of the planning claim.A larger safety margin can suffice with stiff joints. Moreover,
+across the first task&#x27;s 720 loaded episodes, the residual has two collisions, versus three without
+online updates and four without error feedback. Those ablations do not establish </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Protocol.Starting from a nominal-friction policy, each iteration collects256×24simulator tran-
+sitions, adapts the corrector from measured errors, generates 8,192 imagined branches, and updates
+the policy using PPO (Schulman et al., 2017; Janner et al., 2019). The main imagination horizon
+is 24 steps and runs last 1,000 iterations. This is iterative model-based adaptation with additional
+simulator data, not offline training from a fixed dataset. World-model weights remain frozen in the
+correction arm. ANYmal uses the polynomial residual; Go1 uses affine correction, as its polynomial
+and V AE residuals were no better (App. D). Intervals: 95%t, five seeds, unless noted.
+Correction helps in the frozen, short-imagination setting.On ANYmal, final return improves
+by+9.5and+17.3relative to the uncorrected frozen model and exceeds the starting policy under
+both shifts (Table 3). A fixed </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correction helps less. Go1&#x27;s affine correction gives gains of+6.6±3.7
+and+7.1±5.1atµ= 0.3and0.2. These results support a policy benefit, not one from the
+autoencoder.
+Retraining and longer imagination reduce the advantage.Updating the world model every 50
+iterations improves the uncorrected ANYmal baseline by+13.6and+29.5; correction on top adds
+no benefit. With a frozen model and equal imagined-transition budget, extending imagination from
+24 to 64 steps improves the uncorrected policy while the corrected return stays approximately flat.
+Its advantage shrinks to+0.2and+4.7, with intervals including zero.
+Prediction gains do not guarantee stronger policies.The hidden-state residual predicts better
+offline but does not improve on the polynomial corrector in the ANYmal policy loop; atµ= 0.3
+it is less stable. At nominal friction, even corrected frozen-model training lowers return from </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A compact error-feedback model can improve predictions from a frozen world model without up-
+dating its weights. Benefits are substantial under held-out policies and some friction shifts, depend
+on model access, and can diminish or reverse at longer prediction horizons. Manipulator planning
+demonstrates improved decisions and conditional collision reductions. PPO adaptation improves
+with frozen RWM and short imagination, while retraining or longer imagination reduces the addi-
+tional value of correction.
+All robot experiments are simulated. RWM prediction uses one pretrained model per robot;
+the main adaptation protocol pools parallel environments, and sequential shifts are spliced. Sensor-
+noise evaluation is offline. Policy experiments cover flat-ground friction shifts with RWM only;
+DreamerV3 is tested in prediction only. Planning uses one arm, a memoryless model, calibration
+data at </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a nonzero payload, and paused simulation. Neither the switch nor the correction guarantees
+safety or accuracy. Real-robot validation and adaptation of the dictionary itself remain future work.
+Use of generative AI
+Generative AI tools were used to assist with experiment and analysis code, result summaries, tables
+and figures, and manuscript drafting and editing.
+10</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each robot. A warm-up fit often
+matches RLS in stationary conditions. The main prediction gains therefore establish the value of
+target data more directly than the necessity of continual updates.
+Table 4: Stationary-condition ablation:G 24 of affine correctors. Source: source-only ridge fit.
+Warm-up: refit on the initial 480 steps of the target condition, then freeze. RLS: continued
+measured-data adaptation. All methods use the same frozen world model.
+Robot Condition Source Warm-up RLS
+ANYmal Held-out policy 0.47 0.49 0.51
+µ= 0.50.03 0.26 0.25
+Slope 0.3−0.03−0.17−0.03
+Go1 Held-out policy 0.03 0.42 0.44
+µ= 0.50.10 0.66 0.66
+Slope 0.3−0.020.48 0.48
+Continual updates after a change.The sequential test concatenates 9.6 s of one condition with a
+second condition. Table 5 reports the later evaluation bin for two switches on both robots, including
+a failure. Across the full test, RLS leads </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory), whose test guard rate reaches 9.9% at
+µ= 0.3, 5.0% on the slope and 1.7% atµ= 0.5; these ANYmal numbers therefore rely on the
+guard. The spread over seeds is as large as the gaps between dictionaries. These results show that the
+feedback principle carries over to a second model family; they do not establish equal performance
+across architectures.
+17
+QINNARAYANANVAIDYAZHAO
+Table 6: DreamerV3 state prediction,G 24/G50 (base states). DreamerV3 rows: mean over three
+seeds, corrected state re-encoded into the latent, RLS unless noted. FixedΘ 0: source fit
+without RLS. Output-only: correction added to the decoded prediction (seed 0). F32: an
+RWM GRU trained on the same data as DreamerV3 (one model). The spread over seeds
+reaches 0.46 on ANYmal and 0.79 on Go1 inG 24.
+Corrector training held-outµ= 0.5µ= 0.3rough slope
+ANYmal affine 0.27/0.22 0.13/−0.16 0.20/−0.05 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +322,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

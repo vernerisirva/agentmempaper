@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Advantage-Driven Explicit Memory for Social Navigation</h1>
           <p class="hero-copy">Yeonsoo Park, Mattia Racca, Guillaume Bono, Steeven Janny, Gianluca Monaci, Tomi Silander, Christian Wolf</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,344 @@
             <p>Robot policies are predominantly learned with classical parametric variants of imitation learning or RL, where training stores the agent&#x27;s behavior exclusively in the policy&#x27;s network parameters, putting a heavy burden on the representation learning algorithm. We propose a new navigation agent equipped with non-para...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a sound, well-motivated technical contribution to retrieval-augmented reinforcement learning for social navigation, substantiated by appropriate simulation benchmarks, rigorous ablations, and transparent positioning.</p>
+      <p>The authors clearly acknowledge current limitations, including the reliance on simulation environments, potential sim-to-real gaps in the latent state query space, and the need for testing on physical robots with full human mesh recovery models.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-09-03T11:21:53+00:00.</p>
-
-        <ul><li>The contribution is stated explicitly. — page 1</li><li>The available text identifies data or a benchmark used by the work. — page 5</li><li>A baseline or comparison system is described. — page 5</li><li>Robustness or statistical analysis is reported. — page 5</li><li>No reproducible review or selection methodology was detected.</li></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:38:52.662145+00:00.</p>
+        <p>Coverage: 54894 of 54894 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As part
+of the agent behavior stems from the exploitation of its
+explicit memory, we show that filling this memory with test
+interactions can lead to significant gains in OOD situations.
+Our main contributions are as follows:
+•Retrieval from agent states:by using recurrent hidden
+agent states as memory keys, our method retrieves
+experiences based on continuous interaction dynamics
+rather than instantaneous spatial snapshots. This enables
+the agent to extract and utilize past interactions that are
+aligned with its current situation.
+•Rare event preservation:we utilize large-magnitude
+advantage signals to trigger the storage of rare, high-
+impact experiences. This is in contrast to classical RL
+training, where sparse training signals from critical
+failures tend to be diluted. This can also be seen as a
+form of inductive bias, which forces the preservation of
+high-magnitude (positive or </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of28possible actions:
+4possible linear velocities combined with7possible an-
+gular velocities. The different inputs go through dedicated
+encoders: a half-width ResNet for the image, a 1D-CNN for
+the scan, a discrete embedding for the previous action, and
+dedicated small Multi-Layer Perceptrons (MLPs) for all other
+inputs.
+Similarly to a large body of work [11], [13], [27]–[30],
+the agent maintains a latent memory vectorh t defined as the
+hidden state of a Gated Recurrent Unit (GRU), which gets
+updated before each decision based on received observations
+ht = GRU(ht−1,enc(o t)). (1)
+2
+`
+`
+`
+`
+odometry
+goal
+prevaction
+localization
+enc
+enc
+enc
+enc
+PPO rollout buffer
+actor
+human enc
+ℎ!
+GAE
+Computation
+(a) Base Policy
+𝑎!
+Policy
+Update
+Memory RetrievalSpace
+query
+key
+Attention-
+weighted Sum
+(c) Memory Retrieval
+Attention weight
+Memory proj.
+Advantage-
+based
+Selection
+Sort(        )
+Value </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GRU-based recurrent network processes multi-modal
+observations (o t) along with the retrieved pooled memory feature (ˆ mt) to generate the navigation action (a t).(b) PPO Algorithm:classically, a rollout
+buffer is managed, and advantage is calculated.(c) Memory Retrieval:The current context (h t−1) and stored memory contexts are mapped into a shared
+Memory Retrieval Space. Memory slot features (m n) are dynamically aggregated via an attention-weighted sum based on the cosine similarity between
+the query (h t−1) and keys (h n).(d) Memory Collection:Rollout experiences undergo GAE computation to evaluate their utility. The method employs
+Advantage-based Selection for offline training and Surprise-based Selection for online deployment. Selected experiences are assigned a bounded value
+score ( ¯Qt) and stored as episodic tuples in the FIFO memory buffer.
+Finally, based on the latent memory </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stopping at the goal and waiting for
+humans to move. The whole agent is fine-tuned end-to-end
+in simulation with RL starting from the weights of [13],
+with Proximal Policy Optimization (PPO) [32], maximizing
+the return induced by the standard dense navigation reward
+function
+r=R succ.1succ −R dist∆dist−C colli.1colli −C slack (4)
+whereR succ = 2.5is the gain on successful episode,R dist =
+1.0is the gain on reducing length of shortest path towards
+goal,C colli = 0.1is the cost on collision, andC slack = 0.01
+is the slack cost.
+While recurrent networks can implicitly encode inter-
+action history, updating their parameters relies purely on
+gradient learning, which often fails to reliably preserve
+rare but critical interaction patterns [33]. To address this,
+we introduce an external episodic memory module directly
+integrated into a PPO-GRU pipeline. This allows the agent
+to explicitly store </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>temporally-
+integrated interaction history, is explicitly utilized as the
+current spatiotemporal context to query a memory buffer
+M={(h n,m n) :n∈ {0. . . N}}accumulated over past
+3
+navigation episodes. We define
+ˆ mt =
+NX
+n=0
+αt,n mn , (5)
+whereα t,n are weighting ratios between the last internal
+stateh t−1 and the states stored in memory buffer{h n :n∈
+{0. . . N}}, and{mn :n∈ {0. . . N}}are entries in the
+memory buffer built from internal state, action and expected
+future value for selected steps of past navigation episodes. In
+the current implementation, the memory buffer has a fixed
+capacityN= 512, and behaves as a &quot;First-In-First-Out&quot;
+(FIFO) queue. Future work could explore different discard
+mechanisms for memory entries.
+B. Spatiotemporal Memory Retrieval and Fusion
+This section describes the mechanism for retrieving and in-
+tegrating historical interaction data into the current </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decision-
+making process. The method utilizes a non-parametric mem-
+ory bankM={(h n,m n) :n∈ {0. . . N}}, where each
+entrym n is a vector built from internal stateh n, the executed
+actiona n, and saturated future Q-value ¯Qn ∈[−1,1](cf.
+Section III-C) from a selected stept n in a past navigation
+episode.
+1) Memory Structure and Querying:Rather than using
+instantaneous observations, we query memory through the
+recurrent hidden stateh t−1 ∈R d of the GRU. This state
+serves as both the query for the current retrieval and the
+key for future memory storage. To evaluate the relevance
+of past experiences, we project the current contexth t−1
+and the stored memory contextsh n into a shared retrieval
+space, using a two-layer MLPf c, then compute their cosine
+similarity as
+σt,n = fc(ht−1)·f c(hn)||fc(ht−1)|| ||fc(hn)|| . (6)
+fc is introduced to adapt the pre-trained GRU to the new
+retrieval </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>objective (with orthogonality regularization), while
+preserving the existing latent state representation.
+To further enhance the discriminative power of the re-
+trieval space and prevent representation collapse, we augment
+the PPO loss with an orthogonal regularization term
+X
+h̸=h′
+¯fc(h)· ¯fc(h′)⊤| {z }
+Outer prod.
+−I(7)
+for all internal stateshandh ′ collected in the rollout buffer
+during trajectories sampling with current policy, where ¯fc
+denotes the normalized projection, andIthe identity matrix.
+2) Retrieval and Scorecard Aggregation:The retrieval
+mechanism selects the top-Krelevant experiences (with
+K= 5) according to the computed similaritiesσ t,n, which
+are then normalized using softmax with temperature scaling
+τ= 1.0
+αt,n = exp(σt,n/τ)P
+n′ exp(σt,n′/τ) , (8)
+whereσ t,nk is masked out (i.e. set to−∞) ifn k is not part
+of the top-Kselection.
+C. Construction of Causal Episodic </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compared to just
+following current policy. During training, after collecting a
+batch of episodes, we use this absolute advantage indicator
+to partition all collected steps and keep the top-p% (with
+p= 5%) to be added to the memory buffer. For all stepst n
+belonging to this top-ppartition, we compute memory entry
+mn as
+mn =f m(fc(htn−k)..E[a tn−k].. fv( ¯Qtn )), (10)
+wheref m andf v are learned linear projections,..denotes
+concatenation,Eis a discrete set of learned action embed-
+ding vectors, and ¯Qt = tanh( ˜Vt + ˜At)is a saturated Q-value
+estimate based on GAE.
+Note thek= 6offset on the decision step for both
+the internal state and action. When a high-impact event
+is detected at timet n according to| ˜Atn |, storing the in-
+stantaneous stateh tn provides limited utility for preventive
+learning, as the state already reflects the expected outcome.
+To capture the causal precursors of </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>these events, we instead
+index the spatiotemporal context and the executed action
+fromksteps prior. This temporal shift allows the agent to
+retrieve the corresponding &quot;Scorecard&quot; early enough during
+future rollouts to execute preemptive maneuvers before a
+similar situation materializes. Thism n entry is associated
+withh n =h tn−k in the memory buffer.
+The saturated Q-value ¯Qtn represents how good or bad the
+interaction was in the episode final outcome. Squashing this
+signal into the[−1,1]range prevents numerical instability
+and allows the attention mechanism to interpret the score
+intuitively:+1signals a behavior to be emulated, while−1
+indicates an action to be strictly avoided.
+2) Deployment phase: Online Selection and Labeling:In
+deployment scenarios, the offline-constructed memory buffer
+may face inherent limitations in Out-of-Distribution (OOD)
+environments where social dynamics </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>except for final reached
+states where agent receivesr T = +1if the episode was
+successful (goal reached in time without collision) and
+rT =−1otherwise (collided, aborted far from goal, or
+exhausted steps budget)
+This mechanism effectively injects &quot;cheat sheets&quot; into the
+agent&#x27;s working memory for current environment and out-
+of-distribution (OOD) scenarios. Furthermore, our method
+supports human-curated indexing, allowing a human supervi-
+sor to manually select and label specific interaction points to
+override or reinforce behaviors. Because the value scores are
+saturated throughtanhsquashing, an expert can intuitively
+assign labels (+1for good,−1for bad) to override or
+reinforce behaviors. This flexibility allows the agent to adapt
+to novel real-world dynamics without requiring backpropa-
+gation.
+3) Memory Maintenance and Sustainability:Since the
+encoder is jointly trained with the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>policy, representation drift
+may affect memory retrieval over long training horizons.
+However, our system mitigates this issue through a com-
+bination of FIFO memory replacement and similarity-based
+retrieval filtering, which naturally suppress outdated memory
+entries.
+IV. EXPERIMENTS
+A. Simulation Environment and Base Agent Setup
+We conduct our experiments in the Habitat-Sim environ-
+ment [35] utilizing the Habitat Matterport 3D (HM3D) [36]
+dataset for high-fidelity indoor navigation. The task is for-
+mulated as PointGoal navigation [37] in crowded dynamic
+environments, with the crowd being simulated through the
+Recast Navigation library [38]. As in the SocNavBench [39],
+the crowd does not directly react to the agent, thereby
+representing a challenging scenario in which people do not
+adapt to the robot&#x27;s navigation behavior and may collide
+with it if it obstructs their path. This </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is0.1.
+2) Evaluation Methodology:To evaluate the robustness
+and adaptability of the proposed framework, we define two
+testing scenarios based on crowd complexity and density:
+•In-Distribution (ID):This scenario maintains the con-
+figuration of the final training stage. Crowd movements
+follow the random waypoint model, and the crowd
+density is uniformly sampled at each episode from the
+range[0, ρmax]withρ max = 0.2. This represents the
+environment the agent was optimized for at the end of
+the curriculum learning, with an expected density of0.1.
+•Out-of-Distribution (OOD):This scenario introduces
+substantial distributional shifts through the following
+changes to the crowd dynamics:
+– High Density:The crowd density is held constant
+atρ= 0.2for every episode. This removes the
+lower-density scenarios encountered during train-
+ing, resulting in a consistently congested environ-
+ment.
+– Novel </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Movement Patterns:Crowd members now
+exhibit behaviors beyond the random waypoint
+wandering of the training phase, namelygrouping
+(synchronized cluster movement) andidling(stand-
+ing still in navigable paths).
+– Wilder Crowds:The velocity distribution is mod-
+ified to produce highly divergent (very slow and
+very fast) samples. Furthermore, we increased the
+variance of the acceleration to incorporate more
+erratic and aggressive movement profiles.
+PointGoal navigation performance is quantified using stan-
+dard metrics: Success Rate (SR), Success weighted by Path
+Length (SPL), and Success weighted by Completion Time
+(SCT). Safety is measured by the total number of environ-
+ment collisions (# EC) and collisions with humans (# HC).
+B. The impact of humans on baseline performance
+Table I evaluates the model from [13] augmented with human
+encoders only, but without explicit memory, trained </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE II
+IMPACT OF EXPLICIT MEMORY AND RETRIEVAL,IN-DISTRIBUTION
+(SAME CROWD BEHAVIOR IN TRAIN AND EVAL):AUGMENTED AGENT
+GAINS IN SUCCESS RATE WHILE KEEPING HUMAN COLLISIONS LOW.
+Backbone [13] w/ human encoders, trained w/ crowd
+No explicit memory Explicit memory
+baseline context=0 context=ˆ mt
+SR (%)↑ 76.16 79.60 81.28(+1.68)
+SPL (%)↑ 65.65 69.48 70.33(+0.85)
+SCT (%)↑ 28.50 29.56 30.45(+0.89)
+# HC↓ 2.67 3.12 3.33 (+0.21)
+# EC↓ 5.35 5.18 5.21 (+0.03)
+baseline PPO-GRU against our framework in two configura-
+tions: without the memory buffer (Ours w/ context=0), where
+the memory feature is set to zero, and with the full trained
+buffer (Ours w/ context= ˆmt). In particular, we compare
+againstOurs w/ context=0to verify that the performance
+gains do not simply emerge from the additional network
+capacity and fine-tuning.
+The results show that our framework outperforms the
+baseline even when </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LEVERAGING TEST TIME SAMPLES
+Backbone [13] w/ human encoders, trained w/ crowd
+No explicit memory Explicit memory
+baseline context=0 context=ˆ mt
+SR (%)↑ 54.00 56.40 60.00(+3.60)
+SPL (%)↑ 46.92 48.39 52.16(+3.77)
+SCT (%)↑ 20.41 20.72 23.12(+2.40)
+# HC↓ 3.32 3.64 -3.24(-0.40)
+# EC↓ 4.26 3.78 -3.84 (+0.06)</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ABLATIONSTUDY ONQUERYFEATURES ANDORTHOGONALLOSS FOR
+MEMORYRETRIEVAL
+Hid. State Hid. State All Obs Human
++Lorth feats
+SR (%)↑ 81.28 77.00 73.84 73.72
+SPL (%)↑ 70.33 66.49 64.68 64.30
+SCT (%)↑ 30.45 28.23 26.84 25.31
+# HC↓ 3.33 2.73 2.51 2.24
+# EC↓ 5.21 5.15 4.38 4.61</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ABLATIONSTUDY ONONLINEBUFFERVALUESCORINGSTRATEGIES
+Trained Online Buffer
+Buffer Ours Pred. value sgn(R)
+SR (%)↑ 56.40 60.00(+3.6) 59.60 (+3.2) 56.40 (+0.0)
+SPL (%)↑ 48.39 52.16(+3.8) 51.45 (+3.1) 49.12 (+0.7)
+SCT (%)↑ 20.72 23.12(+2.4) 22.42 (+1.7) 21.78 (+1.0)
+# HC↓ 3.64 3.24 (-0.40) 4.00 (+0.36) 3.23(-0.41)
+# EC↓ 3.78 3.84 (+0.06) 4.10 (+0.32) 3.70(-0.08)
+hidden state as the baseline context. The configuration aug-
+menting the hidden state with orthogonal loss achieves the
+highest navigation performance, yielding an SR of 81.28%.
+This confirms that the orthogonal loss effectively disentan-
+gles the metric space, preventing representation collapse and
+thereby increasing memory coverage. In contrast, querying
+with all concatenated raw observations (All Obs) minimizes
+total static collisions but significantly degrades the Success
+Rate to 73.84%, as the inclusion of excessive sensory </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it significantly improves sample efficiency by ac-
+celerating credit assignment. By explicitly storing the direct
+causal linkage between early contextual actions and their
+delayed consequences, our agent bypasses the long-horizon
+bottlenecks of backpropagation through time. Third, it in-
+herently mitigates the sim-to-real gap. While the classical
+agent&#x27;s policy is entirely frozen by sim-trained parameters,
+our non-parametric buffer can dynamically accumulate real-
+world interaction memories, which enables training-free, on-
+the-fly adaptation during physical deployment.
+Future work will explore scalable buffer management
+strategies for lifelong learning and investigate more robust
+online selection criteria. Furthermore, while accumulating
+real-world entries mitigates behavioral gaps, the latent query
+space itself (the sim-trained hidden state) may still expe-
+rience a sim-to-real gap. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Utilizing vision foundation mod-
+els to extract domain-agnostic retrieval queries presents a
+promising avenue to fully close this gap. Furthermore, we are
+currently working on testing this agent in real environments
+with humans detected by a state-of-the-art mesh recovery
+model [41]. More challengingly, the model could be fed
+not only the human positions and orientations but the full
+body pose described by theAnnymesh [41], as well as face
+features, which would require additional learning from real
+social data sequences.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

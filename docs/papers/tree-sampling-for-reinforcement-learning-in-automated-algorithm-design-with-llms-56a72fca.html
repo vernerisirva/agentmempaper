@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>Tree Sampling for Reinforcement Learning in Automated Algorithm Design with LLMs</h1>
           <p class="hero-copy">Rui Zhang, Ping Guo, Liyong Lin, Zhichao Lu, Qingfu Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,191 @@
             <p>Large Language Model-based Automated Algorithm Design (LLM-AAD) has shown promising results across diverse domains by coupling LLMs with iterative search. Recent efforts have begun to combine this paradigm with reinforcement learning (RL), using reward feedback from algorithm evaluators to update the LLM and better...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The paper presents a coherent, well-formulated methodological improvement to LLM algorithm synthesis, provides thorough empirical and ablation studies against relevant baselines with appropriate uncertainty bounds, and maintains scientific rigor regarding its scope and exceptions.</p>
+      <p>The manuscript explicitly discusses limitations including sensitivity to finite sampled implementations, delimiter/formatting parsing assumptions, lack of wall-clock/compute-cost parity comparisons, and scope of generalization restricted within single task domains.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:44:00.814099+00:00.</p>
+        <p>Coverage: 89784 of 89784 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large Language Model-based Automated Algorithm Design (LLM-AAD) has
+shown promising results across diverse domains by coupling LLMs with iterative
+search. Recent efforts have begun to combine this paradigm with reinforcement
+learning (RL), using reward feedback from algorithm evaluators to update the LLM
+and better guide subsequent algorithm generation. However, these methods still rely
+primarily on outcome-level supervision. As a result, intermediate ideas and plans re-
+ceive no direct credit, even though they guide the direction of algorithm design. We
+introduce Algorithm Tree Policy Optimization (ATPO), a reinforcement learning
+method that can be integrated into the algorithm-generation stage of existing LLM-
+based automated algorithm design methods. ATPO employs tree-based sampling
+to expand each idea into multiple executable code implementations, using their
+evaluation outcomes to </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tree-based rollout branches each prompt
+into multiple ideas and each idea into multiple code implementations, enabling idea-level potential
+estimation from multiple implementations and separate training signals for ideas and code.
+to update the policy and guide subsequent generations. However, these attempts supervise the
+generator only at theoutcome-level: the reward depends solely on the algorithm&#x27;s performance,
+while the intermediate reasoning traces, such as ideas and proposed solution plans, receive no direct
+credit. More critically, ideas and plans occupy a central role in algorithm design: they determine
+the conceptual direction of search and govern which regions of the solution space are explored [28].
+Consequently, the explicit rewarding of ideas and plans is crucial, but its reliable estimation demands
+a specialized rollout structure that existing methods do not support.
+As </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>independentlyacross code segmentsunder the same idea,
+rewarding implementations that effectively instantiate it. Empirically, integrating ATPO with three
+representative search frameworks can improve performance relative to their original counterparts,
+and the learned policy generalizes to unseen problem instances and alternative search methods. Our
+main contributions are summarized as follows:
+• We propose ATPO, a reinforcement learning method for automated algorithm design that performs
+two-level advantage estimation across ideas generated under the same prompt and across code
+implementations of the same idea. These two signals jointly guide policy optimization at the idea
+and code levels using feedback from code evaluation.
+• ATPO can be integrated into existing LLM-AAD search frameworks. In this work, we instantiate it
+with three representative methods: FunSearch [20], EoH [12], and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At training step t, the controller selects a batch of prompts {pi}Bi=1. Each prompt contains the task
+description, along with the search context inherited from the underlying search method, such as
+previously discovered programs and their metadata. As shown in Figure 2(b), each selected prompt is
+expanded into a two-level rollout tree rather than a single linear completion. Given a selected prompt
+pi, the policy samplesN I idea candidates,
+zideai,1 , . . . , zideai,NI ,
+where each idea is a natural-language plan for improving the target algorithm. Conditioned on the
+prompt and one sampled idea, the policy then samplesN C code candidates,
+zcodei,j,1 , . . . , zcodei,j,NC ,
+which instantiate ideajinto executable programs. Each leaf trajectory can therefore be written as
+τi,j,k =
 
-        <ul></ul>
+pi, zideai,j , zcodei,j,k  .
+Concretely, each leaf trajectory is associated with two grouping identifiers: a </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each leaf node (code node), we extract the program within it and submit it to the task evaluator to
+obtain its score. The raw scores i,j,k is assigned as
+si,j,k =
+
+
+
+−1parse failure (missing format markers or extraction error),
+−0.5runtime error or non-finite evaluator output,
+reval valid execution,
+where reval ∈[0,1] is the task evaluator&#x27;s output, normalized relative to a reference baseline and a
+performance bound. The task-specific normalization is described in Appendix C.4.
+As illustrated in Figure 2(c), after evaluating the code leaves, we aggregate their scores upward to
+the corresponding parent idea nodes, thereby constructing idea-level supervision from code-level
+outcomes. In algorithm design, an idea&#x27;s value lies in its achievable potential when instantiated by
+executable implementations, not in the average quality of its implementations. We therefore </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>weight
+higher-scoring child codes more heavily when forming the idea-level score, rather than averaging all
+siblings uniformly. We then aggregate code-level scores into an idea-level score. For idea node (i, j),
+let Vi,j be the set of valid child codes, and let TopK(Vi,j) denote the top-K scores in that set. The
+idea score is computed by a temperature-controlled softmax aggregation,
+qi,j =
+X
+k∈TopK(Vi,j )
+exp(si,j,k/τ)P
+k′∈TopK(Vi,j ) exp(si,j,k′/τ) si,j,k.
+This top-K aggregation reduces the influence of weak implementations while still preserving infor-
+mation from multiple strong descendants.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ATPO optimizes the policy at two levels: the idea-level objective encourages generating higher-
+scoring algorithmic ideas/plans, while the code-level objective encourages exploring higher-reward
+implementations for each given idea/plan. The two group-relative normalization groups below
+formalize this two-level credit assignment. This two-level grouping follows the prompt-level and
+idea-level organization shown in Figure 2(c).
+We therefore compute two separate group-relative advantages. Theidea advantagecompares dif-
+ferent ideas generated under the same prompt, while thecode advantagecompares different code
+implementations generated under the same idea. Let
+Gi ={τ i,j,k}j,k andH i,j ={τ i,j,k}k
+denote the prompt-level and idea-level groups, respectively. Let Rideai,j,k =q i,j and Rcodei,j,k =s i,j,k be
+the idea-level and code-level returns. We compute
+Aideai,j,k = Rideai,j,k −µ </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>where Ti,j,k is the total number of generated tokens in τi,j,k. The same weighted combination is
+applied to the returns. The actor is optimized with the standard PPO-style clipped objective
+LweightedATPO (θ) =E τi,j,k
+&quot;
+1
+Ti,j,k
+Ti,j,kX
+t=1
+min
+
+ri,j,k,t(θ) ˆAweightedi,j,k,t ,
+clip(ri,j,k,t(θ),1−ε,1 +ε) ˆAweightedi,j,k,t
+#
+.
+Segment-Differentiated Advantage.The second variant keeps the two signals separate and assigns
+them to different response segments, following the same segment-wise credit-allocation intuition as
+SPO. Let ei,j,k denote the boundary between the idea and code segments, i.e., the first code token
+position in the response. We define
+mideai,j,k,t =I[t &lt; ei,j,k], m codei,j,k,t =I[t≥e i,j,k],
+so that idea tokens and code tokens are activated by disjoint masks. The token-level training signal is
+then
+ˆAdiffi,j,k,t =m ideai,j,k,tAideai,j,k +m codei,j,k,tAcodei,j,k .
+Thus, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generated code. For ATPO, we set NI =N C = 4 for
+tree-structured rollout and K= 2 for idea scoring. The standard GRPO baseline uses a group size of
+16, matching the NI NC = 16 code candidates per prompt in ATPO. Both methods use the same total
+budget of 20,000 evaluated algorithms. This comparison aligns candidate counts and evaluator calls,
+rather than wall-clock time or total compute. Our ATPO-AAD training framework is implemented
+based on the verl library [24]. The experiments are executed on a GPU server equipped with eight
+NVIDIA H20 GPUs. Qwen2.5-1.5B is trained on a single GPU, while Qwen2.5-7B is trained on two
+GPUs for acceleration.
+Table 1: Performance comparison of the top-5 algorithms for ASP, OBP, and TSP. Results are reported
+as mean ± standard deviation of the average relative gap (%, lower is better) over three independent
+runs. The best mean result for each setting is </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>highlighted inbold.
+Method ASP OBP TSP
+Qwen2.5-1.5B Qwen2.5-7B Qwen2.5-1.5B Qwen2.5-7B Qwen2.5-7B
+FunSearch7.43 ±0.24 6.91±0.53 0.57±0.02 0.58±0.02 11.31±0.12
+FunSearch + GRPO7.59 ±0.34 6.37±0.19 0.75±0.03 0.51±0.02 13.41±0.15
+FunSearch + ATPO 6.17±0.96 6.21±0.28 0.62±0.02 0.51±0.02 7.90±0.12
+EoH6.33 ±0.40 6.75±0.27 0.91±0.05 0.84±0.13 12.93±0.19
+EoH + GRPO6.31 ±0.44 7.35±0.23 0.88±0.13 0.79±0.13 8.89±0.96
+EoH + ATPO 6.29±0.16 6.51±0.26 0.69±0.04 0.73±0.08 9.05±2.00
+OpenEvolve6.79 ±0.16 7.19±0.16 0.79±0.02 0.73±0.08 13.23±0.03
+OpenEvolve + GRPO7.25 ±0.21 6.39±0.35 0.56±0.02 0.59±0.02 14.52±0.03
+OpenEvolve + ATPO 6.27±0.45 5.97±0.58 0.54±0.02 0.55±0.02 8.35±0.14</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ideas within the current search context, which
+in turn guides the search toward more promising directions and helps discover better algorithms
+within the same evaluation budget.
+Table 2: Average relative gap of the top-5 algorithms on held-out TSP instances using Qwen2.5-7B
+(%, lower is better). Results are reported as mean±standard deviation over three independent runs.
+The best mean within each search method is inbold.
+Model FunSearch EoH OpenEvolve
+Base model10.21 ±0.79 15.20±0.18 14.84±0.06
+GRPO-trained model16.11 ±0.04 13.31±0.07 15.94±0.15
+ATPO-trained model 9.82±0.85 11.26±2.84 13.02±0.09</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comparing
+two tree size configurations (NI ×N C).
+are the Qwen2.5-7B models obtained in RQ1 under the FunSearch+GRPO and FunSearch+ATPO
+settings, respectively. We deploy these trained models directly on TSP without any further fine-tuning,
+using all three search methods. Each run uses an evaluation budget of 2,000. Table 2 reports the
+top-5 scores on held-out problem instances generated from a different random seed, covering all three
+search methods paired with the base model, the GRPO-trained model, and the ATPO-trained model.
+We find that the ATPO-trained model consistently outperforms both the base model and the GRPO-
+trained model on these held-out TSP problem instances across all three search methods. This suggests
+that ATPO improves the generalization of algorithmic reasoning by assigning more reliable credit to
+promising ideas, thereby reducing the tendency to over-credit </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Values are mean
+±standard deviation of the relative gap (%, lower is better). The best mean is inbold.
+Aggregation method Average relative gap (%)
+Mean6.74 ±0.21
+Top-K6.17 ±0.96
+Effect of Idea-Score Aggregation.Our default top- K scoring estimates an idea&#x27;s potential through
+a softmax-weighted aggregation of its top- K code scores. To assess the benefit of emphasizing
+stronger implementations, we consider mean aggregation as a natural alternative, assigning equal
+weight to all child-code scores and using their arithmetic mean as the idea score. We conduct this
+ablation using FunSearch + ATPO on ASP with Qwen2.5-1.5B. As shown in Table 3, top-K achieves
+a lower mean relative gap, suggesting that emphasizing stronger implementations helps estimate an
+idea&#x27;s achievable implementation potential.
+Due to space limitations, additional experiments and analysis are provided in Appendix B.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of
+sampled implementations. Although multiple implementations improve score stability, the estimate
+remains sensitive to implementation quality and sampling randomness. Marker-based parsing does
+not guarantee clean semantic separation, as models may place idea or implementation content in the
+wrong segment. Empirically, ATPO does not outperform the base search or GRPO in every setting.
+Our comparisons control the evaluator-call budget, but do not establish an advantage under equal
+wall-clock time, generated-token budgets, or GPU-hours. Finally, the transfer evidence is limited to
+held-out instances and alternative search frameworks within the same task.
+Future Work.We identify two main directions for future work. ❶ Adaptively allocate implemen-
+tation samples according to the uncertainty of idea-level estimates, balancing estimation reliability
+against evaluation cost. ❷ Better </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All three tasks share a common reward structure: the task evaluator executes the generated code
+and returns a normalized scalar score r∈[0,1] , which serves directly as the code-level reward in
+ATPO. The normalization anchors each score against a baseline heuristic (the bundled template)
+and a theoretical performance bound, ensuring that the reward is comparable across tasks and that
+improvements over the template are meaningfully distinguished.
+Admissible Set.The evaluator uses the generated priority function to greedily construct an
+admissible set A ⊆ {0,1,2}15 of weight-10 vectors, where any three vectors must be mutually
+distinguishable in at least one coordinate. The reward is the fraction of the known reference optimum
+achieved:
+r= |A|3003 ,(1)
+where 3003 is the size of the optimal admissible set for parameters (n=15, w=10). A score of 1.0
+indicates that the greedy construction </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +275,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

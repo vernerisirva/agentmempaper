@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>ERSkill: Evolving for Skill-Guided Adaptive Memory Retrieval</h1>
           <p class="hero-copy">Haolong Chen, Liang Zhang, Zhuo Li, Lei Xue, Guanrxu Zhu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,289 @@
             <p>While Large Language Model (LLM) agents increasingly rely on long-term memory for persistent interactions, the retrieval mechanisms governing this memory are rarely treated as evolvable components. This static approach limits performance on heterogeneous memory queries, which often demand diverse evidence constructi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The manuscript presents a scoped and well-executed contribution to agent long-term memory retrieval. Methodological mechanics, algorithm specifications, mathematical formulations, and experimental comparisons are rigorously reported with appropriate study controls and validation.</p>
+      <p>Limitations are transparently discussed, including the computational cost of rollout-based trace analysis during evolution, restriction to a fixed primitive library, and the scope being limited to question answering rather than broader agent environments.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-20T07:09:42+00:00.</p>
-
-        <ul><li>The contribution is stated explicitly.</li><li>The available text identifies data or a benchmark used by the work. — page 10</li><li>Quantitative evaluation signals were detected. — page 1</li><li>No suitable baseline comparison was detected in the available text.</li><li>Comparative claims were detected without a suitable baseline in the available text.</li></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:27:08.387498+00:00.</p>
+        <p>Coverage: 91447 of 91447 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While Large Language Model (LLM) agents increasingly rely on long-term mem-
+ory for persistent interactions, the retrieval mechanisms governing this memory
+are rarely treated as evolvable components. This static approach limits perfor-
+mance on heterogeneous memory queries, which often demand diverse evidence
+construction strategies. To address this, we introduceERSkill, a retrieval-centric
+framework for evolving, skill-guided memory access. ERSkill compiles interac-
+tion histories into a structured memory store and represents retrieval behaviors
+as executable skills composed of fundamental primitives. At inference time, a
+trained router dynamically matches each query to a suitable retrieval skill to con-
+struct tailored evidence for answer generation. ERSkill co-evolves the skill set
+and the router during training. It employs an experience trie to efficiently record
+explored retrieval </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>principle, but also whether its utility can be reliably
+activated by the router. To this end, we use a Pareto-style double-frontier mechanism: the capability
+frontier maintains a compact set of skills with the best retrieval capabilities, while the deploy frontier
+maintains a router-facing skill set validated under routed inference. This allows ERSkill to expand
+retrieval capability while gating router-facing updates according to routed validation performance.
+Our contributions are summarized as follows:
+• We introduce a retrieval-centric framework for agent memory, treating memory access as query-
+adaptive evidence construction rather than a fixed retrieval strategy.
+• We propose ERSkill, a skill-guided framework that co-evolves retrieval skills and the router using
+an experience trie and a double-frontier design.
+• Experiments on agent memory benchmarks show that ERSkill outperforms </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given interaction historyD, ERSkill constructs a structured memoryM(D) = (A,I,G), where
+Acontains atom-level records with text, metadata, and timestamps,Iprovides indexes for atom
+search, andGprovides graphs for atom expansion. Appendix A.1 gives the construction details.
+Retrieval primitive.ERSkill exposes the memoryM(D)through a primitive libraryP=
+{p1, . . . , pm}, where each primitive updates the evidence state asp: (q, s, M(D))7→s ′.Search
+primitivesincludeentity search,lexical search, anddense search, which access
+memory through entity, BM25, and embedding-based indexes, respectively.Expansion primi-
+tivesincludetemporal focus expand,similarity expand, andrelation expand,
+which expand evidence using temporal, similarity, and relation structure. We further include
+llm processfor query rewriting, evidence filtering, and other dynamic control. The primitive
+library is fixed during </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Retrieval skills.A retrieval skill is an executable primitive programκ= (c κ, ρκ), wherec κ
+contains its description and information preference, andρ κ = (p κ,1, . . . , pκ,Lκ )is its prim-
+3
+Preprint
+itive sequence. Given queryq, the skill sequentially updates the evidence state ass j =
+pκ,j(q, sj−1, M(D))and returnss Lκ as the evidence view. Figure 3 shows an example skill.
+Skill routing and answer generation.GivenqandK, ERSkill encodes the query and each
+skill with a shared encoder,h q = Enc(q)andh κ = Enc(κ), scores their compatibility with
+uθ(q, κ), and defines the routerRθ(κ|q,K) = exp(uθ(q,κ))P
+κ′ ∈K exp(uθ(q,κ′)). The frozen text encoder repre-
+sents each skill from its description, information preference, and program, allowing newly evolved
+skills to be scored without changing the router&#x27;s output space. At inference,ˆκ=π θ(q;K) =
+arg maxκ∈K Rθ(κ|q,K); ERSkill executesˆκand </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ERSkill maintains two Pareto-style frontiers. Thecapability frontierC t retains compact, non-
+redundant skills with oracle-side value, tracking the best attainable retrieval capability without
+routing errors. Thedeploy frontierB t is the router-facing skill set, whose updates are gated by
+routed validation performance. Together, they separate capability expansion from deployment. At
+evolution stept, ERSkill maintains an experience trieT t, frontiersC t andB t, and router parame-
+tersθ t. Both frontiers are initialized with three single-primitive skills based ondense search,
+entity search, andlexical search, soB 0 =C 0. Given a training batchQ t, each skill inC t
+is run on every query, with performance, execution traces, and skill overlaps recorded inTt to guide
+candidate generation, frontier updates, and router training. Appendix B.1 gives the full algorithm.
+Skill candidate </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generation.ERSkill generates candidates by editing primitive paths from the cur-
+rent capability frontier. To reuse search experience and avoid duplicate exploration, it maintains an
+experience trieTover primitive sequences, where shared prefixes are stored once and each explored
+path records its train/validation rollouts and frontier status. 1 The generator uses skill summaries,
+rollout statistics, success/failure patterns, and trie history to propose new paths while excluding
+those already explored. Thus, both accepted and rejected candidates inform later evolution. Ap-
+pendix B.2 details candidate generation, and Appendix F.1 shows an example trie.
+Capability frontier update.ERSkill retains skills with unique oracle-side value. For each query–
+skill pair, letr(q, κ)∈[0,1]denote its performance, instantiated as backbone-LLM judge accu-
+racy in our experiments. For a batchQ, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>defineUtil(κ;Q) = 1|Q| Pq∈Q r(q, κ)andg K(q) =
+maxκ∈K r(q, κ). The recomputation operatorΦ(K;Q)sorts skills by utility and prunes a skill only
+if its removal leavesg K(q)unchanged for every query, thereby preserving oracle performance while
+removing redundancy. Given candidatesU t, ERSkill first computes eCt+1 = Φ(C t ∪ Ut;Q t)and
+retainsV t =U t ∩ eCt+1. After evaluatingV t on validation data, it updatesC t+1 = Φ(Ct ∪ Vt;Q val).
+Router update.ERSkill trains the router from a windowW t of rollout instances
+(q,K q,{r(q, κ)}κ∈Kq ), whereK q is the skill set used for that rollout. For a mini-batchM ⊂ Wt,
+rollout scores define temperature-scaled soft targets, and the router is optimized by cross-entropy:
+˜p(κ|q,Kq) = exp(r(q, κ)/τ)P
+κ′∈Kq exp(r(q, κ′)/τ) ,L router =−
+X
+(q,Kq,·)∈M
+X
+κ∈Kq
+˜p(κ|q,Kq) logR θ(κ|q,K q).
+Deploy frontier update.When the capability frontier changes, ERSkill </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>considers newly re-
+tained candidatesH t =U t ∩ Ct+1 and formsB ′t = Φ(B t ∪ Ht;Q val). For any skill set
+K, define routed performance asRouted(K, θ;Q) = 1|Q| Pq∈Q r(q, πθ(q;K)). Let∆ route =
+Routed(B′t, θt+1;Q val)−Routed(B t, θt+1;Q val). ERSkill acceptsB ′t if∆ route ≥γ route, or if
+∆route ≥ −ξdrop and|B ′t| ≤ |Bt|; otherwise it retainsB t. The outcome is written to the experience
+trie, and the final deploy frontier is used for inference.
+Proposition 2.1(Oracle-coverage monotonicity of the two-frontier update).Denote the oracle
+coverage asOCov(K;Q) = 1|Q| Pq∈Q gK(q). For every evolution stept, ERSkill satisfies
+OCov(Ct+1;Q val)≥OCov(C t;Q val)andOCov(B t+1;Q val)≥OCov(B t;Q val).
+1We treatllm processas one primitive type despite prompt variations.
+4
+Preprint
+Table 1: Main comparison results. We report F1, BLEU-1 (B1), and LLM-as-a-Judge (L-J) scores
+as percentages; higher is </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>better.ERSkill achieves the best overall average under both LLM
+backbones, outperforming non-evolving, adaptive-retrieval, and evolving baselines. It also remains
+strongest on LongMemEval when directly transferred from LoCoMo without additional training. ∗
+denotes this transfer setting.
+Methods LoCoMo LongMemEval ∗ PerLTQA Average</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>F1 B1 L-J F1 B1 L-J F1 B1 L-J F1 B1 L-J
+Qwen3-Next-80B-A3B-Instruct
+Non-Evolving
+A-Mem 32.96 37.20 43.63 15.13 11.10 48.73 42.37 37.94 42.65 30.15 28.75 45.00
+MemoryOS 34.03 37.43 46.49 18.15 12.60 49.74 43.70 36.45 46.79 31.96 28.83 47.67
+LightMem 42.63 42.89 64.96 16.48 11.00 55.83 43.14 35.30 39.54 34.08 29.73 53.44
+Adaptive Retrieval
+Adaptive-RAG 22.72 22.88 31.21 37.37 41.91 49.74 42.44 41.51 49.48 34.18 35.43 43.48
+Evolving
+Dynamic Cheatsheet 34.96 33.22 56.05 33.59 34.13 51.26 35.50 40.88 45.96 34.68 36.08 51.09
+ReasoningBank 15.77 9.12 55.41 17.02 12.85 54.31 43.05 37.55 48.44 25.28 19.84 52.72
+GEPA 10.35 4.58 57.00 11.55 7.15 52.28 42.64 37.36 47.41 21.51 16.36 52.23
+MemSkill 43.25 44.01 60.19 11.35 6.93 49.74 40.97 32.93 34.78 31.86 27.96 48.24
+ERSkill 49.96 50.18 70.06 46.79 53.31 59.39 51.89 44.07 54.45 49.55 49.19 61.30
+GPT-5.4-nano
+Non-Evolving
+A-Mem 30.40 29.33 49.04 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rea-
+soningBank, and GEPA, &quot;Ours&quot; replaces the original RAG memory with the same multi-primitive
+substrate used by ERSkill while retaining each method&#x27;s original evolution procedure. We report
+the average L-J score across LoCoMo, LongMemEval, and PerLTQA;∆denotes the change from
+the original memory configuration. The shared substrate yields mixed effects across methods and
+backbones, whileERSkill remains substantially stronger, indicating that its gains cannot be
+attributed to the richer memory substrate alone. Detailed results are in Appendix E.1.
+Method Qwen3-Next-80B-A3B-Instruct GPT-5.4-nano
+Orig. Ours∆Orig. Ours∆
+Dynamic Cheatsheet 51.09 48.91 -2.18 51.14 53.32 +2.18
+ReasoningBank 52.72 48.08 -4.64 52.05 49.00 -3.05
+GEPA 52.23 53.20 +0.97 53.71 55.83 +2.12
+ERSkill 61.30 61.11
+Implementation details.We evaluate withQwen3-Next-80B-A3B-Instruct(Yang et al.,
+2025) </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>andGPT-5.4-nano(OpenAI, 2026), usingGPT-4o-minias the evaluation judge. We
+report F1, BLEU-1 (B1), and LLM-judge (L-J) scores (Appendix D.4.2). ERSkill uses train batch
+sizes of 20 and 40 for LoCoMo and PerLTQA, respectively, and is trained for one epoch. We instan-
+tiate the router encoderEnc(·)withQwen3-Embedding-0.6B(Zhang et al., 2025); projected
+query and skill embeddings are concatenated and scored by a two-layer MLP. For dense retrieval,
+all methods use Contriever (Izacard et al., 2021). See Appendix D for details.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>F1 B1 L-J F1 B1 L-J
+Qwen
+Full 49.96 50.18 70.06 51.89 44.07 54.45
+w/o Skill Evolution 46.52 47.75 63.38 49.14 41.52 50.10
+w/ Random Skill Mutation 42.67 43.32 58.60 47.00 40.09 51.13
+w/o Router 43.46 44.17 58.28 48.50 40.45 49.27
+w/o Double Frontier 44.95 44.81 60.51 49.69 43.38 52.58
+w/o Experience Trie 47.74 48.56 67.20 51.46 43.16 53.20
+GPT
+Full 38.68 33.46 72.93 45.35 38.40 54.04
+w/o Skill Evolution 34.01 30.69 61.78 43.21 36.78 50.31
+w/ Random Skill Mutation 33.47 29.75 62.42 42.53 36.37 50.72
+w/o Router 32.42 28.76 60.19 41.88 34.06 48.86
+w/o Double Frontier 35.25 31.17 64.97 44.63 37.80 52.38
+w/o Experience Trie 36.35 32.31 67.51 44.87 38.61 53.83
+construction and inference costs, while its evolution cost remains competitive. Overall, ERSkill
+exhibits a favorable LLM-token/quality trade-off.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preprint
+Table 5: Retrieval-level evidence analysis on Lo-
+CoMo with GPT-5.4-nano. &quot;w/o Skill Evolution&quot; re-
+tains the three initial skills and trains the same router
+with a fixed skill set.Evidence Hit Rate,Overall Evi-
+dence Recall, andFull Evidence Recall Ratemeasure
+whether at least one, the aggregate fraction, and all
+gold evidence items are retrieved, respectively. ER-
+Skill&#x27;s skill evolution improves both evidence cov-
+erage and answer quality. All scores and rates are
+percentages.
+Metric w/o Skill Evolution Full
+Evidence Hit Rate 66.9980.13
+Overall Evidence Recall 57.2070.58
+Full Evidence Recall Rate 50.6462.18
+F1 34.0138.68
+B1 30.6933.46
+L-J 61.7872.93
+Table 6: Comparison between ERSkill&#x27;s
+trace-grounded evolution and Random Skill
+Mutation on LoCoMo with Qwen3-Next-
+80B-A3B-Instruct, using the same primitive
+library and number of evolution batches.
+Pass rates denote the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Router and skill behavior.Table 7 shows that query-adaptive routing outperforms all fixed single-
+skill policies, with selections distributed across multiple skills. This suggests that ERSkill learns a
+compact set of complementary retrieval behaviors and routes queries according to their differing
+information demands.
+Evolution behavior.Figure 5 shows a representative LoCoMo run with GPT-5.4-nano.
+Capability- and deploy-frontier oracle accuracy increases steadily, while routed accuracy may tem-
+porarily decrease after frontier updates and recover as the router adapts. Frontier sizes remain con-
+trolled by retaining skills with non-redundant oracle value and pruning alternatives.
+Evaluator robustness.We re-evaluate the LoCoMo outputs with two independent LLM judges
+and human annotations. Table 8 shows high agreement with GPT-4o-mini, with Cohen&#x27;sκabove
+88%, indicating that the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comparisons
+show high agreement, withκ &gt;88, supporting therobustness of our
+reported semantic-correctness results to evaluator choice.
+Evaluator Comparison Agreement Cohen&#x27;sκ
+GPT-4o-mini vs. DeepSeek-V4-Flash 95.54 88.70
+GPT-4o-mini vs. Gemini-3.5-Flash-Lite 95.54 88.79
+GPT-4o-mini vs. Human 98.00 94.93
+10 20 30 40
+Train batch size
+0.300
+0.325
+0.350
+0.375
+0.400
+0.425
+0.450
+0.475F1
+F1
+L-J
+0.55
+0.60
+0.65
+0.70
+0.75
+0.80
+L-J
+Figure 6: Hyperparameter
+study on train batch size
+(LoCoMo, GPT-5.4-nano).
+Stability across repeated runs.Across five independent runs on both LLM backbones and all
+three benchmarks, ERSkill shows low run-to-run variation, with all coefficients of variation below
+6.4%. See Appendix E.4 for details.</blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To prevent information leakage across data splits, we construct the train, validation, and test sets at
+the underlying conversation/sample level rather than at the individual QA-example level. Specifi-
+cally, all QA examples associated with the same conversation or sample ID are assigned to the same
+split, ensuring that no underlying interaction history is shared across training, validation, and test
+sets.
+22
+Preprint
+LoCoMo (Maharana et al., 2024)LoCoMo contains multi-session conversational histories with
+four question types: multi-hop, temporal, open-domain, and single-hop questions. Following prior
+work (Fang et al., 2025; Kang et al., 2025), we exclude adversarial questions. Our splits contain 233
+training examples, 152 for validation, and 314 for testing.
+LongMemEval (Wu et al., 2024)LongMemEval is a benchmark for evaluating long-term interac-
+tive memory in chat assistants. Each </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM usage and decoding.We usegpt-4o-minias the LLM-as-a-Judge evaluator for the
+reported L-J metric. During skill evolution, rollout scoring, trace analysis, skill design, and program
+generation are instead performed with the corresponding backbone LLM, i.e., Qwen3-Next-80B-
+A3B-Instruct or GPT-5.4-nano. At each evolution step, we generate at most three candidate skill
+programs for LoCoMo and LongMemEval, and one for PerLTQA.
+Router optimization.We train the router with Adam using a learning rate of1×10 −3 and a
+mini-batch size of 16. After each evolution step, the router is optimized for at most 100 epochs,
+with early stopping based on the training loss using a patience of 10 epochs. The supervision for
+each query is constructed as a soft target over the rollout scores of all available skills, using a
+temperature ofτ= 0.2. To emphasize recently collected evolution experience while </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM-based correctness
+judgments despite differences in wording or temporal specificity.
+Query Prediction Gold Answer Human GPT-4o-mini
+Which major holiday season
+coincides with Evan&#x27;s wed-
+ding?
+Christmas season (around late
+December 2023)
+Christmas 1 1
+When did Evan have his sud-
+den heart-palpitation incident
+that really shocked him?
+Last week before 6 June 2023,
+likely late May to early June
+2023
+First week of
+June 2023
+1 1
+Table 12: Stability of ERSkill over five independent runs across two LLM backbones and three
+benchmarks. Mean and standard deviation (Std.) are reported on the percentage scale, with Std.
+measured in percentage points; CV denotes the coefficient of variation.
+Backbone Statistic LoCoMo LongMemEval PerLTQA</blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>F1 B1 L-J F1 B1 L-J F1 B1 L-J
+Qwen
+Mean 49.17 49.62 68.60 46.43 55.13 56.44 50.63 42.61 53.49
+Std. 1.12 1.23 1.32 2.53 2.70 3.24 1.21 1.07 1.34
+CV (%) 2.28 2.48 1.93 5.46 4.90 5.74 2.38 2.50 2.51
+GPT
+Mean 38.20 33.69 70.38 38.36 40.32 54.72 45.80 38.84 53.25
+Std. 1.36 1.82 1.98 2.45 1.91 2.62 0.43 0.42 1.20
+CV (%) 3.56 5.39 2.81 6.38 4.74 4.80 0.94 1.07 2.25
+and from 52.72 to 48.08 for ReasoningBank, while GEPA improves from 52.23 to 53.20. A similar
+mixed pattern appears with GPT-5.4-nano: Dynamic Cheatsheet and GEPA improve to 53.32 and
+55.83 average L-J, respectively, whereas ReasoningBank decreases to 49.00.
+Across these controlled variants, ERSkill remains substantially stronger, reaching average L-J scores
+of 61.30 and 61.11 with the two backbones. These results show that exposing a richer set of retrieval
+primitives does not by itself guarantee better memory use. The </blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>G LIMITATIONS ANDFUTUREWORK
+While ERSkill provides a retrieval-centric approach to adaptive agent memory, several directions
+remain for further development. First, the current evolution procedure relies on rollout-based eval-
+uation and LLM-as-a-Judge supervision during training, introducing additional training-time cost.
+More efficient evaluators and selective rollout strategies could further improve the efficiency of
+retrieval-skill evolution. Second, ERSkill adopts a fixed primitive library to provide a stable and
+reusable search space for skill evolution. While this design facilitates experience accumulation and
+controlled skill composition, extending the framework with verified primitive discovery could en-
+able a broader range of retrieval behaviors. Finally, our experiments focus on long-term memory
+question answering. Extending adaptive retrieval skills to broader agent </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

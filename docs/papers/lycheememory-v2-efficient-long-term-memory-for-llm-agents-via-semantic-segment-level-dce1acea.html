@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>LycheeMemory V2: Efficient Long-Term Memory for LLM Agents via Semantic Segment-Level Consolidation</h1>
           <p class="hero-copy">Dongfang Li, Zixuan Liu, Junmai Wang, Jiahe Huang, Fuhao Li, Bonian Jia, Baotian Hu, Min Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,269 @@
             <p>Long-horizon LLM agents must preserve information from past interactions to support future tasks. Existing memory systems typically rely on eager consolidation, invoking LLMs after each interaction to extract, summarize, or update memories. This design makes memory construction increasingly costly as conversations g...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The paper makes an adequately scoped, methodologically sound, and rigorously evaluated contribution to long-term agent memory efficiency. Empirical claims are substantiated through head-to-head baseline comparisons and component ablations.</p>
+      <p>The authors explicitly acknowledge limitations, including underperformance relative to specialized user-profile modules (e.g., MemoryOS) on preference-heavy queries, lack of wall-clock latency/storage growth metrics, and reliance on proprietary API models.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-21T07:10:43+00:00.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:28:42.568933+00:00.</p>
+        <p>Coverage: 92198 of 92198 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-horizon LLM agents must preserve information from past interactions to
+support future tasks. Existing memory systems typically rely on eager consol-
+idation, invoking LLMs after each interaction to extract, summarize, or update
+memories. This design makes memory construction increasingly costly as conversa-
+tions grow. Coarse summarization can reduce construction cost but risks discarding
+fine-grained contextual evidence, whereas larger retrieval contexts or multi-hop
+LLM reasoning shift the overhead to query time. We present LYCHEEMEMORYV2,
+an efficient long-term memory framework that replaces turn-level consolidation
+with semantic segment-level consolidation. Instead of consolidating every inter-
+action, LYCHEEMEMORYbatches multiple exchanges into segments and encodes
+each finalized segment into context-independent typed memory records. Segment-
+level batching lowers LLM encoding </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frequency, while semantic boundary detection
+helps preserve coherent event-level and temporal evidence compared with fixed-
+window batching. The resulting records are organized with lightweight structured
+indexes for query-planned evidence retrieval. Experiments using GPT-4.1-Mini
+show that LYCHEEMEMORYachieves state-of-the-art performance, reaching 89.22%
+on LoCoMo and 92.20% on LongMemEval-S. Compared with A-Mem, it reduces
+construction tokens by 86.0% on LoCoMo and 75.9% on LongMemEval-S without
+increasing query-time token usage. More broadly, our results suggest that the
+accuracy–cost trade-off of long-term agent memory depends not only on what
+information is retained, but also on the granularity at which it is </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recall (Li et al., 2026c) by expanding
+top-𝑘 retrieval or using LLM-driven multi-hop search (Li et al., 2026d; Chen et al., 2026a; Li et al.,
+2026a) introduces additional query-time overhead. Thus, the key challenge is not merely how to
+store more history, but how to preserve sufficient evidence at the right granularity while keeping
+both construction and retrieval costs under control.
+Motivated by these limitations, we propose LYCHEEMEMORYV2, a cost-efficient long-term memory
+framework for LLM agents (Figure 2). Instead of consolidating every turn, LYCHEEMEMORY
+batches multiple exchanges and invokes the LLM once for each finalized segment, thereby reducing
+construction frequency. Within this segment-level batching scheme, semantic surprise and cohesion
+signals determine where segments end, helping preserve coherent event boundaries rather than
+relying on mechanical fixed windows. Each </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>segment is then encoded into context-independent typed
+memory records that contain natural-language statements, memory types, entities, topics, temporal
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cost, achieving over 20-point accuracy gains over
+A-Mem (Xu et al., 2025) with up to 7.2 × fewer construction tokens. These improvements are
+obtained with lower query-time token usage than A-Mem, with particularly large gains on multi-
+hop, temporal-reasoning, preference-tracking, and multi-session questions.
+Our contributions are threefold:
+• We identify memory-construction granularity as an important efficiency lever for long-term
+agent memory: batching multiple exchanges reduces write-side LLM calls, while semantic
+boundaries preserve coherent evidence relative to fixed windows.
+• We introduce LYCHEEMEMORY, a semantic segment-level memory construction frame-
+work that encodes each finalized segment into typed, self-contained records. Bounded
+cross-segment context maintains entity and reference continuity despite less frequent con-
+solidation.
+• We demonstrate a stronger accuracy–cost </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We formulate long-term agent memory as an online construction and retrieval problem. Given a
+multi-session conversation streamC={𝑥 1,... ,𝑥𝑇}, where each exchange𝑥𝑡 contains a user message
+and the corresponding assistant response, the system incrementally builds a memory storeM and
+later retrieves evidence for a query𝑞. The objective is to maximize answer accuracy while controlling
+both construction cost, measured by total LLM tokens used during memory building, and query
+cost, measured by LLM tokens consumed per question.
+LYCHEEMEMORYreplaces turn-level consolidation with semantic segment-level consolidation.
+Instead of invoking an LLM after every exchange, it buffers multiple exchanges and performs one
+encoding pass per finalized segment. This segment-level batching reduces construction frequency. A
+semantic boundary detector separately determines which exchanges belong to each </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>segment so that
+the batching policy follows conversational structure rather than fixed windows. Each segment is
+converted into typed, context-independent memory records, enriched with entities, topics, temporal
+scopes, and provenance links. The records are stored in an append-only evidence store with semantic
+retrieval and structured indexes for entity, topic, temporal, event-frame, and entity-topic access. At
+query time, a planner decomposes the question into typed recall routes, and deterministic retrieval
+modules collect, fuse, and select evidence from the indexed memory store.
+Figure 3 illustrates the construction and retrieval phases. Sections 3.2–3.4 detail memory construction,
+and Section 3.5 describes retrieval. Algorithms 1 and 2 summarize the two procedures.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval, the query planner converts the current query and recent context into
+route-specific evidence needs. Direct-record, structured-node, temporal, and raw-turn recall collect
+candidates, which are fused into a compact evidence context for answer generation.
+The final boundary score combines semantic surprise, cohesion drop, token pressure, and turn-count
+pressure:
+𝑝𝑡 =𝜎
 
-        <ul><li>The contribution is stated explicitly. — page 1</li><li>A baseline or comparison system is described. — page 1</li><li>Quantitative evaluation signals were detected. — page 1</li><li>Limitations or threats to validity are acknowledged. — page 4</li></ul>
+𝑏+𝑤 𝑠𝜙(𝑠𝑡)+𝑤 𝑐𝑑𝑡+𝑤𝑙𝐿𝑡+𝑤𝑛𝑁𝑡
+, (4)
+where 𝜙(·) applies local normalization to semantic surprise, 𝐿𝑡 is the normalized token-length
+pressure, and 𝑁𝑡 is the normalized turn-count pressure. A segment is finalized when 𝑝𝑡 exceeds
+a fixed threshold 𝛿 or a hard token or exchange-count cap is reached; otherwise, 𝑥𝑡 is appended
+to the active segment. This design keeps the boundary decision fully embedding-based, so mid-
+segment exchanges are buffered without LLM inference. The reduction in encoding calls comes
+from </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>R𝑘 and an updated
+disambiguation state𝑑 𝑘:
+(R𝑘,𝑑 𝑘)=Encode(𝑆 𝑘,𝜌 𝑘). (5)
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and reference relations that may be needed
+by later segments. The reference context for the next segment is constructed as
+𝜌𝑘+1 =
+
+𝑑𝑘; Recent(R𝑘−𝑚:𝑘)
+
+, (7)
+where Recent(·) selects a bounded set of recent record summaries from the same session. This
+context is truncated to a fixed budget, which prevents the prompt size from growing with the
+full conversation history. The result is a sequence of records that are locally self-contained while
+remaining consistent across segments.
+
+The third component organizes encoded records so that retrieval can satisfy both semantic and
+structured constraints. Flat vector search is effective for approximate semantic matching, but
+long-term memory questions often require explicit access by entity, topic, time, event context, or
+combinations of these fields. LYCHEEMEMORYtherefore builds structured evidence indexes directly
+from the metadata already </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>produced by the segment encoder, without additional LLM calls.
+For each record 𝑟𝑖, the organizer inserts the record into a vector store and updates a structured
+store. The vector store embeds text𝑖 for direct semantic retrieval. The structured store maintains five
+classes of evidence nodes:
+• entity nodes, one for each entity inE 𝑖;
+• topic nodes, one for each topic tag inK 𝑖;
+• entity-topic nodes, one for each co-occurring pair(𝑒,𝑘)∈E 𝑖×K𝑖;
+• temporal nodes, keyed by day-level or month-level temporal scopes inT 𝑖;
+• event-frame nodes, each grouping the records produced from the same finalized semantic
+segment while retaining the source session and turn range as provenance.
+Each evidence node stores a searchable text representation, an optional embedding, and pointers to
+linked memory records.
+The structured store retains textually distinct statements as separate records. Direct record </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a query𝑞and recent dialogue context𝐻 𝑞, the planner outputs a structured plan
+Π(𝑞,𝐻 𝑞)= 𝑦,{𝑅 1,...,𝑅 𝑚}, (8)
+where 𝑦 is the question type and each route 𝑅𝑗 =(𝑔 𝑗,𝑄𝑗,𝐶𝑗,𝑇𝑗) contains a route goal, one or more
+search queries, structured constraints, and optional temporal constraints. The question type selects
+retrieval parameters such as channel weights, per-channel candidate limits, and expansion depth.
+Each route executes four recall channels in parallel. Direct record recall searches the record vector
+store using route-specific search queries. Evidence-node recall searches entity, topic, entity-topic,
+and event-frame nodes, then expands matched nodes to their linked records. Temporal recall applies
+exact date or range constraints over temporal nodes. Raw-turn recall searches verbatim dialogue
+embeddings to recover evidence that may not have been consolidated into typed records. </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each
+candidate receives channel-specific scores and retains its provenance.
+Candidates from all routes are merged with reciprocal-rank fusion:
+RRF(𝑑)=
+𝑚∑︁
+𝑗=1
+1
+𝜅+rank 𝑗(𝑑) , (9)
+where rank𝑗(𝑑) is the rank of candidate𝑑 under route𝑅𝑗 and𝜅 is a smoothing constant. Candidates
+are optionally reranked by a lightweight cross-encoder within each route before route-level lists
+are fused. The fused candidates are then passed through diversity-aware selection so that evidence
+from different routes is preserved. The selected records and raw-turn snippets are serialized with
+their memory types, temporal scopes, and provenance metadata to form the final context for answer
+generation. When retrieved evidence conflicts, the answer model is instructed to prefer the most
+recent supported information.
+After evidence selection, the answer model generates the final response. Query-time token cost
+includes </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Implementation.We evaluate LYCHEEMEMORYusing GPT-4.1-Mini and GPT-4o-Mini as
+backbones. Each backbone is used throughout the pipeline for memory encoding, query plan-
+ning, and final answer generation, with temperature set to 0. Embeddings are computed with
+text-embedding-3-small, and retrieval-side reranking uses bge-reranker-v2-m3. Additional
+implementation and prompt details are provided in Appendices B and E.
+Answer and judge protocol.Within each backbone setting, all methods use the same benchmark
+split and judge protocol. For LYCHEEMEMORY, the selected backbone is also used for memory
+encoding and query planning. Outputs in both settings are evaluated by GPT-4o-Mini using
+benchmark-specific judge prompts. On LoCoMo, the judge receives the question, gold answer, and
+generated answer and accepts semantically equivalent phrasings; category accuracy is computed
+within each retained </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>question type, and overall accuracy over all 1,540 retained questions. On
+LongMemEval-S, we use the official task-specific yes/no judge with a 10-token output cap. Pref-
+erence questions use rubric-style desired responses. For knowledge-update questions, the judge
+accepts the updated answer even if previous information is also mentioned; for temporal-reasoning
+questions, it applies the official duration tolerance. Judge calls are excluded from all token counts.
+Metrics.We report overall accuracy and fine-grained category accuracy following each bench-
+mark&#x27;s official categorization. Overall accuracy is a micro-average over the valid evaluation set:
+1,540 retained questions for LoCoMo and 500 questions for LongMemEval-S, with no additional
+filtering.
+Token accounting.For the efficiency analysis, we use GPT-4.1-Mini and count construction and
+query tokens as the sum of generative LLM </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>input and output tokens. For every method, construction
+tokens cover all generative memory-building calls, whereas query tokens cover final answer genera-
+tion and any method-specific query-time generative operations. For LYCHEEMEMORY, construction
+tokens comprise the segment-encoding prompt, finalized segment text, reference/disambigua-
+tion context, memory-record output, and disambiguation-state output; query tokens comprise the
+query-planner and final answer-generation input/output, including serialized evidence and recent
+dialogue context. Embedding computation, deterministic indexing, retrieval and filtering, reciprocal-
+rank fusion, non-generative reranking, diversity-aware selection, and judge calls are excluded; final
+answer generation is excluded from construction but included in query cost. Construction cost is
+averaged per conversation or conversation-question instance, query </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1:Main results on LoCoMo with GPT-4.1-Mini and GPT-4o-Mini. Accuracy (%) is reported
+for the official question types and the overall score; higher is better. Best results for each model are
+bold, and LYCHEEMEMORYresults are shown in blue.
+Backbone Method Single Hop Multi Hop Temporal Open Domain Overall
+GPT-4.1-Mini
+Full Context 90.84 82.62 79.13 57.29 84.80
+Naive RAG 61.24 58.87 33.96 50.00 54.42
+MemOS 85.37 79.43 75.08 64.58 80.84
+MemU 74.91 72.34 43.61 54.17 66.62
+MemoryOS 77.05 66.31 47.66 55.21 67.60
+Mem0 66.23 58.16 63.86 44.79 62.92
+A-Mem 73.25 59.93 72.90 42.71 68.83
+Nemori 84.90 75.10 77.60 51.00 79.40
+LightMem 81.57 62.77 64.17 54.17 72.79
+TiMem 87.99 78.37 84.74 59.38 83.77
+LYCHEEMEMORY 93.34 87.23 86.60 67.71 89.22
+GPT-4o-Mini
+Full Context 90.01 69.8652.96 55.21 76.43
+Naive RAG 57.55 54.61 24.30 51.04 49.68
+MemOS 81.45 69.15 72.2760.4275.97
+MemU 72.77 62.41 33.96 46.88 </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TiMem&#x27;s 620.9K. Construction savings come from segment-level
+batching: it reduces LLM encoding calls from𝑇 (one per turn) to|S| (one per segment, averaging
+5.8 turns per segment on LoCoMo), while each call processes multiple exchanges rather than an
+individual turn. Semantic boundary detection determines which exchanges are batched together; its
+contribution relative to fixed-window batching is evaluated separately in Section 4.4.
+Query cost.LYCHEEMEMORYuses fewer query tokens than A-Mem and TiMem on both bench-
+marks. On LoCoMo, LYCHEEMEMORYuses 4.01K query tokens, lower than A-Mem&#x27;s 5.56K (-27.9%)
+14
+Table 2:Main results on LongMemEval-S with GPT-4.1-Mini and GPT-4o-Mini. Accuracy (%) is
+reported for each official question category and the overall score; higher is better. Best results for
+each model are bold, and LYCHEEMEMORYresults are shown in blue.
+Backbone Method SSU SSA SSP MS KU </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TR Overall
+GPT-4.1-Mini
+Full Context 91.43100.0056.67 53.38 75.64 48.12 66.20
+Naive RAG 85.71 82.36 83.33 63.91 75.64 45.86 67.20
+MemOS 90.00 64.29 50.00 54.14 70.51 63.91 65.20
+MemoryOS 94.29 89.29100.0067.67 80.77 54.89 74.40
+Mem0 95.71 50.00 90.00 69.92 74.36 62.41 71.20
+A-Mem 95.71100.0063.33 61.65 82.05 52.63 71.60
+Nemori 90.00 92.90 86.70 55.60 79.50 72.20 74.60
+LightMem 90.00 23.21 76.67 51.13 88.46 84.21 69.60
+TiMem 92.86 78.57 73.33 66.92 79.49 72.93 75.80
+LYCHEEMEMORY 100.0098.21 90.0087.97 97.44 87.22 92.20
+GPT-4o-Mini
+Full Context 44.29 80.36 53.33 35.34 55.13 34.59 45.60
+Naive RAG 85.71 83.93 46.67 52.63 65.38 41.35 59.40
+MemOS 95.71 67.8696.6770.67 74.2677.4477.80
+MemoryOS 97.1489.29 70.00 58.65 73.08 48.87 67.80
+Mem0 95.71 55.36 70.00 57.89 69.23 54.14 64.40
+A-Mem 92.5498.2136.67 53.38 70.51 44.36 63.20
+Nemori 88.60 83.90 46.70 51.10 61.50 61.70 64.20
+LightMem 87.14 32.14 </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3:Construction-side ablation on LoCoMo withGPT-4.1-Mini. Eager construction removes
+segment-level batching, whereas fixed-window construction preserves batching but replaces seman-
+tic boundary detection with mechanical windows; higher accuracy and lower construction tokens
+are better.
+Variant Overall Single Multi Temp. Open Const.↓
+Full LYCHEEMEMORY89.22 93.34 87.23 86.60 67.71204.1
+eager cons. 81.88 87.16 74.47 81.31 59.38 849.9
+fixed-window cons. 82.40 90.49 74.82 75.70 56.25174.7
+Table 4:Representation-side ablation on LoCoMo with GPT-4.1-Mini. Summary-level records
+replace typed records, and the context variant removes cross-segment reference feedback; higher
+accuracy and lower construction tokens are better.
+Variant Overall Single Multi Temp. Open Const.↓
+Full LYCHEEMEMORY89.22 93.34 87.23 86.60 67.71204.1
+summary records 80.78 88.35 74.47 73.83 56.2599.7
+w/o cross-seg. </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(174.7K vs. 204.1K), but its accuracy drops to 82.40% (-6.8 pp), with
+the largest losses on multi-hop (87.23%→ 74.82%) and open-domain questions (67.71%→ 56.25%).
+Together, these comparisons show that batching reduces construction cost, while semantic boundary
+detection improves accuracy relative to mechanical windows.
+Table 5:Retrieval-side ablation on LoCoMo with GPT-4.1-Mini. Record-vector only jointly re-
+moves structured and raw-turn recall, while w/o fusion/rerank/div jointly removes the selection
+modules. Higher accuracy and lower query tokens are better.
+Variant Overall Single Multi Temp. Open Query↓
+Full LYCHEEMEMORY89.22 93.34 87.23 86.60 67.714.01
+record-vector only 81.75 88.23 76.60 78.19 52.08 4.09
+w/o query planner 83.38 90.01 79.08 78.50 54.172.26
+w/o fusion/rerank/div 66.62 71.34 60.64 66.04 44.79 3.35
+Memory representation.Replacing typed, self-contained records with </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>summary-level records
+reduces construction tokens to 99.7K, while accuracy drops to 80.78% (-8.4 pp) and temporal
+reasoning falls from 86.60% to 73.83% (-12.8 pp). Removing cross-segment reference context leaves
+construction tokens nearly unchanged (189.6K vs. 204.1K) but reduces accuracy to 81.56% (-7.7 pp).
+Retrieval pipeline.Using record-vector retrieval only, query tokens remain comparable to the
+full system (4.09K vs. 4.01K) but accuracy drops to 81.75% (-7.5 pp). Removing the query planner
+16</blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluation covers text-only long-term conversational memory and measures construction and
+query costs in generative LLM tokens. End-to-end latency, storage growth, and performance during
+continuous deployment remain to be evaluated.
+The main results show a remaining weakness on preference-intensive questions. On LongMemEval-
+S, LYCHEEMEMORYreaches 90.00% with GPT-4.1-Mini, below MemoryOS at 100.00%, and 70.00%
+with GPT-4o-Mini, below MemOS at 96.67%. This suggests that dedicated persona or user-profile
+modeling may provide advantages for preference-heavy queries. A future system could combine
+segment-level evidence construction with stronger profile modeling.
+The reported results use hosted LLM and embedding APIs and the bge-reranker-v2-m3 reranker
+specified in Appendix A.2. Accuracy and token consumption depend on these model choices.
+The LoCoMo copy used in our experiments is licensed </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

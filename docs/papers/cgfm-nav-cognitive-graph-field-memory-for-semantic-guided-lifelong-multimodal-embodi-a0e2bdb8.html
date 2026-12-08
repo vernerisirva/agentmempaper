@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>CGFM-Nav: Cognitive Graph-Field Memory for Semantic-Guided Lifelong Multimodal Embodied Navigation</h1>
           <p class="hero-copy">Yuxiang Xiao, Xibei Chen, Xin Zhou, Jie Chen, Yifeng Zhang, Guillaume Sartoretti</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,241 @@
             <p>Vision-and-Language Navigation (VLN) requires agents to reason over accumulated observations while continuously exploring unseen regions. However, existing environment representations often struggle to jointly support explicit semantic memory and continuous exploration guidance. To address this challenge, we propose...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript introduces an interesting concept coupling scene graphs and semantic potential fields for training-free embodied navigation. However, the evaluation is explicitly preliminary and restricted to a small fraction of the GOAT-Bench benchmark without ablations or uncertainty metrics, leaving scientific certainty about the isolated contributions incomplete.</p>
+      <p>The authors acknowledge weaker performance on image-goal tasks compared to GPT-4o baselines and note the need for future evaluation on broader benchmarks and physical robotic platforms under sensor noise.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-09-05T10:40:43+00:00.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:42:08.330084+00:00.</p>
+        <p>Coverage: 26168 of 26168 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cognition.
+Building upon CGFM, we further introduce CGFM-Nav, a
+foundation-model-based framework for lifelong multimodal
+navigation. It incrementally collects RGB-D observations
+into the CGFM, extracts a compact task-relevant subgraph
+and combines it with decision history for VLM reasoning,
+and executes goal navigation or frontier/semantic exploration
+guided by CGFM, with verification feedback closing the loop
+for continual memory update. Preliminary experiments on
+GOAT-Bench [21] show that, using the same Qwen3-VL-
+8B backbone, CGFM-Nav improves the overall success rate
+from 53.2% to 63.0% and SPL from 30.0% to 39.6%, while
+achieving consistent gains in multimodal navigation. More-
+over, CGFM-Nav with Qwen3-VL-8B outperforms MSG-
+Nav [19] with GPT-4o overall and on both category and lan-
+guage goals. These results suggest that coupling a persistent
+multimodal scene graph with a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exhausted.
+During each navigation subtaskk, the agent maintains
+M(k)t = Gt,F (k)t ,D (k)t  ,whereG t is the persistent mul-
+timodal scene graph,F (k)t is the goal-conditioned semantic-
+frontier field, andD (k)t is the short-term decision memory.
+Rejected candidates are not tracked separately: their verifi-
+cation outcomes are stored in the corresponding graph nodes
+and reflected in the field by suppressing their contribution.
+At the start of a new subtask, the graph and its verification
+history are retained, the field is reconstructed for the new
+goal, and the decision memory is reset.
+The overall architecture and closed-loop navigation pro-
+cess of CGFM-Nav are illustrated in Fig. 2.
+B. Cognitive Graph-Field Memory
+1) Perception and Multimodal Scene Graph Construc-
+tion:Following MSGNav [19], at each high-level cycle we
+process newly collected RGB-D frames using YOLOv8-
+World [22] </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and SAM [23] for open-vocabulary detection
+and segmentation, and extract CLIP [24] features for target
+retrieval and VLM reasoning. These observations are incre-
+mentally associated into a multimodal scene graphG t =
+(Vt,E t), where each nodev i = (c i,p i,z i,I i)stores an
+object&#x27;s category, 3D location, visual-semantic feature, and
+accumulated observation images, and each edge encodes
+a spatial or semantic relation between two objects. Be-
+yond MSGNav&#x27;s base representation, we augment each node
+with goal-conditioned verification statistics: the verification
+count, associated subtask goal, final outcome, and supporting
+multiview feedback. Rather than deleting a rejected node,
+we suppress its contribution to the semantic field for the
+remainder of the subtask, preserving useful visual evidence
+while preventing it from repeatedly attracting the agent.
+2) Semantic-Frontier Field </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Construction:The discrete
+scene graph is effective for retrieving known objects, but
+it does not directly assign exploration values to unobserved
+regions. We therefore project the semantic evidence stored
+inG t onto a 2D navigation grid and construct a goal-
+conditioned dense semantic field. For each graph nodev i,
+we compute a goal-relevance scores i(q)from its CLIP
+similarity to the goal, subtracting a background baseline
+so that only meaningfully related objects act as semantic
+sources, and gating it with a verification mask so that a node
+finally rejected for the current goal contributes nothing to
+the field, while an uncertain observation does not suppress
+it. Each remaining object is treated as a point source, and
+its relevance is diffused through the observed, non-obstacle
+region as a weightw i(x)that decays exponentially with
+geodesic distance from the object, vanishing beyond a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed
+cutoff radius. At each grid cell, we aggregate theK s objects
+with the largest local contribution into the field value
+St(x|q) =
+X
+i∈TopKKs (x)
+si(q)wi(x).(1)</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>object/image navigation
+or frontier/semantic exploration. Navigation and verification outcomes update the graph, field, and decision memory, forming a closed decision loop.
+The semantic map is kept synchronized with the evolving
+scene graph via local updates: only cells around the previous
+and current projected centers of a changed object are recom-
+puted, while the field is otherwise retained unchanged.
+In parallel, the agent extracts a set of frontier candidates
+Ct ={f 1, . . . , fM }from the boundary between explored free
+space and unknown space, and assigns each a scoreU t(f|q)
+by averaging the semantic field over a small traversable
+neighborhood around it and discounting by its geodesic travel
+distance from the agent, so that closer, more semantically
+relevant frontiers score higher. If the maximum score is
+below a pre-defined confidence threshold, the agent falls back
+to the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>nearest frontier. The resulting semantic-frontier field
+is denotedF t = (St,C t, Ut); unlike conventional frontier
+exploration, which relies mainly on geometric utility, the
+fieldF t prioritizes regions that are both reachable and
+semantically promising for the current target.
+C. CGFM-Guided Navigation
+To realize zero-shot VLN through CGFM, we develop
+CGFM-Nav, a navigation framework built around this repre-
+sentation with four key modules for memory retrieval, VLM
+reasoning, action selection, and closed-loop refinement.
+1) Semantic-Guided Subgraph Selection:Since goal-
+conditioned relevance has already been computed during
+field construction, CGFM reuses this evidence to replace
+the object-selection stage of the Key Subgraph Selection
+(KSS) [19], while retaining its edge-pruning and greedy
+image-allocation procedures. Nodes with positive relevance
+and their one-hop neighbors form a </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>semantic seed setV seed;
+the remaining nodes are compressed into a residual graph
+bGres, over which a VLM performs complementary selection
+for candidates supported by relational or commonsense cues
+rather than direct CLIP similarity, described as:
+Vkey =V seed ∪VLMSelect( bGres, q).(2)
+Vkey is then processed with MSGNav&#x27;s edge-pruning and
+image-allocation procedure to form the key subgraph eGt.
+2) VLM Reasoning with Decision Memory:The selected
+key subgraph provides structured environment evidence,
+whileD t maintains short-term temporal information about
+the current subtask. Rather than accumulating raw VLM
+responses, we representD t as an ordered decision log
+containing the decision cycle, destination type, selected
+candidate identity and category, and a compact reasoning
+excerpt. Before prompt construction, the log is compressed
+into a short list of previously visited or rejected </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>candidates
+and provided to the VLM:
+dt = VLM
 
-        <ul><li>The contribution is stated explicitly.</li><li>The available text identifies data or a benchmark used by the work. — page 5</li><li>Comparative claims were detected without a suitable baseline in the available text.</li><li>No reproducible review or selection methodology was detected.</li></ul>
+q, eGt,D t
+
+.(3)
+The VLM either selects an object nodev i, selects an
+observation imageI i,j ∈ Ii from the key subgraph, or
+requests further exploration. Accordingly,d t represents an
+object target, an image target, or an EXPLORErequest.
+This decision explicitly separates navigation based on targets
+already represented in the scene graph from exploration
+guided by the semantic-frontier field.
+3) Action Selection:For an object candidate, the stored
+node position is used directly as the destination; for an
+image candidate, YOLOv8-World and the VLM re-detect and
+localize the corresponding object. When the VLM requests
+exploration instead, the destination is chosen hierarchically:
+if any frontier remains (C t ̸=∅), the agent moves to
+the one with the highest scoreU t(f|q), falling back to
+the nearest frontier if all scores are weak; if no </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frontier
+remains but semantic peaks persist, it instead navigates to
+the centroid of the highest-response region on the semantic
+map; the subtask fails only when neither option is available.
+Exploration actions feed new observations directly into the
+next graph-update cycle without triggering verification.
+4) Verification and Closed-Loop Update:After reaching
+a navigation target, the VLM evaluates the candidate from</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE I
+NAVIGATION PERFORMANCE ACROSS THE FIRST EPISODE OF EACH SCENE ON THEVal UnseenSPLIT OFGOAT-BENCH.↑DENOTES HIGHER IS
+BETTER. BEST RESULTS ARE HIGHLIGHTED IN BOLD.
+Method SR↑SPL↑
+Overall Category Language Image Overall Category Language Image
+MSGNav (GPT-4o) 60.0 63.6 57.259.137.0 35.0 33.442.6
+MSGNav (Qwen3VL-8B) 53.2 63.6 48.4 46.6 30.0 36.4 24.8 28.1
+CGFM-Nav (Qwen3VL-8B)63.0 72.7 61.553.439.6 44.7 38.634.8
+one or more viewpoints and returns YES, NO-UNCERTAIN,
+or NO-CONFIRMED, completing, deferring, or rejecting the
+subtask accordingly; a candidate is also rejected once all
+viewpoints are exhausted without a positive response. In
+particular, navigation outcomes and verification feedback are
+appended to the decision memory, and, for object candidates,
+also stored in the corresponding graph node, suppressing a
+rejected object&#x27;s contribution to the semantic field for the
+remainder </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of the goal. This closes the loop illustrated in
+Fig. 2: the graph informs the field, the field and decision
+memory jointly determine the next action, and the resulting
+observation and feedback update the graph, field, and de-
+cision memory for the next cycle. Exploration and rejected
+targets return the agent to the next cycle, while a verified
+target advances it to the next subtask.
+III. EXPERIMENTS AND RESULTS
+A. Experiment Settings
+We evaluate our method on GOAT-Bench [21], a multi-
+modal lifelong open-vocabulary navigation benchmark com-
+prising 360 episodes across 36 scenes, with 2669 subtasks.
+Our experiments are conducted on the first episode of each
+scene in theVal Unseensplit, resulting in 36 evaluated
+episodes with 278 subtasks. We report two key metrics: Suc-
+cess Rate (SR) and Success weighted by Path Length (SPL).
+GivenNevaluated tasks, SR is defined asSR =N </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>success/N,
+while SPL is defined asSPL = 1N PNi=1 Si limax(li,pi), where
+Si ∈ {0,1}indicates task success,l i denotes the shortest-
+path distance to the goal, andp i is the actual path length
+traveled by the agent. We adopt the official success-distance
+threshold of GOAT-Bench, where a subtask is successful if
+the agent stops within0.25mof a valid target viewpoint.
+For comparison, we report the original MSGNav [19]
+results obtained with GPT-4o (closed-source) and adopt
+Qwen3-VL-8B-Instruct (open-source) as the VLM backbone
+for MSGNav and CGFM-Nav in our experiments.
+B. Results
+Table I summarizes the multimodal navigation results on
+the subset from theVal Unseensplit of GOAT-Bench. This
+subset covers category, language, and image goals, allowing
+us to evaluate CGFM-Nav across different forms of tar-
+get specification. Under the same Qwen3-VL-8B backbone,
+CGFM-Nav improves the overall SR </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from 53.2% to 63.0%
+and SPL from 30.0% to 39.6%, with consistent gains across
+all three goal modalities. Such improvements are particularly
+evident for category and language goals, where navigation
+mainly depends on accumulating semantic evidence and
+efficiently exploring unseen regions. By coupling structured
+scene-graph memory with a continuous semantic-frontier
+field, CGFM enables the agent to better reuse previous
+observations while guiding exploration toward semantically
+promising frontiers and regions. Notably, CGFM-Nav with
+the lightweight, locally deployable Qwen3-VL-8B even out-
+performs MSGNav with the cloud-based GPT-4o in overall,
+category, and language performance. This result suggests
+that a stronger environment representation can effectively
+compensate for part of the performance gap between VLM
+backbones, highlighting the practical potential of CGFM for
+efficient </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on-device embodied navigation.
+Meanwhile, replacing GPT-4o with Qwen3-VL-8B causes
+a substantial performance drop on image-goal tasks for
+MSGNav, with SR decreasing from 59.1% to 46.6% and
+SPL from 42.6% to 28.1%. CGFM improves these results to
+53.4% SR and 34.8% SPL, but still does not surpass MSG-
+Nav with GPT-4o. This suggests that image-goal navigation
+relies more heavily on fine-grained visual correspondence
+than semantic exploration. While CGFM substantially im-
+proves exploration by providing more informative semantic
+guidance, further improvements on image-goal navigation
+are likely to depend on stronger visual representations or
+navigation-oriented VLM backbones.
+IV. CONCLUSION ANDFUTUREWORK
+In this work, we introduced CGFM-Nav, a training-free
+framework for lifelong multimodal navigation that employs
+a unified graph-field representation to integrate structured
+scene-graph </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

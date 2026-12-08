@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>VISA: Agentic Self-Evolving Data Synthesis for Multimodal Instruction Following</h1>
           <p class="hero-copy">Min Zeng, Guanxin Tan, Libin Cen, Yafei Wen, Rui Hu, Liuyang Bian, Xiaolong Chen, Xiaoxin Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,294 @@
             <p>Multimodal instruction-following models require training data that is accurate, diverse, verifiable, and challenging. Existing synthesis pipelines typically follow a one-pass generate-and-filter paradigm, discarding feedback from failed samples, verifier outcomes, and target-model errors. We present VISA (Visual Ins...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The work provides a clearly specified agentic architecture addressing key issues in synthetic instruction generation, supported by solid empirical evaluations, appropriate ablations, human validation of judge consistency, and balanced discussion of trade-offs.</p>
+      <p>The authors transparently discuss the synthesis overhead introduced by the iterative agent loop and target probing compared to one-pass pipelines, as well as potential bias and safety risks inherited from base teacher models.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-09-03T11:21:55+00:00.</p>
-
-        <ul><li>The contribution is stated explicitly. — page 1</li><li>The available text identifies data or a benchmark used by the work. — page 2</li><li>A baseline or comparison system is described. — page 5</li><li>Robustness or statistical analysis is reported. — page 5</li><li>Limitations or threats to validity are acknowledged. — page 2</li><li>Dataset documentation, quality control, licensing, or ethics is discussed. — page 9</li><li>No quantitative, user, expert, or operational evaluation was detected in the available text.</li></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:40:46.355908+00:00.</p>
+        <p>Coverage: 52288 of 52288 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multimodal instruction-following models re-
+quire training data that is accurate, diverse,
+verifiable, and challenging. Existing synthesis
+pipelines typically follow a one-pass generate-
+and-filter paradigm, discarding feedback from
+failed samples, verifier outcomes, and target-
+model errors. We present VISA (Visual In-
+struction Synthesis Agent), an agentic frame-
+work that reformulates multimodal instruction
+synthesis as a self-evolving loop. At each
+round, VISA analyzes an image to filter incom-
+patible constraints and discover new verifiable
+ones, samples diversity- and difficulty-aware
+constraint sets from persistent memory, gener-
+ates candidate instructions, and verifies the re-
+sulting samples with executable tools and struc-
+tured large language model judges. Failed sam-
+ples trigger diagnostic-guided recovery, while
+accepted samples are probed against the tar-
+get model to </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>systems. They
+generate instructions from templates or prompts, fil-
+ter the outputs, and then add the accepted samples
+to a training set. Feedback from failed samples, re-
+peated templates, missing verifiers, or target-model
+errors is often used only locally, if at all. As a result,
+the synthesis process lacks an agent loop: it does
+not reflect on its past outputs, update its internal
+state, or use that state to plan.
+In this paper, we present VISA (Visual In-
+struction Synthesis Agent), a self-evolving agentic
+framework that treats multimodal instruction syn-
+thesis as a closed-loop optimization problem rather
+than a one-shot generation task. At its core, VISA
+runs an agent loop between a planning and exe-
+cution stage, which composes image-grounded in-
+structions and generates responses, and a reflection
+stage, which evaluates each sample through a uni-
+fied dual-track verifier </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>combining executable code
+tools and structured large language model (LLM)
+judges. When a sample fails verification, the loop
+triggers diagnostic-guided recovery; when it passes,
+the loop probes the target model to estimate dif-
+ficulty. Crucially, the outcomes of every itera-
+tion—accepted samples, constraint–verifier bind-
+ings, diversity statistics, and per-constraint failure
+rates—are written into a persistent memory that re-
+shapes the next round&#x27;s constraint sampling and in-
+struction planning. Through this iterative accumu-
+lation, VISA continuously steers synthesis toward
+arXiv:2608.26013v2  [cs.CL]  27 Aug 2026
+data that is more accurate, more diverse, and more
+challenging to the current target model, without
+additional human annotation during self-evolution.
+Our contributions are three-fold: (1) We propose
+a self-evolving framework for multimodal instruc-
+tion data synthesis </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VISA casts multimodal instruction synthesis as a
+closed-loop process with four stages: Perception,
+Planning &amp; Execution, Reflection, and Memory
+Update. As shown in Figure 1, each round gener-
+ates, verifies, and repairs candidate samples, then
+writes accepted samples and difficulty signals into
+persistent memory to guide the next round.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>After planning and execution, the Reflection stage
+determines whether a generated sample should be
+accepted, repaired, or discarded. Given a sam-
+ple (I, Q, R, C), VISA evaluates each constraint
+c∈C through its bound verifier: deterministic
+constraints—word count, keyword inclusion, out-
+put format—are checked by executable code tools,
+while semantic and visually grounded constraints
+are assessed by structured LLM judges, both shar-
+ing a unified output interface that reports a binary
+pass/fail verdict alongside diagnostic information
+localizing each failure. When a sample fails, VISA
+uses these per-constraint diagnostics as structured
+feedback to select the most appropriate recovery
+strategy—applying local response edits for surface-
+level violations, or escalating to instruction rewrites
+and constraint simplification when the failure re-
+flects a deeper incompatibility between the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instruc-
+tion and the image—rather than discarding the sam-
+ple outright. If the verification score stops improv-
+ing across consecutive attempts, VISA discards
+the sample once the budget is exhausted, prevent-
+ing the degenerate behavior in which repeated self-
+correction converges to an incorrect solution.
+For samples that pass verification, VISA esti-
+mates their informativeness by probing the target
+model M: given the accepted instruction Q and
+image I, M generates a response that is then eval-
+uated against the same constraint set used during
+synthesis. The per-constraint outcomes are aggre-
+gated into a difficulty score d∈[0,1] , where a
+lower score indicates that M already satisfies most
+constraints and thus gains little from the sample,
+while a higher score signals unresolved failures that
+provide more informative supervision. Both the ag-
+gregate score and the per-constraint </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>execution. The same ver-
+ification logic used to accept and repair synthetic
+data can therefore be reused during RL. Given an
+image I, an instruction Q, a model response R, and
+the constraint set C={c 1, . . . , cm} embedded in
+the instruction, each constraint cj is evaluated by
+its bound verifier vj. We let vj(I, Q, R)∈ {0,1}
+denote whether the response satisfies cj, and define
+the reward as the constraint pass rate:
+r(I, Q, R, C) =1|C|
+|C|X
+j=1
+vj(I, Q, R).
+This reward directly measures the fraction of in-
+struction constraints followed by the model re-
+sponse, aligning RL optimization with multimodal
+instruction following. Since the reward is com-
+puted from verifier contracts already maintained by
+the synthesis agent, VISA does not require an addi-
+tional reward model, and failed constraints can be
+traced to specific sources such as formatting errors,
+missing keywords, or incorrect </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We synthesize a dataset of approximately 15k sam-
+ples using VISA, based on the image pool pro-
+vided by MM-IFInstruct1. Each generated sample
+includes an image, a corresponding instruction, the
+model&#x27;s response, and the associated verification
+method. This dataset is used for fine-tuning of
+multimodal instruction-following models in our ex-
+periments.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use the Qwen3.52 series as the primary model
+family in our experiments. Specifically, Qwen3.5-
+27B serves as the synthesis agent in VISA, while
+Qwen3.5-4B is used as the target model for super-
+vised fine-tuning (SFT) and RL. We also include
+Qwen3.5-9B as a stronger same-family reference
+model. For comparison with contemporary open-
+source MLLMs, we report results of MiniCPM-V-
+4.5 (Yu et al., 2025) and InternVL3.5 (Wang et al.,
+2025) at comparable model scales.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate VISA from two perspectives: mul-
+timodal instruction following and general multi-
+modal capability. For instruction following, we use
+MM-IFEval (Ding et al., 2025), which evaluates
+1https://huggingface.co/datasets/
+ChrisDing1105/MMIF-23k
+2https://huggingface.co/collections/Qwen/
+qwen35
+Model / Training Params MM-IFEvalC-Level P-Level Avg.
+Qwen3.5-9B 9B 63.9 60.0 63.0
+MiniCPM-V-4.5 8B 68.8 44.0 62.6
+InternVL3.5-8B 8B 61.8 39.0 56.1
+InternVL3.5-4B 4B 57.0 33.0 51.0
+Qwen3.5-4B 4B 62.7 55.0 60.8
+Qwen3.5-4B
++ MM-IFInstruct-23k 4B 65.7 46.0 60.8
++ MM-IFDPO-23k 4B 65.0 52.0 61.7
++VISA-SFT-15k4B 67.2 54.0 63.9
++VISA-RL-15k4B 66.9 59.0 64.9
+Table 1: Main results on MM-IFEval. We report
+C-Level accuracy, P-Level accuracy, and their aver-
+age score; higher values indicate better instruction-
+following performance.
+both compose-level (C-Level) constraints on out-
+put responses and </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 presents the main results on MM-IFEval.
+Among the baselines, Qwen3.5-9B achieves an av-
+erage score of 63.0, while the 4B-scale models
+(MiniCPM-V-4.5, InternVL3.5-4B, and Qwen3.5-
+4B) score 62.6, 51.0, and 60.8, respectively. Train-
+ing Qwen3.5-4B on MM-IFInstruct-23k brings
+only limited improvement, suggesting that simply
+increasing data volume without targeted synthesis
+is insufficient. In contrast, VISA-SFT-15k achieves
+an average score of 63.9, surpassing the 9B refer-
+ence model on the average score with less than half
+the parameters and using only 15k training sam-
+Method (Qwen3.5-4B) C-Level P-Level Avg.
+Base 62.7 55.0 60.8
+Static Pipeline 64.9 46.0 60.2
++ Reflection 65.6 48.0 61.2
++ Reflection + Memory 67.1 51.0 63.1
+Full VISA 67.2 54.0 63.9
+Table 2: Ablation results on MM-IFEval with Qwen3.5-
+4B under SFT, showing the incremental contribution of
+reflection, memory, and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To understand the contribution of each component
+in VISA, we conduct an ablation study on MM-
+IFEval using Qwen3.5-4B as the target backbone
+under the SFT setting. As shown in Table 2, the
+static pipeline improves C-Level but noticeably de-
+grades P-Level, leading to a lower average score
+than the base model. This suggests that naively
+generating constraint-rich data can improve output-
+constraint adherence while harming perception-
+oriented behavior. Adding the Reflection mod-
+ule, which performs diagnostic-guided repair of
+failed samples, improves the average score from
+60.2 to 61.2, indicating that bounded recovery en-
+hances per-sample reliability. Incorporating per-
+sistent memory further raises the average score to
+63.1, with consistent gains on both C-Level and
+P-Level, confirming that coverage and difficulty
+signals accumulated across rounds help steer syn-
+thesis toward </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 reports results across seven general multi-
+modal benchmarks. VISA-SFT-15k improves the
+average score from 70.5 to 71.0, with gains on
+MMBench (+2.8) and MMStar (+1.5), and only a
+minor drop on HallusionBench (−1.9). These re-
+sults suggest that instruction tuning on VISA data
+broadly preserves, and in some cases slightly en-
+hances, general multimodal perception and reason-
+ing. VISA-RL-15k achieves the strongest overall
+performance with an average score of 72.9, improv-
+ing over the base model on five out of seven bench-
+marks. The largest gain appears on MathVista
+(+9.1), which may partly reflect the alignment be-
+tween verifier-derived optimization and structured
+visual reasoning tasks, as MathVista emphasizes
+mathematical reasoning in visual contexts. OCR-
+Bench and AI2D also improve under RL, while
+HallusionBench also recovers to 57.5 compared
+with the SFT variant, </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 2 analyzes how the agent&#x27;s constraint-
+verifier registry grows during data synthesis. We
+useconstraint categoryto denote a high-level
+group such as attribute, spatial, or format,
+andconstraint typeto denote a fine-grained re-
+Model / TrainingMMBench MMStar MM-Vet HallusionBench MathVista OCRBench AI2D Avg.
+Qwen3.5-4B 78.4 61.7 47.6 56.0 78.8 84.9 86.2 70.5
++VISA-SFT-15k81.2 63.2 49.1 54.1 77.8 85.2 86.4 71.0
++VISA-RL-15k78.8 62.5 50.5 57.5 87.9 85.6 87.6 72.9
+Table 3: General multimodal capability results on Qwen3.5-4B. VISA preserves or improves broad multimodal
+performance across seven public benchmarks, with all evaluations conducted in non-thinking mode.
+0 20 40 60 80 100 120
+Self-evolution round
+0
+10
+20
+30
+40
+50New types per round
+New discoveries / round
+Cumulative types (static + discovered)
+100
+150
+200
+250
+300
+Cumulative types
+start = 76
+final = 310
+0 20 40 60 80 100 120 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VISA primarily focuses on improving multimodal
+instruction synthesis through agentic iteration. As
+a result, the current framework prioritizes synthesis
+quality and difficulty adaptation over aggressive
+efficiency optimization. Although most synthe-
+sis stages can be parallelized across samples and
+constraints, state updates, iterative recovery, and
+target-aware probing still introduce additional over-
+head compared with static one-shot pipelines. We
+view this trade-off as acceptable in offline data con-
+struction, where synthesis quality is the primary
+objective.
+Ethics Statement
+This work studies synthetic data generation for mul-
+timodal instruction following. The generated data
+may inherit biases, unsafe associations, or privacy-
+sensitive content from the source images and the
+MLLM used for synthesis. Although VISA uses
+image-aware constraint selection, verification, and
+reflection </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generate more candidates per unit
+time, but many candidates can be redundant, in-
+compatible with the image, unverifiable, or already
+easy for the target model. In contrast, VISA spends
+more computation before admission, but each ac-
+cepted sample is associated with explicit constraint
+sets, verifier handles, difficulty scores, and recovery
+diagnostics. These metadata are not discarded: they
+update the agent state and guide subsequent syn-
+thesis rounds. To assess the reliability of the LLM-
+based judge track, we further conduct a manual
+audit on a sampled subset of judge decisions and
+observe approximately 95% agreement with human
+annotations, suggesting that the verifier feedback
+used by the agent is largely consistent with human
+Category Representative constraint types Seed +Disc. Total
+formatword_count , sentence_count, paragraph_count, json_format,
+xml_format, yaml_format, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

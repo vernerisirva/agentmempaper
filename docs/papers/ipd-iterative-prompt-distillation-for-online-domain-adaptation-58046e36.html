@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IPD: Iterative-Prompt Distillation for Online Domain Adaptation</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
+          <h1>IPD: Iterative-Prompt Distillation for Online Domain Adaptation</h1>
+          <p class="hero-copy">Yuhang Wu</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.10844v1">Open paper</a>
+            <a class="paper-detail-link" href="ipd-iterative-prompt-distillation-for-online-domain-adaptation-58046e36.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Yuhang Wu</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-07</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-07</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.10844">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Self-improving AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Prompt optimization refines instructions on the input side while keeping model weights frozen, adding prompt overhead at inference; output-side online reinforcement learning such as Group Relative Policy Optimization (GRPO) updates weights from outcome rewards, but fixes the prompt and requires multi-sample rollouts...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Quality screened</h2>
+      <p>The contribution is novel, clearly executed, and evaluated with appropriate controls and strict held-out splits. Experimental comparisons demonstrate clear Pareto improvements in training compute and test-time token overhead against relevant prompt-tuning and RL baselines.</p>
+      <p>The authors explicitly discuss dependence on frozen teacher headroom, the requirement for verifiable tasks with ground-truth checkers, single-seed 9B evaluations, and incomplete 4B GRPO baselines.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:36:48.720731+00:00.</p>
+        <p>Coverage: 51216 of 51216 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Prompt optimization refines instructions on
+the input side while keeping model weights
+frozen, adding prompt overhead at inference;
+output-side online reinforcement learning such
+as Group Relative Policy Optimization (GRPO)
+updates weights from outcome rewards, but
+fixes the prompt and requires multi-sample
+rollouts. We introduce Iterative-Prompt Dis-
+tillation (IPD), an input-side online learning
+method for lightweight domain adaptation prior
+to fine-tuning. IPD maintains an evolving guid-
+ance state comprising cross-task rules, task
+hints, and solved examples, periodically val-
+idates teacher snapshots and guidance edits
+on a small dev set, and selectively runs the
+frozen guided teacher only on student mistakes.
+Verified corrections are distilled into a LoRA
+adapter via a three-term KL objective before
+discarding all guidance at deployment. Across
+10 held-out targets in three domains </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>guidance reveals a
+dense, token-level distribution shift showing how
+and why the prediction should change. Distill-
+ing these verified corrections online as guidance
+evolves lets the student internalize domain conven-
+tions directly into lightweight LoRA weights (Hu
+et al., 2021), eliminating searched instructions at
+test time.
+We formalize this approach as Iterative-Prompt
+Distillation (IPD), shown in Figure 1c. IPD cou-
+ples three components in a streaming loop. First, it
+represents input guidance as a compact, structured
+state Pt = (R t,H t,E t) comprising shared cross-
+task rules Rt, per-task hints Ht, and two solved
+examples per task Et. Periodically, IPD checks
+both teacher weights and guidance edits on a small
+dev set Ddev, accepting updates only when dev ac-
+curacy does not drop. Second, at every step t, the
+arXiv:2612.10844v1  [cs.LG]  7 Dec 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alone
+prior to domain fine-tuning.
+student generates a single rollout under the default
+prompt, and the frozen guided teacher is invoked
+only on student mistakes. This selective correction
+bounds sampling to at most two rollouts per query,
+using 4.6–5.3× fewer rollouts than GRPO. Third,
+verified teacher fixes are distilled into the student
+LoRA adapter via a three-term KL objective: for-
+ward KL toward teacher corrections, reverse KL
+away from wrong student trajectories, and a base-
+model anchor KL on correct predictions to prevent
+forgetting. At deployment, both PT and the frozen
+teacher are discarded, leaving the adapted student
+under the default prompt with zero token overhead.
+Across 10 held-out targets spanning three do-
+mains on Qwen3-0.6B, IPD raises default-prompt
+accuracy from 37.17% to 49.30% with a DeepSeek
+optimizer in 9.0 minutes total and to 48.11% with
+a local Qwen3-8B </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 2 illustrates the two coupled parts of IPD,
+and Algorithm 1 summarizes the complete proce-
+dure. At each step t, IPD periodically validates
+teacher weight snapshots and guidance edits on a
+small dev setDdev, then performs selective student–
+teacher sampling on step batch Xt and updates stu-
+dent LoRA parameters θt →θ t+1 via a three-term
+KL objective.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gated via greedy decoding onD dev:
+ϕt ←θ t ifAcc stu(θt)≥Accbest,elseϕ t−1,
+Pt ←P ′ ifAcc tea(ϕt, P′)≥Acctea(ϕt, Pt),elseP t. (4)
+First, ϕt advances only when student accuracy
+under(S 0, U0)reaches or exceedsAcc best (which
+updates accordingly), preventing transient regres-
+sions from corrupting supervision. Second, given
+recent failures in Mt and current state Pt, the
+prompt optimizer proposes a JSON delta∆Pt yield-
+ing candidate P ′ = Apply(Pt,∆P t), which is ac-
+cepted only if the locked teacher ϕt maintains or
+improves dev accuracy. Between periodic check-
+points, each rule rk ∈ Rt tracks online helpful and
+harmful counts (c+k , c−k ) from teacher outcomes
+and is pruned automatically wheneverc−k &gt; c+k +3,
+keepingR t compact.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1|y|
+|y|X
+τ=1
+X
+w∈Vtok
+p(w|c p, y&lt;τ )
+×log p(w|c p, y&lt;τ )q(w|c q, y&lt;τ ) .(6)
+Teacher-forcing both models on the identical pre-
+fix y&lt;τ isolates how guidance Pt shifts next-token
+probabilities at every decision point.
+Three-term joint objective.Whenever |Vt|&gt;0 ,
+we update only the student LoRA weightsθwhile
+keepingϕ t andp base frozen by minimizing:
+L(θ) = 1|Vt| XVt DKLqt ∥p θ;y tea
++ λRKL
+|Vt|
+X
+Vt
+DKL
+
+pθ ∥q t;y stu
+
++ βanc
+|At|
+X
+At
+DKL
+
+pθ ∥p base;y stu
+
+.(7)
+As shown in Figure 2b, the three terms play com-
+plementary roles. First, forward KL on ytea pro-
+vides mode-covering imitation of the teacher&#x27;s ver-
+ified reasoning and answer tokens under the de-
+fault prompt. Second, reverse KL with weight
+λRKL=0.25 on ystu applies mode-seeking repul-
+sion against the student&#x27;s own mistaken trajectory
+where the guided teacher disagrees. Third, the
+base-model anchor with weight βanc=0.04 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Domains and tasks.Each domain trains on four
+labeled source tasks with 50 examples per task
+and evaluates strictly on unseen held-out targets
+under the default prompt. Medical QA on MedM-
+CQA (Pal et al., 2022) trains on obstetrics &amp; gy-
+necology, medicine, pharmacology, and pathol-
+ogy, and tests on anatomy, pediatrics, dental, and
+surgery. Review Analysis on Amazon reviews (Ni
+et al., 2019) trains on Beauty, Game, Baby, and Of-
+fice, and tests on 500 reviews each from Electron-
+ics, Pet, and Sports. Reasoning on BIG-Bench (Sri-
+vastava et al., 2023) trains on logic grids, shuffled
+objects, logical deduction, and temporal sequences,
+and tests on object counting, colored objects, and
+epistemic reasoning. For step-horizon and few-
+shot ablations, we further evaluate entity extrac-
+tion on CrossNER (Liu et al., 2021) and CoNLL-
+2003 (Tjong Kim Sang and De Meulder, 2003).
+Models and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>protocol.Our primary benchmark
+uses Qwen3-0.6B-Base (Yang et al., 2025) (here-
+after Qwen3-0.6B) as the student and tests both
+a frozen local Qwen3-8B optimizer and external
+API optimizers including DeepSeek-v4-flash and
+GPT-6.1. To ensure a strictly matched compute
+budget, IPD and GRPO share the exact same up-
+date horizon T per domain and seed, identical
+ordered batches Xt of size 16, identical rank-16
+LoRA adapters, and identical AdamW learning
+rate 5×10−6. For IPD, Ddev holds 16 balanced
+queries, with λRKL=0.25 and βanc=0.04. We re-
+port the representative run in the main tables (seed
+43 for MetaSPO, where its outer-loop rewrite is re-
+tained on Review Analysis, and seed 42 for all other
+methods), and provide complete three-seed results
+across seeds 42, 43, and 44 in Appendix B. We
+further evaluate Qwen3.5-4B with DeepSeek-v4-
+flash and Qwen3.5-9B self-evolution (Qwen Team,
+2025) </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Medical Review Reasoning
+Avg. Time
+Ana. Ped. Den. Sur. Elec. Pet Sprt. Cnt. Col. Epi.
+Black-box
+Default 36.75 28.21 31.60 29.27 41.00 36.00 32.40 32.00 48.50 56.00 37.17 –
+MetaSPO 37.6129.9136.00 29.27 62.40 52.20 56.4039.0045.50 46.25 43.45∼79.8m
+GEPA41.0328.2136.0028.1880.40 68.80 73.8034.5046.5043.7548.12∼117.6m
+White-box
+GRPO (G=8) 37.18 26.50 33.20 29.27 75.80 68.80 73.60 32.00 48.2557.0048.16 18.1m
+IPD (Qwen3-8B) 36.75 27.35 34.00 29.54 75.60 68.00 72.40 33.00 48.50 56.00 48.11 12.2m
+IPD (DeepSeek) 37.61 28.63 37.20 30.08 77.40 70.80 74.80 32.50 47.75 56.25 49.30 9.0m
+Table 1: Main results across 10 held-out targets on Qwen3-0.6B (%). Black-box methods supply searched prompts
+at inference; white-box methods update LoRA and evaluate under the default prompt. Best adaptation results within
+each group (black-box and white-box) are inbold. Time is total three-domain training minutes </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 presents the 10-target comparison on
+Qwen3-0.6B, while Figure 3 summarizes accuracy
+against total three-domain training time and rollout
+budget. Complete results across all three seeds are
+provided in Appendix B.
+Against black-box prompt optimization, IPD de-
+livers stronger generalization with zero inference
+prompt overhead. IPD with DeepSeek raises the 10-
+target average from 37.17% to 49.30%, outperform-
+ing both MetaSPO at 43.45% and GEPA at 48.12%
+while discarding all guidance before deployment.
+On Amazon Review, MetaSPO lifts accuracy to
+57.00% on its strongest seed but falls back to the
+default prompt on the other two seeds, whereas
+GEPA succeeds only by prepending long rubrics
+averaging 1,013.0 input tokens per review versus
+138.7 for IPD. Even with a compact local Qwen3-
+8B optimizer, IPD reaches 48.11% under the de-
+fault prompt alone. In total training time across
+the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three domains, IPD finishes in 9.0 minutes with
+DeepSeek and 12.2 minutes with Qwen3-8B, run-
+ning 6–13×faster than MetaSPO and GEPA.
+Compared with step-matched white-box GRPO,
+IPD with DeepSeek achieves a higher 10-target
+average of 49.30% versus 48.16% while cutting
+total three-domain training time by 2.01 ×, from
+18.1 minutes down to 9.0 minutes. Across indi-
+vidual subtasks, IPD with DeepSeek outperforms
+GRPO on eight of the ten targets, sweeping all four
+Medical specialties and all three Amazon Review
+categories while also leading on Object Counting.
+As shown in Figure 3b, selective teacher correction
+reduces sampling by 4.6–5.3× per step relative to
+GRPO (G=8), yielding a 2.01× end-to-end wall-
+clock speedup after accounting for periodic dev
+Optimizer Med. Rev. Reas. Avg. Time
+Qwen3-8B 31.91 72.00 45.83 49.91 12.2m
+DeepSeek-v4-flash33.38 74.3345.50 51.079.0m
+GPT-6.1 32.73 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Basin
+To assess sensitivity to the external prompt opti-
+mizer when using Qwen3-0.6B as the student, Ta-
+ble 2 compares local Qwen3-8B, DeepSeek-v4-
+flash, and GPT-6.1 (full three-seed means appear
+in Appendix B). All three optimizers yield strong
+gains over the Default baseline within 12.2 min-
+utes total. Switching from local Qwen3-8B to
+DeepSeek-v4-flash lifts the three-domain average
+from 49.91% to 51.07% while cutting total train-
+ing time from 12.2 minutes to 9.0 minutes, driven
+by stronger guidance on Medical QA and Review
+Analysis. GPT-6.1 achieves the highest Reasoning
+score at 46.75% and a 51.14% three-domain mean
+in 12.2 minutes.
+Because IPD is designed as a lightweight adapta-
+tion stage prior to vertical-domain fine-tuning, we
+test whether its updates place weights in a better
+optimization basin for downstream SFT. Running
+20 matched steps of supervised LoRA fine-tuning
+on </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>IPD + SFT
+1 5 10 15 20
+Step
+0.35
+0.40
+0.45
+0.50
+0.55
+0.60Loss
+Medical QA
+Direct SFT
+
+IPD + SFT
+1 5 10 15 20
+Step
+0.3
+0.4
+0.5
+0.6Loss
+Reasoning
+Direct SFT
+
+IPD + SFT
+Figure 4: 20-step supervised LoRA cross-entropy loss on Qwen3-0.6B (seed 42). Continuing from an IPD
+checkpoint (IPD + SFT) lowers optimization loss compared with Direct SFT on identical source batches.
+Method (4B) Med. Rev. Reas. Avg. Time
+Default 50.60 39.2791.5860.48 –
+GRPO (G=8) – – – – –
+IPD (DeepSeek) 59.28 75.27 90.92 75.16 47.8m
+Table 3: Results on Qwen3.5-4B as student with
+DeepSeek-v4-flash as optimizer (%; T=20 steps) and
+total three-domain training time. GRPO (G=8) on 4B
+is pending.
+Method (9B) Med. Rev. Reas. Avg. Time
+Default 56.49 28.27 92.08 58.95 –
+MetaSPO67.54 78.9392.1779.55∼1830m
+GRPO (G=8) 64.61 75.4093.1777.73 99.3m
+IPD 54.84 64.93 91.75 70.51 54.7m
+Table 4: Qwen3.5-9B self-evolution results (%; </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 evaluates Qwen3.5-4B as the student with
+DeepSeek-v4-flash as the optimizer. Within 20
+steps and 47.8 minutes total across the three do-
+mains, IPD lifts Default accuracy by 14.68 points
+from 60.48% to 75.16%, including +8.68 points on
+Medical QA and +36.00 points on Review Analysis.
+Table 4 further tests single-model self-evolution
+on Qwen3.5-9B without any external optimizer,
+where IPD raises Default accuracy from 58.95%
+to 70.51% in 54.7 minutes total, running 1.82 ×
+faster than GRPO at 99.3 minutes and over 33 ×
+faster than MetaSPO at roughly 1,830 minutes. At
+9B scale under a fixed 20-step budget, single-track
+IPD trails GRPO on Medical and Review due to
+higher learning-rate sensitivity and having only two
+periodic guidance edits; increasing the base-anchor
+weight partially recovers Medical accuracy from
+54.84% to 58.94%.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and Few-Shot Capacity
+To test how distillation horizon T and solved-
+example capacity k=|E t,j| affect structured en-
+tity extraction, we ablate both axes on CrossNER
+with Qwen3.5-4B (seed 42; Table 5, plotted in Ap-
+0
+25
+50
+751st-Order: Signal (%)
+Review Analysis
+0
+25
+50
+75
+Medical QA
+0
+25
+50
+75
+Reasoning
+20
+40
+60
+801st-Order: Reward (%)
+20
+40
+60
+80
+20
+40
+60
+80
+1 5 10 15 20
+Step
+100
+101
+2nd-Order: ‖∇L‖2
+1 5 10 15 20
+Step
+100
+101
+1 4 7 10
+Step
+100
+101
+GRPO (G=8) IPD (DeepSeek)
+Figure 5: First- and second-order training signals across three domains on Qwen3-0.6B (3-seed mean with individual
+seeds faded).Top:fraction of batch queries yielding gradient signal.Middle:online student batch reward.Bottom:
+pre-clip gradient norm∥∇L∥ 2.
+Setting (CrossNER, 4B) AI CoNLL-2003 Avg. Time
+Default (no adaptation) 30.64 60.84 45.74 –
+IPD (T=20, k=2, default) 35.58 64.80 50.19 5.60m
+IPD (T=40, k=2) 28.27 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>First, IPD relies on teacher headroom: the guided
+frozen backbone must solve a meaningful fraction
+of student mistakes. Second, partitioning rollouts
+into correct, wrong, and verified sets assumes a
+verifiable signal; open-ended tasks would require a
+reward model or rubric judge. Third, our Qwen3.5-
+9B run uses one seed and 20 steps, and Qwen3.5-
+4B GRPO baselines remain to be completed.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>batch sizeb16queries per step (4queries×4source tasks)
+Distillation weights Reverse KLλ RKL=0.25, Base Anchor KLβ anc=0.04
+Step budgetsT0.6B (seeds 42/43/44): Med 40/30/20, Rev 20/20/20, Reas 20/10/20; 4B/9B: 20
+Matched GRPO Baseline RolloutsG=8per query (128rollouts/step),T temp=1.0, binary verifier rewardPolicy update Group-normalized advantage, KL penaltyβ KL=0.04, clip ratioϵ=0.2
+Table 6: Hardware environment, exact training hyperparameters, and step-matched evaluation protocol.
+A Training Hyperparameters, Hardware,
+and Protocol
+Table 6 lists the compute hardware, step budgets,
+and hyperparameters shared across IPD and GRPO.
+All experiments run on a node equipped with 4×
+NVIDIA A800 (80GB) GPUs. Both IPD and
+GRPO process the exact same ordered sequence
+of 16-example source batches Xt for each domain
+and seed, and all evaluations use greedy decoding
+under the default prompt.
+B Full </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(DeepSeek) 31.28 74.47 46.00 50.58 6.3m
+IPD (GPT-6.1) 31.46 71.93 46.33 49.91 7.6m
+Seed 44
+Default 31.46 36.40 45.50 37.79 –
+MetaSPO 31.56 36.47 39.17 35.73 –
+GEPA 31.45 70.27 40.25 47.32 –
+GRPO (G=8) 31.93 72.93 46.00 50.29 –
+IPD (Qwen3-8B) 33.11 72.40 46.42 50.64 10.6m
+IPD (DeepSeek) 32.55 73.60 45.58 50.58 10.2m
+IPD (GPT-6.1) 30.16 72.47 45.83 49.49 8.5m
+3-Seed Mean
+Default 31.46 36.44 45.50 37.80 –
+MetaSPO32.9143.31 42.39 39.54∼79.8m
+GEPA 32.30 71.20 41.06 48.19∼117.6m
+GRPO (G=8) 32.27 73.29 45.78 50.45 18.1m
+IPD (Qwen3-8B) 32.69 69.18 46.14 49.34 10.5m
+IPD (DeepSeek) 32.40 74.13 45.69 50.74 8.5m
+IPD (GPT-6.1) 31.45 72.78 46.30 50.18 9.4m
+Table 7: Full per-seed and three-seed mean results (%) on Qwen3-0.6B with total three-domain training time
+(minutes).
+Domain Step 1 CE Loss Mean CE Loss (20 steps) Final 5-Step Loss Test Acc. (%)
+Direct IPD+SFT Direct IPD+SFT∆Direct IPD+SFT Direct </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>IPD+SFT
+Review Analysis 0.26170.08480.14840.0883−0.06010.08920.084174.1375.40
+Medical QA0.50680.5071 0.48440.4591−0.02530.39230.357630.3431.25
+Reasoning 0.60750.58540.51570.4436−0.07210.38060.308344.9245.67
+3-Domain Avg. 0.45870.39240.38280.3303−0.05250.28740.250049.8050.77
+Table 8: Matched 20-step supervised LoRA cross-entropy loss and held-out test accuracy on Qwen3-0.6B (seed 42)
+when continuing from an IPD checkpoint (IPD+SFT) versus training from scratch (Direct SFT) on identical source
+batches.
+Domain Source Tasks (4×50) Held-Out Target Tasks Eval Size Metric
+Medical QA OB/GYN, Medicine, Pharmacology, Pathology Anatomy, Pediatrics, Dental, Surgery 234 / 234 / 500 / 369 Accuracy
+Review Analysis Beauty, Game, Baby, Office Electronics, Pet, Sports 500 / 500 / 500 Accuracy
+Reasoning Logic Grids, Shuffled Objects, Logical Deduction, Temporal Seq. Object Counting, Colored Objects, </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Self-improving AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Method / system type</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Key contribution</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Evidence / evaluation</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Relation to agentic memory</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 57/100</li>
+              <li>Screening category: Self-improving AI</li>
+              <li>Tags: Self-improving AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-07</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:16:49</li><li>Last seen by Paper Scout: 2026-12-08 15:21:04</li></ul>
+            <ul><li>arXiv: 2612.10844</li><li>arXiv IDs: 2612.10844</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="ipd-iterative-prompt-distillation-for-online-domain-adaptation-58046e36.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>IPD: Iterative-Prompt Distillation for Online Domain Adaptation. Yuhang Wu. 2026-12-07. https://arxiv.org/abs/2612.10844v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>RippleMem: From Isolated Retrieval to Associative Recollection for Long-Term Agent Memory</h1>
           <p class="hero-copy">Jingbo Ji, Li, Lingyi, Xilong Cheng, Yuhao Zhou, Wenji Zhang, Yuting Tan, Yunxiao Qin</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,390 @@
             <p>LLM-based agents increasingly rely on external memory to support long-horizon reasoning and interaction. However, the main bottleneck is not simply storing past experience, but recovering the right set of evidence when relevant information is distributed across many interactions. Existing approaches struggle with th...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The paper provides a well-scoped architectural contribution with clear technical specifications, comprehensive empirical benchmarking across multiple established datasets, and solid ablation studies without circular optimization concerns.</p>
+      <p>The authors clearly acknowledge limitations including text-only conversational settings, added latency from LLM-guided recollection control, and lack of long-horizon stress tests with evolving user states or memory deletion.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-21T07:10:45+00:00.</p>
-
-        <ul><li>The contribution is stated explicitly.</li><li>The available text identifies data or a benchmark used by the work. — page 6</li><li>A baseline or comparison system is described. — page 9</li><li>Quantitative evaluation signals were detected. — page 1</li><li>An ablation analysis is reported. — page 6</li><li>Limitations or threats to validity are acknowledged.</li></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:30:29.834627+00:00.</p>
+        <p>Coverage: 80350 of 80350 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>history
+may be stored but still fail to be recovered
+as an answerable evidence set when support
+is distributed across interactions. This fram-
+ing highlights a limitation of one-shot query–
+memory matching.
+• We proposeRippleMem, an event-centric
+long-term memory system that combines
+cue-rich episodic memory construction with
+anchor-local associative recollection. Its key
+design lets recalled memories serve as both
+answer context and cues for recovering miss-
+ing support through semantic and structural
+associations.
+• We show that RippleMem achieves the
+best overall performance on LoCoMo and
+LongMemEval-S, relatively improving LLM-
+as-a-Judge accuracy by3.95%on LoCoMo
+and up to11.87%on LongMemEval-S over
+the strongest baselines, while reducing graph
+construction cost by about30 × compared
+with graph-based memory baselines.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As illustrated in the write phase of Figure 2,
+RippleMem is motivated by event segmentation
+accounts (Zacks et al., 2007; Baldassano et al.,
+2017) and converts interaction history into cue-
+rich episodic memory units. Given a dialogue
+trace, we process it as contiguous turn-level win-
+dows {Wt} with local overlap to preserve conti-
+nuity across window boundaries. Each window is
+passed to a schema-guided LLM extractor, which
+returns a JSON list of memory units and may re-
+turn an empty list when the window contains no
+durable event, preference, commitment, observa-
+tion, or plan worth storing. The outputs are val-
+idated against the memory schema before being
+written to the memory bank.
+Each memory unit follows a fixed schema:
+mi = (ri,v i, Pi, Li, Ti),(1)
+where ri is a canonicalized event restatement that
+can be interpreted independently of the original
+dialogue window, vi is the dense </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>After memory construction, RippleMem organizes
+the memory bank as a sparse weighted event graph
+G= (M,E) . As shown in Figure 2, each node
+is a memory unit, and E=E sem ∪ Estr contains
+typed links retained after association scoring. Each
+retained edge carries its corresponding association
+score as the edge weight and serves as a potential
+recollection path between two memory units.
+Semantic association.Semantic association cap-
+tures meaning-level proximity between memory
+restatements. Since each memory unit has a dense
+representationv i, RippleMem computes
+ssem(i, j) = cos(vi,v j).(2)
+This channel preserves conceptual continuity in the
+graph, enabling a recalled event to cue semantically
+related memories during recollection.
+Structural association.Structural association
+captures shared grounded episodic cues. For a
+pair of memory units, RippleMem computes a cue-
+similarity vector uij = </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[u Pij, uLij, uTij]. Here uPij
+and uLij are Jaccard overlaps over canonicalized
+participant and location fields. For temporal cues,
+RippleMem assigns higher compatibility to over-
+lapping or nearby intervals:
+uTij =
+(
+1, T i ∩T j ̸=∅,
+exp(−∆(Ti, Tj)/τ),otherwise, (3)
+where ∆(Ti, Tj) is the gap between two non-
+overlapping intervals and τ is a fixed temporal
+decay scale.
+RippleMem aggregates cue-level similarities
+into a structural compatibility score over compara-
+ble cue types:
+sstr(i, j) =
+P
+x∈{P,L,T} βxIxuxijP
+x∈{P,L,T} βxIx
+,(4)
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hybrid initial recall.As shown in the read phase
+of Figure 2, RippleMem begins recollection by ex-
+tracting retrieval cues cq from a query q, includ-
+ing semantic, lexical, and grounded episodic cues.
+Consistent with the encoding-specificity view of
+retrieval (Tulving and Thomson, 1973), these cues
+instantiate three complementary recall views:
+C0 =C sem ∪C lex ∪C cue,(5)
+where Csem, Clex, and Ccue are obtained through
+semantic search, lexical matching, and structured
+cue matching, respectively. We initialize the cur-
+rent evidence state as C←C 0 and update it after
+each recollection round.
+Memory-anchor planning.Given the current
+evidence state C, RippleMem invokes a schema-
+constrained recollection controllerΠ rec:
+(dr, Ar, gr, sr) = Πrec(q, cq, C).(6)
+The output specifies whether to continue (dr), the
+selected anchors ( Ar ⊆C ), the missing-support
+target (gr), and an optional stop </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reason (sr). Given
+the current evidence state C, the controller decides
+whether further recollection is needed. If so, it se-
+lects anchors that are central to the query or likely
+to evoke missing support through graph associa-
+tions, and defines gr using a target restatement and
+optional structured cues.
+Anchor-local expansion.Given a valid plan,
+RippleMem expands only from the selected an-
+chors within a bounded graph neighborhood:
+Ur ={m∈ M \C|dG(m, Ar)≤h}.(7)
+Here dG is computed on the union graph induced
+by semantic and structural edges, while subsequent
+5
+Algorithm 1Adaptive associative recollection
+Require:queryq, query cuesc q, memory graphG
+Require:initial evidenceC 0, hop limith, round budgetR
+1:C←C 0
+2:forr= 1toRdo
+3:(d r, Ar, gr, sr)←Π rec(q, cq, C)
+4:ifd r =STOPorA r =∅then
+5:break
+6:end if
+7:U r ←LocalNeighbors(G, Ar, h)\C
+8:S r ←SelectSupport(U r, gr, Ar)
+9:ifS r </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidence consolidation.As shown in the evi-
+dence assembly component of Figure 2, Ripple-
+Mem converts the final evidence state C into a
+budgeted evidence context for response generation.
+It first consolidates memories by memory-unit iden-
+tity. If the same memory unit is reached through
+multiple recall views, anchors, or anchor-local ex-
+pansion paths, RippleMem keeps a single copy and
+merges its provenance information, producing a
+consolidated memory set ¯C.
+RippleMem then applies a deterministic source-
+aware ordering to ¯C. The score combines query–
+memory alignment, retrieval provenance, and an-
+chor status:
+ρ(m) =λ qa(q, m) +λpπ(m) +λ aIanc(m),(8)
+where a(q, m)is the normalized semantic align-
+ment between the query and the memory restate-
+ment, π(m) summarizes retrieval-source rank,
+source score, and expansion-path support, and
+Ianc(m) indicates whether m served as a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method Multi-Hop Temporal Open Domain Single Hop AverageF1↑B1↑J↑ F1↑B1↑J↑ F1↑B1↑J↑ F1↑B1↑J↑ F1↑B1↑J↑
+Full-Context 32.06 23.63 61.70 44.39 33.23 50.78 21.60 17.88 53.13 50.72 44.88 81.57 44.17 36.83 69.74
+Mem0 32.42 24.70 62.06 47.91 42.03 64.49 20.20 15.56 53.13 39.31 34.70 62.54 38.65 33.20 62.27
+Mem0g 34.43 25.91 68.44 51.41 44.47 64.80 22.68 16.93 57.29 41.84 36.81 66.59 41.28 35.17 65.97
+Zep 30.64 22.89 66.31 49.05 37.97 70.72 22.55 18.60 60.42 49.08 42.87 84.30 43.98 36.68 76.69
+MemGAS 16.70 13.09 64.89 15.63 10.01 48.91 12.15 9.04 56.25 23.10 13.92 71.58 19.69 12.65 64.68
+M-Flow 33.76 26.39 72.34 42.83 36.31 61.68 15.51 12.10 61.46 40.48 31.69 83.74 38.18 30.46 75.67
+REMem 26.28 20.09 71.99 35.77 24.63 82.55 23.69 19.60 61.46 37.54 28.45 83.47 34.24 25.57 79.81
+SimpleMem 37.12 29.9878.01 56.92 42.77 76.01 24.75 19.77 63.54 55.45 49.21 89.42 50.48 42.51 82.92
+RF-Mem† 37.04 29.00 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>75.89 59.62 45.15 80.69 26.54 21.8768.75 54.14 48.00 89.42 50.43 42.30 83.83
+RippleMem 38.58 31.1277.67 62.37 47.29 85.67 25.71 20.9370.83 56.44 49.79 92.75 52.49 44.05 87.14
+Table 1: Main LoCoMo results. We report F1, BLEU-1 (B1), and LLM-as-a-Judge accuracy (J). RF-Mem† uses
+RippleMem&#x27;s extracted memory units with a matched per-question evidence budget. Bold denotes the best result.
+Metrics.For LoCoMo, we report F1, BLEU-1,
+and LLM-as-a-Judge accuracy. F1 and BLEU-1
+measure lexical overlap with reference answers,
+while the judge score evaluates semantic cor-
+rectness beyond exact surface matching. For
+LongMemEval-S, we report binary LLM-as-a-
+Judge accuracy following its accuracy-style evalu-
+ation protocol. Appendix A.3 and Appendix A.4
+provide metric aggregation and judge details.
+Implementation Details.Unless otherwise spec-
+ified, GPT-4.1-mini is the backbone LLM for mem-
+ory </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 1 and 2 summarize the main results for Lo-
+CoMo and LongMemEval-S. We highlight three
+key observations.
+Consistent overall gains across benchmarks.
+RippleMem achieves the best overall performance
+on both benchmarks. On LoCoMo, it obtains
+52.49% F1, 44.05% BLEU-1, and 87.14% LLM-
+as-a-Judge accuracy. Against the strongest baseline
+for each metric, RippleMem relatively improves
+F1 and BLEU-1 over SimpleMem by 3.98% and
+3.62%, respectively, and judge accuracy over RF-
+Mem by 3.95%. On LongMemEval-S, RippleMem
+achieves the best overall accuracy in both compar-
+ison groups, reaching 84.80% under the Simple-
+Mem evaluation setting and 86.60% under the Ev-
+erMemOS evaluation setting. These results show
+that RippleMem provides stable gains under both
+dialogue-level and full-history long-term memory
+evaluation settings.
+Larger gains on evidence-distributed questions.
+The improvements are </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matters.Association-
+and recollection-style baselines provide compet-
+itive memory access signals. RF-Mem achieves
+the strongest baseline judge score on LoCoMo un-
+7
+Setting Method SS-User Multi-S SS-Pref Temp. Reas Know. Upd SS-Asst Overall
+SimpleMem
+setting
+Full-Context 47.14 30.08 60.00 27.06 41.03 32.14 35.40
+Mem0 87.14 50.37 63.33 40.60 69.23 48.21 58.40
+LightMem 88.57 47.37 76.6785.71 92.3021.43 69.20
+SimpleMem 85.71 60.92 76.67 83.46 79.48 75.00 75.80
+RippleMem 97.14 78.20 96.6776.70 91.0389.29 84.80
+EverMemOS
+setting
+MemU 67.14 42.10 77.67 17.29 41.02 19.64 38.40
+Zep 92.90 47.40 53.30 54.10 74.40 75.00 63.80
+Mem0 82.86 63.15 90.00 72.18 66.67 26.78 66.40
+MemOS 95.71 70.6796.6777.44 74.26 67.86 77.80
+EverMemOS 97.1473.68 93.33 77.4489.7485.71 83.00
+RippleMem 95.7180.4583.3384.2188.4694.64 86.60
+Table 2: Main results on LongMemEval-S. We report LLM-as-a-Judge accuracy (%). SS </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct ablations on LoCoMo to isolate the
+contributions of structural cues, anchor-local graph
+expansion, and planned recollection. The backbone
+model, memory extraction, and answer generation
+are kept fixed; only the corresponding memory-
+access component is varied. Full ablation results
+with F1, BLEU-1, and judge accuracy are provided
+in Appendix B.3. A separate controlled replace-
+Method Build (s)↓Build Tok.↓Ans. Ctx.↓J↑
+Mem0g 3623.63 4,243,278628.1765.97
+Zep 3532.03 6,037,130 1,629.50 76.69
+RippleMem117.51 87,0971,471.9387.14
+Table 3: Phase-level cost comparison on LoCoMo.
+Build time and build tokens are averaged per dialogue;
+answer-context tokens are averaged per question. J de-
+notes overall LLM-as-a-Judge accuracy.
+ment study of the edge-construction mechanism is
+reported in Appendix B.4.
+Figure 3 shows that removing graph expansion
+causes the largest drop in judge accuracy, </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 decomposes efficiency into offline mem-
+ory construction and answer-time evidence con-
+text. Compared with Mem0 g and Zep, Ripple-
+Mem reduces construction time by approximately
+30× and construction-stage tokens by 48.7–69.3×.
+Meanwhile, it maintains a relatively compact aver-
+age answer-context budget of 1,471.93 tokens per
+question and achieves the strongest overall judge
+accuracy. These results demonstrate a favorable
+phase-level trade-off between persistent-memory
+construction, answer-time context size, and down-
+stream effectiveness. The additional cost of query-
+time recollection control is analyzed separately in
+8
+Appendix B.5.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RippleMem is evaluated primarily on text-only
+long-term conversational memory benchmarks.
+This setting does not cover multimodal interaction,
+embodied agents, or tool-use environments, where
+memory may involve visual observations, actions,
+and external tool states. Extending associative rec-
+ollection to such settings remains an important di-
+rection for future work.
+RippleMem uses LLM-mediated operations for
+memory extraction, query analysis, and recollec-
+tion planning. While these operations enable flexi-
+ble memory construction and adaptive recollection,
+they add latency and cost compared with single-
+pass retrieval baselines. Some components can be
+cached, batched, or executed asynchronously, but
+further improving end-to-end efficiency remains
+useful for large-scale deployment.
+Finally, current benchmarks provide limited
+stress tests for continuously growing personal mem-
+ory over </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use an LLM-as-a-Judge protocol to evaluate
+semantic correctness when lexical overlap is insuf-
+ficient for long-form memory answers. The judge
+receives only the question, the reference answer,
+12
+and the generated answer, and returns a binary cor-
+rectness label. The same judge model is used for
+all methods within each evaluation setting, with
+temperature set to zero. The judge prompt is pro-
+vided in Appendix E. For LoCoMo, GPT-4.1-mini
+is used as the judge. For LongMemEval-S, the
+judge follows the corresponding prior-aligned set-
+ting described in Appendix A.1.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 reports the benchmark-specific settings
+used by RippleMem. All values are fixed before
+evaluation and are not tuned per question or per
+category. The round budget R counts additional
+anchor-local recollection rounds after first-hop re-
+call; we setR= 1for all reported experiments.
+Setting LoCoMo LongMemEval-S
+Memory window 40 turns 10 turns
+Window overlap 2 turns 0 turns
+Semantic recall top-k10 15
+Lexical recall top-k5 8
+Structured recall top-k5 8
+Expansion hops 2 2
+Max anchors 3 3
+Semantic expansion top-k5 5
+Structural expansion top-k5 5
+Final evidence budget 30 30
+Additional recollection roundsR1 1
+Table 4: Benchmark-specific implementation settings
+for RippleMem.
+Table 5 reports the graph construction settings
+used by RippleMem. These values are also fixed
+before evaluation.
+Setting Value
+Semantic edge candidate pool 20
+Cue-based edge candidate pool 20
+Max semantic edges per </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>node 6
+Max structural edges per node 6
+Semantic edge threshold 0.85
+Structural edge threshold 0.60
+Participant cue weight 0.50
+Location cue weight 0.20
+Temporal cue weight 0.30
+Temporal decay scale 7 days
+Table 5: Graph construction settings used by Ripple-
+Mem.
+Source-aware ordering weights.The evidence
+ordering score uses fixed weights across all experi-
+ments. We set λq = 1.25, λp = 1.0, and λa = 0.05
+for all experiments. The provenance term π(m) ag-
+gregates retrieval-source contributions with fixed
+Method J↑Answer Ctx.↓
+MemPalace (Top-5) 81.75 3,802.01
+MemPalace (Top-10) 86.69 7,502.59
+RippleMem87.14 1,471.93
+Table 6: Aligned end-to-end comparison on LoCoMo
+Categories 1–4. J denotes LLM-as-a-Judge accuracy,
+and answer-context tokens are averaged per question.
+Top-10 is MemPalace&#x27;s documented LoCoMo configu-
+ration.
+source weights: semantic search 1.0, lexical search
+0.75, cue-based </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>questions rather than by macro-averaging the
+nine subtask scores.
+Results.RippleMem achieves the highest overall
+accuracy of 54.75%, representing relative improve-
+ments of 28.13% over MemOS and 4.44% over the
+budget-matched RF-Mem baseline. It performs
+best on seven of the nine subtasks: single-hop,
+multi-hop, temporal, constraint, proactivity, update,
+and role. The gains therefore extend beyond fac-
+tual retrieval to questions requiring cross-group
+evidence integration, evolving-memory resolution,
+and role-sensitive reasoning. Its improvement
+over RF-Mem under matched memory units and
+evidence budgets further indicates that evidence-
+conditioned associative recollection contributes be-
+yond the use of recollection-style retrieval alone.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct a replacement ablation to examine
+whether RippleMem&#x27;s typed association scoring
+can be replaced by LLM-based edge decisions.
+We construct a controlled variant, denoted LLM-
+EDGE, in which only the edge-decision mechanism
+is replaced by GPT-4.1-mini, while all other com-
+ponents remain unchanged. The extracted mem-
+ory units, candidate pool, per-node degree budget,
+recollection controller, graph expansion, answer
+generator, and judge remain unchanged. Both vari-
+ants consider the same union of semantic top-20
+and cue-based top-20 candidates. For each can-
+didate pair, the verifier predicts SEM-SUPPORTS,
+STRUCT-SUPPORTS, BOTH, or NONE. Lexical
+matching remains a query-time recall channel and
+does not create persistent graph edges in either vari-
+ant.
+Table 9 reports the effectiveness comparison.
+The LLM-based verifier improves multi-hop judge
+accuracy from 77.67 to 79.79, </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>indicating that flex-
+ible edge judgments can recover useful relations
+in some cases. However, it does not improve over-
+all performance, obtaining 86.62 judge accuracy
+compared with 87.14 for RippleMem.
+Table 10 compares the corresponding offline
+construction costs. LLM-EDGErequires approxi-
+mately 27.7× more construction tokens and 33.0×
+more construction calls. RippleMem&#x27;s construction
+calls arise from memory extraction, whereas LLM-
+EDGEadditionally invokes one batched candidate-
+edge verification call per source memory. Thus,
+although LLM-mediated edge decisions benefit
+particular question types, RippleMem&#x27;s typed as-
+sociations provide a stronger overall accuracy–
+construction-cost trade-off.
+14
+Method Fine-Grained Recall Memory Awareness Profile Understanding OverallSingle Multi Temp. Const. Proact. Update Style Skill Role
+Full Context 84.18 1.62 9.14 62.91 27.83 40.31 39.7634.92 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Echo Distillation: Language Model Self-Improvement with Repeated Teacher Prompts</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
+          <h1>Echo Distillation: Language Model Self-Improvement with Repeated Teacher Prompts</h1>
+          <p class="hero-copy">Deniz Özcan</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.10980v1">Open paper</a>
+            <a class="paper-detail-link" href="echo-distillation-language-model-self-improvement-with-repeated-teacher-prompts-38ff553e.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Deniz Özcan</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-07</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-07</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.10980">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Self-improving AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Repeating a prompt can improve a language model&#x27;s predictions, at the cost of a longer input at inference. We test whether a frozen model&#x27;s predictions under prompt repetition provide better fine-tuning targets for a student that receives a single copy. Echo Distillation uses the same checkpoint as a frozen teacher...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Quality screened</h2>
+      <p>This work demonstrates excellent experimental hygiene, featuring controlled comparisons, proper statistical uncertainty quantification, multi-checkpoint replications, and sober claims that clearly delineate where the technique works and where it fails [E0689d00c64b40908-B0023, E0689d00c64b40908-B0036, E0689d00c64b40908-B0057].</p>
+      <p>The manuscript explicitly addresses its scope boundaries, noting that performance gains are task-dependent, fail to generalize on five-shot GSM8K or sentiment/NLI benchmarks, and leave underlying internal attention mechanisms partially unexplained [E0689d00c64b40908-B0003, E0689d00c64b40908-B0036].</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:32:35.657134+00:00.</p>
+        <p>Coverage: 73385 of 73385 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Repeating a prompt can improve a language model&#x27;s predictions, at the cost of a longer input at inference.
+We test whether a frozen model&#x27;s predictions under prompt repetition provide better fine-tuning targets for
+a student that receives a single copy. Echo Distillation uses the same checkpoint as a frozen teacher and as
+the starting point for a LoRA student. The teacher sees two copies of each training prompt, while the student
+sees one copy during both fine-tuning and evaluation. A matched student learns from targets generated by
+the same teacher with one copy. On Qwen3.5-4B, Echo improves exact match by 6.8--12.6 percentage points
+over this control across five synthetic list retrieval tests. The NameIndex gains replicate on two additional
+checkpoints. Using 1,536 arithmetic questions written and answered by the same model, Echo raises short-
+answer accuracy over the frozen </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>single-copy checkpoint from 60.40% to 65.60% on SV AMP and from 23.67%
+to 37.89% on MultiArith. The corresponding gains over the matched student are 4.93 and 13.94 points. On
+standard five-shot GSM8K, Echo shows no clear advantage over the control with either GSM8K or ASDiv
+training questions. Some non-arithmetic comparisons favor the control. Prompt repetition can support task-
+specific self-improvement while preserving the original input at deployment. Its value depends on the task and
+evaluation protocol.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Echo and Control start from the same checkpoint and learn from the same single-copy questions. Their
+targets come from a frozen copy of that checkpoint that sees two prompt copies for Echo and one for
+Control. Echo minus Control estimates the incremental effect of changing the teacher&#x27;s input under a
+common training recipe. We use self-improvement to mean a gain over the frozen single-copy checkpoint on
+held-out questions. This contrast includes the effect of adapting to the task. Figure 1 illustrates the training
+setup and selected list results.
+The clearest gains occur on two synthetic list tasks. We examine their robustness across test lists, model
+checkpoints, and an alternative NameIndex teacher that selects from two samples. We also study short-
+answer arithmetic with existing and model-generated training questions. Five-shot GSM8K, tasks outside
+arithmetic, and comparisons with </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let x denote the user message, including task instructions, and let C apply the native chat template and
+assistant prefix. Let R1(x) = x and R2(x) concatenate two copies of x separated by a blank line in the same
+user turn. A frozen checkpoint provides targets from C(Rb(x)) for b = 1 (Control) or b = 2 (Echo). Both
+students start from that checkpoint, receive C(x), and update only low-rank adapters [31].
+T ext targets. For NameIndex and the short-answer runs, a teacher generates each answer before training.
+Given teacher answer tokens y(b)1:L, including the end-of-sequence token, the per-token losses are
+− log pθb
+(
+y(b)t | C(x), y(b)&lt;t
+)
+, 1 ≤ t ≤ L.
+Prompt tokens are masked in the loss. Grouping examples by sequence length means that differences in
+answer length can also change batch composition.
+Figure 2 shows how the two teachers produce different text targets for one NameIndex </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation conditions. Base and Repeated evaluate the frozen checkpoint on one or two copies of
+the test question. Control and Echo evaluate the adapters trained with one- or two-copy teacher targets,
+respectively. Both students answer single-copy inputs. All four conditions share test items, decoding settings
+and scoring within each comparison. Reference answers are used for evaluation and for explicitly identified
+reference-assisted training or diagnostics. Figure 3 summarizes the four conditions. Appendix K provides
+list prompts and examples.
+Repeat the prompt at test time
+Base Frozen, one copy
+Repeated Frozen, two copies
+Repeated minus Base
+Gain from a longer test prompt.
+Repeat the prompt for the teacher
+Control One-copy teacher targets
+Echo Two-copy teacher targets
+Echo minus Control
+Gain from changing the training targets.
+Both students are tested with one copy. All four use the </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and queries to replicate NameIndex on
+Llama-3.2-3B-Instruct [33] and Qwen3.5-9B [34].
+MiddleMatch. This task adapts the neighbor search test of Leviathan et al. [2]. Each ordered pair of
+neighbors has one match. We train on 4,096 lists of 40 digits and evaluate the resulting students on 2,048
+new lists at each of two lengths, 40 and 80.
+4
+Scoring the list tasks. On Qwen3.5-4B we use greedy decoding without examples or thinking and allow
+up to 256 output tokens. We evaluate with LM Evaluation Harness [35] and serve the models in BF16 with
+vLLM 0.18.0 [36]. We compare the answer with the name or digit computed from the list, ignoring case,
+surrounding whitespace, and a final period. The training and test lists are disjoint. Appendix E gives the
+settings for the additional models.
+Arithmetic and science benchmarks. The arithmetic transfer runs request a final number and score
+the leading </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>number in the response. We train on ASDiv [37] and test on SV AMP [38], or train on GSM8K
+[39] and test on ASDiv and MultiArith [40]. For OpenBookQA [41], we train on its official training split
+after removing exact matches to test questions under normalization. We evaluate on its official test split
+by matching the generated option letter. In these comparisons, all training targets come from the teacher.
+We also study model-generated training inputs on arithmetic and four other domains. Sections 5.B and 5.C
+give the split sizes and scoring details.
+Standard GSM8K. We evaluate the same adapters trained on the 7,473 GSM8K questions or 2,305
+ASDiv questions on all 1,319 official GSM8K test problems. The adapters train on generated short answers.
+At test time, the built-in LM Evaluation Harness task presents its five default worked examples and uses
+the original question format. We apply </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>limited information about training variability.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table I reports the primary comparisons using existing questions or generated lists. Figure 5 plots selected
+Echo--Control contrasts. Section 5.C reports results using model-written training questions.
+A. List Retrieval
+Echo improves over Control on all five Qwen3.5-4B list tests (Table I). On the original NameIndex split, it
+gains 10.81 pp over Control and 11.31 pp over Base. On MiddleMatch, Echo gains 12.63 pp at the training
+length of 40 digits and 6.82 pp at 80 digits. Echo also scores 1.92--4.69 points above frozen repetition, with
+intervals above zero on four tests (Table V).
+Selecting from multiple single-copy answers. We train a third student with targets selected from two
+single-copy samples. The selector prefers the most frequent in-list name and breaks ties using mean token log
+probability. The sampled teacher answers 908 training questions correctly, compared with 937 for </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>final column shows the difference in percentage points and its paired
+95% interval. Intervals resample questions and paired runs except for standard GSM8K, where the fitted runs are fixed.
+The arithmetic transfer group uses short numerical answers. The standard GSM8K group uses five worked examples
+and the strict-match score.
+Test or train → test Test n Base Repeated Control Echo Echo − Control [95% CI]
+Controlled list tests
+NameIndex original 2,048 22.51 30.71 23.01 33.82 +10.81 [8 .14, 13.75]
+NameIndex holdout 2,048 22.02 31.64 22.35 33.56 +11.21 [8 .27, 14.52]
+NameIndex confirmation 2,048 21.78 30.81 23.34 35.50 +12.16 [8 .64, 15.58]
+MiddleMatch-40 2,048 38.96 48.88 39.26 51.89 +12.63 [9 .91, 15.35]
+MiddleMatch-80 2,048 26.42 32.13 27.77 34.59 +6.82 [4 .69, 8.98]
+Arithmetic transfer from existing questions
+ASDiv → SV AMP 1,000 56.50 74.00 56.47 67.20 +10.73 [8 .70, 12.80]
+GSM8K → </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ASDiv 2,305 55.79 67.33 56.05 65.02 +8.97 [7 .62, 10.31]
+GSM8K → MultiArith 600 12.33 34.67 12.56 28.22 +15.67 [11 .94, 19.61]
+Other benchmarks
+OpenBookQA 500 86.00 89.00 85.93 86.67 +0.73 [ −1.13, 2.60]
+Standard five-shot GSM8K
+GSM8K → GSM8K 1,319 90.67 90.45 90.27 90.78 +0.51 [ −0.40, 1.49]
+ASDiv → GSM8K 1,319 90.67 90.45 91.15 90.65 −0.51 [ −1.34, 0.33]
+Echo minus control (pp)
+-10
+-5
+0
+5
+10
+15
+20
+NameIndex
+original
+MiddleMatch
+40 digits
+MiddleMatch
+80 digits
+ASDiv →</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>problems. After checking
+formatting and test overlap, we keep 1,536 training questions. We evaluate the three matched adapter
+pairs on all 1,000 SV AMP questions and all 600 MultiArith questions. On SV AMP, Echo scores 65.60%,
+up from 60.40% for Base, and leads Control by 4.93 points. The subset on which frozen repetition changes
+an incorrect answer to a correct one contributes 4.33 points to the full-test contrast. This decomposition
+groups test items by observed teacher behavior. On MultiArith, Echo scores 37.89%, up from 23.67% for
+Base, and leads Control by 13.94 points. The frozen model still scores higher with repeated input on both
+tests. Table III gives the full results. Appendix H reports the separate studies of training-question selection.
+Science, reading, sentiment and inference. With 1,024 generated training inputs per domain, Echo
+improves SQuAD F1 by 0.79 points over </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Control and loses 1.19 accuracy points on SST-2. Intervals for gains
+over Base are inconclusive across the six primary tests. The two teachers&#x27; normalized training answers agree
+7
+T ABLE III. Short-answer accuracy (%) after fine-tuning on 1,536 model-written questions. The two rows use the full
+SV AMP and MultiArith tests. All four conditions within a row use the same backend and a 24-token limit. The SV AMP
+run uses Transformers, and the MultiArith run uses LM Evaluation Harness with vLLM. Differences are in percentage
+points with 95% intervals paired over questions and training runs.
+Test Test n Base Repeated Control Echo
+Echo − Base
+[95% CI]
+Echo − Control
+[95% CI]
+Full model-written bank (1,536 inputs, 3 runs)
+SV AMP 1,000 60.40 76.40 60.67 65.60 +5.20 [3 .13, 7.30] +4 .93 [2 .53, 7.50]
+MultiArith 600 23.67 51.17 23.94 37.89 +14.22 [9 .50, 19.44] +13 .94 [6 .89, 22.00]
+on 96.2% of </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the science inputs and 97.0% of the sentiment inputs. On generated inference pairs, repetition
+raises the predicted neutral share from 70.7% to 81.3%, while the held-out SNLI reference share is 32.8%.
+In a one-run reading follow-up with distractors, Echo improves SQuAD F1 by 0.32 points over Base
+([0.07, 0.57]) and 0.02 over Control ( [−0.20, 0.25]). Echo trails Control on SNLI in both one-run follow-
+ups. On constructed relations, repetition raises the teacher&#x27;s accuracy by 12.50 points on the generated
+training data, while the resulting student scores 87.42% on SNLI against Control&#x27;s 88.83%. The follow-up
+intervals are conditional on the fitted adapters. Appendix I reports the domain scores and English XQuAD
+results.
+D. OpenBookQA and Five-Shot GSM8K
+OpenBookQA. Repeating the prompt raises frozen accuracy from 86% to 89%. Echo&#x27;s gain over Control
+is 0.73 pp, with a paired 95% interval </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of [−1.13, 2.60]. The two teachers produce the same normalized answer
+on 4,528 of 4,934 training questions. For most examples, the teacher&#x27;s choice of answer therefore gives the
+student the same supervision signal. An overlap-screened evaluation on the official development set also has
+an interval that spans zero. Appendix G gives the checks and the development-set scores.
+Standard five-shot GSM8K. The frozen model scores 90.67% with one copy and 90.45% with two. For
+the adapters trained on GSM8K, Echo leads Control by 0.51 pp, with a paired interval of [−0.40, 1.49]. For
+the ASDiv-trained adapters, Echo trails by 0.51 pp, with an interval of [−1.34, 0.33]. The two training sources
+share the same test questions. Both estimated differences are small, and the flexible scoring filter gives the
+same conclusions. Appendix F gives the scoring and overlap checks and reports an earlier </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The list experiments support repetition-conditioned supervision under the tested training recipe. The effects
+could reflect improvements in training labels, changes in which mistakes are made, or other differences
+induced by the teacher prompt. The frozen-model attention probe changes token visibility within the user
+message and improves several list scores (Appendix L). A mechanism in the adapted student remains
+untested.
+NameIndex replicates across three checkpoints with shared fixtures. The other tasks use one checkpoint, and
+several comparisons reuse test sets and fitted adapters. The short-answer arithmetic gains coexist with small,
+uncertain effects on five-shot GSM8K. Question-level resampling and one-run follow-ups provide limited
+evidence about the repeatability of the smaller effects. We did not record a systematic development-set
+hyperparameter search.
+The overlap screens </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NameIndex split Base Repeated Control Echo Echo − Control [95% CI]
+Llama-3.2-3B-Instruct
+Original 10.50 21.83 10.51 19.47 +8.95 [7 .57, 10.35]
+Holdout 10.11 22.36 9.44 19.19 +9.75 [8 .35, 11.21]
+Confirmation 9.47 21.63 9.54 20.77 +11.23 [9 .38, 13.04]
+Qwen3.5-9B
+Original 27.49 47.36 27.33 45.57 +18.25 [15 .98, 20.70]
+Holdout 26.90 46.53 26.94 46.00 +19.06 [16 .89, 21.24]
+Confirmation 28.81 47.36 29.31 45.56 +16.24 [14 .31, 18.23]</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matched runs,
+both adaptations and the checkpoint without further training answer the same 11 of 17 test questions
+correctly. The observed difference is zero. The small, topic-disjoint test leaves the effect on the broader
+curriculum uncertain.
+T ABLE XIII. Model-generated training inputs outside arithmetic. Scores are percentages. EM is exact match.
+Intervals are per test. The one-run follow-ups resample test questions with adapters held fixed. Reading intervals
+do not account for passage clustering.
+Test Test n Base Repeated Control Echo Echo − Control [95% CI]
+Directly generated inputs (1,024 per domain, 3 runs)
+ARC-Challenge 1,172 91.30 92.66 91.41 91.47 +0.06 [ −0.60, 0.65]
+OpenBookQA 500 85.80 88.60 86.60 85.20 −1.40 [ −3.00, 0.20]
+SQuAD (EM) 10,570 76.25 77.46 75.01 75.98 +0.97 [ −0.81, 2.50]
+SQuAD (F1) 10,570 89.46 90.53 89.02 89.81 +0.79 [0 .13, 1.41]
+SST-2 872 94.61 93.69 </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>94.69 93.50 −1.19 [ −2.48, −0.11]
+SNLI 9,824 87.82 84.99 87.25 86.59 −0.66 [ −3.03, 0.97]
+Reading with distractors (352 inputs, 1 run)
+SQuAD (EM) 10,570 76.25 77.46 76.47 76.10 −0.37 [ −0.77, 0.04]
+SQuAD (F1) 10,570 89.46 90.53 89.76 89.78 +0.02 [ −0.20, 0.25]
+Balanced writing instructions (768 inputs, 1 run)
+SNLI 9,824 87.82 84.99 85.74 85.18 −0.56 [ −0.91, −0.22]
+Constructed logical contrasts (384 inputs, 1 run)
+SNLI 9,824 87.82 84.99 88.83 87.42 −1.41 [ −1.86, −0.98]
+T ABLE XIV. English XQuAD exact match and token F1 (%) for both generated reading datasets. The last column
+gives the paired difference in percentage points. The experiment with distractors has one training run and resamples
+test items within that run.
+Test Test n Base Repeated Control Echo Echo − Control [95% CI]
+Directly generated reading inputs (1,024 inputs, 3 runs)
+XQuAD English (EM) 1,190 66.47 67.56 64.76 64.54 </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1,591 958 1,615 974
+Disabled, natural 1 128 5.3 5.2 5.2 230 231 231 231
+Disabled, one token 32 512 49.9 28.0 49.8 1,418 645 1,418 645
+Enabled, reset 128 1,024 45.2 25.6 45.4 5,388 3,365 5,503 3,395
+Enabled, 128 primed 128 512 45.1 25.5 45.2 5,757 3,803 5,772 3,804
+MiddleMatch-80
+Disabled, natural 128 2,048 37.7 20.1 37.9 6,608 3,427 6,608 3,427
+Disabled, one token 32 512 39.5 20.9 39.8 1,768 805 1,768 805
+Enabled, reset 128 1,024 37.7 19.5 38.0 6,802 3,404 6,802 3,404
+Enabled, 128 primed 128 512 37.5 23.0 37.8 6,791 3,550 6,791 3,550
+Enabled, 512 primed 128 512 37.7 19.5 37.8 6,778 3,550 6,778 3,550
+At concurrency 128 without caching, Echo processes 210.74 versus 410.48 input tokens on average for
+NameIndex and 282.00 versus 553.00 for MiddleMatch-80. Echo scores 33.40% versus 30.87% for Repeated
+on NameIndex confirmation ( +2.53 pp, 95% CI [1.07, 3.92]). Echo scores 33.42% versus </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Self-improving AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Method / system type</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Key contribution</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Evidence / evaluation</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Relation to agentic memory</dt>
+              <dd class="structured-empty">Not extracted yet</dd>
+              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 59/100</li>
+              <li>Screening category: Self-improving AI</li>
+              <li>Tags: Self-improving AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-07</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:16:45</li><li>Last seen by Paper Scout: 2026-12-08 15:20:59</li></ul>
+            <ul><li>arXiv: 2612.10980</li><li>arXiv IDs: 2612.10980</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="echo-distillation-language-model-self-improvement-with-repeated-teacher-prompts-38ff553e.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Echo Distillation: Language Model Self-Improvement with Repeated Teacher Prompts. Deniz Özcan. 2026-12-07. https://arxiv.org/abs/2612.10980v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>GenViC: Learning to Generate, Verify, and Commit for Agentic Long Audio-Video Generation</h1>
           <p class="hero-copy">Yijun Liu, Zeyue Xue, Yanwen Ma, Xiaoxiao Ma, Junhao Zhuang, Jiaqi Shi, Yuming Li, Zijian Lin, Shijia Ge, Xuying Zhang, Haoran Li</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,163 @@
             <p>Long, coherent multi-shot audio-video generation requires more than independently generating and concatenating short clips. Each realized shot may introduce identity, action, dialogue, or audio errors that enter persistent memory and propagate to subsequent shots. Existing agentic systems provide planning, retrieval...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Quality screened</h2>
+      <p>The work presents a clear, well-scoped contribution with thorough empirical validation. The restorable-prefix formulation addresses high compute barriers in long-form generation RL, and results show robust corroboration across multiple independent metrics and user studies.</p>
+      <p>The authors explicitly acknowledge limitations including generator capability bottlenecks, potential distribution shift from cached prefixes, and the need for human verification due to potential verifier bias and reward hacking.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:36:04.092519+00:00.</p>
+        <p>Coverage: 76328 of 76328 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>procedure screens the accepted me-
+dia. Supervised fine-tuning (SFT) on tool-use demonstra-
+tions initializes the policy, and group relative policy opti-
+mization (GRPO) [25] compares current-shot trajectories
+restored from the same cached prefix. Restoration avoids
+regenerating earlier shots while exposing the policy to dif-
+ferent positions in a story. Fig. 1 summarizes the execution
+loop, and Fig. 2 presents the full architecture.
+Our contributions are:
+•A learned GVC agent for long multi-shot audio-video
+1
+arXiv:2612.01798v2  [cs.AI]  2 Dec 2026</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solidation
+Shot rubric verification.For every shot textx t, we con-
+struct a shot rubricR t that lists the required entities and
+identity attributes, wardrobe and object constraints, dia-
+logue and speaker, scene and ambience, action beats, and
+shot boundary or cut requirements. The verifier evaluates
+the generated video and audio against each applicable item
+inR t rather than judging only a global aesthetic score. It re-
+turns an item-level rubric report with pass or fail status and
+a repair diagnosis. The rubric activates only requirements
+present in the shot, so a shot without dialogue receives no
+speech-related penalty.
+Verification and control transitions.After every GEN-
+ERATEstep, the environment runs the verifier and appends
+its report to[CRITIC]; verification is a fixed environment
+operation. The Director then emits ACCEPTwith one of two
+outcomes. Withaccept, COMMITselects a </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>composition.We compute
+one return after each rolloutτ. The rubric scoreS rub is the
+pass rate over all applicable items;S hps is HPSv3++ [18]
+against the original task text; andS fmt averages parseabil-
+ity, action validity, argument validity, and transition con-
+sistency. This follows the use of human-preference and
+rubric-aware reward models for visual generation, includ-
+ing HPSv3 and HPSv3++ [18, 22], VideoReward [16], and
+Z-Reward [12]. The objective calibrates each reward source
+to[0,1]with fixed bounds(ℓ j, hj). The calibrated rewards
+and the final trajectory return are
+
+
+
+bSj(τ) = Sj(τ)−ℓ j
+hj −ℓ j
+,
+eRj(τ) = clip[0,1]
+ bSj(τ) ,
+R(τ) =λ rub eRrub +λ hps eRhps +λ fmt eRfmt.
+(6)
+Here, bSj is the affine-normalized score and eRrub mea-
+sures normalized rubric-based Visual, Action, and Audio
+compliance; eRhps measures normalized perceptual qual-
+ity and prompt alignment; </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training setting.The Director is the only trainable com-
+ponent during SFT and GRPO. We use Qwen3-VL [1] as
+the Director: its state tokens encode the shot requirement,
+trusted memory, rubric feedback, and repair history, while
+its action tokens specify the next executable operation.
+Gemini 3-Pro-Preview is used for story-condition construc-
+tion and implements the verifier and its repair-instruction
+pipeline. The JoyAI-Echo MT2A V generator [14], the ver-
+ifier, the MSST speech filter, and the memory implementa-
+tion remain frozen.
+We evaluate three Director variants.Basedenotes the
+prompted Qwen3-VL Director without parameter updates.
+SFTdenotes the Director supervised-fine-tuned on the hu-
+man demonstrations.RLdenotes the SFT checkpoint fur-
+ther optimized with GRPO. The main comparison reports
+the Base and RL variants, while the SFT variant is included
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1. Main comparison on ten ten-shot stories (100 clips per method). Higher is better for all columns. Best and second-best results are
+shown in bold and underlined, respectively. Base is the prompted Director; RL includes SFT initialization. Speech Acc. is computed on
+clips with scripted dialogue.
+Method T2VAlign. ViCLIP Img. Qual. A V Sync. V oiceCons. Self-CID SpeechAcc. RubricVisual Action Audio
+MovieAgent 51.98 66.78 65.40 61.05 76.33 65.33 0.00 70.65 52.33 31.86
+Ovi 52.70 65.76 65.60 62.50 75.62 63.32 24.48 68.31 54.67 38.05
+Vlogger 54.02 74.04 66.32 67.25 72.95 66.37 1.33 51.43 29.67 3.54
+GenViC (Base)58.41 75.4365.38 63.9577.2267.86 59.54 84.42 78.33 46.90
+GenViC (RL) 58.27 75.42 66.56 67.8576.94 69.40 72.78 85.71 79.0041.59
+Shot 1
+Barren plain
+&quot;The journey
+begins here.&quot;
+Shot 2
+Approach the monolith
+&quot;It has been waiting.&quot;
+Shot 4
+Seated in the capsule
+&quot;Systems </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>missing-helmet case for GenViC.
+in the ablation study to separate supervised initialization
+from policy optimization.
+For SFT initialization, we fine-tune the Director on the
+500 human demonstrations for three epochs. Stories are
+split by story identity, so that no story-level prefix or tra-
+jectory is shared between training and evaluation.
+We then run 30 online GRPO epochs. Each policy-
+update group comparesG= 8current-shot rollouts re-
+stored from the same cached prefix. The reward weights are
+(λrub, λhps, λfmt) = (0.2,0.6,0.2). We use a learning rate
+of2×10 −6, a PPO clipping range of0.2, a gradient clip-
+ping norm of1.0, and a KL coefficient of10 −3. A training
+run uses eight H200 GPUs for approximately 24 hours.
+Evaluation setting.All methods use the same frozen
+JoyAI-Echo generator, story prompts, shot requirements,
+decoding budget, memory capacity, and randomization pol-
+icy. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+human-voice-filtered speech; mean similarity over the clip
+pairs of a story.
+Self-CID Cross-clip character-identity similarity; it requires detectable
+faces.
+Speech acc. Whisper-small [24] transcription compared with the scripted
+line; accuracy is1−WER, computed on clips with
+scripted dialogue.
+Table 3. Ablation study. The mean score averages eight evaluation
+dimensions, with the three rubric dimensions first averaged into a
+single score.
+Category Variant Mean
+Training
+GenViC (Base) 67.21
+GenViC (SFT) 68.27
+GenViC (RL)69.50</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SD2.0 (GenViC)
+Figure 5. Human preference results for multi-method comparison
+and cross-generator evaluation (SD2.0: Seedance 2.0).
+quality, and audio-video synchronization. Cross-shot con-
+sistency is measured by ViCLIP, voice consistency, and
+Self-CID (cross-shot character identity). Task fulfillment
+is measured by speech accuracy and by requirement-level
+compliance under a fixed shot rubric, reported through three
+rubric sub-scores: Visual, Action, and Audio. The rubric is
+judged by Gemini 3-Pro-Preview from six sampled frames
+and the audio track against the original shot requirements,
+under the requirement groups of the rubric reward. Table 2
+lists the implementation of the seven non-rubric metrics.
+All values are multiplied by 100; clip-level scores are av-
+eraged within a story, and story-level scores are averaged
+across stories.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct a blinded user study with 30 raters on com-
+plete multi-shot stories. Raters evaluate visual identity, ac-
+tion and dialogue fulfillment, audio quality, cross-shot con-
+tinuity, and overall story coherence. As shown in Fig. 5,
+GenViC receives 42% of the preferences, outperforming
+MovieAgent, Ovi, and Vlogger with 24%, 19%, and 15%,
+respectively. In the cross-generator comparison, Seedance
+2.0 equipped with GenViC is preferred over the original
+Seedance 2.0 by 60% to 40%, indicating that the Director
+improves human-perceived long-horizon generation quality.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The controller cannot recover capabilities absent from the
+frozen generator, and the prefix bank can introduce distri-
+bution shift when the learned policy visits states not rep-
+resented by cached prefixes. Rubric, HPSv3++, and auto-
+matic media checks are imperfect proxies that may disagree
+with users; reward hacking and verifier bias therefore re-
+quire independent human evaluation.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -100,7 +247,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

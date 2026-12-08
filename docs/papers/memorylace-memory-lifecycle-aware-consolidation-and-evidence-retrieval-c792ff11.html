@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Quality screened</p>
           <h1>MemoryLACE: Memory Lifecycle-Aware Consolidation and Evidence Retrieval</h1>
           <p class="hero-copy">Meriem Yacoubi, Pia Schmidt, Nenad Petrovic, Ahmed Frikha, Martin Kirchhoff, Alois Knoll</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,178 @@
             <p>Long-term LLM agents must preserve information across interactions while distinguishing repeated evidence, historical states, updates, and unresolved contradictions. Existing textual memory systems retrieve semantically relevant memories efficiently but often leave these relationships implicit, whereas richer struct...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Quality screened</h2>
+      <p>The study addresses an important open problem in long-term conversational memory with a well-scoped, modular design. The empirical methodology aligns backbones across baselines, tests multiple model families, and includes thorough ablation studies isolating key components.</p>
+      <p>The manuscript clearly identifies that the framework underperforms on tasks requiring global numerical accumulation (counting) or distributed preference ranking (recommendation), as well as broad summarization and exact interval calculations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-09-06T11:04:36+00:00.</p>
-
-        <ul><li>The contribution is stated explicitly. — page 1</li><li>The available text identifies data or a benchmark used by the work. — page 5</li><li>A baseline or comparison system is described. — page 1</li><li>Quantitative evaluation signals were detected. — page 5</li><li>An ablation analysis is reported. — page 1</li></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:43:41.075888+00:00.</p>
+        <p>Coverage: 41552 of 41552 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(MEMLACE), a lightweight memory
+framework that explicitly models the lifecycle of textual evidence
+through sparse merge, supersession, and contradiction relations
+while preserving atomic natural-language memories and their
+provenance. Rather than retrieving memories independently,
+MEMLACE reconstructs relation-aware evidence units that ex-
+pose current, historical, supporting, and conflicting evidence
+for downstream reasoning. Across BEAM and StructMemEval,
+using open-weight and proprietary LLM backbones, MEMLACE
+achieves the highest overall performance in same-backbone
+comparisons while reducing end-to-end runtime on BEAM by
+66.6% relative to Hindsight, the strongest reported reflective-
+memory baseline. Ablation studies identify lifecycle expansion
+and temporal awareness as the principal contributors to these
+gains. Together, the results demonstrate that explicitly modeling
+the local </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supporting, and
+conflicting evidence in an interpretable structure rather than
+as independent snippets.
+Our contributions are threefold. First, we introduce an
+explicit lifecycle representation and consolidation framework
+that distinguishes repeated evidence, ordered state changes,
+and unresolved contradictions while preserving atomic natural-
+language memories and their provenance. Second, we pro-
+pose a relation-aware retrieval mechanism that reconstructs
+lifecycle-aware evidence units by expanding active memories
+through lifecycle relations, enabling the language model to
+jointly interpret current, historical, supporting, and conflicting
+evidence rather than isolated memory snippets. Third, through
+comprehensive evaluation onBEAMandStructMemEvalusing
+both open-weight and proprietary LLM backbones, together
+with ablation studies, we demonstrate that explicitly modeling
+only local </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieve relevant evidence
+while preserving its evolution over time, without requiring a
+comprehensive, globally normalized knowledge graph.
+A. Memory Representation
+Each stored memory is represented as
+mi = (xi, τi, zi, pi, ai, Ri),
+wherex i is a standalone natural-language restatement of one
+atomic piece of explicit dialogue evidence. The restatement
+preserves the original meaning and relevant details while
+making the memory independently understandable outside the
+original conversation context. The fieldτ i records evidence-
+grounded temporal metadata, such as an explicitly stated
+event time or validity period, whilez i contains lightweight
+metadata such as entities, keywords, topics, and locations. The
+provenance fieldp i records the identifiers of the supporting
+dialogue turns, thereby preserving the order and origin of the
+evidence;a i indicates whether the memory is active; andR </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memories through
+semantic similarity and same-entity matching, then expands
+this set with their one-hop lifecycle neighbors to form the
+candidate setC(m new). These neighbors are memories con-
+nected through merge, supersession, or contradiction relations.
+A cross-encoder reranks the candidates, preserving lifecycle-
+linked memories and prioritizing the highest-ranked remaining
+candidates. Reranking determines only which memories are
+considered for comparison; it does not determine their relation
+tom new.
+The consolidation module subsequently selects exactly one
+strategyrand, when applicable, one target memory. Re-
+stricting each step to a single relation–target pair lets the
+model focus on one decision at a time, which makes the
+strategy decision more reliable than jointly assigning relations
+to several candidates:
+R={merge,update,contradict,no action},
+g(mnew, C(mnew))→(r, c⋆), r∈ </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fig. 1. Memory construction and consolidation in MEMLACE. Atomic provenance-bearing memories undergo bounded relation selection, lifecycle-state
+updates, and local batch repair of missed relations.
+whereCdenotes the retrieval channels andkis a rank-
+smoothing constant. Restricting the initial search to active
+memories reduces competition from superseded states. Inactive
+memories remain stored and can be recovered via retrieved an-
+chors&#x27; lifecycle relations when historical evidence is required.
+Formally, hybrid retrieval returns the set of active anchors
+Aq =R hybrid(q, A),
+whereAis the active-memory set andR hybrid fuses the
+retrieval channels above through RRF.
+2) Lifecycle Expansion and Evidence Units:Hybrid re-
+trieval returns relevant active anchorsA q, which alone may not
+contain all evidence required to interpret how the correspond-
+ing information evolved over time. MEMLACE </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For a fair comparison, we align MEMLACE with the
+model and evaluation settings of the corresponding baselines.
+On BEAM, the evaluated backbones are Qwen3.5-4B and
+Qwen3.5-9B (both FP8) [26]. On StructMemEval, MEM-
+LACE and Mem-Agent are evaluated with GPT-5.5 [27].
+For each benchmark, the backbone is used for memory con-
+struction, consolidation, batch evolution, query analysis, and
+answer generation. Generated answers are scored by GPT-4o
+mini [28] as the fixed LLM judge following each benchmark&#x27;s
+evaluation protocol. Reasoning mode was disabled for all
+Qwen3.5 runs, and the generation temperature was set to0.0.
+Memory construction uses 20-turn windows with a 2-turn
+overlap. Consolidation retrieves 12 semantic and 8 entity
+candidates under a total candidate budget of 15, reranks the
+five highest-scoring candidates, and reviews at most 24 entries
+during batch evolution. Query-time </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CATEGORY-LEVEL RESULTS ON THEBEAM100KSUBSET(IN%)
+Method Backbone Abst. Contr. Event Info. Instr. Update Multi. Pref. Summ. Temp. Overall
+SimpleMem Qwen3.5-4B 38.8 7.2 21.9 56.0 29.4 31.9 26.9 53.1 7.732.5 30.5
+LIGHT Qwen3.5-4B 62.5 13.8 2.657.345.035.638.7 63.3 29.8 7.5 35.6
+Hindsight Qwen3.5-4B 50.0 6.6 18.7 50.0 59.4 30.040.3 85.0 33.428.1 40.1
+MEMLACE Qwen3.5-4B 88.8 36.6 29.352.961.925.0 33.8 81.3 27.8 16.9 45.4
+SimpleMem Qwen3.5-9B 37.5 10.0 21.2 51.2 30.0 36.9 33.7 48.8 7.8 30.0 30.7
+LIGHT Qwen3.5-9B 75.013.8 2.367.751.252.538.9 71.9 36.0 11.9 42.1
+Hindsight Qwen3.5-9B 63.740.920.8 61.1 68.1 51.2 50.3 71.240.4 35.0 50.3
+MEMLACE Qwen3.5-9B 71.3 40.325.655.972.551.955.3 84.435.5 26.3 51.9
+contradiction resolution (Contr.), event ordering (Event), infor-
+mation extraction (Info.), instruction following (Instr.), knowl-
+edge update (Update), multi-hop reasoning (Multi.), </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE II
+RUNTIME BREAKDOWN ON THEBEAM100KSUBSET WITHQWEN3.5-9B.
+Phase MEMLACE Hindsight Speedup
+Memory construction 6 h 06 min 18 h 27 min3.02×
+Answer generation 1 h 25 min 4 h 03 min2.86×
+Total 7 h 31 min 22 h 30 min2.99×
+MEMLACE reduces the total system runtime by 66.6%, a
+2.99×speedup. The largest saving occurs in memory con-
+struction (3.02×), the phase in which MEMLACE employs
+bounded consolidation and local batch repair instead of the
+expensive global reflection stage used by Hindsight.
+B.StructMemEvalResults
+The results on theStructMemEvalbenchmark are presented
+in Table III. We compare MEMLACE with Mem-Agent [19],
+the strongest among the memory systems evaluated onStruct-
+MemEval[14], using GPT-5.5 as the backbone LLM. A
+scenario counts as solved when at least half of its questions
+are judged correct, and the table reports the fraction of solved
+scenarios per subtask together </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE III
+StructMemEvalRESULTS USINGGPT-5.5AS THELLM (IN%).
+Method State Tree Count Recsys Overall
+Mem-Agent 57.00 50.00 0.0033.00 35.00
+MEMLACE 100.00 100.000.00 8.33 52.08
+MEMLACE outperforms Mem-Agent by more than 17
+percentage points. MEMLACE solves all 14 state-tracking and
+all 10 tree-based scenarios, against 57.00% and 50.00% for
+Mem-Agent. The state-tracking result benefits directly from
+the memory representation we propose: supersession links
+preserve each state and active-head management resolves the
+current memory, thereby enabling correct answers to both
+current-state and historical questions. The tree-based result</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE IV
+ABLATION STUDY RESULTS USINGQWEN3.5-9BONBEAM100K (IN%),INCLUDING THE ABSOLUTE CHANGE FROM THE FULLMEMLACE
+CONFIGURATION(∆). THE COMBINED VARIANT USES COMPACT MERGE AND DISABLES BOTH RERANKERS,BATCH EVOLUTION,TEMPORAL
+AWARENESS,AND LIFECYCLE EXPANSION.
+Variant Abst. Contr. Event Info. Instr. Update Multi. Pref. Summ. Temp. Overall∆
+Full MEMLACE 71.3 40.3 25.6 55.9 72.5 51.9 55.3 84.4 35.5 26.3 51.9–
+Without both rerankers 70.0 39.1 23.4 57.9 63.8 56.3 50.8 80.6 37.3 27.5 50.7 -1.23
+Compact merge 71.3 44.1 24.7 54.8 71.3 53.8 43.0 83.8 34.4 23.8 50.5 -1.43
+Without batch evolution 72.5 36.9 24.1 56.5 60.6 55.0 48.2 83.3 38.1 26.9 50.2 -1.68
+Without temporal awareness 72.5 26.6 23.8 54.4 67.5 48.8 46.9 75.6 37.0 16.3 46.9 -4.97
+Without lifecycle expansion 73.8 40.3 23.4 47.8 69.4 35.0 42.3 85.8 35.9 13.8 46.7 -5.16
+Combined removal 67.5 23.1 25.2 48.5 69.4 36.3 37.6 78.8 35.9 11.3 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>43.3 -8.55
+is more notable, as it requires reconstructing hierarchical
+relations, a setting often associated with graph-based memory
+rather than flat textual stores. MEMLACE reconstructs the
+queried hierarchy from atomic relational memories, structured
+retrieval, and evidence-unit grouping, supplying the answer
+model with the locally relevant dependencies rather than a
+comprehensive hierarchical knowledge graph. Perfect accuracy
+on both families lifts the macro-average to 52.08%, and the
+gap over Mem-Agent is driven entirely by these two structured,
+evolving-state task types.
+The counting and recommendation results identify a targeted
+extension opportunity for the framework. Neither method
+solves the count-based scenarios. In recommendation, MEM-
+LACE answers32.2%of the individual questions correctly,
+as computed from the question-level judge outputs, while
+reaching8.33%at the scenario </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

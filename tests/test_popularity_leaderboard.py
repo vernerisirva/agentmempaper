@@ -57,6 +57,12 @@ class LeaderboardTests(unittest.TestCase):
         board = leaderboard([], (samples, {}, {}), END, CFG)["windows"]
         self.assertEqual(board["48h"]["history"], dict(first_observation="2026-12-03", days=2, complete=True))
         self.assertEqual(board["7d"]["history"], dict(first_observation="2026-12-03", days=3, complete=False))
+        with tempfile.TemporaryDirectory() as tmp:
+            write_leaderboards(Path(tmp), leaderboard([], (samples, {}, {}), END, CFG), "")
+            self.assertNotIn("Short history", (Path(tmp)/"leaderboard-48h.html").read_text())
+            self.assertIn("this window currently reflects 3 of its 7 days",
+                          (Path(tmp)/"leaderboard.html").read_text())
+            self.assertNotIn("$history", (Path(tmp)/"leaderboard-14d-age-30.html").read_text())
 
     def test_only_new_increments_become_fresh(self):
         def series(vals):

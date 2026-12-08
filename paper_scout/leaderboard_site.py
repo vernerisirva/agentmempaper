@@ -4,9 +4,8 @@ import json
 from pathlib import Path
 from string import Template
 
-from paper_scout.leaderboard import NAMES
+from paper_scout.leaderboard import NAMES, WINDOWS
 
-label_days = {"48h": 2, "7d": 7, "14d": 14}
 PAGES = {"48h":("Trending now · 48 hours","leaderboard-48h.html"),
          "7d":("Top 7 days","leaderboard.html"), "14d":("Top 14 days","leaderboard-14d.html")}
 
@@ -53,7 +52,7 @@ def write_leaderboards(root, board, nav):
         h = w["history"]
         history = "" if h["complete"] else (
             f'<p class="notice"><b>Short history.</b> Observations began on {escape(str(h["first_observation"] or "no date"))}, '
-            f'so this window currently reflects {h["days"]} of its {label_days[window]} days. '
+            f'so this window currently reflects {h["days"]} of its {WINDOWS[window]} days. '
             'Rankings will stabilise as the window fills.</p>')
         def page(url, age):
             return url if age == 90 else url.replace(".html", f"-age-{age}.html")

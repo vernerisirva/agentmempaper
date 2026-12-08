@@ -1426,7 +1426,7 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
                 quality_full_text_assessed=quality.full_text_assessed if quality else False,
                 quality_promotion={k: quality.execution[k] for k in
                     ("primary_model", "adjudicator_model", "primary_provider", "adjudicator_provider",
-                     "model_pair", "primary", "adjudicator", "outcome", "provenance_status")
+                     "model_pair", "primary", "adjudicator", "outcome", "provenance_status", "injection_scan")
                     if k in quality.execution} if quality and quality.quality_gate_version in DUAL_PROMOTION_GATE_VERSIONS else {},
                 quality_coverage=quality.coverage if quality else {},
                 quality_full_text_url=quality.full_text_url if quality else None,
@@ -2740,6 +2740,8 @@ def _assessment_label(paper: LibraryPaper) -> str:
         # A pass is two language models reading the manuscript, not peer review. Passes
         # from a superseded gate keep their decision but say which standard they met.
         return "Passed AI screen" if paper.quality_gate_version == GATE_VERSION else "Passed earlier AI screen"
+    if (getattr(paper, "quality_promotion", None) or {}).get("injection_scan", {}).get("matches"):
+        return "Held: text addressed to AI reviewers"
     if paper.quality_status == "insufficient":
         return "Scientifically insufficient"
     outcome = paper.quality_promotion.get("outcome")

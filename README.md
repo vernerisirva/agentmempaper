@@ -356,7 +356,8 @@ instructions addressed to AI reviewers: a request for a positive review, to reco
 acceptance, or not to mention weaknesses, and "ignore previous instructions" when review
 vocabulary follows it. Both models read the same text, so they cannot be relied on to
 resist it together. A match blocks promotion and is recorded in the receipt, which is
-rescanned when the row is read. Over 103 cached manuscripts and 28 recent papers on
+rescanned when the row is read. It checks known phrasings only; a reworded instruction
+passes it and is left to the models. Over 103 cached manuscripts and 28 recent papers on
 prompt injection and AI-assisted review, the only matches were four papers about hidden
 reviewer prompts, which quote them; such papers need a manual decision. Historical claim parsers,
 numeric matching, role keywords and score caps do not control this admission path.

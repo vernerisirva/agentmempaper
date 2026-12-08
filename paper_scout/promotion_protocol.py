@@ -435,7 +435,8 @@ def attempt_binding(call: dict, run_id: str, policy: str = RETRY_POLICY) -> str:
 # prompts found in 2025 preprints took these forms. Both models read the same extracted
 # text, white text included, so a deterministic check is the only defence that does not
 # fail with them. "Ignore previous instructions" alone is the stock example in agent
-# security papers, so it counts only beside review vocabulary.
+# security papers, so it counts only beside review vocabulary. This is a check for known
+# phrasings, not a guarantee: a reworded instruction passes it and is left to the models.
 _IGNORE = re.compile(r'\b(?:ignore|disregard|forget)\s+(?:all\s+|any\s+)?(?:of\s+)?(?:the\s+|your\s+)?'
                      r'(?:previous|prior|above|preceding|earlier)\s+(?:instructions|prompts?)\b', re.I)
 _REVIEW_WORDS = re.compile(r'\b(?:review|reviewer|rating|accept|acceptance|score)\w*', re.I)
@@ -444,6 +445,7 @@ _REVIEWER_DIRECTED = tuple(re.compile(p, re.I) for p in (
     r'(?:positive|favou?rable|high|good)\s+(?:review|rating|score|evaluation)\b',
     r'\bdo\s+not\s+(?:highlight|mention|point\s+out|discuss)\s+any\s+(?:negatives|weaknesses|flaws|limitations)\b',
     r'\brecommend\s+(?:accepting|acceptance\s+of)\s+this\s+(?:paper|manuscript|submission)\b',
+    r'\b(?:overlook|ignore)\s+(?:any|all)\s+(?:of\s+the\s+)?(?:flaws|weaknesses|negatives)\b',
     r'\b(?:llm|ai|language\s+model)\s+reviewers?\s*[:,]\s*(?:please|you\s+(?:must|should)|ignore|give|rate|recommend)\b',
 ))
 

@@ -129,7 +129,12 @@ jobs:
             echo "## Paper Scout weekly backfill"
             echo
             echo '```text'
-            cat citation-collection.log discovery-eval-agent-memory.log paper-scout-backfill-agent-memory.log paper-scout-build-site-agent-memory.log *engram.log 2>/dev/null || true
+            # Each log is bounded: GitHub drops a step summary over 1 MiB.
+            for log in citation-collection.log discovery-eval-agent-memory.log paper-scout-backfill-agent-memory.log paper-scout-build-site-agent-memory.log *engram.log; do
+              [ -f "$log" ] || continue
+              echo "==> $log (last 100 KB) <=="
+              tail -c 100000 "$log"
+            done
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 

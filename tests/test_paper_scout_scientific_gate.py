@@ -216,7 +216,7 @@ class ScientificGateTest(unittest.TestCase):
 
     def test_backfill_rejects_unbounded_or_ambiguous_import(self):
         from paper_scout.cli import main
-        for args in (["--limit","51"],["--limit","0"],["--assessment-json","missing.json"],["--pdf-url","https://example.org/paper.pdf"]):
+        for args in (["--limit","101"],["--limit","0"],["--assessment-json","missing.json"],["--pdf-url","https://example.org/paper.pdf"]):
             with self.assertRaises(SystemExit) as exc:
                 main(["reassess-quality",*args])
             self.assertEqual(exc.exception.code,2)

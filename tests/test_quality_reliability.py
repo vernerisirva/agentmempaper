@@ -299,7 +299,7 @@ class ProviderContractTest(unittest.TestCase):
         from paper_scout.operational_preflight import (
             DEFAULT_OPENROUTER_RUN_CEILING_USD, MAX_PAPERS_PER_RUN, MAX_PAPERS_PER_TRACK)
         self.assertEqual(MAX_PAPERS_PER_TRACK, MAX_PAPERS_PER_RUN)
-        self.assertEqual(MAX_PAPERS_PER_RUN, 50)
+        self.assertEqual(MAX_PAPERS_PER_RUN, 100)
         self.assertEqual(DEFAULT_OPENROUTER_RUN_CEILING_USD, 1.00)
 
         # Discovery must not be able to enter the scientific gate: it neither receives a

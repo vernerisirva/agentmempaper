@@ -23,6 +23,8 @@ from paper_scout.research import settings
 from paper_scout.trending import trending_scores
 from paper_scout.leaderboard import leaderboard, load_evidence
 from paper_scout.leaderboard_site import write_leaderboards
+from paper_scout.citations import citation_board
+from paper_scout.citations_site import write_citation_pages
 from paper_scout.attention_sources import reference
 
 FALLBACK_TOPIC = {"agent_memory": "Agentic memory", "engram": "Agentic memory", "deep_research": "Deep research"}
@@ -195,7 +197,7 @@ def card(row):
 
 
 def navigation(prefix):
-    links = (("Research feed", "index.html"), ("Trending AI &amp; LLM", "trending.html"),
+    links = (("Research feed", "index.html"), ("Most cited", "most-cited.html"), ("Trending AI &amp; LLM", "trending.html"),
              ("Popularity leaderboard", "leaderboard.html"), ("Archive", "archive.html"), ("Assessment methods", "about.html"))
     return (f'<a class="brand" href="{prefix}index.html">Paper Scout</a><nav aria-label="Research resources">'
             + " ".join(f'<a href="{prefix}{url}">{label}</a>' for label, url in links) + '</nav>')
@@ -231,7 +233,7 @@ def consolidate(root, entries):
             nav = navigation(("../" if paper else "") + prefix)
             new = re.sub(r'<nav class="top-nav".*?</nav>', lambda _: '<div class="top-nav">' + nav + '</div>',
                          old, count=1, flags=re.DOTALL)
-            if '<nav aria-label="Research resources">' in new and 'Popularity leaderboard</a>' not in new:
+            if '<nav aria-label="Research resources">' in new and 'Most cited</a>' not in new:
                 new = re.sub(r'<nav aria-label="Research resources">.*?</nav>', lambda _: nav[nav.index("<nav "):],
                              new, count=1, flags=re.DOTALL)
             row = statuses.get(path.relative_to(root).as_posix())
@@ -279,6 +281,13 @@ def build_feed(root, state_path, as_of=None, *, allow_partial=False):
                            set(evidence[0]) | set(evidence[1]))
     board = leaderboard(entries, evidence, end, settings()["leaderboard"])
     write_leaderboards(root, board, navigation(""))
+    # Citation counts are read for display only; they never reach the assessment queue order.
+    if Path(state_path).is_file():
+        with closing(sqlite3.connect(Path(state_path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            citations = citation_board(db, entries, end)
+    else:
+        citations = citation_board(None, entries, end)
+    write_citation_pages(root, citations, navigation(""))
     template = Template((Path(__file__).parent / "templates/feed.html").read_text())
     for file, heading, papers, order, description in (
         ("index.html", "Research feed", entries, "date", ""),

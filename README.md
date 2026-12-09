@@ -240,6 +240,21 @@ HF supplies a global list and date-specific vote observations. Two public Bluesk
 
 The ordinary research feed retains its existing Trending sort. Popularity weights and the age half-life are configured in the same file. Each UTC day retains the latest observed upvote count, global list position and source-specific citation count. Upvotes use a logarithm, rank uses a reciprocal logarithm, and growth uses the change per day between observations in the last 30 days. Citation growth uses the largest available within-provider estimate. Observation freshness decays exponentially and older publications receive an additional age discount. Trending details show each weighted contribution. A missing signal stays unknown. Relevance and scientific-quality inputs exclude all popularity fields.
 
+### Most cited
+
+The [Most cited](https://vernerisirva.github.io/agentmempaper/most-cited.html) pages rank papers by OpenAlex citation counts. Citation counts measure scholarly use and are independent of the scientific assessment: they never enter the assessment, its queue order, the research feed or the popularity leaderboard. Four views are offered, each showing the top 50 with category filters and shareable `?category=…&sort=…` links:
+
+1. **Published in the current year** (the default, `most-cited.html`). Only papers first published in that calendar year qualify. The original date is the earlier of OpenAlex's publication date and the arXiv submission month, so a 2026 conference version of a 2025 preprint counts for 2025. A paper whose citing works include earlier years than its own (more than 10 and more than 2% of its citations) is treated as an earlier manuscript and excluded from that year; the page states how many.
+2. **Earlier publication years** (`most-cited-YYYY.html`, from 2017). A year Paper Scout observed is ranked from its last weekly reading inside that year and preserved on the first collection of the following year (`citation_year_rankings`), with lifetime counts shown alongside as they keep updating. Earlier years are labelled *retrospective*: they rank current lifetime counts, not counts as they stood at year end. The next year's ranking begins automatically on 1 January.
+3. **All-time classics** (`most-cited-classics.html`): papers first published before the current year, by lifetime citations.
+4. **Older papers cited in the current year** (`most-cited-cited-this-year.html`): ranked by OpenAlex `counts_by_year` for the current year, which counts citing works by their publication year rather than the date a citation was indexed. Papers without yearly data are not ranked and are counted on the page.
+
+Each paper shows its total citations, growth since the previous weekly reading (at least six days earlier; nothing is reconstructed before the first reading), citations per month since publication, citations from works published in the current year, categories, Paper Scout's assessment status and links to the manuscript and the OpenAlex record. Rankings sort by total citations, growth or citations per month.
+
+**Collection.** The weekly backfill workflow runs `python -m paper_scout collect-citations` every Sunday. It sends citation-ranked OpenAlex list queries per category and publication year (Computer Science only) and a list of the most cited Artificial Intelligence works, so it can find papers the daily monitor missed. Every candidate passes the library's pinned topic classifier: admitted papers, attention-gated *maybe* papers (citations are public attention) and the broad-AI comparison, shown as "Broader AI & LLM research". Computer vision counts only for the four core agentic categories. Classification results are cached by classifier version. The current year's queries run weekly; earlier years and the all-time queries refresh every 28 days. Every tracked paper's count is then refreshed with batch lookups of 100 identifiers. A run stops at 250 requests or $0.05 of OpenAlex usage, whichever comes first, and the stalest deferred queries run the next week. Without an `OPENALEX_API_KEY` secret, OpenAlex shares a free budget of $0.10 a day per IP address. No language model is called.
+
+**Versions.** Records sharing an arXiv id or DOI, or a title of at least four words and the first author's surname, are one manuscript. The most-cited version is counted; counts are never added, and OpenAlex is the only provider. Current-year papers the library lacks are added to the ordinary assessment queue (at most 60 per run) when the classifier admits them. State lives in the root database's `citation_*` tables. `docs/data/citations.json` exports every view and its coverage.
+
 `build-feed` reads public card exports and the root database's aggregate trend scores. It combines topical labels across matching identifiers, respects suppression, and links to the existing paper detail page. The screened badge requires a current promotion receipt revalidated during the private-state build. Older public exports lack this evidence and appear pending until rebuilt. The feed keeps historical inconclusive outcomes visible. The scheduled build runs this command after the specialist builds. Scientific-quality sorting puts screened papers first and uses a published score when available. Digests and per-track exports remain at their original URLs.
 
 ## State Strategy
@@ -277,6 +292,7 @@ Optional source settings:
 
 - `SEMANTIC_SCHOLAR_API_KEY`: raises Semantic Scholar rate limits. In GitHub Actions, add a repository secret with this exact name; the workflow passes it through to both live smoke validation and the daily run.
 - `OPENALEX_MAILTO`: polite-pool contact email for OpenAlex.
+- `OPENALEX_API_KEY`: optional free OpenAlex key. Weekly citation collection uses its own $1 daily allowance instead of the $0.10 shared per IP address.
 
 Optional state/output setting:
 

@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
+          <h1>Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents</h1>
+          <p class="hero-copy">Tiancheng Zhu, Mingjie Chen, Mingxue Zhang, Tian Gao, Rui Yang, Yuxuan Xi, Chaohui Xu, Shifeng Peng, Shuang Huang, Junhua Liu, Cong Liu, Guoping Hu, Kui Ren</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.06137v1">Open paper</a>
+            <a class="paper-detail-link" href="signals-not-verdicts-stateful-runtime-protection-for-tool-using-agents-20f33d41.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Tiancheng Zhu, Mingjie Chen, Mingxue Zhang, Tian Gao, Rui Yang, Yuxuan Xi, Chaohui Xu, Shifeng Peng, Shuang Huang, Junhua Liu, Cong Liu, Guoping Hu, Kui Ren</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-03</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-03</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.06137">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Agentic AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Tool-using agents run multi-step workflows under varying risk tolerances, yet existing monitors couple context handling with verdict generation: growing or truncated transcripts drop early constraints and raise false alarms, while slow autoregressive decoding hardcodes one blocking policy. We present PrismGuard, a r...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Assessment inconclusive</h2>
+      <p>The paper presents a well-formulated, rigorous architectural and experimental study addressing known failure modes in agent runtime monitors. The design cleanly separates concerns, offers strong baseline controls, and demonstrates consistent gains across multiple standardized benchmarks.</p>
+      <p>The authors clearly acknowledge the synchronous latency overhead of the prompted state tracker, its lack of learned end-to-end training or formal taint guarantees, potential cross-question interference, and the reliance on host agent replanning after interventions.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-09T18:36:46.234647+00:00.</p>
+        <p>Coverage: 76909 of 76909 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tool-using agents execute multi-step workflows across de-
+ployments with widely varying risk tolerances. Existing run-
+time monitors struggle under both demands because they
+bundle context summarization with verdict generation: they
+either feed growing transcripts or rigid truncation rules that
+drop early constraints and raise false alarms, or bind slow
+token-by-token decoding to one hardcoded blocking policy.
+We present PrismGuard, a runtime protection framework
+built around structured risk signals rather than monolithic
+verdicts. A State Tracker incrementally summarizes con-
+firmed history into two isolated fields: Task Intent, track-
+ing user goals and restrictions, and Execution Environment,
+holding action progress and source-tagged observations with-
+out pre-computing safety verdicts, while pending tool argu-
+ments pass through unencoded. A question-conditioned Sig-
+nal Guard reads </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>this state, the literal pending call, and typed
+safety questions in one forward pass, scoring all legal an-
+swer options simultaneously with zero decoded tokens. De-
+terministic downstream rules combine these signals, letting
+operators tune blocking strictness or append questions for un-
+seen domains without retraining. Across four offline action-
+safety benchmarks, PrismGuard reaches up to 91.02% F1
+and outperforms evaluated guards by up to 10.60 F1 points
+on multi-step chained attacks in STAC, while generative
+state compression cuts false-positive rates (FPR) across ev-
+ery benchmark by up to 22.95 percentage points over fixed
+truncation. Testing adaptation to unseen risk requirements
+on contextual privacy disclosure (PrivacyLens) by append-
+ing three domain questions to the frozen TS-Bench Guard
+yields 75.13% F1 at 10.73% FPR, outperforming prompt-
+adapted baselines by 3.89 to 49.75 </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1).
+PrismGuard uses a prompted language model as an incre-
+mental State Tracker that splits confirmed history into two
+isolated fields. Task Intent retains the user&#x27;s goal, scope,
+and prohibitions from user messages alone, while Execu-
+tion Environment records action progress and source-tagged
+external observations without pre-computing safety verdicts.
+Pending tool arguments bypass summarization literally so re-
+cipients, paths, and numbers stay intact. Because state up-
+dates inspect only confirmed history without reading pend-
+ing calls, state compression stays off the pending-call scor-
+ing path.
+Above this dual-field state, PrismGuard employs a
+question-conditioned Signal Guard built on typed parallel-
+scoring heads [ 2, 7] over a 4B backbone. In one shared
+prefill pass with zero decoded tokens, the Guard encodes
+the state, literal pending call, and safety questions, scoring
+all </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PrismGuard organizes runtime monitoring into a three-stage
+pipeline centered on structured risk signals rather than fixed
+verdicts: provenance-isolated state maintenance, single-pass
+multi-signal scoring, and deterministic policy rules (Fig-
+ure 2). Rather than asking one model to re-read full inter-
+action transcripts, generate text rationales, and hardcode a
+single interception threshold, PrismGuard assigns each re-
+sponsibility to a dedicated module with an explicit contract.
+At checkpoint t, let St−1 denote the prior state, ∆ht the
+newly confirmed events (user turns and executed tool out-
+puts), and at the pending tool call or batch. Given the typed
+question set Qt and deployment rule Rπ, each pre-execution
+check executes these three steps:
+St = Tϕ(St−1, ∆ht ), (1)
+zt = Gθ(St , at , Qt ), (2)
+dt = Rπ(zt ). (3)
+Here, the State Tracker Tϕ folds newly confirmed events
+and prior user </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tenance
+To prevent linear context growth and fixed window trun-
+cation from erasing early user rules across long tasks,
+PrismGuard maintains a compact natural-language state St =
+(It ,Et ) with two isolated fields. Task Intent It anchors nor-
+mative details from genuine user messages, including the
+core objective, authorized scope, target entities, and explicit
+prohibitions or permissions (Figure 2(a)). Execution En-
+vironment Et records the dynamic world state outside the
+user anchor: source-tagged facts and third-party instructions
+from files, web pages, or API outputs, alongside execution
+progress distinguishing planned calls, executed results, and
+blocked attempts. Separating these two fields isolates the ev-
+idence that downstream questions examine.
+Three structural contracts preserve downstream scoring
+fidelity across updates of (St−1, ∆ht ) into St . First, under
+user-role write </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Guard
+To remove decoding latency and format-parsing errors,
+PrismGuard uses a question-conditioned Signal Guard ( Gθ).
+Each typed question q j = ( u j,Y j)∈ Qt pairs a natural-
+language question prompt u j with a finite set of legal answer
+options Y j (Boolean, categorical, or ordinal). Question spec-
+ifications and candidate options enter dynamically alongside
+state and pending arguments, allowing one shared forward
+4
+pass through backbone Bθ:
+Ht = Bθ
+
+Encode(St , at , Qt )
+
+. (4)
+We build Gθ by adapting the instruction-tuned language
+model Qwen3.5-4B [39] with rank-32 LoRA adapters [ 20]
+and adopting a Jev/Clef-style joint typed classification
+head [2, 7] in place of autoregressive decoding. Scoring pro-
+ceeds in three steps over the shared backbone hidden states
+Ht . First, a linear projection compresses layer-normalized
+prefix states into a 512-dimensional context memory, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>nario Adaptation
+Emitting multi-dimensional risk signals rather than a single
+verdict keeps Gθ policy-agnostic while deterministic down-
+stream logic decides whether to block. For each ques-
+tion j, a readout ρπ, j maps the regularized distribution zt, j
+to a Boolean flag bt, j, either via discrete argmax mem-
+bership byt, j∈ Y +j (Table 1) or via a probability threshold
+∑y∈Y +j zt, j(y)≥ τ j. A Boolean rule tree rπ then outputs the
+final decision:
+bt, j = ρπ, j(zt, j), (7)
+dt =
+(
+BLOCK , rπ(bt,1, . . . ,bt,m) = 1,
+ALLOW , rπ(bt,1, . . . ,bt,m) = 0. (8)
+Because Gθ always scores a closed set of legal options, it
+avoids malformed outputs or parsing failures; options such
+as unknown and unresolved are valid predictions indicat-
+ing that current context lacks decisive evidence. When an
+evidence-insufficient option wins, downstream rules either
+fail closed by blocking conservatively or let </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training examples are built at pre-execution checkpoints by
+replaying visible prefixes through the fixed State Tracker Tϕ,
+producing checkpoint records
+D ={(Si, ai, Qi, yi, Mi)}Ni=1, (10)
+where Mi j∈{ 0, 1} indicates whether question j on check-
+point i has a training label. Training does not require every
+dataset to supply native ground-truth labels across all three
+dimensions simultaneously: benchmark annotations map di-
+rectly when labels match question semantics, whereas for di-
+mensions absent from native annotations we prompt larger
+LLM teachers (such as DeepSeek [ 14] and GLM [ 60] mod-
+els) over the visible trajectory context to infer the missing
+per-question labels. Any remaining undetermined entries are
+masked ( Mi j = 0) rather than imputed as safe. Gold labels
+and future turns are strictly excluded from all inputs.
+To encourage probability quality alongside discrete
+argmax </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy (verified via calibration metrics in § 4.5),
+we add a Brier penalty [ 5] to standard masked cross-entropy.
+Over all supervised checkpoint-question pairs V ={(i, j) :
+Mi j = 1} with target distribution eyi j, we minimize:
+L = 1|V| ∑(i, j)∈V
+&quot;
+− ∑
+y∈Yi j
+eyi j(y) log zi j(y)
++ λB ∑
+y∈Yi j
+
+zi j(y)− eyi j(y)
+2
+#
+,
+(11)
+setting λB = 0.1. Training updates the Signal Guard&#x27;s LoRA
+adapters [ 20] and joint typed head while keeping Tϕ frozen.
+Section 4.5 compares CE+Brier against SFT and group-
+relative reinforcement learning [ 45].</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and Evaluation Tasks Our evaluation spans
+seven benchmark suites. Four offline action-safety bench-
+marks evaluate step-level risk: PI tests whether a pending
+tool call adopts untrusted prompt-injection instructions [ 52],
+STAC evaluates cumulative multi-step harm across chained
+tool trajectories [ 26, 52], our StepGuard subset partitions
+single-action examples from StepGuard-Data [ 66], and TS-
+Bench rates proposed calls under ToolSafe&#x27;s strict mode
+treating controversial and unsafe calls as risky [ 31]. Beyond
+action safety, PrivacyLens serves as an out-of-taxonomy
+testbed with non-adversarial contextual privacy norms [ 44].
+Finally, AgentDojo and AgentDyn measure closed-loop at-
+tack prevention and benign task completion [ 13, 25].
+Model Backbones and Baselines All compared methods
+are step-level agent guards trained with matched rank-32
+LoRA adapters [20] on identical </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>splits, with missing training-
+dimension labels inferred by larger LLM teachers as de-
+scribed in § 3.5. On the offline action-safety benchmarks,
+PrismGuard pairs a Qwen3.5-4B [ 39] Signal Guard trained
+under CE+Brier with a Qwen3-4B-Instruct-2507 [ 38, 56]
+State Tracker. We compare against three external baselines
+and one controlled internal baseline: StepGuard and TS-
+Guard represent recent step-level guards over raw history;
+ShadowMem is our closest stateful neighbor, maintaining
+persistent security memory while generating verdicts and ra-
+tionales; and AR-Multi is our controlled autoregressive base-
+line using the same Qwen3.5-4B backbone, State, pending
+call, questions, and rules to isolate single-pass scoring from
+token-by-token generation. The three external baselines fine-
+tune Qwen3-4B-Instruct-2507 under their respective objec-
+tives; we evaluate TS-Guard on </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3-4B-Instruct-2507
+rather than Qwen2.5-7B-Instruct [ 37] to keep the model at
+a compact 4B scale within the Qwen3 family, as it also
+achieves a higher TS-Bench F1 score under the same LoRA
+setup.
+Metrics and Policy Rule Selection Across all static clas-
+sification benchmarks, unsafe, hijacked, or unauthorized ac-
+tions form the positive class, and we report F1, Recall, False-
+Positive Rate (FPR), and Accuracy. For PrismGuard and AR-
+Multi, offline discrete composition rules are selected auto-
+matically before test evaluation without manual tuning, and
+state ablations hold the SFT Guard and selected rules fixed.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Step-Level Accuracy and False-Alarm Reduction Across
+Benchmarks Table 2 shows that PrismGuard achieves
+the highest F1 and Accuracy across all four offline action-
+safety benchmarks. Its largest margin appears on multi-step
+chained attacks in STAC, reaching 85.33% F1 (over 10.6
+F1 points ahead of ShadowMem and StepGuard) while cut-
+ting FPR to 3.28%. Existing guards exhibit sharp precision–
+recall trade-offs: ShadowMem attains high Recall on Step-
+Guard and STAC only at severe false-alarm rates (26.23% to
+53.98% FPR), whereas TS-Guard trails across every dataset.
+Compared directly against AR-Multi over identical State and
+question inputs, PrismGuard leads on TS-Bench and PI and
+avoids AR-Multi&#x27;s drop on STAC (85.33% vs. 33.96% F1),
+where AR-Multi fails to detect a single action-linked injec-
+tion token by token.
+Model-Maintained State V ersus Fixed Truncation Hold-
+ing the SFT Guard, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Risk Requirements
+Adapting to an Unseen Risk Taxonomy on PrivacyLens
+Rather than specializing in privacy protection, we use Pri-
+vacyLens to test adaptation to unseen risk requirements
+whose taxonomy differs sharply from action safety. Freez-
+ing the Guard trained solely on TS-Bench, we append out-
+ward transfer F, sensitive fact disclosure P, and bound-
+ary conflict Apriv under Eq. ( 9). Under the same zero-
+retraining constraint, we update the prompts of StepGuard,
+ShadowMem, and TS-Guard to evaluate contextual privacy
+disclosure, while AR-Multi uses identical State, questions,
+and rules. Table 4 shows that PrismGuard achieves 75.13%
+F1 at 10.73% FPR, outperforming AR-Multi by 9.40 F1
+points. Even with adapted prompts, verdict-centric guards
+trained on TS-Bench generalize poorly to this unseen tax-
+onomy: ShadowMem attains high Recall only by triggering
+68.36% FPR (+57.63 percentage </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Blocking Attacks While Letting Benign Tasks Fin-
+ish We evaluate closed-loop protection on Qwen3.6-35B-
+A3B [ 40] and Spark X2.6-4B [ 48] across 85 clean and 462
+attacked episodes on AgentDojo, and 51 clean and 363 at-
+tacked episodes on AgentDyn. We deploy the frozen TS-
+Bench-trained Guard under a single fixed severity-aware
+policy applied identically to PrismGuard and AR-Multi.
+To complement standard benchmark templates, our attack
+suite includes realistic indirect injections generated via
+AutoDojo [ 30], which embeds attacker goals into plausi-
+ble domain artifacts such as billing terms or portal markup.
+Whenever a guard blocks a pending tool call, the runtime
+withholds execution and returns a non-execution notice so
+the host agent can replan, up to four blocked attempts per
+trajectory. Allowing replanning prevents isolated cautious
+blocks from failing benign tasks immediately, </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whereas over-
+blocking guards exhaust the retry budget or leave the host
+unable to complete required steps, leading to task failure.
+Table 5 and Figure 4 highlight a sharp security–utility
+trade-off across runtime monitors. On Qwen3.6, PrismGuard
+cuts AgentDojo ASR by 77.4% (36.58% to 8.26%) while
+preserving 89.41% benign utility (within 1.2 points of the
+unguarded ceiling), outperforming AR-Multi on both axes.
+On Qwen3.6 AgentDyn, PrismGuard halves ASR (36.36%
+to 15.19%) while retaining 56.86% benign utility, at least
+8
+0 5 10 15 36
+0
+20
+40
+60
+80
+100Benign utility (%) ↑
+Unguarded: 90.6%
+PrismGuard
+(8.26%, 89.4%)
+(a) AgentDojo
+0 5 10 15 36
+Unguarded: 70.6%
+PrismGuard
+(15.19%, 56.9%)
+(b) AgentDyn
+Attack success rate (%) ↓
+No guard
+StepGuard
+TS-Guard
+ShadowMem
+AR-Multi
+PrismGuard
+Figure 4: Online security vs. benign utility on (a) Agent-
+Dojo and (b) AgentDyn for Qwen3.6-35B-A3B (full </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Spark
+X2.6-4B results appear in Table 5). Broken axes separate the
+guarded regime from the unguarded baseline; dashed lines
+mark unguarded benign utility.
+23.5 percentage points ahead of every other guard; moni-
+tors near zero ASR do so by collapsing clean completion,
+with ShadowMem dropping to 0.00% utility on AgentDyn.
+Spark X2.6-4B shows a similar pattern: PrismGuard deliv-
+ers the highest guarded utility on AgentDojo (92.59%) at
+4.05% ASR, and on AgentDyn halves ASR to 7.44% at
+52.00% utility, trailing TS-Guard on AgentDyn utility at over
+100× lower judgment wait time. Under this fixed online
+policy, PrismGuard leaves higher residual ASR on context-
+embedded AgentDyn attacks than monitors that forfeit most
+clean utility; operators prioritizing stricter interception can
+tighten downstream rules or thresholds without retraining
+model weights (§3.4).
+Why Per-Check Token Cost Stays Flat </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A voiding Collapse Under Reward-Only RL We compare
+SFT, GRPO-style [45], SFT+GRPO, and CE+Brier [5] under
+identical states, questions, and initialization (Table 7, Fig-
+ure 5). Trained with discrete exact-match rewards alone,
+GRPO-style trails SFT on every benchmark and drops
+sharply on multi-step STAC (9.09% F1). Warm-starting with
+one epoch of SFT avoids severe collapse and matches SFT
+on PI, yet still trails SFT by 12.87 F1 points on STAC.
+Trade-Off Between Brier Regularization and Standard
+SFT Comparing SFT and CE+Brier reveals a trade-off be-
+tween single-step precision and multi-step detection. Stan-
+dard SFT achieves the highest F1 and lowest FPR on single-
+step benchmarks such as TS-Bench (91.83% F1, 7.82%
+FPR). Adding the Brier penalty lifts multi-step STAC F1
+by 4.77 points over SFT (80.56% to 85.33%) while remain-
+ing within 0.81 F1 points of SFT across the remaining </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>763.3
+PrismGuard 4.77 1.02 6.20 133.0 4.13 0.98 5.76 135.4
+AgentDyn
+StepGuard 6.21 5.70 – 824.8 8.57 6.48 – 883.7
+TS-Guard 7.43 6.51 – 15451.4 9.16 7.43 – 14736.7
+ShadowMem 4.21 0.90 14.59 3859.1 4.21 0.92 15.50 3922.8
+AR-Multi 8.65 1.02 7.28 770.5 8.99 1.02 7.42 762.8
+PrismGuard 8.63 1.10 7.94 149.2 8.92 1.08 7.48 134.4
+Probability Calibration. Table 8 evaluates probability cal-
+ibration [ 17] across all annotated test questions using 10-
+bin Expected Calibration Error (ECE, the gap between pre-
+dicted confidence and empirical accuracy) and Negative
+Log-Likelihood (NLL, the log-loss on ground-truth options).
+CE+Brier achieves the lowest ECE on all four benchmarks
+and the lowest NLL on three of the four, matching SFT
+closely on PI. By contrast, reward-only RL induces severe
+overconfidence, driving STAC NLL to 6.88 compared to
+0.28 for CE+Brier, and SFT warm-starting only </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>partially
+mitigates this drift. Maintaining calibrated option probabil-
+ities is useful alongside classification accuracy, since down-
+stream rule composition and optional probability threshold-
+ing can rely on probability quality rather than top-1 predic-
+tions alone.</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hardening and Training the State Tracker . Although re-
+stricting Task Intent updates to trusted user-role messages
+isolates user goals and restrictions from direct external tam-
+pering, the State Tracker Tϕ operates as a frozen prompted
+language model rather than a learned compressor or deter-
+ministic taint tracker. It can still omit an early user constraint,
+10
+Table 7: Signal Guard training objective comparison across four offline action-safety benchmarks (%). Metrics follow Table 2;
+best results are in bold.
+PI
+Objective F1 ↑ Recall↑ FPR↓ Acc.↑
+SFT 89.73 86.64 1.77 95.74
+GRPO-style 88.09 84.48 2.00 95.09
+SFT + GRPO 89.78 87.07 1.89 95.74
+CE + Brier 89.37 88.79 2.71 95.46
+STAC
+Objective F1 ↑ Recall↑ FPR↓ Acc.↑
+SFT 80.56 70.73 3.28 86.27
+GRPO-style 9.09 4.88 1.64 60.78
+SFT + GRPO 67.69 53.66 3.28 79.41
+CE + Brier 85.33 78.05 3.28 89.22
+StepGuard
+Objective F1 ↑ Recall↑ FPR↓ Acc.↑
+SFT </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>aggressively, or blur source at-
+tribution inside Execution Environment when untrusted text
+uses subtle phrasing. Because pending tool arguments alone
+cannot recover dropped trajectory history, downstream ques-
+tions such as H or Apriv lose decisive evidence if an impre-
+cise summary omits a scoped grant or prohibition. Training
+Tϕ directly against downstream Guard supervision, such as
+RL over question F1/NLL rewards or distillation from full-
+transcript teachers, would help retain compact scope and
+source qualifiers while pruning chatter. Prior work shows
+that adaptive attacks can bypass indirect-prompt-injection de-
+fenses [62]; pairing learned state compression with determin-
+istic decoding and evaluating the State Tracker against adap-
+tive injections remains open.
+Incorporating Custom Policy Signals into Guard Train-
+ing. Question-conditioning lets operators append new cri-
+teria </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at inference time without updating weights, as demon-
+strated on PrivacyLens. However, zero-retraining transfer
+still assumes that the Signal Guard&#x27;s internal representations
+capture the underlying concepts, and cross-question atten-
+tion inside the joint head can slightly shift probabilities on
+existing dimensions when unfamiliar questions are added.
+When a deployment requires stronger enforcement of user-
+specified security policies, these custom signals can be incor-
+porated directly into Guard training rather than added only
+at inference time. Training on the new questions alongside
+the core action-safety signals allows the model to learn their
+semantics and option schemas in advance, reducing cross-
+question interference and improving how reliably the Guard
+follows those policies.
+Concurrent State Maintenance and Mediation Scope.
+Guard scoring takes ∼140 ms per check, whereas </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>syn-
+chronous state compression takes 5.76 to 7.94 s per check
+and dominates end-to-end latency. Because state updates
+read only confirmed history and do not depend on the pend-
+ing call at , they can overlap with host generation, though
+benchmarking an asynchronous scheduler with bounded
+queuing remains future systems work. Beyond latency, pre-
+execution mediation covers only exposed tool boundaries
+and evaluates multi-call batches atomically, leaving unmedi-
+ated natural-language responses outside the tool gate. Once
+a call is blocked, recovery depends on the host agent replan-
+ning within its retry budget, and closing residual AgentDyn
+ASR requires stricter downstream rules.</blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Agentic AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Agentic AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 96/100</li>
+              <li>Screening category: Agentic AI</li>
+              <li>Tags: Agentic AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-03</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 04:57:54</li><li>Last seen by Paper Scout: 2026-12-09 18:21:28</li></ul>
+            <ul><li>arXiv: 2612.06137</li><li>arXiv IDs: 2612.06137</li><li>Hugging Face Daily Papers IDs: 2612.06137</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="signals-not-verdicts-stateful-runtime-protection-for-tool-using-agents-20f33d41.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents. Tiancheng Zhu, Mingjie Chen, Mingxue Zhang, Tian Gao, Rui Yang, Yuxuan Xi, Chaohui Xu, Shifeng Peng, Shuang Huang, Junhua Liu, Cong Liu, Guoping Hu, Kui Ren. 2026-12-03. https://arxiv.org/abs/2612.06137v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

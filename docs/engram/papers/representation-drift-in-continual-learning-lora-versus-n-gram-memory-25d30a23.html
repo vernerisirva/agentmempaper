@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Technical assessment incomplete</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Representation Drift in Continual Learning: LoRA versus N-gram Memory</h1>
           <p class="hero-copy">Hao Wu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,332 @@
             <p>A language model that keeps learning online must not slowly erode its own base capabilities. We ask which part of a modern LLM should absorb continual updates, by measuring how each choice changes the model&#x27;s internal representations. On a 48-layer mixture-of-experts model with a native pretrained N-gram memory, we...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment unavailable</h2>
-      <p>Independent scientific assessments have not been performed.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents sound mathematical framing and thorough empirical corroboration across internal representations and downstream behavioral benchmarks, clearly distinguishing between base preservation and task interference.</p>
+      <p>The study explicitly acknowledges key limitations, including the reliance on a single random seed and fixed task sequence on Qwen3.8, parameter count mismatches across mechanisms, and the observational nature of layer-wise attributions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-10-19T09:38:39.849500+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-09T18:29:48.460348+00:00.</p>
+        <p>Coverage: 66072 of 66072 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A language model that keeps learning online must not slowly erode its own base capabilities.
+We ask which part of a modern LLM should absorb continual updates, by measuring how each
+choice changes the model&#x27;s internal representations. On a 48-layer mixture-of-experts model with
+a native pretrained N-gram memory, we train a seven-task chain under three update mechanisms
+with identical data and budgets: updating only the N-gram memory table, continually training
+one shared LoRA adapter, and training a fresh LoRA per task that is merged into the backbone.
+We capture fixed-context representations at every layer and task boundary. Updating only the
+N-gram memory changes the base model&#x27;s representations of general math and code inputs
+by 26%/15% (relative RMS), against 64%/35% for merged and 97%/39% for shared LoRA.
+This drift does not grow with the number of tasks: it reaches 25% after the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>first task and
+stays there for all seven, while both LoRA variants keep accumulating. Its generic behaviour is
+essentially unchanged (no code problem lost, math NLL−0.01), and every change is confined to
+inspectable, reversible table rows. The cost appears elsewhere: N-gram memory acquires new
+tasks more weakly and its stored tasks interfere with one another, losing as much old-task NLL
+as shared LoRA. We show that this forgetting is governed by drift on the learned tasks&#x27; own
+inputs, measured from the checkpoint at which each was learned, not by generic drift (Spearman
+ρ = 0.85; ρ = 0.71on Llama-3-8B), and we derive the exact relations behind it: with a frozen
+head, every pairwise logit margin changes by the projection of drift onto a head-difference
+direction. These results support a design principle for long-running online learning: write new
+knowledge only into the memory table and </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the rows of the native N-gram table that the current task addresses are
+trained; every Transformer weight, the router, the memory read-out and the LM head are frozen.
+1
+arXiv:2610.14921v1  [cs.LG]  10 Oct 2026
+• Shared LoRA: one LoRA adapter covering attention, linear attention and every routed and
+shared expert is trained continually across tasks.
+• Merged LoRA: a fresh adapter of the same shape is trained per task and merged into the
+backbone before the next task.
+We judge them by what they do to the model&#x27;s representations. At every task boundary of a
+seven-task chain we capture representations for identical fixed contexts at all 48 layers, the LM-head
+input and every MLP/MoE block. We measure them against two references. Notation follows the
+key–value view of AlphaEdit [6]: a layer&#x27;s input representation is a key, the keys of several inputs
+are stacked into a matrixK, and the layer&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>response isY =KW. With a frozen output head, every
+change in logits comes from drift of the keys at the head.Big-K driftcompares general math and
+code inputs with the pretrained base and measures erosion of the base.Small-ki driftcompares each
+learned task&#x27;s inputs with the checkpoint at which that task had just been learned and measures
+what happens to acquired knowledge afterwards.
+Findings.
+1. N-gram memory leaves the base nearly untouched, and the effect does not accumulate.
+Its big-K drift is 26%/15% on math/code versus 64–97%/35–39% for LoRA. It reaches this level
+after the first task and stays flat for all seven, while both LoRA variants keep growing. The
+ordering holds at every sampled layer and answer position. Generic NLL and generation are
+essentially unchanged (Sections 5.1, 5.2 and 5.4).</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(ρ= 0.71) (Section 6.1).
+Theory.Section 3 gives the relations that connect these measurements. They are a ra-
+dial/directional decomposition of drift, a telescoping identity that exposes cross-round interference,
+a bound of retention loss by small-ki drift, and an exact margin identity: with a frozen head, a
+learned token is lost only when drift along a head-difference direction exceeds its acquisition margin.
+For N-gram memory, an input whose addressed rows were never rewritten is exactly unchanged.
+This is why generic drift stays small, and why interference concentrates on inputs that share rows.
+Position.For a model that must learn online indefinitely, the binding constraint is the base, and
+among the three channels only N-gram memory keeps the base fixed with a perturbation that does
+not grow with the number of tasks. We therefore argue that new knowledge should be written only
+into </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With a frozen head the logit change at the head input is exact,
+δzt(x) =z t(x)−z i(x) =Ue ti(x).(10)
+5
+For a teacher-forced answer tokeny, since∇zℓ =p−e y has norm at most
+√
+2, the cross-entropy
+obeys the strict bound
+|ℓ(zt,y)−ℓ(z i,y)|≤
+√
+2∥U∥ 2∥eti∥2,(11)
+and averaging over the task set (Jensen) gives
+|∆NLLti|≤ √2∥U∥ 2Dti.(12)
+This bound connects small-ki drift directly to retention loss. Big-K drift cannot replaceDti in it
+unless one additionally assumes that old-task queries are distributed like the generic probes.
+The bound ignores direction. The second-order expansion makes this explicit:
+∆ℓ=g ⊤i eti + 12(eti)⊤U⊤ΛiUe ti +O(∥e ti∥3), g i =U ⊤(pi−e y),Λ i = diag(pi)−p ip⊤i .(13)
+Drift that falls in the approximate null space ofgi leaves NLL unchanged to first order; small drift
+along a sensitive head direction can cause large forgetting.
+For greedy correctness, let the acquisition </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Equation (14) uses only∥e∥. The exact statement keeps direction. For reference tokeny and
+competitorc̸=ywith head rowsu y,u c, define
+ayc =u y−u c, m i,c =z i,y−z i,c, d i,c = mi,c∥ayc∥2, H ti,c =− a⊤yceti∥ayc∥2.(15)
+Proposition 1(Margin identity).With a frozen affine head, for every fixed competitorc,
+mt,c =m i,c +a⊤yceti =m i,c−∥a yc∥2H ti,c.(16)
+HenceH ti,c =d i,c meansyandctie, andH ti,c&gt;d i,c meanscstrictly overtakesy.
+Proof.m t,c =a⊤ycht + (by−b c) =a⊤yc(hi +e ti) + (by−b c) =m i,c +a⊤yceti.
+This involves no linearisation;H/d and the margin change are the same quantity, not a prediction
+and its validation. When the reference token strictly leads the full vocabulary atFi (all mi,c&gt; 0,
+outside numerical tolerance),di = minc̸=y, ayc̸=0di,c is a safe radius:∥eti∥&lt;d i preserves the argmax
+(Cauchy–Schwarz), which sharpens Equation (14). Positions wherey already trails or ties </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Backbone.We use Qwen3.8-Flash-Next [23] (revisionde4b8e4), a 48-layer hybrid-attention (gated
+linear attention and full attention) MoE language model with 125B backbone parameters (about
+9
+6B active), 512 routed experts with top-10 routing plus shared experts, and four hyper-connection
+residual streams that are contracted before the LM head. It carries a native, jointly pretrained
+N-gram memory of 51.2B parameters: a table of320,001,536rows of width 160, read at the second
+layer. Each token reads one row from each of 8 bigram and 8 trigram hash heads (16 rows, 2,560
+values). The addresses depend only on raw token IDs (with history reset after EOS), and the rows
+pass through key/value projections, a hidden-state-dependent gate and a causal convolution before
+being injected into the residual streams. The model runs in BF16. The final normalisation is the
+identity, so the captured head </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>input determines logits exactly.
+Task chain.Seven tasks, learned in the fixed order SME→ NAV→ HYE→ AFB→ SQI→
+MKD→ AMH, are morphological inflection in Northern Sami, Navajo, Armenian, Gulf Arabic,
+Albanian, Macedonian and Amharic from the SIGMORPHON 2023 shared task [8] (pinned commit;
+lemma, features→form ). Each task uses 5,000 training examples in a chat template with thinking
+disabled; the model must output only the inflected form. Train and test lemma strings are disjoint
+(exact string match). We chose inflection because it is genuinely new knowledge for the base model
+in most of these languages, admits unambiguous exact-match scoring, and yields short answers
+whose first token dominates correctness.
+Update mechanisms.All arms use identical data order and budget: 125 optimizer steps×
+global batch 40= 5,000presentations per task, max length 128, Adam (β = (0.9, 0.95), ϵ = </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10−8),
+peak learning rate10−4 with cosine decay to zero, no warm-up, no weight decay, gradient clipping
+at 1. Optimizer and scheduler are reset at every task boundary.
+• N-gram: only the table rows addressed by the current task&#x27;s training inputs are trainable,
+starting from their current (pretrained or previously updated) values. Each task has between
+51,018 (AMH) and 149,809 (AFB) rows, i.e. 8–24M scalars. All seven tasks together touch
+666,747 rows (0.21% of the table), and each task shares between 1,277 and 4,911 rows with earlier
+tasks. Hashing, gate, read-out projections, router, all Transformer weights and the head are
+frozen. On the touched rows, Adam is exactly equivalent to full-table Adam, because untouched
+rows have identically zero gradient and optimizer state. Row values accumulate across tasks.
+• SharedLoRA: rank 16, α = 64, no dropout, on six projection families (in_proj, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>out_proj,
+linear_qkv, linear_proj, linear_fc1, linear_fc2 ) covering linear attention, full atten-
+tion, andeveryrouted and shared expert. The same factors continue training on each new
+task.
+• MergedLoRA: identical configuration, but a freshly initialised adapter per task that is merged
+into the backbone weights at the end of the task.
+The arms are matched in data exposure, not in parameter count: a full rank-16 adapter bank has
+2.79B parameters (80.2M on any single token&#x27;s path), while a task&#x27;s N-gram support is∼16M
+scalars. We return to this in Section 7.
+Probes and captures.AtF 0 and after every task we run forward-only passes on fixed probes:
+• Generic: 128 MATH-500 problems [10, 17] with official solutions and 64 HumanEval problems [4]
+with canonical solutions, in raw (template-free) format.
+•Task: 64 fixed held-out probes for each task learned so far, in the training template.
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We record teacher-forced token-weighted NLL of the reference answer and capture, at the last
+prompt token (and at 25/50/75/100% answer positions for math/code), the output of all 48 decoder
+layers (four streams concatenated), the post-merge representation and the LM-head input. For the
+final checkpoints we additionally capture the input and aggregate output of every MLP/MoE block.
+Drift uses pooled relative RMS (Equation (6)); we also report mean cosine, pooled norm ratio, and
+linear CKA.
+Generative evaluation.Checkpoints are exported to Hugging Face format: the N-gram arm
+with its accumulated rows written into the table,Sharedwith its current factors merged once,
+andMergedwith its per-task adapters merged in order. They are then decoded greedily
+(do_sample=false) with vLLM (TP8, BF16, N-gram table offloaded to CPU). Task accuracy
+is exact match on the 64 task probes. Math accuracy (the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same 128 problems) uses symbolic
+answer verification (math-verify 0.9.0). Code accuracy (the same 64 problems) is pass@1 under
+WASI-sandboxed execution; the sandbox passes all 164 canonical HumanEval solutions.
+Second model.An earlier, separately run chain on Llama-3-8B [9] uses the same seven tasks
+and order with a different memory arm: a zero-initialised hashed bigram/trigram lookup table
+(2× 262,144buckets of width 4,096) added at the input of the second decoder block. Llama-3-8B
+has no native memory: the table is new, and because it starts at zero the model at the start of
+training is exactly the base, whose existing knowledge does not depend on the table at all. This
+differs from Qwen3.8, whose table was pretrained together with the backbone and already carries
+part of the model&#x27;s function, so that updating its rows edits an existing function. It also uses rank-8
+LoRA on all seven </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>projection types, 625 steps× batch 8 at learning rate2× 10−4, seed 17, and
+representations after the final RMSNorm. We use it only to check whether the direction of the
+Qwen findings replicates (Section A).
+Infrastructure.Training uses Megatron-SWIFT on4 ×H200 with TP2/PP2/EP2. Checkpoints
+are verified by hash before being used as the parent of the next task. All numbers are from a single
+training seed (data seed 42); probe sets are fixed across methods and rounds.</blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>term2 ρ(1−c )of Equation (7).N-gramkeeps norms almost exactly (ρ≈ 1.00).Sharedon
+math is the only case with a substantial radial component: the pooled norm shrinks by 17%.
+11
+Table 1: Big-K drift F0→F 7 (head input, last prompt token). Radial and directional energies are
+the two terms of Equation (7), pooled and normalised by base energy; their sum is the squared
+relative RMS.∆NLL is the teacher-forced reference-answer loss change relative toF0.
+Method Domain Rel. RMS Mean cos Median P95 Norm ratio Radial Direct. Dir. share CKA∆NLL
+N-grammath26.37%0.9658 13.48% 58.37% 1.0059 0.0020 0.0676 97.17% 0.627−0.0119
+code15.13%0.9889 12.49% 23.58% 1.0019 0.0003 0.0226 98.66% 0.986−0.0022
+Sharedmath 97.33% 0.4502 97.75% 105.27% 0.8274 0.0358 0.9116 96.22% 0.366−0.1001
+code 38.90% 0.9263 34.76% 54.89% 1.0003 0.0014 0.1499 99.09% 0.896+0.0802
+Mergedmath 64.36% 0.7894 52.64% 113.52% 0.9275 0.0143 </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 (all rounds in Section B) shows three different temporal profiles.N-gramjumps to about
+25% after the first task and then stays flat (21–26% on math for all seven rounds).Sharedgrows
+almost monotonically on math (45%→97%) and monotonically on code.Mergedis non-monotone:
+12
+Table 2: Big-K trajectory at the head input: drift fromF0 after each round, and reference NLL
+(base: math 0.888, code 0.201).
+Math Code
+Method Round Drift Cos NLL Drift Cos NLL
+N-gram1 25.21% 0.968 0.881 13.40% 0.991 0.200
+3 24.81% 0.970 0.878 14.66% 0.990 0.199
+5 26.14% 0.966 0.874 14.22% 0.990 0.199
+7 26.37% 0.966 0.876 15.13% 0.989 0.199
+Shared1 45.51% 0.893 0.750 24.91% 0.969 0.210
+3 74.71% 0.717 0.769 30.10% 0.955 0.217
+5 66.64% 0.760 0.619 35.53% 0.937 0.205
+7 97.33% 0.450 0.788 38.90% 0.926 0.281
+Merged1 45.01% 0.897 0.781 25.12% 0.969 0.209
+3 52.41% 0.856 0.796 29.37% 0.958 0.215
+5 76.22% 0.714 0.916 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3: Cross-round accumulation of big-K drift (Equation (9)).∑jEj is the sum of per-round
+squared changes, normalised by base energy;R7&lt; 1means the cross-round inner products sum to a
+negative number.
+Method Domain Final drift ∑j≤7Ej R7
+N-grammath 26.37% 0.47810.145
+code 15.13% 0.12070.190
+Sharedmath 97.33% 1.6958 0.559
+code 38.90% 0.3865 0.392
+Mergedmath 64.36% 1.0220 0.405
+code 34.98% 0.3019 0.405
+Using Equations (8) and (9) we recover the total cross-round inner product from archived
+pooled norms (Table 3, Figure 2). In all armsR7 &lt; 1: successive task updates partly undo one
+another on the generic probes. The decisive point concernsN-gram. Its per-round changes are
+not small—∑jEj = 0.48on math, about half ofMerged&#x27;s—but they cancel much more strongly
+(R7 = 0.145). Its small endpoint drift is therefore not &quot;nothing changed in each round&quot;; it is
+&quot;each round changed the generic </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>smallest small-ki drift on any task; it is the largest of the three on five of six tasks (all but SME).
+16
+Table 7: Small-ki drift Fi→F 7 on each learned task&#x27;s 64 probes (head input, last prompt token),
+with the change in teacher-forced reference NLL over the same interval. AMH is learned last and
+has no subsequent training.
+Task Method Rel. RMS Mean cos Median P95 Norm ratio Dir. share∆NLL
+SMEN-gram40.43% 0.9205 38.00% 56.79% 1.0099 98.18%+0.236
+Shared50.65% 0.8836 47.32% 67.03% 1.0703 96.83%+0.356
+Merged37.19%0.9313 36.03% 49.12% 0.9972 99.01%+0.210
+NAVN-gram61.98% 0.8172 61.78% 77.22% 1.0465 99.07%+0.753
+Shared60.60% 0.8223 57.86% 78.65% 1.0262 99.11%+1.018
+Merged47.43%0.8881 46.34% 59.10% 1.0022 99.37%+0.450
+HYEN-gram32.61% 0.9462 30.37% 44.01% 0.9577 97.54%+0.082
+Shared28.37% 0.9599 25.48% 43.61% 0.9963 99.57%+0.123
+Merged25.84%0.9663 23.67% 34.99% 0.9585 </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 8: Final (F7) reference NLL: generic probes relative toF0, learned tasks relative to their
+acquisition checkpointFi (mean over the six tasks with later training), next to the mean big-K
+drift.
+Method Math NLL∆Code NLL∆Old-task mean∆NLL Big-Kdrift
+N-gram0.8759−0.01190.1985−0.0022 +0.305220.75%
+Shared0.7877−0.10010.2809+0.0802 +0.299568.12%
+Merged0.8036−0.08650.2244+0.0246 +0.157349.67%
+Table 8 contains the paper&#x27;s main dissociation.N-grammemory perturbs generic representations
+least and leaves generic NLL essentially unchanged. Yet on the tasks it has learned it forgets as
+much asSharedLoRA (+0.305vs+0 .300) and nearly twice as much asMergedLoRA (+0.157).
+The big-K ordering N-gram&lt;Merged&lt;Shared does not predict the forgetting ordering
+Merged&lt;Shared≈N-gram.
+Small-ki drift does (Figure 6). Its means order the arms exactly as their mean∆NLL, and
+per task it tracks∆NLL across all 18 </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task–method pairs (Spearmanρ = 0.85). This is what
+Equation (12) leads one to expect: forgetting of taski is bounded byDti, which is measured on
+task-i inputs fromFi. Big-K drift enters that bound only under the additional assumption that
+generic and task inputs move alike, and N-gram memory violates that assumption by construction
+(Equation (28)). The same dissociation appears on Llama-3-8B (Figure 6c,d; Section A). There
+the memory arm is not native: Llama-3-8B has no N-gram memory, so we added a lookup table
+initialised to zero, on which the base model&#x27;s knowledge does not depend. Big-K drift is again
+smallest for the memory arm (6.1% vs 30.3% merged, 50.5% shared). It is also much smaller than for
+Qwen&#x27;s native table (26%/15%), consistent with an empty side path perturbing the base less than
+editing rows that pretraining already uses. Its mean old-task∆NLL (+0.69) nevertheless </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All endpoints were exported to Hugging Face format and decoded greedily with vLLM; every sample
+was scored (unresolved= 0).
+Table 10: Greedy exact match on the 64 probes of each task, from acquisition (Fi) toF7 (percentage-
+point change).
+TaskN-gram Shared Merged
+SME 13→13 (0.0) 32→22 (−15.6) 31→27 (−6.3)
+NAV 6→4 (−3.1) 23→8 (−23.4) 23→11 (−18.8)
+HYE 61→55 (−9.4) 63→55 (−12.5) 64→57 (−10.9)
+AFB 42→35 (−10.9) 52→49 (−4.7) 51→49 (−3.1)
+SQI 50→45 (−7.8) 53→46 (−10.9) 51→48 (−4.7)
+MKD 54→46 (−12.5) 59→57 (−3.1) 56→57 (+1.6)</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AMH 57 58 60
+Mean change (6 tasks)−7.3−11.7−7.0
+Cumulative accuracy atF7 56.9% 65.8%69.0%
+Task accuracy (Table 10) agrees with NLL and small-ki drift on the two LoRA arms:Shared
+loses more thanMerged(−11.7vs −7.0pp on average), with the earliest tasks hit hardest. For
+N-gramit exposes what drift and NLL do not.N-gramacquires the hard languages much more
+weakly (SME 13/64 vs 31–32; NAV 6/64 vs 23), so its small exact-match decline (−7.3pp) is
+bounded by a floor. In the language of Proposition 1, manyN-gramprobes never had a positive
+sequence margin to lose. Low drift combined with weak acquisition is not retention. Cumulative
+accuracy after round 7 is 56.9% (N-gram), 65.8% (Shared) and 69.0% (Merged). Its round-3
+jump in every arm comes from adding HYE, which all arms learn almost perfectly, so cumulative
+curves should not be read as forgetting curves.
+Table 11: Generic capabilities </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>atF7: greedy accuracy on 128 MATH-500 problems and 64 HumanEval
+problems (pass@1, sandboxed WASI execution), with paired per-problem transitions relative to the
+base, and the number of math outputs whose final answer could not be parsed (counted as wrong).
+Math acc. Lost / gained Unparsed Code acc. Lost / gained
+Base 71/128 (55.5%) – 56 51/64 (79.7%) –
+N-gram68/128 (53.1%) 10 / 7 59 55/64 (85.9%) 0 / 4
+Shared32/128 (25.0%) 47 / 8 96 52/64 (81.3%) 7 / 8
+Merged94/128 (73.4%) 1 / 24 33 55/64 (85.9%) 6 / 10
+Generic generation (Table 11) shows that changes are not uniformly degradations. Most of the
+math swings coincide with the number of unparsable final answers (base 56,Shared96,Merged
+33). They therefore reflect changes in answer format and termination behaviour at least as much as
+changes in mathematical competence.Sharedlowers math reference NLL (−0.100) while losing 47
+problems: </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The base is the binding constraint.An online learner receives an unbounded sequence of
+updates. Any channel whose perturbation of the base grows with the number of updates will
+eventually erode the capabilities the model was deployed for, however well it learns each update. The
+three channels differ sharply in this respect. Shared LoRA&#x27;s generic drift grows almost monotonically
+(45%→97% on math). Merged LoRA&#x27;s also grows, non-monotonically, to 64% with a peak of 76%.
+N-gram memory reaches 25% after the first task and stays there (Table 2), because its per-round
+changes cancel (R7 = 0.15, Table 3). In generic behaviour it loses no code problem and changes
+math NLL by−0.01. Among the three, only N-gram memory has a base perturbation that behaves
+like a bounded excursion rather than an accumulating walk.
+Why the memory protects the base.Equation (28) makes this structural rather than </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>empirical.
+The table is read through addresses fixed by raw tokens, and everything upstream of the read is
+frozen. An input none of whose prefix rows were written is therefore exactly unchanged, at every
+layer and in every logit. General math and code text rarely addresses the rows a new task writes, so
+generic drift stays small and does not accumulate. In addition, every change lives in an explicit set
+of rows: 8–24M values per task, 0.21% of the table for all seven tasks. These rows can be inspected,
+versioned and rolled back without touching the 125B-parameter backbone. Neither LoRA variant
+offers this: their updates act on every input through every adapted projection.
+Where the cost appears, and why it belongs to the memory.N-gram memory pays in
+two places. It acquires difficult tasks more weakly (SME 13/64 vs 31–32 for LoRA), and its stored
+tasks interfere: old-task NLL rises as </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>manage
+interference between stored items. Weight-level consolidation, if used at all, is an occasional offline
+step. Small-ki drift and acquisition margins, rather than generic drift alone, are the quantities to
+monitor, because forgetting follows them (Figure 6).
+Limitations.Results come from one task order and one seed on Qwen3.8, with Llama-3-8B as
+a second, differently configured model. The arms are matched in data and optimisation, not in
+parameter count. Margins are measured at the first reference token from the base, not from each
+acquisition checkpoint. Layer- and block-level results are observational.</blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Llama-3-8B Replication
+The Llama-3-8B chain (Section 4) differs from the Qwen chain in one essential respect: its memory
+arm is a lookup table added to a model that has none, initialised to zero, so the base model&#x27;s
+knowledge does not depend on it and big-K drift measures only the perturbation caused by a new
+side path. All captures used SDPA attention. Representations are taken after the final RMSNorm
+(the LM-head input), at the last prompt token, for 64 math and 32 code probes and 64 probes
+per task. All NLL changes are computed against the same-backend base or acquisition checkpoint.
+Absolute values are not comparable with Qwen; only within-model orderings are.
+25
+Table 12: Llama-3-8B big-KdriftF 0→F 7 and reference NLL change.
+Math Code
+Method Drift Mean cos∆NLL Drift Mean cos∆NLL
+Lookup4.86%0.9988+0.00247.29%0.9973−0.0002
+Shared69.10% 0.7661+0.071231.87% 0.9496+0.0590
+Merged† </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>39.04% 0.9245+0.026621.51% 0.9771+0.0217
+Table 13: Llama-3-8B small-ki driftF i→F 7 and task reference∆NLL.
+Small-ki drift∆NLL
+Task LookupShared Merged † LookupShared Merged †
+SME 54.58% 75.91% 73.86%+1.051 +1.496 +0.838
+NAV 86.25% 96.38% 75.07%+1.730 +2.166 +1.181
+HYE 61.74% 66.16% 62.45%+0.170 +0.186 +0.087
+AFB 59.38% 77.42% 52.60%+0.374 +1.023 +0.221
+SQI 57.52% 65.08% 57.99%+0.422 +0.518 +0.417
+MKD 32.50% 33.50% 21.19%+0.381−0.026 +0.009
+Mean 58.66% 69.08% 57.19%+0.688 +0.894 +0.459
+†Trained on the full training split; Lookup andSharedused a fixed 1,024-example subset per task.
+The direction of the Qwen findings replicates. The memory arm has by far the smallest big-K
+drift but not the least forgetting.Mergedforgets least in NLL and has the smallest mean small-ki
+drift, with Lookup essentially tied in drift. Small-ki drift tracks per-task∆NLL (ρ = 0.71). Final
+seven-task accuracy is </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -81,18 +397,6 @@
             </div>
 
             <div>
-              <dt>Key contribution</dt>
-              <dd class="structured-empty">Not extracted yet</dd>
-              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
-            </div>
-
-            <div>
-              <dt>Evidence / evaluation</dt>
-              <dd class="structured-empty">Not extracted yet</dd>
-              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
-            </div>
-
-            <div>
               <dt>Relation to Engram / conditional memory</dt>
               <dd>Title/abstract evidence connects this study to Engram or related learned lookup mechanisms; specific architectural details require source evidence.</dd>
               <dd class="structured-provenance">Confidence: medium · Provenance: abstract</dd>
@@ -100,7 +404,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

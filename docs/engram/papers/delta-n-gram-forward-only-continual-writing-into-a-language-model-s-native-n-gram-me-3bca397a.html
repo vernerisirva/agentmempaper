@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Technical assessment incomplete</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Delta N-gram: Forward-Only Continual Writing into a Language Model&#x27;s Native N-gram Memory</h1>
           <p class="hero-copy">Hao Wu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,341 @@
             <p>Our previous analysis found that a model&#x27;s native hashed N-gram table is where continual updates disturb the base least, but its writes needed backpropagation and changed the pretrained table. We present Delta N-gram, a forward-only write path into that table. The pretrained table T^0 is never modified. Evidence is...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment unavailable</h2>
-      <p>Independent scientific assessments have not been performed.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript exhibits exceptional scientific rigor, combining precise architectural and mathematical formulations with transparent empirical validation. Limitations and negative results are directly surfaced and diagnosed at the individual row level rather than obscured.</p>
+      <p>The work candidly notes significant limitations, including negative task acquisition on morphological benchmarks, complete inability to answer questions in LoCoMo without an episodic or cross-position training objective, and substantial representation drift on general inputs concentrated in shared template rows.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-10-26T09:41:18.086170+00:00.</p>
-        <p>Coverage: unknown of unknown eligible manuscript characters; omitted body: unknown. Extraction complete: False.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-09T18:37:40.584033+00:00.</p>
+        <p>Coverage: 95780 of 95780 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our previous analysis found that a model&#x27;s native hashed N-gram table is where continual
+updates disturb the base least, but its writes needed backpropagation and changed the pretrained
+table. We present Delta N-gram, a forward-only write path into that table. The pretrained
+table T 0 is never modified. Evidence is written into a sparse patch∆on the rows it addresses:
+a 4.1M-parameter writer emits a target and a gate per (position, hash head) event, and a
+block-averaged delta rule keeps each row a convex combination of its old value and the gated
+targets. The writer is trained offline on raw text with the pretraining objective; at use time
+writing takes forward passes only, and clearing∆restores the original model. A 0.6B prototype
+trained to answer questions keeps 16/16 facts after a second write; online gradient writes keep
+2–4/16. We study two writers: a plain writer that encodes </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evidence with theT 0-only model,
+and a delta writer that reads its current memory while encoding. On Qwen3.8-Flash-Next, the
+plain writer&#x27;s memory is document-specific: on 64 held-out news events it lowers continuation
+NLL by 0.068 nats/token against empty memory and by 0.024 against another document&#x27;s
+memory, and 0.063 and 0.013 after 16 intervening articles. The delta writer&#x27;s memory is more
+document-specific and keeps more of it under distraction (70% vs 54%). Over 35,000 writes on
+our previous seven-task chain both writers stay stable and the delta writer drifts less (layer-2
+math drift 176% vs 188%); later accuracy changes by−0.26/−0.52pp (−7.29pp for gradient
+updates) and small-ki drift is 17.9/17.5% (39.2%). Acquisition is negative, and general-input
+drift reaches 32.8% (20.75%): format rows read by every example grow to 4–12 times their
+pretrained norm. Zeroing eight such rows </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>through the network per write, optimizer state per row,
+labels to define the loss, and a table that, once changed, no longer contains its pretrained values.
+A system that writes continually during use needs the opposite properties. Writing should cost a
+forward pass, need no labels or task boundaries, and leave the pretrained knowledge recoverable.
+1
+arXiv:2610.31125v1  [cs.CL]  22 Oct 2026
+This paper builds that write path. We keep the pretrained tableT 0 fixed and write into a sparse
+patch∆, so the model readsT 0 + ∆. A small writer, trained offline, turns each block of evidence
+into writes. For every event, that is, every (position, hash head) pair, it emits a targetv and a gate
+β from the frozen model&#x27;s hidden states. Events that address the same row in a block are averaged
+and applied with a delta rule we call D1. D1 moves the row toward the gated targets and keeps
+it a convex </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>combination of its old value and those targets. Seen from linear attention, this is a
+DeltaNet [27, 32] whose keys are one-hot hash addresses, whose state is never reset, and whose write
+targets come from a learned fast-weight programmer [28]. The writer is trained with the pretraining
+objective on raw text. Each document is split into chunks; each chunk is first predicted from the
+memory written so far and then written, and the loss of later chunks backpropagates through the
+whole chain of writes. At use time the same writer and the same D1 run forward only.
+The writer must read the evidence before it writes, and we study two ways of doing so. The
+plain writerencodes evidence with the model reading onlyT 0. Its targets are then anchored to
+the evidence, rows stay separable, and all blocks of a document can be encoded in one batch. The
+delta writerencodes evidence with the model reading </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>be traced to, and
+intervened on, individual rows.
+Findings.We train both writers (4.1M parameters each) on Qwen3.8-Flash-Next (512 experts, 48
+layers) for 100M target tokens. We evaluate them on held-out news events, on the seven-task chain
+of [31], and on LoCoMo [20].
+1. Trained to answer, forward writes bind and keep facts, but only in the trained form.
+On a 0.6B prototype trained with a question-answering objective, the writer keeps 16 of 16
+facts after a second write, where online gradient writes into the same table keep 2–4. With a
+paraphrased question it stays at the empty-memory level (Section 6.1).</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a document&#x27;s own memory beats reading another document&#x27;s, which beats empty memory, at
+every training stage. At 100M tokens the two gains are 0.068 and 0.024 nats/token, and 0.063
+and 0.013 after 16 intervening articles (Section 6).</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory is more specific to its document (∆donor 0.032 against 0.023 without distractors) and
+keeps more of that specificity after 16 distractors (70% against 54%); its total gain over empty
+memory on these news events is smaller. A weight× encoding factorial places this change in the
+2
+learned weights (Section 6.5). On the seven-task chain the delta writer drifts less than the plain
+writer: math drift is 176% against 188% at layer 2 and 40.2% against 41.8% at the head. It also
+answers slightly more (129 against 125 of 448 test items, and 112 against 103 written examples)
+(Section 7).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>back through its own memory, made 35,000 consecutive writes on two hardware stacks without
+numerical failure (Section 7).
+5. What was stored changes little afterwards, but little is stored.After each task is written,
+learned-task accuracy changes by−0.26pp (plain) and−0.52pp (delta) over the rest of the chain,
+against−7.29pp for the Adam table updates of [31]. Small-ki drift at the head input is 17.9%
+and 17.5%, against 39.2%. Net acquisition on these tasks, which the writer never saw, is negative
+(−12/448), and recall of written examples is 23–25% (Section 7).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>32.8%, 1.6 times that of [31]. It enters at the injection layer through eight format bigram rows
+that every example writes, whose patches reach 4.4–11.7 times
+‖‖T 0‖‖. Zeroing them removes over
+98% of the layer-2 drift on math inputs and also removes their NLL gain (Section 8).
+Analysis.Section 4 gives the relations behind these measurements: the bound of old-task drift by
+prefix overlap times row displacement, inherited from [31]; the boundedness of D1; row separability,
+under which zeroing a set of rows after the fact equals never committing them; and the fixed-point
+dynamics of a writer that encodes evidence through its own memory, which we then test with a
+weight×encoding factorial.
+Position.The two properties that a forward write path into the native table had to show, that
+writes carry information forward and that long chains of them stay stable without touchingT 0,
+hold. The two </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 1 summarises the method. The backbone, the native read-out and the pretrained tableT 0
+are frozen. The only trained component is a small writer, and it is trained offline; at use time the
+model writes into a sparse patch∆with forward passes only.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A hashed N-gram tableT∈R N×d is read at every positionp through H hash heads. Headh maps
+the last two or three tokens ending atp to a row addressjh(p)that depends only on token ids and
+is fixed at pretraining. We write the table as
+T=T 0 + ∆,(1)
+where T 0 is the pretrained table and∆is a patch that is nonzero only on rows that have been
+written. Every row with∆j = 0reads exactly its pretrained value.
+On Qwen3.8-Flash-Next [26], H = 16(bigram and trigram, eight heads each) and each row has
+d = 160dimensions. The read-out concatenates the 16 rows and injects the result into the residual
+stream before the attention of layer 2:
+eq =
+[
+Tj1(q);...;T j16(q)
+]
+∈R 2560, v q =W veq, k q,c =W (c)k eq,(2)
+gq,c =σ
+(
+ϕ
+(
+⟨N(kq,c),N(zq,c)⟩/
+√
+D
+))
+, ϕ(x) = sign(x)
+√
+max(|x|,10−6),(3)
+bq = flat4c=1(gq,cvq), u q =b q + SiLU( DWConv(Nconv(b))q)∈R 10240.(4)
+Here c indexes the four residual streams,zq,c is </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>projections, here a learned writer provides them (Section 3.3).
+Together these give the rule we call D1. For every row touched by the block,
+Aj = 1nj ∑a→jβava, w j = 1nj ∑a→jβa∈[0,1],∆ +j = (1−w j) ∆j +Aj, c +j =c j + 1
+(5)
+6
+The countnj includes events withβa = 0; rows not touched by the block are left exactly unchanged;
+cj is the number of blocks that have written rowj. Equivalently,∆ +j − ∆j = 1nj∑aβa(va− ∆j):
+each event moves the row in proportion to its residualva− ∆j, as in the delta rule. Section 4.1
+shows that averaging, rather than summing, is what keeps the rule bounded.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When a block of evidencext arrives, the writer proceeds in three steps.
+Encoding.The frozen model runs over the block, and we take the input of the LM head, normalised
+by a parameter-free RMSNorm (Qwen3.8 has no separate final norm, and the per-token scale of this
+input varies widely):
+ˆHt = N(E(xt;T 0 +λ∆t)), λ∈{0,1},(6)
+with gradients stopped at ˆHt. With λ = 0the evidence is encoded by the model with an empty
+patch; we call thisT 0-only encodingand the writer trained with it theplain writer. Withλ = 1the
+evidence is encoded by the model reading its current memory (memory-aware encoding). Thedelta
+writeris the plain writer forked at 80M training tokens and fine-tuned withλ = 1for the remaining
+20M.
+Event features.For eventaat positionpand headh,
+xa =
+[ ˆHp; mean( ˆHp+1:p+4); Pool( ˆH); emb(h)],(7)
+the representation at the position, the mean over the valid tokens among the next four </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The writer is trained on raw text with next-token prediction, the same objective as pretraining, and
+needs no labels or question–answer data.
+1. A document, or a time-ordered stream of reports on one event, is split into blocks of 512 tokens.
+Each query carries the last 128 tokens of the previous block as prefix.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>backpropagated through the full chain of writes; onlyθreceives gradients.
+The gradient path is: loss→ frozen layers above the injection→ native read-out(2)–(4)→ patch
+∆t→ D1 chain(5)→ writer (8). Stopping gradients at ˆHt removes the branch &quot;old memory→
+encoding→ features&quot; under memory-aware encoding. This is a truncation of backpropagation
+through time, chosen for cost: the forward dynamics, and hence the agreement between training
+and use, are unchanged.
+Training and use run the same computation.The writer and D1 used at training time are
+exactly those used at use time; training only adds a backward pass around them. At use time
+evidence is written as it arrives and queries readT 0 + ∆, with no backpropagation, no optimizer
+and no change to any weight. Algorithms 1 and 2 give both procedures.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proposition 1(Boundedness).If every target satisfies ∥va∥ ≤V , then D1 gives
+‖‖‖∆+j‖‖‖ ≤
+max(∥∆j∥,V)for every row. Starting from∆ = 0,∥∆ j∥≤Vat all times.
+Proof. If wj = 0then Aj = 0and the row is unchanged. Otherwise∆ +j = (1−w j)∆j +wj¯vj
+with ¯vj =∑aβava/∑aβa, a convex combination of∆j and a convex combination of targets, since
+wj∈(0,1].
+For a fixed writer the boundV exists under both encodings. ˆH is RMS-normalised, the right-
+context mean and the attention pool are convex combinations of normalised vectors, and there are
+16 head embeddings, so the features lie in a compact set andVθ is bounded on it. The bound holds
+for each fixedθ, not uniformly over training.
+Averaging over thenj events, rather than summing, is what makes this hold. With a sum,
+wj = ∑aβa can far exceed 1: twenty events withβ = 0.25give1 −w j =−4, and repeated
+application diverges. Averaging bounds the aggregate </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The plain writer has a property that makes row-level interventions cheap.
+Proposition 2(Row separability).Consider the plain writer (λ = 0), a fixed evidence sequence,
+the same clock and decay, and an initial state with∆ = 0. LetS be any set of rows. Compare (A)
+running the chain and then setting∆j = 0for j∈S , with (B) running the chain without committing
+any write to rows inS. The final patches of (A) and (B) are equal, so every query reads the same
+table.
+Proof. Under λ = 0the encoding ˆHt does not depend on∆, so the featuresxa and targetsva are
+identical in (A) and (B). The gateβa reads only the patch and count of its own rowj(a), and D1
+updates rowj only from events addressed toj. By induction over blocks, every row outsideS has
+the same patch and count in (A) and (B). Rows inSend at zero in both.
+The effect of removing any set of rows on drift and on gain can therefore be computed </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>native table and read-out of Section 3.1. Backbone, read-out andT 0
+are frozen; the writer (4,075,681 parameters) is the only trained component. We train on four H200
+GPUs with expert parallelism 4 and data parallelism 4. Each update uses 12 complete trajectories
+and backpropagates through the whole write chain of each. The optimizer is AdamW with learning
+rate3 × 10−4, no weight decay and gradient clipping at 1. Two arms start from the same initial
+writer: α = 1is trained to 99,997,072 target tokens (4,172 updates) andα = 0.99to 39,998,107
+(1,669 updates). The α = 1budget was extended from a shared to a per-arm 100M after the
+20M and 40M development evaluations had been seen, so the 60–100M points are exploratory.
+Implementation details are in Section A.
+Training data.Raw English text and source code from six streams, mixed by target-token share:
+code from Stack v2 Edu (20%), arXiv </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DEV64 consists of 64 event families from the second half of 2025, drawn from 146 source articles.
+Each family has an earlier and a later real news report on the same event. Memory is built from
+14
+the earlier report, thenk∈{ 0, 1, 4, 8, 16} unrelated articles are written, and finally the later report
+is scored by teacher-forced continuation. The scored report receives the true first 128 tokens as
+context and is never written into memory. Three conditions differ only in what was written:
+•self: the family&#x27;s own earlier report, followed by thekdistractors;
+• donor: an earlier report from another family, paired by a hash fixed before training, followed by
+the samekdistractors;
+•empty: nothing.
+We report two differences in nats per target token:
+∆empty =L empty−L self,∆ donor =L donor−L self.(15)
+∆empty is the total benefit of the document&#x27;s memory, including generic help;∆donor is the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>part
+specific to the document. Forgetting can raise∆donor by making the donor worse, so the two are
+always reported together. Losses are averaged within each family and then equally over families.
+Three controls accompany the main numbers. Thefirst scoring window, the up to 384 targets
+right after the 128-token context, tests whether the gain is present before the later report has
+unfolded. Aprefix splitseparates families whose 128-token context restates the early facts (34), does
+not (23) or is unclear (7). Adirection-permutation controlpermutes the channels of the read-out
+vector at scoring time, preserving addresses, counts and row norms, to test whether the gain comes
+from what was written.
+Intervals are percentile intervals from 10,000 family-paired bootstrap resamples; comparisons
+across checkpoints resample the same families. Unless stated otherwise they are pointwise </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+uncorrected. The weight× encoding factorial of Section 6.5 uses a pre-registered analysis with
+100,000 resamples and Bonferroni correction over its 60 comparisons. The pretraining cutoff of
+Qwen3.8 is not documented, so the model may have seen these events; the empty condition measures
+what it already knows. For the prototype we also report a historical held-out set of 640 families
+from the five sources, scored the same way and macro-averaged over sources.</blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On the native model the ordering self&lt; donor &lt; empty in NLL holds at every distractor distance
+and every training stage (Figure 2). Table 3 gives the final checkpoint. Reading the document&#x27;s
+own memory lowers continuation NLL by 0.068 nats/token relative to empty memory and by 0.024
+relative to another document&#x27;s memory, with all intervals above zero.
+17
+Figure 2: DEV64 during native training. Left: benefit over empty memory (∆empty); right: advantage
+over a donor document&#x27;s memory (∆donor), without distractors (k = 0) and after 16 distractor
+articles (k= 16). Bars are 95% family-bootstrap intervals.
+Table 3: DEV64 at the final native checkpoint (α = 1, 100M target tokens). Nats per target token,
+95% family-paired bootstrap intervals. Empty-memory NLL is 1.8409 at everyk.
+Distractorsk∆ empty ∆donor self NLL
+0 0.0682 [0.0584, 0.0781] 0.0244 [0.0166, 0.0326] 1.7728
+1 0.0658 [0.0562, </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.0754] 0.0187 [0.0124, 0.0256] 1.7751
+4 0.0648 [0.0545, 0.0754] 0.0167 [0.0113, 0.0226] 1.7761
+8 0.0659 [0.0561, 0.0761] 0.0170 [0.0119, 0.0225] 1.7750
+16 0.0633 [0.0524, 0.0746] 0.0133 [0.0077, 0.0194] 1.7777
+Robustness to later writes.After 16 unrelated articles, 93% of∆empty remains (0.063) and
+55% of∆ donor (0.013). The decline is significant for both (−0.0049[−0.0101,−0.0001] and−0.0110
+[−0.0194,−0.0031], paired within family). It is much smaller than on the prototype, where∆donor
+kept 31%.
+The gain is present early and comes from the written content.In the first scoring window,
+before the later report has unfolded,∆empty = 0.052and∆ donor = 0.018at k = 0, and 0.046
+and 0.010 atk = 16. Families whose 128-token context does not restate the early facts still gain
+(∆donor = 0.020at k = 0, 0.012 atk = 16, both intervals above zero). Permuting the channels of
+the read-out vector costs </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are∆empty /
+∆donor in nats per target token. &quot;Main&quot;: plain writer at 100M; &quot;delta&quot;: memory-aware fine-tune at
+100M.
+Weights Encodingk= 0k= 1k= 4k= 8k= 16
+mainT 0-only .0668 / .0234 .0654 / .0179 .0635 / .0168 .0655 / .0163 .0626 / .0127
+main memory-aware .0626 / .0270 .0627 / .0206 .0648 / .0172 .0613 / .0152 .0647 / .0122
+deltaT 0-only .0560 / .0315 .0555 / .0296 .0550 / .0271 .0516 / .0249 .0538 / .0219
+delta memory-aware .0517 / .0320 .0522 / .0290 .0520 / .0252 .0492 / .0232 .0538 / .0217
+about 40M tokens. The checkpoint with the highest∆donor is 80M (0.028 atk = 0, 0.017 atk = 16).
+We report the 100M endpoint, fixed by the budget, rather than select on DEV64. The absolute gains
+are smaller than on the prototype, as expected for a much stronger backbone whose empty-memory
+NLL is already 1.84 and which may have seen these events.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are
+significant:
+• The shift lives in the weights.With the encoding held fixed, changing the weights lowers
+∆empty significantly at all five distances under both encodings (by 0.008–0.014 withT 0-only
+encoding) and raises∆donor (by 0.008–0.012 withT 0-only encoding, significant atk≥ 1; with
+memory-aware encoding significant only atk = 16). Under T 0-only encoding, 70% of∆donor
+survives 16 distractors with the delta weights, against 54% with the main weights.
+• Switching the encoding at evaluation brings no detected gain.With the weights held
+fixed, memory-aware encoding lowers∆ empty significantly only atk = 0, and no corrected
+comparison shows a gain. No interaction term excludes zero. The layout control (main weights
+andT 0-only encoding at batch 12 versus batch 1) differs by at most 0.0013 in point estimate.
+The larger∆ donor must be read together with the absolute losses. Atk = 0, </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 separates acquisition from retention. Writing a task&#x27;s own 5,000 examples does not raise its
+accuracy. Summed over the seven tasks, the change from writing is−12/448for the plain writer
+and−7/448for the delta writer (5 and 4 items turned correct, 17 and 11 turned wrong). Two tasks
+improve: SQI for the plain writer (24 to 27) and MKD for the delta writer (26 to 27). After the
+seventh task the chains hold 125/448 and 129/448, against 255–309/448 for the three arms of [31].
+The two writers do not differ significantly (paired McNemarp= 0.42).
+20
+Table 5: Seven-task accuracy (out of 64 per task) before the task&#x27;s own examples are written→
+right after they are written→ after the seventh task. The last column is the N-gram arm of [31]
+right after learning each task.
+Task Plain writer Delta writer [31] N-gram</blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Small ki.At the head input, the learned tasks drift by 17.9% on average from the end of their
+own writing to the end of the chain (Table 6), against 39.2% for the N-gram arm of [31]. The delta
+writer gives 17.5%. The comparison holds at matched rounds. For SME after one, two and three
+further tasks: 12.8%, 18.7% and 19.4%, against 32.5%, 40.1% and 41.6%. For NAV after one and
+two further tasks: 16.3% and 17.2%, against 50.8% and 51.8%. Inside the network the picture
+differs: at layer 9, four of the six tasks drift by more than 180%. The small output-side drift sits on
+21
+Table 7: Plain versus delta writer on the seven-task chain, after the seventh task unless stated. Drift
+is relative RMS (H200); accuracy and recall are out of 448 (A800).
+Plain writer Delta writer
+Math bigK, layer 2 188.0% 175.7%
+Math bigK, layer 2, after task 4 153.0% 94.8%
+Math bigK, layer 9 135.0% 125.7%
+Math bigK, </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layer 48 51.2% 49.3%
+Head bigK, math / code 41.8% / 23.8% 40.2% / 22.5%
+Smallk i at the head, mean of six tasks 17.9% 17.5%
+Old-task answer NLL, change after learning−0.001−0.019
+Net acquisition−12−7
+Accuracy after task 7 125 129
+Recall of written examples 103 112
+top of large early-layer changes.
+Big K.On general inputs the chain drifts more than the N-gram arm of [31]. At the head input,
+math probes drift by 41.8% and code probes by 23.8% from the empty state (mean 32.8%), against
+26%/15% (mean 20.75%) for that arm. This is still below merged LoRA (49.67%) and shared LoRA
+(68.12%). The two probe sets reach this level in different ways:
+• Mathdrift enters at the injection. It is 0 at layer 1, before the injection, and 198% at layer 2
+after the first task; it then decays with depth to 42.5% at the head. It is fully present after the
+first task (5,000 writes) and does not accumulate: </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.44 4.018
+donor (other dialogue in memory) 0.44 4.049
+full context 56.79 [55.33, 58.34] —
+self−empty 0+0.016[−0.006,+0.035]
+self−donor 0−0.015[−0.025,−0.004]</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Weak acquisition could mean the state stores the examples but does not generalise from them. We
+test this directly. From the final states, both writers answer the same 448 support examples that were
+written into memory (64 per task), using their original prompts. The plain writer answers 103/448
+(22.99%) and the delta writer 112/448 (25.00%). The difference is +9 items (paired McNemar
+p = 0.049, uncorrected, exploratory). Neither state reproduces a large share of what it was given, so
+the data do not support &quot;remembered but not generalised&quot;. The writes did not bind each answer to
+an address from which the answer can be read back (Section 8.3).</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Using the native hash and tokenizer, we reconstruct the 16 physical rows read at the last position of
+every math probe and look them up in the saved states; this is a CPU audit with no model forward.
+All 128 math prompts end with the tokensSolution, : and a newline. Of the 16 rows read there:
+• the eight trigram rows for (Solution, :, newline) were never written: count and patch are zero;
+• the eight bigram rows for (:, newline) are the rows ofInput: followed by a newline, which
+occurs in every support example of the seven tasks. Each example writes each of these rows
+exactly once, with no further hash collisions. After the first task their counts are 5,000, after the
+seventh 35,000.
+Their patches are several times larger than the pretrained rows:∥∆j∥/
+‖‖‖T 0j‖‖‖ ranges over 4.48–10.75
+after the first task and 4.41–10.03 after the seventh for the plain writer, and 4.61–11.74 after </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We set the patches of these eight rows to zero in a copy of each state and keepT 0, every other row
+and all other fields. Then we rerun the 128 math probes at all seven endpoints of both writers. For
+the plain writer, Proposition 2 makes this the state the chain would have reached had these rows
+never been committed. For the delta writer it is an intervention on the final state only.
+Figure 3 and Table 9 show the result. Layer-2 drift falls by 98.1–98.7%, from 176–198% to
+2.5–3.3%. Layer-9 drift falls from 126–144% to 4–6%. These eight rows are the source of the shallow
+drift on the math probes. Drift that remains at the head (12.7–27.1%) builds up in later layers
+from other rows and from propagation through attention, as on the code probes. The intervention
+also compares the two writers. Zeroing the eight rows lowers the delta writer&#x27;s final head drift from
+40.2% to 27.1%, and the </blockquote></details></li><li><strong>Contribution clarity — pages 27–28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the starting point of our 2023 work on
+27
+online LoRA updates with sleep cycles. A forward write path is also what a self-improving system
+needs: the model writes its experience into its own memory and works with that memory afterwards.
+Connecting the two is the subject of our next paper.
+Limitations.Two experiments show that the method does not yet work on long-chain tasks that
+need written content at a different position. On the seven-task chain, net acquisition is negative and
+only 23–25% of written examples can be recalled. On LoCoMo, every memory condition answers
+with the same refusal. Our writers went through only the first half of MemT-1.0&#x27;s recipe [16]:
+continuation on raw text (100M tokens), with no post-training. MemT follows its 20B tokens of
+continued pretraining with 14B tokens of post-training on memory-specific data, distilled from the
+frozen backbone given the full </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>writing, at the row of an n-gramk,
+what followsk, and reading it back at the same position whenk next appears. DEV64 continuation
+uses memory in exactly this way, which is why it works there. Question answering instead needs
+information written at the positions of the question&#x27;s content to be moved by attention to the answer
+position, and the writer was never asked to write for that. Two observations point the same way.
+The 0.6B prototype trained with a question-answering objective answers 16 of 16 facts after one
+write, against 2 of 16 with empty memory (Section 6.1); after the switch to raw text this ability was
+not kept. And in [31], gradient updates of the same table reached 56.9% on the seven tasks through
+the same frozen attention. So the table, read through frozen attention, can carry the answers when
+it is trained with answer gradients. Whether a forward writer trained for </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -81,18 +406,6 @@
             </div>
 
             <div>
-              <dt>Key contribution</dt>
-              <dd class="structured-empty">Not extracted yet</dd>
-              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
-            </div>
-
-            <div>
-              <dt>Evidence / evaluation</dt>
-              <dd class="structured-empty">Not extracted yet</dd>
-              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
-            </div>
-
-            <div>
               <dt>Relation to Engram / conditional memory</dt>
               <dd>Title/abstract evidence connects this study to Engram or related learned lookup mechanisms; specific architectural details require source evidence.</dd>
               <dd class="structured-provenance">Confidence: medium · Provenance: abstract</dd>
@@ -100,7 +413,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

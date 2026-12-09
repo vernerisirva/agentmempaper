@@ -1,47 +1,37 @@
 # Latest Paper Scout Digest
 
-Latest daily digest: [2026-12-08](2026-12-08.md).
+Latest daily digest: [2026-12-09](2026-12-09.md).
 
-# Paper Scout Digest - 2026-12-08
+# Paper Scout Digest - 2026-12-09
 
 ## Run Summary
 
-- **Run ID:** 100
-- **Candidates fetched:** 93
-- **New unique papers:** 83
-- **Relevant:** 4
+- **Run ID:** 101
+- **Candidates fetched:** 97
+- **New unique papers:** 86
+- **Relevant:** 5
 - **Maybe relevant:** 1
-- **Irrelevant:** 88
-- **Source summary:** arxiv: 5, openalex: 88, semantic_scholar: 0
+- **Irrelevant:** 91
+- **Source summary:** arxiv: 5, openalex: 90, semantic_scholar: 2
 
 ## Source Warnings
 
 - openalex: incomplete discovery window for 'hashed memory language model'; single-page record limit reached.
 - openalex: incomplete discovery window for 'cross-model memory transfer'; single-page record limit reached.
 - openalex: incomplete discovery window for 'learned lookup memory language model'; single-page record limit reached.
-- semantic_scholar failed for 'Engram': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
-- semantic_scholar failed for 'conditional memory language model': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- semantic_scholar: incomplete discovery window for 'Engram'; single-page record limit reached.
+- semantic_scholar: incomplete discovery window for 'conditional memory language model'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'frozen memory reader adaptation'; single-page record limit reached.
-- semantic_scholar failed for 'tokenizer-agnostic Engram': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- semantic_scholar: incomplete discovery window for 'tokenizer-agnostic Engram'; single-page record limit reached.
 
 ## Highly Relevant
 
-### [NucEngram: Conditional n-gram Memory for DNA Language Models](https://arxiv.org/abs/2612.08990v1)
+### [Many Sites, Rich Gates: Scaling LLMs with Per-Layer N-gram Embeddings](https://arxiv.org/abs/2612.13575v1)
 
-- **Authors:** Ke Ding, Brian Parker, Jiayu Wen
-- **Date:** 2026-12-05
+- **Authors:** David Tarjan
+- **Date:** 2026-12-08
 - **Source:** arxiv
 - **Relevance:** relevant (92/100)
-- **Reason:** Studies model-integrated conditional memory; matched title/abstract rules: hashed-ngram-memory, learned-lookup.
-- **Tags:** hashed-ngram-memory, learned-lookup
-- **Abstract summary:** Genomic language models add capacity by adding dense computation at every nucleotide, yet much of what they must learn, such as transcription-factor motifs, splice signals and CpG-associated patterns, consists of short sequences that recur throughout the genome and can be looked up rather than recomputed. We introdu...
-
-### [NucEngram: Conditional n-gram Memory for DNA Language Models](https://arxiv.org/abs/2612.08990)
-
-- **Authors:** Ke Ding, Brian Parker, Jiayu Wen
-- **Date:** 2026-12-05
-- **Source:** openalex
-- **Relevance:** relevant (92/100)
-- **Reason:** Studies model-integrated conditional memory; matched title/abstract rules: hashed-ngram-memory, learned-lookup.
-- **Tags:** hashed-ngram-memory, learned-lookup
-- **Abstract summary:** Genomic language models add capacity by adding dense computation at every nucleotide, yet much of what they must learn, such as transcription-factor motifs, splice signals and CpG-associated patterns, consists of short sequences that recur throughout the genome and can be looked up rather than recomputed. We introdu...
+- **Reason:** Studies model-integrated conditional memory; matched title/abstract rules: hashed-ngram-memory.
+- **Tags:** engram, hashed-ngram-memory
+- **Abstract summary:** The number of parameters an LLM can hold is limited by the memory capacity of the accelerators it runs on. Structures that allow parameters to be off-loaded from accelerator memory are thus valuable and have been extensively studied. Among these, the work on adding embeddings to modern LLM architectures has reached...

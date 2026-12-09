@@ -6,12 +6,12 @@
 - **First-seen sort fallbacks:** 8
 - **Low-confidence date fields:** 1
 - **Highly relevant without exact date:** 3
-- **Biological/cognitive high-relevance risks:** 4
+- **Biological/cognitive high-relevance risks:** 6
 - **Highly relevant with generic/peripheral reasons:** 0
 - **Future or imprecise source dates:** 6
 - **Persistent-memory reason without explicit memory evidence:** 0
-- **High-scoring agentic-AI papers without explicit memory evidence:** 10
-- **Maybe papers with core memory phrases:** 59
+- **High-scoring agentic-AI papers without explicit memory evidence:** 75
+- **Maybe papers with core memory phrases:** 53
 
 ## Year-Only Publication Dates
 
@@ -56,7 +56,9 @@
 
 ## Biological/Cognitive High-Relevance Risks
 
+- **PARLEY: Evaluating LLM Collaboration Through Cooperative Asymmetric Puzzles** — relevant, 2026-11-10, precision=day, source=arxiv
 - **Nomi-Mem: Hippocampus-Neocortex-Inspired Sparse-Dense Memory Self-Organization for LLM Agents** — relevant, 2026-12-03, precision=day, source=openalex
+- **Learning interpretable Schur forms of recurrent weight matrices** — relevant, 2026-12-01, precision=day, source=arxiv
 - **Synthetic Intelligence Requires Exact Memory: A Dual-Layer Architecture for Trustworthy Agency** — relevant, 2026-10-20, precision=day, source=openalex
 - **Consolidation Without Weights: What the Complementary Learning Systems Analogy Licenses in LLM Agent Memory, and Why the Systems That Borrow Its Name Do Not Inherit Its Guarantee** — relevant, 2026-09-11, precision=day, source=openalex
 - **ZenBrain: Neuroscience-Inspired Agent Memory Library for LLM Agents** — relevant, 2026-09-02, precision=day, source=openalex
@@ -83,13 +85,53 @@
 - **Unlocking Agentic AI for Autonomous Accelerator Tuning and Complex Task Orchestration: Experimental Demonstration of New Capabilities Across Three Facilities** — relevant, 2026-12-08, precision=day, source=openalex
 - **Agentic AI-Driven Knowledge Intelligence Framework for Autonomous Reasoning and Adaptive Decision-Making in Complex Computing Environments** — relevant, 2026-12-08, precision=day, source=openalex
 - **Agentic AI Red Teaming Framework in the Military Domain** — relevant, 2026-12-08, precision=day, source=arxiv
+- **How Do Developers Refactor Agents? Types, Technical Debt, and Effects in LangGraph Systems** — relevant, 2026-12-05, precision=day, source=arxiv
+- **MorphFlow: Dynamic Test-Time Topology Optimization for Agentic Workflow Orchestration** — relevant, 2026-12-05, precision=day, source=arxiv
+- **When Local Safety Does Not Compose: Measuring the Limits of Automated Risk Assessment for Cross-Institutional Agentic Systems** — relevant, 2026-12-05, precision=day, source=arxiv
 - **Autonomous Multi-Agentic AI Pentester** — relevant, 2026-12-04, precision=day, source=openalex
+- **An Agentic Artificial Intelligence Workflow for Traceable Engineering Simulation Planning and Preparation** — relevant, 2026-12-04, precision=day, source=arxiv
+- **When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It:A Knowledge--Action Gap on Tabular and SQL Tools** — relevant, 2026-12-03, precision=day, source=arxiv
+- **Agent Workflows: Architecture, Frameworks, and Optimization** — relevant, 2026-12-02, precision=day, source=arxiv
+- **AgenticRei:A Holistic Security Framework for Agentic AI Systems** — relevant, 2026-12-02, precision=day, source=arxiv
+- **Access Control for Agentic AI: From Permissions to Effects** — relevant, 2026-11-30, precision=day, source=arxiv
+- **OpenQlaw-v2: A Unified Agentic AI Assistant for Analysis of 2D Quantum Materials** — relevant, 2026-11-30, precision=day, source=arxiv
+- **Orchestration reliability and failure modes of tool-using LLM agents for manufacturing decision support** — relevant, 2026-11-30, precision=day, source=arxiv
+- **An Evidence-Constrained Reliable Agentic AI System for Scientific Dataset Analysis** — relevant, 2026-11-28, precision=day, source=arxiv
+- **WeaveMX: Zero-Code Orchestration of Structured Multi-Agent Systems for Asset Generation** — relevant, 2026-11-26, precision=day, source=arxiv
+- **Trident: A Tri-LLM Architecture for Securing Dynamic Agentic AI Systems** — relevant, 2026-11-25, precision=day, source=arxiv
+- **fork() for Agents: Agent Kernel for Non-blocking LLM Orchestration** — relevant, 2026-11-24, precision=day, source=arxiv
+- **Agentic AI for Intent Management and Control in Autonomous Communication Networks** — relevant, 2026-11-23, precision=day, source=arxiv
+- **AI-Assisted Auto-formalization for Trustworthy Scientific Computing: Case Studies and Lessons Learned** — relevant, 2026-11-23, precision=day, source=arxiv
+- **MetaSkill: Reusable Problem-Solving Methods for Adaptive Skill Orchestration in LLM Agents** — relevant, 2026-11-22, precision=day, source=arxiv
+- **The Rise of Agents and the Labor Market** — relevant, 2026-11-20, precision=day, source=arxiv
+- **Selective Verification in Multi-Agent Orchestration with Large Language Models** — relevant, 2026-11-20, precision=day, source=arxiv
+- **A Cognitive Agentic AI Framework for Interactive Process Analysis and Optimization** — relevant, 2026-11-20, precision=day, source=arxiv
+- **From FAIR to AWARE: Data Readiness for Agentic AI in the Earth Sciences** — relevant, 2026-11-18, precision=day, source=arxiv
+- **Testing What Agents Do: An Open Checklist of 110 Test Designs and an Offline, Deterministic Runner for Tool-Using LLM Agents** — relevant, 2026-11-17, precision=day, source=arxiv
+- **DiscoveryAgent: A Framework for Scientist-centric Agentic AI** — relevant, 2026-11-16, precision=day, source=arxiv
+- **AI Agentic Security: Safeguarding the Next Generation of Autonomous Systems** — relevant, 2026-11-14, precision=day, source=openalex
+- **The Benefits of Agentic AI for Autonomous Cities** — relevant, 2026-11-11, precision=day, source=openalex
+- **Open Challenges and Opportunities in Human-Agent Systems** — relevant, 2026-11-10, precision=day, source=arxiv
+- **Mach2: Scientific Discovery Platform with Deterministic Execution Constraints** — relevant, 2026-11-10, precision=day, source=arxiv
+- **Responsible Automation in E-business: A Framework for Agentic AI Integration and Governance** — relevant, 2026-09-15, precision=day, source=openalex
 - **OpenGame: Open Agentic Coding for Games** — relevant, 2026-04-20, precision=day, source=huggingface
 - **End-Edge-Cloud Split Computing for LLMs, VLMs, VLAs, and Agentic AI: Systems, Orchestration, Challenges, and Emerging Directions** — relevant, 2026-12-07, precision=day, source=arxiv
 - **Agentic AI in medical education: a scoping review of applications, impacts, and implications for future research** — relevant, 2026-12-06, precision=day, source=openalex
+- **Rethinking Agent Skill Orchestration: Do we Need to Compile Skills Before Each Execution?** — relevant, 2026-12-04, precision=day, source=arxiv
 - **MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale** — relevant, 2026-12-04, precision=day, source=huggingface
 - **Agentic AI: A Comprehensive Literature Survey on Architectures, Tool Use, Multi-Agent Systems, and Safety (2022–2026)** — relevant, 2026-12-03, precision=day, source=openalex
+- **PvP: Intent-Conditioned Anomaly Detection Against Tool Poisoning Attacks in Agentic AI** — relevant, 2026-12-03, precision=day, source=arxiv
 - **O-JAT: Object-centric Reasoning-Action-Observation Joint Agentic Training for Video Understanding** — relevant, 2026-12-03, precision=day, source=huggingface
+- **Trace-Aligned Diagnostics for Agentic AI Pipelines** — relevant, 2026-12-03, precision=day, source=arxiv
+- **A Traceable, Machine-Checkable RACI Matrix for the Lifecycle of Predictive, Generative and Agentic AI Systems** — relevant, 2026-12-03, precision=day, source=arxiv
+- **Agentic AI over Edge-Cloud Networks: Task-Centric Microservice Orchestration under Communication Constraints** — relevant, 2026-12-03, precision=day, source=arxiv
+- **Cheap Date? Measuring The Cost of Agentic AI Romance Scam** — relevant, 2026-12-03, precision=day, source=arxiv
+- **An Evaluation Framework for Agentic AI in Manufacturing Standard Operation and Maintenance Procedures** — relevant, 2026-12-03, precision=day, source=arxiv
+- **Code as Orchestration: Self-Evolving Multi-Agent Collaboration through Executable Scripts** — relevant, 2026-12-02, precision=day, source=arxiv
+- **Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production** — relevant, 2026-12-02, precision=day, source=arxiv
+- **MATSIM-AGENTS: A Scalable Agentic AI Framework for Atomistic Materials Investigation** — relevant, 2026-12-02, precision=day, source=arxiv
+- **Benchmarking Continual Learning in Orchestration Agents** — relevant, 2026-12-01, precision=day, source=arxiv
+- **Agentic AI for Long-Horizon Robotic Tasks: A Qualitative Comparison of Design Approaches** — relevant, 2026-12-01, precision=day, source=arxiv
 
 ## Maybe Papers With Core Memory Phrases
 
@@ -99,15 +141,9 @@
 - **Memory Poisoning and Persistence Attacks on LLM Agents with Long-Term Memory: A Systematic Review and Open Challenges** — maybe, 2026-12-03, precision=day, source=openalex
 - **Pre-registration: Structural Leakage of Lineage-Complete Erasure in LLM-Agent Memory** — maybe, 2026-12-01, precision=day, source=openalex
 - **DESIGNING HUMAN-CENTERED EXPERIENCES FOR AGENTIC AI SYSTEMS: THE AGENTIC DESIGN FRAMEWORK AND A CASE STUDY** — maybe, 2026-11-30, precision=day, source=openalex
-- **TIMA: Test-Time Internalization for Agentic Memory** — maybe, 2026-11-26, precision=day, source=openalex
 - **MemoChain: Verifiable Constant-Size Memory for Language Models** — maybe, 2026-11-26, precision=day, source=openalex
-- **TASK Memory: Beyond Text-Only Memory with Activation Steering and Knowledge Editing against Memory Hallucination** — maybe, 2026-11-25, precision=day, source=openalex
 - **Self-Knowledging APIs: Governed Runtime Memory as an Architectural Layer for Agent-Driven Business Services** — maybe, 2026-11-23, precision=day, source=openalex
 - **Epistemic Architectures of Agent Memory: From Index-Free Logs to Governed Consolidation** — maybe, 2026-11-23, precision=day, source=openalex
-- **DriftGuard: Online Memory-Drift Detection via Causal Attribution for LLM Agents** — maybe, 2026-11-19, precision=day, source=openalex
-- **A Capability Framework for Evaluating Agentic AI Platforms in Regulated Enterprises** — maybe, 2026-11-18, precision=day, source=arxiv
-- **RegimeCouncil: Paired-Evidence Routing For Memory Conflict Governance In LLM Agents** — maybe, 2026-11-17, precision=day, source=openalex
-- **MemDoctor: Stage-wise Error Attribution and Repair for MLLM Agent Memory** — maybe, 2026-11-16, precision=day, source=openalex
 - **Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory** — maybe, 2026-11-12, precision=day, source=openalex
 - **carryovergate: a derivation-authority re-fire gate for LLM agents** — maybe, 2026-11-10, precision=day, source=openalex
 - **Semantic Density Does Not Predict Agent-Memory Collapse** — maybe, 2026-10-28, precision=day, source=openalex
@@ -143,3 +179,9 @@
 - **Retrieval Beats Cheap Structured Memory: A Cost–Retention Study of LLM Agent Memory on Real Long-Conversation Benchmarks** — maybe, 2026-08-20, precision=day, source=openalex
 - **PsychoAgent: An Affect-Sensitive Cognitive Architecture for Conflict-Aware Memory in LLM Agents** — maybe, 2026-08-07, precision=day, source=openalex
 - **CrystalMem: Elastic Memory for Self-Evolving LLM Agents via Knowledge Crystallization** — maybe, 2026-07-31, precision=day, source=openalex
+- **Zero-Mem: Zero-Token Memory Operations for LLM Agents** — maybe, 2026-07-31, precision=day, source=openalex
+- **AttriMem: Attribution-Guided Process Feedback for Agent Memory Construction** — maybe, 2026-07-23, precision=day, source=openalex
+- **AttriMem: Attribution-Guided Process Feedback for Agent Memory Learning** — maybe, 2026-07-23, precision=day, source=arxiv
+- **MEMTIER: Tiered Retrieval, Session-Level Injection, and Typed Consolidation for Long-Running LLM Agents** — maybe, 2026-07-22, precision=day, source=openalex
+- **MemoryChain: Declarative Dependency Injection for Structured Memory Recall in LLM Agents** — maybe, 2026-07-19, precision=day, source=openalex
+- **Beyond Memory Leaderboards: Evaluating Scientific Memory as Budgeted Context Restoration** — maybe, 2026-07-18, precision=day, source=openalex

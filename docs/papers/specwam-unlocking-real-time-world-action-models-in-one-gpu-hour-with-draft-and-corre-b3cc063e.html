@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding</h1>
+          <p class="hero-copy">Yuye Li, Liulei Li, Ruoyu Qi, Guanghui Ren, Wei-Shi Zheng, Wenguan Wang</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.05210">Open paper</a>
+            <a class="paper-detail-link" href="specwam-unlocking-real-time-world-action-models-in-one-gpu-hour-with-draft-and-corre-b3cc063e.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Yuye Li, Liulei Li, Ruoyu Qi, Guanghui Ren, Wei-Shi Zheng, Wenguan Wang</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-03</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-03</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
+            <p class="muted">No alternate source links recorded.</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: LLM training and reasoning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>In world action models (WAMs) with cached video features, an action expert still generates each action chunk with ten sequential denoising steps, which dominate the inference time. Speculative decoding reduces this cost by letting a cheap draft propose the chunk and the original model, i.e., the teacher, verify it....</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents an elegant, rigorously evaluated solution to speculative decoding in diffusion/flow-based action generation. Controls, baselines, and ablation analyses are complete and well supported.</p>
+      <p>The authors explicitly state limitations: the approach is designed for cached-video WAMs where action generation dominates inference, not joint video-action denoising architectures, and experiments are restricted to simulated robotics benchmarks.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-09T18:40:18.806416+00:00.</p>
+        <p>Coverage: 61549 of 61549 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In world action models (WAMs) with cached
+video features, an action expert still generates
+each action chunk with ten sequential denoising
+steps, which dominate the inference time. Spec-
+ulative decoding reduces this cost by letting a
+cheap draft propose the chunk and the original
+model,i.e., the teacher, verify it. However, it
+treats the draft and the teacher as alternatives, ig-
+noring that an accepted draft can still be improved
+and that a rejected one still carries useful infor-
+mation. To tackle this, we present SPECWAM,
+a draft-and-correct framework in which the draft
+and the frozen teacher produce every executed
+chunk together. A cache-aware draft student reads
+the teacher&#x27;s cache and drafts the whole chunk in
+one pass. An in-batch check-and-redraw then
+noises the draft to a low and a high level and takes
+one teacher step on each in a single batched call:
+the low-noise copy </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>corrects an accepted draft, and
+the high-noise copy redraws a rejected one. Only
+3.3M LoRA parameters are trained, and train-
+ing takes less than one GPU-hour, over 180 ×
+less than reported for one-step students. With
+the same draft, SPECWAM outperforms spec-
+ulative decoding by 18.84% on RoboTwin 2.0,
+while using one teacher call instead of 2.70. Built
+upon two cached-video W AMs, it performs on par
+with its ten-step teachers on RoboTwin 2.0 and
+LIBERO, and zero-shot on LIBERO-Plus. With a
+bit-invariant execution engine, it further runs up
+to 23.7×faster than the official teacher.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on these insights, we propose SPECWAM, a draft-
+and-correct framework that keeps the frozen teacher in the
+loop (Fig. 1(b)). SPECWAM leaves the teacher untouched
+and adds two components around it.1)Acache-aware draft
+student,i.e., the teacher&#x27;s block at the last conditioning layer
+adapted with LoRA (Hu et al., 2022), reads the cache of
+that layer and emits the whole chunk in one pass.2)An
+in-batch check-and-redraw(Fig. 3(c)) noises the draft to a
+low and a high level, and takes one teacher step from each
+copy to σ= 0 in a single batched call. If the correction of
+the low-noise copy is small, the draft is accepted, and its
+teacher-corrected version is executed instead of the original
+(❶). Otherwise, the one-step output of the high-noise copy,
+i.e., the teacher&#x27;s redraw of the draft, is executed (❷). Thus,
+every executed chunk is jointly produced by the draft student
+and exactly one </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>teacher call. The check determines how
+much the teacher corrects the draft, rather than whether to
+use the draft or the teacher, so that a good draft keeps its
+detail and a bad one is redrawn.
+Overall, SPECWAM puts to use both the teacher&#x27;s call
+and the draft, which existing schemes waste, with a frozen
+teacher and a single teacher call per request. This offers
+several advantages.First, SPECWAM is cheap to train. The
+5 10 15 20
+executed step
+−0.2
+−0.1
+0.0
+0.1
+0.2
+joint action
+(a) Rejected request
+teacher (two seeds)
+draft
+light correction
+one step from pure noise
+redraw (ours)
+0.00 0.04 0.08 0.12
+action error to the teacher (RMS)
+draft
+light correction
+(σ=0.2)
+one step from
+pure noise
+redraw from another
+request&#x27;s draft
+redraw (ours)
+0.129
+0.065
+0.041
+0.032
+0.021
+7× the teacher&#x27;s
+high-freq. energy
+teacher vs. itself (two seeds): 0.018
+(b) All rejected requests
+99% offset + slow </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>discarded. To
+solve these problems, we feed the draft to the teacher in
+both branches, each with a single step:
+A∗ =
+(
+Ψ( ˆAσchk ;σ chk),ifs≤τ,
+Ψ( ˆAσr ;σ r),otherwise, (3)
+where A∗ is the executed chunk, ˆA is proposed by a cache-
+aware draft student (§3.2), ˆAσ = (1−σ) ˆA+σE is the draft
+noised to level σ, Ψ(X;σ) =X−σf(X, σ;M) is a single
+Euler step from level σ to 0, σchk and σr are a low check
+level and a high redraw level (§3.5), and s is the score of
+the check, taken from the accepted branch itself, with a
+threshold τ (§3.3). As the two branches are evaluated in the
+same call as the check, neither adds inference cost beyond
+it.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The draft should cost far less than a teacher call, yet be
+close enough for one teacher step to correct it. We hence
+build it on the cache M, which the teacher computes any-
+way: the draft student fDFT is a single diffusion-transformer
+block (Peebles &amp; Xie, 2023) that reads the keys and values
+KcL ,V cL ∈R S×D of the S video tokens at the last condi-
+tioning layer cL (Fig. 3(b)). Its tokens Z ′ = [Z;qW st],i.e.,
+H learnable action queries Z∈R H×dand the proprioceptive
+state q projected by Wst, attend to the cache together with
+themselves:
+Z ′ ←Z ′ +MHAZ ′WQ,[K cL ;Z ′WK ],[V cL ;Z ′WV ],(4)
+where WQ,W K,W V ∈R d×Dproject to the attention width
+D, [·;·] stands for concatenation along the token axis, and
+MHA is multi-head attention (Vaswani et al., 2017) with an
+output projection to width d. The block then cross-attends to
+the text embeddings T in M, and a linear head Wout ∈R d×J
+maps </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the H queries to ˆA. As the teacher&#x27;s block at cL has
+been trained to attend to these keys and values, we initialize
+fDFT from it and train only LoRA (Hu et al., 2022) adapters,
+together withZ,W st, andW out (§A).
+Distillation Objective.The student is distilled offline (Hin-
+ton et al., 2015) towards the teacher&#x27;s chunk A= Φ(E; 1).
+Since only the first R actions of a chunk are executed (Zhao
+et al., 2023), the loss weights the actions by position:
+LDraft = PHi=1 wi 1J PJj=1 SmoothL1 ˆA(i, j)−A(i, j),(5)
+where A(i, j)is the (i, j)-th element of A, and the weights
+wi emphasize the executed prefix and give a small weight
+to the rest (§A).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The in-batch check-and-redraw decides between the two
+branches of Eq. 3. Such a check should add no teacher
+computation beyond Eq. 3 itself. We hence take it from the
+accepted branch,i.e., one Euler step of the teacher from the
+lightly noised draft ˆAσchk to0:
+¯A= ˆAσchk −σ chkUchk = ˆA+σ chk (E− ˆA−U chk),(6)
+where Uchk =f( ˆAσchk, σchk;M) , and the second form
+writes ¯A as the draft plus a correction. This correction
+vanishes when the teacher&#x27;s velocity equals the velocity
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dimensions:
+s= max
+1≤i≤R
+ 1
+|J |
+P
+j∈J
+ ¯A(i, j)− ˆA(i, j)21/2,(7)
+where J is the set of motion dimensions,i.e., all action
+dimensions except the grippers.
+The noise level trades faithfulness to the draft against the
+freedom of the teacher (Meng et al., 2022): at a low σ,
+the teacher can only nudge the draft and keeps its detail,
+whereas at a high σ, it can remove a large error while the
+draft still enters its input through the term (1−σ) ˆA of ˆAσ.
+An accepted draft, whose correction is small, is thus best
+served by the low check level, as a high level would also let
+the teacher change the detail that the draft already got right
+(§4.3). A rejected draft, in contrast, is typically smooth but
+misplaced,i.e., its error is almost entirely a low-frequency
+offset and drift, which a nudge at σchk only partly removes
+(Fig. 2(b)). It instead needs a high redraw level σr, from
+which a single </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>teacher step removes such an error; a single
+step from pure noise,i.e., σ= 1 , must also build the fine
+structure of the chunk, and leaves it jittery (Fig. 2). The
+check therefore decides per request how much the teacher
+corrects the draft.
+However, a rejected draft would then be redrawn only after
+the check, adding one sequential teacher call. As a batched
+call on two rows takes about as long as a call on one row
+(§C), we also noise the draft to σr and evaluate the two
+noised drafts as two rows of one call (Fig. 3(c)):
+[Uchk,U r] =f
+
+[ ˆAσchk , ˆAσr ],[σ chk, σr];M ,(8)
+where [·,·] stacks the two rows along the batch axis, and the
+redraw row gives ˜A= ˆAσr −σrUr. If s &gt; τ, ˜A is executed
+instead of ¯A. Both are available after the same call, so every
+request costs exactly one teacher call regardless of τ, and τ
+only sets the fraction of drafts that are redrawn rather than
+lightly </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BIE changes how a request is executed, not what it computes.
+Once the teacher calls are reduced, host-side overheads of
+many small kernels dominate the latency (§B). Common
+remedies alter the numerics (Zhou et al., 2026; Xu et al.,
+2026), so the executed chunk would no longer be the one
+that SPECWAM computes. We therefore admit only trans-
+formations that reproduce the reference implementation bit
+by bit on every request,i.e., ˆA, ¯A, ˜A, s, the decision,
+and A∗; this excludes any change of matrix-multiplication
+kernels, attention backends, precision, or reduction order.
+Under this constraint, BIE fuses element-wise operators into
+Triton (Tillet et al., 2019) kernels and captures each request
+as a single CUDA graph; the choice between ¯A and ˜A is a
+host-side select on outputs already computed (§A).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SPECWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding
+Table 1.Quantitative results(§4.2) on RoboTwin 2.0 (Chen et al., 2026b) and LIBERO (Liu et al., 2023a). Gray rows are reported by
+the cited papers or Su et al. (2026) for reference. ∗: parameter count estimated from released FP32 LoRA weights. Speedup: end-to-end
+over the ten-step teacher; ours includes BIE (§4.3).
+RoboTwin 2.0 (%) LIBERO (%)Method Teacher TrainableParams ↓ Calls↓ Clean↑ Rand.↑ Avg.↑ Avg.↑ Speedup↑
+FasterW AM (Zhao et al., 2026a)[ArXiv26] FasterW AM – 10.00 93.2092.66 92.93 98.9 1.0×
+RealtimeW AM (Lv et al., 2026)[ArXiv26] FasterW AM 96M∗ 1.00 92.98 92.30 92.64 99.0 13.6×
+SPECWAM FasterW AM 3.3M 1.00 92.7693.60 93.18 98.6 21.1×
+FastW AM (Yuan et al., 2026)[ArXiv26] FastW AM – 10.00 92.0090.6091.30 96.7 1.0×
+DMD2 (Yin et al., 2024a)[NeurIPS24] FastW AM 2.04B 1.00 82.48 83.40 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>82.94 - 4.54×
+SnapFlow (Luan et al., 2026)[ArXiv26] FastW AM 1.02B 1.00 90.52 86.96 88.74 - 4.53×
+AnyStep-W AM (Wang et al., 2026b)[ArXiv26] FastW AM 104.4M 1.00 89.12 89.44 89.28 - -
+Flash-W AM (Akbari et al., 2026)[ArXiv26] FastW AM 1.02B 1.00 90.44 89.80 90.12 - 4.54×
+RealtimeW AM (Lv et al., 2026)[ArXiv26] FastW AM 165M∗ 1.00 91.96 89.72 90.84 97.0 24.6×
+1Step-W AM (Su et al., 2026)[ArXiv26] FastW AM 13.4M 1.00 91.10 90.68 90.89 96.6 7.4×
+SPECWAM FastW AM 3.3M 1.00 91.6090.8891.24 97.1 23.7×
+Distillation Procedure.The student is trained with Eq. 5
+on labels generated by a single offline pass of the frozen
+teacher with seed 42 for both the video and action noise;
+each record stores the cached keys and values of the read
+layer, the text embeddings, the state, and the final chunk
+(§A). Training thus runs only the student block, never the
+teacher or the video </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transformer.
+Deployment.Both teachers predict H= 32 actions per
+chunk and use N= 10 steps with shift 5 on both benchmarks.
+As the instruction is fixed within an episode, BIE computes
+its text embeddings once per episode. In all four settings,
+we use the check level σchk = 0.2 and the redraw level
+σr = 0.8, fixed a priori by an offline sweep on calibration
+data, and the threshold τ75, where τp is the p-th percentile
+of the scores recorded in calibration rollouts that execute
+the raw draft (§4.1). The executed length R follows the
+replanning interval of each teacher: 10 on LIBERO, and 28
+(FasterW AM) or24(FastW AM) on RoboTwin 2.0.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets.We conduct experiments on three widely used
+public simulation benchmarks of robot manipulation:
+• RoboTwin 2.0(Chen et al., 2026b) contains 50 bimanual
+tasks in a clean and a randomized domain. Following the
+official protocol, each method runs 100 episodes per task
+and domain,i.e.,10,000test episodes in total.
+• LIBERO(Liu et al., 2023a) has four suites (i.e., Spatial,
+Object, Goal, and Long) of 10 tasks with 50 initial states
+each,i.e.,2,000test episodes in total for each method.
+• LIBERO-Plus(Fei et al., 2026) perturbs the LIBERO
+episodes along seven dimensions,i.e., camera viewpoint,
+robot initial state, language, light, background, sensor
+noise, and object layout, for10,030episodes in total.
+Training.We keep the teacher frozen and train only the
+draft student, once per teacher and benchmark. All students
+share one recipe,i.e., AdamW (Loshchilov &amp; Hutter, 2019)
+with a </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learning rate of 5×10−4 and a batch size of 16 on one
+GPU (§A). The students trained on LIBERO are directly
+evaluated on LIBERO-Plus without further tuning.
+Base Models.We build SPECWAM upon two cached-
+video W AMs,i.e., FastW AM (Yuan et al., 2026) and Faster-
+W AM (Zhao et al., 2026a), each serving as its own teacher.
+We compare SPECWAM against recent acceleration meth-
+ods for these teachers, including one-step students (i.e.,
+DMD2 (Yin et al., 2024a), SnapFlow (Luan et al., 2026),
+Flash-W AM (Akbari et al., 2026), RealtimeW AM (Lv et al.,
+2026), and 1Step-W AM (Su et al., 2026)), and the one-step
+teacher. A speculative scheme in the style of FLASH (Niu
+et al., 2026) is additionally compared in §4.3.
+Testing.We follow the official evaluation of both teachers
+with seed 42. The threshold is calibrated once per teacher
+and benchmark on rollouts with seeds disjoint from the test
+seeds, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the LIBERO thresholds are kept unchanged on
+LIBERO-Plus (§A). All runs use the reference execution,
+which BIE reproduces bitwise in all tests (§A).
+Evaluation Metric.Following the official protocols (Liu
+et al., 2023a; Chen et al., 2026b), the success rate is adopted
+as the primary metric. We also report the request latency
+and Calls,i.e., the mean number of teacher calls per request.
+A batch-2 call counts as one; the draft is not counted.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RoboTwin 2.0 (Chen et al., 2026b).Table 1 compares
+SPECWAM with its teachers and recent W AM acceleration
+methods. With FasterWAM as the teacher, SPECWAM
+reaches 93.18% average success, outperforming the ten-step
+teacher (92.93%) by0.25%, and RealtimeW AM (Lv et al.,
+2026) by0.54%with 29×fewer trainable parameters (3.3M
+vs. 96M). With FastW AM, it reaches91.24%, on par with
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SPECWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding
+Table 2.Analysis of essential components(§4.3).
+Variant Calls↓ Success (%)↑
+Teacher,10steps 10.00 91.30
+Draft only 0.0052.90
+Teacher,1step 1.00 69.35
+FLASH-style 2.70 72.40
+SPECWAM 1.0091.24
+the teacher (91.30%) and above all one-step students of the
+same teacher, including RealtimeW AM (90.84%) and 1Step-
+W AM (Su et al., 2026) (90.89%). In the randomized domain,
+it exceeds the ten-step teacher with both teachers (93.60%
+vs. 92.66% and90.88%vs. 90.60%). These results show
+that SPECWAM retains the accuracy of its teacher at one
+teacher call per request, while keeping the teacher frozen
+and every executed chunk produced by the teacher.
+LIBERO (Liu et al., 2023a).Table 1 also reports the suc-
+cess averaged over the four suites. SPECWAM reaches
+98.6% with FasterW AM and97.1% with FastW AM, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>within
+0.4% of the ten-step teachers (98.9% and 96.7%). With Fast-
+WAM, it also exceeds RealtimeWAM (97.0%) and 1Step-
+W AM (96.6%). These results confirm that SPECWAM pre-
+serves the accuracy of its teacher across both benchmarks
+and both teachers, at one teacher call per request.
+Comparison with the One-Step Teacher.Running the
+teacher with a single step from pure noise is a training-
+free way to cut its calls. With FastW AM on RoboTwin 2.0,
+it reaches only 69.35% (Table 2), whereas SPECWAM is
+higher by21.89%with the same single teacher call, as its
+single step starts from the draft rather than from pure noise.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To gain more insights into SPECWAM, we conduct a set
+of diagnostic experiments with FastWAM on all 10,000
+RoboTwin 2.0 episodes, unless otherwise specified. All
+variants share the scenes and instructions of the teacher.
+Key Component Analysis.We first investigate whether
+the draft and the teacher benefit from working together (Ta-
+ble 2). The first row gives the ten-step teacher for reference,
+and the next two rows execute the draft or a single teacher
+step alone. Three crucial conclusions can be drawn.First,
+the draft is a starting point for the teacher rather than a
+policy: executed alone on every request (&#x27;Draft only&#x27;), it
+reaches only 52.90%.Second, a single teacher step does
+not suffice on its own: starting from pure noise, it reaches
+69.35%.Third, our full model achieves the best perfor-
+mance by starting the teacher from the draft: with the same
+single teacher call, SPECWAM </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reaches91.24%, close to
+the 91.30% of the ten-step teacher. This confirms that the
+two are complementary: SPECWAM improves the draft by
+38.34%and the one-step teacher by21.89%.
+Comparison with Speculative Decoding.We then com-
+Table 3.Analysis of in-batch check-and-redraw(§4.3). σchk and
+σr are the noise levels executed upon acceptance and rejection, and
+each variant uses one teacher call.
+Variant σchk σr Success (%)↑
+Always correct 0.2 0.2 89.89
+Fixed level 0.4 0.4 89.00
+Always redraw 0.8 0.8 90.39
+Random gate 0.2 0.8 89.93
+Raw draft on acceptance – 0.8 71.40
+Redraw from noise 0.2 1.0 88.00
+SPECWAM 0.2 0.8 91.24
+Always
+correct
+τ90 τ75 τ50 τ25 Always
+redraw
+86
+90
+94
+10-step teacher
+89.89 90.00
+90.87 90.15 90.39
+91.24SPECWAM
+Success (%)
+Figure 4.Impact of the threshold τ (§4.3). τp: the p-th percentile
+of the calibration scores.
+pare SPECWAM with a speculative scheme in the style </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of
+FLASH (Niu et al., 2026) (&#x27;FLASH-style&#x27; in Table 2). This
+scheme executes accepted drafts as proposed (❶) and regen-
+erates rejected ones from pure noise with ten teacher steps
+(❷). It reaches only 72.40% at 2.70 calls on average,i.e.,
+lower than SPECWAM by18.84%with 2.7×the calls, and
+only 3.05% above the one-step teacher. This suggests that
+treating the draft and the teacher as alternatives costs both
+accuracy and calls, whereas SPECWAM lets the draft and
+the teacher work together within one teacher call.
+In-Batch Check-and-Redraw.We next examine the in-
+batch check-and-redraw (Table 3). The first question is
+which drafts to redraw. Applying one level to all drafts
+reaches at most 90.39% (&#x27;Always redraw&#x27;). Redrawing at
+random (&#x27;Random gate&#x27;), with the same two levels and
+the same15%redraw rate as SPECWAM, reaches89.93%,
+only 0.04% above &#x27;Always correct&#x27; (89.89%). In </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contrast,
+redrawing the drafts selected by the score reaches 91.24%,
+i.e., higher than &#x27;Always correct&#x27; by1.35%. This confirms
+that the gain comes fromwhichdrafts are redrawn, not from
+how many. As τ decreases, moving from &#x27;Always correct&#x27;
+to &#x27;Always redraw&#x27; (Fig. 4), success peaks at τ75 (91.24%)
+and drops to 90.00% at τ90 and 90.15% at τ25, as too few or
+too many drafts are redrawn. Hence, we useτ 75 by default.
+The second question is what each branch executes. For ac-
+cepted drafts ( ❶), executing the raw draft instead of the
+corrected draft (&#x27;Raw draft on acceptance&#x27;) isolates the
+teacher&#x27;s light correction: success drops by19.84%to
+71.40%. This confirms that an accepted draft still bene-
+fits from the teacher&#x27;s correction ( ❶). For rejected drafts
+(❷), redrawing in one step from pure noise instead of the
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>explains why accepted drafts are
+kept at the low level and rejected ones are redrawn from the
+noised draft rather than from pure noise (cf. §3.3).
+Distribution Shift.We further study the robustness of
+SPECWAM by evaluating the LIBERO policies zero-shot
+on LIBERO-Plus (Table 4; per perturbation in Table C.1).
+SPECWAM reaches 51.42% average success over the seven
+perturbations, higher than the teacher (50.49%) by0.93%.
+Note that neither the draft student nor the threshold is tuned
+on LIBERO-Plus. This suggests that SPECWAM keeps the
+teacher&#x27;s accuracy beyond the training distribution.
+Cache-Aware Draft Student.In addition, we examine the
+training cost of the draft student (Table 5). The student has
+only3.3M trainable parameters, 4× fewer than the next-
+smallest student (1Step-WAM, 13.4M), and uses at most</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and benchmark, while RealtimeW AM needs24.73 GB. As
+each optimization step only reads the cached keys and values
+Table 6.Request latency(§4.3) on an H100. FrW/FW: Faster-
+W AM/FastW AM. Alg.: eager SPECWAM over the eager teacher;
+BIE: its further speedup. Eager columns re-encode the text for
+every request, as the official policy does; BIE also caches the text
+embeddings (1.27×of its speedup).
+Teacher (ms) SPECWAM (ms) SpeedupSetting Eager↓ Eager↓ BIE↓ Alg.↑ BIE↑ Total↑
+FrW, RoboTwin 2.0 315.55 104.43 16.39 3.02×6.37×19.2×
+FrW, LIBERO 319.60 107.09 15.15 2.98×7.07×21.1×
+FW, RoboTwin 2.0 398.48 93.89 18.25 4.24×5.14×21.8×
+FW, LIBERO 410.77 93.65 17.35 4.39×5.40×23.7×
+and updates the draft block, the teacher never runs during
+training. This confirms that the cache-aware design keeps
+distillation cheap,i.e., over180 × fewer GPU-hours than
+the reported costs of RealtimeW AM and Flash-W </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AM.
+Bit-Invariant Execution.Finally, we assess the request
+latency (Table 6). On RoboTwin 2.0, SPECWAM is already
+3.02×and 4.24×faster than the teacher in eager execution
+with FasterW AM and FastWAM, respectively. BIE, which
+also caches the text embeddings, further accelerates it by
+6.37×and 5.14×while reproducing the reference outputs
+bitwise, so that the two factors multiply to19.2× and21.8 ×,
+i.e., 16.39 and 18.25 ms per request. LIBERO shows the
+same trend, with total speedups of21.1 × and23.7 ×. This
+verifies that the two gains are complementary.</blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2026.
+12
+SPECWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding
+Table A.1.Analysis of bitwise equality(§A) of BIE.
+Test Cases Identical↑
+Fused kernels 618 618
+Fixed observations, RoboTwin 2.0 192 192
+Fixed observations, LIBERO-Long 192 192
+Closed-loop replay 300 300
+In the appendix, we provide the following items that provide
+deeper insight into our contributions:
+•Implementation details (§A)
+•Latency details (§B)
+•Additional results (§C)
+•Discussion of limitations (§D)</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SPECWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding
+Table C.1.Robustness results per perturbation(§C) on LIBERO-Plus (Fei et al., 2026) with FastWAM. Backgr.: background; Avg.:
+mean over the seven perturbations.
+Method Calls↓ Camera↑ Robot↑ Language↑ Light↑ Backgr.↑ Noise↑ Layout↑ Avg.↑
+Teacher 10.00 19.11 46.9267.7688.61 47.7628.41 54.86 50.49
+SPECWAM 1.00 16.14 45.8770.8585.03 47.6829.92 64.46 51.42
+Table C.2.Impact of the batch size(§C) on a teacher call of
+FastW AM with CUDA graphs on an H100. RT: RoboTwin 2.0.
+ms per callBatch LIBERO↓ RT↓
+1 7.86 7.75
+2 8.37 8.29
+3 8.78 8.72
+4 9.10 9.04
+B. Latency Details
+Table B.1 decomposes an eager request with FasterW AM on
+RoboTwin 2.0. As in the eager columns of Table 6, the text
+is re-encoded for every request. The breakdown is measured
+in a separate instrumented run, so its totals differ by </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SPECWAM relies on cached-video WAMs, in which the
+video features are computed once per request and shared
+by all action denoising steps. For WAMs that jointly de-
+noise video and actions, such as OpenW AM-α (Wang et al.,
+2026c), the video transformer runs at every step, and a
+draft-and-correct request would not reduce the dominant
+cost. Note that the requirements of Eq. 3 also hold for
+flow-matching VLAs whose action expert reads a cached
+vision-language prefix (Black et al., 2025b;a). In addition,
+all experiments are run in simulation. In future work, we
+will extend SPECWAM to such VLAs and evaluate it on
+real robots.
+14</blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>LLM training and reasoning</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: LLM training and reasoning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 91/100</li>
+              <li>Screening category: LLM training and reasoning</li>
+              <li>Tags: LLM training and reasoning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-03</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 04:58:20</li><li>Last seen by Paper Scout: 2026-12-09 18:11:49</li></ul>
+            <ul><li>arXiv: 2612.05210</li><li>arXiv IDs: 2612.05210</li><li>Hugging Face Daily Papers IDs: 2612.05210</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="specwam-unlocking-real-time-world-action-models-in-one-gpu-hour-with-draft-and-corre-b3cc063e.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding. Yuye Li, Liulei Li, Ruoyu Qi, Guanghui Ren, Wei-Shi Zheng, Wenguan Wang. 2026-12-03. https://arxiv.org/abs/2612.05210</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Discovered</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>SpaDAG: Planning and Learning with Checkable Task Graphs for Spatial Reasoning</h1>
           <p class="hero-copy">Yuxin Wang, Zhenxing Mi, Tianyuan Qu, Dan Xu</p>
           <div class="paper-detail-actions">
@@ -44,7 +44,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Why included</p>
-            <p>Peripheral candidate: discusses agents, but not persistent agent memory.</p>
+            <p>Research topics: Agentic AI</p>
           </section>
 
           <section class="detail-panel wide">
@@ -52,16 +52,506 @@
             <p>As vision-language models (VLMs) become increasingly capable of using tools, VLM-based agents can solve spatial reasoning problems by invoking 3D reconstruction systems, perception models, and other tools. Most existing agents, however, interleave planning and execution within one long chain of tool calls, leaving i...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Discovered</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a clear, well-scoped architectural innovation that directly targets error propagation and credit assignment challenges in agentic spatial reasoning. Empirical evaluations are thorough, method controls are well matched, ablations cleanly isolate component contributions, and reported claims align well with the provided evidence.</p>
+      <p>The authors document key limitations including dependence on underlying 3D perception tools for metric accuracy, inference compute overhead from node-level checks and re-runs, and focus on the 27B-scale Qwen model family.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-09T18:46:45.802917+00:00.</p>
+        <p>Coverage: 73960 of 73960 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As vision-language models (VLMs) become increasingly
+capable of using tools, VLM-based agents can solve spa-
+tial reasoning problems by invoking 3D reconstruction sys-
+tems, perception models, and other tools. Most existing
+agents, however, interleave planning and execution within
+one long chain of tool calls, leaving intermediate results
+undeclared and unchecked and allowing early errors to prop-
+agate to the answer. We introduce SpaDAG, a structured
+planner–executor agent for spatial reasoning that first trans-
+lates each question into a checkable task graph and then
+executes it node by node. In the task graph, nodes declare
+their inputs and output contracts, while edges encode the
+data flow between nodes. A free-form code agent then adapts
+its tool use to execute each node. At node boundaries, tool
+usage and outputs are checked, triggering revisions when
+needed. The structured plan </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>makes each node&#x27;s output trace-
+able and checkable, allowing problems that might remain
+hidden within a long trajectory to be exposed at the node
+level. Moreover, as a translator from questions to executable
+DAGs, the planner can be improved independently by learn-
+ing from execution-verified plans, without requiring complex
+reward optimization over execution trajectories. Across five
+spatial reasoning benchmarks, SpaDAG achieves an average
+score of 72.3, compared with 65.2 for the strongest baseline,
+SpatialClaw [10], using the same backbone and tools.
+Project page: w-ted.github.io/publications/SpaDAG</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>very costly.
+To address both issues, we introduce SpaDAG, a struc-
+tured planner–executor agent that plans and executes check-
+able graphs (Fig. 1b). Given a question, the planner writes
+a task graph, a directed acyclic graph (DAG) of subtasks.
+Each node is a subtask that declares its inputs and an output
+contract stating what it must deliver, and edges encode the
+data flow between nodes. Unlike a text plan or constraint
+written for the whole question, the DAG thus declares a de-
+liverable for every intermediate step. A free-form code agent
+executes each node, and the result is checked at the node
+boundary without ground truth. When a node returns, its
+result must match the type its contract declares,e.g. a node
+that returns an option letter where a distance is claimed is
+unacceptable. After the whole graph has run, a dependence
+analysis traces which nodes the final answer depends on. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A
+checker on the same backbone, together with deterministic
+consistency checks, then reviews these nodes&#x27; tool use and
+output against their contracts. A node whose substantive
+error could change the answer is revised and re-run, and
+once it delivers a new value, every node downstream of it is
+re-run with that value. These checks rest on the DAG, which,
+unlike a long chain, provides a contract to check each result
+against, a boundary at which only the faulty node is redone,
+and edges that show which later nodes must follow.
+The DAG also addresses the second issue, since which
+intermediate results to compute and how to combine them
+are now written in the plan, a few hundred tokens long, rather
+than spread over an execution trace of hundreds of kilobytes.
+With the executor frozen, a plan can be re-executed and com-
+pared with other plans for the same question by outcome, so
+a systematic </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>failure can be traced to how a question type is
+planned. We therefore improve the planner, a translator from
+questions to executable DAGs, by learning from execution-
+verified plans. Plans written with candidate planning patterns
+are executed by the frozen executor on held-out questions,
+and the planner is fine-tuned on plans that follow the pat-
+terns confirmed to be better. As the executor never changes,
+differences in outcome can be attributed to planning, and no
+reward optimization over long trajectories is needed.
+Our contributions are as follows:
+• We propose SpaDAG, a planner–executor agent that plans
+each spatial question as a checkable task graph, in which
+every node is a subtask with declared deliverables executed
+by a free-form code agent.
+• We make each node&#x27;s output checkable and revisable, ex-
+posing problems that are hard to detect in a long chain of
+tool calls at the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task graph.A task graph G= (V, E) decomposes a spatial
+question into a DAG of subtasks (Fig. 2a). Each node in V
+specifies a concise subtask description, its declared inputs
+(drawn from the visual input and/or parent nodes&#x27; outputs),
+and an output contract stating the target quantity type, co-
+ordinate reference frame, and unit (e.g.,camera yawin the
+worldframe in degrees in Fig. 2a). Directed edges in E
+encode explicit data dependencies between subtasks, and a
+3
+designated answer node delivers the final answer. Crucially,
+G contains no code. It fixeswhatintermediate evidence each
+step must deliver, while leavinghowto obtain that evidence
+to node execution.
+Planner.Acting as a question-to-DAG translator, the plan-
+ner takes as input the original question and fixed planning
+guidelines specifying what geometric quantities the executor
+can measure with its tools,e.g., 3D reconstruction, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>object
+segmentation, and other tools. After reasoning about the
+required spatial evidence, the planner emits G in JSON for-
+mat; if the output fails schema or acyclicity validation, it is
+re-prompted once with diagnostic messages. In our experi-
+ments, we use Qwen3.6-27B [31] as the backbone.
+Node execution.The executor runs nodes in topological
+order. Each node is executed in an isolated session by a free-
+form multi-step code agent equipped with 3D reconstruc-
+tion, text-prompted segmentation, geometric processing, and
+VLM query tools (Fig. 2a). Conditioned on visual frames,
+the node&#x27;s subtask description and output contract, and the
+concrete values delivered by its parent nodes, the code agent
+iteratively writes Python code, invokes tools, and inspects
+intermediate outputs until committing its deliverable. Each
+node runs and receives only the final outputs of its parent
+nodes, thus </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Explicit node contracts and boundaries allow a judge to
+check execution without ground truth (Fig. 2b). It checks
+each node&#x27;s output against its contract when the node returns,
+and the tool use of traced nodes after the graph finishes.
+Return-contract check.When a node returns, the judge de-
+terministically checks whether the form of its output matches
+its declared contract, requiring three finite numbers for a 3D
+point or vector, a finite scalar for a distance or angle, and
+a non-empty string for the answer node. If the output vio-
+lates the contract, the judge refuses it and sends diagnostic
+feedback in the same session for up to two retries, ensuring
+that only valid intermediate values are passed to downstream
+nodes. This check prevents nodes from bypassing geometric
+computation to guess the final answer early. For example, on
+the left of Fig. 2b, the contract of dist(chair,trash) </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>requires
+a distance; when the node instead returns the option letter
+&quot;A&quot;, the judge refuses the output and prompts the node to
+recompute until it returns a valid distance of 0.64 m.
+Tool-use review.Even when an output has a valid format,
+its geometric calculation can still be wrong. After the graph
+produces an initial answer, a text-only VLM judge built on
+the same backbone works with deterministic consistency
+checks to review the execution, as shown on the right of
+Fig. 2b. First, the judge performs a dependence trace-back
+from the answer node along the DAG and code data flow
+to identify which nodes actually affect the initial answer,
+skipping unused branches. Each traced node is then reviewed
+in a fresh session given its contract, downstream usage, and
+condensed executed code and outputs. Specifically, the judge
+answers three questions.
+Right tools?Did the node use appropriate tools </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on the
+right frames and objects, in valid coordinate frames?
+Right output?Does the returned value actually come
+from the preceding tool results rather than contradict them?
+Usable next?Can downstream nodes use this output?
+Targeted node revision.A node is sent back for revision
+when the review finds an error in its own execution that
+affects its computed conclusion and could alter the initial
+answer. The node&#x27;s code agent then redoes the subtask with
+the judge&#x27;s findings and suggested fix appended. The revised
+output is adopted only if it passes a second review with
+no such errors remaining. Whenever an adopted revision
+changes the node&#x27;s output, all downstream nodes in the DAG
+are automatically re-run with the updated value to produce
+the revised answer, while upstream and unrelated nodes
+remain untouched. Unlike a free-form chain, this revision
+loop can rely on an explicit contract to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>check against, a
+node boundary where one faulty subtask can be redone in
+isolation, and DAG edges that specify which downstream
+steps must be updated. In Tab. 3, we analyze how often these
+node-level checks trigger re-runs and flip answers toward
+the right solution across all five benchmarks.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Checkable task graphs as a learning target.Directly
+optimizing an agent over multi-turn tool trajectories requires
+costly reinforcement learning and credit assignment across
+many code steps. In SpaDAG, high-level reasoning decisions
+are concentrated in a compact task graph G of only a few
+hundred tokens, so we can freeze the executor and judge
+and train only the planner, as shown in Fig. 2c. Crucially,
+unlike a free-form text outline that an agent can ignore or
+override mid-chain, G directly governs execution. Each node
+enforces an explicit output contract and undergoes node-level
+verification. Changes in G therefore translate directly into
+the subtasks executed and checked, and averaging task scores
+from the frozen executor and judge across questions provides
+a reliable signal for comparing planning strategies.
+Choosing good plans via execution verification.A straight-
+forward way to </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>search for better plans would be to sam-
+ple multiple graphs from the base planner under its default
+prompt and keep the highest-scoring one on each question.
+However, repeated sampling from a single prompt produces
+largely similar graph structures and seldom discovers new
+task decompositions or geometric conventions on its own. In
+addition, executing a plan once on a single question carries
+randomness from code generation and tool readings, so rank-
+4
+Table 1.Ablation study of SpaDAG componentsunder the same
+backbone, tools, and step budget. While an unchecked task graph
+scores below SpatialClaw, its explicit node contracts and boundaries
+enable node-level checking (+4.9) and planner learning (+9.3),
+reaching72.3overall.
+Method DAG Check LearnedPlanner Avg.∆
+SpatialClaw (100 steps)✗ ✗ ✗65.2 –
+Task graph only✓ ✗ ✗63.0 –
+SpaDAG (base planner)✓ ✓ ✗67.9 +4.9
+SpaDAG (learned planner) ✓ ✓ ✓ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>72.3 +9.3
+ing plans per question often selects execution luck rather
+than better planning. To explore richer graph structures,
+we construct a diverse pool of candidate planning prompts
+that emphasize different task decompositions and tool-use
+strategies, such as resolving single-view quantities before
+cross-view alignment. As shown at the top of Fig. 2c, each
+candidate prompt h defines a planning pattern, which we
+evaluate across a held-out setD of relevant questions disjoint
+from all test benchmarks. For every question x∈D , the
+base planner generates a baseline graph G(x) under its stan-
+dard guidelines and a candidate graph Gh(x) with prompt
+h appended. The frozen executor and judge execute both
+graphs to measure the average score gain
+∆(h) = 1|D| Xx∈D hsx, Gh(x) −s x, G(x)i,(1)
+where s(x, G)denotes the task score of executing graph G
+on held-out question x. Averaging over D </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cancels out single-
+question execution noise and isolates whether the planning
+pattern induced by h consistently improves execution. A
+candidate prompt is kept when∆(h)exceeds a threshold.
+Fine-tuning the planner.Using the kept prompts, we gener-
+ate plans on held-out questions disjoint from all test bench-
+marks, and clean the reasoning trace so that it does not quote
+the extra prompt instructions. We also include replay plans
+produced by the base planner so that general planning abil-
+ity is preserved across all task types, yielding about 18.9k
+training examples in total. As shown in Fig. 2c, we remove
+all extra prompt instructions h from the training inputs so
+that each input contains only the raw question and standard
+guidelines, paired with the verified JSON task graph as the
+target output. With the executor and judge frozen, we attach
+LoRA [17] adapters of rank 32 and α= 64 to all </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>linear
+layers of the planner backbone and perform supervised fine-
+tuning in BF16 for one epoch. At test time, the fine-tuned
+planner maps each question to a checkable task graph for the
+same frozen executor and judge, improving planning with-
+out reward optimization over execution trajectories. Tab. 4
+compares different training strategies for the planner.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and metrics.We evaluate on five spa-
+tial reasoning benchmarks, namely SPBench [ 23], Mind-
+Cube [37], SPAR-Bench [46], DSI-Bench [ 48], and VSI-
+Bench-U [2, 42]. Following SpatialClaw [ 10], we test on
+1,000 questions per benchmark, and score each with its of-
+ficial metric and subtask weighting, where multiple-choice
+answers receive 1 or 0 and numerical answers receive partial
+credit under mean relative accuracy (MRA) [42]. We report
+the unweighted mean across all five benchmarks. We report
+two variants of SpaDAG that share the same executor and
+judge and differ only in the planner.SpaDAG (base plan-
+ner)uses the backbone itself as the planner, andSpaDAG
+(learned planner)uses the fine-tuned planner.
+Implementation and baselines.Unless otherwise spec-
+ified, SpaDAG uses Qwen3.6-27B [ 31] for the planner,
+node executor, and judge, and shares the same 3D recon-
+struction and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>perception tools and per-question step bud-
+get as SpatialClaw [ 10]. In Tab. 2, we compare SpaDAG
+againstgeneral-purpose VLMs[ 1, 14, 30–33, 38] with
+CoT reasoning and no external tools,spatial-specialized
+VLMs[ 3, 11, 25, 29, 40, 47, 50] under their official CoT
+or direct-answering settings, andtool-augmented agents
+including V ADAR [27], pySpatial [ 26], SpaceTools [ 7],
+MSSR [16], GCA [8], and SpatialClaw [10]. All agent base-
+lines run with Qwen3.6-27B. We evaluate all baselines on
+the same benchmark questions. To account for randomness,
+both variants of SpaDAG are averaged over three separately
+generated plan sets, each executed once.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Quantitative results.Table 2 reports the results across all
+five spatial reasoning benchmarks. Among Qwen3.6-27B
+agents, SpaDAG achieves the best score on every benchmark.
+Fixed-program methods such as pySpatial at 45.2 cannot
+adapt to intermediate outputs, while multi-step agents in-
+cluding GCA at 58.9 and SpatialClaw at 65.2 remain limited
+by unverified trajectories. SpaDAG is also more balanced
+than spatial-specialized VLMs. Comparing both variants
+of SpaDAG with SpatialClaw under the same model, tools,
+and step budget isolates both parts of our design. With the
+base planner, checkable task graphs raise the average from
+65.2 to 67.9. Replacing only the planner with the learned
+one, with the executor and judge frozen, improves every
+benchmark further to a 72.3 average. Together, these consis-
+tent gains confirm that checkable execution and decoupled
+planner learning both work </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[3] Direct 67.3 67.7 48.4 41.1 57.2 56.4
+Tool-augmented agents (Qwen3.6-27B)
+V ADAR [27]† Program 28.5 – 29.8 – – –
+pySpatial [26] Program 40.4 55.8 47.9 44.5 37.4 45.2
+SpaceTools [7] – Tool call 53.9 41.2 51.1 45.9 49.9 48.4
+MSSR [16] – Code 48.4 67.4 42.8 61.0 36.7 51.3
+GCA [8] Goal Tool call 60.4 73.1 58.6 50.3 51.9 58.9
+SpatialClaw [10] (100 steps) Text Code 64.7 69.3 67.1 67.4 57.6 65.2
+SpaDAG (base planner)DAG Code 67.0 71.6 72.5 68.9 59.3 67.9
+SpaDAG (learned planner)DAG Code70.9 86.0 73.5 70.560.5 72.3
+Table 3.Effect of node-level checking across benchmarks.Com-
+paring the unchecked task graph with SpaDAG with the base plan-
+ner (+ Check) on the same plans, checking triggers node re-runs
+in 41.8% of runs and flips far more answers to better than worse,
+yielding a+4.9average score gain.
+Benchmark
+Node Better↑/ worse↓(%) Score
+re-run + Check Repeated No-check + Check∆
+SPBench </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Component contributions.Table 1 isolates the effect of
+each module in Fig. 2. Without active verification, execut-
+ing the task graph scores 63.0, below SpatialClaw at 65.2.
+Crucially, the task graph establishes per-node contracts and
+boundaries that a free-form chain lacks, enabling node-level
+checking and revision to raise the average score by +4.9
+points to 67.9 with the base planner. Freezing the executor
+and fine-tuning only the planner adds another +4.4 points
+to reach 72.3 (+7.1 over SpatialClaw), showing that both
+modules contribute to the final gain.
+Effect of checkable task graphs.Table 3 analyzes node-
+level checking across 15,000 paired runs on the same plans.
+Checking triggers node re-runs in 41.8% of runs on aver-
+age, and flips more answers to better than worse on every
+benchmark. While 13.1% of answers flip worse, independent
+repeated runs without checking already </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2.8K preference pairs fails to improve over the
+base planner. Warming up with 1.6K SFT examples raises
+the average score to 70.07, but subsequent DPO drops it
+back to 65.29. In contrast, our SFT on 18.9K execution-
+verified plans achieves the highest score of 73.21, showing
+that directly supervising the planner on verified task graphs
+outperforms preference-based alternatives.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 tests generalization to a stronger backbone and to
+unseen benchmarks, with one run per setting.
+Generalization to a stronger backbone.In the top block of
+Tab. 5, we replace Qwen3.6-27B with the stronger Qwen3.8-
+27B [ 33, 34] across every agent role on all five bench-
+marks in Tab. 2. To obtain the learned planner, we keep
+the Qwen3.8-27B executor and judge frozen and fine-tune
+only the planner with LoRA on the same set of execution-
+verified plans. Even on this stronger model, SpaDAG with
+the base planner raises the average score from 71.1 for Spa-
+7
+Table 4.Ablation study of planner training strategies.With the
+same trainable parameter budget, we compare DPO, SFT, and SFT
++ DPO on execution-verified plans. Our strategy outperforms all
+alternative training methods.
+Planner Param. Training data Avg.
+Base planner (no training) 0 0 68.20
+DPO 233M 2.8K pairs 67.82
+SFT warm-up 233M </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.6K 70.07
+SFT warm-up + DPO 233M 1.6K + 2.8K pairs 65.29
+SFT (ours) 233M 18.9K73.21
+Table 5.Generalization to a stronger backbone and unseen
+benchmarks. Top:replacing the backbone with the stronger
+Qwen3.8-27B shows that SpaDAG with the base planner already
+outperforms SpatialClaw, and the learned planner brings further
+gains.Bottom:our Qwen3.6-27B SpaDAG from Tab. 2 general-
+izes directly to ViewSpatial-Bench and MMSI-Bench, two unseen
+benchmarks during planner learning.
+Benchmark SpatialClaw
+SpaDAG
+Base
+planner
+Learned
+planner
+Stronger backbone: Qwen3.8-27B
+SPBench 69.0 70.076.0
+MindCube 81.8 84.094.0
+SPAR-Bench 68.5 72.772.9
+DSI-Bench 75.7 75.878.0
+VSI-Bench-U 60.7 61.366.1
+Avg. 71.1 72.777.4
+Unseen benchmarks: Qwen3.6-27B
+ViewSpatial-Bench [20] 58.4 61.662.2
+MMSI-Bench [44] 52.2 54.655.0
+Avg. 55.3 58.158.6
+tialClaw to 72.7, and the learned planner improves it further
+to 77.4. This </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confirms that both checkable task graphs and
+planner learning remain effective on a stronger backbone.
+Generalization to unseen benchmarks.In the bottom block
+of Tab. 5, we directly evaluate our SpaDAG from Tab. 2
+without any prompt changes or retraining on two benchmarks
+unseen during planner learning, ViewSpatial-Bench [20] and
+MMSI-Bench [44], with 1,000 questions each. With the base
+planner, SpaDAG improves over SpatialClaw from 58.4 to
+61.6 on ViewSpatial-Bench and from 52.2 to 54.6 on MMSI-
+Bench, lifting the average from 55.3 to 58.1. The learned
+planner advances the scores further to 62.2 and 55.0, showing
+that our SpaDAG generalizes well to spatial benchmarks that
+the planner has never seen.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from
+4.0 to 5.0 and 4.9 in exchange for higher accuracy. On the
+right, although individual answers can flip better or worse
+across runs due to execution randomness as shown in Tab. 3,
+these symmetric flips cancel out over all 5,000 questions
+and leave stable mean scores of 65.2±0.2 , 67.9±0.5 , and
+72.3±0.1 for SpatialClaw and SpaDAG with the base and
+learned planners, respectively. This variation is far smaller
+than the gains between methods, and averaging over three
+runs rules out randomness behind our improvements.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented SpaDAG, a structured planner–executor agent
+for spatial reasoning built on checkable task graphs. Rather
+than interleaving planning and execution within one long
+chain of tool calls, SpaDAG translates each question into
+a task graph whose nodes declare output contracts and are
+executed by a free-form code agent. These contracts and
+node boundaries allow tool use and intermediate outputs to
+be checked without ground truth, revising and re-running
+faulty nodes before errors propagate downstream. More-
+over, we can freeze the executor and judge and fine-tune the
+planner independently on execution-verified plans, avoiding
+costly reward optimization over long trajectories. Across
+five spatial reasoning benchmarks, SpaDAG outperforms the
+strongest baseline under the same backbone and tools.
+Limitations.First, accuracy on fine-grained metric ques-
+tions such as object size and </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SpaDAG&#x27;s planner generates each task graph from the ques-
+tion, and the learned planner is fine-tuned on planning pat-
+terns selected for higher execution scores on held-out ques-
+tions. To test whether the learned task graphs inadvertently
+encode text shortcuts, Tab. B evaluates all 5,000 questions of
+Tab. 2 without visual input. Without images, the Qwen3.6-
+27B [15] CoT baseline answers from the question alone,
+SpatialClaw Base
+planner
+Learned
+planner
+0
+5
+10
+15Steps per question
+8.8
+9.3
+2.3
+1.7
+0.3
+13.6
+8.9
+2.4
+1.5
+0.3
+13.1
+SpaDAG (ours)
+downstream re-run
+redo after review
+answer node
+intermediate nodes
+SpatialClaw total
+Figure A.Breakdown of execution steps per question.Decom-
+posing the left panel of Fig. 5 shows that SpaDAG&#x27;s intermediate
+nodes use roughly as many steps as SpatialClaw&#x27;s entire chain,
+while the extra steps come from the dedicated answer node and
+post-review </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>revisions and downstream re-runs.
+while the two no-image SpaDAG rows feed the question
+together with each planner&#x27;s task graph to the same CoT
+model.
+Without images, reading the question alone scores 36.8
+on average, and appending the base or learned task graph
+leaves the average essentially unchanged at 36.8 and 37.2.
+By contrast, providing the images and executing the task
+graphs raises SpaDAG&#x27;s average score by 31.1 and 35.1
+points to 67.9 and 72.3, far above the 53.1 of CoT with
+images. These results indicate that the learned task graphs
+do not carry answer shortcuts and that SpaDAG&#x27;s gains come
+from executing them on visual inputs.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Across all 15,000 runs of Tab. 2, three runs on each of the
+5,000 questions, we compare the execution trajectories of
+the 100-step SpatialClaw [4] baseline and SpaDAG to ex-
+amine whether planned steps are enforced, whether answers
+stay grounded in 3D geometry, and where the extra execu-
+tion steps are spent. For trajectory-level labels not directly
+readable from code logs, Qwen3.8-27B [16, 17] annotates
+360 runs per system across 120 randomly sampled questions
+under a fixed rubric, and SpaDAG&#x27;s first pass denotes graph
+execution before the post-run review of Sec. 3.3.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>74%, areshared failureswhere
+SpatialClaw also fails on at least two runs, 232, or 22%,
+areSpaDAG-only failureswhere SpatialClaw succeeds on
+at least two runs, and 38 have intermediate partial-credit
+SpatialClaw scores. Under the strictest criterion, all three
+SpaDAG plans fail while all three SpatialClaw runs succeed
+on only 33 questions, against 201 in the reverse direction,
+showing that most remaining errors are shared rather than
+introduced by SpaDAG.
+To identify what drives these 776 shared failures, Tab. D
+attributes a stratified sample of 56 shared failures, weighted
+to all 776, using anonymized trajectories labeled indepen-
+dently by Qwen3.8-27B [16, 17] and Claude Opus under the
+same fixed rubric. Both labelers attribute over 86% of shared
+failures to components shared with SpatialClaw, at 86.4%
+and 87.6%, and only 7.3% and 8.2% to SpaDAG&#x27;s plans,
+node boundaries, or revisions. </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The two primary causes are
+3D perception tools, at 48.5% and 32.8%, and backbone rea-
+soning, at 21.4% and 34.5%, and which dominates depends
+on the question type. Measurement questions on distances,
+depths, sizes, and counts make up 41% of shared failures,
+where both agents rely on the same 3D perception tools and
+VLM calls, with 3D reconstruction and segmentation inac-
+curacies dominating distance and depth errors. Questions
+on directions, viewpoints, and motion account for 53% of
+shared failures, where SpaDAG already fails far less often
+than SpatialClaw and the remaining errors on MindCube and
+DSI-Bench [25] mainly reflect backbone reasoning mistakes
+such as misapplied coordinate conventions.
+Overall, most remaining errors stem from perception tool
+inaccuracies and backbone reasoning limits shared with Spa-
+tialClaw, which directly improve with stronger tools and
+backbones as seen </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>when upgrading to Qwen3.8-27B lifts
+SpaDAG from 72.3 to 77.4 in Tab. 5. Meanwhile, a small
+fraction of errors, at 7.3% and 8.2% in Tab. D, comes from
+suboptimal task graphs or node-level revisions, leaving fur-
+ther room to improve plan learning and ground-truth-free
+checking.
+3
+Table D.Root-cause attribution of the 776 shared failures between SpaDAG and SpatialClaw.Evaluated across three Qwen3.6-27B
+runs per question from Tab. 2, shares are estimated by two independent LLM labelers on 56 stratified shared-failure cases and weighted to
+all 776. Both attribute over 86% of these errors to shared 3D tools and backbone reasoning rather than SpaDAG&#x27;s task graphs or revisions.
+Root cause Qwen3.8-27B Claude Opus What would reduce it
+3D reconstruction or segmentation 48.5% 32.8% More accurate 3D tools
+VLM call inside the code 9.4% 10.7% A stronger backbone
+Backbone reasoning 21.4% 34.5% A </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -69,38 +559,20 @@
             <p class="section-kicker">Structured research card</p>
             <dl class="detail-metadata structured-card-fields">
             <div>
+              <dt>Research categories</dt>
+              <dd>Agentic AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
               <dt>Research relevance</dt>
-              <dd class="structured-empty">Not extracted yet</dd>
-              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
-            </div>
-
-            <div>
-              <dt>Method / system type</dt>
-              <dd class="structured-empty">Not extracted yet</dd>
-              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
-            </div>
-
-            <div>
-              <dt>Key contribution</dt>
-              <dd class="structured-empty">Not extracted yet</dd>
-              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
-            </div>
-
-            <div>
-              <dt>Evidence / evaluation</dt>
-              <dd class="structured-empty">Not extracted yet</dd>
-              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
-            </div>
-
-            <div>
-              <dt>Relation to agentic memory</dt>
-              <dd class="structured-empty">Not extracted yet</dd>
-              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
+              <dd>Research topics: Agentic AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
             </div>
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -108,15 +580,15 @@
           <section class="detail-panel">
             <p class="section-kicker">Review metadata</p>
             <ul>
-              <li>Decision: irrelevant</li>
-              <li>Internal screening score: 20/100</li>
-              <li>Screening category: Peripheral review candidate</li>
-              <li>Tags: untagged</li>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 98/100</li>
+              <li>Screening category: Agentic AI</li>
+              <li>Tags: Agentic AI</li>
             </ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: deterministic screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:15:49</li><li>Last seen by Paper Scout: 2026-12-08 15:15:49</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:15:49</li><li>Last seen by Paper Scout: 2026-12-09 18:11:31</li></ul>
             <ul><li>arXiv: 2612.09018</li><li>Hugging Face Daily Papers IDs: 2612.09018</li><li>arXiv IDs: 2612.09018</li></ul>
           </section>
           <section class="detail-panel">

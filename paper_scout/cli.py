@@ -163,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
     operational_parser.add_argument("--date", default=date.today().isoformat())
 
     reassess_parser = subparsers.add_parser("reassess-quality", help="Assess or reassess stored relevant papers")
-    reassess_parser.add_argument("--limit", type=int, default=None, help="Maximum papers (default: track run limit; hard ceiling 50)")
+    reassess_parser.add_argument("--limit", type=int, default=None, help="Maximum papers (default: track run limit; hard ceiling: the daily attempt limit)")
     reassess_parser.add_argument("--assessment-json", type=Path, help="Import one manuscript review; requires --paper-id, validates excerpt anchors")
     reassess_parser.add_argument("--pdf-url", help="Open PDF for a single-paper assessment")
     reassess_parser.add_argument("--full-text", action="store_true", help="Explicitly enable bounded full-text acquisition")
@@ -388,8 +388,9 @@ def main(argv: list[str] | None = None) -> int:
         if not config.quality.enabled:
             print("quality assessment is disabled for this track")
             return 0
-        if args.limit is not None and not 1 <= args.limit <= 50:
-            parser.error("--limit must be between 1 and 50")
+        from paper_scout.operational_preflight import MAX_PAPERS_PER_DAY
+        if args.limit is not None and not 1 <= args.limit <= MAX_PAPERS_PER_DAY:
+            parser.error(f"--limit must be between 1 and {MAX_PAPERS_PER_DAY}")
         if (args.assessment_json or args.pdf_url) and not args.paper_id:
             parser.error("--assessment-json and --pdf-url require --paper-id")
         if args.full_text and args.no_full_text:

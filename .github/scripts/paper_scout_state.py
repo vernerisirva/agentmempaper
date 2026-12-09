@@ -318,11 +318,21 @@ def persist(tag: str, report_path: Path | None) -> int:
     generation = (restored or 0) + 1
     name = generation_asset(generation)
     check = temp / "paper-scout-state-check"
+    # gh names a release asset after the uploaded file's basename; "file#text" only sets
+    # the display label. The file itself must carry the generation name, or the asset is
+    # stored under the outgoing name, the read-back below finds nothing, and every later
+    # upload collides with the stranded asset.
+    outgoing = temp / "paper-scout-state-outgoing"
+    shutil.rmtree(outgoing, ignore_errors=True)
+    outgoing.mkdir(parents=True)
+    staged = outgoing / name
+    archive.replace(staged)
+    archive = staged
     try:
         expected = _sha256(archive)
         # No --clobber: the previous generation stays intact if this upload fails, and an
         # upload racing another writer for the same generation fails rather than replacing it.
-        upload = _run(["gh", "release", "upload", tag, f"{archive}#{name}", "--repo", repo],
+        upload = _run(["gh", "release", "upload", tag, str(archive), "--repo", repo],
                       token, check=False)
         if upload.returncode != 0:
             # A concurrent run may have uploaded this generation first; then its
@@ -336,13 +346,20 @@ def persist(tag: str, report_path: Path | None) -> int:
         download = _run(["gh", "release", "download", tag, "--repo", repo, "--pattern", name,
                          "--dir", str(check)], token, check=False)
         if download.returncode != 0 or not (check / name).exists() or _sha256(check / name) != expected:
+            if download.returncode != 0:
+                reason = f"download failed: {download.stderr.strip()[:400]}"
+            elif not (check / name).exists():
+                reason = f"no asset named {name} was served"
+            else:
+                reason = "checksum mismatch"
             # Withdraw the unverifiable upload so the previous generation stays current.
             _run(["gh", "release", "delete-asset", tag, name, "--repo", repo, "--yes"], token, check=False)
-            raise StateError(f"uploaded state generation {generation} did not read back intact; "
-                             f"generation {restored} remains current")
+            raise StateError(f"uploaded state generation {generation} did not read back intact "
+                             f"({reason}); generation {restored} remains current")
     finally:
         # Local archives are plaintext copies of the databases; do not leave them behind.
         archive.unlink(missing_ok=True)
+        shutil.rmtree(outgoing, ignore_errors=True)
         shutil.rmtree(check, ignore_errors=True)
     _write_marker(generation)
     for old in sorted(assets or []):

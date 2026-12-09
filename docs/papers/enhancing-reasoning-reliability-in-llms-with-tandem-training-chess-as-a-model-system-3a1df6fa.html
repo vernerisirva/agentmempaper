@@ -13,11 +13,11 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment unavailable · Technical assessment incomplete</p>
           <h1>Enhancing Reasoning Reliability in LLMs with Tandem Training: Chess as a Model System</h1>
           <p class="hero-copy">Zhixiao Fu, Difan Jiao, Ashton Anderson</p>
           <div class="paper-detail-actions">
-            <a class="paper-link" href="https://arxiv.org/abs/2612.06546v1">Open paper</a>
+            <a class="paper-link" href="https://arxiv.org/abs/2612.06546">Open paper</a>
             <a class="paper-detail-link" href="enhancing-reasoning-reliability-in-llms-with-tandem-training-chess-as-a-model-system-3a1df6fa.json">Download paper JSON</a>
           </div>
         </header>
@@ -32,15 +32,15 @@
               <div><dt>Display date</dt><dd>Published 2026-12-03</dd></div>
               <div><dt>Publication date</dt><dd>2026-12-03</dd></div>
               <div><dt>Publication year</dt><dd>2026</dd></div>
-              <div><dt>Publication date source</dt><dd>arxiv</dd></div>
+              <div><dt>Publication date source</dt><dd>openalex</dd></div>
               <div><dt>Publication date precision</dt><dd>day</dd></div>
-              <div><dt>Publication date confidence</dt><dd>high</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
             </dl>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
-            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.06546">arXiv</a></div>
+            <ul><li>OpenAlex</li><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://openalex.org/W7247340587">OpenAlex</a><a href="https://doi.org/10.48550/arxiv.2612.06546">DOI</a></div>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Why included</p>
@@ -52,16 +52,236 @@
             <p>Reinforcement learning with verifiable rewards (RLVR) can improve downstream performance, yet prior work has reported inconsistencies between models&#x27; reasoning and their final answers. Such inconsistencies can mislead humans or weaker models that rely on explanations to learn from or verify a model&#x27;s conclusions. We...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment unavailable</h2>
+      <p>The paper provides a focused, well-formulated scientific inquiry into reasoning quality under outcome-only reinforcement learning. The experimental design isolates the effect of tandem training against an identical baseline, and the evaluation relies on ground-truth game logic rather than circular model-based preferences.</p>
+      <p>The authors explicitly note that evaluations are restricted to single-move tactical chess puzzles and a single partner model architecture, acknowledging that generalizability to multi-move reasoning, unseen junior partners, and human readers remains unverified [Ebbd5c9ac80256bea-B0024, Ebbd5c9ac80256bea-B0026].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
+        <p>Assessed: 2026-12-08T15:31:24.619062+00:00.</p>
+        <p>Coverage: 36256 of 36256 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning with verifiable rewards (RLVR) can improve downstream
+performance, yet prior work has reported inconsistencies between models&#x27; reason-
+ing and their final answers. Such inconsistencies can mislead humans or weaker
+models that rely on explanations to learn from or verify a model&#x27;s conclusions.
+We investigate whether post-training can improve reasoning reliability in chess
+while preserving task accuracy. We extend standard RLVR with tandem training, a
+recent post-training method in which the model co-generates rollouts with a weaker
+partner: a frozen copy of its checkpoint before reinforcement learning. We compare
+the resulting model with a standard RLVR baseline across reasoning factuality,
+confidence and compatibility with this partner. Our model improves reasoning
+claim factuality by 7.25 percentage points and reduces the negative log-likelihood
+of correct move </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Can SFT follow its partner?
+Senior CoT → SFT
+SFT reads senior
+2.97
+GRPO
+1.66
+Tandem
+SAN# NLL (nats/token) ↓
+t1 Final move
+52.4
+SFT
+58.5
+GRPO
+61.2
+Tandem
+Exact-move accuracy (%) ↑
+Senior
+t4t3
+Junior
+...
+t1 t2 t5
+Co-generated
+reasoning tokens
+Figure 1: Three lenses of reasoning reliability, illustrated by puzzle 04BI3. Appendix E gives
+verification details.
+We use it to test whether outcome-only training improves the validity of reasoning traces alongside
+answer accuracy.
+Using chess as our model system, we study tandem training, an RLVR procedure in which a trainable
+senior model and a frozen junior model jointly generate each response. The senior&#x27;s reward depends
+only on their final answer [West et al., 2026; Jiao et al., 2026]. We hypothesize that this setup
+encourages the senior to produce accurate reasoning that the junior can successfully continue, since
+misleading intermediate </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lenses. We assess
+factualitythrough terminal-successor hallucination (TSH), which occurs when a reasoning trace
+presents a continuation from an environment-verified terminal state as actual play. For example, the
+junior model in Figure 1 claims that Black must play h8e8 after e1e8, even though e1e8 delivers
+checkmate and leaves Black with no legal reply. We measureconfidencethrough the negative log-
+likelihood (NLL) of answer-move tokens within the model&#x27;s reasoning. Forcompatibility, we measure
+the frozen junior, C1&#x27;s teacher-forced NLL for answer moves in senior-generated traces and the
+pair&#x27;s collaborative puzzle-solving accuracy. Across these three lenses, tandem RLVR improves on
+standard RLVR, reducing TSH incidence among correct solutions by 37.6% and answer-move NLL
+within reasoning traces by 40.8%. It also lowers the frozen junior partner&#x27;s NLL for senior-generated
+answer moves </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare standard RLVR and tandem RLVR with their shared initialization, C1-SFT-4B [Tang
+et al., 2026], a chess language model trained on expert-distilled reasoning traces through supervised
+fine-tuning. Both RLVR variants use Group Relative Policy Optimization (GRPO) [Shao et al., 2024]
+and the same reward based on chess puzzle final move correctness. We refer to these variants as
+standard GRPO and tandem GRPO, respectively.
+Our evaluation uses Lichess OneMove puzzles, excluding puzzle IDs present in the RL training
+data. We construct the solver&#x27;s position by applying the opponent&#x27;s setup move, then verify that
+the reference move is legal and produces checkmate with no legal replies. All models receive the
+same official C1 prompt, containing the FEN, piece locations, and legal moves. The prompt requests
+stepwise reasoning followed by a final move without revealing the puzzle&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A model can find the correct mating move while making false claims about the position or the moves
+played. To study these hallucinations, we audit reasoning traces in two stages. DeepSeek-V4-Flash
+first extracts atomic claims grounded in quoted spans of the trace and proposes verification queries.
+A fixed python-chess layer executes these queries from the authoritative position. A second pass
+uses the resulting evidence to label each claim as supported, contradicted, or unverifiable. Per-trace
+factuality is the fraction of verifiable claims labeled supported. Appendix E provides a concrete
+example of claim extraction, verification against the board state, and the contribution of claim labels
+to the trace-level factuality score.
+We separately track terminal-successor hallucination (TSH), a recurring hallucination in our chess
+setting in which a trace presents a continuation from an </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environment-verified terminal state as actual
+play. Checkmate gives the verifier a clear stopping point against which to check such claims. We flag
+contradicted claims whose verifier evidence attempts or depends on a transition after a terminal state.
+Because this rule can also flag hypothetical continuations, we report the incidence of flagged traces
+as a proxy for TSH. Factuality comparisons use the same puzzles correctly solved by all models,
+holding puzzle identity and answer correctness fixed.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measure confidence through the conditional likelihood of correct move notation within the
+reasoning trace, before the final-answer line. We identify the first correct move mention and retain
+shared-correct puzzles where that mention uses Standard Algebraic Notation (SAN) in every compared
+model. The target is the complete canonical SAN move, including the checkmate marker &quot;#.&quot; We
+combine the negative log-likelihood (NLL) of the move core with the NLL of &quot; #&quot; at its right
+boundary, normalize by the number of scored tokens, and average across puzzles. Each model
+conditions on its own generated prefix, so this probe measures local support for correct notation
+rather than calibrated correctness probability.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We assess compatibility through a fixed-junior likelihood probe and joint puzzle-solving accuracy.
+For the likelihood probe, C1-SFT-4B scores the same correct canonical SAN move under reasoning
+prefixes generated by standard GRPO and tandem GRPO by using teacher-forcing. Holding the
+scorer fixed measures how each senior&#x27;s reasoning supports continuation by the junior. We use paired
+puzzles correctly solved by both seniors and score at each trace&#x27;s first correct SAN mention.
+To evaluate joint performance, we generate responses by pairing SFT with each checkpoint, including
+SFT itself in the control condition. At every token position, either model is selected with equal
+probability to emit the next token into their shared context. Token generation is greedy, and joint
+accuracy uses the same exact-final-move criterion across conditions.
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 2: Factuality among jointly correct solutions. In both panels, the y-axis lists the models (SFT,
+GRPO, and Tandem). The x-axis shows (a) mean per-trace factuality (%, higher is better) and (b)
+terminal-crossing incidence (TSH, %, lower is better).
+A correct final answer can still be accompanied by false intermediate claims. We therefore audit
+reasoning traces on the shared subset of puzzles correctly solved by all three models, comparing mean
+claim factuality and terminal-successor hallucination (TSH). Relative to the initial C1 model, standard
+GRPO improves mean factuality by 1.42 percentage points, whereas tandem GRPO improves it by
+8.67 percentage points. Tandem GRPO thus exceeds standard GRPO by 7.25 percentage points
+(Figure 2a). Tandem GRPO also reduces TSH incidence by 19.3 percentage points relative to standard
+GRPO (Figure 2b), indicating fewer traces that present </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>achieves co-generation accuracy 2.72 percentage points higher
+than the standard GRPO senior (Figure 4b). These results provide complementary evidence of greater
+compatibility with the evaluated junior. They also motivate a broader hypothesis: tandem training
+produces reasoning that is easier for weaker agents and human readers to follow. This interpretation
+remains to be tested with additional junior partners and direct human evaluation.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Having observed gains in reasoning factuality, confidence in correct move notation, and compatibility
+with a weaker partner, we now ask whether these gains come at a cost to standalone puzzle-solving
+accuracy. On the same chess evaluation dataset, Tandem GRPO achieves 67.74% exact-move accuracy,
+4.53 percentage points above standard GRPO (63.21%; Figure 3(b)). Together with the findings on
+reasoning factuality, confidence in correct move notation, and compatibility with the frozen junior,
+this result indicates that tandem training improves the reliability of the senior&#x27;s reasoning while
+preserving the senior&#x27;s standalone task performance in this setting.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Using chess as a model system, we find that tandem training can improve reasoning reliability without
+explicit process supervision. Compared with standard RLVR, tandem RLVR in the same GRPO
+optimization family improves task accuracy and mean factuality, lowers the TSH incidence, and
+increases confidence in correct move notation during reasoning. Its reasoning also receives higher
+likelihood from the frozen SFT junior and supports higher observed co-generation accuracy. These
+findings suggest that rewarding jointly generated solutions can encourage reasoning that is both
+more factual and more compatible with a weaker partner. Future work should evaluate multi-move
+reasoning, unseen junior partners, and other verifiable domains.
+5</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate C1-SFT-4B (SFT), standard GRPO, and tandem GRPO on held-out Lichess OneMove
+puzzles, excluding puzzle IDs used for RL training. Each puzzle provides the solver&#x27;s position after
+the opponent&#x27;s setup move. We verify that the reference move is legal and produces checkmate. The
+prompt supplies the board position and legal moves without identifying the puzzle&#x27;s tactical theme.
+Task accuracy measures exact agreement between the parsed final move and the reference move. We
+use the last valid FINAL_ANSWER entry; responses without a parseable final move are incorrect.
+Reasoning-trace evaluations exclude this final-answer entry.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate factuality on a fixed, matched subset answered correctly by all three models. The subset
+was initially selected from puzzles solved by SFT and tandem GRPO, then restricted to those also
+8
+solved by standard GRPO. Selection uses puzzle metadata and final-answer correctness, not factuality
+judgments. This comparison therefore measures reasoning errors conditional on correct solutions,
+rather than their prevalence across all responses.
+A two-stage auditing pipeline extracts atomic claims from each reasoning trace and labels them using
+deterministic chess evidence. Each extracted claim must include a supporting quotation from the trace.
+A Python chess verifier checks claims about board states, legal moves, and proposed continuations
+from the authoritative position. The judge then labels each claim as supported, contradicted, or
+unverifiable. Claims without sufficient </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Terminal-successor hallucination (TSH) occurs when a trace presents a continuation from an
+environment-verified terminal state as actual play. It identifies a concrete reasoning error that
+can occur even when the final answer is correct.
+Our automated indicator flags a trace when a contradicted claim contains verifier evidence marked
+no_legal_move_after_terminal or downstream_from_terminal_error. TSH incidence is the proportion
+of traces with at least one such flag; multiple flagged claims within a trace count only once.
+We use the same matched subset as the factuality evaluation. The reported indicator detects terminal-
+crossing errors in the audited continuations. It is not a separate semantic verification that every
+flagged continuation was asserted as actual play, since verifier flags can also arise in hypothetical
+variations.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is reported asmean@4, following the training log.
+D Model Training Details
+Initialization and baseline.C1-SFT-4B is the released checkpoint obtained by full-parameter
+fine-tuning of Qwen3-4B-Instruct-2507 on Stockfish-grounded reasoning traces [Tang et al., 2026].
+Standard GRPO and tandem GRPO initialize their trainable policy from this checkpoint. Tandem
+additionally uses a frozen partner initialized from the same SFT checkpoint. Both post-training
+branches use the same training data and GRPO hyperparameters, with a binary reward for exact
+agreement with the dataset-provided reference move.
+Tandem optimization.An independent Bernoulli switch selects the token-generating policy at
+each position, with both policies conditioning on the same prompt and generated prefix. We optimize
+the trainable policy using GRPO. Let at = 1denote a token generated by the trainable policy. The
+loss mask is </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mt =1[a t = 1]: the policy loss is applied only where mt = 1. Partner-generated
+tokens affect subsequent context and the final reward but contribute no policy-loss terms. The partner
+remains frozen throughout training. Standard GRPO uses the same pipeline with trainable-policy
+selection probability set to 1, so all generated tokens contribute to the policy loss. Table D.1 lists the
+configuration used for tandem GRPO.
+E Input Position and Verification for the TSH Example
+Figure 1 uses Lichess puzzle04BI3, with White to move from the following FEN:
+6kr/p1p2ppp/8/8/3r2bq/8/PPP2NPP/R1B1R1K1 w - - 0 19
+10
+Table D.1: Training configurations for the main GRPO comparison.
+Setting Standard GRPO Tandem GRPO
+Policy initialization C1-SFT-4B C1-SFT-4B
+Frozen co-generator None C1-SFT-4B
+RL objective GRPO GRPO
+Policy selection probability1.0 0.5per token
+Rollouts per prompt 8 8
+Learning rate10 −6 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10−6
+Reward Exact-match (0/1) Exact-match (0/1)
+Policy-loss positions All generated tokens Policy-authored tokens
+Reported checkpoint Step 320 Step 320
+This example illustrates claim extraction and factuality evaluation using the SFT explanation in
+Figure 1. We consider two atomic claims grounded in quoted spans of the explanation. The notation
+e1e8+ expresses the claim that e1e8 gives check, while &quot;Black must play h8e8&quot; asserts that Black
+has a forced reply after this move.
+We verify these claims by executinge1e8 from the authoritative board position usingpython-chess.
+The move is legal, has SAN Re8#, and produces checkmate with zero legal replies. The first claim is
+therefore supported: the move does give check. The second claim is contradicted because no reply is
+legal after checkmate. The proposedh8e8move is additionally blocked by Black&#x27;s king on g8.
+These illustrative claims </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[55.37, 61.50]
+Tandem GRPO 67.74 [64.77, 70.58] 61.19 [58.12, 64.17]
+Table F.2: Factuality and terminal-crossing incidence (%). Brackets show 95% puzzle-bootstrap
+intervals for mean factuality and Wilson intervals for the TSH indicator.
+Model Mean factuality
+Fully factual
+traces TSH indicator
+SFT 77.83 [74.84, 80.79] 25.93 59.26 [50.83, 67.18]
+Standard GRPO 79.25 [75.85, 82.57] 36.30 51.11 [42.77, 59.40]
+Tandem GRPO 86.50 [83.64, 89.20] 45.19 31.85 [24.59, 40.12]
+G Reproducibility Details
+Accuracy uses 992 held-out OneMove puzzles after excluding RL-training overlaps. Factuality
+and TSH use 135 puzzles correctly solved by all three models, selected through metadata-stratified
+sampling of SFT–tandem successes followed by filtering for GRPO correctness. Own-model NLL
+11
+Table F.3: Complete-SAN# NLL (nats/token; lower is better) with 95% bootstrap intervals. Columns
+report own-model and </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed-SFT scoring of each model&#x27;s reasoning.
+Model Own-model NLL Fixed-SFT-junior NLL
+SFT 2.7154 [2.2621, 3.1818] —
+Standard GRPO 1.9119 [1.4653, 2.3952] 2.9658 [2.5892, 3.3500]
+Tandem GRPO 1.1286 [0.8273, 1.4651] 1.6595 [1.3613, 1.9765]
+Table F.4: Tandem-minus-GRPO differences with paired 95% bootstrap intervals. Units: percentage
+points for rates, nats/token for NLL. Tests: exact McNemar for binary outcomes and sign-flip for
+NLL.
+Metric Difference Paired 95% CI
+Standalone accuracy+4.54 [1.92,7.26]
+Mean factuality+7.24 [3.90,10.57]
+TSH indicator−19.26 [−28.15,−10.37]
+Own-model NLL−0.7832 [−1.1704,−0.4105]
+Fixed-junior NLL−1.3064 [−1.6788,−0.9415]
+Co-generation accuracy+2.72 [−0.30,5.75]
+uses 114 jointly correct puzzles whose first correct-move mention is SAN in all three traces. Fixed-
+junior NLL uses 209 puzzles correctly solved by both seniors and containing correct SAN mentions
+in </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>both traces.
+Generation uses greedy decoding, seed 0, and a 1,024-token limit; co-generation selects either author
+independently with probability 0.5 per token. Comparisons are paired by puzzle. Binary rates use 95%
+Wilson intervals; paired differences use 20,000-resample bootstrap intervals. Binary comparisons use
+exact McNemar tests, and NLL comparisons use 100,000-draw sign-flip tests.
+12</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -69,38 +289,20 @@
             <p class="section-kicker">Structured research card</p>
             <dl class="detail-metadata structured-card-fields">
             <div>
+              <dt>Research categories</dt>
+              <dd>LLM training and reasoning, Reinforcement learning</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
               <dt>Research relevance</dt>
               <dd>Research topics: LLM training and reasoning, Reinforcement learning</dd>
               <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
             </div>
 
             <div>
-              <dt>Method / system type</dt>
-              <dd class="structured-empty">Not extracted yet</dd>
-              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
-            </div>
-
-            <div>
-              <dt>Key contribution</dt>
-              <dd class="structured-empty">Not extracted yet</dd>
-              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
-            </div>
-
-            <div>
-              <dt>Evidence / evaluation</dt>
-              <dd class="structured-empty">Not extracted yet</dd>
-              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
-            </div>
-
-            <div>
-              <dt>Relation to agentic memory</dt>
-              <dd class="structured-empty">Not extracted yet</dd>
-              <dd class="structured-provenance">Confidence: not_extracted · Provenance: not_extracted</dd>
-            </div>
-
-            <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -109,22 +311,22 @@
             <p class="section-kicker">Review metadata</p>
             <ul>
               <li>Decision: Highly relevant</li>
-              <li>Internal screening score: 59/100</li>
+              <li>Internal screening score: 99/100</li>
               <li>Screening category: LLM training and reasoning, Reinforcement learning</li>
               <li>Tags: LLM training and reasoning, Reinforcement learning</li>
             </ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-03</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:11:13</li><li>Last seen by Paper Scout: 2026-12-07 08:11:13</li></ul>
-            <ul><li>arXiv: 2612.06546</li><li>arXiv IDs: 2612.06546</li></ul>
+            <ul><li>Metadata sources: openalex, arxiv</li><li>Latest revision / source update: 2026-12-03</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-07 08:11:13</li><li>Last seen by Paper Scout: 2026-12-09 18:18:56</li></ul>
+            <ul><li>DOI: 10.48550/arxiv.2612.06546</li><li>arXiv: 2612.06546</li><li>OpenAlex: W7247340587</li><li>OpenAlex IDs: W7247340587</li><li>arXiv IDs: 2612.06546</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>
             <p><a href="enhancing-reasoning-reliability-in-llms-with-tandem-training-chess-as-a-model-system-3a1df6fa.json">Download paper JSON</a></p>
             <details class="paper-more">
               <summary>Citation text</summary>
-              <p>Enhancing Reasoning Reliability in LLMs with Tandem Training: Chess as a Model System. Zhixiao Fu, Difan Jiao, Ashton Anderson. 2026-12-03. https://arxiv.org/abs/2612.06546v1</p>
+              <p>Enhancing Reasoning Reliability in LLMs with Tandem Training: Chess as a Model System. Zhixiao Fu, Difan Jiao, Ashton Anderson. 2026-12-03. https://arxiv.org/abs/2612.06546</p>
             </details>
           </section>
         </section>

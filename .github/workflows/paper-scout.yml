@@ -35,9 +35,9 @@ on:
         type: boolean
         default: false
       max_attempts:
-        description: "Maximum model-consuming papers in this run (1–50, within remaining UTC allowance)"
+        description: "Maximum model-consuming papers in this run (1–100, within remaining UTC allowance)"
         type: number
-        default: 50
+        default: 100
       assessment_paper_ids:
         description: "Exact reviewed paper IDs separated by whitespace, or automatic for the regular queue"
         type: string
@@ -216,7 +216,7 @@ jobs:
         if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' }}
         env:
           PAPER_SCOUT_ASSESSMENT_IDS: ${{ github.event_name == 'schedule' && 'automatic' || inputs.assessment_paper_ids }}
-          MAX_ATTEMPTS: ${{ github.event_name == 'schedule' && '50' || inputs.max_attempts }}
+          MAX_ATTEMPTS: ${{ github.event_name == 'schedule' && '100' || inputs.max_attempts }}
         run: python -m paper_scout.daily_budget --plan "$RUNNER_TEMP/assessment-plan.json"
 
       - name: Reserve daily assessment budget in private state
@@ -242,7 +242,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          MAX_ATTEMPTS: ${{ github.event_name == 'schedule' && '50' || inputs.max_attempts }}
+          MAX_ATTEMPTS: ${{ github.event_name == 'schedule' && '100' || inputs.max_attempts }}
           PAPER_SCOUT_DAILY_RESERVATION: ${{ steps.reserve-budget.outputs.owner }}
           PAPER_SCOUT_ASSESSMENT_IDS: ${{ github.event_name == 'schedule' && 'automatic' || inputs.assessment_paper_ids }}
           PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "1.00"
@@ -312,23 +312,9 @@ jobs:
 
       - name: Write run summary
         if: always()
-        run: |
-          {
-            echo "## Paper Scout"
-            echo
-            echo "### Operational metrics"
-            echo '```json'
-            cat reports/paper_scout/operational-metrics-*.json 2>/dev/null || echo '{"note":"assessment stage did not run"}'
-            echo '```'
-            echo
-            echo "### Command output"
-            echo '```text'
-            cat ./*.log 2>/dev/null || true
-            echo '```'
-            echo
-            echo "### Generated files"
-            find digests reports docs -type f 2>/dev/null | sort || true
-          } >> "$GITHUB_STEP_SUMMARY"
+        # Bounded: GitHub drops a summary over 1 MiB. Full metrics stay committed and
+        # full logs stay in the job log.
+        run: python .github/scripts/write_run_summary.py
 
       - name: Upload reports and logs
         if: always()

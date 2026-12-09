@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents</h1>
+          <p class="hero-copy">Yaoyin Zhang, Chongjun Tu, Zhibo Wang, Wei Cheng, Shuang Li, Difan Zou, Gang Yu</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.13675v1">Open paper</a>
+            <a class="paper-detail-link" href="oscp-ordered-state-change-prediction-for-reinforcement-learning-of-agents-7644488f.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Yaoyin Zhang, Chongjun Tu, Zhibo Wang, Wei Cheng, Shuang Li, Difan Zou, Gang Yu</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-08</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-08</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.13675">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Agentic AI, Reinforcement learning, Self-improving AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>As agents built on foundation models take on complex interactive tasks, getting more supervision out of a limited number of environment interactions has become important for reinforcement learning (RL) of such agents. Auxiliary environment-prediction methods often train the agent to reconstruct the next textual obse...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>The work provides a well-motivated and executed approach with strong empirical validation, detailed implementation specifics, multiple baselines, and comprehensive ablations demonstrating consistent improvements without inference-time cost.</p>
+      <p>The authors clearly acknowledge dependencies on environment-specific state projections and interfaces that provide structured state access, limiting direct applicability to uninstrumented or unstructured environments.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-09T18:48:07.903883+00:00.</p>
+        <p>Coverage: 82053 of 82053 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As agents built on foundation models take on complex in-
+teractive tasks, getting more supervision out of a limited
+number of environment interactions has become important
+for reinforcement learning (RL) of such agents. Auxiliary
+environment-prediction methods often train the agent to re-
+construct the next textual observation, so their targets carry
+redundant feedback and cover only one transition of a long-
+horizon task. We propose OSCP (Ordered State-Change
+Prediction), an auxiliary prediction method for RL of foun-
+dation model agents. In each policy update iteration, OSCP
+reuses the rollouts collected by the current policy, extracts
+task-relevant state changes from successful trajectories, and
+orders them in time to form auxiliary prediction targets. At
+multiple interaction steps, the interaction history and a pre-
+diction instruction form an auxiliary query, and the ordered
+state </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>changes from that step until successful task termination
+serve as its target. The shared policy model learns to predict
+these targets with an autoregressive cross-entropy loss that
+is optimized jointly with the RL objective, so action learn-
+ing also receives supervision from multi-step state evolution.
+With Qwen2.5-7B-Instruct, OSCP reaches average task suc-
+cess rates of 84.6% on ALFWorld and 73.9% on WebShop,
+outperforming GRPO by 9.5 and 5.8 percentage points and
+PaW by 6.5 and 3.4 percentage points, respectively. On
+ScienceWorld, it needs 40.6% fewer collected rollouts than
+GRPO to reach a 40% training success rate. OSCP requires
+no additional environment interaction or separate world
+model, and it adds no inference-time cost.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>history + trace instruction
+ht + Itrace qt
+shared policy πθ
+single teacher-forced pass
+qt Ytmasked loss
+Weighted Target-token CE LOSCP(θ)
+L(θ) = LGRPO(θ) + λLOSCP(θ)
+× λ
+𝑡
+Ordered State-Change Prediction (OSCP)
+labels only
+Figure 2. Overview of OSCP (based on GRPO).The policy collects online rollouts, and all of them are used to compute the GRPO loss
+LGRPO. OSCP builds auxiliary samples from the successful rollouts. At multiple steps of each successful trajectory, it combines the history
+observed so far with a prediction instruction to form a query. The target of each query is the sequence of ordered task-relevant state changes
+from that step until the task succeeds. The same policy model learns to predict this target with a teacher-forced cross-entropy loss LOSCP
+computed only on the target tokens. The policy minimizesL GRPO +λL OSCP and generates actions directly at inference.
+to the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>continuation without reconstructing a complete
+snapshot at every step.
+To this end, we propose OSCP, an auxiliary ordered
+state-change prediction method for RL of foundation model
+agents. We use the structured state snapshots provided by
+the environment to identify task-relevant entities, extract
+their changes between adjacent steps of successful online
+trajectories, together with environment-acknowledged inter-
+action events in ScienceWorld, and arrange these changes
+in their original order as sequences of future state changes.
+At multiple steps of each successful trajectory, we combine
+the interaction history up to that step, which consists of the
+task instruction, previous policy responses, and environment
+observations, with a dedicated prediction instruction to form
+an auxiliary query. The target of the query is the sequence
+of ordered task-relevant state changes from that step </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>until
+the task succeeds. We train the shared policy model to gen-
+erate this target with a cross-entropy loss and optimize this
+auxiliary loss jointly with the RL loss, so the parameters
+that generate actions are also trained to anticipate how the
+environment evolves after them. Because OSCP reuses the
+policy model and the online rollouts, it needs no additional
+environment interaction or separate world model, and it adds
+no inference overhead.
+Our main contributions are summarized as follows:
+• A new auxiliary prediction objective.We propose
+Ordered State-Change Prediction, which uses the task-
+relevant state changes observed in successful trajectories
+from the current interaction step until successful task ter-
+mination. It gives foundation model agents supervision on
+multi-step state evolution while omitting state information
+that stays unchanged.
+• The OSCP method.OSCP builds these </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>targets from the
+rollouts of each policy update, using environment-side
+2
+structured states, and trains the shared policy on them
+jointly with the RL objective (Fig. 2).
+• Consistent gains across benchmarks, base models, and
+RL algorithms.With GRPO on ALFWorld, WebShop,
+and ScienceWorld, OSCP improves overall task perfor-
+mance with both Qwen2.5-7B-Instruct and Qwen3-8B.
+With Qwen2.5-7B-Instruct, it raises the ALFWorld suc-
+cess rate over GRPO and PaW by 9.5 and 6.5 percentage
+points, respectively; with Qwen3-8B, it raises the Science-
+World success rate over GRPO and PaW by 10.6 and 7.8
+percentage points. OSCP also improves GiGPO and PPO.
+It needs 40.6% fewer collected rollouts than GRPO to
+reach a 40% training success rate on ScienceWorld, and
+adds only marginal training overhead.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We proposeOSCP(Ordered State-Change Prediction),
+which provides auxiliary supervision for action selection
+by learning the multi-step state evolution that leads to task
+success. Instead of reconstructing raw next observations,
+3
+OSCP builds task-relevant ordered state-change sequences
+from successful trajectories. At multiple interaction steps,
+the policy learns to predict the changes from that step until
+successful termination, conditioned on the observed history.
+As illustrated in Fig. 2, we add this prediction to policy
+learning as an auxiliary objective:
+L(θ) =L RL(θ) +λL OSCP(θ).(1)
+The policy loss improves action selection using task returns,
+the auxiliary loss trains the same parameters to predict the
+subsequent state changes from the observed history, and λ
+sets the weight of the auxiliary loss.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task-relevant state representation.After each round of
+online interaction, we construct prediction targets from suc-
+cessful trajectories. To focus supervision on task-relevant
+environment information, we map the underlying state st to
+a set of task-relevant structured facts
+Ft =ϕ e(st;ξ g),(6)
+where e indexes the environment, ξg is the task context
+available to the label constructor (the task specification in
+ALFWorld and the native goal objects in ScienceWorld;
+WebShop uses no task-goal metadata), andϕe is a predefined
+projection for environmente.
+Ordered state changes.We encode the task-relevant
+change at step t with a state-change operator δt =
+∆e(Ft, Ft+1;r τ , t), where rτ is the recorded episode, in-
+cluding interaction messages, captured states, and transition
+metadata. We organize the remaining continuation of a his-
+tory ht in a successful trajectory τ of length T into </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+auxiliary target
+Y τt = SerializeEvents[δt, . . . , δT−1 ],(7)
+where Events drops the steps with no recorded change and
+keeps the remaining changes in the order in which they oc-
+curred, and Serialize writes them as a JSON list. For a task
+that asks the agent to put a cool apple on the countertop, the
+target from the first step lists, in order, picking up, cooling,
+and placing the apple. The target covers the evolution from
+step t through the last transition T−1 , so its length varies
+with the actual continuation. The order is defined across
+interaction steps; facts listed within one step carry no order.
+Keeping this order makes the target describe how the task
+progresses rather than only where it ends: a net difference
+between Ft and FT would cancel changes that are later re-
+versed, and an unordered set of changes would lose which
+change precedes which. Compared with a </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reconstruct-
+ing unchanged or task-irrelevant content (Fig. 1). Section 4.5
+compares it with a net-difference target and with the same
+changes in a fixed non-temporal order.
+Instantiation in the three environments.In all three en-
+vironments, ϕe and ∆e are deterministic programs over the
+state interface that the environment already exposes and the
+recorded interaction, so target construction needs no learned
+model or per-trajectory annotation. In ALFWorld, ϕe reads
+the TextWorld [13] facts and keeps the physical predicates
+(holding, receptacle membership, clean, hot, cool, opened,
+and toggled on) that involve an instance of the object or re-
+ceptacle class named in the task specification. In WebShop,
+ϕe reads the session state and records the active product, its
+selected options, and whether it has been purchased. In Sci-
+enceWorld, ϕe keeps the physical facts of the entities bound
+by </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the native goal objects. ∆e keeps a changed fact only
+when the observations up to that transition have named its
+entity unambiguously, and it separately extracts environment-
+acknowledged focus, reading, temperature-measurement,
+and open, close, activate, or deactivate events from the exe-
+cuted action and its feedback, dropping repeated reports of
+an unchanged state. Environment-side states and rτ are used
+only to build labels; the auxiliary query contains only the
+observed history.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tories
+Prediction samples.We take multiple interaction steps in
+each successful trajectory as prediction starting points, so
+that every target describes a continuation that actually ends in
+task completion. For a starting pointt, the cumulative history
+ht is combined with a dedicated prediction instruction Itrace
+into an auxiliary query
+qt = Format(ht, Itrace),(8)
+where Format combines the observed interaction history
+with the prediction instruction using the policy model&#x27;s
+chat template. The same policy model is trained to predict
+Y τt from qt with teacher forcing. We construct candidates
+from successful trajectories with complete, consistent state
+records and select at mostMeligible samples per iteration.
+Auxiliary loss.To balance rollout groups that contain dif-
+ferent numbers of usable successful trajectories, let mk be
+the number of successful trajectories contributing samples </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in
+the k-th group and k(i) the group of sample i. The weight
+of sampleiis
+wi =
+m−1k(i)
+1
+N
+PN
+j=1 m−1k(j) ,(9)
+where N is the number of candidate samples. The weight
+keeps tasks that the policy already solves in most rollouts
+from dominating the auxiliary batch. With yi,ℓ denoting the
+ℓ-th target token of sample i and pθ the next-token distribu-
+tion of the shared policy, the loss on an auxiliary batch B
+is
+LOSCP(θ) =−E B
+&quot; P
+i∈B,ℓ wici,ℓ logp i,ℓP
+i∈B,ℓ ci,ℓ
+#
+,(10)
+where pi,ℓ =p θ(yi,ℓ |q i, yi,&lt;ℓ) and ci,ℓ selects the target
+tokens and the end-of-sequence token. The loss covers only
+state-change tokens and never action tokens, so OSCP does
+5
+Algorithm 1OSCP Training Algorithm.
+Require:Policyθ, group sizeG, weightλ, budgetM
+1:foreach training iterationdo
+2:θ old ←θ
+3:CollectDwithπ θold:Grollouts per task
+4:Compute advantages andL GRPO(θ)
+5:S ← {τ∈ D: Success(τ) = 1}
+6:BuildQ cand ={(q </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>t, Yτt )}fromS
+7:Weight candidates (Eq. (9)) and sample|Q| ≤M
+8:ComputeL OSCP(θ); set to0ifQ=∅
+9:Updateθto minimizeL GRPO +λL OSCP
+10:end for
+not imitate successful actions and affects action selection
+only through the shared parameters.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm 1 summarizes the training procedure, and Fig. 3
+contrasts it with GRPO and PaW. In each iteration, we collect
+rollouts with the current policy, compute the policy loss on
+all of them following the base RL recipe, build state-change
+supervision from the successful continuations, and update
+the shared model to optimize Eq. (1) with λ= 0.01 by de-
+fault. If no valid auxiliary sample exists in an iteration, we
+set LOSCP = 0. The auxiliary loss shapes action generation
+through the shared parameters. At inference, the agent gener-
+ates actions from ht with the normal action prompt, without
+auxiliary queries, structured states, or future prediction, so
+OSCP adds no inference overhead.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Environments and metrics.Following BEACON [ 54],
+we evaluate on ALFWorld [46], where the agent navigates a
+household and manipulates objects; WebShop [65], where it
+searches for and buys products that satisfy user constraints;
+and ScienceWorld [52], where it conducts virtual scientific
+experiments. All three require sequences of dependent deci-
+sions but differ in task structure and environment dynamics.
+For ALFWorld, we report the success rates of six task types
+and the overall success rate on the 134 tasks of the unseen
+split. We report scores and success rates on the 500-task
+evaluation set for WebShop and the 200-task evaluation set
+for ScienceWorld. WebShop scores are rescaled to 0–100.
+Results for the main RL comparisons are averaged over in-
+dependent training runs.
+Baselines and implementation.We use Qwen2.5-7B-
+Instruct [41] and Qwen3-8B [60] and compare GRPO [44],
+GRPO + PaW </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Tab. 1, with Qwen2.5-7B-Instruct, OSCP raises
+the overall ALFWorld success rate from 75.1% for GRPO
+and 78.1% for PaW to 84.6%, including gains of 25.9 and
+11.1 points over GRPO on Look and Cool, although GRPO
+remains better on Pick2. On WebShop, OSCP improves the
+score and success rate over GRPO by 6.6 and 5.8 points and
+over PaW by 0.6 and 3.4 points, respectively. On Science-
+World, it exceeds GRPO by 3.9 and 10.3 points and PaW
+by 3.5 and 2.6 points in score and success rate, respectively.
+With Qwen3-8B, OSCP has the best score and success rate
+on both ScienceWorld (62.1 and 71.8%) and WebShop (87.8
+and 79.3%). On ALFWorld, Qwen3-8B reaches overall suc-
+cess rates of 96.8%, 97.3%, and 97.5% with GRPO, PaW,
+and OSCP, respectively; because all three methods are close
+to the ceiling, the gain of OSCP there is smaller than on the
+other two benchmarks.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tab. 2 compares GiGPO and PPO with and without OSCP.
+OSCP raises GiGPO from 90.3% to 92.5% and PPO from
+66.4% to 76.9%, and it outperforms the corresponding PaW
+variants by 0.7 and 5.3 points, respectively. With GRPO
+included, OSCP gives the best result under all three algo-
+rithms.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sample efficiency.We compare the training success
+curves of OSCP and GRPO on ScienceWorld with Qwen2.5-
+7B-Instruct (Fig. 4). Both methods collect 128 rollouts per
+update. We apply an 11-update trailing moving average to
+each run, average across runs, and count a training success
+threshold as reached at the first update where the averaged
+curve has stayed at or above it for five consecutive updates.
+At 40%, OSCP reaches it at update 79 and GRPO at update
+133,i.e., 10,112vs. 17,024 collected rollouts, 40.6% fewer
+samples for OSCP. The gap holds at 30% (64vs. 99 updates,
+6
+Table 1. Performance Comparison across Benchmarks.ALFWorld: success rates (%) on 134 unseen tasks. ScienceWorld and WebShop:
+mean scores and success rates (%). ScienceWorld scores retain their original range of [−100,100] . Results are grouped by base model; bold
+marks the best value in each column within a group.
+Type </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method
+ALFWorld↑ScienceWorld↑WebShop↑
+Pick Look Clean Heat Cool Pick2 Overall Score Succ. Score Succ.
+Base: Qwen2.5-7B-Instruct
+Prompting Direct Prompt 29.2 22.2 3.2 8.7 4.8 17.6 13.4−31.34.0 0.1 0.0
+Prompting ReAct 75.0 72.2 58.1 43.5 61.9 0.0 53.7−9.36.0 3.4 0.6
+Prompting Reflexion87.561.1 58.1 47.8 52.4 5.9 54.5−2.99.5 0.6 0.6
+RL Training GRPO 79.2 63.0 73.1 78.3 81.074.575.1 40.0 54.0 78.5 68.1
+RL Training GRPO + PaW 79.2 81.5 83.9 75.4 77.8 66.7 78.1 40.4 61.7 84.5 70.5
+RL Training GRPO +OSCP (Ours)80.688.9 91.4 81.2 92.168.684.643.9 64.3 85.1 73.9
+Base: Qwen3-8B
+Prompting Direct Prompt 8.3 22.2 9.7 4.3 0.0 11.8 9.0−14.97.0 32.1 9.6
+Prompting ReAct 4.2 16.7 0.0 4.3 0.0 5.9 4.5 0.6 1.5 22.0 3.0
+Prompting Reflexion 25.0 44.4 41.9 34.8 38.1 23.5 35.1−1.46.0 21.9 10.8
+RL Training GRPO95.8 100.094.697.196.898.096.8 49.8 61.2 81.9 73.9
+RL Training GRPO + PaW95.8 100.0 98.9 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>97.193.798.097.3 54.9 64.0 83.1 77.1
+RL Training GRPO +OSCP (Ours) 95.8 100.0 98.994.2100.096.197.5 62.1 71.8 87.8 79.3
+Table 2. Comparison across RL Algorithms.ALFWorld success
+rates (%) with Qwen2.5-7B-Instruct. Bold marks the best result per
+row.
+RL Algorithm Base + PaW + OSCP
+GRPO 75.1 78.184.6
+GiGPO 90.3 91.892.5
+PPO 66.4 71.676.9
+35.4% fewer) and 50% (97vs. 156 updates, 37.8% fewer).
+Over updates 1–150, the mean unsmoothed training success,
+a normalized area under the curve, is 0.392 for OSCP and
+0.245 for GRPO.
+ScienceWorld OSCP (ours) GRPO
+Task success rate (train)
+0.0
+0.3
+0.6
+0.9
+0 50 100 150
+Training steps
+success 0.3 / 0.4 / 0.5
+79 133
+1.68×
+Figure 4. Training Sample Efficiency on ScienceWorld.Training
+success of OSCP and GRPO, averaged over three seeds. Dark and
+light curves show smoothed and unsmoothed means, respectively;
+markers indicate threshold attainment.
+WebShop </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen2.5-7B-Instruct   |   8 H100 GPUs
+(a) Training iteration
+Time (s/step) 14.4% lower
+0
+100
+200
+GRPO
+178.9
+OSCP
+153.2
+(b) OSCP auxiliary stages
+Time (s/call)
+0
+2
+4
+6
+8
+Batch construction
+4.91
+Auxiliary update
+6.04
+3 seeds × 160 updates per run. Markers show individual seeds. Iteration time excludes startup and final evaluation.
+Figure 5. Training-Time Overhead on WebShop.(a) Mean
+iteration time. (b) Auxiliary batch-construction and update times.
+Markers show individual seed means.
+Table 3. Prediction-Target and Trajectory-Source Ablations.
+ALFWorld success rates (%). Traj. is the trajectory source of the
+auxiliary targets; RL uses all rollouts in every setting.
+Setting Auxiliary Target Traj. Succ.
+GRPO (base) — — 75.1
+GRPO + PaW Next observation All 78.1
+GRPO + FullStates Full future snapshots Success 74.6
+GRPO + Failures Ordered changes All 76.1
+GRPO + OSCP Ordered changes </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All ablations use Qwen2.5-7B-Instruct on ALFWorld. Each
+variant changes only the auxiliary target with its instruction,
+or the trajectories the target is built from; the RL branch
+always uses all rollouts. The sensitivity to the auxiliary
+weightλis analyzed in Sec. E.
+Prediction target.We replace the ordered state-change
+target with FullStates, which predicts the complete snapshot
+sequence [Ft+1, . . . , FT ] in the same task-relevant represen-
+tation and from the same successful trajectories. As shown in
+Tab. 3, GRPO + FullStates reaches 74.6%, below both GRPO
+(75.1%) and PaW (78.1%), while OSCP reaches 84.6%. An
+action changes only a few task-relevant facts, so consecu-
+tive snapshots largely overlap, much of a FullStates target
+copies the previous snapshot, and the changed facts make up
+a small part of the loss. Long continuations also give long
+snapshot sequences that can exceed the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1,024-token target
+limit and drop out of the auxiliary batch. OSCP writes only
+the changed facts and covers the whole continuation within
+the same budget.
+Ordering of state changes.We build two variants of the
+OSCP target from the same successful trajectories and train
+each with GRPO in the same way as OSCP. GRPO + Canon
+keeps every per-step change record of OSCP, each with
+its added and removed facts, but sorts the records by their
+serialized text, so the target contains the same changes and
+no longer says which change happens first. GRPO + Net
+replaces the sequence with a single record: the facts that
+hold in the final state FT but not in the current state Ft,
+and the facts that hold in Ft but not in FT . A change that
+is later undone cancels out. If the agent opens a fridge,
+takes out an apple, and closes the fridge again, Net records
+only that the apple is no longer in the fridge </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and that the
+agent holds it; the opening and closing disappear. As shown
+in Tab. 4, both variants beat GRPO, Canon by 4.0 points
+(79.1%) and Net by 1.3 points (76.4%), so information about
+future state changes helps the policy even without temporal
+order. Removing the order still costs accuracy: with the
+same change records, GRPO + Canon trails GRPO + OSCP
+by 5.5 points. ALFWorld subgoals depend on each other: an
+object must be held before it is cleaned, heated, or cooled,
+and transformed before it is placed. The temporal order says
+which change comes next, which Canon leaves the policy
+to infer. GRPO + Net loses the order and the intermediate
+changes and gains the least.
+Prediction horizon.We compare predicting the state
+changes within the next H∈ {1,3,5} environment steps
+with the Full setting, keeping the instruction and sample eli-
+gibility fixed. H counts environment steps, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>including steps
+without a recorded change. As shown in Fig. 6, success rises
+with the horizon, from 71.4% atH= 1to 76.9% atH= 3,
+79.1% at H= 5 , and 84.6% under Full. H= 1 is 3.7 points
+below GRPO. Steps that move the agent between locations
+change no tracked fact, so a one-step target often says little
+about how the task proceeds. Longer horizons reach the
+steps that pick up, transform, and place the object, and only
+Full always includes the final step that completes the task.
+The gain does not level off at H= 5 : extending to Full adds
+another 5.5 points.
+Success filtering.Adding failed trajectories to the auxil-
+iary supervision, with targets that run to the observed end
+of each trajectory, (GRPO + Failures in Tab. 3) gives 76.1%,
+8.5 points below success-only OSCP and 2.0 points below
+PaW. Because the RL branch is the same in both variants, the
+difference comes from the auxiliary </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>targets. Failed continua-
+tions record repeated actions, wrong objects, and wandering
+until the step limit. Predicting them trains the shared pa-
+rameters to anticipate continuations that do not complete the
+task. In groups with mixed outcomes, GRPO gives these
+trajectories negative advantages, while the auxiliary loss still
+trains the shared parameters to predict how they unfold. The
+variant still stays 1.0 point above GRPO, which suggests that
+failed continuations carry some useful information, but less
+than they cost.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented OSCP, which supervises RL of foundation
+model agents by predicting the ordered task-relevant state
+changes from the observed history until successful termi-
+nation. OSCP builds its targets from the environment-side
+structured states and interaction records of successful roll-
+outs and trains them jointly with the policy through shared
+parameters, without additional environment interaction or
+inference-time computation. With GRPO, it improves over
+GRPO and PaW on ALFWorld, WebShop, and ScienceWorld
+for both base models. It also improves GiGPO and PPO, and
+on ScienceWorld it reaches target training success rates with
+fewer samples.
+Limitations and future work.OSCP relies on an
+environment-specific projection ϕe that turns the environ-
+ment&#x27;s structured state into task-relevant facts. In our experi-
+ments, these projections read TextWorld facts (ALFWorld),
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the shopping session (WebShop), and the object tree together
+with the native goal objects and acknowledged events (Sci-
+enceWorld). Writing a projection requires knowledge of the
+environment&#x27;s state interface, and the method does not apply
+directly to environments that expose no structured state. In
+future work, we will extend OSCP to more agent environ-
+ments, such as agentic coding and open-ended web browsing,
+and to more base models. We will also study projections that
+are learned, or extracted from observations by a language
+model, so that a hand-written state interface is no longer
+needed.</blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vision
+Setup.During training, we independently retain each add
+or remove fact in an auxiliary target with probability 0.5.
+We drop transitions with no retained facts and preserve the
+order of the rest. A deterministic hash of the auxiliary seed,
+episode, prefix step, transition step, fact type, and fact selects
+which facts to keep without drawing from the global train-
+ing random number streams. Policy inputs, environment,
+15
+Table S3. Task performance across three environments.Entries give the mean ± sample standard deviation over three training runs.
+ALFWorld columns report success rates (%) for 134 unseen games, by task and overall. ScienceWorld (200 tasks) and WebShop (500 goals)
+report average score and success rate (%). Bold marks the best value in each column within a base-model group.
+Method ALFWorld↑ScienceWorld↑WebShop↑
+Pick Look Clean Heat Cool Pick2 Overall Score Succ. Score </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Succ.
+Base: Qwen2.5-7B-Instruct
+GRPO 79.2±4.263.0±26.373.1±3.778.3±8.781.0±12.674.5±3.475.1±3.140.0±3.054.0±6.678.5±2.568.1±2.9
+GRPO + PaW 79.2±4.281.5±11.683.9±3.275.4±16.577.8±9.966.7±26.578.1±6.340.4±5.561.7±5.984.5±2.370.5±2.9
+GRPO +OSCP 80.6±6.488.9±11.191.4±3.781.2±17.692.1±5.568.6±18.984.6±4.443.9±8.164.3±6.085.1±2.373.9±3.8
+Base: Qwen3-8B
+GRPO95.8±0.0100.0±0.094.6±4.997.1±2.596.8±2.798.0±3.496.8±1.749.8±4.861.2±7.281.9±6.373.9±6.1
+GRPO + PaW95.8±0.0100.0±0.098.9±1.997.1±5.093.7±7.398.0±3.497.3±1.654.9±4.364.0±4.483.1±1.077.1±1.3
+GRPO +OSCP 95.8±0.0100.0±0.098.9±1.994.2±6.6100.0±0.096.1±3.497.5±1.662.1±3.371.8±2.587.8±2.179.3±1.7
+ScienceWorld Qwen2.5-7B-Instruct
+Task success rate (train) GRPO OSCP (ours)
+(a) Seed 1701
+0.0
+0.3
+0.6
+0.9
+0 50 100 150
+Training steps
+(b) Seed 2903
+0.0
+0.3
+0.6
+0.9
+0 50 100 150
+Training steps
+(c) Seed 4709
+0.0
+0.3
+0.6
+0.9
+0 50 100 150
+Training </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>steps
+Figure S3. Per-seed training success on ScienceWorld.Each panel follows Qwen2.5-7B-Instruct for 150 updates with one seed. Dashed
+and solid lines show the training-rollout success rates of GRPO and GRPO + OSCP, respectively. Each point averages the current update and
+up to ten preceding updates.
+Table S4. Success by RL algorithm.Qwen2.5-7B-Instruct on
+unseen ALFWorld games. Entries give mean success (%)± sample
+standard deviation over three runs.
+RL Algorithm Base + PaW + OSCP
+GRPO75.1±3.1 78.1±6.384.6±4.4
+GiGPO90.3±2.0 91.8±0.792.5±0.0
+PPO66.4±1.5 71.6±1.576.9±0.7
+rewards, auxiliary eligibility and gating rules, and GRPO
+settings (λ= 0.01 , 155 updates) remain fixed. We evaluate
+without corruption.
+Results.With random deletion, OSCP achieved 81.34%
+mean success on unseen ALFWorld games (Tab. S8), 6.22
+percentage points above GRPO and 3.23 points below OSCP
+with uncorrupted </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ALFWorld is evaluated on 134 unseen games, WebShop on
+500 goals, and ScienceWorld on a fixed set of 200 entries.
+We evaluate the Qwen2.5-7B-Instruct GRPO comparisons
+at updates 155, 160, and 150, respectively.
+Ablation evaluation.We evaluate each ALFWorld abla-
+tion at checkpoint 155 using three runs per setting. Full-
+States uses groups of eight rollouts, auxiliary micro-batches
+of eight samples, and a 50-step episode limit.
+Table S8. Random deletion of auxiliary target facts.Qwen2.5-
+7B-Instruct on 134 unseen ALFWorld games. Entries report success
+rate as mean ± sample standard deviation over three training runs.
+&quot;Facts kept&quot; is the expected fraction ofadd/remove facts retained
+in each auxiliary target. ∆ is the gain in mean success over GRPO
+(percentage points). Differences are computed from unrounded
+means. GRPO and uncorrupted OSCP are the reference results
+from Tab. S5.
+Variant </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Agentic AI, Reinforcement learning, Self-improving AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Agentic AI, Reinforcement learning, Self-improving AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 99/100</li>
+              <li>Screening category: Agentic AI, Reinforcement learning, Self-improving AI</li>
+              <li>Tags: Agentic AI, Reinforcement learning, Self-improving AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-09 18:11:21</li><li>Last seen by Paper Scout: 2026-12-09 18:24:19</li></ul>
+            <ul><li>arXiv: 2612.13675</li><li>Hugging Face Daily Papers IDs: 2612.13675</li><li>arXiv IDs: 2612.13675</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="oscp-ordered-state-change-prediction-for-reinforcement-learning-of-agents-7644488f.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents. Yaoyin Zhang, Chongjun Tu, Zhibo Wang, Wei Cheng, Shuang Li, Difan Zou, Gang Yu. 2026-12-08. https://arxiv.org/abs/2612.13675v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

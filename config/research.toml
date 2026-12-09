@@ -86,3 +86,42 @@ github = 0.75
 bluesky = 0.8
 hackernews = 0.8
 citations = 0.55
+
+[citations]
+# Citation leaderboard. OpenAlex is the only citation source; counts from different
+# providers are never added together. Discovery uses citation-ranked OpenAlex list
+# queries; a filter-only list costs about $0.0001 and a search about $0.001 (2026-12-09).
+# A run stops at either bound and resumes the stalest routes the following week.
+first_year = 2017
+max_requests = 250
+max_cost_usd = 0.05
+per_page = 200
+# The current publication year is rediscovered weekly; earlier years and the all-time
+# routes are rediscovered when older than this. Every tracked paper's count is refreshed
+# weekly with batch lookups of 100 identifiers.
+historical_refresh_days = 28
+display = 50
+# Growth compares the latest reading with the previous reading at least this many days older.
+weekly_gap_days = 6
+# A paper indexed under a later year whose citing works include more than this many, and
+# more than this share of all its citations, from earlier years had an earlier version.
+earlier_version_citations = 10
+earlier_version_share = 0.02
+# Papers in the current year that the library lacks are admitted to the ordinary
+# assessment queue, at most this many per run, only when the topic classifier admits them.
+max_admissions = 60
+# OpenAlex subfield excluded unless the classifier admits one of the core categories.
+excluded_subfields = ["Computer Vision and Pattern Recognition"]
+core = ["Agentic AI", "Agentic memory", "Deep research", "Self-improving AI"]
+
+# Boolean OpenAlex title-and-abstract searches inside Computer Science, one per category.
+# A broader list of the most cited Artificial Intelligence works complements them.
+[citations.queries]
+"Agentic AI" = '"LLM agent" OR "language agent" OR "autonomous agent" OR "agentic" OR "tool use" OR "multi-agent"'
+"Agentic memory" = '"agent memory" OR "long-term memory" OR "memory-augmented" OR "episodic memory" OR "retrieval-augmented" OR "context management"'
+"Deep research" = '"deep research" OR "research agent" OR "AI scientist" OR "automated scientific discovery" OR "literature review automation" OR "web search agent"'
+"Self-improving AI" = '"self-improving" OR "self-improvement" OR "self-evolving" OR "self-refine" OR "self-play" OR "self-reflection"'
+"Reinforcement learning" = '"reinforcement learning" OR "policy optimization" OR "reward model"'
+"Continual learning" = '"continual learning" OR "lifelong learning" OR "catastrophic forgetting" OR "incremental learning"'
+"Foundational advances" = 'transformer OR "attention mechanism" OR "state space model" OR "mixture of experts" OR "scaling law" OR "neural architecture"'
+"LLM training and reasoning" = '"large language model" OR "language model" OR "chain-of-thought" OR "instruction tuning" OR "RLHF" OR "reasoning"'

@@ -39,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     subparsers.add_parser("collect-attention", help="Collect bounded public leaderboard observations")
+    subparsers.add_parser("collect-citations", help="Collect weekly OpenAlex citation snapshots (no model inference)")
     monitor = subparsers.add_parser("monitor", help="Screen broad scholarly and Daily Papers listings locally")
     monitor.add_argument("--days", type=int, help="Listing window, from 1 through 30 days (default 7)")
     monitor.add_argument("--audit", type=Path, help="Write an isolated bibliographic evaluation sample")
@@ -188,6 +189,11 @@ def main(argv: list[str] | None = None) -> int:
         from paper_scout.attention_sources import collect_attention
         print(json.dumps(collect_attention(config.sqlite_path), indent=2))
         return 0
+    if args.command == "collect-citations":
+        from paper_scout.citations import collect_citations
+        report = collect_citations(config.sqlite_path)
+        print(json.dumps(report, indent=2))
+        return 0 if report["status"] != "failed" else 1
     if args.command == "monitor":
         from paper_scout.monitor import run_monitor
         report = run_monitor(config.sqlite_path, args.days, audit_path=args.audit)

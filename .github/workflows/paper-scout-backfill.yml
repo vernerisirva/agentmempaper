@@ -83,6 +83,17 @@ jobs:
           set -o pipefail
           python -m paper_scout collect-attention | tee research-attention.log
 
+      - name: Collect weekly citation snapshots
+        # OpenAlex only, bounded by request and cost caps in config/research.toml. No model
+        # inference. Runs before the backfill so newly found current-year papers are exported.
+        continue-on-error: true
+        env:
+          OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          set -o pipefail
+          python -m paper_scout collect-citations | tee citation-collection.log
+
       - name: Run bounded 45-day backfill
         env:
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
@@ -118,7 +129,7 @@ jobs:
             echo "## Paper Scout weekly backfill"
             echo
             echo '```text'
-            cat discovery-eval-agent-memory.log paper-scout-backfill-agent-memory.log paper-scout-build-site-agent-memory.log *engram.log 2>/dev/null || true
+            cat citation-collection.log discovery-eval-agent-memory.log paper-scout-backfill-agent-memory.log paper-scout-build-site-agent-memory.log *engram.log 2>/dev/null || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 

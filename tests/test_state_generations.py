@@ -38,7 +38,11 @@ class FakeRelease:
         if verb == "view":
             return Result(stdout=json.dumps({"assets": [{"name": n} for n in self.assets]}))
         if verb == "upload":
-            source, name = args[4].split("#")
+            # Real gh semantics: the asset is named after the file's basename, and any
+            # "#text" suffix only sets its display label. An earlier fake read "#name" as
+            # the asset name, which hid the 9 December 2026 production failure.
+            source = args[4].split("#", 1)[0]
+            name = Path(source).name
             if "--clobber" in args:
                 raise AssertionError("the transport must never clobber a snapshot")
             if self.fail_upload or name in self.assets:
@@ -47,6 +51,8 @@ class FakeRelease:
             return Result()
         if verb == "download":
             name = args[args.index("--pattern") + 1]
+            if name not in self.assets:
+                return Result(1, stderr="no assets match the file pattern")
             target = Path(args[args.index("--dir") + 1]) / name
             target.write_bytes(b"garbled" if self.corrupt_download else self.assets[name])
             return Result()

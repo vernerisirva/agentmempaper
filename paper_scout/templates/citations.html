@@ -31,7 +31,8 @@ $notice<p>Citation counts come from OpenAlex and measure scholarly use. They say
 </main>
 <script>
 const list=document.getElementById('papers'), labels=JSON.parse(list.dataset.labels), counts=JSON.parse(list.dataset.counts);
-const items=[...list.children].filter(node=>node.dataset.total!==undefined);
+const items=[...list.children].filter(node=>node.dataset.total!==undefined), empty=list.querySelector('li:not([data-total])');
+const value=(node,key)=>node.dataset[key]===''?null:Number(node.dataset[key]);
 const category=document.getElementById('category'), sort=document.getElementById('sort'), defaultSort=list.dataset.default;
 function restore(){
   const params=new URLSearchParams(location.search);
@@ -48,15 +49,17 @@ function share(){
 function render(){
   const key=sort.value, chosen=category.value;
   const matches=items.filter(node=>!chosen||node.dataset.topics.split('|').includes(chosen));
-  matches.sort((a,b)=>(Number(b.dataset[key])-Number(a.dataset[key]))||(Number(b.dataset.total)-Number(a.dataset.total)));
+  // Missing values sort last; a measured value can be negative.
+  matches.sort((a,b)=>{const x=value(a,key), y=value(b,key);
+    return ((x===null)-(y===null))||((y??0)-(x??0))||((value(b,'total')??-1)-(value(a,'total')??-1));});
   const shown=matches.slice(0,$display);
   shown.forEach((node,i)=>{
     node.querySelector('.rank').textContent=String(i+1).padStart(2,'0');
-    const raw=Number(node.dataset[key==='frozen'?'yearend':key]);
-    node.querySelector('.value').textContent=raw<0?'—':(key==='growth'?'+':'')+raw.toLocaleString();
+    const raw=value(node,key==='frozen'?'yearend':key);
+    node.querySelector('.value').textContent=raw===null?'—':(key==='growth'&&raw>0?'+':'')+raw.toLocaleString();
     node.querySelector('small').textContent=labels[key].toLowerCase();
   });
-  list.replaceChildren(...shown);
+  list.replaceChildren(...(shown.length||!empty?shown:[empty]));
   document.getElementById('count').textContent=shown.length?'Showing '+shown.length+' of '+(counts[chosen]??matches.length).toLocaleString()+' qualifying papers':'No papers in this category';
 }
 restore();render();

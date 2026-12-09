@@ -1,4 +1,5 @@
 import json
+import re
 import sqlite3
 import tempfile
 import unittest
@@ -223,6 +224,44 @@ class CitationCollectionTests(unittest.TestCase):
             self.assertIn("never added", html)
             data = json.loads((Path(root) / "data/citations.json").read_text())
             self.assertEqual(data["source"], "OpenAlex")
+
+    def test_a_failed_run_and_an_empty_state_still_build_complete_pages(self):
+        collect(self.path, self.works, self.monday)
+
+        class Broken(Screen):
+            def classify(self, paper):
+                raise RuntimeError("encoder unavailable")
+        fresh = [dict(w, id=w["id"] + "0") for w in self.works]
+        with self.assertRaises(RuntimeError):
+            collect_citations(self.path, observed=datetime(2026, 12, 20, 6, tzinfo=UTC), screen=Broken(),
+                              http=Http(fresh), cfg=dict(config(), max_cost_usd=1.0))
+        for board in (self.board(datetime(2026, 12, 20, 7, tzinfo=UTC)), citation_board(None, [], self.monday)):
+            with tempfile.TemporaryDirectory() as root:
+                write_citation_pages(Path(root), board, navigation(""))
+                for page in Path(root).glob("most-cited*.html"):
+                    for target in re.findall(r'href="(most-cited[^"?]*)"', page.read_text()):
+                        self.assertTrue((Path(root) / target).is_file(), target)
+
+    def test_a_falling_count_is_shown_with_its_sign(self):
+        collect(self.path, self.works, self.monday)
+        lower = [dict(w, cited_by_count=w["cited_by_count"] - 3) for w in self.works]
+        collect(self.path, lower, datetime(2026, 12, 20, 6, tzinfo=UTC))
+        board = self.board(datetime(2026, 12, 20, 7, tzinfo=UTC))
+        with tempfile.TemporaryDirectory() as root:
+            write_citation_pages(Path(root), board, navigation(""))
+            html = (Path(root) / "most-cited.html").read_text()
+        self.assertIn("-3 since the weekly reading", html)
+        self.assertNotIn("+-3", html)
+        self.assertIn('data-growth="-3"', html)
+
+    def test_frozen_years_keep_each_categorys_top_papers(self):
+        many = [work(100 + i, f"Memory agents number {i}", "2026-03-01", 1000 - i, arxiv=f"2603.{i:05d}") for i in range(60)]
+        many.append(work(400, "Maybe reasoning at the bottom", "2026-03-01", 5, arxiv="2603.99999"))
+        collect(self.path, many, datetime(2026, 12, 27, 6, tzinfo=UTC))
+        collect(self.path, many, datetime(2027, 1, 3, 6, tzinfo=UTC))
+        view = self.board(datetime(2027, 1, 3, 9, tzinfo=UTC))["views"]["2026"]
+        self.assertEqual(view["kind"], "frozen")
+        self.assertIn("Maybe reasoning at the bottom", [p["title"] for p in view["papers"]])
 
 
 if __name__ == "__main__":

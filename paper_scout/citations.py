@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from datetime import UTC, date, datetime, timedelta
 from hashlib import sha256
 import json
+import logging
 import os
 from pathlib import Path
 import re
@@ -49,6 +50,20 @@ CREATE TABLE IF NOT EXISTS citation_runs(
 CREATE TABLE IF NOT EXISTS citation_year_rankings(
  year INTEGER PRIMARY KEY, frozen_at TEXT NOT NULL, snapshot_on TEXT NOT NULL, payload TEXT NOT NULL);
 """
+
+
+class _RedactKey(logging.Filter):
+    """Keep an OpenAlex key out of the HTTP client's failure warnings."""
+
+    def filter(self, record):
+        record.msg = re.sub(r"api_key=[^&\s]+", "api_key=REDACTED", str(record.msg))
+        if record.args:
+            record.args = tuple(re.sub(r"api_key=[^&\s]+", "api_key=REDACTED", str(a)) if isinstance(a, str) else a
+                                for a in record.args)
+        return True
+
+
+logging.getLogger("paper_scout.http").addFilter(_RedactKey())
 
 
 class Exhausted(Exception):
@@ -193,7 +208,8 @@ def collect_citations(path, *, observed=None, screen=None, http=None, store=None
     observed = observed or datetime.now(UTC)
     today = observed.date()
     year = today.year
-    http = http or HttpClient()
+    # One attempt per counted request, so the request bound holds for real HTTP calls.
+    http = http or HttpClient(retries=1)
     budget = Budget(cfg)
     version = screen_version()
     store = store or PaperStore(path)
@@ -304,7 +320,10 @@ def collect_citations(path, *, observed=None, screen=None, http=None, store=None
         admitted = admit(store, candidates, year, cfg)
     except Exception as exc:
         status = "failed"
-        detail = dict(error=type(exc).__name__)
+        detail = dict(error=type(exc).__name__, routes_fetched=len(done), routes_deferred=skipped, errors=errors,
+                      snapshots=len(seen_today), screened=report["screened"], refreshed=report["refreshed"],
+                      refresh_missing=report["refresh_missing"], refresh_deferred=report["refresh_skipped"],
+                      admitted=[], frozen_years=[])
         with store._connect() as db:
             db.executescript(SCHEMA)
             db.execute("INSERT OR REPLACE INTO citation_runs VALUES(?,?,?,?,?)",
@@ -527,6 +546,7 @@ def citation_board(db, entries, end, cfg=None):
     def view(key, label, subset, sorts, kind, note="", **extra):
         counts = {c: sum(c in r["categories"] for r in subset) for c in categories}
         result["views"][key] = dict(label=label, kind=kind, note=note, eligible=len(subset), sorts=sorts, category_counts=counts,
+                                    display=limit,
                                     papers=displayed(subset, categories, sorts, limit), **extra)
 
     current = [r for r in rows if int(r["published"][:4]) == year and not r["earlier_version"]]
@@ -546,7 +566,10 @@ def citation_board(db, entries, end, cfg=None):
         if y in frozen:
             snapshot_on, payload = frozen[y]
             papers = []
-            for item in payload[:limit]:
+            # Keep each category's own top papers, as the live views do.
+            chosen = {i["work_id"] for c in (None, *categories)
+                      for i in [i for i in payload if c is None or c in i["categories"]][:limit]}
+            for item in [i for i in payload if i["work_id"] in chosen]:
                 live = by_id.get(item["work_id"])
                 papers.append(dict(live or {}, **{k: item[k] for k in ("work_id", "title", "categories")},
                                    year_end_total=item["total"], year_end_on=item["observed_on"], frozen_rank=item["rank"],
@@ -554,7 +577,7 @@ def citation_board(db, entries, end, cfg=None):
                                                           status="Not in the current citation pool", status_key="outside",
                                                           detail=None, manuscript=None, versions=[],
                                                           source=f"https://openalex.org/works/{item['work_id']}"))))
-            result["views"][str(y)] = dict(label=f"Published in {y}", kind="frozen", snapshot_on=snapshot_on,
+            result["views"][str(y)] = dict(label=f"Published in {y}", kind="frozen", snapshot_on=snapshot_on, display=limit,
                                            category_counts={c: sum(c in item["categories"] for item in payload) for c in categories},
                                            eligible=len(payload), sorts=["frozen"], papers=papers, note="")
         else:

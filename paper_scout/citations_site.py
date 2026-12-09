@@ -36,7 +36,7 @@ def paper_html(p, year, kind):
     else:
         metrics.append(f'{p["total"]:,} citations in OpenAlex on {p["observed_on"]}')
     if p.get("total") is not None:
-        metrics.append(f'+{p["growth"]:,} since the weekly reading of {p["growth_since"]}' if p.get("growth") is not None
+        metrics.append(f'{p["growth"]:+,} since the weekly reading of {p["growth_since"]}' if p.get("growth") is not None
                        else f'Growth not yet measured: first weekly reading {p["first_observed"]}')
         metrics.append(f'{p["per_month"]:,} citations per month since publication')
         metrics.append(f'{number(p.get("this_year"))} from works published in {year}')
@@ -44,12 +44,10 @@ def paper_html(p, year, kind):
         metrics.append(f'OpenAlex lists {len(p["versions"]) + 1} versions of this manuscript; the most-cited version is '
                        'counted and the others are not added (' + ", ".join(f'{v["total"]:,}' for v in p["versions"]) + ")")
     categories = " · ".join(p["categories"]) or BROADER
-    data = {"total": p.get("total") if p.get("total") is not None else -1,
-            "growth": p["growth"] if p.get("growth") is not None else -1,
-            "rate": p.get("per_month") if p.get("per_month") is not None else -1,
-            "year": p["this_year"] if p.get("this_year") is not None else -1,
-            "frozen": -p.get("frozen_rank", 0), "yearend": p.get("year_end_total", -1)}
-    attributes = " ".join(f'data-{k}="{v}"' for k, v in data.items())
+    # An empty attribute marks a missing value; a count can legitimately fall between readings.
+    data = {"total": p.get("total"), "growth": p.get("growth"), "rate": p.get("per_month"), "year": p.get("this_year"),
+            "frozen": -p["frozen_rank"] if p.get("frozen_rank") else None, "yearend": p.get("year_end_total")}
+    attributes = " ".join(f'data-{k}="{"" if v is None else v}"' for k, v in data.items())
     published = p.get("published") or "Publication date unavailable"
     return f'''<li class="paper" {attributes} data-topics="{escape("|".join(p["categories"]), quote=True)}"><div class="rank">00</div><div class="paper-body">
     <div class="meta"><span>Published {escape(published)}</span><span>{escape(p.get("status") or "")}</span></div>
@@ -63,12 +61,13 @@ def coverage_html(board, view):
     if not c.get("collected"):
         return "<li>Citation collection has not run yet. The first weekly collection creates the baseline.</li>"
     run = c["last_run"]
+    failed = f' It stopped early ({escape(run["error"])}); earlier readings remain in use.' if run.get("error") else ""
     scopes = ", ".join(f"{k} ({v})" for k, v in c["scopes_collected"].items()) or "none"
     items = [
         f'<b>Source</b> · OpenAlex only, a free open scholarly index. Counts from other providers, such as Semantic Scholar or Google Scholar, differ and are never added.',
         f'<b>Collection</b> · {c["runs"]} weekly run(s); the first reading was {c["first_observation"]} and the latest {c["latest_observation"]}. '
         f'The last run, {run["observed_at"][:16].replace("T", " ")} UTC, was {run["status"]}: {run["requests"]} OpenAlex requests, '
-        f'{run["snapshots"]} counts read, {len(run["admitted"])} new papers added to the assessment queue.',
+        f'{run.get("snapshots", 0)} counts read, {len(run.get("admitted", []))} new papers added to the assessment queue.{failed}',
         f'<b>Discovery</b> · Citation-ranked OpenAlex queries per category and per publication year, plus the most cited Artificial Intelligence works. '
         f'Scopes last collected: {escape(scopes)}. Papers outside these queries are not ranked even when highly cited.',
         f'<b>Scope</b> · {c["papers"]:,} papers from {c["tracked_works"]:,} OpenAlex records pass the Paper Scout topic classifier '
@@ -96,8 +95,9 @@ def write_citation_pages(root, board, nav):
     views = board["views"]
     for old in root.glob("most-cited*.html"):
         old.unlink()
-    if not views:
-        views = {str(year): dict(label=f"Published in {year}", kind="observed", eligible=0, sorts=["total"], papers=[], note="")}
+    for key, label in ((str(year), f"Published in {year}"), ("classics", "All-time classics"),
+                       ("cited-this-year", f"Older papers most cited in {year}")):
+        views.setdefault(key, dict(label=label, kind="observed", eligible=0, sorts=["total"], papers=[], note=""))
     years = [k for k in views if k.isdigit()]
     for key, view in views.items():
         name = page_name(key, year)
@@ -122,7 +122,7 @@ def write_citation_pages(root, board, nav):
         rows = "".join(paper_html(p, year, kind) for p in view["papers"]) or "<li>No papers qualify yet.</li>"
         html = template.substitute(nav=nav, tabs=tabs, selector=selector, label=escape(view["label"]), eligible=f'{view["eligible"]:,}',
                                    options=options, sorts=sorts, default_sort=view["sorts"][0], rows=rows, notice=notice,
-                                   coverage=coverage_html(board, view), display=50, as_of=board.get("as_of_utc") or "no reading yet",
+                                   coverage=coverage_html(board, view), display=view.get("display", 50), as_of=board.get("as_of_utc") or "no reading yet",
                                    labels=escape(json.dumps(LABELS), quote=True),
                                    counts=escape(json.dumps({"": view["eligible"], **view.get("category_counts", {})}), quote=True))
         (root / name).write_text(html, encoding="utf-8")

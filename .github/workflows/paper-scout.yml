@@ -312,23 +312,9 @@ jobs:
 
       - name: Write run summary
         if: always()
-        run: |
-          {
-            echo "## Paper Scout"
-            echo
-            echo "### Operational metrics"
-            echo '```json'
-            cat reports/paper_scout/operational-metrics-*.json 2>/dev/null || echo '{"note":"assessment stage did not run"}'
-            echo '```'
-            echo
-            echo "### Command output"
-            echo '```text'
-            cat ./*.log 2>/dev/null || true
-            echo '```'
-            echo
-            echo "### Generated files"
-            find digests reports docs -type f 2>/dev/null | sort || true
-          } >> "$GITHUB_STEP_SUMMARY"
+        # Bounded: GitHub drops a summary over 1 MiB. Full metrics stay committed and
+        # full logs stay in the job log.
+        run: python .github/scripts/write_run_summary.py
 
       - name: Upload reports and logs
         if: always()

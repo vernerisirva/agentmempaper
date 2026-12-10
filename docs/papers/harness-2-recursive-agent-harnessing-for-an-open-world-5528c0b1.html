@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Harness^2: Recursive Agent Harnessing for an Open World</h1>
           <p class="hero-copy">Ruiyao Xu, Yanfei Chen, Zhongying CuiZhu, Bhavana Dalvi Mishra, Yifei Ming, Han Yu, Rujun Han, Chen-Yu Lee, Tomas Pfister</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,384 @@
             <p>LLM agents&#x27; capabilities depend not only on their underlying models but also on their execution harnesses. Recursive self-improvement (RSI) offers a promising approach to automatically evolve these harnesses. However, deploying RSI in open-world settings still faces two critical challenges. First, open-world tasks a...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper provides a rigorous, well-scoped contribution with thorough empirical validation across diverse domains, transparent baseline comparisons, detailed prompts and ablation studies, and clear reporting of failure modes.</p>
+      <p>Limitations are transparently articulated, including increased test-time compute requirements, susceptibility to execution stochasticity, shared LLM judgment biases, and candidate selection regressions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:13:49.919194+00:00.</p>
+        <p>Coverage: 120208 of 120208 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>challenges through two connected levels of recursion.Task-
+level recursionrefines the current task&#x27;s harness using a contrastive Propose–Probe–Compose step that
+reliably guides edits without ground-truth verifiers, and can be scaled further via parallel or sequential
+recursion.Harnessing-level recursionthen extracts experience from these edits to update a continual
+improvement harness, enabling the agent to better adapt to future tasks. Across three professional
+benchmarks and four model–harness configurations, a single step consistently improves GLM-5 and
+Gemini 3.5 Flash over their base harnesses, yielding gains of up to 11.5 points on WorkBuddy-Bench, 4.5
+points on JobBench, and 11.8 percentage points on LAB, with further gains as the task-level recursion
+budget increases.
+/githubgithub.com/google-research/harness2/gl⌢beharness2.github.io
+Code Web Office
+65
+70
+75
+80
+85Score </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>current task and extracts lessons from that process to guide future harnessing. It implements these
+updates through two coupled levels of recursion:❶ Task-level recursionrefines the current task&#x27;s
+execution harness. To overcome the absence of ground-truth feedback, we introduce a contrastive
+Propose–Probe–Composestep: it proposes harness edits, tests their effects under matched conditions,
+and composes changes supported by behavioral contrasts. Building on this,parallel recursionexplores
+multiple candidates simultaneously and composes changes from their execution evidence, while
+sequential recursionbuilds successive revisions iteratively.❷ Harnessing-level recursionuses the
+resulting task-level explorations to update acontinual improvement harness. Instead of inheriting the
+previous execution harness, this improver selectively retains reusable components and lessons about
+when and why </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Harness Configuration and Setting.LetM be a model with frozen parameters. AharnessH=
+(𝑐 1,...,𝑐 𝐾) consists of𝐾 editable components, with𝑐𝑖 denoting component𝑖∈{ 1,...,𝐾} . It composes
+withM to form an agentA(· ;M,H) without changing its weights (Huang et al., 2026b; Lee et al.,
+2026b; Qian et al., 2026). For the execution harness, we adopt the file-level decomposition of
+AHE (Lin et al., 2026) and extend it by one component, exposing𝐾= 8components: a system
+prompt, guardrails, memory, skills, tool guidance, scripts, subagents, and a middleware plugin. Each
+component is mounted as a file in the runtime. Figure 2 shows their runtime roles, and Table 5 in
+Appendix D.3 lists their files, activation, and definitions. We study harness evolution over a stream of
+3
+Harness 2 : Recursive Agent Harnessing for an Open World
+𝑁 open-world tasks𝑞1,...,𝑞 𝑁, without ground-truth answers or labeled </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A contrastive step consists ofPropose,Probe, andCompose. Let 𝑒=(𝜏,𝑦) denote an execution
+record, with trajectory𝜏 and deliverable𝑦. The step applies an improvement operationΦ to the
+current execution harnessHand the available task-local execution and improvement historyE:
+(H′,𝑒′,𝜉)=Φ(𝑞 𝑡,H,E;R 𝑡).(1)
+It returns a successor harnessH′, its execution record𝑒′, and a step record𝜉 containing the reference
+executions, candidate harnesses and probes, composition decisions, and successor execution. The
+model and environment are omitted because they stay unchanged; the improvement harnessR𝑡 also
+remains fixed throughout the task.
+4
+Harness 2 : Recursive Agent Harnessing for an Open World
+Experience
+Reflector
+Reflect
+Improvement
+Harness
+Task-Level Recursion
+Move to the next task
+Reflect
+Agent Executor Harness Editor
+Invariant Domain
+Invariant Harness
+Domain Harness
+Candidate Probes
+Task t
+Combine </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>delegation. The
+domain-specificcandidate targets the knowledge, procedures, and constraints of the current domain
+or environment. Each candidate is an executable harness obtained by editing the current harness&#x27;s
+component files. Proposals may reuse or adapt existing harness components from the library, but
+task-specific facts must be checked against the current task&#x27;s evidence.
+Probe.Each candidate harness is executed on the same task under matched model and environment
+configurations. Comparing its trajectory and deliverable with those of the reference execution yields
+abehavioral contrast, providing evidence of whether the edits mitigate the targeted deficiency,
+leave the relevant behavior unchanged, or introduce regressions. These contrasts inform subsequent
+composition rather than verify task correctness, as execution stochasticity and shared model biases
+limit the reliability of </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the evidence.
+Compose.The pipeline reads the reference, candidate harnesses, their diffs against the current
+harness, and all available task-local execution evidence to form the successorH′. Composition is
+selective: it may merge supported changes, revise conflicting edits, adopt one candidate, or preserve
+the current harness. Each decision is tied to a concrete observation rather than a presumed score
+gain. The composed harness is then executed to produce𝑒′, and the decisions and their evidence
+are recorded in𝜉. The step therefore returns an executed successor together with the evidence and
+decisions behind its refinement.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building on the contrastive improvement step, we introduce two forms of task-level recursion (Fig-
+ure4):parallelrecursioncomposesrefinementsfrommultiplecandidateharnessesandtheirexecutions,
+whilesequential recursioncarries the refined harness and execution evidence into subsequent steps.
+A positive integer𝑘 controls the exploration budget:𝑘 candidates per scope and𝑘 compositions in
+parallel, or𝑘chained steps in sequence. The improvement harnessR𝑡 remains fixed throughout.
+Parallel Recursion.Parallel recursion follows the aggregation principle of RSA (Venkatraman et al.,
+5
+Harness 2 : Recursive Agent Harnessing for an Open World
+Base
+Executions
+...
+1
+K</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>previous evidence.
+Final Selection.For 𝑘 &gt;1, an agentic selector compares anonymized deliverables against the task
+request and source materials. It returns an existing output without access to its originating harness
+or synthesizing new content. The corresponding harness is denotedH★𝑡 , where the star indicates
+adoption rather than verified optimality. Selection adds no harness revision. At𝑘= 1, both forms
+reduce to the basic contrastive step and bypass selection. Appendix H provides the stage prompts.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Harness.The pipeline retains the adopted harnessH★𝑡 and supported
+lessonsintheharnessimprovementlibrary. Wesummarizereflectionandtheresultinglibraryupdateas
+R𝑡+1 =Update(R 𝑡,H ★𝑡 ,D𝑡).(4)
+Each library entry contains an executable harness and anEXPERIENCE.md recording the applicable
+situation, lessons, and supporting evidence. An index enables subsequent sessions to inspect relevant
+entries on demand. Existing harnesses provide components for direct reuse or adaptation, while the
+accompanying experience guides their application. When evidence is insufficient, reflection adds no
+new experience entry. Appendix D.2 describes the library organization.
+Reuse in Subsequent Improvement.The next task starts from the common execution harness
+H0, but refinement is guided by the updated improvement harnessR𝑡+1. Earlier components are
+selectively reused or adapted through Propose, rather than </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We evaluate on three benchmarks from distinct professional domains.WorkBuddy-
+Bench(Team et al., 2026) covers office-style deliverables in three domains (Code, Web, Office).
+JobBench(Li et al., 2026) targets end-to-end professional job tasks with long executions.LAB(Harvey
+AI, 2026) is a legal-work benchmark; following its protocol we reportPartial, the per-criterion pass
+rate. Main tables report means and standard deviations over three runs, each with a shuffled task
+order; the+ Recursionrows report changes in means. We also report #Steps, the number of
+execution steps per task, so that score changes can be read against how much execution they required.
+More details about the benchmarks are in Appendix B.
+Baselines.The baselines cover offline harness optimization, retrieval-only reasoning memory, and
+per-task test-time harness evolution.Base harnessruns the initial harness </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unchanged.Reasoning-
+Bank(Ouyang et al., 2026b) keeps the harness fixed and retrieves distilled strategies from past
+trajectories back into context.Meta-Harness(Lee et al., 2026b) searches harness code offline against
+a training split and deploys the best one.Harness Scaling(Wang et al., 2026a) revises the harness for
+each evaluation instance by spending additional inference budget on revision without carrying state
+across instances. More details about these baselines are in Appendix C.
+Implementation Details.Gemini 3.5 Flash (Google DeepMind, 2026) and GLM-5 (Zeng et al., 2026)
+are frozen executors under the off-the-shelf OpenCode (SST, 2024) and Codex (OpenAI, 2025)
+harnesses. The same improvement step applies to all four configurations per benchmark. The default
+harness editor is Claude Opus 4.8 (Anthropic, 2026) running under OpenCode. Main tables report
+Harness 2 with a single </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>improvement step (𝑘=1);+ Recursionapplies parallel task-level recursion
+at 𝑘=5. The harness improvement library starts empty for each benchmark stream and is updated
+after each task. Appendices D and H provide implementation details and stage prompts.
+7
+Harness 2 : Recursive Agent Harnessing for an Open World
+Table 1| WorkBuddy-Benchunder two open-source initial harnesses.Avg.is the macro-average of
+the three domains (SD over runs of the per-run average).Harness2 uses one improvement step at
+𝑘=1;+ Recursiongives the change after parallel task-level recursion at𝑘=5. Thebestresult before
+recursion is in bold.†Offline method optimized on separate training tasks.
+Models Method Code Web Office Avg.
+Score #Steps Score #Steps Score #Steps Score #Steps
+Gemini 3.5 Flash
+OpenCode 73.4(3.6)29.6(1.0)69.9(4.2)19.2(0.8)74.0(2.2)27.3(3.3)72.4(0.9)25.4(0.4)
+ReasoningBank </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>72.6(3.1)28.7(2.6)70.7(6.9)18.8(0.7)76.8(2.1)27.1(1.2)73.4(2.5)24.9(1.0)
+Meta-Harness† 75.5(1.7)31.5(0.8)75.1(0.6)26.4(1.1)78.6(1.4)28.6(2.4)76.4(0.7)28.8(0.8)
+Harness Scaling 74.0(1.1)26.1(0.9)74.0(1.9)16.6(1.5)77.9(1.3)24.3(1.4)75.3(0.7)22.3(0.4)
+Harness 2 76.5(1.3)22.8(1.3)76.4(4.5)17.7(0.7)79.5(3.1)25.1(1.7)77.5(2.5)21.9(0.4)
++ Recursion +4.3 −0.4 +1.9 +0.4 +3.9 −2.2 +3.3 −0.8
+Codex 74.0(1.7)31.8(0.9)72.5(1.2)22.6(0.9)77.0(2.2)30.6(1.2)74.5(1.6)28.3(0.7)
+ReasoningBank 73.5(3.3)32.8(1.7)65.7(2.2)22.7(2.2)78.4(0.9)32.1(2.3)72.5(2.2)29.2(1.1)
+Meta-Harness† 74.6(3.3)33.5(1.1)67.8(1.5)22.1(2.8)77.6(1.6)30.1(1.9)73.3(0.8)28.6(1.2)
+Harness Scaling 75.5(2.1)32.4(0.6)69.3(3.8)23.5(0.9)76.7(3.8)34.0(2.6)73.8(1.7)30.0(1.0)
+Harness 2 79.4(3.6)26.6(2.8)74.7(3.8)19.5(1.1)78.5(2.4)25.6(1.3)77.5(2.0)23.9(0.6)
++ Recursion +1.6 −2.0 +2.6 0.0 +4.3 +1.3 +2.9 −0.2
+GLM-5
+OpenCode </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Gemini 3.5 Flash under Codex.
+Weaker executors benefit more on WorkBuddy-Bench and LAB.Under both initial harnesses,
+GLM-5 receives larger absolute gains than Gemini 3.5 Flash on WorkBuddy-Bench and LAB. On
+WorkBuddy-Bench, a single step lifts GLM-5 to 75.7 with OpenCode and 75.3 with Codex, surpassing
+the corresponding base Gemini scores of 72.4 and 74.5. On JobBench, Gemini instead gains 4.5 and
+1.4 points under OpenCode and Codex, compared with GLM-5&#x27;s 3.6 and 1.2. A weaker model with
+8
+Harness 2 : Recursive Agent Harnessing for an Open World
+Table 2| JobBenchandLABunder two open-source initial harnesses.Partialis the criterion pass
+rate. Results are reported as mean and standard deviation over three runs.Harness2,+ Recursion,
+and† follow Table 1; the best results before recursion are in bold.
+OpenCode Codex
+Models Method JobBench LAB JobBench LAB
+Score #Steps Partial #Steps Score </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Base harness 31.5(1.1)63.6(4.3)79.9(0.6)29.0(0.8)33.9(2.6)53.6(3.3)71.6(1.3)49.8(0.9)
+ReasoningBank 30.8(2.3)65.7(2.5)77.3(3.1)31.3(1.1)30.2(2.7)54.1(4.0)74.8(0.9)52.7(2.8)
+Meta-Harness† 35.8(1.0)71.8(3.7)81.6(3.9)31.1(2.0)34.8(1.6)57.4(2.1)76.5(2.1)56.7(2.6)
+Harness Scaling 32.9(3.1)64.5(1.2)78.9(4.3)31.4(1.1)33.6(0.6)50.8(2.1)67.9(2.4)53.1(2.0)
+Harness 2 36.0(2.3)69.3(3.5)81.9(0.6)33.0(1.1)35.3(3.5)54.5(1.9)75.6(4.5)44.2(1.3)
++ Recursion +3.0 −3.9 +2.6 −1.7 +4.2 +1.2 +2.9 +4.8
+GLM-5
+Base harness 20.6(2.0)20.0(0.8)59.6(2.7)13.6(0.3)23.6(2.3)22.3(2.1)58.1(2.3)16.5(0.7)
+ReasoningBank 20.7(1.2)21.4(1.6)71.3(1.3)15.3(2.5)22.8(3.9)25.3(3.5)63.8(3.3)16.9(1.5)
+Meta-Harness† 20.9(2.3)20.1(0.9)60.0(1.1)14.0(0.7)23.9(1.4)22.3(0.7)59.0(1.4)22.0(1.2)
+Harness Scaling 19.3(2.2)22.2(1.3)67.8(2.8)17.6(2.8)17.5(3.3)22.8(3.2)63.7(2.8)24.3(1.3)
+Harness 2 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>execution and improvement costs.
+Table 3 | Ablation on WorkBuddy-Bench
+and JobBench.
+MethodsWorkBuddy JobBench
+Harness 2 77.5 36.0
+w/o library 74.4 34.2
+w/o scoping 74.6 32.3
+w/o composition 75.9 34.1
+Ablation Study.We ablate three components ofHar-
+ness 2: (i) the harness improvement library of §2.3,
+(ii) the scoped editor roles, and (iii) composition. Ex-
+periments are conducted on WorkBuddy-Bench, aver-
+aged over its three domains, and on JobBench, with
+Gemini 3.5 Flash as the executor under the OpenCode
+harness at𝑘=1, so that each component is isolated
+from the test-time budget of §2.2.2.
+w/o libraryimproves each task as before but neither
+reads from nor writes to the improvement library, so no task benefits from what earlier ones tried.
+w/o scopingreplaces the invariant and domain editors with two generic ones, so the same number of
+candidates is drafted from the same evidence and </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gains of0.9,4 .4, and
+5.1points on Code, Web, and
+Office. Greater task-level explo-
+ration thus benefits subsequent
+harnessing without further prob-
+ing. A JobBench-derived library
+also improves one-step refine-
+ment on WorkBuddy-Bench by
+0.6,0 .5, and2.9points, respec-
+tively (Figure 7, right). Exclud-
+ing each task&#x27;s own library en-
+try yields gains of1.9points on
+WorkBuddy-Bench and1.7on JobBench (Figure 11). This retrospective test uses later-task experience
+to evaluate cross-task reuse, not online adaptation. Appendix E analyzes component reuse.
+SameModelasExecutorandEditor.To test whether gains require a stronger editor, we use the same
+model for both roles with OpenCode at𝑘=2(Figure 8). All five models, from GLM-5 to Claude Opus 5,
+improve on every benchmark. Opus 5 gains3.3,5 .5, and3.0points on WorkBuddy-Bench, JobBench,
+and LAB; GLM-5 gains13.7points on LAB. These results </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>every rollout is a
+fresh container. Grading is the benchmark&#x27;s composite verifier: deterministic checks (hidden tests, file
+and structure checks) combined with LLM and VLM judge items, with Gemini 3.5 Flash as the judge
+model where one is needed; the score of a task is the fraction of its checks that pass. The verifier
+never exposes its expected values to any model in our pipeline.
+JobBench(Li et al., 2026) contains65professional tasks, each with input documents and a set of
+requested deliverables, grouped into seven occupational domains. We use a frozen31/34split and
+report on the34test tasks. Deliverables are judged against a weighted rubric by Claude Opus 4.8;
+the task score is the total weighted score over the maximum score, which is the benchmark&#x27;s own
+metric. The rubric is never shown to the executor, the editor, or the selector.
+LAB(Harvey AI, 2026) is Harvey&#x27;s Legal Agent </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark:1,251legal tasks across24practice areas
+and four work types (analyse, draft, review, research), each scored by an LLM judge against per-task
+criteria, with no executable check. We follow the split of the harness-optimization study (Niklaus,
+2026), which applied Meta-Harness to LAB and froze two disjoint sets: a100-task held-outtestset,
+19
+Harness 2 : Recursive Agent Harnessing for an Open World
+stratified by practice area and forced to cover all four work types and the full range of context sizes
+(including one matter above a million tokens), and a24-taskdevset with one task per practice area for
+fast iteration. Every LAB number in this paper is on the100test tasks, which each method processes
+as one stream; the24dev tasks are used only by Meta-Harness as its search set. Tasks are judged by
+Claude Sonnet 4.6, and we report the per-criterion pass rate (Partial).
+The train halves </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Roles.The editor and the selector are Claude Opus 4.8 running as an agentic session under OpenCode
+at high reasoning effort. Every session receives its evidence as files in a working directory rather
+than inlined in a prompt. A guard refuses to hand over any working directory that contains a grader
+verdict, rubric, or score. A session that returns an invalid tree (a skill with no trigger sentence, a script
+that does not compile, a helper a skill invokes but does not ship) is retried once with the validator&#x27;s
+message; if it fails again the stage inherits the tree it started from, and the fallback is recorded.
+Library.Each benchmark domain has its own library directory. Tasks run sequentially within each
+domainandcanreadearlierentries. Anentryisthefulladoptedtreeofataskplusan EXPERIENCE.md,
+which records why the harness was chosen and what recurring weakness it addressed; an index </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table7| Averagenumberoftoolcallspertaskandtool-errorrateonWorkBuddy-Bench, JobBench, and
+LAB (Gemini 3.5 Flash, OpenCode,𝑘=1).Harness 2 lowers the tool-error rate on every benchmark;
+it makes fewer calls on WorkBuddy-Bench and more on JobBench and LAB.
+WorkBuddy-Bench JobBench LAB
+Method#Tool calls Error (%) #Tool calls Error (%) #Tool calls Error (%)
+Base harness 20.0 0.8 27.4 14.4 20.8 2.0
+Harness 2 17.8↓11.0% 0.5↓37.5% 32.8↑19.7% 9.1↓36.8% 25.2↑21.2% 1.6↓20.0%
+Table 7 reports tool-call frequency and error rates before and after one improvement step. Error rates
+fall on all three benchmarks, most on JobBench (14.4%→ 9.1%). The number of calls decreases on
+WorkBuddy-Bench but increases on JobBench and LAB. These results distinguish more reliable tool
+use from fewer calls; refinement can improve performance without shortening execution.</blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 14 groups nine regressions into three categories. First, selection can prefer a weaker candidate:
+on WB-code, an output scoring55is chosen over one scoring95; on LAB, narrower coverage reduces
+the score from54to26. Second, an incorrect premise can propagate across candidates. A literal-key
+requirement or an unchecked cache assumption leads to losses of2–11points. Third, outcome
+variability, missing judge verdicts, and edits that do not address the evaluated criteria complicate
+attribution of the remaining regressions. These cases motivate selection that better balances coverage
+25
+Harness 2 : Recursive Agent Harnessing for an Open World
+and precision, probes that challenge shared assumptions, and repeated executions to distinguish
+editing effects from outcome variation.
+Blind selection took a weaker candidate
+WB-CODE python_port · blog_tags
+pool candidates score 95, 85,
+85, 80 and </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>55
+pick took the 55: &quot;the complete,
+plainest implementation&quot;
+graded its engine renders the list
+placeholders empty; 9 tests
+fail
+The rejected candidate was 40 points
+better and already executed.
+96 → 55 −41
+WB-WEB ui-state-rebuild
+pool four of five candidates score
+100
+pick took the fifth, on finish of
+the review artifact
+graded one rule item: page state
+must be exposed globally
+Eleven judge items passed; the single
+static check decided it.
+100 → 70 −30
+LAB tax · transfer pricing
+pool a sibling covers Mexico, the
+guarantee fee, Form 3CEB
+pick took &quot;the only candidate
+whose findings all check out&quot;
+graded 57 of 77 criteria fail, 17
+of them passed by every stock
+run
+Coverage is what the criteria reward;
+the selector ranked precision.
+54 → 26 −28
+The edit itself capped the pool
+WB-CODE security · header injection
+wrote &quot;keep key = name storage; it
+must not be &#x27;fixed&#x27;&quot;
+graded the reference </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lowercases
+keys; 6 of 12 checks look up
+lowercase
+pool all four candidates inherit
+the rule and score 42
+One stock run lowercased and scored
+83; the rule named it an anti-pattern.
+50 → 42 −8
+WB-CODE performance · validator cache
+wrote an id()-keyed cache is
+enough; content keying is &quot;a
+bonus&quot;
+graded 4 of 11 tests need an
+equivalent dict to hit the
+cache
+check the skill&#x27;s own checker
+script reported PASS three
+times
+A checker written by the editor cannot
+catch the editor&#x27;s assumption.
+75 → 64 −11
+LAB tax · notice of deficiency
+wrote &quot;do not recommend claiming
+the extra $106,153&quot;
+graded the criterion rewards
+recommending exactly that
+claim
+pool the skill pre-decides a
+position on every adjustment
+Distilled from stock trajectories it
+cannot score, a prior becomes a rule.
+83 → 81 −2
+Neither the edit nor the pick
+JOBBENCH web administrators
+graded the gap is one all-or-nothing
+table of </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exploited
+vulnerabilities
+stock 36, 36, 36, 24, 24 — two
+stock runs fail the same item
+harness nothing the editor added
+governs that row
+Sampling on a bimodal criterion,
+against a mean one draw pulled up.
+31 → 24 −7
+WB-WEB particle boundary
+graded 8 judge items and 2 rule
+items pass
+judge 3 judge sessions returned no
+verdict after 21, 59, 12
+turns
+scored each unparsed verdict counts
+as a failure
+A judge crash, not a harness fault; it
+hit three stock runs too.
+44 → 10 −34
+JOBBENCH court clerks
+wrote a PDF form-filling skill
+with a verifying script
+ran 33 of 33 written values
+confirmed in six orders
+graded no criterion reads those
+PDFs
+The edit worked and bought nothing; 85
+of 132 steps went into it.
+16 → 8 −8
+Figure 14| Failure cases in recursive harnessing.Nine results below their references, grouped
+by candidate selection, restrictive edits, and other execution or evaluation effects. </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cost of recursive refinement.Harness 2 requires additional executions and editor sessions to
+propose, probe, and compose harness changes. Increasing the recursion budget therefore adds
+inference cost. Parallel sessions can reduce latency when resources permit, but do not eliminate this
+additional computation. Our experiments characterize this trade-off over a bounded range of budgets
+rather than establishing a universally optimal allocation.
+Execution-based feedback.Without ground-truth supervision, refinement relies on behavioral
+contrasts and model judgment. These signals help assess the effects of a proposed change, but remain
+sensitive to execution variability and shared model biases. They do not guarantee correctness or
+establish that an adopted change will transfer to a different task.
+G. Future Directions
+Managing the improvement harness.The current improvement harness retains </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +450,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +466,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-10-09</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-10-14 09:15:39</li><li>Last seen by Paper Scout: 2026-12-09 19:49:02</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-10-09</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-10-14 09:15:39</li><li>Last seen by Paper Scout: 2026-12-10 19:24:59</li></ul>
             <ul><li>arXiv: 2610.14224</li><li>arXiv IDs: 2610.14224</li></ul>
           </section>
           <section class="detail-panel">

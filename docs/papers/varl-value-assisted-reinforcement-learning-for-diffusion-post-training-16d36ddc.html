@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>VaRL: Value-assisted Reinforcement Learning for Diffusion Post-Training</h1>
           <p class="hero-copy">Hanzhong Guo, Jie Wu, Shen Nie, Zilyu Ye, Jiahang Cao, Zhe Zhang, Qinghao Ye, Jie Liu, Yu Gao, Xionghui Wang, Jean Ponce, Yizhou Yu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,260 @@
             <p>Group-wise post-training is widely used to align diffusion models, yet treating rewards purely as scalar weights without differentiating through the sampler makes optimization indirect and sample-inefficient. Direct reward-gradient methods such as ReFL, DRaFT-LV, DRTune, and LeapAlign improve efficiency by backpropa...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work addresses a known problem in diffusion reinforcement learning (train-inference shortcut mismatch) with a principled formulation, solid theoretical adjoint bounds, and rigorous empirical validation across multiple domains, backbones, and independent evaluators.</p>
+      <p>The manuscript acknowledges that running full-chain rollouts alongside student distillation makes training iterations computationally heavier than static shortcut baselines like ReFL, and video reward backpropagation requires frame subsampling to manage GPU memory.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:52:37.616824+00:00.</p>
+        <p>Coverage: 64758 of 64758 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Group-wise post-training is widely used to align diffusion models, yet treating rewards purely as
+scalar weights without differentiating through the sampler makes optimization indirect and sample-
+inefficient. Direct reward-gradient methods such as ReFL, DRaFT-LV, DRTune, and LeapAlign
+improve efficiency by backpropagating differentiable rewards, but rely on truncated or partially
+detached surrogate paths that deviate from multi-step inference; consequently, increasing reward
+along the surrogate path does not guarantee higher quality on full inference rollouts. We propose
+Value-assisted Reinforcement Learning (VaRL), an on-policy endpoint-distillation framework that
+learns a differentiable approximation to the current policy&#x27;s remaining denoising trajectory. In
+each round, a frozen snapshot of the current policy generates complete trajectories, from which
+a student velocity model learns </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scheduler-consistent endpoint predictions at intermediate states.
+The policy is then updated through a single local denoising step composed with the student
+endpoint map and a differentiable reward model, keeping the backward path short while anchoring
+supervision to recent full rollouts. Under local endpoint-accuracy and smoothness conditions, we
+bound the discrepancy between the student-induced adjoint and the full-rollout reward gradient.
+On FLUX.1-dev, VaRL achieves 0.4229 on HPSv2.1 and 78.58 on GenEval while maintaining
+stable reward growth over more than 10,000 updates. On Wanx-T2V-14B, our 20-step model
+achieves aesthetic and motion GSB gains of 44.33% and 33.33% over the pretrained model and
+consistently outperforms a ReFL-style baseline. Finally, simply averaging the trained teacher and
+student weights yields competitive 4-step and 8-step generators without extra distillation.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>chain. The policy then takes one differentiable denoising step followed by the student
+endpoint map and reward model, keeping gradient depth short while anchoring updates to full rollouts. While
+our core objective is improving the full-step base model rather than training a standalone few-step student,
+the student absorbs multi-step teacher dynamics along visited states, enabling 50/50 teacher–student weight
+averaging to yield strong 4- and 8-step generators without extra distillation.
+Our main contributions are threefold: (1) We propose VaRL, coupling on-policy endpoint distillation from
+complete teacher rollouts with a short, staged teacher–student reward-gradient update. (2) Under local
+endpoint-accuracy and smoothness conditions, we show that the student-induced adjoint approximates the
+continuous full-rollout reward gradient withinO(ϵ0 + √ϵloc). (3) Across FLUX.1-dev and </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let c denote the conditioning text prompt. Over a decreasing time schedule from noise (t = T) to clean
+data (t = 0), a diffusion or flow-matching model defines a denoising policy πθ generating a trajectory
+3
+𝑥𝑇 … 𝑥𝑡 𝑥𝑠 … 𝑥0 𝐼0
+a. ODE Rollout
+𝑥𝑇 … 𝑥𝑡 𝑥0
+b. Student Step
+𝐹𝜙
+ 𝑥0
+loss
+c. Teacher Step
+𝑥𝑇 … 𝑥𝑡 𝑥𝑠
+𝐹𝜙
+ 𝑥0 𝐼0 Reward
+𝑣𝜃
+Teacher ODE Rollout
+Diffusion Step
+Network Forward
+Teacher
+Model𝑣𝜃 𝐹𝜙 Student Model
+Backpropagation
+From
+buffer
+Figure 2 Training pipeline of VaRL. a, A stop-gradient teacher rollout generates a complete ODE trajectory
+and caches intermediate states along with the terminal latentx0 in a buffer holding the latest rollouts.b, Drawing
+intermediate states and endpoint targets from this latest-rollout buffer, the student velocity modelFϕ predicts a
+velocity that the scheduler converts into an endpoint estimate supervised by endpoint and velocity losses.c, During
+policy </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rather than fitting a scalar critic on noisy states, VaRL distills the remaining trajectory into an endpoint
+predictor. At each training step, a frozen snapshotπ¯θ of the current policy rolls out a complete stop-gradient
+trajectory over t∈ [0, T]. LetΦ t→0¯θ denote the teacher rollout map from an intermediate statext to its
+terminal denoised latent:
+xref0 = Φt→0¯θ (xt, c).(2)
+Since differentiating throughΦt→0¯θ requires unrolling the remaining chain, we train an online student velocity
+model Fϕ(xt, t, c)along states visited by the teacher rollout and convert its output into an endpoint prediction
+via the scheduler mapS0,t:
+ˆvϕ =F ϕ(xt, t, c),ˆx ϕ0 =G ϕ(xt, t, c) =S0,t(xt,ˆvϕ).(3)
+Under the linear flow interpolationxt = (1 −t )x0 + tϵ with ϵ∼ N(0, I)and velocity v = ϵ−x 0, this endpoint
+conversion takes the explicit form
+S0,t(xt, v) =xt −tv.(4)
+Given the rollout endpointxref0 = Φt→0¯θ </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(xt, c), the corresponding chord velocity target over[0, t](t &gt;0) is
+vreft = xt −x ref0t ,(5)
+representing the average velocity mapped back to xref0 by S0,t rather than the teacher&#x27;s instantaneous
+velocity [12, 28]. Wrapping rollout targets with the stop-gradient operatorsg(·)so the multi-step teacher
+trajectory stays outside the computation graph, we superviseFϕ with both endpoint and velocity regression:
+Lx0 =
 
-        <ul></ul>
+
+
+ˆxϕ0 −sg(x ref0 )
+
+
+22 ,(6)
+Lv =
+
+
+Fϕ(xt, t, c)−sgvreft
+
+22 .(7)
+4
+For adjacent states(xt, xs)from the same teacher rollout, we additionally define
+LLCM =∥G ϕ(xt, t, c)−sg(Gϕ(xs, s, c))∥22 ,(8)
+LLPIPS = LPIPS
+
+D(ˆxϕ0 ), D(sg(xref0 )) .(9)
+The student objective is
+LOPD(ϕ) =E τ∼π ¯θ
+
+λx0 Lx0 +λ vLv +λ LCMLLCM +λ LPIPSLLPIPS
+
+.(10)
+Although Lx0 and Lv share the target xref0 and differ only by a time-dependent scaling under linear flow,
+retaining both allows flexible </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>timestep weighting; backbone-specific choices forλLCM and λLPIPS are detailed
+in Sec. 4. In implementation, intermediate states and terminal targetsxref0 from the latest teacher rollouts are
+cached in a temporary on-policy buffer (labeled &quot;From buffer&quot; in Fig. 2b) for student updates and refreshed
+on subsequent rollouts, avoiding stale trajectories from earlier policy iterations. Proposition 1 formalizes why
+this endpoint supervision aids policy optimization: whenGϕ is locally accurate and smooth around visited
+rollout states, the resulting student-induced adjoint closely tracks the full-rollout reward gradient.
+Proposition 1: Conditional Adjoint Alignment from OPD
+Consider the continuous-time samplerdxt/dt = vθ(xt, t, c)with decoded terminal reward R(D(x0), c).
+The full rollout gradient can be written as the adjoint integral
+∇θJ=</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because Gϕ is parameterized solely byϕ, updating the policy parametersθ requires routing a differentiable
+transition from θ into the student endpoint map. On the discrete sampling scheduleT = tN &gt; tN−1 &gt;
+· · ·&gt; t0 = 0, given a sampled rollout statext at t = tk and the next schedule times = tk−1 with step size
+∆t = t−s &gt; 0, the trainable policy executes one local denoising step before querying the student endpoint
+predictor and decoder:
+ˆvθ =v θ(xt, t, c), xθs =S s,t(xt,ˆvθ),ˆv ϕ =F ϕ(xθs, s, c),ˆx0 =S 0,s(xθs,ˆvϕ), ˆI0 =D(ˆx0),(15)
+5
+where Ss,t(xt,ˆvθ) = xt − ∆tˆvθ is the one-step Euler flow update andS0,s is the clean-endpoint projection at
+times. Applying the chain rule through∂Ss,t/∂ˆvθ =−∆t Igives the local reward gradient
+∇θR( ˆI0, c) =−∆t(∂θvθ(xt, t, c))⊤ ˆaθϕ(s),(16)
+where ˆaθϕ(s) = (∇xGϕ(xθs, s, c))⊤gx0 with gx0 = ∇x0 [R(D(x0), c)]x0=ˆx0 evaluates the student adjoint at </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>local teacher step, the student endpoint projection, the latent decoder, and the
+reward model without retaining intermediate activations, caching the terminal output gradient
+gI =∇ ˆI0 eR( ˆI0, c).(18)
+Treating gI as a cached upstream cotangent, we then recompute and differentiate each lightweight stage
+sequentially in reverse order: backpropagatinggI through D onto ˆx0, replaying Gϕ onto xθs, differentiating
+Ss,t onto ˆvθ, and finally running one differentiated forward pass ofvθ to update θ. Because each stage uses
+identical deterministic forward inputs, this staged replay recovers the exact local reward gradient while keeping
+peak activation memory close to single-module differentiation (with frame subsampling additionally applied
+in our video experiments; see Sec. 4).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VaRL is designed primarily to strengthen the full-step base policyπθ, using Fϕ as an auxiliary endpoint
+predictor rather than training a standalone few-step generator from pure noise; nevertheless,Fϕ encodes
+a compressed representation of the teacher&#x27;s multi-step trajectory. We obtain few-step generators without
+any post-hoc distillation by uniformly averaging corresponding parameters of the final teacher and student
+checkpoints across all layers:
+Wmerge = 0.5W teacher + 0.5W student.(21)
+Both our 4-step and 8-step evaluations share this single merged checkpoint, changing only the inference step
+count while setting the guidance scale near1since classifier-free guidance is already distilled into the student
+velocity.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Pretrained models.We evaluate VaRL across both image and video reward-optimization tasks, adopting
+FLUX.1-dev [2] as the base text-to-image generator and Wanx-T2V-14B [57] as the base text-to-video
+generator. Within each modality, our method and all reproduced baselines are initialized from the exact same
+pretrained checkpoint.
+Reward models.For public image preference alignment, we optimize HPSv2.1 on 50,000 prompts sampled from
+the HPDv2 dataset and evaluate the resulting model on both in-domain HPSv2.1 and held-out HPSv3 [31, 61].
+For public compositional alignment, following the protocol of LeapAlign [25], we perform a separate HPSv2.1
+training run on 50,000 prompts generated with the official GenEval scripts. Beyond HPSv2.1, to test
+scalability with large multimodal verifiers, we optimize FLUX.1-dev against a differentiable 26B vision-
+language reward model, SeedVL from Seed-1.5-VL </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[4] paired with expert-written rubrics [15], on our internal
+text-alignment benchmark and compare directly with gradient-based baselines. For video generation, we
+train an InternVL-based video reward model [7] on internally annotated multi-dimensional preference data;
+following VideoAlign [27], it scores five axes (lighting, texture, motion stability, motion vividness, and prompt
+following), which are averaged with equal weights into the scalar training reward.
+Baselines and implementation.For image generation, we compare against both group-wise policy-gradient
+methods, including DanceGRPO [64] and MixGRPO [23], and direct reward-gradient methods, including
+ReFL [63], DRaFT-LV [8], DRTune [62], and LeapAlign [25]. On the internal VLM text-alignment benchmark,
+we compare the pretrained FLUX.1-dev model, a ReFL-style one-step gradient baseline, LeapAlign, and VaRL
+under identical 26B </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SeedVL supervision; on Wanx-T2V-14B, we conduct pairwise evaluations against both the
+pretrained backbone and a ReFL-style baseline. VaRL alternates 1:1 between full-rollout student distillation
+and local policy updates; while rolling out full trajectories and updating an online student makes each iteration
+slower than lightweight shortcuts such as ReFL, anchoring updates to full rollouts eliminates shortcut drift and
+raises the alignment ceiling beyond both truncated-gradient and group-wise RL methods. FLUX.1-dev enables
+both consistency and perceptual student losses (λLCM = 0.5, λLPIPS = 1.0) alongside βKL = 0.004, whereas
+Wanx-T2V-14B sets these auxiliary and reference weights to zero (λLCM =λ LPIPS =β KL = 0) [29, 53].
+7
+Evaluation metrics.We report HPSv2.1 and HPSv3 for general image preference, and GenEval [14] overall
+accuracy together with all six task categories (single object, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>two objects, counting, colors, spatial position, and
+attribute binding) for compositional alignment. On the internal text-alignment set of 150 diverse prompts,
+we sample four images per prompt and score each image with SeedVL against prompt-specific binary rubric
+items [4, 15], reporting the mean score across all prompts and rubric points. For video generation, we report
+human pairwise Good–Same–Bad (GSB) preference ratios(G−B )/(G + S + B)on prompts from VBench [19],
+whereG,S, andBcount wins, ties, and losses relative to the reference model.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tab. 1 summarizes public preference and compositional alignment benchmarks on FLUX.1-dev, with baseline
+scores cited from prior reports under their standard splits. VaRL outperforms both group-wise policy-
+gradient and prior direct-gradient baselines on in-domain HPSv2.1 as well as held-out HPSv3, while delivering
+substantial GenEval gains on counting, spatial position, and attribute binding. Moreover, the training-free
+50/50 teacher–student merge, evaluated at 4 steps on HPS and 8 steps on GenEval, closely matches the
+28-step teacher on preference metrics and achieves the highest overall GenEval score (78.94).
+8
+Table 1Quantitative comparison of post-training methods on FLUX.1-dev (baseline results cited from prior work).
+HPSv2.1 (in-domain) and HPSv3 (held-out) are evaluated from the HPSv2.1-trained checkpoint, while GenEval
+(0–100 scale) comes from a separate GenEval-prompt run. VaRL </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(model merged) uses a single 50/50 teacher–student
+checkpoint evaluated at 4 steps for HPSv2.1/v3 and 8 steps for GenEval. Best results are inboldand second-best are
+underlined.
+In-Domain Held-out GenEval Benchmark
+Method HPSv2.1↑HPSv3↑ Overall↑Single Obj.↑Two Obj.↑Count↑Color↑Pos↑AttrB↑
+Pretrained Model
+FLUX.1-dev 0.3078 13.5020 65.35 99.38 86.62 66.88 74.47 19.50 45.25
+Policy-Gradient-Based Methods
+DanceGRPO 0.3451 14.8336 67.75 99.38 90.15 69.38 76.33 22.25 49.00
+MixGRPO 0.3692 14.7530 72.32 99.69 93.69 80.00 80.05 24.25 56.25
+Direct-Gradient Methods
+ReFL 0.3852 15.5127 70.11 99.38 92.68 69.06 75.80 26.75 57.00
+DRaFT-LV 0.3859 15.3699 70.24 99.69 92.42 74.06 75.53 24.00 55.75
+DRTune 0.3882 15.5606 71.01 99.38 93.69 73.12 76.86 27.50 55.50
+LeapAlign 0.4092 15.7678 74.20 99.3896.4672.50 80.59 30.25 66.00
+VaRL0.4229 15.8629 78.58 100.0093.1884.38 86.4436.00 71.50
+VaRL (model merged) </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.4212 15.8522 78.9499.69 92.42 78.12 86.17 39.50 77.75</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LeapAlign VaRL
+A photo of brown toaster A photo of yellow fork A photo of a green teddy bear and a brown kite
+A photo of a dog right of a teddy bear A photo of a cow left of a stop sign A photo of a cow below an airplane
+VaRL
+Model Merged
+LeapAlign VaRL VaRL
+Model Merged
+LeapAlign VaRL VaRL
+Model Merged
+Figure 4 Qualitative comparison of compositional alignment on FLUX.1-dev.All methods share the same prompt
+and initial noise; the merged column evaluates the 50/50 checkpoint at 8 steps, demonstrating stronger adherence to
+specified colors and spatial relations than LeapAlign.
+Table 2FLUX.1-dev performance on the internal rubric-based text-alignment benchmark scored by SeedVL [4, 15]
+(higher is better). The merged variant runs 8-step inference using the 50/50 teacher–student checkpoint.
+Metric FLUX.1-dev w. ReFL w. LeapAlign w. VaRL w. VaRL (merged)
+VLM-RM score 62.12 73.88 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>75.5280.0178.80
+Under 26B VLM-RM optimization (Tab. 2), VaRL improves the base FLUX.1-dev rubric score from 62.12 to
+80.01, outperforming both ReFL (73.88) and LeapAlign (75.52), while the 8-step 50/50 merged checkpoint
+retains a score of 78.80. Qualitative comparisons under matched prompts and initial noise in Fig. 4 and Fig. 5
+corroborate the color, spatial-layout, and counting gains in Tab. 1.
+9</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3Human pairwise GSB preference ratios( G−B )/300on Wanx-T2V-14B (8-step uses the 50/50 merged
+checkpoint).
+Comparison Aesthetic GSB Motion quality GSB
+w. VaRL vs. Wanx-T2V-14B 44.33% 33.33%
+w. VaRL vs. w. ReFL 30.33% 20.67%
+w. VaRL (8-step, merged) vs. w. ReFL 23.67% 17.33%
+We apply the same alternating distillation-and-reward procedure to Wanx-T2V-14B using complete 20-step
+CFG teacher rollouts (guidance scale 3.5, flow shift 6, with one conditional and one unconditional pass per
+step). While the student is supervised by full video rollouts, the staged reward backward pass decodes at
+most five frames and backpropagates through at most four uniformly strided latent frames to keep GPU
+memory bounded. For human evaluation, 15 raters independently judge anonymized video pairs across 20
+VBench prompts (300 judgments per row in Tab. 3), scoring aesthetic quality and motion quality </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>separately
+via( G−B )/300. As shown in Tab. 3, both the 20-step VaRL policy and the 8-step 50/50 merged model
+are preferred over the pretrained Wanx-T2V-14B backbone (+44.33% aesthetic and +33.33% motion at 20
+steps) as well as the 20-step ReFL-style baseline (+30.33% and +20.67% at 20 steps; +23.67% and +17.33%
+at 8 steps). Fig. 6 shows qualitative frame strips generated under shared prompts and initial noise; more
+comparisons are provided in Appendix Figs. 7–13.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tab. 4 ablates the auxiliary perceptual (LLPIPS) and consistency (LLCM) student losses on FLUX.1-dev
+under HPSv2.1 while keeping the core endpoint and chord-velocity losses (Lx0 and Lv) active. Without
+either auxiliary loss (None), VaRL already reaches0.4140on HPSv2.1—surpassing LeapAlign (0.4092in
+Tab. 1)—confirming that the primary gain comes from rollout-consistent endpoint distillation rather than
+auxiliary regularizers, consistent with our zero-auxiliary setup on Wanx-T2V-14B. AddingLLCM (0.4192) or
+LLPIPS (0.4188) individually further sharpens student endpoint predictions, and combining both achieves the
+best score (0.4229).
+Table 4 Ablation of auxiliary student losses on FLUX.1-dev (HPSv2.1).Core losses Lx0 and Lv are enabled in all
+settings.
+None LCM only LPIPS only LPIPS + LCM
+HPSv2.1↑0.4140 0.4192 0.41880.4229
+11</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented VaRL, an on-policy endpoint-distillation framework for diffusion and flow-matching post-
+training. By supervising an online student velocity model on complete stop-gradient teacher rollouts and
+backpropagating differentiable rewards through one local denoising step composed with the student endpoint
+map, VaRL keeps gradient depth short while anchoring updates to full inference trajectories. Under local
+endpoint-accuracy and smoothness conditions, each sampled high-noise update closely approximates that
+step&#x27;s full-rollout reward gradient contribution. On FLUX.1-dev, VaRL achieves 0.4229 HPSv2.1 and 78.58
+GenEval with particularly strong gains on counting, spatial layout, and attribute binding over more than
+10,000 stable updates; on Wanx-T2V-14B, it reaches +44.33% aesthetic and +33.33% motion GSB gains over
+the pretrained backbone while outperforming a ReFL-style baseline, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +326,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

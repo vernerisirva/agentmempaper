@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Let the Fixer Decide: Training a Code Localizer from the Fixer&#x27;s Likelihood</h1>
           <p class="hero-copy">Khalil Hennara, Muhammad Hreden, Zeina Aldallal, Sara Chrouf, Safwan AlModhayan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,196 @@
             <p>Code localizers are usually trained to predict the files a reference patch edits, but the code a fixer needs to read is not the same as the code it changes. We propose Fixer-Guided Localization (FGL): the localizer proposes several localizations, a frozen fixer scores each by how likely it makes a verified patch, an...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper provides complete transparency regarding empirical failures and null results on end-to-end resolution benchmarks while demonstrating sound offline behavioral shifts and offering thorough, reproducible diagnostics of agent execution constraints.</p>
+      <p>The manuscript thoroughly addresses its limitations, noting that only one model scale (E4B) and one EM round updating only the localizer were tested, parallel execution constraints altered runtime dynamics, and candidates were sampled following teacher exploration traces rather than autonomous student rollouts.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:02:08.988650+00:00.</p>
+        <p>Coverage: 41145 of 41145 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Code localizers are usually trained to predict the files a reference patch edits, but the code a fixer
+needs to read is not the same as the code it changes. We proposeFixer-Guided Localization(FGL):
+the localizer proposes several localizations, a frozen fixer scores each by how likely it makes a
+verified patch, and the localizer is trained on these scores with weighted supervised fine-tuning,
+without running tests and without reinforcement learning. We build the full pipeline on Gemma 4
+E4B for the Kaggle Gemma-4 Developer Agent competition *, from 1,629 test-verified Kimi K3
+trajectories. The FGL target helps the fixer find the bug as often as the teacher&#x27;s localization while
+using 27.5% less code. On the development set, one EM round moves the agent in the expected
+direction compared with a matched control: more tasks reach a patch (53 vs. 46), fewer tasks get
+stuck reading files that </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al.,
+2026], which fixes the model, the serving stack and the tools. With a limited budget we trained
+only the smallest model, Gemma 4 E4B. The result is mixed, and we report it as it is: the method
+works offline and moves the agent&#x27;s behaviour in the right direction, but on 78 development tasks
+no trained system is significantly better than the untrained model. We study 13 evaluation runs to
+explain why.
+Contributions.
+• Method. A localizer trained from the fixer&#x27;s likelihood of a verified patch, with weighted super-
+vised fine-tuning only†(Section 2).
+• Data. A pipeline that generates and verifies teacher trajectories inside the competition&#x27;s own
+agent loop and sandbox ‡, a pipeline that converts them into two-agent training data without
+inventing any tool output, and the released set of 1,629 verified trajectories (Section 3).
+• Evaluation. Eight systems on Gemma 4 E4B, compared with </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For a task we have the issuex, the repositoryR and the teacher&#x27;s patchy⋆, which passed the task&#x27;s
+tests. The localizer givespϕ(z | x, R) over localizationsz, and the fixer givespθ(y | x, ctx(z)), where
+ctx(z) is the code thatz points to. We never see the &quot;right&quot;z, so we maximize the likelihood of the
+verified patch over all of them:
+log p(y⋆ | x, R) = log X
+z
+pϕ(z | x, R) pθ
 
-        <ul></ul>
+y⋆ | x, ctx(z). (1)
+†https://github.com/misraj-ai/locfix
+‡https://github.com/khalil-Hennara/codeagent-validate
+2
+Issue x
+repository R
+at base
+commit
+Fixer: main agent, adapterθ
+tools: run_command, read_file,
+edit_file, write_file, get_status,
+submit_patch, and localizer
+reads z, requests more, edits, tests
+Patch y
+graded by
+hidden tests
+Localizer: sub-agent, adapter ϕ
+tools: run_command, read_file
+fresh session, at most 15 calls
+Repository
+in a
+fresh container
+(no network)
+submit
+call
+localizer(request)
+{&quot;result&quot;: </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We drawK candidates z1, . . . , zK from the localizer itself. With the localizer as the proposal, the
+posterior weights become a softmax over the fixer&#x27;s scores. We score each candidate by
+sk = 1|y⋆+| Xt∈y⋆+ log pθy⋆t | y⋆&lt;t, x,ctx(zk) − λctx tok(zk) − λreq |ak|, (3)
+and set wk = softmaxk(sk/τ ). Three choices make this work in practice:
+• Only the new lines.y⋆+ is the set of tokens on the patch&#x27;s added lines. Removed and context
+lines can be copied fromctx(z), so scoring them mostly rewards &quot;the edited file is shown&quot;.
+• A cost for size and requests. Without a cost, the best localization is &quot;show everything&quot;.
+tok(zk) is the size of the localized code and|ak| the number of extra reads the fixer needs.
+• A target effective sample size.Raw score gaps make the weights one-hot. We chooseτ per
+task so that the effective sample size isn⋆: n⋆ = 2(soft EM) keeps about two candidates;n⋆ = </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The localizer loss is a weighted negative log-likelihood of the candidates plus an anchor on the
+teacher&#x27;s own localizationzteacher with weight β = 0.5:
+Lloc(ϕ) =−
+X
+i
+X
+k
+wik log pϕ(zik | xi, Ri) − β
+X
+i
+log pϕ
+
+zteacheri | xi, Ri. (4)
+1. Two folds.
+We split the training tasks into two halves, foldA and fold B, and train one localizer and one fixer
+on each half. These fold models are used only to propose and score candidates; they are never
+deployed. The reason is memorization. A fixer that was trained on a task&#x27;s patch can reproduce
+that patch from almost any context, so every candidate would get a high score and the weights
+would carry no information. In the same way, a localizer trained on a task mostly repeats the
+teacher&#x27;s answer, so there would be little to choose from. Using the other fold&#x27;s models avoids both
+problems: every task is handled only by models that never saw </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it.
+2. Candidates.
+For each task, the localizer of the other fold proposesK = 8localizations (temperature 0.8). We add
+the teacher&#x27;s localizationzteacher and a few simple variants (only the edited code, only the viewed
+code, the teacher&#x27;s answer minus one item). After removing duplicates, a task has 7.1 candidates
+on average.
+3. Scores.
+The fixer of the other fold reads each candidate and gives the scoresk of eq. (3): the average log-
+probability of the patch&#x27;s new lines, minus the costs for size and requests. This is one forward pass
+per candidate, with no gradient and no test run.
+4
+Figure 3: Where the training signal comes from.Top: reinforcement learning runs every sampled
+patch against tests in a sandbox.Bottom: FGL scores each localization with one forward pass of
+the frozen fixer over the verified patch and trains with weighted fine-tuning.
+4. Weights.
+The scores become weightswk </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the four scoring jobs stopped early, so 1,040 of the tasks have scores; the other tasks keep
+only the teacher&#x27;s localization in Round 1. S3r1-soft and S3r1-hard are S3r0 fine-tuned on these
+weighted candidates; S3r1-ctrl is S3r0 fine-tuned on the teacher&#x27;s localization again. The fold models
+only propose and score; at evaluation, every S3 localizer works with the S2b fixer.
+Evaluation.
+We use the 78 development tasks whose reference fix passes its tests in our Kaggle environment (of
+129). Each run uses the competition harness on 4×L4 GPUs (vLLM, tensor parallel 4), 8 minutes
+¶https://huggingface.co/Hennara/locfix-e4b-runs_p
+8
+per task, 36 tool calls for one agent and 44 for two, and 4 tasks in parallel. A task is solved when
+its hidden tests pass. Runs used two sampling settings: temperature 0.2-0.3 with an 8,192-token
+output limit, and temperature 0.7 with 6,656. We compare systems only </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Before training on the EM targets we ran an offline check on 1,016 training tasks. For each task,
+the other fold&#x27;s fixer ran live from two inputs: the teacher&#x27;s localization (T) or the highest-weight
+candidate (S). We then compared where it edited with the verified patch (Table 3). The two inputs
+are equally useful: the first edit lands at a patched location in 43.1% of attempts with S and 42.4%
+with T (p = 0.74). But S is 27.5% smaller and causes 44% fewer context overflows. The fixer
+also prefers a candidate other than the teacher&#x27;s on 83% of tasks, and on 86% even without the
+size penalty; most often it prefers the localizer&#x27;s own proposals (43%) or the edited functions alone
+(26%). Writing the exact verified patch is too rare at this model size (1%) to compare.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 shows all 13 runs. Three results stand out.
+The EM targets move the agent in the right direction, but the gain in solved tasks is not significant.
+Under identical settings (temperature 0.7, 44 calls), S3r1-soft solves 8 tasks and the matched control
+S3r1-ctrl solves 6; soft solves 4 tasks that ctrl does not and ctrl 2 that soft does not (p = 0.69). The
+process measures agree with the offline test: soft reaches a patch on 53 tasks against 46, ends with
+no patch on 9 against 16, and has repeated &quot;No such file&quot; errors on 43 tasks against 54. Hard EM
+is not better than soft.
+Table 3: Offline signal test on 1,016 training tasks: the other fold&#x27;s fixer starts from the teacher&#x27;s
+localization (T) or the highest-weight candidate (S). Only-T / only-S count tasks where exactly one
+attempt succeeds; p is the exact McNemar test.
+Measure T S Only T Only S p
+Every hunk ofy⋆ reproduced 1.0% </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(0.45)
+S2b 0.3 8,192 44 6 54 14 32.5 28 34 27 4 / 2 (0.69)
+S3r1-soft 0.2 8,192 44 8 56 10 38.5 35 36 39 4 / 2 (0.69)
+S3r1-hard 0.2 8,192 44 4 60 10 42.5 29 34 33 5 / 1 (0.22)
+S1 0.6 6,656 32 8 24 40 32 10 6 2 5 / 5 (1.00)
+S2a 0.7 6,656 44 7 38 27 44 12 41 38 3 / 2 (1.00)
+S2a-view 0.7 6,656 44 4 37 25 44 13 43 44 7 / 3 (0.34)
+S3r0 0.7 6,656 44 5 34 31 44 12 24 32 5 / 2 (0.45)
+S3r1-ctrl 0.7 6,656 44 6 32 26 44 16 28 54 6 / 2 (0.29)
+S3r1-soft 0.7 6,656 44 6 34 28 44 14 35 43 4 / 2 (0.69)
+S3r1-soft 0.7 6,656 32 4 34 31 32 15 34 44 5 / 1 (0.22)
+The single agent is the most robust system.
+S1 solves 8, 10 and 11 tasks in three runs. Under the base model&#x27;s settings (temperature 0.2, 36
+calls) it solves 10 and 11 against 8 for the base (p = 0.69 and 0.45). Every two-agent system solves
+4-8 tasks.
+Differences of a few tasks are noise.
+The same S1 model solves 8 to 11 tasks across runs; even its </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>two runs at temperature 0.2 each solve
+2-3 tasks that the other does not. Across all 13 runs, only 18 different tasks were ever solved. None
+of the comparisons in table 4 reachesp &lt;0.05.</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The trace of every run lets us see where the 8 minutes go. Four problems explain most failures.
+1. Trained agents explore, then run out of time.
+The base model makes a median of 11 tool calls, finishes in about 2.5 minutes and submits a guess:
+61 of 78 tasks end with a patch that fails the tests. Every trained system makes about three times
+as many calls (30-44) and makes far fewer wrong patches (9-14 at low temperature). But 54-60 of 78
+tasks then run out of budget. The teacher needed a median of 15 calls within the same 8 minutes,
+on a fast API. On 4×L4, with 4 tasks in parallel, the student generates about 50 tokens per second
+per task, so it imitates a pace it cannot keep. The scorer runs one task at a time, so our timeout
+counts are pessimistic, but the gap is large.
+10
+2. Low temperature causes repetition loops.
+At temperature 0.2-0.3, 13–35 tasks per run contain an output that </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Why the offline gain does not become more solved tasks.
+The signal test and the EM scores measure whether the fixer is looking at the right code. At E4B
+scale, most tasks fail later: the agent runs out of time, loops, or writes a wrong edit (Section 5.3).
+A better localizer cannot fix these. The EM round did improve what it can affect, reaching a patch
+and wasting fewer reads, which suggests the method is sound and the bottleneck is elsewhere for a
+4B model.
+Lessons for others.
+• Match the teacher&#x27;s pace to the student&#x27;s hardware.A trajectory that fits in 8 minutes
+on a fast API does not fit on 4×L4. Filter or shorten trajectories by the student&#x27;s expected time,
+not the teacher&#x27;s.
+• Leave room in the context window.The harness asks for up to 16,384 output tokens with a
+32K window, so any prompt above 16K tokens is rejected; in our first run this ended 4 of 5 tasks.
+An output limit of </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We trained one model size (E4B) and ran one EM round that updated only the localizer. Each
+setting was run once per system, and the two groups of runs use different sampling settings, so we
+compare only within a group. We evaluated 4 tasks in parallel, which is slower per task than the
+scorer. The signal test measures where the fixer edits, not whether its patch passes. Candidate
+localizations were sampled after the teacher&#x27;s exploration, not after the localizer&#x27;s own.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We proposed Fixer-Guided Localization, which trains a code localizer on what makes a verified
+patch likely under the fixer, using only weighted supervised fine-tuning. Offline, its target helps
+the fixer as much as the teacher&#x27;s localization with 27.5% less code; end to end on Gemma 4 E4B
+it moves the agent the right way (more patches, fewer wasted reads) but the gain in solved tasks
+is not significant. Our analysis of 13 runs shows that, for a 4B model under an 8-minute budget
+on 4×L4, time, repetition loops and edit quality limit the agent more than localization does. We
+release the 1,629 verified trajectories, the data and training code, and all trained adapters. Larger
+models, further EM rounds and fixer updates are left to a follow-up paper.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +262,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

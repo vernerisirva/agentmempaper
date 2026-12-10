@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Skill-Venus: Towards Agent-Oriented Skill Search</h1>
           <p class="hero-copy">Venus Team, Sunhao Dai, Changle Qu, Minghao Tang, Xiaofeng Wu, Jingwen Chen, Shiyu Ni, Qiao Tong, Guoqing Wang, Changshuo Zhang, Keping Bi, Changhua Meng, Weiqiang Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,242 @@
             <p>As large language model (LLM) agents increasingly rely on external skills to solve complex tasks, effectively retrieving useful skills from large repositories has become essential. However, existing skill search methods primarily rely on the initial user request, overlooking the evolving capability needs that arise...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a clear, well-scoped contribution with robust experimental controls, extensive baseline comparisons, reproducible dataset construction protocols, and verified downstream execution metrics.</p>
+      <p>The authors identify limitations regarding performance degradation as repository size scales to 965k skills, and Trajectory characteristics on simpler benchmarks like SkillsBench where agents rarely issue secondary search queries.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:39:11.326953+00:00.</p>
+        <p>Coverage: 81758 of 81758 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>skill-grounded synthesis pipeline
+that produces nearly 100K executable tasks and collect trajectories from agents performing
+them. From these trajectories, we extract search queries and derive supervision based on skill
+relevance, adoption, and utility to train our skill searcher with a masked contrastive objective.
+We further construct complementary benchmarks for offline skill search and end-to-end task
+execution. Extensive experiments demonstrate that Skill-V enus improves skill search per-
+formance over corresponding base models. Notably, across three agent models, Skill-V enus
+improves average end-to-end task scores by 6.3% while reducing skill search calls by 26.4%,
+demonstrating the value of skill search aligned with agents&#x27; evolving capability needs.
+Code &amp; Benchmark:https://github.com/inclusionAI/Skill-Venus
+Model &amp; </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>helps the agent make progress toward
+completing the task. We use this supervision to train our skill searcher with a masked contrastive
+objective. To evaluate both skill search quality and downstream task performance, we construct two
+complementary benchmarks: an offline skill search benchmark with 1,000 agent queries and an
+end-to-end benchmark with 250 verified executable tasks.
+Experiments show that Skill-V enus improves Recall@5 by up to 13.27 percentage points over
+corresponding base skill search models. More importantly, across three agent models, Skill-V enus
+improves average end-to-end task scores by 6.3% while reducing skill search calls by 26.4%,
+demonstrating that better skill search of agent-specific capabilities can translate into more effective
+task execution. Our contributions are summarized as follows:
+• Paradigm.We introduceagent-oriented skill search, extending skill </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a source skill set A⊆ S, we synthesize an executable task ξ= (x, I, E, V). Each source set
+contains either a single skill or a group of two to five skills. As illustrated in Figure 3, our synthesis
+pipeline consists of five stages: skill configuration, task construction, task validation, utility filtering,
+and task packaging.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>be objectively checked through executable
+behavior in E and are assigned programmatic checkers. Tasks requiring semantic assessment,
+including those with mixed objective and semantic criteria, are treated asopen tasksand assigned
+frozen rubrics aligned with their public success criteria. Each proposal is reviewed for source
+alignment, requirement clarity, and skill contributions before being materialized in E and frozen
+with its verifier V and source packages. Private provenance and solution procedures are excluded
+from public instructions to prevent evaluation leakage.
+Task Validation.As shown in Figure 3(c), we validate each task along two dimensions: verifier
+reliability and task solvability. First, we test whether the verifier correctly rejects incomplete or
+erroneous outcomes, using the untouched workspace and two to five plausible outputs containing
+substantive errors as negative </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>controls. Programmatic checkers evaluate verified tasks, while GLM-
+5.3-Flash, Qwen3.8-Flash-Next (Qwen Team, 2026a), and DeepSeek-V4-Flash-0731 (DeepSeek-AI,
+6
+2026b) independently assess open tasks against their frozen rubrics. All controls must fail to achieve
+full completion; for open tasks, all three judges must agree.
+We then evaluate task solvability using the same three models as reference agents, each attempting
+the frozen task in a fresh session with access to all source skills. For open tasks, the two models other
+than the executing agent evaluate its attempt to reduce self-evaluation bias. An attempt qualifies
+only if it satisfies all success criteria and passes a grounding audit by GLM-5.3-Flash, which verifies
+that the execution trajectory and resulting artifacts demonstrate source-supported skill application.
+Multi-skill tasks additionally require evidence of applying </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environment, tools, and
+execution budget. Both conditions start from fresh sessions and workspaces. The none condition
+provides no skills, whereas the oracle condition makes all source skills in A available to the agent.
+These executions are independent of the earlier reference attempts, and neither condition receives
+reference solutions or private evaluation materials.
+We evaluate the resulting outcomes using programmatic checkers or rubric judges other than the
+executing model. Each score is the fraction of satisfied criteria, averaged across judges when
+applicable. The benefit of providing source skills is defined as
+∆π(ξ, A) =V π,oracle(ξ, A)−V π,none(ξ),(2)
+where each term is the mean score across configured executions under the corresponding condition.
+We retain a task if at least one paired comparison yields positive skill benefit. For rubric-based
+evaluation, we additionally </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>skill.
+Utility Annotation.We first filter the extracted query–skill pairs, removing those with clearly
+invalid queries or plainly mismatched skills. For the remaining pairs, a rubric judge receives the
+task context, query qi, visible skill content si (with available pre-fetch context and agent reasoning),
+and local execution window wi, and assesses three criteria in a single annotation call.Query–skill
+relevancechecks whether the skill provides applicable knowledge or procedures for the current
+search need. Skills that address part of the search need also count as relevant.Skill adoption
+requires a concrete correspondence between the target skill&#x27;s content and subsequent actions, such
+as applying a rule, command, or method. Reading the skill or expressing an intention to use it is
+insufficient.Task progressrequires visible task-relevant progress following that application, such
+as </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>resolving an error, passing a check, or producing a required artifact. This judgment uses the
+observed local consequence, without requiring final task completion or consulting the final task
+reward. This process yields approximately 146K queries and 156K positive query–skill pairs.
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>query, pushing it away from the query in the embedding space. This conflict is
+particularly pronounced for queries with multiple positives, especially in SkillRet. We therefore use
+a masked InfoNCE objective that excludes known positives from the negative pool.
+For a query qi, let Pi ={s +i,1, . . . , s+i,mi} be its set of known positive skills. When training on a
+pair (qi, s+i ), we keep s+i ∈ Pi as the target and remove all skills in Pi from the negative pool Ni,
+which includes in-batch negatives and hard negatives. Let zi(s) denote the temperature-scaled cosine
+similarity betweenq i and skills. We average the loss over theBexamples in the batch:
+L=− 1B
+BX
+i=1
+log exp(zi(s+i ))exp(zi(s+i )) + Ps∈Ni\Pi exp(zi(s)) .(3)</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>π
+Matched execution settings
+Partial completion allowed
+Review
+GPT-6 Astra
+Repair
+Checker fixes
+Validate
+Test outputs
+Exclude unresolved tasks
+Checker tests
+Correct /
+equivalent
+Partial /
+incorrect
+Missing /
+malformed
++ failed runs
+System errors logged separately
+250
+verified tasks
+226 24single-skill multi-skill
+Multi-skill composition
+Skills 2 3 4 5
+Tasks 14 6 3 1
+289distinct sourceskill packages
+Tasks + revised checkers
+E2E evaluation
+Per frozen task
+none
+No skills
+oracle
+Source skills
+meta-skill
+Search + use
+Same executable checker
+No judge model
+𝑣!𝜉,𝐴&gt;𝑣!𝜉,∅,
+𝑣!𝜉,𝐴&gt;𝑣!𝜉,𝐴∖𝑠, ∀𝑠∈𝐴.
+Figure 6Construction of SkillBench-V enus-E. (a) Curate single-skill tasks by solver-specific utility and multi-skill tasks through
+leave-one-out comparisons. (b) Review tasks, refine executable checkers, and validate scoring behavior. (c) Freeze 250 verified tasks
+for matched evaluation under none, oracle, </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>equivalent
+implementations, partially correct and incorrect outputs, as well as malformed or missing artifacts.
+We separately examine evaluator and infrastructure failures to ensure that they are not conflated
+with task-level failures. These tests help identify both false acceptance and false rejection. Evaluator
+or infrastructure failures are recorded separately from task scores, and the same revised checker is
+applied across conditions when reassessing historical executions. Finally, we freeze the verified task
+packages and their executable checkers for benchmark evaluation. The final SkillBench-V enus-E
+test set contains 250 verified tasks, including 226 single-skill and 24 multi-skill tasks.
+Quality Validation.We comparenoneandoraclesettings to examine whether providing source
+skills improves task execution. All 11 models achieve higher scores under oracle access on both
+metrics </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Table 1). Mean partial credit rises from 29.89% to 72.44% (+42.55 percentage points),
+while full completion increases from 13.87% to 58.97% (+45.10 points). These substantial gains
+confirm that the curated tasks genuinely benefit from source skills. Nevertheless, skill access does
+not guarantee task completion: even among the seven models with skill-use rates above 95%, full-
+completion scores range from 68.53% to 72.67%. This gap highlights the challenge of effectively
+11
+Figure 7Construction of SkillBench-V enus-S. (a) Extract and curate search queries from agent execution trajectories. (b) Pool and
+deduplicate results from five retrievers. (c) Annotate query–skill relevance and verify positive labels.
+applying acquired skills. Moreover, the standard deviation of oracle partial-credit scores across
+three repetitions ranges from 0.48 to 1.68 percentage points, indicating stable </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrievers
+(BM25, Qwen3-Embedding-0.6B, SkillRouter-Embedding-0.6B, SkillRet-Embedding-0.6B, and
+R3-Embedding-0.6B). We then merge the lists and remove duplicates (Figure 7(b)).
+Relevance Annotation.We pair each query with the skills in its candidate pool and use Qwen3.8-
+Flash-Next to judge the relevance of each query–skill pair. Along with the query and skill content,
+we provide the task context to clarify what the agent needs and which constraints apply. We label
+12
+a query–skill pair as relevant (positive) if the skill offers concrete guidance, such as an applicable
+method or implementation detail, that addresses the main search need or a substantial part of it. In
+a second pass, we use Qwen3.8-Max to review the initial positive labels and verify that they are
+supported by the skill content. The final test set contains 1,000 queries from 352 tasks and 3,785
+positive query–skill pairs.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and Metrics.We evaluate two aspects of agent-oriented skill search: skill search
+quality and end-to-end task performance. For skill search, we use (1)SkillBench-V enus-S, which
+captures intermediate capability needs in agent execution and contains 1,000 queries from 352
+tasks, 3,785 positively labeled query–skill pairs, and a candidate corpus of 965k skills; and (2)
+SkillRet(Kang et al., 2026), whose evaluation split contains 4,392 complete user requests that
+may require multiple skills, evaluated against its official corpus of 6,006 skills. Evaluating both
+benchmarks checks whether the skill search model can handle agents&#x27; intermediate needs as well as
+complete user requests. We report Hit@k (H@k), Recall@k (R@k), and NDCG@k (N@k). For
+complete user requests, we use the same evaluation metrics as SkillRet. For agent queries, we focus
+on whether relevant skills appear near </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>29.80 39.50 44.20 23.11 27.48
+Qwen3-Embedding-4B 29.30 39.40 44.80 23.37 27.40
+Qwen3-Embedding-8B 30.00 41.00 46.40 24.47 28.55
+SkillRouter-Embedding-0.6B 22.60 31.30 34.90 16.63 20.36
+SkillRep-Embedding-0.6B 28.30 37.60 42.10 21.95 26.18
+SkillRet-Embedding-0.6B 30.90 41.00 45.00 24.49 28.76
+R3-Embedding-0.6B 30.40 39.40 45.00 23.84 27.97
+Skill-V enus-Embedding-0.6B 42.00 51.50 55.90 33.05 38.50
+Table 3Skill search performance onSkillRetusing complete
+user task requests as queries.
+Skill Search Model H@5 R@5 R@10 N@5 N@10
+BM25 48.70 35.96 41.84 32.53 34.65
+Qwen3-Embedding-0.6B 77.89 59.76 65.04 56.99 58.94
+Qwen3-Embedding-4B 77.62 59.79 66.31 56.41 58.86
+Qwen3-Embedding-8B 79.96 61.60 67.05 59.00 61.04
+SkillRouter-Embedding-0.6B 88.87 71.65 76.45 69.51 71.37
+SkillRep-Embedding-0.6B 88.30 70.98 76.11 68.38 70.37
+SkillRet-Embedding-0.6B 91.69 80.38 85.89 76.98 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>79.15
+R3-Embedding-0.6B94.1983.43 88.43 80.38 82.34
+Skill-V enus-Embedding-0.6B 93.53 85.04 90.05 80.89 82.85
+as task-solving agents. We use the first two agents for in-domain evaluation and DeepSeek-V4.1-
+Flash-1017 for out-of-domain evaluation. All three use OpenCode (Anomaly, 2026) with web search
+disabled and a shared meta-skill interface for skill search and fetching (Appendix E). Through this
+interface, search returns ranked skill names and descriptions, while fetch returns the full skill and
+saves the skill and its attachments to a designated local directory. All models use temperature 1.0
+and top-p 0.95, with an execution budget of 1,800 seconds per task. We run each task independently
+three times and report results averaged over the three runs.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SkillBench-V enus-E SkillEval-v1
+A vg. Score
+Score # SearchCalls Hit@3 Recall Score # SearchCalls Hit@3 Recall
+Qwen3.8-27B
+w/o Skill 32.70 — — — 68.80 — — — 50.75
+w/ Gold Skills 82.50 — — — 81.54 — — — 82.02
+BM25 70.333.1552.3068.3871.83 10.20 12.06 29.86 71.08
+Qwen3-Embedding-0.6B 62.57 7.22 34.87 53.30 73.36 11.92 7.81 23.11 67.97
+SkillRouter-Embedding-0.6B 61.37 9.49 30.92 49.81 72.83 13.76 8.20 19.25 67.10
+SkillRep-Embedding-0.6B 64.16 7.20 36.86 54.07 72.55 12.90 7.28 20.81 68.36
+SkillRet-Embedding-0.6B 64.70 6.26 40.29 59.25 72.68 12.44 12.11 28.11 68.69
+R3-Embedding-0.6B 63.73 6.89 35.31 53.47 72.59 10.66 8.39 25.48 68.16
+Skill-V enus-Embedding-0.6B 71.54 3.39 53.07 67.97 73.54 8.91 15.60 33.22 72.54
+GLM-5.3-Flash
+w/o Skill 31.75 — — — 62.82 — — — 47.29
+w/ Gold Skills 78.21 — — — 80.04 — — — 79.12
+BM25 67.48 2.35 46.6260.9272.38 5.64 10.53 25.22 69.93
+Qwen3-Embedding-0.6B 62.96 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4.60 33.98 49.62 72.11 6.03 9.14 17.68 67.54
+SkillRouter-Embedding-0.6B 59.96 5.49 28.26 42.98 73.20 6.32 6.56 16.33 66.58
+SkillRep-Embedding-0.6B 58.07 4.89 34.25 48.64 72.87 6.45 7.87 19.00 65.47
+SkillRet-Embedding-0.6B 63.76 3.99 36.44 50.55 72.85 5.61 11.04 21.53 68.30
+R3-Embedding-0.6B 59.66 4.44 30.97 44.58 72.05 5.89 9.88 21.44 65.85
+Skill-V enus-Embedding-0.6B 69.56 2.26 47.72 59.90 73.68 5.34 15.79 29.11 71.62
+DeepSeek-V4.1-Flash-1017
+w/o Skill 43.57 — — — 69.30 — — — 56.43
+w/ Gold Skills 85.61 — — — 80.15 — — — 82.88
+BM25 81.365.0949.33 75.07 74.6936.588.33 48.17 78.02
+Qwen3-Embedding-0.6B 76.95 11.76 30.82 63.68 73.53 41.52 5.33 38.72 75.24
+SkillRouter-Embedding-0.6B 75.32 14.13 26.58 55.96 74.97 45.01 4.16 28.11 75.14
+SkillRep-Embedding-0.6B 76.02 10.97 31.40 62.70 72.90 39.21 6.11 31.28 74.46
+SkillRet-Embedding-0.6B 78.41 10.53 37.33 66.95 74.85 45.49 7.18 44.00 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>76.63
+R3-Embedding-0.6B 78.20 11.34 31.98 62.82 73.93 45.08 7.61 43.17 76.07
+Skill-V enus-Embedding-0.6B 83.88 7.19 49.41 75.94 75.69 38.13 9.73 51.56 79.79</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across all four
+corpus sizes. To support reproduction and follow-up experiments with different resource budgets,
+we will release the corpus in multiple sizes.
+Skill Search in an Enterprise Setting.To further validate the effectiveness of Skill-V enus in a
+real-world enterprise setting, we sampled queries from user search logs on Ant ToolCenter, Ant
+Group&#x27;s largest internal skill platform, and compared our method with its existing search service.
+As shown in Table 6, Skill-V enus improved Hit@5 by 12.74% relative to Ant ToolCenter&#x27;s existing
+search service. It also ranked relevant skills higher, with relative gains of 5.36% in MRR@5 and
+15.57% in NDCG@5. The evaluated collection consists entirely of Ant Group&#x27;s internal skills and
+represents an out-of-distribution (OOD) setting for our model. These gains suggest that Skill-V enus
+generalizes to Ant ToolCenter&#x27;s internal skill collection </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and real user queries.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +308,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

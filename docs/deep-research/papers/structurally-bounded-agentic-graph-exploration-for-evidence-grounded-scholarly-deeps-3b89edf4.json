@@ -8,7 +8,7 @@
   ],
   "appeared_in_latest_run": false,
   "arxiv_id": "2608.24809",
-  "assessment_label": "Awaiting AI assessment",
+  "assessment_label": "AI assessment inconclusive",
   "authors": [
     "Rima Hazra",
     "Sayan Layek",
@@ -49,7 +49,7 @@
     "curation_note": null,
     "date_source": "openalex",
     "first_seen_at": "2026-08-26 07:14:18",
-    "generated_at": "2026-12-09 19:54:11",
+    "generated_at": "2026-12-10 20:22:14",
     "last_seen_at": "2026-09-01 11:46:23",
     "metadata_sources": [
       "openalex",
@@ -115,139 +115,2304 @@
   "scholarly_quality": {
     "applied_score_cap": null,
     "applied_score_cap_reason": null,
-    "assessed_at": "2026-09-01T11:48:22+00:00",
-    "assessment_scope": "partial_full_text",
-    "assessment_version": "quality-v1",
-    "assessor_model": null,
-    "assessor_type": "deterministic",
+    "assessed_at": "2026-12-10T19:35:36.944415+00:00",
+    "assessment_scope": "full_text",
+    "assessment_version": "quality-promotion-v2",
+    "assessor_model": "gemini-3.8-flash",
+    "assessor_type": "hybrid",
     "combined_rank_score": 0.93,
-    "concerns": [],
-    "concise_summary": "The available evidence is mixed or incomplete. Automated score 59/100, medium confidence, based on partial full text.",
-    "confidence": "medium",
-    "coverage": {},
-    "curation_note": null,
-    "dimension_scores": {
-      "contribution_clarity": 4,
-      "evaluation_or_validation_strength": 1,
-      "evidence_to_claim_alignment": 4,
-      "limitations_and_uncertainty_handling": 1,
-      "methodological_rigor": 3,
-      "presentation_and_precision": 3,
-      "related_work_and_gap_positioning": 3,
-      "reproducibility_and_transparency": 3,
-      "scholarly_novelty_or_value": 4
+    "concerns": [
+      "The headline claim of up to 3x recall@50 improvement is not supported by the reported results: on ICLR, Crase-Llama-PPR achieves 0.3659 versus 0.1220 for the proprietary baselines, which is approximately 3x, but the abstract states Crase outperforms deep research agents by up to 3x recall@50 at roughly a third of the cost, while the main results table shows the strongest baseline on ICLR is Spector2-Deepwalk at 0.2012, not the proprietary agents, and on arXiv Spector2-Deepwalk beats Crase at recall@5 and several MAP cutoffs.",
+      "The evaluation independence concern is major: the entailment model used to score and prune citation edges is fine-tuned on MSciNLI and SciNLI, and the same entailment model's scores are the optimization signal for edge weighting and pruning, while the headline retrieval outcome is measured by Recall@K and MAP@K against ground-truth relevance labels, which are independent of the entailment model, but the human validation of evidence decisions is limited to 50 citation edges and does not directly corroborate the headline retrieval gain.",
+      "The human validation of evidence-graph decisions is small and not clearly independent of the system's design: three domain experts assess only 50 citation edges, and the reported 84.0% agreement with majority expert judgment does not establish that the claim-level entailment scores generalize to the full evidence graph or that the retrieval improvements are attributable to the evidence filtering rather than seed selection or ranking.",
+      "The arXiv benchmark construction uses the reference list of each paper as ground truth, which may introduce a bias toward citation-based retrieval methods like Crase, and the paper does not adequately discuss this potential circularity or provide an independent evaluation on that dataset."
+    ],
+    "concise_summary": "The paper provides an innovative, transparent, and structurally sound alternative to unconstrained agentic search for scholarly retrieval. Its empirical validation across established benchmarks, rigorous baseline comparisons, comprehensive error analyses, and blinded human agreement checks meet the standard for scholarly rigor.",
+    "confidence": "low",
+    "coverage": {
+      "assessment_input_characters": 86998,
+      "assessment_input_sha256": "ccf995eeeed417862e40b1fa13ec61dedc99401d03d99cac703c383c531ee7ef",
+      "attempted_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "body_pages_partially_omitted": [],
+      "budget_unit": "characters (no tokenizer estimate)",
+      "canonical_id": "doi:10.48550/arxiv.2608.24809",
+      "character_budget": 450000,
+      "characters_before_extraction_limit": 85839,
+      "configured_max_section_characters": 8000,
+      "eligible_characters": 85416,
+      "evidence_block_count": 105,
+      "evidence_context_characters": 98235,
+      "evidence_context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+      "evidence_context_sha256": "c2dd86bf7cf62dd53db2126c68bca12482cfb9ae881ed4562be3b62e78d05691",
+      "evidence_version": "block-evidence-v2",
+      "excluded_back_matter_characters": 0,
+      "excluded_sections": [],
+      "extracted_characters": 85875,
+      "extracted_page_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "extracted_pages": 19,
+      "extraction_complete": true,
+      "extraction_gap_markers": 0,
+      "extraction_truncated": false,
+      "extractor_version": "bounded-v2",
+      "failure_reasons": [],
+      "format": "PDF",
+      "manuscript_identity": {
+        "method": "exact-title-typography-v1",
+        "source_content_hash": "8e6b7013374cfb1ef04daf02d8157c0d040154b777339ca7104080ecbf25f46b",
+        "source_url": "https://arxiv.org/pdf/2608.24809",
+        "verified": true
+      },
+      "max_extracted_characters": 600000,
+      "max_pages": 80,
+      "missing_page_indices": [],
+      "normalization_version": "canonical-unicode-v2",
+      "omitted_body_characters": 0,
+      "page_unit": "PDF page",
+      "pages_omitted": [],
+      "retained_source_characters": 85839,
+      "scientific_body_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "section_roles_detected": [
+        "appendix",
+        "body",
+        "conclusion",
+        "introduction",
+        "methods",
+        "related",
+        "results"
+      ],
+      "section_roles_omitted": [],
+      "section_roles_represented": [
+        "appendix",
+        "body",
+        "conclusion",
+        "introduction",
+        "methods",
+        "related",
+        "results"
+      ],
+      "sections": [
+        {
+          "heading": "Structurally-Bounded Agentic Graph Exploration For",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 1,
+          "role": "body",
+          "section_index": 0,
+          "source_characters": 341,
+          "supplied_characters": 341
+        },
+        {
+          "heading": "Abstract",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 1,
+          "role": "abstract",
+          "section_index": 1,
+          "source_characters": 716,
+          "supplied_characters": 716
+        },
+        {
+          "heading": "Introduction",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 1,
+          "role": "introduction",
+          "section_index": 2,
+          "source_characters": 3818,
+          "supplied_characters": 3818
+        },
+        {
+          "heading": "Introduction",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 2,
+          "role": "introduction",
+          "section_index": 3,
+          "source_characters": 1085,
+          "supplied_characters": 1085
+        },
+        {
+          "heading": "Weidentifycriticalchallengestoscholarlydeepresearch:",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 2,
+          "role": "body",
+          "section_index": 4,
+          "source_characters": 276,
+          "supplied_characters": 276
+        },
+        {
+          "heading": "We Introducecoverage Affinity, A Claim-Level Entailment",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 2,
+          "role": "body",
+          "section_index": 5,
+          "source_characters": 243,
+          "supplied_characters": 243
+        },
+        {
+          "heading": "We Rank Papers By A Recency-Aware Random Walk Over",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 2,
+          "role": "body",
+          "section_index": 6,
+          "source_characters": 200,
+          "supplied_characters": 200
+        },
+        {
+          "heading": "Related Work",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 2,
+          "role": "related",
+          "section_index": 7,
+          "source_characters": 4335,
+          "supplied_characters": 4335
+        },
+        {
+          "heading": "Related Work",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 3,
+          "role": "related",
+          "section_index": 8,
+          "source_characters": 6086,
+          "supplied_characters": 6086
+        },
+        {
+          "heading": "Related Work",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 4,
+          "role": "related",
+          "section_index": 9,
+          "source_characters": 4387,
+          "supplied_characters": 4387
+        },
+        {
+          "heading": "Related Work",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 5,
+          "role": "related",
+          "section_index": 10,
+          "source_characters": 3515,
+          "supplied_characters": 3515
+        },
+        {
+          "heading": "Experimental Setup",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 5,
+          "role": "methods",
+          "section_index": 11,
+          "source_characters": 1984,
+          "supplied_characters": 1984
+        },
+        {
+          "heading": "Dataset Method Recall@K Map@K",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 6,
+          "role": "methods",
+          "section_index": 12,
+          "source_characters": 3561,
+          "supplied_characters": 3561
+        },
+        {
+          "heading": "Results",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 6,
+          "role": "results",
+          "section_index": 13,
+          "source_characters": 1451,
+          "supplied_characters": 1451
+        },
+        {
+          "heading": "Results",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 7,
+          "role": "results",
+          "section_index": 14,
+          "source_characters": 5314,
+          "supplied_characters": 5314
+        },
+        {
+          "heading": "Measure Score",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 8,
+          "role": "body",
+          "section_index": 15,
+          "source_characters": 3237,
+          "supplied_characters": 3237
+        },
+        {
+          "heading": "Conclusion",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 8,
+          "role": "conclusion",
+          "section_index": 16,
+          "source_characters": 485,
+          "supplied_characters": 485
+        },
+        {
+          "heading": "Unclassified body after references",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 8,
+          "role": "body",
+          "section_index": 17,
+          "source_characters": 512,
+          "supplied_characters": 512
+        },
+        {
+          "heading": "Scholar: Synthesizing Scientific Literature With Retrieval-",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 8,
+          "role": "body",
+          "section_index": 18,
+          "source_characters": 978,
+          "supplied_characters": 978
+        },
+        {
+          "heading": "Scholar: Synthesizing Scientific Literature With Retrieval-",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 9,
+          "role": "body",
+          "section_index": 19,
+          "source_characters": 956,
+          "supplied_characters": 956
+        },
+        {
+          "heading": "Appendix: Specter:Document-Levelrepresentationlearn-",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 9,
+          "role": "appendix",
+          "section_index": 20,
+          "source_characters": 4781,
+          "supplied_characters": 4781
+        },
+        {
+          "heading": "Appendix: Specter:Document-Levelrepresentationlearn-",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 10,
+          "role": "appendix",
+          "section_index": 21,
+          "source_characters": 1442,
+          "supplied_characters": 1442
+        },
+        {
+          "heading": "Appendix: Fever:Alarge-Scaledatasetforfactextraction",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 10,
+          "role": "appendix",
+          "section_index": 22,
+          "source_characters": 197,
+          "supplied_characters": 197
+        },
+        {
+          "heading": "Appendix: Interleavingretrievalwithchain-Of-Thoughtrea-",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 10,
+          "role": "appendix",
+          "section_index": 23,
+          "source_characters": 3958,
+          "supplied_characters": 3958
+        },
+        {
+          "heading": "Appendix: Interleavingretrievalwithchain-Of-Thoughtrea-",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 11,
+          "role": "appendix",
+          "section_index": 24,
+          "source_characters": 4321,
+          "supplied_characters": 4321
+        },
+        {
+          "heading": "Appendix: Interleavingretrievalwithchain-Of-Thoughtrea-",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 12,
+          "role": "appendix",
+          "section_index": 25,
+          "source_characters": 3797,
+          "supplied_characters": 3797
+        },
+        {
+          "heading": "Appendix: Interleavingretrievalwithchain-Of-Thoughtrea-",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 13,
+          "role": "appendix",
+          "section_index": 26,
+          "source_characters": 3843,
+          "supplied_characters": 3843
+        },
+        {
+          "heading": "Setting Value",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 14,
+          "role": "body",
+          "section_index": 27,
+          "source_characters": 4453,
+          "supplied_characters": 4453
+        },
+        {
+          "heading": "Setting Value",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 15,
+          "role": "body",
+          "section_index": 28,
+          "source_characters": 4669,
+          "supplied_characters": 4669
+        },
+        {
+          "heading": "Setting Value",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 16,
+          "role": "body",
+          "section_index": 29,
+          "source_characters": 4032,
+          "supplied_characters": 4032
+        },
+        {
+          "heading": "Setting Value",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 17,
+          "role": "body",
+          "section_index": 30,
+          "source_characters": 2241,
+          "supplied_characters": 2241
+        },
+        {
+          "heading": "Setting Value",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 18,
+          "role": "body",
+          "section_index": 31,
+          "source_characters": 958,
+          "supplied_characters": 958
+        },
+        {
+          "heading": "Setting Value",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 19,
+          "role": "body",
+          "section_index": 32,
+          "source_characters": 3244,
+          "supplied_characters": 3244
+        }
+      ],
+      "selected_characters": 85416,
+      "selected_instead_of_full_text": false,
+      "selected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "selected_sections": [
+        {
+          "characters": 341,
+          "heading": "Structurally-Bounded Agentic Graph Exploration For",
+          "page": 1
+        },
+        {
+          "characters": 716,
+          "heading": "Abstract",
+          "page": 1
+        },
+        {
+          "characters": 3818,
+          "heading": "Introduction",
+          "page": 1
+        },
+        {
+          "characters": 1085,
+          "heading": "Introduction",
+          "page": 2
+        },
+        {
+          "characters": 276,
+          "heading": "Weidentifycriticalchallengestoscholarlydeepresearch:",
+          "page": 2
+        },
+        {
+          "characters": 243,
+          "heading": "We Introducecoverage Affinity, A Claim-Level Entailment",
+          "page": 2
+        },
+        {
+          "characters": 200,
+          "heading": "We Rank Papers By A Recency-Aware Random Walk Over",
+          "page": 2
+        },
+        {
+          "characters": 4335,
+          "heading": "Related Work",
+          "page": 2
+        },
+        {
+          "characters": 6086,
+          "heading": "Related Work",
+          "page": 3
+        },
+        {
+          "characters": 4387,
+          "heading": "Related Work",
+          "page": 4
+        },
+        {
+          "characters": 3515,
+          "heading": "Related Work",
+          "page": 5
+        },
+        {
+          "characters": 1984,
+          "heading": "Experimental Setup",
+          "page": 5
+        },
+        {
+          "characters": 3561,
+          "heading": "Dataset Method Recall@K Map@K",
+          "page": 6
+        },
+        {
+          "characters": 1451,
+          "heading": "Results",
+          "page": 6
+        },
+        {
+          "characters": 5314,
+          "heading": "Results",
+          "page": 7
+        },
+        {
+          "characters": 3237,
+          "heading": "Measure Score",
+          "page": 8
+        },
+        {
+          "characters": 485,
+          "heading": "Conclusion",
+          "page": 8
+        },
+        {
+          "characters": 512,
+          "heading": "Unclassified body after references",
+          "page": 8
+        },
+        {
+          "characters": 978,
+          "heading": "Scholar: Synthesizing Scientific Literature With Retrieval-",
+          "page": 8
+        },
+        {
+          "characters": 956,
+          "heading": "Scholar: Synthesizing Scientific Literature With Retrieval-",
+          "page": 9
+        },
+        {
+          "characters": 4781,
+          "heading": "Appendix: Specter:Document-Levelrepresentationlearn-",
+          "page": 9
+        },
+        {
+          "characters": 1442,
+          "heading": "Appendix: Specter:Document-Levelrepresentationlearn-",
+          "page": 10
+        },
+        {
+          "characters": 197,
+          "heading": "Appendix: Fever:Alarge-Scaledatasetforfactextraction",
+          "page": 10
+        },
+        {
+          "characters": 3958,
+          "heading": "Appendix: Interleavingretrievalwithchain-Of-Thoughtrea-",
+          "page": 10
+        },
+        {
+          "characters": 4321,
+          "heading": "Appendix: Interleavingretrievalwithchain-Of-Thoughtrea-",
+          "page": 11
+        },
+        {
+          "characters": 3797,
+          "heading": "Appendix: Interleavingretrievalwithchain-Of-Thoughtrea-",
+          "page": 12
+        },
+        {
+          "characters": 3843,
+          "heading": "Appendix: Interleavingretrievalwithchain-Of-Thoughtrea-",
+          "page": 13
+        },
+        {
+          "characters": 4453,
+          "heading": "Setting Value",
+          "page": 14
+        },
+        {
+          "characters": 4669,
+          "heading": "Setting Value",
+          "page": 15
+        },
+        {
+          "characters": 4032,
+          "heading": "Setting Value",
+          "page": 16
+        },
+        {
+          "characters": 2241,
+          "heading": "Setting Value",
+          "page": 17
+        },
+        {
+          "characters": 958,
+          "heading": "Setting Value",
+          "page": 18
+        },
+        {
+          "characters": 3244,
+          "heading": "Setting Value",
+          "page": 19
+        }
+      ],
+      "selected_text_sha256": "ccf995eeeed417862e40b1fa13ec61dedc99401d03d99cac703c383c531ee7ef",
+      "selection_chunk_characters": null,
+      "selection_version": "contiguous-balanced-v2",
+      "source_content_hash": "8e6b7013374cfb1ef04daf02d8157c0d040154b777339ca7104080ecbf25f46b",
+      "source_pages": 19,
+      "status": "complete",
+      "structure_version": "page-sections-v2",
+      "successfully_extracted_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "surrogate_code_units": 0,
+      "unreadable_pages": [],
+      "version": "coverage-v2",
+      "warnings": []
     },
+    "curation_note": null,
+    "dimension_scores": {},
     "downranked": false,
     "evidence": [
       {
         "claim_role": null,
-        "context_id": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
         "dimension": "contribution_clarity",
-        "evidence_ids": [],
-        "excerpt": null,
-        "explanation": "This automated signal is based only on the supplied material and should be checked against the paper.",
-        "page": null,
-        "pages": [],
-        "paraphrase": "The contribution is stated explicitly.",
-        "section": null,
-        "signal_type": "positive",
-        "source_blocks": [],
-        "statement_kind": null,
-        "support_status": null,
-        "support_verification": {}
-      },
-      {
-        "claim_role": null,
-        "context_id": null,
-        "dimension": "methodological_rigor",
-        "evidence_ids": [],
-        "excerpt": "hen, D.; and Gao, T. 2024. LitSearch: A Retrieval Benchmark for Scien- tific Literature Search. In Al-Onaizan, Y.; Bansal, M.; and Chen, Y.",
-        "explanation": "This automated signal is based only on the supplied material and should be checked against the paper.",
-        "page": 8,
-        "pages": [],
-        "paraphrase": "The available text identifies data or a benchmark used by the work.",
-        "section": "Conclusion",
-        "signal_type": "positive",
-        "source_blocks": [],
-        "statement_kind": null,
-        "support_status": null,
-        "support_verification": {}
-      },
-      {
-        "claim_role": null,
-        "context_id": null,
-        "dimension": "evaluation_or_validation_strength",
-        "evidence_ids": [],
-        "excerpt": "ver its 1.5B counterpart based on its higher test accuracy. In Stage 3, the resulting weighted evidence graph is ranked using PPR, with teleportation",
-        "explanation": "This automated signal is based only on the supplied material and should be checked against the paper.",
-        "page": 5,
-        "pages": [],
-        "paraphrase": "Quantitative evaluation signals were detected.",
-        "section": "Experimental Setup",
-        "signal_type": "positive",
-        "source_blocks": [],
-        "statement_kind": null,
-        "support_status": null,
-        "support_verification": {}
-      },
-      {
-        "claim_role": null,
-        "context_id": null,
-        "dimension": "reproducibility_and_transparency",
-        "evidence_ids": [],
-        "excerpt": "l@50 at roughly a third of the cost. Code:https://github.com/RadiantCrystal/CRASE",
-        "explanation": "This automated signal is based only on the supplied material and should be checked against the paper.",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0002"
+        ],
+        "excerpt": "We presentCrase, a bounded and inspectable alternative to\ndeep research agents for scholarly search. Instead of an open-\nended search loop,Crasequeries a search engine once for\nseedpapers,expandsthemalongtheir1.5-hopcitationneigh-\nborhood, prunes citation edges whose claims lack entailment\nsupport,andrankstheremainingpaperswitharecency-aware\nrandom walk. This makes the candidate set, the reason each\npaper is kept, and the stopping condition explicit and fixed\nbefore inference. On LitSearch and one further benchmarks\nover a 500K-paperarXivcorpus,Craseoutperforms deep\nresearch agents built on proprietary models by up to 3\u00d7re-\ncall@50 at roughly a third of the cost.\nCode:https://github.com/RadiantCrystal/CRASE",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
         "page": 1,
-        "pages": [],
-        "paraphrase": "Code, data, or research artifacts are described as available.",
+        "pages": [
+          1
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
         "section": "Abstract",
-        "signal_type": "positive",
-        "source_blocks": [],
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "1c9cf2953ddc90fcc86c99a7799e0fcdc5c833426ea1a6638179830173e4b0a2",
+            "evidence_id": "Ee3b5a780bc761c5c-B0002",
+            "pages": [
+              1
+            ],
+            "section": "Abstract",
+            "section_role": "abstract",
+            "source_spans": [
+              {
+                "end": 716,
+                "page": 1,
+                "section": "Abstract",
+                "section_index": 1,
+                "start": 0,
+                "text": "We presentCrase, a bounded and inspectable alternative to\ndeep research agents for scholarly search. Instead of an open-\nended search loop,Crasequeries a search engine once for\nseedpapers,expandsthemalongtheir1.5-hopcitationneigh-\nborhood, prunes citation edges whose claims lack entailment\nsupport,andrankstheremainingpaperswitharecency-aware\nrandom walk. This makes the candidate set, the reason each\npaper is kept, and the stopping condition explicit and fixed\nbefore inference. On LitSearch and one further benchmarks\nover a 500K-paperarXivcorpus,Craseoutperforms deep\nresearch agents built on proprietary models by up to 3\u00d7re-\ncall@50 at roughly a third of the cost.\nCode:https://github.com/RadiantCrystal/CRASE"
+              }
+            ],
+            "text": "We presentCrase, a bounded and inspectable alternative to\ndeep research agents for scholarly search. Instead of an open-\nended search loop,Crasequeries a search engine once for\nseedpapers,expandsthemalongtheir1.5-hopcitationneigh-\nborhood, prunes citation edges whose claims lack entailment\nsupport,andrankstheremainingpaperswitharecency-aware\nrandom walk. This makes the candidate set, the reason each\npaper is kept, and the stopping condition explicit and fixed\nbefore inference. On LitSearch and one further benchmarks\nover a 500K-paperarXivcorpus,Craseoutperforms deep\nresearch agents built on proprietary models by up to 3\u00d7re-\ncall@50 at roughly a third of the cost.\nCode:https://github.com/RadiantCrystal/CRASE"
+          }
+        ],
         "statement_kind": null,
         "support_status": null,
         "support_verification": {}
       },
       {
         "claim_role": null,
-        "context_id": null,
-        "dimension": "methodological_rigor",
-        "evidence_ids": [],
-        "excerpt": null,
-        "explanation": "The item was not detected in the available material; human review may find evidence outside the extracted text.",
-        "page": null,
-        "pages": [],
-        "paraphrase": "No reproducible review or selection methodology was detected.",
-        "section": null,
-        "signal_type": "missing",
-        "source_blocks": [],
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0006"
+        ],
+        "excerpt": "xploration), which resolves a query\nin three stages. It derives a research plan and issues one\nsearch call per sub-plan to Semantic Scholar (Kinney et al.\n2023), keeping the top results as seeds \u2013the only stage that\ntouches an external service. It expands the seeds to their\n1.5-hop citation neighborhood,the seeds,their references\nandciting papers, and every edge among them to form an\nevidence graph. Raw citations are often perfunctory, tan-\ngential, or purely methodological (Moravcsik and Muruge-\nsan 1975; Jurgens et al. 2018), and citation counts follow a\nrich-get-richer dynamic(Barab\u00e1si and Albert1999): aheav-\nily cited paper draws edges through sheer popularity, so a\nnaive walk pools relevance on such hubs and drifts toward\nolder work regardless of how well either grounds the query.\nCrasecounters both, scoring every edge by how strongly\nthe cited paper's atomic claims ground the ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Introduction",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "d152c383e8f44f84595e16bb6cf6a0bf56465632c88da693767d1201fce8d291",
+            "evidence_id": "Ee3b5a780bc761c5c-B0006",
+            "pages": [
+              1
+            ],
+            "section": "Introduction",
+            "section_role": "introduction",
+            "source_spans": [
+              {
+                "end": 3589,
+                "page": 1,
+                "section": "Introduction",
+                "section_index": 2,
+                "start": 2694,
+                "text": "xploration), which resolves a query\nin three stages. It derives a research plan and issues one\nsearch call per sub-plan to Semantic Scholar (Kinney et al.\n2023), keeping the top results as seeds \u2013the only stage that\ntouches an external service. It expands the seeds to their\n1.5-hop citation neighborhood,the seeds,their references\nandciting papers, and every edge among them to form an\nevidence graph. Raw citations are often perfunctory, tan-\ngential, or purely methodological (Moravcsik and Muruge-\nsan 1975; Jurgens et al. 2018), and citation counts follow a\nrich-get-richer dynamic(Barab\u00e1si and Albert1999): aheav-\nily cited paper draws edges through sheer popularity, so a\nnaive walk pools relevance on such hubs and drifts toward\nolder work regardless of how well either grounds the query.\nCrasecounters both, scoring every edge by how strongly\nthe cited paper's atomic claims ground the "
+              }
+            ],
+            "text": "xploration), which resolves a query\nin three stages. It derives a research plan and issues one\nsearch call per sub-plan to Semantic Scholar (Kinney et al.\n2023), keeping the top results as seeds \u2013the only stage that\ntouches an external service. It expands the seeds to their\n1.5-hop citation neighborhood,the seeds,their references\nandciting papers, and every edge among them to form an\nevidence graph. Raw citations are often perfunctory, tan-\ngential, or purely methodological (Moravcsik and Muruge-\nsan 1975; Jurgens et al. 2018), and citation counts follow a\nrich-get-richer dynamic(Barab\u00e1si and Albert1999): aheav-\nily cited paper draws edges through sheer popularity, so a\nnaive walk pools relevance on such hubs and drifts toward\nolder work regardless of how well either grounds the query.\nCrasecounters both, scoring every edge by how strongly\nthe cited paper's atomic claims ground the "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0007"
+        ],
+        "excerpt": "citing paper's,\nso a popular but tangential hub is down-weighted or pruned\nrather than rewarded for its degree, then ranking what re-\nmains with a recency-aware Personalized PageRank (Page\narXiv:2608.24809v1  [cs.CL]  25 Aug 2026\netal.1999;Haveliwala2002)orSALSA(LempelandMoran\n2001) whose weights balance this coverage affinity against\nanagedecay.Thisclaim-levelreweightingisthecentralnov-\nelty, and it splitsCraseinto a trusted part and a checkable\none.Thegraphconstruction,pruningrule,andrankingwalk\nare fixed and deterministic, with no free choice left to the\nmodel; the model supplies only local judgments,the plan,\ntheclaims,andtheper-edgeentailmentscores,eachverifi-\nableonitsown.Sotheboundaryandstoppingpointarefixed\nratherthanmodel-chosen,theedgeweightsrecordwhyeach\npaper was kept or cut, and the model drives external search\nonly at seed construction.Crasedoes not make its judg-\nments ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 1,
+        "pages": [
+          1,
+          2
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Introduction",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "75508908da667c42fd8d88ba08be6089ee9b0ffde5c0a940509529dfe14c3841",
+            "evidence_id": "Ee3b5a780bc761c5c-B0007",
+            "pages": [
+              1,
+              2
+            ],
+            "section": "Introduction",
+            "section_role": "introduction",
+            "source_spans": [
+              {
+                "end": 3818,
+                "page": 1,
+                "section": "Introduction",
+                "section_index": 2,
+                "start": 3589,
+                "text": "citing paper's,\nso a popular but tangential hub is down-weighted or pruned\nrather than rewarded for its degree, then ranking what re-\nmains with a recency-aware Personalized PageRank (Page\narXiv:2608.24809v1  [cs.CL]  25 Aug 2026"
+              },
+              {
+                "end": 667,
+                "page": 2,
+                "section": "Introduction",
+                "section_index": 3,
+                "start": 0,
+                "text": "etal.1999;Haveliwala2002)orSALSA(LempelandMoran\n2001) whose weights balance this coverage affinity against\nanagedecay.Thisclaim-levelreweightingisthecentralnov-\nelty, and it splitsCraseinto a trusted part and a checkable\none.Thegraphconstruction,pruningrule,andrankingwalk\nare fixed and deterministic, with no free choice left to the\nmodel; the model supplies only local judgments,the plan,\ntheclaims,andtheper-edgeentailmentscores,eachverifi-\nableonitsown.Sotheboundaryandstoppingpointarefixed\nratherthanmodel-chosen,theedgeweightsrecordwhyeach\npaper was kept or cut, and the model drives external search\nonly at seed construction.Crasedoes not make its judg-\nments "
+              }
+            ],
+            "text": "citing paper's,\nso a popular but tangential hub is down-weighted or pruned\nrather than rewarded for its degree, then ranking what re-\nmains with a recency-aware Personalized PageRank (Page\narXiv:2608.24809v1  [cs.CL]  25 Aug 2026\netal.1999;Haveliwala2002)orSALSA(LempelandMoran\n2001) whose weights balance this coverage affinity against\nanagedecay.Thisclaim-levelreweightingisthecentralnov-\nelty, and it splitsCraseinto a trusted part and a checkable\none.Thegraphconstruction,pruningrule,andrankingwalk\nare fixed and deterministic, with no free choice left to the\nmodel; the model supplies only local judgments,the plan,\ntheclaims,andtheper-edgeentailmentscores,eachverifi-\nableonitsown.Sotheboundaryandstoppingpointarefixed\nratherthanmodel-chosen,theedgeweightsrecordwhyeach\npaper was kept or cut, and the model drives external search\nonly at seed construction.Crasedoes not make its judg-\nments "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0019"
+        ],
+        "excerpt": "it retrieves the topmpapers from an\nexternal index and forms their union as the seed setS. This\nis the only stage that uses an external search service.\nStage 2 (Guided graph expansion):CraseexpandsStoits\n1.5-hopcitationneighborhoodtoconstructanevidencegraph\nG= (V, E). Each citation edge is weighted by claim-level\nsupportbetweenthecitingandcitedpapersusingafine-tuned\nentailment model. Low-support edges are pruned, yielding\na graph that reflectsevidence-informedrelationships rather\nthan citation structure alone.\nStage 3 (Ranking and output):Finally,Craseranksthere-\ntainedpapersusingaquery-personalized,recency-awareran-\ndom walk overGand returns the topkpapers asP q. The\nranking module is general: we use standard personalized\ngraph-rankingmethods(Pageetal.1999;LempelandMoran\n2001), but others can be plugged in.\nPlan and seed construction\nThe first stage ofCraseconverts a query into a small ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Related Work",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "93f363d0ef80ed5c1e234032ce7dd2ed810dcaaf5c8cf198243b54c8b1240006",
+            "evidence_id": "Ee3b5a780bc761c5c-B0019",
+            "pages": [
+              3
+            ],
+            "section": "Related Work",
+            "section_role": "related",
+            "source_spans": [
+              {
+                "end": 2759,
+                "page": 3,
+                "section": "Related Work",
+                "section_index": 8,
+                "start": 1859,
+                "text": "it retrieves the topmpapers from an\nexternal index and forms their union as the seed setS. This\nis the only stage that uses an external search service.\nStage 2 (Guided graph expansion):CraseexpandsStoits\n1.5-hopcitationneighborhoodtoconstructanevidencegraph\nG= (V, E). Each citation edge is weighted by claim-level\nsupportbetweenthecitingandcitedpapersusingafine-tuned\nentailment model. Low-support edges are pruned, yielding\na graph that reflectsevidence-informedrelationships rather\nthan citation structure alone.\nStage 3 (Ranking and output):Finally,Craseranksthere-\ntainedpapersusingaquery-personalized,recency-awareran-\ndom walk overGand returns the topkpapers asP q. The\nranking module is general: we use standard personalized\ngraph-rankingmethods(Pageetal.1999;LempelandMoran\n2001), but others can be plugged in.\nPlan and seed construction\nThe first stage ofCraseconverts a query into a small "
+              }
+            ],
+            "text": "it retrieves the topmpapers from an\nexternal index and forms their union as the seed setS. This\nis the only stage that uses an external search service.\nStage 2 (Guided graph expansion):CraseexpandsStoits\n1.5-hopcitationneighborhoodtoconstructanevidencegraph\nG= (V, E). Each citation edge is weighted by claim-level\nsupportbetweenthecitingandcitedpapersusingafine-tuned\nentailment model. Low-support edges are pruned, yielding\na graph that reflectsevidence-informedrelationships rather\nthan citation structure alone.\nStage 3 (Ranking and output):Finally,Craseranksthere-\ntainedpapersusingaquery-personalized,recency-awareran-\ndom walk overGand returns the topkpapers asP q. The\nranking module is general: we use standard personalized\ngraph-rankingmethods(Pageetal.1999;LempelandMoran\n2001), but others can be plugged in.\nPlan and seed construction\nThe first stage ofCraseconverts a query into a small "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0022"
+        ],
+        "excerpt": "assess\nwhetherthecitedpaperactuallysupportsthemainclaimsof\nthe citing paper. To do so, we extract a small set of atomic\nclaimsfromeachpaper,estimateclaim-levelsupportusinga\nscientific entailment model, and aggregate these scores into\nacoverageaffinity\u2206(u, v).Wethenusethisaffinitytoprune\nunsupported edges and isolated nodes, and to weight the\nremaining graph for ranking.\nClaim extraction: We represent each paperp\u2208Vby a\nsmall set of atomic claims extracted from its title, abstract,\nand introduction usingQwen2.5-32B-Instruct(Qwen 2025)\nmodel:\nC(p) ={c p1, . . . , cpnp }, n p =|C(p)| \u2208 {4,5},(1)\nEachc pi is a self-contained statement of a principal method,\nfinding, or quantitative result. Restricting the representation\nto a few contribution-level claims filters background and\nrelated-work content that may introduce noise into subse-\nquent grounding scores. The extraction prompt is ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Related Work",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "9f55df12d36ad6ad8607a7d80425e5d9d45a25e1c19e3f9467b041baefec6b79",
+            "evidence_id": "Ee3b5a780bc761c5c-B0022",
+            "pages": [
+              3
+            ],
+            "section": "Related Work",
+            "section_role": "related",
+            "source_spans": [
+              {
+                "end": 5437,
+                "page": 3,
+                "section": "Related Work",
+                "section_index": 8,
+                "start": 4547,
+                "text": "assess\nwhetherthecitedpaperactuallysupportsthemainclaimsof\nthe citing paper. To do so, we extract a small set of atomic\nclaimsfromeachpaper,estimateclaim-levelsupportusinga\nscientific entailment model, and aggregate these scores into\nacoverageaffinity\u2206(u, v).Wethenusethisaffinitytoprune\nunsupported edges and isolated nodes, and to weight the\nremaining graph for ranking.\nClaim extraction: We represent each paperp\u2208Vby a\nsmall set of atomic claims extracted from its title, abstract,\nand introduction usingQwen2.5-32B-Instruct(Qwen 2025)\nmodel:\nC(p) ={c p1, . . . , cpnp }, n p =|C(p)| \u2208 {4,5},(1)\nEachc pi is a self-contained statement of a principal method,\nfinding, or quantitative result. Restricting the representation\nto a few contribution-level claims filters background and\nrelated-work content that may introduce noise into subse-\nquent grounding scores. The extraction prompt is "
+              }
+            ],
+            "text": "assess\nwhetherthecitedpaperactuallysupportsthemainclaimsof\nthe citing paper. To do so, we extract a small set of atomic\nclaimsfromeachpaper,estimateclaim-levelsupportusinga\nscientific entailment model, and aggregate these scores into\nacoverageaffinity\u2206(u, v).Wethenusethisaffinitytoprune\nunsupported edges and isolated nodes, and to weight the\nremaining graph for ranking.\nClaim extraction: We represent each paperp\u2208Vby a\nsmall set of atomic claims extracted from its title, abstract,\nand introduction usingQwen2.5-32B-Instruct(Qwen 2025)\nmodel:\nC(p) ={c p1, . . . , cpnp }, n p =|C(p)| \u2208 {4,5},(1)\nEachc pi is a self-contained statement of a principal method,\nfinding, or quantitative result. Restricting the representation\nto a few contribution-level claims filters background and\nrelated-work content that may introduce noise into subse-\nquent grounding scores. The extraction prompt is "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0023"
+        ],
+        "excerpt": "provided\ninthesuppmat.Thisstepisoneoftheprimenoveltiesintro-\nduced inCrase.\nEntailment model: The core operation in this stage is de-\ntermining whether one scientific claim provides evidential\ngrounding for another. Generic textual entailment models\nare trained largely on everyday natural language and may\ntransferpoorlytodense,terminology-heavyscientificclaims.\nWe therefore fine-tune a dedicated entailment model for this\nsetting. We useMsciNLI(Sadat and Caragea 2024) and\nSciNLI(Sadat and Caragea 2022), which provide premise\u2013\nhypothesis pairs with entailment labels, and adapt them to\nour claim-grounding formulation. Specifically, we fine-tune\nWhat are the \nlatest approaches \nto AI alignment \nbeyond RLHF?\n1. alternatives to RLHF\n2. non-RLHF alignment\n3. post-RLHF alignment\n4. emerging alignment \napproaches\nLLM\nLLM\nReview, Feedback\nTool calling\nAccumulate \nresearch \npapers\nIterative \ntool ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 3,
+        "pages": [
+          3,
+          4
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Related Work",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "0c5f33e9e4fb84236fbeaa483d83df82cfc7d7a6673b6fd9fa7891cb5b4dd3c3",
+            "evidence_id": "Ee3b5a780bc761c5c-B0023",
+            "pages": [
+              3,
+              4
+            ],
+            "section": "Related Work",
+            "section_role": "related",
+            "source_spans": [
+              {
+                "end": 6086,
+                "page": 3,
+                "section": "Related Work",
+                "section_index": 8,
+                "start": 5437,
+                "text": "provided\ninthesuppmat.Thisstepisoneoftheprimenoveltiesintro-\nduced inCrase.\nEntailment model: The core operation in this stage is de-\ntermining whether one scientific claim provides evidential\ngrounding for another. Generic textual entailment models\nare trained largely on everyday natural language and may\ntransferpoorlytodense,terminology-heavyscientificclaims.\nWe therefore fine-tune a dedicated entailment model for this\nsetting. We useMsciNLI(Sadat and Caragea 2024) and\nSciNLI(Sadat and Caragea 2022), which provide premise\u2013\nhypothesis pairs with entailment labels, and adapt them to\nour claim-grounding formulation. Specifically, we fine-tune"
+              },
+              {
+                "end": 249,
+                "page": 4,
+                "section": "Related Work",
+                "section_index": 9,
+                "start": 0,
+                "text": "What are the \nlatest approaches \nto AI alignment \nbeyond RLHF?\n1. alternatives to RLHF\n2. non-RLHF alignment\n3. post-RLHF alignment\n4. emerging alignment \napproaches\nLLM\nLLM\nReview, Feedback\nTool calling\nAccumulate \nresearch \npapers\nIterative \ntool "
+              }
+            ],
+            "text": "provided\ninthesuppmat.Thisstepisoneoftheprimenoveltiesintro-\nduced inCrase.\nEntailment model: The core operation in this stage is de-\ntermining whether one scientific claim provides evidential\ngrounding for another. Generic textual entailment models\nare trained largely on everyday natural language and may\ntransferpoorlytodense,terminology-heavyscientificclaims.\nWe therefore fine-tune a dedicated entailment model for this\nsetting. We useMsciNLI(Sadat and Caragea 2024) and\nSciNLI(Sadat and Caragea 2022), which provide premise\u2013\nhypothesis pairs with entailment labels, and adapt them to\nour claim-grounding formulation. Specifically, we fine-tune\nWhat are the \nlatest approaches \nto AI alignment \nbeyond RLHF?\n1. alternatives to RLHF\n2. non-RLHF alignment\n3. post-RLHF alignment\n4. emerging alignment \napproaches\nLLM\nLLM\nReview, Feedback\nTool calling\nAccumulate \nresearch \npapers\nIterative \ntool "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0024"
+        ],
+        "excerpt": "use\nSubqueries by planner\nPlanner\nTool calling\nAccumulate research \nseed papers\n Citation network\nEdge \npruning\nRanking relevant \npapers\nDeep Reinforcement Learning \nfrom Human Preferences\nTraining Language Models to \nFollow Instructions with Human \nFeedback\nA Survey of Reinforcement \nLearning from Human Feedback\nDirect Preference Optimization: \nYour Language Model Is \nSecretly a Reward Model\nResearch papers\nResearch papers\nIterative Label Refinement \nMatters More than Preference \nOptimization under Weak \nSupervision\nWeak-to-Strong Preference \nOptimization: Stealing Reward \nfrom Weak Aligned Model\nProcess-based Self-Rewarding \nLanguage Models\nScaling Laws for Scalable \nOversight\nTraditional Deep Research Agent\nCitation-guided ResearchAgent for Scholarly \nExploration(ours)\nFigure 1:Unlike deep research agents that repeatedly search until the model decides to stop,Craseperforms a seeded ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 4,
+        "pages": [
+          4
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Related Work",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "00f89a93e1729f9fc0950e829a0b37a3db0289dc89a65258cd9bbdb454fd5fa8",
+            "evidence_id": "Ee3b5a780bc761c5c-B0024",
+            "pages": [
+              4
+            ],
+            "section": "Related Work",
+            "section_role": "related",
+            "source_spans": [
+              {
+                "end": 1147,
+                "page": 4,
+                "section": "Related Work",
+                "section_index": 9,
+                "start": 249,
+                "text": "use\nSubqueries by planner\nPlanner\nTool calling\nAccumulate research \nseed papers\n Citation network\nEdge \npruning\nRanking relevant \npapers\nDeep Reinforcement Learning \nfrom Human Preferences\nTraining Language Models to \nFollow Instructions with Human \nFeedback\nA Survey of Reinforcement \nLearning from Human Feedback\nDirect Preference Optimization: \nYour Language Model Is \nSecretly a Reward Model\nResearch papers\nResearch papers\nIterative Label Refinement \nMatters More than Preference \nOptimization under Weak \nSupervision\nWeak-to-Strong Preference \nOptimization: Stealing Reward \nfrom Weak Aligned Model\nProcess-based Self-Rewarding \nLanguage Models\nScaling Laws for Scalable \nOversight\nTraditional Deep Research Agent\nCitation-guided ResearchAgent for Scholarly \nExploration(ours)\nFigure 1:Unlike deep research agents that repeatedly search until the model decides to stop,Craseperforms a seeded "
+              }
+            ],
+            "text": "use\nSubqueries by planner\nPlanner\nTool calling\nAccumulate research \nseed papers\n Citation network\nEdge \npruning\nRanking relevant \npapers\nDeep Reinforcement Learning \nfrom Human Preferences\nTraining Language Models to \nFollow Instructions with Human \nFeedback\nA Survey of Reinforcement \nLearning from Human Feedback\nDirect Preference Optimization: \nYour Language Model Is \nSecretly a Reward Model\nResearch papers\nResearch papers\nIterative Label Refinement \nMatters More than Preference \nOptimization under Weak \nSupervision\nWeak-to-Strong Preference \nOptimization: Stealing Reward \nfrom Weak Aligned Model\nProcess-based Self-Rewarding \nLanguage Models\nScaling Laws for Scalable \nOversight\nTraditional Deep Research Agent\nCitation-guided ResearchAgent for Scholarly \nExploration(ours)\nFigure 1:Unlike deep research agents that repeatedly search until the model decides to stop,Craseperforms a seeded "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0025"
+        ],
+        "excerpt": "search, constructs a\n1.5-hop citation graph, prunes unsupported edges, and ranks papers with a recency-aware walk.\nQwen2.5-3B-Instructand evaluate it on the test sets\nofbothdatasets,whereitachievesF1scoresof0.8and0.83,\nrespectively. We denote the resulting scoring function by\nent(\u00b7 | \u00b7)anduseitbelowtoscoreclaimpairsalongeachci-\ntation edge. Full training and evaluation details are provided\nin the experiments section.\nClaim-level entailment:We apply the entailment model to\neach citation edge at the claim level. Consider a directed\nedge(u, v)\u2208E, whereuis thecitingpaper andvthecited\npaper, with claim setsC(u) ={c u1 , . . . , cunu }andC(v) =\n{cv1, . . . , cvnv }. We compute an entailment matrixM(u,v) \u2208\n[0,1] nu\u00d7nv whose entry\nM (u,v)ij = ent\u0000cui |c vj \u0001 (2)\nwhereM (u,v)ij measureshowstronglythereferenceclaimc vj\ngrounds the citing paper's claimcui. Sincen u, nv \u22645, the\nmatrix contains at ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 4,
+        "pages": [
+          4
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Related Work",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "91c82e4b35e3ca1f125fd088319cb93413c1d94696db4bc45b1d7a9e588fd4e9",
+            "evidence_id": "Ee3b5a780bc761c5c-B0025",
+            "pages": [
+              4
+            ],
+            "section": "Related Work",
+            "section_role": "related",
+            "source_spans": [
+              {
+                "end": 2045,
+                "page": 4,
+                "section": "Related Work",
+                "section_index": 9,
+                "start": 1147,
+                "text": "search, constructs a\n1.5-hop citation graph, prunes unsupported edges, and ranks papers with a recency-aware walk.\nQwen2.5-3B-Instructand evaluate it on the test sets\nofbothdatasets,whereitachievesF1scoresof0.8and0.83,\nrespectively. We denote the resulting scoring function by\nent(\u00b7 | \u00b7)anduseitbelowtoscoreclaimpairsalongeachci-\ntation edge. Full training and evaluation details are provided\nin the experiments section.\nClaim-level entailment:We apply the entailment model to\neach citation edge at the claim level. Consider a directed\nedge(u, v)\u2208E, whereuis thecitingpaper andvthecited\npaper, with claim setsC(u) ={c u1 , . . . , cunu }andC(v) =\n{cv1, . . . , cvnv }. We compute an entailment matrixM(u,v) \u2208\n[0,1] nu\u00d7nv whose entry\nM (u,v)ij = ent\u0000cui |c vj \u0001 (2)\nwhereM (u,v)ij measureshowstronglythereferenceclaimc vj\ngrounds the citing paper's claimcui. Sincen u, nv \u22645, the\nmatrix contains at "
+              }
+            ],
+            "text": "search, constructs a\n1.5-hop citation graph, prunes unsupported edges, and ranks papers with a recency-aware walk.\nQwen2.5-3B-Instructand evaluate it on the test sets\nofbothdatasets,whereitachievesF1scoresof0.8and0.83,\nrespectively. We denote the resulting scoring function by\nent(\u00b7 | \u00b7)anduseitbelowtoscoreclaimpairsalongeachci-\ntation edge. Full training and evaluation details are provided\nin the experiments section.\nClaim-level entailment:We apply the entailment model to\neach citation edge at the claim level. Consider a directed\nedge(u, v)\u2208E, whereuis thecitingpaper andvthecited\npaper, with claim setsC(u) ={c u1 , . . . , cunu }andC(v) =\n{cv1, . . . , cvnv }. We compute an entailment matrixM(u,v) \u2208\n[0,1] nu\u00d7nv whose entry\nM (u,v)ij = ent\u0000cui |c vj \u0001 (2)\nwhereM (u,v)ij measureshowstronglythereferenceclaimc vj\ngrounds the citing paper's claimcui. Sincen u, nv \u22645, the\nmatrix contains at "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0026"
+        ],
+        "excerpt": "most25entries. We obtain all entries in\na single model call per edge, returned as JSON, rather than\nmakingn unv separate calls, keeping the number of model\ncalls linear in the number of edges.\nClaim support and coverage affinity:We next determine\nhow strongly a referencevgrounds the claims of the citing\npaperu. Given a support threshold\u03b8\u2208[0,1], a claimc ui is\nconsideredsupportedbyvifatleastoneclaimofventailsit\nabove this threshold. We define\nsi(u, v) =1\n\u0014\nmax\n1\u2264j\u2264nv\nM (u,v)ij \u2265\u03b8\n\u0015\n,(3)\nwhere the row-wise maximum allows any single claim ofv\nto provide sufficient grounding forcui. We then measure the\ncoverage affinityof the citation edge(u, v)as the fraction of\nclaims inusupported byv:\n\u2206(u, v) = 1nu\nnuX\ni=1\nsi(u, v)\u2208[0,1].(4)\nThus,\u2206(u, v) = 1whenvgrounds every claim ofuand\n0when it grounds none. Since\u2206(u, v)depends only on\ntheentailmentmatrixM ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 4,
+        "pages": [
+          4
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Related Work",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "2663a953b7187cf29a879ff6df37bbf5c2a7c925ac7854a684c9734d7b96e16c",
+            "evidence_id": "Ee3b5a780bc761c5c-B0026",
+            "pages": [
+              4
+            ],
+            "section": "Related Work",
+            "section_role": "related",
+            "source_spans": [
+              {
+                "end": 2899,
+                "page": 4,
+                "section": "Related Work",
+                "section_index": 9,
+                "start": 2045,
+                "text": "most25entries. We obtain all entries in\na single model call per edge, returned as JSON, rather than\nmakingn unv separate calls, keeping the number of model\ncalls linear in the number of edges.\nClaim support and coverage affinity:We next determine\nhow strongly a referencevgrounds the claims of the citing\npaperu. Given a support threshold\u03b8\u2208[0,1], a claimc ui is\nconsideredsupportedbyvifatleastoneclaimofventailsit\nabove this threshold. We define\nsi(u, v) =1\n\u0014\nmax\n1\u2264j\u2264nv\nM (u,v)ij \u2265\u03b8\n\u0015\n,(3)\nwhere the row-wise maximum allows any single claim ofv\nto provide sufficient grounding forcui. We then measure the\ncoverage affinityof the citation edge(u, v)as the fraction of\nclaims inusupported byv:\n\u2206(u, v) = 1nu\nnuX\ni=1\nsi(u, v)\u2208[0,1].(4)\nThus,\u2206(u, v) = 1whenvgrounds every claim ofuand\n0when it grounds none. Since\u2206(u, v)depends only on\ntheentailmentmatrixM "
+              }
+            ],
+            "text": "most25entries. We obtain all entries in\na single model call per edge, returned as JSON, rather than\nmakingn unv separate calls, keeping the number of model\ncalls linear in the number of edges.\nClaim support and coverage affinity:We next determine\nhow strongly a referencevgrounds the claims of the citing\npaperu. Given a support threshold\u03b8\u2208[0,1], a claimc ui is\nconsideredsupportedbyvifatleastoneclaimofventailsit\nabove this threshold. We define\nsi(u, v) =1\n\u0014\nmax\n1\u2264j\u2264nv\nM (u,v)ij \u2265\u03b8\n\u0015\n,(3)\nwhere the row-wise maximum allows any single claim ofv\nto provide sufficient grounding forcui. We then measure the\ncoverage affinityof the citation edge(u, v)as the fraction of\nclaims inusupported byv:\n\u2206(u, v) = 1nu\nnuX\ni=1\nsi(u, v)\u2208[0,1].(4)\nThus,\u2206(u, v) = 1whenvgrounds every claim ofuand\n0when it grounds none. Since\u2206(u, v)depends only on\ntheentailmentmatrixM "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0027"
+        ],
+        "excerpt": "(u,v),eachedgeweightiscomputed\nindependentlyofotherreferencesandisinvarianttoprocess-\ning order. Multiple references may therefore receive credit\nfor grounding the same claim.\nEdge and node pruning:We prune every edge with\n\u2206(u, v)\u2264\u03c4, using\u03c4= 0as a conservative default, so\nthat we discard an edge exactly whenvgrounds no claim\nofu. We then remove any node left without incident edges,\nsince such a node can lie on no evidential path and cannot\ncontributetoranking.Theretainedaffinity\u2206(u, v)isexactly\nthe value used in the ranking weight\nw(u\u2192v) = \u2206(u, v)\u00b7age(v) \u2212\u03b2,(5)\nwhich couples semantic coverage with recency (Hu et al.\n2021)andcarriesthepruned,reweightedgraphintotherank-\ning stage.\nSource ranking on the evidence graph\nThe final stage ofCraseproduces the ranked result setPq\nfrom the weighted evidence graph. Guided graph expansion\nyields a directed graphG= (V, E)in which each edge\nu\u2192vcarries ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 4,
+        "pages": [
+          4
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Related Work",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "f3e4538f7f5f7c8cce7628683316a41cd4ae222312c979f33204d81c511d7be1",
+            "evidence_id": "Ee3b5a780bc761c5c-B0027",
+            "pages": [
+              4
+            ],
+            "section": "Related Work",
+            "section_role": "related",
+            "source_spans": [
+              {
+                "end": 3799,
+                "page": 4,
+                "section": "Related Work",
+                "section_index": 9,
+                "start": 2899,
+                "text": "(u,v),eachedgeweightiscomputed\nindependentlyofotherreferencesandisinvarianttoprocess-\ning order. Multiple references may therefore receive credit\nfor grounding the same claim.\nEdge and node pruning:We prune every edge with\n\u2206(u, v)\u2264\u03c4, using\u03c4= 0as a conservative default, so\nthat we discard an edge exactly whenvgrounds no claim\nofu. We then remove any node left without incident edges,\nsince such a node can lie on no evidential path and cannot\ncontributetoranking.Theretainedaffinity\u2206(u, v)isexactly\nthe value used in the ranking weight\nw(u\u2192v) = \u2206(u, v)\u00b7age(v) \u2212\u03b2,(5)\nwhich couples semantic coverage with recency (Hu et al.\n2021)andcarriesthepruned,reweightedgraphintotherank-\ning stage.\nSource ranking on the evidence graph\nThe final stage ofCraseproduces the ranked result setPq\nfrom the weighted evidence graph. Guided graph expansion\nyields a directed graphG= (V, E)in which each edge\nu\u2192vcarries "
+              }
+            ],
+            "text": "(u,v),eachedgeweightiscomputed\nindependentlyofotherreferencesandisinvarianttoprocess-\ning order. Multiple references may therefore receive credit\nfor grounding the same claim.\nEdge and node pruning:We prune every edge with\n\u2206(u, v)\u2264\u03c4, using\u03c4= 0as a conservative default, so\nthat we discard an edge exactly whenvgrounds no claim\nofu. We then remove any node left without incident edges,\nsince such a node can lie on no evidential path and cannot\ncontributetoranking.Theretainedaffinity\u2206(u, v)isexactly\nthe value used in the ranking weight\nw(u\u2192v) = \u2206(u, v)\u00b7age(v) \u2212\u03b2,(5)\nwhich couples semantic coverage with recency (Hu et al.\n2021)andcarriesthepruned,reweightedgraphintotherank-\ning stage.\nSource ranking on the evidence graph\nThe final stage ofCraseproduces the ranked result setPq\nfrom the weighted evidence graph. Guided graph expansion\nyields a directed graphG= (V, E)in which each edge\nu\u2192vcarries "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0028"
+        ],
+        "excerpt": "the weightw(u\u2192v)of Eq. 5, coupling the\ncoverage affinity\u2206(u, v)with the recency termage(v)\u2212\u03b2.\nThe ranking stage is modular.Craseoperates on the result-\ning weighted graph and can therefore be paired with dif-\nferent graph-based ranking algorithms. In our experiments,\nweconsiderPersonalizedPageRank(PPR)andSALSA,and\nusePPRastheprimaryrankingmechanism.PPRpropagates\nrelevance from the seed papers through the weighted edges\nofG.Normalizingtheoutgoingedgeweightsgivesthetran-\nsition probabilityP(u\u2192v) = w(u\u2192v)P\nv\u2032 w(u\u2192v\u2032) which formsthe row-stochastic matrixW. For any dangling node, we re-place its row with the personalization distribution to keep\nWstochastic. We anchor the walk to the query through a\npersonalization vectorp, a distribution overVconcentrated\non the seed setS. Givenpand ateleportation probability\n\u03b1\u2208(0,1), the PPR score vector\u03c0satisfies the fixed-point\nequation.\n\u03c0(v) = ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 4,
+        "pages": [
+          4,
+          5
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Related Work",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "6aac57581968bb1470a2565022720058ae7fcdd9fb4112aab7e2fcc39cf3056a",
+            "evidence_id": "Ee3b5a780bc761c5c-B0028",
+            "pages": [
+              4,
+              5
+            ],
+            "section": "Related Work",
+            "section_role": "related",
+            "source_spans": [
+              {
+                "end": 4387,
+                "page": 4,
+                "section": "Related Work",
+                "section_index": 9,
+                "start": 3799,
+                "text": "the weightw(u\u2192v)of Eq. 5, coupling the\ncoverage affinity\u2206(u, v)with the recency termage(v)\u2212\u03b2.\nThe ranking stage is modular.Craseoperates on the result-\ning weighted graph and can therefore be paired with dif-\nferent graph-based ranking algorithms. In our experiments,\nweconsiderPersonalizedPageRank(PPR)andSALSA,and\nusePPRastheprimaryrankingmechanism.PPRpropagates\nrelevance from the seed papers through the weighted edges\nofG.Normalizingtheoutgoingedgeweightsgivesthetran-\nsition probabilityP(u\u2192v) = w(u\u2192v)P\nv\u2032 w(u\u2192v\u2032) which formsthe row-stochastic matrixW. For any dangling node, we re-"
+              },
+              {
+                "end": 301,
+                "page": 5,
+                "section": "Related Work",
+                "section_index": 10,
+                "start": 0,
+                "text": "place its row with the personalization distribution to keep\nWstochastic. We anchor the walk to the query through a\npersonalization vectorp, a distribution overVconcentrated\non the seed setS. Givenpand ateleportation probability\n\u03b1\u2208(0,1), the PPR score vector\u03c0satisfies the fixed-point\nequation.\n\u03c0(v) = "
+              }
+            ],
+            "text": "the weightw(u\u2192v)of Eq. 5, coupling the\ncoverage affinity\u2206(u, v)with the recency termage(v)\u2212\u03b2.\nThe ranking stage is modular.Craseoperates on the result-\ning weighted graph and can therefore be paired with dif-\nferent graph-based ranking algorithms. In our experiments,\nweconsiderPersonalizedPageRank(PPR)andSALSA,and\nusePPRastheprimaryrankingmechanism.PPRpropagates\nrelevance from the seed papers through the weighted edges\nofG.Normalizingtheoutgoingedgeweightsgivesthetran-\nsition probabilityP(u\u2192v) = w(u\u2192v)P\nv\u2032 w(u\u2192v\u2032) which formsthe row-stochastic matrixW. For any dangling node, we re-place its row with the personalization distribution to keep\nWstochastic. We anchor the walk to the query through a\npersonalization vectorp, a distribution overVconcentrated\non the seed setS. Givenpand ateleportation probability\n\u03b1\u2208(0,1), the PPR score vector\u03c0satisfies the fixed-point\nequation.\n\u03c0(v) = "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0030"
+        ],
+        "excerpt": "collect its title, publication year, abstract,\nand authors, and parse the introduction from the PDF with\nGROBID (gro 2008\u20132026). The title, abstract, and intro-\nductionformthetextualrepresentationt(p)usedthroughout\nCrase, and the publication year supplies theagein Eq. 5.\nTest datasets: We evaluateCraseon three test sets that\ndiffer mainly in how their queries and ground-truth papers\nare obtained. Each query carries a set of relevant papers as\nground-truth.WerestrictbothqueriesandgroundtruthtoC\nthusevaluatingallmethodsagainstthesamecandidatepool.\nLitSearch:LitSearch (Ajith et al. 2024) pairs literature-\nsearch queries with their relevant ground-truth papers; we\nuse its manualACLandICLRsplits (155 and 91 queries).\nRestricting each query's ground truth toCand dropping\nqueriesleftwithnoneyields114ACLand60ICLRqueries.\narXivset:Oursecondsetisbuiltfrom98paperssubmitted\nto the eight categories ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 5,
+        "pages": [
+          5
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Related Work",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "c78519c93992756b5f921527c4a1e521cad4dd06f29399f7da0fe988f1a8b086",
+            "evidence_id": "Ee3b5a780bc761c5c-B0030",
+            "pages": [
+              5
+            ],
+            "section": "Related Work",
+            "section_role": "related",
+            "source_spans": [
+              {
+                "end": 2099,
+                "page": 5,
+                "section": "Related Work",
+                "section_index": 10,
+                "start": 1200,
+                "text": "collect its title, publication year, abstract,\nand authors, and parse the introduction from the PDF with\nGROBID (gro 2008\u20132026). The title, abstract, and intro-\nductionformthetextualrepresentationt(p)usedthroughout\nCrase, and the publication year supplies theagein Eq. 5.\nTest datasets: We evaluateCraseon three test sets that\ndiffer mainly in how their queries and ground-truth papers\nare obtained. Each query carries a set of relevant papers as\nground-truth.WerestrictbothqueriesandgroundtruthtoC\nthusevaluatingallmethodsagainstthesamecandidatepool.\nLitSearch:LitSearch (Ajith et al. 2024) pairs literature-\nsearch queries with their relevant ground-truth papers; we\nuse its manualACLandICLRsplits (155 and 91 queries).\nRestricting each query's ground truth toCand dropping\nqueriesleftwithnoneyields114ACLand60ICLRqueries.\narXivset:Oursecondsetisbuiltfrom98paperssubmitted\nto the eight categories "
+              }
+            ],
+            "text": "collect its title, publication year, abstract,\nand authors, and parse the introduction from the PDF with\nGROBID (gro 2008\u20132026). The title, abstract, and intro-\nductionformthetextualrepresentationt(p)usedthroughout\nCrase, and the publication year supplies theagein Eq. 5.\nTest datasets: We evaluateCraseon three test sets that\ndiffer mainly in how their queries and ground-truth papers\nare obtained. Each query carries a set of relevant papers as\nground-truth.WerestrictbothqueriesandgroundtruthtoC\nthusevaluatingallmethodsagainstthesamecandidatepool.\nLitSearch:LitSearch (Ajith et al. 2024) pairs literature-\nsearch queries with their relevant ground-truth papers; we\nuse its manualACLandICLRsplits (155 and 91 queries).\nRestricting each query's ground truth toCand dropping\nqueriesleftwithnoneyields114ACLand60ICLRqueries.\narXivset:Oursecondsetisbuiltfrom98paperssubmitted\nto the eight categories "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0031"
+        ],
+        "excerpt": "ofCbetween November 2025 and\nFebruary 2026. For each, we form a query from its title and\nabstract (prompt in the supplement) and take its in-corpus\nreference list as ground-truth; we strip the related-work sec-\ntion and references before generating the query, since these\nwould reveal the ground-truth. This set of papers sit at the\nend of the corpus span measuring retrieval on very recent\nwork.\nEvaluation metrics\nWe measure retrieval quality with two standard metrics,\nRecall@kand MAP@k, aggregated over the queriesQof a\ndataset. For a queryq, letRel(q)denote its set of ground-\ntruth relevant papers and letPq = (p 1, . . . , pk)denote the\ntop-kpapers returned by the method, ordered by decreasing\nscore.\nRecall@k.Recall@kis the proportion of relevant pa-\npers retrieved within the topk, pooled over all queries,\nRecall@k=\nP\nq\u2208Q|Pq\u2229Rel(q)|P\nq\u2208Q|Rel(q)| .Since scholarly search of-\nten extends ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 5,
+        "pages": [
+          5
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Related Work",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "388cec5445acd8f87b81c94f709160c53abc14f0c832e4dbeeb8cd3ad1754ede",
+            "evidence_id": "Ee3b5a780bc761c5c-B0031",
+            "pages": [
+              5
+            ],
+            "section": "Related Work",
+            "section_role": "related",
+            "source_spans": [
+              {
+                "end": 2996,
+                "page": 5,
+                "section": "Related Work",
+                "section_index": 10,
+                "start": 2099,
+                "text": "ofCbetween November 2025 and\nFebruary 2026. For each, we form a query from its title and\nabstract (prompt in the supplement) and take its in-corpus\nreference list as ground-truth; we strip the related-work sec-\ntion and references before generating the query, since these\nwould reveal the ground-truth. This set of papers sit at the\nend of the corpus span measuring retrieval on very recent\nwork.\nEvaluation metrics\nWe measure retrieval quality with two standard metrics,\nRecall@kand MAP@k, aggregated over the queriesQof a\ndataset. For a queryq, letRel(q)denote its set of ground-\ntruth relevant papers and letPq = (p 1, . . . , pk)denote the\ntop-kpapers returned by the method, ordered by decreasing\nscore.\nRecall@k.Recall@kis the proportion of relevant pa-\npers retrieved within the topk, pooled over all queries,\nRecall@k=\nP\nq\u2208Q|Pq\u2229Rel(q)|P\nq\u2208Q|Rel(q)| .Since scholarly search of-\nten extends "
+              }
+            ],
+            "text": "ofCbetween November 2025 and\nFebruary 2026. For each, we form a query from its title and\nabstract (prompt in the supplement) and take its in-corpus\nreference list as ground-truth; we strip the related-work sec-\ntion and references before generating the query, since these\nwould reveal the ground-truth. This set of papers sit at the\nend of the corpus span measuring retrieval on very recent\nwork.\nEvaluation metrics\nWe measure retrieval quality with two standard metrics,\nRecall@kand MAP@k, aggregated over the queriesQof a\ndataset. For a queryq, letRel(q)denote its set of ground-\ntruth relevant papers and letPq = (p 1, . . . , pk)denote the\ntop-kpapers returned by the method, ordered by decreasing\nscore.\nRecall@k.Recall@kis the proportion of relevant pa-\npers retrieved within the topk, pooled over all queries,\nRecall@k=\nP\nq\u2208Q|Pq\u2229Rel(q)|P\nq\u2208Q|Rel(q)| .Since scholarly search of-\nten extends "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0032"
+        ],
+        "excerpt": "beyond the top five results, we report multiple\ncutoffs:Recall@5measuresearly-rankingquality,whileRe-\ncall@20\u2013Recall@50 capture broader evidence coverage.\nMAP@k.We also report mean average precision (MAP) at\nk, which rewards ranking relevant papers higher. Letyi =\n1[p i \u2208Rel(q) ]denotewhetherthepaperatrankiisrelevant,\nandletPrec@i(q)denotetheprecisionoverthefirstipapers.\nFor a queryq, the average precision atkisAP@k(q) =\n1\n|Rel(q)|\nPk\ni=1 Prec@i(q)y i and MAP@kis the mean over\nall queries,MAP@k= 1|Q| Pq\u2208Q AP@k(q).",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 5,
+        "pages": [
+          5
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Related Work",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "fe74e8735a1df27565a3d72ce0efcf51fd102c50a1b0792338cef2fe17be1b74",
+            "evidence_id": "Ee3b5a780bc761c5c-B0032",
+            "pages": [
+              5
+            ],
+            "section": "Related Work",
+            "section_role": "related",
+            "source_spans": [
+              {
+                "end": 3515,
+                "page": 5,
+                "section": "Related Work",
+                "section_index": 10,
+                "start": 2996,
+                "text": "beyond the top five results, we report multiple\ncutoffs:Recall@5measuresearly-rankingquality,whileRe-\ncall@20\u2013Recall@50 capture broader evidence coverage.\nMAP@k.We also report mean average precision (MAP) at\nk, which rewards ranking relevant papers higher. Letyi =\n1[p i \u2208Rel(q) ]denotewhetherthepaperatrankiisrelevant,\nandletPrec@i(q)denotetheprecisionoverthefirstipapers.\nFor a queryq, the average precision atkisAP@k(q) =\n1\n|Rel(q)|\nPk\ni=1 Prec@i(q)y i and MAP@kis the mean over\nall queries,MAP@k= 1|Q| Pq\u2208Q AP@k(q)."
+              }
+            ],
+            "text": "beyond the top five results, we report multiple\ncutoffs:Recall@5measuresearly-rankingquality,whileRe-\ncall@20\u2013Recall@50 capture broader evidence coverage.\nMAP@k.We also report mean average precision (MAP) at\nk, which rewards ranking relevant papers higher. Letyi =\n1[p i \u2208Rel(q) ]denotewhetherthepaperatrankiisrelevant,\nandletPrec@i(q)denotetheprecisionoverthefirstipapers.\nFor a queryq, the average precision atkisAP@k(q) =\n1\n|Rel(q)|\nPk\ni=1 Prec@i(q)y i and MAP@kis the mean over\nall queries,MAP@k= 1|Q| Pq\u2208Q AP@k(q)."
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0033"
+        ],
+        "excerpt": "We configureCraseaccording to the three stages\ndiscussed in the earlier section. In Stage 1,\nQwen2.5-32B-Instructdecomposes each query\ninto focused sub-queries, and a single Semantic Scholar call\nper sub-query retrieves up to 10 seed papers. In Stage 2,\nclaims are extracted usingQwen2.5-32B-Instruct\nandMeta-Llama-3-70B-Instruct. For claim en-\ntailment, we fine-tuneQwen2.5-3B-Instructon\nMSciNLIandSciNLItoclassifyclaimpairsintoentailment,\nreasoning, contrasting, or neutral relations; we select the\n3B model over its 1.5B counterpart based on its higher\ntest accuracy. In Stage 3, the resulting weighted evidence\ngraph is ranked using PPR, with teleportation probability\n\u03b1= 0.15, age-decay exponent\u03b2= 0.5, and pruning\nthreshold\u03c4= 0.75. Full model, training, and ranking\nconfigurations are provided in the supplementary ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 5,
+        "pages": [
+          5
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Experimental Setup",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "56fb6bc25e11a6f5d9556c725db301793d34f7b1bdecde3ffa7c5dbb77ba3433",
+            "evidence_id": "Ee3b5a780bc761c5c-B0033",
+            "pages": [
+              5
+            ],
+            "section": "Experimental Setup",
+            "section_role": "methods",
+            "source_spans": [
+              {
+                "end": 821,
+                "page": 5,
+                "section": "Experimental Setup",
+                "section_index": 11,
+                "start": 0,
+                "text": "We configureCraseaccording to the three stages\ndiscussed in the earlier section. In Stage 1,\nQwen2.5-32B-Instructdecomposes each query\ninto focused sub-queries, and a single Semantic Scholar call\nper sub-query retrieves up to 10 seed papers. In Stage 2,\nclaims are extracted usingQwen2.5-32B-Instruct\nandMeta-Llama-3-70B-Instruct. For claim en-\ntailment, we fine-tuneQwen2.5-3B-Instructon\nMSciNLIandSciNLItoclassifyclaimpairsintoentailment,\nreasoning, contrasting, or neutral relations; we select the\n3B model over its 1.5B counterpart based on its higher\ntest accuracy. In Stage 3, the resulting weighted evidence\ngraph is ranked using PPR, with teleportation probability\n\u03b1= 0.15, age-decay exponent\u03b2= 0.5, and pruning\nthreshold\u03c4= 0.75. Full model, training, and ranking\nconfigurations are provided in the supplementary "
+              }
+            ],
+            "text": "We configureCraseaccording to the three stages\ndiscussed in the earlier section. In Stage 1,\nQwen2.5-32B-Instructdecomposes each query\ninto focused sub-queries, and a single Semantic Scholar call\nper sub-query retrieves up to 10 seed papers. In Stage 2,\nclaims are extracted usingQwen2.5-32B-Instruct\nandMeta-Llama-3-70B-Instruct. For claim en-\ntailment, we fine-tuneQwen2.5-3B-Instructon\nMSciNLIandSciNLItoclassifyclaimpairsintoentailment,\nreasoning, contrasting, or neutral relations; we select the\n3B model over its 1.5B counterpart based on its higher\ntest accuracy. In Stage 3, the resulting weighted evidence\ngraph is ranked using PPR, with teleportation probability\n\u03b1= 0.15, age-decay exponent\u03b2= 0.5, and pruning\nthreshold\u03c4= 0.75. Full model, training, and ranking\nconfigurations are provided in the supplementary "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0034"
+        ],
+        "excerpt": "material.\nBaselines\nDeepResearch-GPT-AGPT-basedDeepResearchbaseline\noverthecandidatesfromguidedgraphexpansion.Eachpaper\nnodeisrepresentedbyitstitle,abstract,andintroduction,em-\nbedded withBAAI/bge-base-en-v1.5, and an OpenAI model\n(o4-mini) searches exclusively over these nodes through a\ncustomsearchgraphpaperstool,rankingthembyrelevance\nto the query; we keep the top-50.\nDeepResearch-Claude- The same setup, agentic frame-\nwork, paper pool, tools, and embedding model with the An-\nthropic modelclaude-sonnet-5in place ofo4-mini.\nSpector2-Deepwalk-Ascientificdocumentembedderbuilt\non SPECTER (Cohan et al. 2020) and SciRepEval (Singh\net al. 2023). We encode each candidate's title, abstract, and\nintroductionwithitspretrainedretrievalmodel,applyDeep-\nWalk (Perozzi, Al-Rfou, and Skiena 2014) to the expansion\ngraph for structural embeddings, and concatenate the two.\nCandidates are ranked by ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 5,
+        "pages": [
+          5
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Experimental Setup",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "33354bc18a098c26921b2b69c21a883d18927221722deea9cea3ba3b7f91bb8b",
+            "evidence_id": "Ee3b5a780bc761c5c-B0034",
+            "pages": [
+              5
+            ],
+            "section": "Experimental Setup",
+            "section_role": "methods",
+            "source_spans": [
+              {
+                "end": 1715,
+                "page": 5,
+                "section": "Experimental Setup",
+                "section_index": 11,
+                "start": 821,
+                "text": "material.\nBaselines\nDeepResearch-GPT-AGPT-basedDeepResearchbaseline\noverthecandidatesfromguidedgraphexpansion.Eachpaper\nnodeisrepresentedbyitstitle,abstract,andintroduction,em-\nbedded withBAAI/bge-base-en-v1.5, and an OpenAI model\n(o4-mini) searches exclusively over these nodes through a\ncustomsearchgraphpaperstool,rankingthembyrelevance\nto the query; we keep the top-50.\nDeepResearch-Claude- The same setup, agentic frame-\nwork, paper pool, tools, and embedding model with the An-\nthropic modelclaude-sonnet-5in place ofo4-mini.\nSpector2-Deepwalk-Ascientificdocumentembedderbuilt\non SPECTER (Cohan et al. 2020) and SciRepEval (Singh\net al. 2023). We encode each candidate's title, abstract, and\nintroductionwithitspretrainedretrievalmodel,applyDeep-\nWalk (Perozzi, Al-Rfou, and Skiena 2014) to the expansion\ngraph for structural embeddings, and concatenate the two.\nCandidates are ranked by "
+              }
+            ],
+            "text": "material.\nBaselines\nDeepResearch-GPT-AGPT-basedDeepResearchbaseline\noverthecandidatesfromguidedgraphexpansion.Eachpaper\nnodeisrepresentedbyitstitle,abstract,andintroduction,em-\nbedded withBAAI/bge-base-en-v1.5, and an OpenAI model\n(o4-mini) searches exclusively over these nodes through a\ncustomsearchgraphpaperstool,rankingthembyrelevance\nto the query; we keep the top-50.\nDeepResearch-Claude- The same setup, agentic frame-\nwork, paper pool, tools, and embedding model with the An-\nthropic modelclaude-sonnet-5in place ofo4-mini.\nSpector2-Deepwalk-Ascientificdocumentembedderbuilt\non SPECTER (Cohan et al. 2020) and SciRepEval (Singh\net al. 2023). We encode each candidate's title, abstract, and\nintroductionwithitspretrainedretrievalmodel,applyDeep-\nWalk (Perozzi, Al-Rfou, and Skiena 2014) to the expansion\ngraph for structural embeddings, and concatenate the two.\nCandidates are ranked by "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0035"
+        ],
+        "excerpt": "cosine similarity to seed papers.\nOther variants\nCrasevariants:Totestsensitivitytomodelandalgorithmic\nchoices, we vary two components while holding all else like\ngraph construction, pruning, and the candidate pool fixed:\nthe claim-extraction model (Qwen-32BorLlama-70B)",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 5,
+        "pages": [
+          5
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Experimental Setup",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "e3c111b0e340f9c95a800145496d0a5fbb0f8101d97a7bc040d134a79385217a",
+            "evidence_id": "Ee3b5a780bc761c5c-B0035",
+            "pages": [
+              5
+            ],
+            "section": "Experimental Setup",
+            "section_role": "methods",
+            "source_spans": [
+              {
+                "end": 1984,
+                "page": 5,
+                "section": "Experimental Setup",
+                "section_index": 11,
+                "start": 1715,
+                "text": "cosine similarity to seed papers.\nOther variants\nCrasevariants:Totestsensitivitytomodelandalgorithmic\nchoices, we vary two components while holding all else like\ngraph construction, pruning, and the candidate pool fixed:\nthe claim-extraction model (Qwen-32BorLlama-70B)"
+              }
+            ],
+            "text": "cosine similarity to seed papers.\nOther variants\nCrasevariants:Totestsensitivitytomodelandalgorithmic\nchoices, we vary two components while holding all else like\ngraph construction, pruning, and the candidate pool fixed:\nthe claim-extraction model (Qwen-32BorLlama-70B)"
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0036"
+        ],
+        "excerpt": "Dataset Method Recall@K MAP@K\n@5 @10 @20 @30 @40 @50 @5 @10 @20 @30 @40 @50\nACL\nDeepResearch-GPT 0.0335 0.0696 0.1289 0.1572 0.1881 0.2294 0.0107 0.0170 0.0234 0.0253 0.0267 0.0279\nDeepResearch-Claude 0.0309 0.0696 0.1160 0.1366 0.1804 0.2294 0.0085 0.0150 0.0196 0.0203 0.0223 0.0242\nCrase-Llama-PPR 0.0730 0.1236 0.1882 0.2584 0.3258 0.3848 0.0453 0.0530 0.0602 0.0656 0.0697 0.0730\nSpector2-Deepwalk 0.0284 0.0747 0.1263 0.1830 0.2242 0.2629 0.0170 0.0248 0.0303 0.0341 0.0366 0.0380\nICLR\nDeepResearch-GPT 0.0183 0.0427 0.0610 0.0732 0.1098 0.1220 0.0082 0.0106 0.0119 0.0123 0.0150 0.0155\nDeepResearch-Claude 0.0183 0.0427 0.0549 0.0671 0.1037 0.1220 0.0040 0.0074 0.0083 0.0094 0.0121 0.0126\nCrase-Llama-PPR 0.1037 0.1402 0.2256 0.2866 0.3293 0.3720 0.0857 0.0903 0.0995 0.1044 0.1061 0.1076\nSpector2-Deepwalk 0.0305 0.0427 0.0854 0.1463 0.1829 0.2012 0.0245 0.0269 0.0295 0.0329 0.0352 ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 6,
+        "pages": [
+          6
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Dataset Method Recall@K Map@K",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "8587ec1f23a652a74866ded3c38377f04db08d73f8e801626985c0009e9908bb",
+            "evidence_id": "Ee3b5a780bc761c5c-B0036",
+            "pages": [
+              6
+            ],
+            "section": "Dataset Method Recall@K Map@K",
+            "section_role": "methods",
+            "source_spans": [
+              {
+                "end": 892,
+                "page": 6,
+                "section": "Dataset Method Recall@K Map@K",
+                "section_index": 12,
+                "start": 0,
+                "text": "Dataset Method Recall@K MAP@K\n@5 @10 @20 @30 @40 @50 @5 @10 @20 @30 @40 @50\nACL\nDeepResearch-GPT 0.0335 0.0696 0.1289 0.1572 0.1881 0.2294 0.0107 0.0170 0.0234 0.0253 0.0267 0.0279\nDeepResearch-Claude 0.0309 0.0696 0.1160 0.1366 0.1804 0.2294 0.0085 0.0150 0.0196 0.0203 0.0223 0.0242\nCrase-Llama-PPR 0.0730 0.1236 0.1882 0.2584 0.3258 0.3848 0.0453 0.0530 0.0602 0.0656 0.0697 0.0730\nSpector2-Deepwalk 0.0284 0.0747 0.1263 0.1830 0.2242 0.2629 0.0170 0.0248 0.0303 0.0341 0.0366 0.0380\nICLR\nDeepResearch-GPT 0.0183 0.0427 0.0610 0.0732 0.1098 0.1220 0.0082 0.0106 0.0119 0.0123 0.0150 0.0155\nDeepResearch-Claude 0.0183 0.0427 0.0549 0.0671 0.1037 0.1220 0.0040 0.0074 0.0083 0.0094 0.0121 0.0126\nCrase-Llama-PPR 0.1037 0.1402 0.2256 0.2866 0.3293 0.3720 0.0857 0.0903 0.0995 0.1044 0.1061 0.1076\nSpector2-Deepwalk 0.0305 0.0427 0.0854 0.1463 0.1829 0.2012 0.0245 0.0269 0.0295 0.0329 0.0352 "
+              }
+            ],
+            "text": "Dataset Method Recall@K MAP@K\n@5 @10 @20 @30 @40 @50 @5 @10 @20 @30 @40 @50\nACL\nDeepResearch-GPT 0.0335 0.0696 0.1289 0.1572 0.1881 0.2294 0.0107 0.0170 0.0234 0.0253 0.0267 0.0279\nDeepResearch-Claude 0.0309 0.0696 0.1160 0.1366 0.1804 0.2294 0.0085 0.0150 0.0196 0.0203 0.0223 0.0242\nCrase-Llama-PPR 0.0730 0.1236 0.1882 0.2584 0.3258 0.3848 0.0453 0.0530 0.0602 0.0656 0.0697 0.0730\nSpector2-Deepwalk 0.0284 0.0747 0.1263 0.1830 0.2242 0.2629 0.0170 0.0248 0.0303 0.0341 0.0366 0.0380\nICLR\nDeepResearch-GPT 0.0183 0.0427 0.0610 0.0732 0.1098 0.1220 0.0082 0.0106 0.0119 0.0123 0.0150 0.0155\nDeepResearch-Claude 0.0183 0.0427 0.0549 0.0671 0.1037 0.1220 0.0040 0.0074 0.0083 0.0094 0.0121 0.0126\nCrase-Llama-PPR 0.1037 0.1402 0.2256 0.2866 0.3293 0.3720 0.0857 0.0903 0.0995 0.1044 0.1061 0.1076\nSpector2-Deepwalk 0.0305 0.0427 0.0854 0.1463 0.1829 0.2012 0.0245 0.0269 0.0295 0.0329 0.0352 "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0037"
+        ],
+        "excerpt": "0.0361\narXiv\nDeepResearch-GPT 0.0491 0.0954 0.1811 0.2351 0.2793 0.3165 0.0270 0.0451 0.0738 0.0868 0.0935 0.0991\nDeepResearch-Claude 0.0477 0.0940 0.1733 0.2246 0.2730 0.3165 0.0267 0.0454 0.0726 0.0845 0.0923 0.0987\nCrase-Llama-PPR0.0533 0.1168 0.1988 0.2585 0.3102 0.3572 0.05410.0635 0.0899 0.1193 0.13030.1168\nSpector2-Deepwalk0.06740.1151 0.1916 0.2533 0.3018 0.3446 0.0494 0.0762 0.10400.1183 0.1269 0.1331\nTable 1:Main results.Recall@K and MAP@K across the three datasets and retrieval setups.Bestresults bold-colored; second-best\nunderlined. We observe thatCrase-Llama-PPR consistently performs best onACLandICLRand remains competitive or best across most\nsettings onarXiv.\nDataset Variant Recall@K MAP@K\n@5 @10 @20 @30 @40 @50 @5 @10 @20 @30 @40 @50\nACL\nCrase-Qwen-SALSA 0.0335 0.0747 0.1263 0.1675 0.2113 0.2552 0.02000.0258 0.0289 0.0317 0.0336 0.0359\nRecency 0.0335 0.0619 0.1521 0.2165 ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 6,
+        "pages": [
+          6
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Dataset Method Recall@K Map@K",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "225869269c2ef7db17e6cdfd29a53d33f55e3d20a49c895785be71abae5feb63",
+            "evidence_id": "Ee3b5a780bc761c5c-B0037",
+            "pages": [
+              6
+            ],
+            "section": "Dataset Method Recall@K Map@K",
+            "section_role": "methods",
+            "source_spans": [
+              {
+                "end": 1792,
+                "page": 6,
+                "section": "Dataset Method Recall@K Map@K",
+                "section_index": 12,
+                "start": 892,
+                "text": "0.0361\narXiv\nDeepResearch-GPT 0.0491 0.0954 0.1811 0.2351 0.2793 0.3165 0.0270 0.0451 0.0738 0.0868 0.0935 0.0991\nDeepResearch-Claude 0.0477 0.0940 0.1733 0.2246 0.2730 0.3165 0.0267 0.0454 0.0726 0.0845 0.0923 0.0987\nCrase-Llama-PPR0.0533 0.1168 0.1988 0.2585 0.3102 0.3572 0.05410.0635 0.0899 0.1193 0.13030.1168\nSpector2-Deepwalk0.06740.1151 0.1916 0.2533 0.3018 0.3446 0.0494 0.0762 0.10400.1183 0.1269 0.1331\nTable 1:Main results.Recall@K and MAP@K across the three datasets and retrieval setups.Bestresults bold-colored; second-best\nunderlined. We observe thatCrase-Llama-PPR consistently performs best onACLandICLRand remains competitive or best across most\nsettings onarXiv.\nDataset Variant Recall@K MAP@K\n@5 @10 @20 @30 @40 @50 @5 @10 @20 @30 @40 @50\nACL\nCrase-Qwen-SALSA 0.0335 0.0747 0.1263 0.1675 0.2113 0.2552 0.02000.0258 0.0289 0.0317 0.0336 0.0359\nRecency 0.0335 0.0619 0.1521 0.2165 "
+              }
+            ],
+            "text": "0.0361\narXiv\nDeepResearch-GPT 0.0491 0.0954 0.1811 0.2351 0.2793 0.3165 0.0270 0.0451 0.0738 0.0868 0.0935 0.0991\nDeepResearch-Claude 0.0477 0.0940 0.1733 0.2246 0.2730 0.3165 0.0267 0.0454 0.0726 0.0845 0.0923 0.0987\nCrase-Llama-PPR0.0533 0.1168 0.1988 0.2585 0.3102 0.3572 0.05410.0635 0.0899 0.1193 0.13030.1168\nSpector2-Deepwalk0.06740.1151 0.1916 0.2533 0.3018 0.3446 0.0494 0.0762 0.10400.1183 0.1269 0.1331\nTable 1:Main results.Recall@K and MAP@K across the three datasets and retrieval setups.Bestresults bold-colored; second-best\nunderlined. We observe thatCrase-Llama-PPR consistently performs best onACLandICLRand remains competitive or best across most\nsettings onarXiv.\nDataset Variant Recall@K MAP@K\n@5 @10 @20 @30 @40 @50 @5 @10 @20 @30 @40 @50\nACL\nCrase-Qwen-SALSA 0.0335 0.0747 0.1263 0.1675 0.2113 0.2552 0.02000.0258 0.0289 0.0317 0.0336 0.0359\nRecency 0.0335 0.0619 0.1521 0.2165 "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0040"
+        ],
+        "excerpt": "Table 1 reports the retrieval performance onACL,\nICLR, andarXiv. We compareCrase-Llama-PPR with\nDeepResearch-GPT, DeepResearch-Claude, and Spector2-\nDeepwalk. We report Recall@K and MAP@K for (K\u2208\n{5,10,20,30,40,50}). Overall,Crase-Llama-PPR gives\nthe strongest results onACLandICLRdatasets, while the\nresults onarXivdataset are more competitive.\nRecall@K: OnACL,Crase-Llama-PPR achieves the best\nrecall@KatallvaluesofK.Atrecall@5,ourmethodobtains\n0.0730,comparedto0.0335forthebestbaseline.Thediffer-\nence remains as K increases. At recall@20, recall@30, and\nrecall@50, our method obtains 0.1882, 0.2584, and 0.3848,\nrespectively,whilethecorrespondingbestbaselineresultsare\n0.1289,0.1830,and0.2629,respectively.Thus,thegainisnot\nlimitedtoanyparticularvalueofK.SimilartoACL,Crase-\nLlama-PPRachievesthebestrecall@KacrossallvaluesofK\non theICLRdataset. In particular, recall@5 increases from\n0.0305 for ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 6,
+        "pages": [
+          6
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Results",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "1283bffbecc9b6fc22b946a3012c450f4c0f3620511455f8f896071be57825a1",
+            "evidence_id": "Ee3b5a780bc761c5c-B0040",
+            "pages": [
+              6
+            ],
+            "section": "Results",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 899,
+                "page": 6,
+                "section": "Results",
+                "section_index": 13,
+                "start": 0,
+                "text": "Table 1 reports the retrieval performance onACL,\nICLR, andarXiv. We compareCrase-Llama-PPR with\nDeepResearch-GPT, DeepResearch-Claude, and Spector2-\nDeepwalk. We report Recall@K and MAP@K for (K\u2208\n{5,10,20,30,40,50}). Overall,Crase-Llama-PPR gives\nthe strongest results onACLandICLRdatasets, while the\nresults onarXivdataset are more competitive.\nRecall@K: OnACL,Crase-Llama-PPR achieves the best\nrecall@KatallvaluesofK.Atrecall@5,ourmethodobtains\n0.0730,comparedto0.0335forthebestbaseline.Thediffer-\nence remains as K increases. At recall@20, recall@30, and\nrecall@50, our method obtains 0.1882, 0.2584, and 0.3848,\nrespectively,whilethecorrespondingbestbaselineresultsare\n0.1289,0.1830,and0.2629,respectively.Thus,thegainisnot\nlimitedtoanyparticularvalueofK.SimilartoACL,Crase-\nLlama-PPRachievesthebestrecall@KacrossallvaluesofK\non theICLRdataset. In particular, recall@5 increases from\n0.0305 for "
+              }
+            ],
+            "text": "Table 1 reports the retrieval performance onACL,\nICLR, andarXiv. We compareCrase-Llama-PPR with\nDeepResearch-GPT, DeepResearch-Claude, and Spector2-\nDeepwalk. We report Recall@K and MAP@K for (K\u2208\n{5,10,20,30,40,50}). Overall,Crase-Llama-PPR gives\nthe strongest results onACLandICLRdatasets, while the\nresults onarXivdataset are more competitive.\nRecall@K: OnACL,Crase-Llama-PPR achieves the best\nrecall@KatallvaluesofK.Atrecall@5,ourmethodobtains\n0.0730,comparedto0.0335forthebestbaseline.Thediffer-\nence remains as K increases. At recall@20, recall@30, and\nrecall@50, our method obtains 0.1882, 0.2584, and 0.3848,\nrespectively,whilethecorrespondingbestbaselineresultsare\n0.1289,0.1830,and0.2629,respectively.Thus,thegainisnot\nlimitedtoanyparticularvalueofK.SimilartoACL,Crase-\nLlama-PPRachievesthebestrecall@KacrossallvaluesofK\non theICLRdataset. In particular, recall@5 increases from\n0.0305 for "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0041"
+        ],
+        "excerpt": "the best baseline to 0.1037 with our method. At\nrecall@10 and recall@20, our method reaches 0.1402 and\n0.2256, compared to 0.0427 and 0.0854 for the best base-\nlines. The same trend continues at larger values of K, where\nCrase-Llama-PPR achieves a recall@50 of 0.3720, com-\npared to 0.2012 for Spector2-Deepwalk. ThearXivdataset\npresents a different pattern. Spector2-Deepwalk performs\nbest at recall@5 with 0.0674, whileCrase-Llama-PPR ob-\ntains 0.0533. However, our method performs best for all re-\nmainingrecall@Kvalues.Itimprovesrecall@10from0.1151\nRecall@KMAP@K\nDataset Seeds 5 10 20 30 40 50 5 10 20 30 40 50\nQuery yr. 0.0295 0.0516 0.1204 0.1622 0.2187 0.2654 0.0117 0.0158 0.0223 0.0253 0.0283 0.0311\nACL Current yr. 0.0309 0.0722 0.1572 0.2191 0.2706 0.3144 0.0148 0.0212 0.0284 0.0336 0.0362 0.0382\n\u2206 +.0014 +.0206 +.0368 +.0569 +.0519 +.0490 +.0031 +.0054 +.0061 +.0083 +.0079 +.0071\nQuery ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 6,
+        "pages": [
+          6,
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Results",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "ded892500fe757083cd31abb82986c50a46aa96735641aaa9bea14486fe0249c",
+            "evidence_id": "Ee3b5a780bc761c5c-B0041",
+            "pages": [
+              6,
+              7
+            ],
+            "section": "Results",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 1451,
+                "page": 6,
+                "section": "Results",
+                "section_index": 13,
+                "start": 899,
+                "text": "the best baseline to 0.1037 with our method. At\nrecall@10 and recall@20, our method reaches 0.1402 and\n0.2256, compared to 0.0427 and 0.0854 for the best base-\nlines. The same trend continues at larger values of K, where\nCrase-Llama-PPR achieves a recall@50 of 0.3720, com-\npared to 0.2012 for Spector2-Deepwalk. ThearXivdataset\npresents a different pattern. Spector2-Deepwalk performs\nbest at recall@5 with 0.0674, whileCrase-Llama-PPR ob-\ntains 0.0533. However, our method performs best for all re-\nmainingrecall@Kvalues.Itimprovesrecall@10from0.1151"
+              },
+              {
+                "end": 348,
+                "page": 7,
+                "section": "Results",
+                "section_index": 14,
+                "start": 0,
+                "text": "Recall@KMAP@K\nDataset Seeds 5 10 20 30 40 50 5 10 20 30 40 50\nQuery yr. 0.0295 0.0516 0.1204 0.1622 0.2187 0.2654 0.0117 0.0158 0.0223 0.0253 0.0283 0.0311\nACL Current yr. 0.0309 0.0722 0.1572 0.2191 0.2706 0.3144 0.0148 0.0212 0.0284 0.0336 0.0362 0.0382\n\u2206 +.0014 +.0206 +.0368 +.0569 +.0519 +.0490 +.0031 +.0054 +.0061 +.0083 +.0079 +.0071\nQuery "
+              }
+            ],
+            "text": "the best baseline to 0.1037 with our method. At\nrecall@10 and recall@20, our method reaches 0.1402 and\n0.2256, compared to 0.0427 and 0.0854 for the best base-\nlines. The same trend continues at larger values of K, where\nCrase-Llama-PPR achieves a recall@50 of 0.3720, com-\npared to 0.2012 for Spector2-Deepwalk. ThearXivdataset\npresents a different pattern. Spector2-Deepwalk performs\nbest at recall@5 with 0.0674, whileCrase-Llama-PPR ob-\ntains 0.0533. However, our method performs best for all re-\nmainingrecall@Kvalues.Itimprovesrecall@10from0.1151\nRecall@KMAP@K\nDataset Seeds 5 10 20 30 40 50 5 10 20 30 40 50\nQuery yr. 0.0295 0.0516 0.1204 0.1622 0.2187 0.2654 0.0117 0.0158 0.0223 0.0253 0.0283 0.0311\nACL Current yr. 0.0309 0.0722 0.1572 0.2191 0.2706 0.3144 0.0148 0.0212 0.0284 0.0336 0.0362 0.0382\n\u2206 +.0014 +.0206 +.0368 +.0569 +.0519 +.0490 +.0031 +.0054 +.0061 +.0083 +.0079 +.0071\nQuery "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0043"
+        ],
+        "excerpt": "The MAP results follow a similar trend onACL\nandICLRdatasets. OnACLdataset,Crase-Llama-PPR\nachievesthebestMAP@K,increasingMAP@5from0.0170\nforthebestbaselineto0.0453andMAP@50from0.0380to\n0.0730.The differenceislargeronICLRdataset,whereour\nmethodobtainsMAP@5of0.0857andMAP@50of0.1076,\ncompared to 0.0245 and 0.0361 for Spector2-Deepwalk. On\narXivdataset,weobserveCrase-Llama-PPRperformsbest\natMAP@5,MAP@30,andMAP@40,withscoresof0.0541,\n0.1193, and 0.1303, respectively. Spector2-Deepwalk per-\nforms better at MAP@10, MAP@20, and MAP@50. This\nsuggests that the two graph-based methods are closer on\narXivdataset,particularlyintermsoftherankingofrelevant\npapers. Across the three datasets, DeepResearch-GPT and\nDeepResearch-Claude generally remain behind the graph-\nbased retrieval methods. The main difference is most clear\nonACLandICLRdatasets, whereCrase-Llama-PPR im-\nproves both recall and ranking ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 7,
+        "pages": [
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Results",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "05d33d20487c5028e120f0eb6168635e48ed8433b4aa02c60917d877b745a917",
+            "evidence_id": "Ee3b5a780bc761c5c-B0043",
+            "pages": [
+              7
+            ],
+            "section": "Results",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 2145,
+                "page": 7,
+                "section": "Results",
+                "section_index": 14,
+                "start": 1246,
+                "text": "The MAP results follow a similar trend onACL\nandICLRdatasets. OnACLdataset,Crase-Llama-PPR\nachievesthebestMAP@K,increasingMAP@5from0.0170\nforthebestbaselineto0.0453andMAP@50from0.0380to\n0.0730.The differenceislargeronICLRdataset,whereour\nmethodobtainsMAP@5of0.0857andMAP@50of0.1076,\ncompared to 0.0245 and 0.0361 for Spector2-Deepwalk. On\narXivdataset,weobserveCrase-Llama-PPRperformsbest\natMAP@5,MAP@30,andMAP@40,withscoresof0.0541,\n0.1193, and 0.1303, respectively. Spector2-Deepwalk per-\nforms better at MAP@10, MAP@20, and MAP@50. This\nsuggests that the two graph-based methods are closer on\narXivdataset,particularlyintermsoftherankingofrelevant\npapers. Across the three datasets, DeepResearch-GPT and\nDeepResearch-Claude generally remain behind the graph-\nbased retrieval methods. The main difference is most clear\nonACLandICLRdatasets, whereCrase-Llama-PPR im-\nproves both recall and ranking "
+              }
+            ],
+            "text": "The MAP results follow a similar trend onACL\nandICLRdatasets. OnACLdataset,Crase-Llama-PPR\nachievesthebestMAP@K,increasingMAP@5from0.0170\nforthebestbaselineto0.0453andMAP@50from0.0380to\n0.0730.The differenceislargeronICLRdataset,whereour\nmethodobtainsMAP@5of0.0857andMAP@50of0.1076,\ncompared to 0.0245 and 0.0361 for Spector2-Deepwalk. On\narXivdataset,weobserveCrase-Llama-PPRperformsbest\natMAP@5,MAP@30,andMAP@40,withscoresof0.0541,\n0.1193, and 0.1303, respectively. Spector2-Deepwalk per-\nforms better at MAP@10, MAP@20, and MAP@50. This\nsuggests that the two graph-based methods are closer on\narXivdataset,particularlyintermsoftherankingofrelevant\npapers. Across the three datasets, DeepResearch-GPT and\nDeepResearch-Claude generally remain behind the graph-\nbased retrieval methods. The main difference is most clear\nonACLandICLRdatasets, whereCrase-Llama-PPR im-\nproves both recall and ranking "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0044"
+        ],
+        "excerpt": "quality over all baselines. On\narXiv, the gap with Spector2-Deepwalk is smaller, but our\nmethod still obtains the best recall@K for five of the six re-\ntrieval depths. Overall, these results indicate that combining\nLlama-based representations with PPR provides stable re-\ntrievalperformanceacrossdifferentscientificpaperretrieval.\nEfficiency and interaction cost:Table 4 compares re-\ntrieval utility with the interaction and computational cost\nof the agentic systems. The difference is particularly pro-\nnounced on theICLRsplit. The DeepResearch-GPT and\nDeepResearch-Claude agents require a median of 18 and 17\nexternal tool calls per query, respectively, whereasCrase\nperforms only five pre-specified external search calls dur-\ning seed construction and performs no subsequent external\nsearch.Crasealsosubstantiallyreducestotalinferencecost.\nIt consumes approximately 235K tokens per query, ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 7,
+        "pages": [
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Results",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "0d02d308e1a649a485aaf9b0cc4cff61364b6cb638182c3df0d3e3c98e1091f1",
+            "evidence_id": "Ee3b5a780bc761c5c-B0044",
+            "pages": [
+              7
+            ],
+            "section": "Results",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 3037,
+                "page": 7,
+                "section": "Results",
+                "section_index": 14,
+                "start": 2145,
+                "text": "quality over all baselines. On\narXiv, the gap with Spector2-Deepwalk is smaller, but our\nmethod still obtains the best recall@K for five of the six re-\ntrieval depths. Overall, these results indicate that combining\nLlama-based representations with PPR provides stable re-\ntrievalperformanceacrossdifferentscientificpaperretrieval.\nEfficiency and interaction cost:Table 4 compares re-\ntrieval utility with the interaction and computational cost\nof the agentic systems. The difference is particularly pro-\nnounced on theICLRsplit. The DeepResearch-GPT and\nDeepResearch-Claude agents require a median of 18 and 17\nexternal tool calls per query, respectively, whereasCrase\nperforms only five pre-specified external search calls dur-\ning seed construction and performs no subsequent external\nsearch.Crasealsosubstantiallyreducestotalinferencecost.\nIt consumes approximately 235K tokens per query, "
+              }
+            ],
+            "text": "quality over all baselines. On\narXiv, the gap with Spector2-Deepwalk is smaller, but our\nmethod still obtains the best recall@K for five of the six re-\ntrieval depths. Overall, these results indicate that combining\nLlama-based representations with PPR provides stable re-\ntrievalperformanceacrossdifferentscientificpaperretrieval.\nEfficiency and interaction cost:Table 4 compares re-\ntrieval utility with the interaction and computational cost\nof the agentic systems. The difference is particularly pro-\nnounced on theICLRsplit. The DeepResearch-GPT and\nDeepResearch-Claude agents require a median of 18 and 17\nexternal tool calls per query, respectively, whereasCrase\nperforms only five pre-specified external search calls dur-\ning seed construction and performs no subsequent external\nsearch.Crasealsosubstantiallyreducestotalinferencecost.\nIt consumes approximately 235K tokens per query, "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0045"
+        ],
+        "excerpt": "com-\npared to 620K for the DeepResearch-GPT and 560K for the\nDeepResearch-Claude agent. Median end-to-end execution\ntime decreases from 272 and 249 seconds, respectively, to\n104 seconds withCrase. Under our cost accounting, the\nMethod Calls\u2193Tokens\u2193Time\u2193Cost\u2193R@50\u2191\n(K) (s) ($)\nDeepResearch-GPT 18 620 272 1.76 0.1220\nDeepResearch-Claude 17 560 249 2.06 0.1220\nCrase-Llama-PPR5 235 104 0.37 0.3659\nTable4:RetrievalutilityandinteractioncostonICLR.Were-\nport median per-query resource consumption together with\nrecall@50.Craseachieves substantially higher retrieval re-\ncall while requiring fewer external interactions and lower\ninference cost.\u2193indicates lower is better and\u2191indicates\nhigher is better.\ncorresponding median per-query cost decreases from $1.76\nand $2.06 to $0.37. Importantly, these efficiency gains do\nnotresultfromsacrificingretrievalquality.Craseachievesa\nrecall@50of 0.3659 ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 7,
+        "pages": [
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Results",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "7e5812d0407b500d7c1e1e54146f86c5689eae7a3d6258e9a7ae8821ebe03f5a",
+            "evidence_id": "Ee3b5a780bc761c5c-B0045",
+            "pages": [
+              7
+            ],
+            "section": "Results",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 3927,
+                "page": 7,
+                "section": "Results",
+                "section_index": 14,
+                "start": 3037,
+                "text": "com-\npared to 620K for the DeepResearch-GPT and 560K for the\nDeepResearch-Claude agent. Median end-to-end execution\ntime decreases from 272 and 249 seconds, respectively, to\n104 seconds withCrase. Under our cost accounting, the\nMethod Calls\u2193Tokens\u2193Time\u2193Cost\u2193R@50\u2191\n(K) (s) ($)\nDeepResearch-GPT 18 620 272 1.76 0.1220\nDeepResearch-Claude 17 560 249 2.06 0.1220\nCrase-Llama-PPR5 235 104 0.37 0.3659\nTable4:RetrievalutilityandinteractioncostonICLR.Were-\nport median per-query resource consumption together with\nrecall@50.Craseachieves substantially higher retrieval re-\ncall while requiring fewer external interactions and lower\ninference cost.\u2193indicates lower is better and\u2191indicates\nhigher is better.\ncorresponding median per-query cost decreases from $1.76\nand $2.06 to $0.37. Importantly, these efficiency gains do\nnotresultfromsacrificingretrievalquality.Craseachievesa\nrecall@50of 0.3659 "
+              }
+            ],
+            "text": "com-\npared to 620K for the DeepResearch-GPT and 560K for the\nDeepResearch-Claude agent. Median end-to-end execution\ntime decreases from 272 and 249 seconds, respectively, to\n104 seconds withCrase. Under our cost accounting, the\nMethod Calls\u2193Tokens\u2193Time\u2193Cost\u2193R@50\u2191\n(K) (s) ($)\nDeepResearch-GPT 18 620 272 1.76 0.1220\nDeepResearch-Claude 17 560 249 2.06 0.1220\nCrase-Llama-PPR5 235 104 0.37 0.3659\nTable4:RetrievalutilityandinteractioncostonICLR.Were-\nport median per-query resource consumption together with\nrecall@50.Craseachieves substantially higher retrieval re-\ncall while requiring fewer external interactions and lower\ninference cost.\u2193indicates lower is better and\u2191indicates\nhigher is better.\ncorresponding median per-query cost decreases from $1.76\nand $2.06 to $0.37. Importantly, these efficiency gains do\nnotresultfromsacrificingretrievalquality.Craseachievesa\nrecall@50of 0.3659 "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0046"
+        ],
+        "excerpt": "onICLRdataset, compared to 0.1220\nfor both proprietary-agent baselines. Thus,Craseachieves\napproximately3\u00d7higher recall@50while operating with a\nsubstantially smaller and predetermined external interaction\nbudget. This result demonstrates that structurally constrain-\ning agentic exploration can improve retrieval utility while\nsimultaneously making resource consumption and external\nactions more predictable.\nAreCrase's evidence decisions human-auditable?We\nevaluatewhethertheretain/prunedecisionsexposedbythe\nevidence graph align with independent human judgments.\nOn50citationedges(Table5),Craseagreeswiththema-\njorityexpertjudgmentin84.0%ofcases.Expertsvalidate\n88.0%ofretainededgesasmeaningfulevidenceortopical\ngrounding and80.0%of pruned edges as appropriate to\ndiscard.Humanjudgmentsarealsoconsistent,with68.0%\nunanimous agreement and Fleiss'\u03ba=0.71. Thus,Crase\nexposes intermediate evidence ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 7,
+        "pages": [
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Results",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "a63cb625171ad25b3f2173eee89b31026f94d5edc8587c6f85ec10aec6cb762e",
+            "evidence_id": "Ee3b5a780bc761c5c-B0046",
+            "pages": [
+              7
+            ],
+            "section": "Results",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 4824,
+                "page": 7,
+                "section": "Results",
+                "section_index": 14,
+                "start": 3927,
+                "text": "onICLRdataset, compared to 0.1220\nfor both proprietary-agent baselines. Thus,Craseachieves\napproximately3\u00d7higher recall@50while operating with a\nsubstantially smaller and predetermined external interaction\nbudget. This result demonstrates that structurally constrain-\ning agentic exploration can improve retrieval utility while\nsimultaneously making resource consumption and external\nactions more predictable.\nAreCrase's evidence decisions human-auditable?We\nevaluatewhethertheretain/prunedecisionsexposedbythe\nevidence graph align with independent human judgments.\nOn50citationedges(Table5),Craseagreeswiththema-\njorityexpertjudgmentin84.0%ofcases.Expertsvalidate\n88.0%ofretainededgesasmeaningfulevidenceortopical\ngrounding and80.0%of pruned edges as appropriate to\ndiscard.Humanjudgmentsarealsoconsistent,with68.0%\nunanimous agreement and Fleiss'\u03ba=0.71. Thus,Crase\nexposes intermediate evidence "
+              }
+            ],
+            "text": "onICLRdataset, compared to 0.1220\nfor both proprietary-agent baselines. Thus,Craseachieves\napproximately3\u00d7higher recall@50while operating with a\nsubstantially smaller and predetermined external interaction\nbudget. This result demonstrates that structurally constrain-\ning agentic exploration can improve retrieval utility while\nsimultaneously making resource consumption and external\nactions more predictable.\nAreCrase's evidence decisions human-auditable?We\nevaluatewhethertheretain/prunedecisionsexposedbythe\nevidence graph align with independent human judgments.\nOn50citationedges(Table5),Craseagreeswiththema-\njorityexpertjudgmentin84.0%ofcases.Expertsvalidate\n88.0%ofretainededgesasmeaningfulevidenceortopical\ngrounding and80.0%of pruned edges as appropriate to\ndiscard.Humanjudgmentsarealsoconsistent,with68.0%\nunanimous agreement and Fleiss'\u03ba=0.71. Thus,Crase\nexposes intermediate evidence "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0047"
+        ],
+        "excerpt": "decisions that largely align\nwithhumanjudgmentandcanbeindependentlyinspected\nbefore the final ranking.\nEffect of design choices: We further study the effect of the\nclaim extraction models and ranking strategy in Table 2.\nOverall,Crase-Llama-SALSA provides the most consistent\nperformance across datasets, particularly for MAP@K. On\nACLdataset,itachievesthebestMAPforK=10through50,\nwhileCrase-Qwen-PPR gives the best recall@K for K=20,\n30, and 40. A similar pattern is observed onICLR.Crase-",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 7,
+        "pages": [
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Results",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "78ba3c4988ca6edf8003e56554bed46c765752a0c92050a002e509d0f1cce4d5",
+            "evidence_id": "Ee3b5a780bc761c5c-B0047",
+            "pages": [
+              7
+            ],
+            "section": "Results",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 5314,
+                "page": 7,
+                "section": "Results",
+                "section_index": 14,
+                "start": 4824,
+                "text": "decisions that largely align\nwithhumanjudgmentandcanbeindependentlyinspected\nbefore the final ranking.\nEffect of design choices: We further study the effect of the\nclaim extraction models and ranking strategy in Table 2.\nOverall,Crase-Llama-SALSA provides the most consistent\nperformance across datasets, particularly for MAP@K. On\nACLdataset,itachievesthebestMAPforK=10through50,\nwhileCrase-Qwen-PPR gives the best recall@K for K=20,\n30, and 40. A similar pattern is observed onICLR.Crase-"
+              }
+            ],
+            "text": "decisions that largely align\nwithhumanjudgmentandcanbeindependentlyinspected\nbefore the final ranking.\nEffect of design choices: We further study the effect of the\nclaim extraction models and ranking strategy in Table 2.\nOverall,Crase-Llama-SALSA provides the most consistent\nperformance across datasets, particularly for MAP@K. On\nACLdataset,itachievesthebestMAPforK=10through50,\nwhileCrase-Qwen-PPR gives the best recall@K for K=20,\n30, and 40. A similar pattern is observed onICLR.Crase-"
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0048"
+        ],
+        "excerpt": "Measure Score\nCrase\u2013human agreement84.0%\nRetained-edge precision88.0%\nPruned-edge correctness80.0%\nUnanimous human agreement 68.0%\nFleiss'\u03ba0.71\nTable 5:Human validation of evidence-graph decisions.Three\ndomainexpertsindependentlyassess50citationedgeswhile\nbeingblindedtoCrase'sdecision.Crase'sretain/prunede-\ncisions are compared against the majority human judgment.\nModel MSciNLI SciNLI\nQwen2.5-1.5B-Instruct 0.75 0.77\nQwen2.5-3B-Instruct0.80 0.83\nTable 6:F1 score on claim entailment. Best per dataset in\nbold.Qwen2.5-3BconsistentlyoutperformsQwen2.5-1.5Bonboth\ndatasets.\nLlama-SALSA achieves the best MAP at every K, whereas\nCrase-Qwen-PPRperformsbetterforRecallatlargervalues\nof K. OnarXivdataset,Crase-Llama-SALSA achieves the\nbestRecallforK=20through50andthebestMAPateveryK.\nIncontrast,Crase-Qwen-SALSAperformsbetteratsmaller\nrecall cutoffs, obtaining the best recall@5 and recall@10.\nThe ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Measure Score",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "35dedd2c7beed07ac8ba715d62c918495f8817286168a8a9007e771a022e5773",
+            "evidence_id": "Ee3b5a780bc761c5c-B0048",
+            "pages": [
+              8
+            ],
+            "section": "Measure Score",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 895,
+                "page": 8,
+                "section": "Measure Score",
+                "section_index": 15,
+                "start": 0,
+                "text": "Measure Score\nCrase\u2013human agreement84.0%\nRetained-edge precision88.0%\nPruned-edge correctness80.0%\nUnanimous human agreement 68.0%\nFleiss'\u03ba0.71\nTable 5:Human validation of evidence-graph decisions.Three\ndomainexpertsindependentlyassess50citationedgeswhile\nbeingblindedtoCrase'sdecision.Crase'sretain/prunede-\ncisions are compared against the majority human judgment.\nModel MSciNLI SciNLI\nQwen2.5-1.5B-Instruct 0.75 0.77\nQwen2.5-3B-Instruct0.80 0.83\nTable 6:F1 score on claim entailment. Best per dataset in\nbold.Qwen2.5-3BconsistentlyoutperformsQwen2.5-1.5Bonboth\ndatasets.\nLlama-SALSA achieves the best MAP at every K, whereas\nCrase-Qwen-PPRperformsbetterforRecallatlargervalues\nof K. OnarXivdataset,Crase-Llama-SALSA achieves the\nbestRecallforK=20through50andthebestMAPateveryK.\nIncontrast,Crase-Qwen-SALSAperformsbetteratsmaller\nrecall cutoffs, obtaining the best recall@5 and recall@10.\nThe "
+              }
+            ],
+            "text": "Measure Score\nCrase\u2013human agreement84.0%\nRetained-edge precision88.0%\nPruned-edge correctness80.0%\nUnanimous human agreement 68.0%\nFleiss'\u03ba0.71\nTable 5:Human validation of evidence-graph decisions.Three\ndomainexpertsindependentlyassess50citationedgeswhile\nbeingblindedtoCrase'sdecision.Crase'sretain/prunede-\ncisions are compared against the majority human judgment.\nModel MSciNLI SciNLI\nQwen2.5-1.5B-Instruct 0.75 0.77\nQwen2.5-3B-Instruct0.80 0.83\nTable 6:F1 score on claim entailment. Best per dataset in\nbold.Qwen2.5-3BconsistentlyoutperformsQwen2.5-1.5Bonboth\ndatasets.\nLlama-SALSA achieves the best MAP at every K, whereas\nCrase-Qwen-PPRperformsbetterforRecallatlargervalues\nof K. OnarXivdataset,Crase-Llama-SALSA achieves the\nbestRecallforK=20through50andthebestMAPateveryK.\nIncontrast,Crase-Qwen-SALSAperformsbetteratsmaller\nrecall cutoffs, obtaining the best recall@5 and recall@10.\nThe "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0050"
+        ],
+        "excerpt": "onward\nthecurrent-yearstrategyleads.Recall@50goesfrom0.2994\nto 0.3659 and MAP@50 from 0.0483 to 0.0580. On both\ndatasets, the gap grows asKincreases, so the benefit of\ncurrent-yearseedingislargestatthedeepercutoffs.Wethere-\nfore use current-year seed selection inCrase.\nClaim entailment model result: Table 6 compares two\nQwen2.5modelsonMSciNLIandSciNLIunderatwo-class\nsetting.Increasingthemodelsizefrom1.5Bto3Bimproves\nF1 score by\u223c5points on both MSciNLI (75%\u219280%)\nand SciNLI (77%\u219283%). Both models achieve higher ac-\ncuracy on SciNLI than on MSciNLI. Based on these results,\nwe useQwen2.5-3B-Instructfor claim entailment in\nCrase.\nComplexity analysis: The cost ofCraseis fixed by the size\noftheevidencegraph,notbyamodel-chosentrajectory.With\n|S| \u2264mLseeds andmaximumseeddegreed max,the graph\nhas|V|=O(mL d max)nodes and|E|=O(|V| \u00afd)edges,\nboth determined bySbeforeany inference. The complexity\nis ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Measure Score",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "7e8452a03b950a80e2581611f4f90b2eb8e2a1b285e6bcbb86a9cbd001de1c8a",
+            "evidence_id": "Ee3b5a780bc761c5c-B0050",
+            "pages": [
+              8
+            ],
+            "section": "Measure Score",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 2677,
+                "page": 8,
+                "section": "Measure Score",
+                "section_index": 15,
+                "start": 1779,
+                "text": "onward\nthecurrent-yearstrategyleads.Recall@50goesfrom0.2994\nto 0.3659 and MAP@50 from 0.0483 to 0.0580. On both\ndatasets, the gap grows asKincreases, so the benefit of\ncurrent-yearseedingislargestatthedeepercutoffs.Wethere-\nfore use current-year seed selection inCrase.\nClaim entailment model result: Table 6 compares two\nQwen2.5modelsonMSciNLIandSciNLIunderatwo-class\nsetting.Increasingthemodelsizefrom1.5Bto3Bimproves\nF1 score by\u223c5points on both MSciNLI (75%\u219280%)\nand SciNLI (77%\u219283%). Both models achieve higher ac-\ncuracy on SciNLI than on MSciNLI. Based on these results,\nwe useQwen2.5-3B-Instructfor claim entailment in\nCrase.\nComplexity analysis: The cost ofCraseis fixed by the size\noftheevidencegraph,notbyamodel-chosentrajectory.With\n|S| \u2264mLseeds andmaximumseeddegreed max,the graph\nhas|V|=O(mL d max)nodes and|E|=O(|V| \u00afd)edges,\nboth determined bySbeforeany inference. The complexity\nis "
+              }
+            ],
+            "text": "onward\nthecurrent-yearstrategyleads.Recall@50goesfrom0.2994\nto 0.3659 and MAP@50 from 0.0483 to 0.0580. On both\ndatasets, the gap grows asKincreases, so the benefit of\ncurrent-yearseedingislargestatthedeepercutoffs.Wethere-\nfore use current-year seed selection inCrase.\nClaim entailment model result: Table 6 compares two\nQwen2.5modelsonMSciNLIandSciNLIunderatwo-class\nsetting.Increasingthemodelsizefrom1.5Bto3Bimproves\nF1 score by\u223c5points on both MSciNLI (75%\u219280%)\nand SciNLI (77%\u219283%). Both models achieve higher ac-\ncuracy on SciNLI than on MSciNLI. Based on these results,\nwe useQwen2.5-3B-Instructfor claim entailment in\nCrase.\nComplexity analysis: The cost ofCraseis fixed by the size\noftheevidencegraph,notbyamodel-chosentrajectory.With\n|S| \u2264mLseeds andmaximumseeddegreed max,the graph\nhas|V|=O(mL d max)nodes and|E|=O(|V| \u00afd)edges,\nboth determined bySbeforeany inference. The complexity\nis "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0082"
+        ],
+        "excerpt": "task (entailment, reasoning, contrast-\ning, neutral). Training uses full-parameter SFT with Deep-\nSpeed ZeRO-3. Table 8 lists the full configuration.\nCorpus Statistics\nTable 7 reports the number of papers per arXiv category in\nour corpusC. Papers may carry multiple category tags, so\nthe per-category counts sum to more than the corpus size.\nCategory # Category #\ncs.LG 135,116 cs.NE 6,972\ncs.CV 150,055 cs.MA 3,890\ncs.AI 36,148 stat.ML 18,549\ncs.CL 82,273\ncs.IR 14,081\nTable7:Per-categorypapercountsinC.Paperswithmultiple\ntags are counted once per category.\nEffect of Exploration Hop\nThe 1.5-hop construction expands only to immediate neigh-\nbors of the seeds but additionally retains citation relations",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 13,
+        "pages": [
+          13
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Appendix: Interleavingretrievalwithchain-Of-Thoughtrea-",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "16c739cc50136c51c3c62f9bb4e61801f76d05fd9b9835c340d585fc05728b7f",
+            "evidence_id": "Ee3b5a780bc761c5c-B0082",
+            "pages": [
+              13
+            ],
+            "section": "Appendix: Interleavingretrievalwithchain-Of-Thoughtrea-",
+            "section_role": "appendix",
+            "source_spans": [
+              {
+                "end": 3843,
+                "page": 13,
+                "section": "Appendix: Interleavingretrievalwithchain-Of-Thoughtrea-",
+                "section_index": 26,
+                "start": 3139,
+                "text": "task (entailment, reasoning, contrast-\ning, neutral). Training uses full-parameter SFT with Deep-\nSpeed ZeRO-3. Table 8 lists the full configuration.\nCorpus Statistics\nTable 7 reports the number of papers per arXiv category in\nour corpusC. Papers may carry multiple category tags, so\nthe per-category counts sum to more than the corpus size.\nCategory # Category #\ncs.LG 135,116 cs.NE 6,972\ncs.CV 150,055 cs.MA 3,890\ncs.AI 36,148 stat.ML 18,549\ncs.CL 82,273\ncs.IR 14,081\nTable7:Per-categorypapercountsinC.Paperswithmultiple\ntags are counted once per category.\nEffect of Exploration Hop\nThe 1.5-hop construction expands only to immediate neigh-\nbors of the seeds but additionally retains citation relations"
+              }
+            ],
+            "text": "task (entailment, reasoning, contrast-\ning, neutral). Training uses full-parameter SFT with Deep-\nSpeed ZeRO-3. Table 8 lists the full configuration.\nCorpus Statistics\nTable 7 reports the number of papers per arXiv category in\nour corpusC. Papers may carry multiple category tags, so\nthe per-category counts sum to more than the corpus size.\nCategory # Category #\ncs.LG 135,116 cs.NE 6,972\ncs.CV 150,055 cs.MA 3,890\ncs.AI 36,148 stat.ML 18,549\ncs.CL 82,273\ncs.IR 14,081\nTable7:Per-categorypapercountsinC.Paperswithmultiple\ntags are counted once per category.\nEffect of Exploration Hop\nThe 1.5-hop construction expands only to immediate neigh-\nbors of the seeds but additionally retains citation relations"
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0083"
+        ],
+        "excerpt": "Setting Value\nBase modelQwen2.5-3B-Instruct\nTraining stage Supervised fine-tuning (SFT)\nFine-tuning type Full parameters\nOptimization backend DeepSpeed ZeRO-3\nPrompt templateqwen\nMax sequence length 2048\nEpochs 4\nPer-device batch size 16\nGradient accumulation 1\nLearning rate1\u00d710 \u22125\nLR scheduler Cosine\nWarmup ratio 0.1\nPrecision bf16\nValidation split 10%\nEval strategy Every 500 steps\nEval batch size 1\nTable 8: Fine-tuning configuration for theCraseentailment\nmodel.\nGraph R@50|V|Entailment calls\n1-hop 0.331 642 1,286\n1.5-hop0.372642 3,947\n2-hop 0.386 4,781 28,614\nTable 9: Effect of exploration radius on ICLR. The 1-hop\nand 1.5-hop constructions contain the same nodes; 1.5-hop\nadditionally retains relations among retrieved neighbors.\namong the retrieved nodes. We compare this design with a\none-hop graph containing only seed\u2013neighbor relations and\na full two-hop expansion. The one-hop graph ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 14,
+        "pages": [
+          14
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Setting Value",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "38e9de42ec572c3574e7895baaa2e5f3a5ac478739700669064dabe9b8ac557f",
+            "evidence_id": "Ee3b5a780bc761c5c-B0083",
+            "pages": [
+              14
+            ],
+            "section": "Setting Value",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 900,
+                "page": 14,
+                "section": "Setting Value",
+                "section_index": 27,
+                "start": 0,
+                "text": "Setting Value\nBase modelQwen2.5-3B-Instruct\nTraining stage Supervised fine-tuning (SFT)\nFine-tuning type Full parameters\nOptimization backend DeepSpeed ZeRO-3\nPrompt templateqwen\nMax sequence length 2048\nEpochs 4\nPer-device batch size 16\nGradient accumulation 1\nLearning rate1\u00d710 \u22125\nLR scheduler Cosine\nWarmup ratio 0.1\nPrecision bf16\nValidation split 10%\nEval strategy Every 500 steps\nEval batch size 1\nTable 8: Fine-tuning configuration for theCraseentailment\nmodel.\nGraph R@50|V|Entailment calls\n1-hop 0.331 642 1,286\n1.5-hop0.372642 3,947\n2-hop 0.386 4,781 28,614\nTable 9: Effect of exploration radius on ICLR. The 1-hop\nand 1.5-hop constructions contain the same nodes; 1.5-hop\nadditionally retains relations among retrieved neighbors.\namong the retrieved nodes. We compare this design with a\none-hop graph containing only seed\u2013neighbor relations and\na full two-hop expansion. The one-hop graph "
+              }
+            ],
+            "text": "Setting Value\nBase modelQwen2.5-3B-Instruct\nTraining stage Supervised fine-tuning (SFT)\nFine-tuning type Full parameters\nOptimization backend DeepSpeed ZeRO-3\nPrompt templateqwen\nMax sequence length 2048\nEpochs 4\nPer-device batch size 16\nGradient accumulation 1\nLearning rate1\u00d710 \u22125\nLR scheduler Cosine\nWarmup ratio 0.1\nPrecision bf16\nValidation split 10%\nEval strategy Every 500 steps\nEval batch size 1\nTable 8: Fine-tuning configuration for theCraseentailment\nmodel.\nGraph R@50|V|Entailment calls\n1-hop 0.331 642 1,286\n1.5-hop0.372642 3,947\n2-hop 0.386 4,781 28,614\nTable 9: Effect of exploration radius on ICLR. The 1-hop\nand 1.5-hop constructions contain the same nodes; 1.5-hop\nadditionally retains relations among retrieved neighbors.\namong the retrieved nodes. We compare this design with a\none-hop graph containing only seed\u2013neighbor relations and\na full two-hop expansion. The one-hop graph "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0086"
+        ],
+        "excerpt": "boundednesslo-\ncalizeserrors:becauseexplorationisconfinedtothecitation\nneighborhood induced by the seed setS, a faulty seed can\nonlyaffectthegraphregionitinduces,andclaim-levelprun-\ning further suppresses the spurious edges it introduces. We\ntest this directly with a controlled seed-corruption stress test\nthatreplacestheseedsofeachquerywithcorruptedseedsof\nvaryingrelatedness,holdingtherestofthepipelinefixedlike\n1.5-hop expansion, coverage-affinity pruning with threshold\n\u03c4, and PPR ranking are all unchanged.\nSetup:For each query we substitute the seed papers with\none of two corruption types and re-run Stages 2\u20133 without\nmodification:\n\u2022Lexically similar distractor: a paper with high lexical/-\nsurfaceoverlapwiththequerybutabsentfromtheground\ntruth. Such seeds lienearthe true region of the citation\ngraph and mimic the lexical-match noise that keyword\nsearch returns in practice (cf. Trace 1, ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 14,
+        "pages": [
+          14
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Setting Value",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "42851ab928893dff6cc88499fb9c6dd56fd16a06ed7516a1380cefd0e59ab164",
+            "evidence_id": "Ee3b5a780bc761c5c-B0086",
+            "pages": [
+              14
+            ],
+            "section": "Setting Value",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 3554,
+                "page": 14,
+                "section": "Setting Value",
+                "section_index": 27,
+                "start": 2654,
+                "text": "boundednesslo-\ncalizeserrors:becauseexplorationisconfinedtothecitation\nneighborhood induced by the seed setS, a faulty seed can\nonlyaffectthegraphregionitinduces,andclaim-levelprun-\ning further suppresses the spurious edges it introduces. We\ntest this directly with a controlled seed-corruption stress test\nthatreplacestheseedsofeachquerywithcorruptedseedsof\nvaryingrelatedness,holdingtherestofthepipelinefixedlike\n1.5-hop expansion, coverage-affinity pruning with threshold\n\u03c4, and PPR ranking are all unchanged.\nSetup:For each query we substitute the seed papers with\none of two corruption types and re-run Stages 2\u20133 without\nmodification:\n\u2022Lexically similar distractor: a paper with high lexical/-\nsurfaceoverlapwiththequerybutabsentfromtheground\ntruth. Such seeds lienearthe true region of the citation\ngraph and mimic the lexical-match noise that keyword\nsearch returns in practice (cf. Trace 1, "
+              }
+            ],
+            "text": "boundednesslo-\ncalizeserrors:becauseexplorationisconfinedtothecitation\nneighborhood induced by the seed setS, a faulty seed can\nonlyaffectthegraphregionitinduces,andclaim-levelprun-\ning further suppresses the spurious edges it introduces. We\ntest this directly with a controlled seed-corruption stress test\nthatreplacestheseedsofeachquerywithcorruptedseedsof\nvaryingrelatedness,holdingtherestofthepipelinefixedlike\n1.5-hop expansion, coverage-affinity pruning with threshold\n\u03c4, and PPR ranking are all unchanged.\nSetup:For each query we substitute the seed papers with\none of two corruption types and re-run Stages 2\u20133 without\nmodification:\n\u2022Lexically similar distractor: a paper with high lexical/-\nsurfaceoverlapwiththequerybutabsentfromtheground\ntruth. Such seeds lienearthe true region of the citation\ngraph and mimic the lexical-match noise that keyword\nsearch returns in practice (cf. Trace 1, "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0087"
+        ],
+        "excerpt": "where phrasing\nsuch as \"faithful... measurement\" retrieves quantum-\nmeasurement papers).\n\u2022Random irrelevant paper: a paper drawn uniformly\nfrom the corpus, which with overwhelming probability\nlies in a citation region disconnected from the ground\ntruth.\nWe compare both against the uncorruptedclean seeds. Re-\nsults appear Figure 2.\nGraceful degradation under near-manifold corruption:\nReplacing the seeds with lexically similar distractors re-\nduces Recall@50 from0.3636to0.2045: Crase still recov-\ners\u223c56%of the relevant papers it retrieves under clean\nseeds, and preserves\u223c81%of clean MAP@50 (0.0185vs.\n0.0228). Because the distractor is topically adjacent, its 1.5-\nhopneighborhoodstillintersectstherelevantregion,andany\nedge the distractor cannot ground receives coverage affinity\n\u2206 = 0and is pruned. The corruption therefore lowershow\nmanyrelevant papers enter the candidate graph but does not",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 14,
+        "pages": [
+          14
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Setting Value",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "1268315cdc5deed7a1c239d53d2ee7c2483d301aa3582c80c6b5af0046417b5a",
+            "evidence_id": "Ee3b5a780bc761c5c-B0087",
+            "pages": [
+              14
+            ],
+            "section": "Setting Value",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 4453,
+                "page": 14,
+                "section": "Setting Value",
+                "section_index": 27,
+                "start": 3554,
+                "text": "where phrasing\nsuch as \"faithful... measurement\" retrieves quantum-\nmeasurement papers).\n\u2022Random irrelevant paper: a paper drawn uniformly\nfrom the corpus, which with overwhelming probability\nlies in a citation region disconnected from the ground\ntruth.\nWe compare both against the uncorruptedclean seeds. Re-\nsults appear Figure 2.\nGraceful degradation under near-manifold corruption:\nReplacing the seeds with lexically similar distractors re-\nduces Recall@50 from0.3636to0.2045: Crase still recov-\ners\u223c56%of the relevant papers it retrieves under clean\nseeds, and preserves\u223c81%of clean MAP@50 (0.0185vs.\n0.0228). Because the distractor is topically adjacent, its 1.5-\nhopneighborhoodstillintersectstherelevantregion,andany\nedge the distractor cannot ground receives coverage affinity\n\u2206 = 0and is pruned. The corruption therefore lowershow\nmanyrelevant papers enter the candidate graph but does not"
+              }
+            ],
+            "text": "where phrasing\nsuch as \"faithful... measurement\" retrieves quantum-\nmeasurement papers).\n\u2022Random irrelevant paper: a paper drawn uniformly\nfrom the corpus, which with overwhelming probability\nlies in a citation region disconnected from the ground\ntruth.\nWe compare both against the uncorruptedclean seeds. Re-\nsults appear Figure 2.\nGraceful degradation under near-manifold corruption:\nReplacing the seeds with lexically similar distractors re-\nduces Recall@50 from0.3636to0.2045: Crase still recov-\ners\u223c56%of the relevant papers it retrieves under clean\nseeds, and preserves\u223c81%of clean MAP@50 (0.0185vs.\n0.0228). Because the distractor is topically adjacent, its 1.5-\nhopneighborhoodstillintersectstherelevantregion,andany\nedge the distractor cannot ground receives coverage affinity\n\u2206 = 0and is pruned. The corruption therefore lowershow\nmanyrelevant papers enter the candidate graph but does not"
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0091"
+        ],
+        "excerpt": "stage. Each paper is represented by a small set of atomic, typed claims together with\nthe source phrase from which the claim was extracted. These source anchors make the intermediate representation directly\ninspectable before claim-level entailment is computed.\ndegrade the ranking of those that survive, and it does not\npropagate beyond the injected node's local structure. The\nproportional loss is largest at deep cutoffs (Recall@50 re-\ntains56%vs.71%at Recall@20), indicating the distractor\nmainly costs the harder-to-reach tail of the evidence set.\nBounded failure under off-manifold corruption:Ran-\ndom irrelevant seeds collapse recall to0at every cutoff.\nThis is thepredictedcost of structural boundedness (see the\ncost-of-boundednessdiscussionandFAQQ9):aseedwhose\ncitation neighborhood never reaches the ground truth can-\nnot be recovered, becauseCrasedeliberately forgoes ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 15,
+        "pages": [
+          15
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Setting Value",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "254c07eefecada5d437779688df6d6f2b590b4a9ca2dc3d9e12c66489886a5a7",
+            "evidence_id": "Ee3b5a780bc761c5c-B0091",
+            "pages": [
+              15
+            ],
+            "section": "Setting Value",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 3516,
+                "page": 15,
+                "section": "Setting Value",
+                "section_index": 28,
+                "start": 2636,
+                "text": "stage. Each paper is represented by a small set of atomic, typed claims together with\nthe source phrase from which the claim was extracted. These source anchors make the intermediate representation directly\ninspectable before claim-level entailment is computed.\ndegrade the ranking of those that survive, and it does not\npropagate beyond the injected node's local structure. The\nproportional loss is largest at deep cutoffs (Recall@50 re-\ntains56%vs.71%at Recall@20), indicating the distractor\nmainly costs the harder-to-reach tail of the evidence set.\nBounded failure under off-manifold corruption:Ran-\ndom irrelevant seeds collapse recall to0at every cutoff.\nThis is thepredictedcost of structural boundedness (see the\ncost-of-boundednessdiscussionandFAQQ9):aseedwhose\ncitation neighborhood never reaches the ground truth can-\nnot be recovered, becauseCrasedeliberately forgoes "
+              }
+            ],
+            "text": "stage. Each paper is represented by a small set of atomic, typed claims together with\nthe source phrase from which the claim was extracted. These source anchors make the intermediate representation directly\ninspectable before claim-level entailment is computed.\ndegrade the ranking of those that survive, and it does not\npropagate beyond the injected node's local structure. The\nproportional loss is largest at deep cutoffs (Recall@50 re-\ntains56%vs.71%at Recall@20), indicating the distractor\nmainly costs the harder-to-reach tail of the evidence set.\nBounded failure under off-manifold corruption:Ran-\ndom irrelevant seeds collapse recall to0at every cutoff.\nThis is thepredictedcost of structural boundedness (see the\ncost-of-boundednessdiscussionandFAQQ9):aseedwhose\ncitation neighborhood never reaches the ground truth can-\nnot be recovered, becauseCrasedeliberately forgoes "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0094"
+        ],
+        "excerpt": "truth, which Crase does not attempt to recover through further search.\nQ1.Whatdoes\"structurallybounded\"actuallyguarantee?\nOnce the seed setSis constructed, the exploration space is\nfixed by the citation graph. Subsequent model outputs may\nchangeextractedclaimsandlocaledgescores,buttheycannot\nissuenewexternalsearchesorrecursivelyenlargethecandidate\nset.Thus,Crasedoesnotguaranteethateveryretrievedpaper\nis correct; it guarantees that the search boundary, evidence-\nselection operations, and stopping rule remain explicit and\ninspectable.\nQ2. Is auditability the same as correctness?\nNo. The claim extractor and entailment model remain learned\ncomponents and can make mistakes. The key difference is\nthat these mistakes appear as explicit intermediate objects:\nextractedclaims,claim-supportpredictions,coverageaffinities,\nand retain/prune decisions. In our human ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 16,
+        "pages": [
+          16
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Setting Value",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "0a2fc0686b5a38cfd694a7cf07caccf0f892d0173de4d3198e204a647fe675de",
+            "evidence_id": "Ee3b5a780bc761c5c-B0094",
+            "pages": [
+              16
+            ],
+            "section": "Setting Value",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 1503,
+                "page": 16,
+                "section": "Setting Value",
+                "section_index": 29,
+                "start": 640,
+                "text": "truth, which Crase does not attempt to recover through further search.\nQ1.Whatdoes\"structurallybounded\"actuallyguarantee?\nOnce the seed setSis constructed, the exploration space is\nfixed by the citation graph. Subsequent model outputs may\nchangeextractedclaimsandlocaledgescores,buttheycannot\nissuenewexternalsearchesorrecursivelyenlargethecandidate\nset.Thus,Crasedoesnotguaranteethateveryretrievedpaper\nis correct; it guarantees that the search boundary, evidence-\nselection operations, and stopping rule remain explicit and\ninspectable.\nQ2. Is auditability the same as correctness?\nNo. The claim extractor and entailment model remain learned\ncomponents and can make mistakes. The key difference is\nthat these mistakes appear as explicit intermediate objects:\nextractedclaims,claim-supportpredictions,coverageaffinities,\nand retain/prune decisions. In our human "
+              }
+            ],
+            "text": "truth, which Crase does not attempt to recover through further search.\nQ1.Whatdoes\"structurallybounded\"actuallyguarantee?\nOnce the seed setSis constructed, the exploration space is\nfixed by the citation graph. Subsequent model outputs may\nchangeextractedclaimsandlocaledgescores,buttheycannot\nissuenewexternalsearchesorrecursivelyenlargethecandidate\nset.Thus,Crasedoesnotguaranteethateveryretrievedpaper\nis correct; it guarantees that the search boundary, evidence-\nselection operations, and stopping rule remain explicit and\ninspectable.\nQ2. Is auditability the same as correctness?\nNo. The claim extractor and entailment model remain learned\ncomponents and can make mistakes. The key difference is\nthat these mistakes appear as explicit intermediate objects:\nextractedclaims,claim-supportpredictions,coverageaffinities,\nand retain/prune decisions. In our human "
+          }
+        ],
         "statement_kind": null,
         "support_status": null,
         "support_verification": {}
       }
     ],
-    "full_text_assessed": false,
-    "full_text_url": null,
-    "gate_version": null,
+    "full_text_assessed": true,
+    "full_text_url": "https://arxiv.org/pdf/2608.24809",
+    "gate_version": "dual-promotion-v4",
     "manual_override": false,
     "missing_information": [
       "No reproducible review or selection methodology was detected."
     ],
-    "overall_quality_score": 59,
+    "overall_quality_score": null,
     "paper_type": "survey_or_review",
-    "positive_signals": [
-      "The contribution is stated explicitly.",
-      "The available text identifies data or a benchmark used by the work.",
-      "Quantitative evaluation signals were detected.",
-      "Code, data, or research artifacts are described as available."
-    ],
-    "promotion": {},
-    "rationale": "Scientific quality has not been assessed under the manuscript evidence gate.",
-    "recommendation": "uncertain",
-    "rubric_version": "scholarly-rubric-v1",
+    "positive_signals": [],
+    "promotion": {
+      "adjudicator": {
+        "blocking_reasons": [
+          "The headline claim of up to 3x recall@50 improvement is not supported by the reported results: on ICLR, Crase-Llama-PPR achieves 0.3659 versus 0.1220 for the proprietary baselines, which is approximately 3x, but the abstract states Crase outperforms deep research agents by up to 3x recall@50 at roughly a third of the cost, while the main results table shows the strongest baseline on ICLR is Spector2-Deepwalk at 0.2012, not the proprietary agents, and on arXiv Spector2-Deepwalk beats Crase at recall@5 and several MAP cutoffs.",
+          "The evaluation independence concern is major: the entailment model used to score and prune citation edges is fine-tuned on MSciNLI and SciNLI, and the same entailment model's scores are the optimization signal for edge weighting and pruning, while the headline retrieval outcome is measured by Recall@K and MAP@K against ground-truth relevance labels, which are independent of the entailment model, but the human validation of evidence decisions is limited to 50 citation edges and does not directly corroborate the headline retrieval gain.",
+          "The human validation of evidence-graph decisions is small and not clearly independent of the system's design: three domain experts assess only 50 citation edges, and the reported 84.0% agreement with majority expert judgment does not establish that the claim-level entailment scores generalize to the full evidence graph or that the retrieval improvements are attributable to the evidence filtering rather than seed selection or ranking.",
+          "The arXiv benchmark construction uses the reference list of each paper as ground truth, which may introduce a bias toward citation-based retrieval methods like Crase, and the paper does not adequately discuss this potential circularity or provide an independent evaluation on that dataset."
+        ],
+        "canonical_id": "doi:10.48550/arxiv.2608.24809",
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "evaluation_independence": {
+          "concern": "major",
+          "corroboration_direction": "mixed",
+          "corroboration_summary": "The manuscript reports human validation of evidence-graph decisions on 50 citation edges with 84.0% agreement, but this does not directly corroborate the headline retrieval gain, and the retrieval metrics are computed against ground-truth relevance labels that are independent of the entailment model.",
+          "final_evaluation_signal": "Recall@K and MAP@K against ground-truth relevant papers on ACL, ICLR, and arXiv test sets",
+          "independent_corroboration": "present",
+          "optimization_signal": "The entailment model fine-tuned on MSciNLI and SciNLI, whose scores determine coverage affinity, edge pruning, and ranking weights",
+          "signal_reuse": "materially_reused"
+        },
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0002",
+          "Ee3b5a780bc761c5c-B0036",
+          "Ee3b5a780bc761c5c-B0037",
+          "Ee3b5a780bc761c5c-B0040",
+          "Ee3b5a780bc761c5c-B0041",
+          "Ee3b5a780bc761c5c-B0043",
+          "Ee3b5a780bc761c5c-B0044",
+          "Ee3b5a780bc761c5c-B0045",
+          "Ee3b5a780bc761c5c-B0046",
+          "Ee3b5a780bc761c5c-B0047",
+          "Ee3b5a780bc761c5c-B0048",
+          "Ee3b5a780bc761c5c-B0023",
+          "Ee3b5a780bc761c5c-B0024",
+          "Ee3b5a780bc761c5c-B0025",
+          "Ee3b5a780bc761c5c-B0026",
+          "Ee3b5a780bc761c5c-B0027",
+          "Ee3b5a780bc761c5c-B0030",
+          "Ee3b5a780bc761c5c-B0031",
+          "Ee3b5a780bc761c5c-B0033",
+          "Ee3b5a780bc761c5c-B0034",
+          "Ee3b5a780bc761c5c-B0035",
+          "Ee3b5a780bc761c5c-B0050",
+          "Ee3b5a780bc761c5c-B0082",
+          "Ee3b5a780bc761c5c-B0083"
+        ],
+        "promotion_decision": "uncertain",
+        "source_content_hash": "8e6b7013374cfb1ef04daf02d8157c0d040154b777339ca7104080ecbf25f46b"
+      },
+      "adjudicator_model": "deepseek/deepseek-v4-pro-0813",
+      "adjudicator_provider": "openrouter",
+      "injection_scan": {
+        "matches": [],
+        "version": "reviewer-directed-v1"
+      },
+      "model_pair": {
+        "adjudicator": {
+          "family": "deepseek",
+          "model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "openrouter"
+        },
+        "independent_families": true,
+        "primary": {
+          "family": "gemini",
+          "model": "gemini-3.8-flash",
+          "provider": "google"
+        },
+        "version": "model-pair-v1"
+      },
+      "outcome": "success",
+      "primary": {
+        "canonical_id": "doi:10.48550/arxiv.2608.24809",
+        "claim_evidence_alignment": "Reported experimental findings directly support the primary claims, showing up to ~3x higher Recall@50 over proprietary-agent baselines on ICLR at reduced cost, alongside solid alignment with human annotators (84% agreement on edge pruning).",
+        "context_id": "e3b5a780bc761c5c6607b9539fae61e484139194e67c5be3a024b3152550d8f6",
+        "decision": "pass",
+        "evaluation_assessment": "Retrieval performance is thoroughly assessed on benchmark test collections (LitSearch ACL and ICLR splits, plus a held-out arXiv dataset) against deep research agents (GPT/Claude-based) and scientific embedding baselines. The study includes comprehensive metrics (Recall@K, MAP@K), efficiency/cost analysis, ablations, seed-corruption stress tests, and blinded human expert validation of edge decisions.",
+        "evaluation_independence": {
+          "concern": "none",
+          "corroboration_direction": "supports",
+          "corroboration_summary": "Headline performance is evaluated against independent ground-truth citation/reference benchmarks and human expert annotations (Fleiss' kappa = 0.71).",
+          "final_evaluation_signal": "Benchmark ground-truth document retrieval metrics (Recall@K, MAP@K on LitSearch ACL/ICLR and arXiv reference sets) and blinded human expert assessment of retained/pruned citation edges.",
+          "independent_corroboration": "present",
+          "optimization_signal": "Fine-tuning of the claim entailment model on MSciNLI and SciNLI datasets.",
+          "signal_reuse": "independent"
+        },
+        "evidence_ids": [
+          "Ee3b5a780bc761c5c-B0002",
+          "Ee3b5a780bc761c5c-B0006",
+          "Ee3b5a780bc761c5c-B0007",
+          "Ee3b5a780bc761c5c-B0019",
+          "Ee3b5a780bc761c5c-B0022",
+          "Ee3b5a780bc761c5c-B0026",
+          "Ee3b5a780bc761c5c-B0027",
+          "Ee3b5a780bc761c5c-B0028",
+          "Ee3b5a780bc761c5c-B0030",
+          "Ee3b5a780bc761c5c-B0031",
+          "Ee3b5a780bc761c5c-B0032",
+          "Ee3b5a780bc761c5c-B0034",
+          "Ee3b5a780bc761c5c-B0036",
+          "Ee3b5a780bc761c5c-B0037",
+          "Ee3b5a780bc761c5c-B0044",
+          "Ee3b5a780bc761c5c-B0045",
+          "Ee3b5a780bc761c5c-B0046",
+          "Ee3b5a780bc761c5c-B0048",
+          "Ee3b5a780bc761c5c-B0086",
+          "Ee3b5a780bc761c5c-B0087",
+          "Ee3b5a780bc761c5c-B0091",
+          "Ee3b5a780bc761c5c-B0094"
+        ],
+        "limitations": "The authors transparently discuss the core limitation of structural boundedness: papers disconnected from the citation neighborhood of the initial seeds cannot be recovered via iterative reformulation.",
+        "method_assessment": "The methodology is explicitly defined and well-structured across three distinct stages: query decomposition/seed retrieval, claim extraction and NLI-based edge pruning, and deterministic personalized graph ranking (PPR/SALSA). Computational complexity and graph size bounds are fully formalized.",
+        "quality_rationale": "The paper provides an innovative, transparent, and structurally sound alternative to unconstrained agentic search for scholarly retrieval. Its empirical validation across established benchmarks, rigorous baseline comparisons, comprehensive error analyses, and blinded human agreement checks meet the standard for scholarly rigor.",
+        "scoped_contribution": "The paper introduces CRASE, an inspectable scholarly retrieval framework that replaces open-ended agentic search with single-turn seeded search, 1.5-hop citation graph expansion, claim-level entailment edge pruning ('coverage affinity'), and recency-aware random-walk ranking.",
+        "source_content_hash": "8e6b7013374cfb1ef04daf02d8157c0d040154b777339ca7104080ecbf25f46b"
+      },
+      "primary_model": "gemini-3.8-flash",
+      "primary_provider": "google",
+      "provenance_status": "pass"
+    },
+    "rationale": "The paper provides an innovative, transparent, and structurally sound alternative to unconstrained agentic search for scholarly retrieval. Its empirical validation across established benchmarks, rigorous baseline comparisons, comprehensive error analyses, and blinded human agreement checks meet the standard for scholarly rigor.",
+    "recommendation": "unknown",
+    "rubric_version": "scholarly-rubric-v2",
     "source_content_hash": "8e6b7013374cfb1ef04daf02d8157c0d040154b777339ca7104080ecbf25f46b",
-    "status": "not_assessed",
+    "status": "uncertain",
     "suppressed": false,
-    "uncertainty": "Legacy assessment retained; manuscript review is required before promotion.",
+    "uncertainty": "The authors transparently discuss the core limitation of structural boundedness: papers disconnected from the citation neighborhood of the initial seeds cannot be recovered via iterative reformulation.",
     "verified_promotion": false
   },
   "semantic_scholar_id": null,

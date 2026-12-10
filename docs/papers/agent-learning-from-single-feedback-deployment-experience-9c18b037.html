@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Agent Learning from Single-Feedback Deployment Experience</h1>
           <p class="hero-copy">Rong-Xi Tan, Yizhuo Li, Wenjie Wang, Xiaoye Qu, Qiwei Chen, Tong Zhu, Yun Luo, Zhi Wang, Chao Qian, Yu Cheng, Yang Yang, Yafu Li</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,356 @@
             <p>The success of LLM agents has attracted growing interest in deploying small-size, self-hosted models to serve as user assistants for everyday work. After deployment, users would like these assistants to improve as they work. In practice, however, tasks arrive sequentially, and users cannot be expected to repeatedly...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a rigorous and well-controlled study introducing a valuable deployment-time learning testbed and an effective exploration algorithm supported by theoretical bounds and diverse empirical validations.</p>
+      <p>The work explicitly acknowledges limitations, including asynchronous computational requirements, the simplified single-turn outcome feedback assumption, and potential error propagation under adversarially misleading feedback.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:15:09.341928+00:00.</p>
+        <p>Coverage: 116819 of 116819 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The success of LLM agents has attracted growing interest in deploying small-size,
+self-hosted models to serve as user assistants for everyday work. After deploy-
+ment, users would like these assistants to improve as they work. In practice, how-
+ever, tasks arrive sequentially, and users cannot be expected to repeatedly evaluate
+different attempts at the same task. A common approach is to adapt memories or
+skills in the agent harness while keeping model parameters fixed. Parameter-based
+learning provides another promising direction, yet how to effectively train models
+from such single-feedback deployment experience remains under-explored. In this
+paper, we study this problem and introduce DEAL, an executable testbed with re-
+lated task streams in general workspace assistance and AI research. Using DEAL,
+we find that single-rollout reinforcement learning suffers from an exploration </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>providing a better trajectory to learn from. Whether the observed result
+is good or poor, alternative behaviors that may provide advantage signals remain unexplored. We
+refer to this limitation as anexploration bottleneck.
+In this paper, we point out that one user feedback need not limit learning to one trajectory, and the
+agent can asynchronously get more rollouts in free time. Based on this observation, we propose
+Self-Rewarded Exploration (SRE). After live execution, SRE generates additional trajectories in
+isolated copies of the saved environment snapshots. These candidates receive no new user evalua-
+tions. Instead, SRE uses the live trajectory and its feedback as an anchor to construct a shared rubric
+and assign self-rewards. The internal trajectories and their self-rewards are then used for GRPO-
+style updates (Shao et al., 2024). Each update group uses only self-rewards, as </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mixing them with
+external scores may distort the advantages. The additional rollouts provide learning experience for
+future tasks without replacing the current delivery. We further theoretically analyze when additional
+rollouts yield better candidates despite biased self-rewards.
+We conduct experiments with Gemma4-E4B-IT (Gemma Team, 2026) and Qwen3.5-9B (Qwen
+Team, 2026), comparing SRE with CASCADE (Guo et al., 2026), EvoSkill (Alzubi et al., 2026),
+and REINFORCE++ (Hu et al., 2025) on DEAL, as well as compute-matched RL and feedback-
+conditioned distillation (H¨ubotter et al., 2026). SRE obtains the largest improvement of deployment-
+time performance and unseen task-solving abilities in both workspace and research domains, while
+preserving general capabilities. Further diagnostics and ablations show that additional rollouts pro-
+vide better candidates and that the feedback anchor </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reduces selection errors. We also find that
+mixing external scores with self-rewards can distort group-relative advantages, supporting our use
+of internal-only reward groups.
+Our contributions are summarized as follows:
+• We introduce DEAL, an executable testbed for deployment-time self-evolution on related
+workspace and AI research tasks, combining harness-based execution, shared task struc-
+ture, and a single-feedback protocol across training-free and parameter-based methods.
+• We identify anexploration bottleneckin learning from a single live trajectory and propose
+SRE, which combines internal rollout expansion with feedback-conditioned self-rewards
+to support parameter learning without additional user evaluations.
+• We characterize the trade-off between exploration gain and selection error, bound the effect
+of self-reward errors on group-centered policy gradients, and validate SRE </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To measure the value of deployment-time self-evolution, we compare the learning agent with a
+frozen base agent over the same task streamX. The comparison quantifies the benefit of learning
+throughout deployment, rather than only the performance of the final agent.
+Letu t(τ)denote the utility of the trajectoryτin the taskx t. We first collect the base trajectory
+τ baset ∼π θ0 (· |xt, st, M0)using the fixed initial agent state. Motivated by Guo et al. (2026);
+Asawa et al. (2026), the objective is to design a self-evolution methodUthat maximizes the expected
+3
+Agent Learning from Single-Feedback Deployment Experience
+average utility gain over the frozen base agent:
+JT (U) = 1T
+TX
+t=1
+Eτt,τ baset
 
-        <ul></ul>
+ut(τt)−u t(τ baset ) .(1)
+A positiveJ T (U)&gt;0indicates an average gain over the frozen base during deployment, and a
+higher value ofJ T (U)represents a better gain. To rigorously evaluate the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>partial,✗:
+unsupported). DEAL totals 4,200 tasks across both domains, including 1,800 online and 200 test
+tasks in DEAL-RS, and 2,000 online and 200 test tasks in DEAL-WS.
+Benchmark Domain
+Harness-
+Native
+File
+Workspace
+Artifact
+Deliver.
+Shared
+Struct.
+Deploy
+Stream
+Single
+Feedback #Tasks
+(i) Flagship workspace, assistant &amp; coding agent benchmarks
+GAIA (Mialon et al., 2024) General AI assistant∼ ∼✗ ✗ ✗ ✗466
+SWE-bench (Jimenez et al., 2024) Software engineering∼✓∼ ∼✗ ✗2,294
+OSWorld (Xie et al., 2024) Desktop OS &amp; apps✓ ✓ ✓ ✗ ✗ ✗369
+τ 2-Bench (Barres et al., 2026) Dual-control tool use✗ ✗ ✗∼✗ ✗278
+Terminal-Bench (Merrill et al., 2026) Hard CLI / terminal✓ ✓ ✓ ✗ ✗ ✗89
+Workspace-Bench (Tang et al., 2026) Enterprise workspace✓ ✓ ✓∼✗ ✗388
+(ii) Flagship AI research &amp; ML engineering benchmarks
+ScienceAgentBench (Chen et al., 2025) Scientific data &amp; code✓ ✓∼✗ ✗ ✗102
+MLE-bench (Chan et al., 2025) </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In DEAL, all methods usenanobotharness (HKUDS, 2026) to execute tasks and record trajec-
+tories and artifacts. We employ a user agent equipped with task rubrics to evaluate the delivered
+work and simulate user feedback. Before scoring, a deliverable check verifies whether the required
+artifacts are generated in valid formats. Submissions without valid deliverables directly receive zero
+reward, acting as a multiplicative gate to prevent reward hacking (details provided in Appendix D.2),
+following recent practices in (Xiaomi LLM-Core Team, 2026). For ease of analysis, we structure
+this feedback asF t = (u t, ct), whereu t ∈[0,1]is the utility score andc t is textual feedback.
+Both are returned once per task, while the rubrics and reference answers remain hidden. This feed-
+back protocol is an idealized simplification for fair comparison. We compute online gains from live
+outcomes using </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SRE consists of three components: offline rollout expansion, feedback-conditioned self-reward es-
+timation, and Group-Relative Policy Optimization (GRPO; Shao et al., 2024)-style update. The
+complete procedure is summarized in Appendix A.
+Offline rollout expansion.For each taskx t, we save the initial environment states t before live
+execution. After receiving feedbackF t, we restore isolated copies of this snapshot and generate
+Kadditional trajectories˜τ (k)t ∼π θ(· |xt, st, Mt−1),k= 1, . . . , K. Here, each rollout uses the
+original task input and initial environment, and the live feedback is not added to the actor&#x27;s input to
+keep the input conditions consistent with live execution (H ¨ubotter et al., 2026). Each trajectory is
+generated in the forked snapshot, without modifying the user&#x27;s original workspace.
+Feedback-conditioned self-reward estimation.We estimate surrogate rewards for </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>these addi-
+tional rollouts by having the frozen base modelπ θ0 score the actor&#x27;s internal candidates. Following
+recent work (Zhao et al., 2026; Wang et al., 2026b), keeping both self-rubric and self-scoring agents
+fixed toπ θ0 prevents reward drift and stabilizes RL. The procedure has two stages. First, a self-
+rubric agent takes the taskx t, the live trajectoryτ t with its artifacts, and the feedbackF t = (ut, ct)
+as an anchor to build a shared rubricQ t, capturing unmet requirements, errors, and user preferences
+revealed on the live attempt. Second, a self-scoring agent evaluates each candidate&#x27;s execution and
+artifacts againstQ t without seeingF t, so rubric imperfections act only as a shared group offset. We
+query three evaluations per candidate and assignˆr (k)t as the median valid score, masking invalid
+cases (details provided in Appendix D.1). The resulting score thus reflects </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>both task requirements
+and user feedback preferences.
+GRPO-style update.Having the surrogate self-rewards in hand, we use a GRPO-style update
+to train the model (Shao et al., 2024). In implementation, we exclude the live user reward when
+calculating group-level advantages, as external scores exhibit a systematic offset from self-rewards.
+7
+Agent Learning from Single-Feedback Deployment Experience
+Figure 4 shows that self-rewards tend to be higher than ground-
+truth rewards on the evaluated Gemma4-E4B-IT trajectories.
+Mixing them with the live reward can shift the group mean and
+distort the advantages. We therefore use only theKoffline tra-
+jectories and their self-rewards in each rollout group.
+Formally, for each task, let ¯ˆrt =K −1 PKk=1 ˆr(k)t denote themean self-reward. We compute the group-relative advantages as
+ˆA(k)t = (ˆr(k)t − ¯ˆrt)/[Std({ˆr(j)t }Kj=1) +ε], whereεis a </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selection, soS1(x) = 0and REG 1(x) =C 1(x). Increasing
+Kcan reduceC K(x)through broader exploration, but self-reward errors may offset this gain. The
+following proposition bounds this selection error.
+Proposition 1(Exploration with biased rewards).Suppose the estimated returns satisfy
+ˆRx(τ) =R x(τ) +b x +e x(τ),|e x(τ)| ≤ϵr
+for every candidate almost surely, whereb x is shared across the group. Then
+SK(x)≤2ϵ r,
+REG 1(x)−REG K(x)≥C 1(x)−C K(x)−2ϵ r.
+Thus, expanded rollouts achieve lower expected selection regret whenC1(x)−C K(x)&gt;2ϵ r.
+With Proposition 1, we can compare group-centered gradients from self-rewards and true returns.
+Corollary 1(Group-relative gradient error).Under the assumptions of Proposition 1, letR k =
+Rx(˜τ(k))andˆr k = ˆRx(˜τ(k)), with group means ¯Rand ¯ˆr. Supposez k =∇ θ logπ θ(˜τ(k) |x)
+satisfies∥z k∥2 ≤Galmost surely. Treating rewards as fixed weights, define the </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GT and self-reward
+gradient estimates on the same candidate group as
+gK = 1K
+KX
+k=1
+(Rk − ¯R)zk,ˆg K = 1K
+KX
+k=1
+(ˆrk − ¯ˆr)zk.
+Then∥ˆgK −g K∥2 ≤2ϵ rGalmost surely.
+Both proofs are provided in Appendix B. Proposition 1 shows that exploration yields better can-
+didates in expectation when coverage gains exceed selection errors. Corollary 1 shows that small
+scoring errors keep group-centered gradients close to their GT counterparts. Together, these results
+support learning from additional rollouts with feedback-conditioned self-rewards.
+8
+Agent Learning from Single-Feedback Deployment Experience
+Table 2: Results for Gemma4-E4B-IT on DEAL-RS and DEAL-WS. Online gains are relative to the
+base agent as in Equation (1). Task abbreviations are defined in Appendix C.2. Frozen models share
+the base model&#x27;s general-capability scores (&quot;–&quot;). Best and second-best results within each domain
+areboldand </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>underlined , respectively.
+Method OnlineGain DEAL-RS (ID) OOD Evaluation GeneralCapabilities
+Comp. Align. Verify. Workflow Audit Avg. AARRI-Bench
+Base 0.00 16.68 27.98 33.86 14.09 18.39 21.30 35.38 52.91
+EvoSkill -1.07 26.04 29.90 34.61 19.71 24.70 26.90 30.88 –
+CASCADE +2.49 25.52 23.93 37.30 16.38 19.59 24.93 35.25 –
+REINFORCE++ +5.63 31.34 43.40 55.26 29.6829.64 36.95 37.01 52.97
+SRE (Ours) +10.66 36.91 47.89 55.93 28.65 41.63 41.22 38.60 55.16
+Method OnlineGain DEAL-WS (ID) OOD Evaluation GeneralCapabilities
+Ops. Log. Res. Dev. Prod. Avg. PinchBench ClawGym-Bench
+Base 0.00 48.52 44.78 38.34 37.02 32.55 40.24 55.11 46.61 52.91
+EvoSkill -6.50 47.58 49.22 35.35 38.61 33.74 40.90 50.87 46.86 –
+CASCADE +0.92 52.5051.08 32.70 54.84 36.84 45.59 56.18 46.26 –
+REINFORCE++ -0.44 42.32 44.27 41.36 61.3133.42 44.54 57.99 47.44 52.98
+SRE (Ours) +4.54 49.22 51.67 45.61 50.69 36.90 46.81 59.54 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>50.27 52.87</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation settings.We evaluate online utility gains and held-out performance after deployment
+on DEAL-RS and DEAL-WS. We also use AARRI-Bench (Wang et al., 2026a) for DEAL-RS, and
+PinchBench (PinchBench, 2026) and ClawGym-Bench (Bai et al., 2026) for DEAL-WS. Users also
+use these assistants for everyday conversations, so task improvements should not come at the cost of
+general capabilities. We therefore evaluate MMLU-Pro (Wang et al., 2024), BBEH (Kazemi et al.,
+2025), GPQA-D (Rein et al., 2024), AIME 2026 (Balunovi ´c et al., 2025), MATH-500 (Lightman
+et al., 2024), HumanEval+ (Liu et al., 2023), and IFBench (Pyatkin et al., 2025). These tests are run
+without harnesses, and their mean score is reported asGeneral Capabilities. Online gain follows
+Equation (1); benchmark metrics and settings are given in Appendix D.1.
+Baselines and training.We use Gemma4-E4B-IT (Gemma Team, 2026) for </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 and Figure 5 show three main findings. First, SRE achieves the highest online utility gains
+on both deployment streams, outperforming REINFORCE++ and parameter-frozen baselines. As
+shown in Figure 5, memory retrieval and skill evolution plateau early or degrade when stored guid-
+ance mismatches the current task, whereas SRE steadily widens its margin over Base and single-
+rollout RL. Second, on held-out ID tasks and external OOD benchmarks, SRE consistently attains
+the best overall performance in both domains, showing that deployment experience transfers to un-
+seen tasks and evaluation harnesses. Third, across the seven general-capability benchmarks, SRE
+preserves general capabilities without catastrophic forgetting, improving over Base on DEAL-RS
+and matching Base on DEAL-WS (per-benchmark results provided in Appendix E.3).
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DEAL-WS (ID)
+BaseEvoSkillCASCADE R++ SRE
+0
+20
+40
+60
+80
+59.28 58.16 57.75 62.69 63.12
+ClawGym (OOD)
+BaseEvoSkillCASCADE R++ SRE
+0
+20
+40
+60
+80
+100
+79.65 79.77 80.97 84.22 85.82
+PinchBench (OOD)
+Qwen3.5-9B Deployed on DEAL-RS Qwen3.5-9B Deployed on DEAL-WS
+Figure 7: Generalization to Qwen3.5-9B after deployment on DEAL-RS (left) and DEAL-WS
+(right). SRE achieves the highest ID and OOD scores across all five evaluation benchmarks.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next analyze the design choices, cross-family generalization, and practical robustness of SRE.
+Role of the feedback anchor and compute-matched baselines.Figure 6(a) compares SRE on
+DEAL-RS against three controlled baselines: (1)w/o anchor, which builds rubrics from task de-
+scriptions alone over the sameK= 7rollouts; (2)R++ (Match), which doubles REINFORCE++
+gradient updates per step to match SRE&#x27;s training compute (wall-clock breakdown provided in Ap-
+pendix D.3); and (3)SDPO(H ¨ubotter et al., 2026), which applies feedback-conditioned token-level
+self-distillation on the sameK= 7rollouts. SRE outperforms all three on both ID and OOD eval-
+uation: anchoring on live feedback improves within-group candidate ranking, while outcome-level
+rubric scoring proves more effective than extra single-rollout updates or token-level distillation.
+Moreover, normalizing self-rewards internally </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Avg.
+21.30
+22.29
+21.90
+28.12
+32.56
+33.78 34.55
+(a) Early Feedback Efficiency on DEAL-RS
+Base (21.30)
+R++ Final @ 1,800 (36.95)
+SRE Final @ 1,800 (41.22)
+SRE Checkpoint
+Base w/o
+anchor
+50%
+Missing
+Scalar-
+only
+Wrong
+(p = 0.8)
+Wrong
+(p = 0.5)
+Wrong
+(p = 0.2)
+Full
+Feedback
+20
+25
+30
+35DEAL-RS Held-out Avg.
+21.30
+28.23 27.51
+29.10 28.95 29.34
+30.27
+33.53
+(b) Robustness to Imperfect User Feedback (20 Steps)
+Figure 8: Feedback efficiency and imperfect-feedback robustness of Gemma4-E4B-IT on DEAL-
+RS. (a) Held-out ID performance across early deployment checkpoints (0–500feedbacks) versus
+full-stream policies (1,800feedbacks). (b) Held-out ID performance after20training steps under
+sparse (50%missing), scalar-only, and misleading (p∈ {0.2,0.5,0.8}) user feedback.
+grounded in the task and live artifacts while group centering cancels shared offsetsb x following
+Proposition 1. Seed-robustness </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training infrastructure.We build our training infrastructure on slime (Zhu et al., 2025). Our
+asynchronous design draws on the infrastructure designs of Polar (Xu et al., 2026), OpenClaw-
+RL (Wang et al., 2026b), and ClawGym (Bai et al., 2026). We decouple rollout execution and
+reward computation from policy optimization, allowing rollout collection and training to overlap.
+For Gemma4-E4B-IT, we integrate the Megatron backend adapted in NeMo RL (NVIDIA, 2025;
+Shoeybi et al., 2019) into this training pipeline.
+Training settings and evaluator roles.We use Gemma4-E4B-IT (Gemma Team, 2026) and
+Qwen3.5-9B (Qwen Team, 2026) as the deployed models. Table 3 lists the rollout and reward
+settings for both domains. Specifically, three distinct evaluator roles participate in our setup: (1)
+theexternal user simulatoruses Gemma4-31B-IT with access to the hidden ground-truth rubric
+to evaluate the </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>single live execution and return(u t, ct)as part of the testbed environment; (2) the
+self-rubric agentuses thefrozen initial modelπ θ0 (Gemma4-E4B-IT or Qwen3.5-9B) to construct
+Qt from(x t, τt, Ft), whereANCHOR.mdpackages the live response, public feedbackc t, and scalar
+scoreu t; and (3) theself-scoring agentuses the samefrozen initial modelπ θ0 to score each of-
+fline rollout againstQ t without observingF t directly (prompt templates and schemas provided in
+Appendix G). Keeping both internal evaluators frozen prevents reward drift during RL (Zhao et al.,
+2026; Wang et al., 2026b). SRE uses seven internal rollouts per task and forms advantage groups
+from their self-rewards only. The self-scoring procedure runs three independent scoring sessions per
+candidate and takes the median valid score (or the mean when two sessions succeed); candidates
+22</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>understanding or generation; and four depend on an integratedfwsandgh/gwsenviron-
+ment. The remaining split contains 127 tasks. For AARRI-Bench 4, we exclude one task requiring
+web search and one requiring SVG evaluation, leaving 80 tasks. For AARRI-Bench, we generate
+one evaluated response per task. Table 4 lists the shared evaluation budgets.
+Table 4: Evaluation settings for external benchmarks.
+Setting ClawGym-Bench / PinchBench AARRI-Bench
+Agent harness nanobot nanobot
+Context window64K64K
+Maximum output8K8K
+Temperature0.7 0.7
+Top-p1.0 1.0
+Top-k−1−1
+Maximum task attempts3 3
+Overall task timeout4,200s4,200s
+Agent execution timeout3,600s3,600s
+Evaluator See text pytest verifier
+Evaluator timeout300s –
+Maximum evaluator attempts3–
+For ClawGym-Bench, we combine code-based checks with rubric-based assessment by Gemma4-
+31B-IT (Gemma Team, 2026). The code checks evaluate mechanically </blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>verifiable requirements,
+3https://github.com/pinchbench/skill
+4https://github.com/AARR-bench/AARRI-bench
+23
+Agent Learning from Single-Feedback Deployment Experience
+while the rubric judge assesses the delivered work against the task criteria. PinchBench also uses
+Gemma4-31B-IT for judging. AARRI-Bench uses its deterministicpytestverifier. Missing or
+failed tasks receive zero reward; we do not exclude them from benchmark averages.
+General capability evaluation.We evaluate MMLU-Pro (Wang et al., 2024), BBEH (Kazemi et al.,
+2025), GPQA-D (Rein et al., 2024), AIME 2026 (Balunovi ´c et al., 2025), MATH-500 (Lightman
+et al., 2024), HumanEval+ (Liu et al., 2023), and IFBench (Pyatkin et al., 2025) without tools or
+web access. We enable reasoning for Gemma4-E4B-IT and use an80K context limit. For AIME
+2026 and MATH-500, we sample four responses per problem and report average accuracy; all </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 8 reports the per-benchmark breakdown of General Capabilities before and after deployment.
+Table 8: Basic abilities of Gemma4-E4B-IT before and after deployment training. All scores are
+reported on a 0–100 scale. Avg. is the unweighted mean over the seven benchmarks, using the
+harmonic mean for BBEH and prompt-level strict accuracy for IFBench. CASCADE and EvoSkill
+share Base under weight-only evaluation.
+Training setting Method MMLU-Pro BBEH GPQA-D AIME 2026 MATH-500 HumanEval+ IFBench Avg.
+Shared Base / CASCADE / EvoSkill 66.51 11.24 55.05 48.33 66.50 88.41 34.33 52.91
+DEAL-RS REINFORCE++ 66.22 14.45 53.03 48.33 63.50 90.24 35.00 52.97
+DEAL-RS SRE (Ours) 67.57 18.65 58.59 50.00 66.65 89.63 35.00 55.16
+DEAL-WS REINFORCE++ 66.48 14.07 54.55 47.50 66.15 88.41 33.67 52.98
+DEAL-WS SRE (Ours) 66.11 12.80 56.06 45.83 64.95 89.63 34.67 52.87
+E.4 Feedback Efficiency, Imperfect Feedback, </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>simulator&#x27;s feedback system prompt is replaced by a deliberately misleading instruction (prompt
+provided in Appendix G), perturbing only the textual commentc t; (2)Occasional feedback(50%
+missing), where feedback is withheld on50%of randomly selected tasks and SRE falls back to
+its task-onlyw/o anchorrubric update; and (3)Scalar-only feedback, where textual comments are
+omitted and only the scalar scoreu t is returned. Across all settings, SRE improves substantially
+over Base (21.30); even under80%misleading feedback (28.95) or scalar-only ratings (29.10), it
+remains above the unanchored baseline (28.23). Three mechanisms account for this stability: (i) the
+self-rubric agent inspects the original task specificationx t and source files directly, preserving core
+task requirements inQ t (case study provided in Appendix F); (ii) whenever an anchor is available,
+its execution artifacts </blockquote></details></li><li><strong>Contribution clarity — pages 28–29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>end-to-end ablations alongside an independent run of
+SRE (seed1) with a shuffled online task arrival order. Both runs consistently outperform REIN-
+FORCE++ on DEAL-RS ID and AARRI-Bench, showing low variance across seeds and task orders.
+28
+Agent Learning from Single-Feedback Deployment Experience
+Table 9: End-to-end ablations and multi-seed robustness of Gemma4-E4B-IT on DEAL-RS.
+Method / Setting (DEAL-RS) DEAL-RS (ID) AARRI-Bench (OOD)
+Base21.30 35.38
+SDPO (K= 7, feedback-conditioned distillation)26.10 35.37
+REINFORCE++ (1×update/step)36.95 37.01
+REINFORCE++ (GPU-hour matched,2×updates/step)38.40 37.43
+SRE w/o anchor (K= 7, task-only rubric)37.39 37.25
+SRE (K= 3)33.92 36.61
+SRE (K= 5)36.51 37.52
+SRE (K= 7,seed0stream) 41.22 38.60
+SRE (K= 7,seed1shuffled stream)40.66 37.50
+SRE (K= 7, mean±std across seeds)40.94±0.40 38.05±0.78</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +422,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

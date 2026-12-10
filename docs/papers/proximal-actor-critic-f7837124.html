@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Proximal Actor-Critic</h1>
           <p class="hero-copy">Zikang Shan, Han Zhong, Xiaoyu Chen, Hangxing Wei, Li Zhao, Liwei Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,371 @@
             <p>Credit assignment drives sample efficiency in reinforcement learning (RL), especially as large language model (LLM) RL shifts toward long-horizon, multi-turn tool use. Although actor-critic methods address credit assignment via a learned value model, critics are largely abandoned in LLM RL because they are difficult...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents a clear diagnostic analysis of why critic models fail in LLM RL and proposes a principled, lightweight algorithmic solution with strong empirical verification across offline value tracking, online adaptation, and downstream policy optimization.</p>
+      <p>The authors explicitly acknowledge that end-to-end RL evaluations are scoped to multi-turn search at the 8B parameter scale and that their hypothesis regarding pretrained prior regularization relies on indirect ablations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:42:08.234797+00:00.</p>
+        <p>Coverage: 66762 of 66762 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Credit assignment is a central driver of sample efficiency in reinforcement learning
+(RL), and becomes increasingly critical as large language model (LLM) RL shifts
+toward long-horizon, multi-turn tool use. Although classical actor-critic methods
+address credit assignment with a learned value model, critics are largely abandoned
+in LLM RL in favor of value-free methods because they are difficult to train
+reliably and rarely justify their cost. We revisit value modeling and identify two
+root causes of critic failure: a) squared-error regression conflicts with cross-entropy
+pretraining, failing to leverage pretrained representations, and b) under proximal
+policy updates, small value drift is buried in large return variance, corrupting the
+critic online and misguiding actor learning. To address both issues, we propose
+Proximal Actor-Critic (PAC), which replaces squared error with a </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pretraining-
+aligned binary cross-entropy objective and adds proximal regularization to online
+critic updates. This regularization reduces in closed form to value-space smoothing,
+suppressing return noise and preventing estimation errors from compounding. By
+changing only a few lines of code at zero overhead over standard PPO, PAC scales
+critics reliably from 0.6B to 32B, accurately tracks the evolving policy online,
+and unlocks aggressive bootstrapping. On multi-turn search, PAC accelerates
+training over GRPO with up to 3.7× higher sample efficiency and 2.4× end-to-end
+wall-clock speedup. Surprisingly, PAC leads to distinct policy behavior, improving
+converged accuracy by+3.3 points in-distribution and+7.4 points zero-shot out-of-
+distribution while generating 3.1× fewer tokens and invoking 26% fewer tool calls.
+These gains emerge only when bootstrapping on our pretraining-aligned </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Value-based recipes [12–14] typically train the value model with MSE regression. We argue that
+MSE is misaligned with how the LLM was pretrained. In next-token prediction, a linear head maps
+hidden states to unbounded logits under softmax cross-entropy, where higher confidence naturally
+drives larger output magnitudes with bounded gradients. MSE instead uses the linear head directly for
+scalar prediction, forcing its output into a bounded range and penalizing values beyond it. Since value
+training uses only a tiny fraction of data relative to pretraining, optimizing a misaligned objective
+needs to overcome strong pretrained priors, turning pretraining into an obstacle instead of a benefit.
+To align value training with pretraining, we cast value estimation as learning a Bernoulli distribution
+Ber(vϕ(st))withv ϕ(st) =σ(z t)on the linear head outputz t under binary </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cross-entropy
+ℓBCE
 
-        <ul></ul>
+vϕ(st), yt
+
+=−y t logv ϕ(st)−(1−y t) log
+
+1−v ϕ(st)
+
+(3)
+for bounded targets yt ∈[0,1] . This objective forms a minimal two-class counterpart to next-token
+cross-entropy. It also echoes categorical value learning in deep RL [15, 16], while requiring no return
+discretization or additional hyperparameters. We hypothesize that aligning the value objective with
+pretraining leverages LLM representations more effectively than MSE, and show in Section 4.2 that
+this simple objective shift yields substantial gains across value metrics and scales reliably from 0.6B
+to32B while MSE struggles.
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>During online RL, value adaptation updates vϕ on rollouts from the current policy πk to track the
+evolving value function V πk, conventionally by fitting vϕ(st) directly to sampled terminal returns
+R(sT ) at every iteration. Yet under PPO, the policy update fromπk−1 to πk is constrained to be small,
+limiting the shift in probability mass over future trajectories. With bounded returns, this implies in
+turn that the change from V πk−1 to V πk should also be small. Meanwhile, the conditional return
+variance Varπk (R(sT )|s t) is typically substantially larger. Fitting raw returns directly therefore
+lets return noise dominate this small value drift, motivating a regularization term on the value model.
+Under our Bernoulli formulation in Section 3.1, we regularize the online update toward the previous
+value modelv k−1(st)approximatingV πk−1 (st)by minimizing
+ℓBCE
+
+vϕ(st), R(sT )
+
++β </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DKL
+
+Ber(vk−1(st))∥Ber(v ϕ(st))
+
+,
+where β≥0 is a hyperparameter. Conveniently, we show in Appendix C that this objective simplifies
+in closed form, reducing the update to standard ℓBCE(vϕ(st),˜yt) on the value-space smoothed target
+˜yt = β vk−1(st) +R(s T )1 +β .(4)
+Fitting˜yt enjoys two key properties:
+• Variance suppression.Multiplying R(sT ) by 1/(1 +β) in ˜yt reduces the conditional target
+variance quadratically by(1 +β) 2.
+• Error contraction.Multiplying vk−1(st) by β/(1 +β)&lt;1 in ˜yt alongside unbiased returns
+R(sT ) contracts its estimation error at each update, preventing errors from compounding across
+iterations.
+Setting β= 0 recovers unregularized updates on raw returns, increasing β suppresses target variance
+while slowing error contraction, and allowing β→ ∞degenerates to a frozen critic that never adapts.
+Neither extreme is ideal, making β a tunable hyperparameter to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our algorithm, Proximal Actor-Critic (PAC), redesigns critic training within the two-stage PPO
+pipeline of Section 2 [4, 12] through two modifications. First, PAC replaces MSE with the pretraining-
+aligned binary cross-entropy ℓBCE in Equation (3) across both offline value pretraining and online
+adaptation. Second, at each online iteration k, PAC fits the value-space smoothed target ˜yt in
+Equation (4) instead of raw returns. This requires neither a target network nor an extra forward
+pass, adding zero compute or memory overhead over standard PPO while introducing only a single
+insensitive hyperparameterβ.
+On the actor side, maintaining an accurate, pretraining-aligned critic online unlocks aggressive
+temporal-difference bootstrapping, reducing the sampling variance of subsequent decisions. Prior
+recipes pin λ at or near 1 in GAE (2) to avoid policy collapse due to a suboptimal critic, </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reducing
+vϕ to a control-variate baseline that leaves the expected policy gradient largely unchanged while
+retaining future noise. PAC instead lowers λ well below 1 to suppress this noise via bootstrapping.
+At our choice of λ= 0.9 , the direct signal from the terminal reward halves roughly every 7 tokens,
+so the actor learns almost entirely from critic predictions over trajectories of thousands of tokens
+(Appendix C.5). Beyond the expected gain in sample efficiency, we find that bootstrapping on our
+critic also improves converged performance and out-of-distribution generalization while shaping a
+4
+policy behavior that yields much higher token efficiency, which we discuss in Sections 4.4 and 4.5.
+The code snippet below shows the only modifications from standard PPO.
+importtorch
+fromtorch.nn.functionalimportmse_loss, binary_cross_entropy_with_logits
+fromppoimportcompute_gae, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ppo_clipped_loss
+defppo_step(actor, critic, batch, beta):
+states, actions, old_log_probs, rewards, returns = batch
+withtorch.no_grad():
+- old_values = critic(states)
++ old_values = torch.sigmoid(critic(states))
+- advantages = compute_gae(rewards, old_values, lam=1.0)
++ advantages = compute_gae(rewards, old_values, lam=0.9)
+log_probs = actor.log_prob(states, actions)
+actor_loss = ppo_clipped_loss(log_probs, old_log_probs, advantages)
+- critic_loss = mse_loss(critic(states), returns)
++ targets = (beta * old_values + returns) / (1 + beta)
++ critic_loss = binary_cross_entropy_with_logits(critic(states), targets)
+returnactor_loss, critic_loss</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks and Evaluation.We evaluate on multi-turn question answering, where an agent gathers and
+combines facts across an external knowledge base. The agent interacts with the knowledge base
+using search for short snippets of matching pages and access to read a page in full, then submits a
+final answer and receives a binary exact-match reward. We adopt SearchGym [7], which constructs
+its knowledge base over synthetic fictional entities to rule out shortcuts from memorized world
+knowledge, allowing us both to measure in-distribution (ID) accuracy on the held-out SearchGym-
+Bench validation set and to evaluate zero-shot out-of-distribution (OOD) generalization on real-world
+Wikipedia retrieval across five QA benchmarks, namely Natural Questions [ 19], HotpotQA [20],
+2WikiMultiHopQA [21], MuSiQue [22], and Bamboogle [23].
+Models and Baselines.We initialize all models from the Qwen3 family [ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>24], spanning 0.6B to 32B
+parameters for offline value pretraining and Qwen3-8B for online adaptation and RL. In multi-turn RL,
+we compare PAC under matched rollout budgets against value-free GRPO [9], standard value-based
+PPO following VC-PPO [12], and SAO, the industry actor-critic recipe in GLM-5.2 [14], deferring
+full dataset and hyperparameter details to Appendix A.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We compare MSE and BCE value models across Qwen3 sizes from 0.6B to 32B, trained on
+rollouts from the Qwen3-8B initial policy π0 with raw terminal returns. For each model size and
+objective, we sweep a wide range of learning rates under cosine decay across three random seeds
+and select the best learning rate at the final checkpoint. We evaluate on held-out π0 trajectories
+with turn-level ground-truth values estimated via Monte Carlo continuation rollouts. Specifically,
+we measure state explained variance (EV) bothOveralland across four trajectory stages, namely
+Initialat the prompt before any tool call,Pre-ToolandPost-Toolimmediately before and after each
+tool observation, andTerminalafter the final answer is generated. Note thatPre-ToolandPost-Tool
+share identical ground truth under deterministic tools, yet observing the tool output makesPost-Tool
+easier to predict. We also </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>measureTurn Credit( ∆V Corr.), the correlation between predicted and
+ground-truth value deltas across each turn. We report the results in Table 1.
+5
+Table 1:Offline value pretraining with MSE and BCE across the Qwen3 series.Entries report
+three-seed means at the best learning rate per size and objective against Monte Carlo ground-truth
+values on held-out trajectories. State EV is evaluated overall and across trajectory stages, whileTurn
+Creditmeasures the correlation of single-turn value deltas.
+State Explained Variance (EV , %)↑Turn Credit↑
+Size Objective Overall Initial Pre-Tool Post-Tool Terminal∆VCorr.
+0.6B MSE42.0 33.0 38.0 45.4 53.9 0.314
+BCE46.9 34.1 41.7 51.3 66.3 0.380
+1.7B MSE45.2 29.6 38.2 50.7 57.4 0.317
+BCE49.8 30.3 44.1 56.5 68.0 0.404
+4B MSE49.4 30.2 39.1 56.3 56.5 0.386
+BCE57.6 36.5 49.8 64.9 71.9 0.446
+8B MSE42.6 29.1 34.7 48.1 44.3 0.321
+BCE57.0 36.3 48.8 64.2 72.0 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.452
+14B MSE50.1 29.6 43.2 57.2 64.8 0.336
+BCE57.3 34.1 48.8 65.2 74.0 0.469
+32B MSE53.7 30.4 45.3 62.0 66.1 0.378
+BCE59.6 34.7 48.8 68.2 74.3 0.473
+BCE Consistently Outperforms MSE.BCE cleanly outperforms MSE across all six model sizes
+and all six evaluation metrics. A 4B BCE model surpasses a 32B MSE model on every metric, and
+even the smallest 0.6B BCE model matches 32B MSE onTerminalandTurn Creditwhile exceeding
+it onInitial. Notably, BCE wins across all five EV slices even though EV directly measures squared
+error, MSE&#x27;s own training criterion. Together with our three-seed learning-rate sweeps, winning
+across every scale and metric rules out seed noise, suboptimal tuning, or single-metric bias, showing
+that MSE fails to optimize its own objective effectively on pretrained backbones.
+BCE Preserves Pretrained Capability.Across Table 1, MSE and BCE sit relatively close </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We evaluate online value adaptation by updating value models over rollouts logged from a
+GRPO run, isolating critic adaptation from actor updates. We select the first 300 steps to span the
+main phase of policy improvement before it plateaus. Starting from the pretrained value models in
+Table 1, we sweep learning rates and hyperparameters and evaluate the best configuration at the final
+step on held-out trajectories with Monte Carlo ground-truth values.
+6
+0 1 2 4 8 16 32
+Proximal Weight β
+50
+55
+60
+65Overall EV (%)
+8B
+4B
+1.7B
+0.6B
+Figure 2:Sensitivity to proximal
+weight β across critic scales.Final
+Overall EV for 0.6B to 8B value mod-
+els under the online adaptation setup
+of Table 2, taking the best learning rate
+at each β. Ringed points mark each
+scale&#x27;s peak, and shading highlights
+β∈[2,8].
+PAC Outperforms Online Baselines.In Table 2,
+parameter-space alternatives such as SAO and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tar-
+get Network fail to improve upon simple Unregular-
+ized updates. By smoothing directly in value space,
+PAC outperforms all baselines across every metric,
+achieving substantially higher state EV andTurn
+Creditwith near-zero bias.
+Scale Invariance and Robustness of β.Across
+critic scales from 0.6B to 8B in Figure 2,Overall
+EV consistently peaks within β∈[2,8] and around
+β= 4 on three of four sizes, showing that β is both
+insensitive to tuning and largely invariant to critic
+scale. This matches the inverse signal-to-noise ratio
+interpretation in Section 3.2, placing the optimal β
+well above 1 as return noise dominates value drift.
+In practice, offline rollout replay cheaply tunes both
+β and the often undertuned critic learning rate, and
+scale invariance even allows identifying a working
+βfrom small critics.
+Table 2:Online value adaptation for tracking an evolving policy.Starting from </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the pretrained BCE
+value model in Table 1, each method updates over rollouts logged across 300 steps of an improving
+policy to isolate critic adaptation, reporting its best swept configuration at the final step against Monte
+Carlo ground-truth values.Biasdenotes the mean prediction offset from ground truth in percentage
+points.
+State Explained Variance (EV , %)↑Turn Credit↑
+Method Overall Initial Pre-Tool Post-Tool Terminal Bias (pp)∆VCorr.
+Frozen9.9 8.4 11.1 11.0 23.7−54.4 0.017
+SAO [14]57.9 34.0 53.9 60.0 70.2−2.1 0.172
+Target Network59.1 36.2 55.4 61.0 73.7−4.1 0.180
+Unregularized60.0 36.5 56.6 62.0 73.6−1.9 0.189
+PAC65.1 39.8 63.8 67.3 76.6−0.2 0.238</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We train Qwen3- 8B for 1,000 on-policy RL steps with a single actor update over 128 rollouts
+per step, using 16 prompts with 8 rollouts each for GRPO and 128 prompts with 1 rollout each for
+value-based methods. Every 50 steps, we evaluate ID accuracy on SearchGymBench and zero-shot
+OOD accuracy across the five Wikipedia benchmarks in Section 4.1.
+PAC Learns More Accurate, Generalizable, and Concise Policies.PAC outperforms both value-
+based and value-free baselines across ID accuracy, zero-shot OOD generalization, and token efficiency.
+Prior value-based recipes offer little benefit over value-free GRPO: VC-PPO collapses early, while
+SAO matches GRPO at convergence yet learns more slowly and remains well below PAC (Figure 3).
+Against GRPO, PAC reaches a higher ID accuracy of97.2% versus 93.9% (Figure 1), where only the
+easiest 1–4 hop queries saturate for both methods while PAC </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>leads across all harder splits by up to
++9.8 points on 7–12 hop problems (Table 3). PAC also improves zero-shot OOD accuracy by+7.4
+points over GRPO. Beyond higher accuracy, PAC solves tasks with3.1× fewer generated tokens and
+26%fewer tool calls, indicating distinct policy behavior that we examine below.
+PAC Achieves High Sample Efficiency and Wall-Clock Speedup.PAC achieves the above gains
+with substantially fewer rollouts and less total compute than value-free GRPO, despite maintaining
+a value model (Figure 1 and Table 4). Even with offline value pretraining included, PAC requires
+2.1× to 3.7× fewer rollouts and 1.5× to 2.4× fewer H100 GPU hours across all accuracy thresholds
+GRPO reaches, matching GRPO&#x27;s converged accuracy with2.1× fewer rollouts and a1.8× wall-clock
+speedup.
+7
+Table 3:End-to-end RL performance across in-distribution complexity, OOD generalization,
+and inference </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cost.Each method is evaluated at its best ID checkpoint over 1,000 RL steps. ID
+accuracy and inference cost are measured on SearchGymBench, and OOD accuracy is evaluated
+zero-shot across five Wikipedia benchmarks.
+ID Accuracy (%)↑OOD↑Inference Cost↓
+Method Overall1–4Hop5–6Hop Parallel7–12Hop Acc. (%) Tokens Tool Calls
+VC-PPO54.5 71.8 20.1 51.1 6.5 16.9 2,047 8.8
+SAO94.5 99.0 93.4 89.0 78.3 39.0 984 6.1
+GRPO93.9 98.9 91.7 87.9 76.6 36.5 2,672 7.1
+PAC97.2 99.2 98.1 95.1 86.4 43.9 853 5.3
+Table 4:Sample efficiency, wall-clock speedup, and OOD generalization across ID accuracy
+thresholds.Each row evaluates the first checkpoint reaching the target ID accuracy, where 93.9%
+and 97.2% correspond to the peak ID accuracies of GRPO and PAC, respectively. PAC wall-clock
+time includes offline value pretraining.
+Online Rollouts (k)↓H100 GPU Hours (h)↓OOD Acc. (%)↑
+ID Acc. GRPO PAC GRPO PAC GRPO </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PAC
+≥85.0% 44.819.22.3×67.044.11.5×34.438.0+3.6
+≥90.0% 70.419.23.7×105.244.12.4×34.938.0+3.1
+≥93.9% 121.657.62.1×181.7101.91.8×36.543.0+6.5
+≥95.0%–76.8– –130.7– –44.2–
+≥97.2%–128.0– –207.7– –43.9–
+PAC Develops Distinct Policy Behavior.Both GRPO and PAC plan thoroughly on the first turn,
+averaging 324.3 and 349.7 tokens, yet diverge sharply afterward (Figure 1). On subsequent turns,
+GRPO consistently restates earlier steps and over-reflects, keeping each turn at 343.9 tokens, while
+PAC focuses on each new observation and uses only97.2 tokens. Moreover, GRPO routinely calls
+access after search to open full pages, while PAC extracts facts directly fromsearch snippets when
+available, driving its 26% reduction in tool calls. Although SAO also generates fewer tokens overall,
+it cuts first-turn planning to 176.0 tokens while retaining GRPO&#x27;s repetitive mid-turn reasoning
+at 139.2 tokens per </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>turn and unnecessary access calls. We revisit what drives these behaviors in
+Section 4.5.
+Both PAC Critic Designs Are Necessary.Beyond standalone critic evaluation in Sections 4.2
+and 4.3, we further ablate both critic designs in end-to-end RL (Figure 3). Removing our BCE
+objective in favor of MSE causes early policy collapse, while removing proximal regularization
+suffers severe instability. Realizing PAC&#x27;s gains in RL therefore requires both our pretraining-aligned
+objective and proximal online adaptation.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In Section 4.4, PAC achieves higher sample efficiency, stronger converged policy performance, better
+zero-shot OOD generalization, and sharper policy behavior. We isolate these gains, which hold even
+at matched ID accuracy, to bootstrapping on our pretraining-aligned critic (Table 5). Neither PAC
+without bootstrapping nor bootstrapping a suboptimal critic reproduces them. Unlike a pure baseline
+that leaves the expected policy gradient unchanged, bootstrapping biases the RL objective as a learned
+critic vϕ is not the exact value function V π (Appendix C.5). In our setup, this bias turns out to be
+favorable, for reasons we now explain.
+We hypothesize that V π inherits the misspecification of the reward function, while our critic vϕ,
+regularized by pretrained priors, provides more generalizable credit assignment. As reward functions
+typically underspecify desired behavior, even V π cannot </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distinguish generalizable patterns from un-
+intended ones when they have limited impact on obtaining reward, resulting in undesirable behaviors
+such as GRPO&#x27;s redundant reasoning in Section 4.4. A neural value model that fits V π, if regularized
+8
+0 200 400 600 800 1000
+Steps
+0
+40
+80
+90
+100ID Accuracy (%)
+(a) Baseline Comparison
+PAC
+GRPO
+SAO
+VC-PPO
+0 200 400 600 800 1000
+Steps
+(b) Component Ablations
+PAC
+w/o Proximal
+MSE Critic
+Frozen Critic
+Figure 3:End-to-end RL training curves against baselines and ablations.Over 1,000 RL steps,
+dashed lines mark baseline peaks and × marks early collapse. (a) PAC against GRPO, SAO, and
+VC-PPO. (b) Ablations of PAC removing proximal regularization, replacing BCE with MSE, or
+freezing the critic.
+Table 5:Isolating bootstrapping and critic scale at matched in-distribution accuracy.All runs
+train a Qwen3-8B actor, using an 8B critic for PAC by default and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a 4B critic in the final row. Each
+row evaluates a checkpoint near GRPO&#x27;s 93.9% peak ID accuracy, except λ= 1.00 which plateaus
+lower and is evaluated at91.2%.
+Method ID Acc. (%)↑Rollouts (k)↓Tokens↓Tool Calls↓OOD Acc. (%)↑
+GRPO93.9 121.6 2,672 7.1 36.5
+PAC,λ= 1.00 91.2 89.6 2,909 7.1 36.0
+PAC,λ= 0.95 94.1 64.0 1,336 6.4 40.1
+PAC,λ= 0.90 94.257.61,074 5.643.0
+PAC,λ= 0.90(4B critic)93.5 108.81,005 5.037.8
+by pretrained priors, may more easily capture generalizable patterns supported by its pretrained
+representations while underfitting such unintended details of V π, an effect we termpretrained prior
+regularization. Indeed, in Table 5, a 4B critic still unlocks clear though smaller gains than the 8B
+critic, consistent with pretrained knowledge scaling with model size.
+Value models in LLM RL are conventionally viewed primarily through the lens of sample efficiency,
+yet fine-grained credit </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this work, we revisit value modeling in LLM RL with Proximal Actor-Critic (PAC), combining a
+pretraining-aligned binary cross-entropy objective with proximal online regularization. PAC makes
+critic scaling and online adaptation reliable, accelerating multi-turn RL while improving converged
+performance, policy behavior, and out-of-distribution generalization. Our RL evaluation currently
+focuses on multi-turn search at the 8B scale, and the pretrained prior regularization hypothesis in
+Section 4.5 rests on indirect ablations. Looking ahead, we believe PAC provides a solid foundation to
+unlock the broader potential of value models for fine-grained credit assignment in LLM RL.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>filtered to
+require at least two reasoning hops. In-distribution validation on SearchGymBench evaluates 642
+held-out queries with 4 sampled rollouts per query at temperature 0.6. Zero-shot out-of-distribution
+evaluation replaces the synthetic index with a Wikipedia-2018 corpus under the same tool protocol
+and evaluates at temperature 0.6 across five benchmarks: 512 randomly subsampled queries with 1
+rollout each on Natural Questions [19], HotpotQA [20], 2WikiMultiHopQA [21], and MuSiQue [22],
+and all 125 queries with 4 rollouts each on Bamboogle [23], reporting unweighted macro-averaged
+exact match.
+Offline Value Pretraining.Offline value pretraining in Section 4.2 uses a disjoint split of 4,096
+multi-hop queries, sampling 8 rollouts per query from the initial Qwen3-8B policy π0 at temperature
+1.0 for 32,768 trajectories in total. To evaluate Table 1, we sample512 held-out π0 </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 6 breaks down the aggregate OOD scores from Sections 4.4 and 4.5 across all five Wikipedia
+question-answering benchmarks. Both at matched in-distribution accuracy and at each method&#x27;s
+best checkpoint, PAC&#x27;s generalization advantage holds uniformly across every dataset, with the most
+16
+pronounced gains on compositional multi-hop retrieval benchmarks such as 2WikiMultiHopQA and
+HotpotQA. Among the baselines, VC-PPO degrades uniformly below the initial policy following
+its early collapse, while SAO improves modestly across four benchmarks yet loses ground on
+Bamboogle.
+Table 6:Per-benchmark zero-shot OOD accuracy comparing PAC against baselines.Top:
+Checkpoints near GRPO&#x27;s 93.9% peak ID accuracy.Bottom:Best ID checkpoint of each method,
+with Base denoting the initial Qwen3-8B policy at step0.
+ID↑OOD Accuracy (%)↑
+Method Step Acc. (%) NQ HotpotQA 2WikiMH MuSiQue Bamboogle Avg
+Matched </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ID Accuracy
+GRPO950 93.9 37.7 40.0 35.2 20.3 49.4 36.5
+PAC450 94.242.6 47.1 54.5 21.1 49.8 43.0
+Best ID Checkpoint
+Base0 15.9 31.4 26.6 21.1 9.6 36.8 25.1
+VC-PPO100 54.5 21.3 20.1 19.3 5.3 18.4 16.9
+SAO950 94.5 39.8 44.5 43.6 21.7 45.2 39.0
+GRPO950 93.9 37.7 40.0 35.2 20.3 49.4 36.5
+PAC100097.2 40.8 48.6 52.9 25.4 52.0 43.9
+C Derivations</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +437,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +453,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-07</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:21:03</li><li>Last seen by Paper Scout: 2026-12-09 19:35:41</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-07</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:21:03</li><li>Last seen by Paper Scout: 2026-12-10 19:23:19</li></ul>
             <ul><li>arXiv: 2612.10857</li><li>arXiv IDs: 2612.10857</li><li>Hugging Face Daily Papers IDs: 2612.10857</li></ul>
           </section>
           <section class="detail-panel">

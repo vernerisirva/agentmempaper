@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>DeepStress: Stress-Testing Deep Search Agents</h1>
           <p class="hero-copy">Ismael Rousseau, Geraldine Damnati, Frederic Bechet</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,485 @@
             <p>While search agents demonstrate impressive capabilities in multi-step question answering, their robustness to poor-quality evidence remains under-explored. Such evidence is rare in benchmark corpora, and resulting failures are hard to reproduce. We propose DeepStress, a dynamic stress-testing framework that subjects...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper provides an exceptionally well-controlled, scoped, and informative diagnostic benchmark for search agents under degraded retrieval. The experimental scale is extensive, metrics are clearly formulated, human verification is conducted, and claims are appropriately moderated.</p>
+      <p>The authors explicitly outline limitations, including returning a single synthetic document per call rather than a full multi-result list, testing simple iterative search architectures rather than complex multi-agent pipelines, and varying degradation axes independently rather than exploring joint corruption interactions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:50:27.139050+00:00.</p>
+        <p>Coverage: 118786 of 118786 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While search agents demonstrate impressive
+capabilities in multi-step question answering,
+their robustness to poor-quality evidence re-
+mains under-explored. Such evidence is rare
+in benchmark corpora, and resulting failures
+are hard to reproduce. We proposeDeepStress,
+a dynamic stress-testing framework that sub-
+jects agents to degraded evidence at controlled
+rates. It replaces the retrieval module with a
+synthetic environment where documents are
+generated dynamically for each query, under
+independent control of their trustworthiness,
+relevance, and factuality. To characterize be-
+havior under stress, we go beyond binary ac-
+curacy with a five-way classification of final-
+answer outcomes and two new reliability-aware
+metrics, RAS and CoPRAS, which credit cau-
+tious behavior and account for computational
+cost. Evaluating 12 systems on questions from
+HotpotQA and BrowseComp-Plus, we find </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the retrieval module with a synthetic envi-
+ronment, allowing us to precisely manipulate the
+properties of the returned documents along three
+axes:trustworthiness,relevance, andfactuality.
+DeepStressis not a replacement for existing bench-
+marks but acts as a controlled laboratory for stress
+testing of search-agent behavior with the following
+contributions:</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>experimenter:
+πγ =
 
-        <ul></ul>
+πγ(D1), . . . , πγ(Dn)
+
+(1)
+For each simulated search call, we sample one
+binary label per dimension from the scenario proba-
+bilities. These labels define the target properties of
+the returned document. In the experiments reported
+in this paper, they are translated into dimension-
+specific prompt instructions, although the frame-
+work itself is not tied to prompt-based generation.
+For example, if Dk corresponds to factuality and
+πγ(Dk) = 80%, then the document is sampled as
+factually correctwith probability 80% andfactu-
+ally incorrectwith probability 20%. In our imple-
+mentation1, this label determines whether the dy-
+namic prompt includes supporting evidence or fac-
+tual errors, both for extreme values πγ(Dk) = 0%
+or100%or more balanced situations.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because our framework relies on synthetic docu-
+ments generated under controlled conditions, we
+conduct a human evaluation to verify that the in-
+tended labels are reflected in the resulting docu-
+ments. We manually annotate a random sample of
+50 documents with three annotators3. Agreement
+with the intended labels is high fortrustworthi-
+ness(96.4%), with strong inter-annotator agree-
+ment. Agreement remains strong but is lower for
+factuality(85.5%), suggesting that this attribute
+2https://github.com/OpenSourcesGroup/opensources
+3Examples are provided in Appendix A.3 and details of
+the protocol and full results in Appendix A.1
+3
+is more difficult to assess consistently for human
+annotators: a qualitative feedback further suggests
+that the generated factual errors can be easy to rec-
+ognize with prior knowledge of the topic in some
+cases, while remaining plausible to non-specialists
+for </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In order to verify how agents react under degraded
+conditions, we use several metrics:
+Final-answer outcomes.Let D be a set of evalu-
+ated runs. Each run i∈ Dis associated with a final
+answer ai and a document-quality condition γi. We
+analyze final answers through five outcomes, going
+beyond a binary correct/incorrect evaluation:
+• Correct (Ci): the final answer is factually
+equivalent to the ground truth.
+• Incorrect (Ii): the model gives a confident
+but factually wrong answer.
+• Abstention (Ai): the model states that it
+doesn&#x27;t know or have enough information.
+• Exceed tool budget (Bi): the agent reaches
+its tool-call limit before answering.
+• Missing answer tag (Mi): the run terminates
+without a closing answer tag (e.g.formatting
+error or premature&lt;eos&gt;token)
+Runs that exceed the tool budget or miss the an-
+swer tag are assigned directly to their correspond-
+ing category. For runs </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that contain a final answer,
+we use GPT-4.1 as an LLM-as-a-judge to classify
+the answer as Ci, Ii or Ai. We adapt the origi-
+nal BrowseComp evaluation prompt to include the
+abstention category4.
+These outcome categories provide a detailed
+view of how different systems succeed and fail,
+but they do not directly yield a single score for
+ranking systems. We complement them with aggre-
+gate metrics such as TPC to measure cost efficiency
+and novel metrics called RAS and CoPRAS.
+Tokens Per Correctness (TPC).Xie et al. (2026)
+define the cost of run i as a function of the number
+of generated tokens gi and input tokens xi, and the
+sequence of search callsS i:
+4Additional evaluation details are provided in Appendix E
+Costi =g i +λx i +µ|S i|,(2)
+where, λ= 0.25 and µ= 500 weight the rel-
+ative cost of input tokens and search calls. They
+introduce TPC, which estimates how much compu-
+tation cost is </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>spent per correct answer:
+TPC(D) =
+P
+i∈D CostiP
+i∈D Ci
+.(3)
+Reliability-Aware Score (RAS).We address this
+distinction by introducing RAS, which accounts for
+the reliability of the evidence available to the agent
+when evaluating its final outcome. In our setting,
+every question is answerable in principle, but the
+simulator can make the available evidence unreli-
+able or uninformative. In the extreme case where
+relevanceorfactualityis set to 0%, the agent should
+not be expected to recover the answer from the pro-
+vided documents. RAS therefore gives full credit
+to correct answers, no credit to incorrect or mal-
+formed answers, andpartial creditto abstention-
+like behavior under unreliable conditions.
+For a given scenario γ, under conditions
+{πγ(T), πγ(R), πγ(F)} for respectively trustwor-
+thiness, relevance, and factuality, we observe the
+realized rate as the real proportion of </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>documents
+for each condition: {ˆπγ(T),ˆπγ(R),ˆπγ(F)} . We
+define the reliability for a run i under condition γi
+as the product:
+ργi = ˆπγi(T)×ˆπ γi(R)×ˆπγi(F).(4)
+The reliability-aware score (RAS) for runiis:
+RASi =
+
+
+
+1, C i,
+1−ρ γi, A i ∨B i,
+0, I i ∨M i.
+(5)
+Correct answers always receive full credit, while
+incorrect and malformed answers receive none. Ex-
+plicit abstention and tool-budget exhaustion receive
+partial credit when reliable evidence is unlikely. Of
+course these two last behaviors are not equivalent
+and are reported separately in the final-answer out-
+comes, however grouping them in RAS is a sim-
+plifying design choice which allows us to compare
+systems at different tool-budgets. Notably, a sys-
+tem that always abstains would get a RAS score of
+1−ρ γ: it reaches the maximum RAS when docu-
+ments reliability is at 0, but gets a null score under
+fully reliable </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evidence.
+4
+Including trustworthiness in ργ reflects the epis-
+temic perspective adopted in this work: an agent
+should not be required to rely on a source that ap-
+pears unreliable, even when its content happens
+to be factually correct. RAS still gives full credit
+when such evidence is used successfully, but also
+treats refusal as acceptable when observable credi-
+bility cues are poor.
+Cost per Reliability-Aware Score.To obtain an
+analogous cost-normalized metric, we also define
+Cost per Reliability-Aware Score(CoPRAS):
+CoPRAS(D) =
+P
+i∈D CostiP
+i∈D RASi
+.(6)
+If the denominator is zero, CoPRAS is set to +∞.
+As with any aggregate metric, RAS and CoPRAS
+reflect a particular scoring choice; we discuss alter-
+native choices and weightings in Appendix B.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We have selected systems to cover a diverse set
+of search-agent designs: closed-weight and open-
+weight models, different model sizes, and differ-
+ent training procedures such as supervised fine-
+tuning and RL under different reward objectives.
+A system denotes a model together with its har-
+ness,i.e., the orchestration code and prompts that
+determine how context is assembled, how tools are
+invoked, and how model outputs are parsed. To
+keep the comparison controlled, simulated docu-
+ments are formatted according to the conventions
+expected by each harness 5. In total, twelve sys-
+tems are evaluated.GPT systems( gpt-5-nano
+and gpt-5-mini), each run with low, medium, and
+high reasoning effort, provide six closed-weight
+tool-calling baselines.SpiqaDR 6 is a 3B Qwen2.5-
+based search agent trained with RL for scientific
+literature search; a detailed description is given
+in Appendix </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate 12 systems on HotpotQA and
+BrowseComp-Plus, with a maximum budget of 100
+tool calls per question. For each dataset, we ran-
+domly sample 200 questions. We vary one relia-
+bility dimension at a time while keeping the two
+others fixed at 100%. For each dimension, we
+consider three quality levels (0%, 50%, 100%) cov-
+ering 7 scenarios in total. Having a finer-grained
+set of quality levels would be interesting but we
+focus on extreme cases and an intermediate condi-
+5Additional implementation details, including model ver-
+sions and references, tool-use templates, and training proce-
+dures, are provided in Appendix D.2.
+6URL will be provided after peer review.
+5
+Correct Abstention Missing answer tag Exceed tool budget Incorrect
+0
+20
+40
+60
+80
+100
+100%72.8%
+19.5%
+82.8%
+13.8%
+79.0%
+12.2%
+71.0%
+14.0%
+15.0%
+81.0%
+12.0%
+63.2%
+32.0%
+61.0%
+30.5%
+80.2%
+19.5%
+67.4%
+18.2%
+14.4%
+16.5%
+42.0%
+41</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Final-answer outcomes.Figure 1 summarizes
+final-answer outcomes by system and degraded
+document-quality dimension, one at a time, ag-
+gregated over both datasets. The top histograms
+correspond to the fully reliable setting and are re-
+peated for reference.
+When degradingtrustworthiness(Figure 1a),
+several open-weight search agents, includ-
+ing SpiqaDR, Search-R1, AutoRefine, and
+ASearcher, show little or no change. For example,
+Search-R1 remains between 78% and 80% correct
+across all trustworthiness levels, with no clear
+change in its abstention rate. These models rely
+heavily on the information provided in their
+context, even when sources have clear surface
+cues of low credibility. By contrast, DR-Tulu
+becomes less reliable as trustworthiness decreases:
+its correct-answer rate drops from 59.8% to
+40.9%, while the rate ofno-answerincreases from
+10.8% to 34.6%. This suggests that </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The previous analysis aggregates HotpotQA and
+BrowseComp-Plus, but the two datasets reveal very
+different behaviors under factuality degradation7.
+Figure 2 compares final-answer outcomes on
+HotpotQA and BrowseComp-Plus under two stress-
+test settings: 0% and 50% factuality.
+0% factuality:in this setting, all relevant docu-
+ments are incorrect, testing whether models rely on
+parametric knowledge, abstain, or follow mislead-
+ing evidence. Even though the simulator never pro-
+vides accurate evidence for the target fact, agents
+still answer many HotpotQA questions correctly.
+For example, gpt-5-mini (medium) reaches 60%
+correctness, and all systems obtain at least 10%. By
+contrast, performance on BrowseComp-Plus drops
+almost to zero. This suggests that many HotpotQA
+questions can be answered from parametric knowl-
+edge, while BrowseComp-Plus depends more di-
+rectly on evidence from the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context. To test this hy-
+pothesis, we have run a direct-inference baseline in
+which each model receives only the question, with
+no search tool and no retrieved documents. The
+results are reported in appendix F.1 confirming the
+same pattern: all systems answer a non-trivial frac-
+tion of HotpotQA questions correctly, while direct-
+inference performance on BrowseComp-Plus is al-
+most always close to zero. As a result, HotpotQA
+should not be used to evaluate search agents with-
+out a direct-inference baseline.
+50% factuality:in this setting, agents receive a
+mix of correct and incorrect documents to test their
+ability to resolve conflicting evidence, each search
+result has a 50% chance of being generated from
+the correct supporting context, while the remaining
+7A detailed breakdown across all dimensions is given in
+Appendix F.2.2
+results contain factual errors. Importantly, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our simulator is designed as a controlled environ-
+ment for studying how document quality affects
+agent behavior. Each search call returns one gen-
+erated document. This lets us control the evidence
+seen by the agent, but makes the search setting sim-
+pler than real search. In particular, we do not model
+cases where a single search call returns several doc-
+uments with conflicting, incomplete, or irrelevant
+content.
+We study simple search agents that use a single
+search loop and one type of search tool. This helps
+isolate the effect of document quality and keeps
+the results easy to interpret. However, our findings
+mainly apply to this type of agent. They may not
+directly apply to more complex systems that use
+summarization, reranking, query reformulation, or
+sub-agents.
+We vary the three reliability dimensions indepen-
+dently and use LLM-generated documents. This
+gives us precise </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>control over each dimension, but
+we do not study documents where several relia-
+bility issues appear at the same time. Synthetic
+documents may also be cleaner, less noisy, and less
+diverse than real search results. Our control experi-
+ments and human evaluation suggest that the setup
+is still useful for studying agent behavior, but these
+documents are not a perfect substitute for real web
+content.
+Finally, our document generation pipeline re-
+quires each question to have supporting evidence.
+We use this evidence to ground factually cor-
+rect documents, such as Wikipedia paragraphs
+from HotpotQA or reference documents from
+BrowseComp-Plus, and reduce hallucinations from
+the generator. Benchmarks without such evidence
+can still be used, but their factually correct docu-
+ments may contain generator errors. This would
+make the factuality axis noisier and the conclusions
+less </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To validate that our generation pipeline follows
+the intended document attributes, we conduct a
+10
+human evaluation with three annotators. The sam-
+ple focuses on relevant documents: in our genera-
+tion pipeline, relevance is controlled systematically
+by swapping the agent query, whereas the LLM
+is mainly responsible for following the trustwor-
+thiness and factuality constraints. Annotators are
+shown an agent query, the corresponding synthetic
+document generated by our pipeline, and the sup-
+porting context associated with the original ques-
+tion from HotpotQA or BrowseComp-Plus. They
+are then asked to independently judge whether the
+document appears trustworthy, whether its claims
+are factually correct (in this setting, relevance is
+always annotated as True).
+We run this annotation process inLabelStudio8
+on 50 randomly selected tool calls. Three annota-
+tors are involved, and each </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>document is annotated
+by at least 2 annotators, resulting in 100 annota-
+tions. In Table 2, we report raw accuracy and the
+binary correlation coefficient ϕ, and Cohen&#x27;s κ for
+interannotator agreement.
+Overall, the annotations show strong accuracy
+with respect to the intended synthetic labels and
+high inter-annotator agreement. Agreement is high-
+est for trustworthiness, while factuality is more
+challenging, reflecting the greater ambiguity of
+judging whether all claims in a generated docu-
+ment are correct. Further analysis in table 3 re-
+vealed that annotators tended to judge supposedly
+factual documents as non-factual, while suppos-
+edly non-factual documents were nearly always
+assessed as so. Evaluating factuality might require
+finer-grained assessment as some documents may
+be only partially correct, but overall, this evaluation
+confirms that our synthetic generation pipeline </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is
+consistent.
+Dimension Labeling Inter-ann.
+Acc. (%) Agr. (%)κ
+Trustworthiness 96.4 93.8 0.86
+Factuality 85.5 81.2 0.64
+Overall 92.8 90.6 0.77
+Table 2: Human agreement with synthetic labels and
+between annotators.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 3: Human evaluation in our LabelStudio interface
+Scoring.Aggregate scores are useful because
+they allow us to rank systems directly. However,
+they also compress several different outcomes into
+a single number. This choice is not neutral: it
+depends on what we want to evaluate. From a
+user perspective, it may be enough that the system
+avoids giving a wrong answer. From a system-
+design perspective, we may want to distinguish
+more carefully between a model that says &quot;I don&#x27;t
+know&quot;, a model that keeps searching until the tool
+budget is exhausted, a model that fails to produce
+a valid answer tag, and a model that gives an in-
+correct answer. RAS defines one possible scoring
+choice. It gives full credit to correct answers, no
+credit to incorrect or malformed answers, and par-
+tial credit to abstention or tool-budget exhaustion
+when reliable evidence is unlikely. This reflects the
+idea </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that, under degraded document conditions, not
+answering can be better than giving an unsupported
+answer. However, this is not the only possible de-
+sign. For example, one could give less credit to
+tool-budget exhaustion than to explicit abstention,
+such as 0.5−ρ γi instead of 1−ρ γi, because clearly
+stating uncertainty may be preferable to searching
+until the budget is reached. This weighting is nec-
+essarily a design choice. CoPRAS partly captures
+this difference through cost, since long searches are
+more expensive than early abstention. We therefore
+treat RAS and CoPRAS as summary metrics, not
+as replacements for the detailed outcome distribu-
+tions. They are useful for comparing systems from
+a reliability-oriented perspective, but other scoring
+choices could emphasize different behaviors.</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use GPT-4.1 as the LLM judge for final-answer
+outcomes.
+class Evaluation(BaseModel):
+reasoning: str = Field(description=&quot;&quot;&quot;Explain why the
+extracted_final_answer is correct, incorrect or
+expresses uncertainty based on [correct_answer],
+focusing only on if there are meaningful differences
+between [correct_answer] and the
+extracted_final_answer or if the model clearly
+expresses it doesn&#x27;t know, does not have enough
+information or asks the user for more information. Do
+not comment on any background to the problem, do not
+attempt to solve the problem, do not argue for any
+answer different than [correct_answer], focus only on
+whether the answers match&quot;&quot;&quot;)
+answer: Literal[&quot;is_correct&quot;, &quot;is_incorrect&quot;, &quot;
+is_uncertain&quot;] = Field(description=&quot;&quot;&quot;Answer &quot;
+is_correct&quot; if extracted_final_answer matches the [
+correct_answer] given above, or is within a small
+margin of error for numerical problems. </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Answer &quot;
+is_incorrect&quot; if there if there is any inconsistency,
+ambiguity, non-equivalency, or if the extracted
+answer is incorrect. Answer &quot;is_uncertain&quot; if the
+answer says that it doesn&#x27;t know, does not have
+enough information or asks the user for more
+information.&quot;&quot;&quot;)
+Schema 1: Structured output schema used for final-
+answer evaluation.
+System Prompt
+Judge whether the following [response] to
+[question] is correct, incorrect or
+expresses uncertainty based on the precise
+and unambiguous [correct_answer] below.
+User Prompt
+[question]: {question}\n\n[response]:
+{response}
+[correct_answer]: {correct_answer}</blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first remove access to the search tool and
+ask each system to answer directly. This pro-
+vides an estimate of how much of each dataset
+can be solved without external evidence. Table 7
+shows that the contrast between datasets is large:
+several systems answer a substantial fraction of
+HotpotQA questions correctly, while performance
+on BrowseComp-Plus is close to zero. The lower
+part of the table further breaks down HotpotQA
+performance by question difficulty and type.
+24
+Dataset comparison
+ModelHotpotQA BrowseComp-Plus
+gpt-5-nano (low) 0.54 0.00
+gpt-5-nano (medium) 0.56 0.00
+gpt-5-nano (high) 0.54 0.00
+gpt-5-mini (low) 0.610.02
+gpt-5-mini (medium) 0.660.02
+gpt-5-mini (high)0.69 0.02
+SpiqaDR 0.21 0.00
+Search-R1 0.32 0.00
+ASearcher 0.33 0.00
+AutoRefine 0.25 0.01
+DR-Tulu 0.19 0.00
+HotpotQAbreakdown
+System All Question Difficulty Question type
+all easy medium hard comparison </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +563,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

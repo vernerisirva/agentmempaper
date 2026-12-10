@@ -13,18 +13,18 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Action Decision Models for Computer Use</h1>
-          <p class="hero-copy">Zixian Ma, Piotr Teterwak, David An, Jiayuan Yan, Qijia He, Xunmei Liu, Arijit Ray, Shaoxuan Li, Linxin Song, Bryan A. Plummer, Kate Saenko, Zihan Wang, Jason Ren, Ranjay Krishna</p>
+          <p class="hero-copy">Zixian Ma, Piotr Teterwak, David An, Jiayuan Yan, Qijia He, Xunmei Liu, Arijit Ray, Shaoxuan Li, Linxin Song, Bryan A. Plummer, Kate Saenko, Zihan Wang, Zhongzheng Ren, Ranjay Krishna</p>
           <div class="paper-detail-actions">
-            <a class="paper-link" href="https://arxiv.org/abs/2612.11711v1">Open paper</a>
+            <a class="paper-link" href="https://arxiv.org/abs/2612.11711v2">Open paper</a>
             <a class="paper-detail-link" href="action-decision-models-for-computer-use-c7cd2c92.json">Download paper JSON</a>
           </div>
         </header>
         <section class="paper-detail-layout">
           <section class="detail-panel">
             <p class="section-kicker">Authors</p>
-            <p>Zixian Ma, Piotr Teterwak, David An, Jiayuan Yan, Qijia He, Xunmei Liu, Arijit Ray, Shaoxuan Li, Linxin Song, Bryan A. Plummer, Kate Saenko, Zihan Wang, Jason Ren, Ranjay Krishna</p>
+            <p>Zixian Ma, Piotr Teterwak, David An, Jiayuan Yan, Qijia He, Xunmei Liu, Arijit Ray, Shaoxuan Li, Linxin Song, Bryan A. Plummer, Kate Saenko, Zihan Wang, Zhongzheng Ren, Ranjay Krishna</p>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Publication/date metadata</p>
@@ -39,7 +39,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
             <div class="secondary-links"><a href="https://arxiv.org/abs/2612.11711">arXiv</a></div>
           </section>
           <section class="detail-panel">
@@ -52,16 +52,459 @@
             <p>Choosing a plausible action does not guarantee progress toward a computer-use task. We introduce Action Decision Models (ADMs), which learn action preferences reusable for both test-time scaling and actor improvement. A teacher uses privileged lookahead to compare short continuations of competing actions; a student...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a clear, well-scoped, and technically rigorous exploration of lookahead distillation for computer-use decision modeling with exhaustive empirical validation and detailed appendix ablations across multiple benchmarks.</p>
+      <p>The manuscript transparently discusses limitations, including candidate generation latency bottlenecks, compute boundaries restricting RL iterations, the fixed five-action set structure, and the need for environment-specific checkpoints rather than a single unified cross-domain model.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:05:25.153924+00:00.</p>
+        <p>Coverage: 82763 of 82763 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Choosing a plausible action does not guarantee progress toward a computer-use task. We introduce
+Action Decision Models (ADMs), which learn action preferences reusable for both test-time scaling and
+actor improvement. A teacher uses privileged lookahead to compare short continuations of competing
+actions; a student learns these preferences from the current observation and interaction history alone.
+Across three web benchmarks, ADM-based test-time scaling improves mean task success by over 5%
+with local browsers and 7.2% under stealth browsers, including about 10% on WebVoyager. Qwen3.5-9B
+SFT with ADM reaches 60.1% success on OSWorld-Verified. A compact 4M-parameter head matches
+the 4B decoder&#x27;s web success with about 40% fewer system FLOPs. Reusing the preferences for
+actor learning improves success by 5.7% through offline preference training and by up to 8% over
+outcome-only baselines </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Supervision should reflect downstream task utility, not just immediate plausibility. For each decision
+state st visited by a frozen actor, we execute each candidate action and collect H future states, giving
+privileged evidence Et ={(s (k)t+1, . . ., s(k)t+H )}Kk=1 (Fig. 1). Each future state includes the intervening
+action history. Apre-executionteacher sees only the current context and candidates; alookaheadteacher
+additionally sees these future states. The horizon H includes the candidate&#x27;s immediate effect and
+H−1 frozen-actor continuation steps, soH=1 uses only the immediate outcome.
+A teacher evaluates the candidate actions using both the current context and their future continua-
+tions:
+k∗t =T (st,A t,E t) , (3)
+where T is the teacher&#x27;s decision procedure and its preferred candidate supplies the label a+t =a (k∗t )t .
+Distilling future-informed preferences.The student ADM fϕ </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predicts the teacher&#x27;s selected action
+from(s t,A t)alone. Future evidenceE t is available only to the labeling teacher.
+Given a dataset of teacher decisionsD LA ={(s t,A t,k ∗t )}, we minimize categorical cross-entropy:
+LADM =−
+K
+∑
+k=1
+yt,k logp ϕ(k|s t,A t). (4)
+Here, yt,k = 1 for the teacher-selected candidate and 0 for others, except that candidates executing the
+same action share the probability equally (e.g., two equivalent clicks each receive 0.5; Appendix A).
+Thisamortizes lookahead: alternative futures are simulated during supervision generation, while the
+student selects actions directly from the current context at test time.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Data and supervision.Our actor is OpenWebRL-SFT-4B (SFT-4B) [ 49], based on Qwen3-VL [ 5].
+Training tasks come from OpenWebRL&#x27;s SFT and RL pools, disjoint from evaluation benchmarks. The
+full dataset trains the deployed ADMs and contains 20.5K five-action sets from 2.3K states and 896
+tasks, formed from 80 sampled proposals per state. Teachers are GPT-5.5 [29] and GPT-6 Luna [31],
+under pre-execution and H= 4 lookahead conditions without final answers or terminal judge labels.
+A separately collected 1.7K-state subset supports controlled supervision comparisons: each state has
+2–5 distinct actions and eight complete continuations per action. Dataset-specific splits and teacher
+coverage appear in Appendix A.
+Default decoder ADM.We instantiate fϕ with a separate 4B-parameter decoder,ADM-Decoder-4B
+(ADM-4B), which reads the current task history and candidate responses and predicts the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selected
+index. It starts from the SFT-4B checkpoint with rank-32 LoRA [16]. Its training mixture combines
+GPT-5.5 lookahead-labeled action sets with text-only WebArbiter SFT pairs [51]. We use this model
+for the main comparisons.
+Compact-head ablations.To test whether useful preferences require a separate decoder, we also
+train heads on frozen SFT-4B representations from layers 18, 27 and 36 (of 36), optimizing Eq. 4.
+These heads reuse actor features to score candidates without a second backbone. We call the 4M and
+23M implementationsADM-Head-4MandADM-Head-23M, abbreviatedADM-4MandADM-23M.
+ADM-23M fixes head capacity for supervision comparisons; ADM-4M tests compact deployment.
+Appendix A gives architecture and training details.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Decision protocol.The frozen SFT-4B actor uses top- p decoding (T= 1.0, p= 0.9). Actor-only runs
+execute one sampled action ( N= 1); ADM-guided runs sample N= 5 candidates with the same
+settings and execute the ADM&#x27;s choice. For the repeated-rollout subset, the first three continuations
+after each candidate supply empirical success estimates ˆQ(s, a) for theOraclelabel, arg maxa ˆQ(s, a).
+The remaining five evaluate teacher-selected actions on disjoint held-out outcomes, excluding invalid
+4
+outcomes (Fig. 2). Oracle-trained students receive the same pre-execution inputs as other students;
+the lookahead teacher instead compares short, partial continuations. Additional WebPRMBench
+decision-accuracy evaluations are detailed in Appendix B.
+Benchmarks.We evaluate WebVoyager [ 14], Online-Mind2Web (OM2W) [48], and DeepShop [22],
+totaling 1,045 tasks. OpenWebRL actors use Qwen3-VL backbones </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[5], and our API actors include
+GPT-6 Sol, Luna [31], and GPT-6.1 Sol [30]. BrowserCode API, local-browser, and stealth-browser
+results are reported separately, with same-day actor-only runs where feasible. Unless specified
+otherwise, OM2W uses GPT-5.6 Terra [32], OpenAI&#x27;s listed replacement for the deprecated o4-mini
+judge [28], whereas WebVoyager and DeepShop use GPT-4o [24]. Run counts accompany the results.
+We evaluate OSWorld-Verified [45, 46] on 361 tasks per method, alongside ALFWorld [41] and
+WebShop [50]. Actors are Qwen3.5-9B and Qwen3.5-4B [ 36, 37], with additional GiGPO-trained
+actors on ALFWorld and WebShop [10].
+Metrics and efficiency.We report task success per benchmark and as an equally weighted mean.
+Cost metrics include total actor and ADM parameters and inference FLOPs, model time per task,
+and ADM decision latency; model time excludes browser execution (Fig. 7). API </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Better action decisions improve a frozen actor beyond majority voting.Adding ADM-4B to SFT-4B
+raises mean success by 7.2% under stealth browsers, including about 10% on WebVoyager, and by
+5.8% with local browsers (Table 1). It also beats majority voting on all three benchmarks, with a 5.2%
+higher mean success rate. The benefit therefore goes beyond choosing the most frequent candidate.
+API models provide complementary evidence for this scaling strategy. Using GPT-6 Luna to
+compare candidates extends the Pareto frontier beyond single-call scaling across API cost, browser
+steps, and latency (Fig. 3). Our trained ADMs provide a cheaper, more efficient alternative to querying
+the teacher model at every step, with compact heads reusing actor features to further reduce decision
+cost (Fig. 7). Appendix B gives WebPRMBench rankings, matched WebArbiter comparisons, and
+further baseline </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>analyses.
+Figure 3.API test-time scaling.API action decision scaling extends the Pareto frontier. Luna ADM uses GPT-6
+Luna to select among N candidate actions; purple denotes best-of- N scaling, while gray and green denote
+single-call scaling.
+5
+System WebVoyager OM2W DeepShop Mean (%)
+Single actors (N=1)
+100 steps; Browserbase
+MolmoWeb-8B [13] 78.2 35.3 42.3 51.9
+Fara-7B [2] 73.5 34.1 26.2 44.6
+30 steps; Browser-Use Stealth Browsers
+Qwen3-VL-8B-Thinking [49] 61.3 38.7 44.0 48.0
+OpenWebRL-8B-SFT [49] 66.2 54.0 50.0 56.7
+Actor + ADMs (N=5)
+30 steps; Browser-Use Stealth Browsers
+SFT-4Br,† 62.9 51.0 42.7 52.2
++ ADM-4B† 72.8 (+9.9) 56.7 (+5.7) 48.7 (+6.0) 59.4 (+7.2)
+RL 8Br 75.9 59.8 57.8 ⋆ 64.5
++ ADM-4B 80.0(+4.1) 62.6(+2.8) 63.3⋆ (+5.5) 68.6(+4.1)
+30 steps; Local browsers
+SFT-4Br,‡ 47.1 28.9 43.8 39.9
++ Majority vote‡ 44.3(−2.8)35.2(+6.3)42.1(−1.7)40.5(+0.6)
++ Best-of-Q-3B‡ [6] </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>42.1(−5.0)29.4(+0.5)42.4(−1.4)38.0(−1.9)
++ PRO-CUA-4B‡ [15] 39.3(−7.8)28.3(−0.6)41.6(−2.2)36.4(−3.5)
++ WebDreamer-7B‡ [12] 43.9(−3.2)30.7(+1.8)45.1(+1.3)39.9(+0.0)
++ WebArbiter-7B‡ [51] 43.0(−4.1)29.7(+0.8)29.6(−14.2)34.1(−5.8)
++ Kev-4B† [33] 42.5(−4.6)31.3(+2.4)43.3(−0.5)39.1(−0.8)
++ ADM-4B‡ 51.0(+3.9) 37.3(+8.4) 48.9(+5.1) 45.7(+5.8)
++ Jev 1.13.0† [42] 48.4(+1.3)38.7(+9.8)50.7(+6.9)45.9(+6.0)
++ GPT-6.1 Sol† 58.0(+10.9)45.7(+16.8)46.0(+2.2)49.9(+10.0)
+Jev 1.13.0 (jev-ultrafast)† 10.3 6.0 10.7 9.0
++ ADM-4B† 20.3(+10.1)10.7(+4.7)20.0(+9.3)17.0(+8.0)
+Table 1.Web-task performance.Adding ADM-4B improves SFT-4B mean success by 7.2% under stealth browsers and
+5.8% with local browsers. SFT-4B denotes OpenWebRL-SFT-4B; gray marks API models;r: reproduced actors; †: one run
+(API/stealth cost limits); ‡: three-run means. RL 8B uses one stealth-browser run for WebVoyager/OM2W and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Lookahead produces useful preferences that compact models can learn.With actor features and
+architecture fixed, privileged lookahead improves teacher decisions and the students trained to
+reproduce them without future observations (Fig. 5). The examples in Fig. 4 illustrate why future
+evidence matters: H= 1 resolves the Netflix task, while identifying the successful arXiv search
+requires H= 4. This connects better supervision to stronger deployed decisions without additional
+test-time rollouts.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ADM-4M matches web success with 40% lower total inference FLOPs.Both systems reach 45.7%
+mean success while combined actor and ADM computation drops from 1.42 to 0.85 PFLOPs per
+task in the plotted comparison (Fig. 7). Reusing actor features avoids the separate decoder pass.
+Mean ADM decision latency also falls from 474 to 15 ms (about 32×); actor generation and browser
+execution still contribute to end-to-end latency. Lookahead improves every tested head size, with
+the 4M head achieving the highest success in this ablation (Fig. 6). Appendix B provides additional
+comparisons, and Appendix A details compute costs.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The ADM formulation also improves actors in other computer-use environments.Qwen3.5-9B
+SFT with ADM-4B reaches 60.1% success on OSWorld-Verified, a 4.4% gain over the actor. On
+WebShop, ADM-4B raises the GiGPO-trained actor&#x27;s success from 40.2% to 41.8% (+1.6%); it also
+6
+Figure 4.Lookahead examples.Selected states show how lookahead corrects pre-execution errors. The H= 4 teacher
+succeeds on Netflix Help and arXiv;H=1 succeeds only on Netflix Help.
+Figure 5.Lookahead improves teacher and student deci-
+sions.ADM-23M trains on 1.4k subset states. Panels report
+held-out rollout gains (left) and three-benchmark student
+gains (right).
+Figure 6.A 4M head is competitive with larger heads.Looka-
+head helps all tested sizes, and the 4M head achieves the
+highest success (three runs). Panels show gains over SFT-4B
+(left) and paired gains over pre-execution supervision (right).
+improves GiGPO on </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ALFWorld by 5.2%, complementing an already RL-trained policy. Qwen3.5-4B
+base actors gain 8.2% on WebShop and 24.6% on ALFWorld (Fig. 8). Each ADM is trained on its own
+environment, demonstrating the formulation&#x27;s breadth rather than zero-shot transfer. Appendix B
+provides detailed results.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.Successful ADM-guided trajectories provide two kinds of supervision: complete demon-
+strations and step-level comparisons between selected and rejected actions. We train DPO [ 39]
+and RPO [21, 34] on step-level preference pairs; filtered SFT on the demonstrations is reported in
+Appendix C. As a naive baseline, teacher SFT continues fine-tuning on successful trajectories from
+7
+Figure 7.System inference efficiency.ADM-4M matches ADM-4B&#x27;s 45.7% success with about 40% fewer inference FLOPs.
+Panels compare total actor and ADM parameters, PFLOPs per task, and model time; rings mark Pareto frontiers.
+Qwen3.8
+27B
+GPT-6.1
+Sol
+Qwen3.5-9B
+SFT
+0
+40
+80
+Success (%)
+64.8
+72.9
+55.7 60.1
+67.3
+a) OSWorld-Verified
++4.4
+Qwen3.5-4B GiGPO
+0
+50
+100
+39.6
+64.2 68.7
+88.1 93.3 93.3
+b) ALFWorld
++24.6
++5.2
+Qwen3.5-4B GiGPO
+0
+25
+50
+16.2
+24.4 26.8
+40.2 41.8 44.2
+c) WebShop
++8.2
++1.6
+Base / standalone + ADM-4B </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a length-normalized likelihood term with weightλ,
+LRPO =L DPO +λm −logπ θ(ˆat |s t)|ˆat| , (6)
+where |ˆat| counts response tokens and m= 1 for pairs from successful episodes and 0 otherwise.
+Failed episodes therefore contribute only the preference term; successful episodes also reinforce the
+chosen response directly. Training settings and data variants are detailed in Appendix C.
+8
+Preference training improves the
+actor.DPO and RPO reach 42.1%
+and 45.1% mean success versus
+39.4% for SFT-4B (Table 2). RPO
+improves on DPO by 3.0%, retain-
+ing the chosen action as a direct
+likelihood target. Appendix C
+gives the filtered-SFT comparison
+and further ablations.
+Variant WebVoyager OM2W DeepShop Mean (%)
+SFT-4B 41.5 30.7 46.0 39.4
+Teacher SFT 43.7(+2.2)33.3(+2.6)41.3(−4.7)39.4(+0.0)
+ADM-4B: Policy Distillation
+DPO 44.2 (+2.7)36.0 (+5.3)46.0 (+0.0)42.1 (+2.7)
+RPO 46.1(+4.6) 39.3(+8.6) 50.0(+4.0) </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>45.1(+5.7)
+Table 2.Offline policy improvement.RPO leads with a 5.7% mean gain.
+Teacher SFT uses successful Qwen3-VL-235B-A22B-Thinking trajectories.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We use ADM feedback to rescue all-failure groups on harder tasks. Outcome-only rewards
+give these trajectories zero group-relative advantage; action preferences can distinguish their deci-
+sions even when no trajectory succeeds. Let At be the outcome advantage, at the executed candidate
+entry, and ˆat the ADM-selected entry from Eq. 2. At a labeled turn withKcandidates, we use
+A′t =A t +β
+(︃
+1[a t = ˆat]− 1K )︃ , (7)
+with β= 0.5 so outcome reward remains dominant. Agreement receives a positive bonus and
+disagreement a negative one; unlabeled turns retain At. We compare with outcome-only controls
+using 48 and 56 groups. Appendix D specifies candidate-index agreement, failure-group sampling,
+and label eligibility.
+ADM preferences improve the actor through online RL.ADM-guided RL improves three-run
+OM2W success by 6–8% over outcome-only training and maintains a higher validation </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trend
+(Fig. 9b,c). This supports using action preferences as feedback when outcome rewards alone provide
+no within-group distinction. Reduced repetition across thresholds of two to five identical actions
+provides complementary behavioral evidence (panel d), without establishing that it causes higher
+success. Appendix D gives the repetition analysis and reward ablations.
+Figure 9.RL success and repetition.ADM-guided RL improves success and reduces repeated actions; panels (a,b) show
+training curves and (c,d) show iteration-90 outcomes, with vertical bars denoting 95% task-bootstrap CIs. Success follows
+OpenWebRL&#x27;s evaluation protocol [49], excluding aborted tasks and using GPT-4.1 as judge [25].</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations and Future Work. (1) End-to-end efficiency. Compact heads reduce decision cost, but
+candidate generation and browser interaction still contribute to latency. Ongoing work extends
+ADMs into standalone actors that generate actions directly. (2) Scale of actor improvement. Com-
+pute constraints limit actor-improvement data and RL iterations; larger offline datasets and longer RL
+runs would clarify scaling. (3) Action sets and supervision. Learned ADMs mainly use five-action
+sets and horizons up to H= 6; larger sets, longer lookahead, and training-data size and composition
+ablations remain future work. (4) Environment coverage. Environment-specific experiments demon-
+strate generalization, but a unified ADM checkpoint remains future work. Evaluation is mostly
+digital, with limited simulated household interaction in ALFWorld; broader embodied simulations
+and physical environments </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Evaluation Protocols and Implementation Details
+A.1 Web Benchmarks, Browser Settings, and Judges
+Table A4 uses released thoughts-plus-actions and judge scores from WebArbiter [51]; † marks baseline
+evaluations with candidate thoughts removed (actions only). The discriminative world-model ranker
+scores predicted next states [18].
+Table 1 counts invalid episodes as failures for our overall rates. Published OpenWebRL SFT rates
+retain their official stealth-browser protocol; reproduced OpenWebRL actors use the browser setting
+named in their panel. The stealth panel uses one evaluation per condition on US-residential browsers.
+In this table, † marks a single evaluation run and ‡ a three-run mean, independently of browser
+setting. The RL 8B stealth evaluations use the default ADM-4B trained on lookahead-labeled action
+sets and WebArbiter SFT pairs, actor T= 1.0, top-p= 0.9, a 4,096-token </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The 30-step local-browser API-actor runs use BrowserCode for GPT-6 Sol and the jev-ultrafast
+harness [7] for Jev 1.13.0. In the completed Jev runs, GPT-4.1-mini [25] extracts an answer after DONE
+for benchmark judging. Direct Jev succeeds on 61/595 WebVoyager, 18/300 OM2W, and 16/150
+DeepShop tasks. With ADM-4B selecting from Jev&#x27;s five highest-ranked actions, Jev executes the
+chosen action and succeeds on 121/595, 32/300, and 30/150 tasks, respectively. Both conditions are
+single runs; gains use the unrounded direct-Jev rates, and the mean weights benchmarks equally.
+The Jev 1.13.0 [ 42] selector uses five SFT-4B proposals per step and one evaluation run on all
+three benchmarks, with 30 steps and local browsers. Scores report overall success, counting invalid
+episodes as failures; means weight the three benchmarks equally. Gains use the displayed three-run
+SFT baseline.
+Best-of-Q, </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Action set construction.We construct training action sets from browser states along OpenWebRL-
+SFT-4B trajectories on training tasks. At each state, SFT-4B samples 80 next-action proposals at
+16
+Teacher Evidence Valid-only (%)
+SFT-4B 41.1
+GPT-6 Luna Pre-exec. 44.1(+3.0)
+Lookahead 46.7(+5.6)
+GPT-5.5 Pre-exec. 43.9(+2.8)
+Lookahead47.4(+6.3)
+Table A1.Valid-episode label-teacher ablation.Looka-
+head labels improve ADM-23M on valid episodes. Gains
+are relative to SFT-4B.
+Model Variant Valid-only (%)
+SFT-4B 40.9
+ADM-23M Joint Transformer47.4(+6.5)
+Joint MLP 46.6(+5.7)
+Independent Transformer 47.3(+6.4)
+Independent MLP 46.8(+5.9)
+ADM-4B Decoder (GPT-5.5) 47.0(+6.1)
+Table A2.Valid-episode architecture comparison.Compact
+head variants achieve similar valid-episode success. Gains are
+relative to SFT-4B.
+temperature 1.0. In sampling order, these proposals form 16 consecutive five-action sets: </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with cosine decay and 5% warmup, an effective batch size of 16 (four GPUs, two
+examples per device, and two gradient-accumulation steps), and bfloat16 precision. The maximum
+sequence length is 12,288 tokens, with images capped at 262,144 pixels. Training takes 6 hours 59
+17
+State st Frozen actor πθ K candidates At: reasoning + action
+a) ADM-Head
+Actor features: state st; candidate at, k
+Joint
+s
+s
+a1
+a1
+a2
+a2
+…
+…
+aK
+aK
+Linear → zt, k
+Independent
+s
+s
+a1
+a1
+a2
+a2
+…
+…
+aK
+aK
+Linear → zt, k
+Transformer
+or
+MLP
+[at, k, st, Δat, k]
+zt, k
+[at, k, st]
+zt, k
+pϕ = softmax(zt)
+b) ADM-Decoder
+θ
+Actor base
++ Δϕ
+LoRA
+s
+s
+a1
+a1
+a2
+a2
+…
+…
+aK
+aK
+̂k
+̂k
+pϕ(⋅ ∣ st, At)
+̂kt = argmaxkpϕ(k ∣ st, At)
+Execute ̂at = a( ̂kt)t
+Δat, k = at, k − ̄at, − k
+̄at, − k: mean of others
+Allowed
+Masked
+Figure 10.ADM architectures.Compact heads reuse actor features; the decoder adapts frozen actor weights
+with LoRA. Both output </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>candidates
+share a total probability of 1; all others receive zero. For example, with three candidates, a unique
+match givesy t = (1, 0, 0), while two equivalent matching clicks giveyt = (0.5, 0.5, 0).
+Controlled rollout subset.The subset dataset contains 1,738 states from 437 tasks, split into 1,390
+training and 348 test states; 1,380 training states have all required labels and are used for training.
+The split is task-disjoint; each state has 2–5 distinct actions and eight complete continuations per
+action. The first three continuations supply outcome labels for Oracle action decisions, while the
+remaining five support held-out evaluation, excluding invalid outcomes.
+All students in Table A6 use frozen SFT-4B features; the default horizon H= 4 supplies the
+immediate next state and three further continuation states per candidate.
+18</blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table A4.WebPRMBench accuracy.ADM-4B leads actions-only accuracy and remains competitive with released WebPRMs.
+Scores average four environments [51]; † marks baseline evaluations with candidate thoughts removed (actions only).
+Actions only Thoughts + actions
+Method Pairwise BoN Pairwise BoN
+LLM-as-judge baselines
+GPT-5 [26] — — 82.1 65.5
+Llama-3-70B-Instruct [11] — — 80.7 52.6
+WebPRM baselines
+WebArbiter-7B† [51] 74.1 49.7 89.274.6
+WebArbiter-3B† [51] 64.4 30.0 83.7 59.1
+Web-Shepherd-8B† [8] 53.5 30.2 64.3 43.3
+Web-Shepherd-3B† [8] 59.4 31.6 68.1 43.6
+Discriminative world model (8B WM + 7B
+ranker) [18]
+— — 89.4 72.7
+Ours
+ADM-4B74.8 51.3 89.974.4
+19
+ADM-4B leads three of four WebPRMBench metrics.With actions-only inputs, it leads pairwise
+and Best-of-N accuracy at 74.8% and 51.3%, respectively (Table A4). This setting tests whether models
+can judge executable actions without relying on </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the actor&#x27;s reasoning text. With released thoughts-
+plus-actions inputs, ADM-4B ranks first in pairwise accuracy at 89.9% and second in Best-of-N at
+74.4%, behind WebArbiter-7B&#x27;s 74.6%. The two metrics test different decisions: correctly ordering
+many pairs does not guarantee choosing the best action from an entire set.
+Table A5.Matched comparison to WebArbiter.ADM-4B outper-
+forms WebArbiter on both benchmarks at 1280×720. All systems
+use GPT-4o actors; Mean averages the two benchmarks.
+System OM2W
+WebArena-
+Lite Mean
+GPT-4o (1024×2490) 28.3 28.4 28.4
+GPT-4o (1280×720) 23.7 22.5 23.1
++ WebArbiter-7B (1024×2490) 29.2 48.338.8
++ WebArbiter-7B (1280×720) 24.2 38.8 31.5
++ ADM-4B (1280×720)35.546.1 40.8
+ADM-4B outperforms WebArbiter with
+the same actor and viewport.With GPT-
+4o and a 1280 ×720 viewport, ADM-4B
+improves success over WebArbiter-7B by
+11.3% on OM2W and 7.3% on WebArena-
+Lite </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Lookahead supervision improves compact ADM heads even when teacher label formats are
+matched.We compare GPT-5.5 pre-execution and H= 4 lookahead labels using the same prompt
+format, reasoning settings, output budget, and rationale-plus-index response format; the lookahead
+condition adds future evidence. Both label sets cover the same 8,802 five-action sets from 2,311 states
+and 896 tasks; heads use the 8,791 sets with cached actor features. We evaluate each condition over
+three runs during November 19–21, with SFT-4B evaluated in the same window (Table A9). Brackets
+report 95% paired task-bootstrap intervals; gains use unrounded rates.
+Lookahead raises mean overall success over pre-execution by 7.3% for ADM-4M and 3.4% for
+ADM-23M.The paired intervals are [5.3, 9.4] and [1.4, 5.5], respectively. ADM-4B reaches 46.7% with
+either label set, with a paired difference of 0.0% [−1.9, 2.0]. </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>These results show that future-informed
+supervision is particularly useful for compact heads in this setting, while the decoder can benefit
+from either label source. Each condition uses one training seed, so the ordering of the two head sizes
+does not establish a size effect.
+21
+Model Labels Overall (%) Gain vs. SFT (%)
+SFT-4B (N=1) — 37.8 —
+ADM-4M Pre-exec. 37.2−0.6[−2.7, 1.5]
+Lookahead44.5+6.8[4.6, 8.9]
+ADM-23M Pre-exec. 38.9+1.1[−1.1, 3.3]
+Lookahead42.3+4.6[2.5, 6.6]
+ADM-4B Pre-exec.46.7+8.9[6.7, 11.1]
+Lookahead46.7+8.9[6.8, 11.2]
+Table A9.Matched label formats.Lookahead improves compact heads while the decoder reaches the same mean success
+with either label set. Overall success averages the three web benchmarks over three evaluation runs; gains use the SFT-4B
+evaluation from the same window.</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method Score (%) Gain (%)
+SFT 9B alone 65.8 —
++ ADM, pre-execution labels 57.8−8.0
++ ADM, lookahead labels 73.6+7.8
+Table A13.Lookahead labels on OSWorld-Verified.Lookahead
+labels improve ADM over pre-execution labels. Each row aver-
+ages per-task partial credit over 50 OSWorld-Verified tasks from
+one run with a 50-step limit.
+The lookahead benefit extends to a sepa-
+rate 50-task desktop experiment.Table A13
+compares pre-execution and H= 1 looka-
+head labels on 50 OSWorld-Verified tasks,
+using the Qwen3.5-9B SFT actor with five
+candidates and 50 steps per episode.
+GPT-6.1 Sol (high) labels the same 1,039
+states from 290 generated training tasks,
+with or without each candidate&#x27;s post-action
+screenshot, and each label set fully fine-tunes a separate ADM from the actor. Scores average per-task
+partial credit across all 50 tasks: 65.8% for the SFT actor, 57.8% for pre-execution ADM, and </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table A21 reports repeated stealth-browser evaluations of the setup choices illustrated in Fig. 12.
+Variant Training groups Label gate RL credit Overall (%)
+Medium–Hard
+Valid-only (%)
+Outcome-only 48M—A t 55.2 52.3
+ADM bonus (ours)48M+ up to 8FRelaxedA t +βm tbt 58.8 (+3.6)58.3(+6.0)
+Strict gate 48M+ up to 8FStrictA t +βm tbt 58.4(+3.2)56.0 (+3.7)
+No extra failure groups 48MRelaxedA t +βm tbt 59.0(+3.8)53.5(+1.3)
+ADM reweighting 48MRelaxedA t ×w t 56.2(+1.0)51.5(−0.8)
+Table A21.RL checkpoint evaluations in stealth browsers.The main ADM recipe gains 3.6% overall and 6.0% on
+Medium–Hard tasks over the outcome-only control. Each iteration-90 checkpoint is evaluated three times on OM2W;
+Medium–Hard scores use valid episodes.
+Figure 12 separates three setup choices. A mixed-outcome group (M) contains five trajectories for
+one task, while a failure group (F) contains five valid failures; the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +525,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,15 +541,15 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-07</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:20:40</li><li>Last seen by Paper Scout: 2026-12-09 19:35:40</li></ul>
-            <ul><li>arXiv: 2612.11711</li><li>arXiv IDs: 2612.11711</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-09</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:20:40</li><li>Last seen by Paper Scout: 2026-12-10 19:23:18</li></ul>
+            <ul><li>arXiv: 2612.11711</li><li>arXiv IDs: 2612.11711</li><li>Hugging Face Daily Papers IDs: 2612.11711</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>
             <p><a href="action-decision-models-for-computer-use-c7cd2c92.json">Download paper JSON</a></p>
             <details class="paper-more">
               <summary>Citation text</summary>
-              <p>Action Decision Models for Computer Use. Zixian Ma, Piotr Teterwak, David An, Jiayuan Yan, Qijia He, Xunmei Liu, Arijit Ray, Shaoxuan Li, Linxin Song, Bryan A. Plummer, Kate Saenko, Zihan Wang, Jason Ren, Ranjay Krishna. 2026-12-07. https://arxiv.org/abs/2612.11711v1</p>
+              <p>Action Decision Models for Computer Use. Zixian Ma, Piotr Teterwak, David An, Jiayuan Yan, Qijia He, Xunmei Liu, Arijit Ray, Shaoxuan Li, Linxin Song, Bryan A. Plummer, Kate Saenko, Zihan Wang, Zhongzheng Ren, Ranjay Krishna. 2026-12-07. https://arxiv.org/abs/2612.11711v2</p>
             </details>
           </section>
         </section>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Bowerbird: Evolving and Internalizing Behavioral Strategies for Long-Horizon Visual Coding</h1>
           <p class="hero-copy">Hai-Long Sun, Chenglei Wang, Jingdong Chen, Han Peng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,347 @@
             <p>Multimodal agents can now develop websites from reference screenshots through long-horizon workflows of perception, coding, and verification. Existing methods typically train agents through supervised fine-tuning (SFT) on trajectories selected by final task outcomes, or reinforcement learning (RL) with trajectory-le...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a rigorous, well-controlled investigation addressing a core limitation of outcome-only supervision in long-horizon agentic visual coding. The empirical gains are clear, the framework design is theoretically justified and ablated, and the findings are corroborated across external benchmarks.</p>
+      <p>The authors transparently discuss key limitations, noting that high compute costs precluded multi-seed training runs for large-context RL, that immediate step scoring cannot always capture delayed multi-step refactoring benefits, and that strategy discovery remains bounded by the diversity of evolutionary tasks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:48:52.223242+00:00.</p>
+        <p>Coverage: 110516 of 110516 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multimodal agents can now develop websites from reference screenshots through long-horizon
+workflows of perception, coding, and verification. Existing methods typically train agents through
+supervised fine-tuning (SFT) on trajectories selected by final task outcomes, or reinforcement
+learning (RL) with trajectory-level rewards. However, even successful trajectories can contain
+redundant actions, regressions, or inadequate verification. Outcome-level supervision provides
+limited feedback on which intermediate steps to reinforce and which to correct. In this paper, we
+propose Bowerbird, a framework that combines step-level evaluation, feedback-guided strategy
+evolution, and strategy internalization. Specifically, step-level evaluation provides dense progress
+feedback by rewarding newly passed functional and visual checks, penalizing regressions, and
+accounting for turn and token costs. </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Using this feedback, strategy evolution develops a self-
+evolving behavioral playbook without updating model parameters, retaining only revisions
+that improve validation performance. Strategy internalization supplies the evolved playbook
+as privileged input during SFT, followed by RL with dense step rewards and no playbook. At
+inference, the agent requires no additional strategy guidance. Across challenging visual coding
+tasks, Bowerbird improves the overall score over outcome-based training by 18.8%, while reducing
+token usage and interaction turns by 31.8% and 32.2%, respectively. It also achieves state-of-the-art
+results among models below 500B parameters and even matches closed-source models.
+Project Page:https://bowerbird-2026.github.io/</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adopts them spontaneously.
+On the evaluation tasks, for example, it organizes image assets into a labeled contact sheet before coding in
+only 1.1% of its trajectories and inspects the rendered page after its last edit in only 10.6%. These empirical
+observations suggest a gap between demonstrated capabilities and spontaneous strategy adoption.
+To bridge this gap, we propose Bowerbird, a training framework combining stage-aware step-level evaluation,
+feedback-guided strategy evolution, and strategy internalization. First,step-level evaluationassigns action-
+level credit based on information value during perception, code progress during coding, and changes in
+passed checks during verification, while accounting for turn and token costs. This feedback distinguishes
+productive actions from redundant or harmful ones across development stages. Building on these signals,
+strategy </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evolutiondevelops a self-evolving behavioral playbook without updating model parameters. Starting
+from an empty playbook, it iteratively refines strategies and retains only revisions that improve validation
+performance. Finally,strategy internalizationincorporates the evolved strategies into the agent through SFT
+followed by RL. The playbook guides trajectory regeneration and serves as privileged input during SFT,
+providing demonstrations of strategy execution. We then remove the playbook during RL and use dense step
+rewards to refine when to apply strategies and when to stop. Together, these stages enable the agent to apply
+the learned strategies without additional playbook guidance at inference.
+As shown in Tab. 1, Bowerbird achieves an overall score of 78.2 on the visual coding benchmark, outper-
+forming outcome-based training by 12.4 points (18.8%). Compared with the same baseline, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Runtime checks measure progress only once the website is built and running, making it difficult to assign
+credit to earlier perception and coding actions. To evaluate actions throughout the trajectory, we estimate
+their contributions from stage-specific evidence and subtract turn and token costs to obtain the step reward:
+rt =b t −c t,c t =λ turn +λ toknt. (1)
+The contribution bt measures the action&#x27;s benefit, ct is its execution cost, nt counts generated tokens, and
+λturn andλ tok control turn and token costs. Stages and the website scoreΦ(s)follow Sec. 3.1.
+To compare action contributions across stages, we use the normalized website score as a common reference.
+We divide the development process into three broad stages: perception, coding, and verification. For
+these stages, we measure the effect of acquired information on the final score, progress in requirement
+implementation, and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>changes in passed checks, respectively.
+Perception.Design inspection and asset preparation affect website quality through subsequent development.
+We measure their contribution by comparing final scores with and without an information unit u. A unit
+is an observation of an asset or design region, or a prepared asset file. Starting from the history hP and
+workspace sP at the end of perception, we use a fixed reference policy πref to sample Q continuations under
+each condition, indexed by q. Masking, denoted \u, removes the corresponding observations and files and
+blocks subsequent access tou:
+s+uq ∼π ref(· |hP,s P),
+s−uq ∼π ref(· |hP \u,s P \u),
+∆u = 1Q Q∑q=1Φ(s+uq )−Φ(s −uq ). (2)
+The contribution at step t is bt = ∑u∈Ut ∆u, where Ut contains only units first observed or prepared at thatstep, avoiding repeated credit. For efficiency, we estimate information values on one reference </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectory per
+task and reuse them for other trajectories, assigning zero to units not covered by the reference.
+Coding.During coding, we assess progress by how completely the current implementation satisfies the task
+requirements. A fixed MLLM evaluator, described in Supp. Sec. F, estimates the implementation progress
+ˆvk(ht,s t)∈[0, 1]of each of theKrequirements before and after each edit:
+ˆΦt = 1K K∑k=1 ˆvk(ht,s t),
+bt = ˆΦt − ˆΦt−1.
+(3)
+The evaluator uses the task&#x27;s check requirements, current workspace code, and textual and visual observations
+in the execution history. Each ˆvk is a soft counterpart of the check result vk. Their mean, ˆΦt, summarizes
+overall implementation progress, and its change across an edit gives the coding contribution. For example,
+steps that only read source files or search the codebase leave the implementation unchanged and therefore
+receive zero direct </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contribution (bt = 0), while still incurring execution costs. The last coding edit yields the
+first rendered workspace sC, so its estimate is replaced by the measured score,bt =Φ(s C)− ˆΦt−1, preventing
+reward hacking via code that the evaluator overrates.
+Verification.Once the website is runnable, we evaluate each edit through changes in checks passed by the
+checkers of Supp. Sec. C:
+bt =Φ(s t)−Φ(s t−1)
+= 1K K∑k=1vk(st)−v k(st−1). (4)
+Newly passed checks increase bt, while failures of previously passed checks reduce it, including regressions
+that produce no runtime errors. Steps that only inspect the page receive zero direct contribution, bt = 0,
+while their downstream benefits are captured by cumulative RL advantages.
+Together, these stage-specific contribution estimates and execution costs help distinguish productive actions
+from unproductive repetition and regressions, providing </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Locally effective behaviors require validation on complete tasks before being retained as reusable rules.
+Starting from an empty playbook G, we evolve rules of the form &quot;ifcondition, thenbehavior&quot; without updating
+model parameters. At each iteration, the teacher solves tasks with the current playbook and compares
+trajectory segments with similar starting situations but different cumulative step rewards. Each segment
+extends to the end of its stage to capture downstream effects within that stage. Each comparison-guided
+revision adjusts at mostmrules and yields a candidate playbookG ′.
+Proposal screening.Each proposal must include an applicability condition, an executable behavior, and
+supporting trajectory evidence. Proposals that omit conditions, restate task-specific answers, or duplicate
+existing rules are rejected. Conflicts are resolved by refining conditions or revising existing </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rules.
+Task validation.To measure the effect of a revision on complete tasks, we define trajectory utility as the final
+website score minus total execution cost, F(τ) =Φ(s T)− ∑Tt=1 ct. Candidates first undergo small-batch task
+testing, and those retained are evaluated on a held-out validation setD val using the mean utility:
+J(G) = 1|Dval| ∑x∈Dval F(τ Gx ), (5)
+where τGx is the trajectory generated for task x with playbook G. We compare the current playbook G and the
+candidateG ′ on the same validation tasks, accepting the revision only when:
+LCB0.95
 
-        <ul></ul>
+J(G ′)−J(G)  &gt;γ. (6)
+Here, LCB0.95 denotes the 95% lower confidence bound estimated by paired bootstrap over task-wise utility
+differences, and γ specifies the minimum required improvement. An accepted revision replaces G with G′;
+otherwise, the current playbook is retained. Rejected revisions are recorded and are not retested </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Effective strategies are infrequent in the original trajectories, so filtering alone yields few demonstrations of
+how to execute them. Strategy internalization combines SFT on rule-guided demonstrations with RL on the
+model&#x27;s own rollouts, enabling it to apply learned strategies without playbook guidance at inference.
+SFT with a privileged playbook.The teacher uses G to regenerate continuations from training states where a
+rule applies. For each task x, we retain the trajectory with the highest cumulative step reward∑t rt among the
+original and guided regenerations, selecting demonstrations by final website quality, the information value
+of perception, and execution cost. The selected trajectories form DSFT, and the student policy is trained with:
+LSFT(θ) =−E τ∼DSFT
+&quot;
+T
+∑
+t=1
+logπ θ(at |h t,G)
+#
+. (7)
+Here, πθ is the trainable policy, which predicts action at from ht and G, with the </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>playbook serving as
+privileged input during SFT.
+RL with dense step rewards.Imitation does not directly determine when to use strategies and may retain
+redundant actions. After SFT, we remove G and collect rollouts from the model itself. Dense step rewards
+refine strategy use and stopping through cumulative step advantages:
+A(i)t =
+Ti
+∑
+j=t
+r(i)j
+σ+ϵ . (8)
+For rollout i of length Ti, σ is the standard deviation of step rewards across the M rollouts for the same
+task, and ϵ ensures numerical stability. All tokens in step t share A(i)t . Cumulative rewards credit earlierpreparation and inspection steps for later progress. Rewards are scaled without mean subtraction, so the
+cumulative return retains the constant turn penalty.
+6
+Table 1 Main results on visual coding tasks.Bowerbird outperforms outcome-based training across static, interactive,
+and full-stack tasks, raising the overall score </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by 12.4 points. It also achieves the highest interactive score among the
+evaluated open-source models. Params: total parameters (–: undisclosed). VS and FS: visual and functional scores.
+Model Params Harness Overall STATIC WEBPAGE INTERACTIVE FULL-STACK
+Desktop Tablet Mobile Avg VS FS Avg VS FS Avg
+Open-Source Models
+Kimi-K3[51]2.8T Claude Code 79.0 85.1 80.4 78.8 81.4 71.1 92.1 81.6 65.2 82.8 74.0
+GLM-5.3-Flash[122]320B Claude Code 77.8 89.6 85.1 85.4 86.7 68.5 89.1 78.8 58.7 77.4 68.0
+DeepSeek-V4.1-Flash[20]552B Claude Code 72.6 81.2 78.6 77.9 79.2 59.3 90.4 74.9 49.5 78.0 63.8
+DeepSeek-V4-Flash-Vision[21]305B Claude Code 67.6 74.8 69.5 67.3 70.5 53.2 86.9 70.0 45.8 78.4 62.1
+MiniMax-M3[65]428B Claude Code 59.0 58.8 51.6 51.8 54.1 47.9 83.4 65.7 42.4 72.4 57.4
+Kimi-K2.6[67]1T Claude Code 54.8 57.3 52.7 50.8 53.6 40.1 81.2 60.6 36.2 64.2 50.2
+Qwen3.5-122B-A10B[78]122B Claude Code 44.9 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>56.5
+Gemini-3.1-Pro-Preview[33]– Claude Code 28.8 47.7 40.5 41.1 43.1 21.4 37.8 29.6 10.3 17.0 13.6
+Doubao-Seed-2.0-Pro[10]– Claude Code 21.5 40.7 34.7 31.2 35.5 18.5 33.5 26.0 3.5 2.5 3.0
+Our Models
+Our Base Model 124B Claude Code 57.7 65.3 58.1 55.6 59.7 47.2 84.6 65.9 32.2 62.8 47.5
++ Outcome-based training 124B Claude Code 65.8 80.5 73.2 69.8 74.5 57.0 89.4 73.2 36.6 63.0 49.8
+Bowerbird 124B Claude Code 78.2 86.7 81.7 76.5 81.6 75.8 94.1 85.0 58.9 77.1 68.0
+Static Interactive Full-stack
+0
++10
++20Points
++2.5
++4.5
++6.5+7.1
++11.8
+1k 2k 4k 7.3k
+Training trajectories
+60
+70
+80Overall score
+(a) Gain over outcome-based (b) Data efficiency
+Outcome-based Bowerbird-SFT Bowerbird
+Figure 4 Data efficiency and gains across task types.(a) Gains of Bowerbird and Bowerbird-SFT (after SFT) over
+outcome-based training by task type. (b) Overall score versus the number of training trajectories.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dataset.We evaluate Bowerbird on visual coding and general multimodal tasks. Visual coding benchmarks
+include Vision2Web [43], which covers static webpages, interactive websites, and full-stack websites, and
+Design2Code [82], which requires reproducing a reference screenshot in a single HTML file. On Vision2Web,
+our model runs in Claude Code 2.1.221 [2] with a 256K-token context and automatic compaction. Following
+the official evaluation setup, we use Gemini-3.5-Flash [34] as the visual judge and GLM-5V-Turbo [31] for
+browser interaction and functional verification. Each attempt has a 36,000-second budget, with at most
+two retries after failure. Design2Code compares screenshots of rendered pages with the reference designs.
+General capability is evaluated on mobile GUI control with AndroidWorld [ 80], document parsing with
+OmniDocBench v1.5 [72], chart reasoning with CharXiv [ 103], and </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>multimodal reasoning with MMMU-
+Pro [120], MathVista [58], and the multimodal subset of HLE [74]. We follow each benchmark&#x27;s evaluation
+protocol, detailed in Supp. Sec. J, and use the reasoning questions of CharXiv.
+Implementation Details.We use Ling-3.0-flash-VL as the base model. SFT trains on about 7.3K trajectories
+(Sec. 4.3), using the Muon optimizer with a learning rate of 5 × 10−5, cosine decay, a global batch size of 64,
+and 400 steps. The visual encoder and projection layers use 0.1 times the main learning rate. For RL, we select
+7
+Table 2 Ablations of the main components.Adding the components cumulatively improves task performance while
+reducing turns and token usage.
+Configuration Overall↑Turns↓Tokens↓
+Outcome-based training 65.8 107.6 119.4K
++ Stage-aware trajectory selection 74.2 91.8 101.7K
++ Evolved-playbook guidance 77.1 80.6 90.3K
++ Step-level RL rewards 78.2 72.9 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SFT that directly imitates successful trajectories and subsequent RL using
+the final website score as a trajectory-level reward. In contrast, Bowerbird generates strategy demonstrations
+under rule guidance and uses step-level rewards to learn when to apply the strategies.
+Evaluation metrics.Visual coding evaluation reports visual, functional, and overall scores. Visual scores
+are obtained by a visual judge comparing rendered screenshots with reference designs, assessing layout,
+style, and content fidelity. Functional scores are obtained by a GUI agent executing specified workflows and
+verifying their expected outcomes. On Vision2Web, the static score averages desktop, tablet, and mobile
+scores; interactive and full-stack scores each average visual and functional scores; the overall score averages
+the three task types. Design2Code uses its visual reconstruction metric. For general </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Design2Code
+95.1
+AndroidWorld
+84.1
+OmniDocBench
+92.2
+CharXiv-R
+84.0
+MMMU-Pro
+79.4
+MathVista
+89.9
+HLE
+28.1
+Bowerbird (ours) Base model DeepSeek-V4.1-Flash
+Kimi-K3 GLM-5.3-Flash Qwen3.5-122B-A10B
+Figure 5 Transfer and general multimodal perfor-
+mance.Comparison of Bowerbird with its base model
+and open-source models on page reconstruction, mo-
+bile GUI control, document parsing, and multimodal
+reasoning benchmarks.
+Visual coding performance.As shown in Tab. 1,
+Bowerbird raises the overall score of base model from
+57.7 to 78.2, achieving 81.6, 85.0, and 68.0 on static, in-
+teractive, and full-stack tasks, respectively. Among the
+listed open-source models, only Kimi-K3 scores higher
+overall, while Bowerbird achieves the highest inter-
+active score and matches GLM-5.3-Flash on full-stack
+tasks. It also outperforms Gemini-3.7-Flash, Claude-
+Opus-4.8, and GPT-6-Luna overall, and trails only </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>general capability.To assess transfer performance and general multimodal capabilities,
+we evaluate Bowerbird on webpage reconstruction, mobile GUI control, document understanding, and
+multimodal reasoning benchmarks. As shown in Fig. 5, Bowerbird raises Design2Code and AndroidWorld
+scores from the base model&#x27;s 93.5 and 67.2 to 95.1 and 84.1, respectively, surpassing DeepSeek-V4.1-Flash&#x27;s
+93.6 on Design2Code. It also leads the compared models on OmniDocBench and MathVista, with scores of
+92.2 and 89.9, respectively. On HLE, it matches GLM-5.3-Flash, while ranking second behind Kimi-K3 on
+both CharXiv reasoning and MMMU-Pro. These results show that strategy learning for visual coding also
+leaves the model competitive on document understanding and multimodal reasoning.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct cumulative ablations on Vision2Web to examine how trajectory selection, evolved-playbook
+guidance, and RL rewards affect task quality and execution efficiency. All configurations use about 7.3K
+training trajectories, equal SFT and RL steps, and identical evaluation settings.
+Comparison with outcome-based training.Bowerbird raises the overall score from 65.8 to 78.2, while
+reducing generated tokens from 119.4K to 81.4K (31.8%) and interaction turns from 107.6 to 72.9 (32.2%). As
+shown in Fig. 4a, gains reach 7.1, 11.8, and 18.2 points on static, interactive, and full-stack tasks, respectively.
+On full-stack tasks, the visual score rises from 36.6 to 58.9 and the functional score from 63.0 to 77.1, showing
+improvements in both visual fidelity and functionality. The growing advantage on tasks requiring more
+successive decisions and edits shows the value of rule-guided </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>demonstrations and step-level feedback for
+long-horizon development.
+Component contributions.Starting from outcome-based training, we first use stage-aware step rewards
+to select SFT trajectories while retaining the outcome-based RL reward. As shown in Tab. 2, this raises
+the overall score from 65.8 to 74.2 and reduces interaction turns and generated tokens to 91.8 and 101.7K,
+respectively, showing the value of accounting for action contributions and execution costs when selecting
+training demonstrations. We then use the evolved playbook G to regenerate demonstrations and include it as
+input during SFT. These changes yield a further 2.9-point gain, with turns and tokens decreasing to 80.6 and
+90.3K, supporting the use of validated rules to guide both demonstration generation and supervised training.
+Finally, keeping the SFT data and setup unchanged, we replace the outcome-based RL </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward with step-level
+rewards. The score increases to 78.2, while turns and tokens fall to 72.9 and 81.4K. This supports refining
+strategy use through contribution and cost feedback after SFT.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and average tool calls from 267.1 to 159.4. During RL, the
+overall score rises from 70.4 to 78.2. These changes show that RL teaches the model when to apply each
+strategy, performing complete design inspection selectively while reducing repeated verification and tool use.
+Cumulative step rewards credit preparation and inspection through downstream progress, while execution
+costs discourage unproductive repetition.
+Effect of playbook guidance at inference.The playbook G guides trajectory generation and SFT but is
+removed during RL and default inference. To test whether the model still benefits from explicit guidance
+after strategy internalization, we reintroduce G at evaluation. As shown in Tab. 3, adding G raises the static
+score by 2.2 points but lowers interactive and full-stack scores by 3.1 and 1.5 points, respectively, reducing the
+overall score from 78.2 to 77.4. Explicit rules </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B Task Construction Pipeline
+The candidate tasks of strategy evolution (Sec. 4.2) are produced by a pipeline that (i) abstracts layout and
+interaction patterns from source websites and re-instantiates them in fictitious domains, (ii) writes the textual
+description, routes, and workflows and confirms that they describe the same application, (iii) has a teacher
+build a reference implementation, (iv) re-renders it from an isolated copy to produce the design images,
+and (v) admits the task only after engineering, visual, and functional quality control. Asset file names are
+anonymized and visually similar distractor assets are added so that agents cannot infer image content from
+18
+Table 6Cohen&#x27;sκbetween each checker and three human annotators on 200 samples per checker type.
+Checker A1 A2 A3
+DOM functional 0.97 0.96 0.98
+Visual region 0.78 0.76 0.81
+Interaction outcome 0.84 0.82 0.87
+names. </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Admitted tasks are divided into subsets for contrasting trajectory segments, small-batch testing,
+and validation, split by source website family to prevent near-duplicates among them; none shares a source
+website with an evaluation task.
+C Checks and Checkers
+The checks of a task come from its files, and a checker vk(s)∈ {0, 1} decides each check k after building and
+starting the website of s; a website that cannot be built or started fails every check, and Φ(s) is the fraction of
+checks passed (Sec. 3.1).
+• Functional checks (interactive and full-stack tasks).Each workflow lists actions (e.g., &quot;Open /login&quot;,
+&quot;Enter the seeded e-mail&quot;, &quot;Click Sign in&quot;) and expected outcomes (e.g., &quot;The browser leaves /login and
+lands on /&quot;). Every expected outcome is one check: we replay the actions in a browser at the workflow&#x27;s
+resolution, then judge the expected outcome with DOM queries when it names </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a route, element, or text,
+and with an MLLM on the relevant screenshot region otherwise. Workflows that depend on earlier ones
+(e.g., sign-in) are replayed in order.
+• Visual checks (all tasks).Each page&#x27;s design image, and for static tasks each of the desktop, tablet, and
+mobile images (1920, 1024, and 375 pixels wide), is split into its visual sections; each section is one check,
+judged by an MLLM on the region pair of design and rendered page.
+• Errors. Err(s) counts console errors, failed resource loads, and failed builds or server starts. Errors are
+recorded at every evaluated state but do not enter Φ(s); a verification edit with lt &gt; 0 and ∆Errt ≤ 0
+(Eq. (9)) is a silent regression.
+We apply the checkers at the end of coding (sC), after each verification edit (Eq. (4)), and at the end of each
+re-run of Eq. (2). States before sC are not rendered: perception steps are scored by </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Within each task type, AUC also falls from the shortest to the longest tercile of T: from 0.89 to 0.77 on static
+tasks, 0.75 to 0.61 on interactive tasks, and 0.62 to 0.50 on full-stack tasks (Finding 1); in passing full-stack
+trajectories 57.3% of verification edits pass no new check (gt =0).
+Figure 7 shows typical failures that reach the delivered website when the agent does not look at its page after
+the last edit; a single screenshot would reveal each of them.
+E Behavior Descriptors
+Table 8 lists the rules that derive the behavior types of each step from the action log; the edit types define the
+operations whose step rewards Finding 2 compares across stages.
+F Coding Evaluator
+The evaluator that produces ˆvk in Eq. (3) is Kimi-K2.7-Code [ 68], used as a fixed MLLM judge whose
+parameters are not updated during policy training. We use deterministic decoding and require a </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 12Behavior of the agent through training. Share of the evaluation trajectories that show each behavior (%, unless
+noted), for our base model, Bowerbird after its SFT stage with the playbook G as privileged input (SFT), and Bowerbird
+after RL, all without G at inference; the last column appends G to the prompt of Bowerbird after RL. The base model is
+measured on the 189 of 193 trajectories with complete logs. Screenshot cycle: screenshot, edit, screenshot. Rule numbers
+refer to Tab. 11.
+Bowerbird
+Behavior (rule) Base SFT + RL +G
+Before coding
+Complete design inspection (1) 97.9 25.4 87.0 43.9
+Batched inventory (2) 68.8 100.0 92.7 100.0
+Image-size scan (2) 13.8 100.0 84.5 100.0
+Contact sheet (3) 1.1 49.2 34.7 62.7
+Design viewed in slices – 79.8 48.2 76.2
+After coding starts
+Page screenshot (6) 15.3 98.4 89.1 100.0
+≥1 screenshot cycle (6) 13.2 94.3 82.9 88.6
+Final look (6) 10.6 71.0 </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>91.4 ∗ 81.3∗ 79.0∗ 90.019.9 ∗
+Bowerbird (ours) 95.1 84.1 92.2 84.0 79.4 89.9 28.1
+K Extended Related Work
+This section extends the three topics of Sec. 2, treating outcome-level training and dense credit separately,
+and adds a topic on verification and visual tool use.
+Visual coding.Generating code from visual inputs started with screenshot-to-markup translation [ 9] and
+grew into large datasets and benchmarks for webpage generation [36, 53, 82, 121]. Later benchmarks add
+interaction [108], functional websites built from scratch [ 59], long pages [ 128], ambiguous user instruc-
+tions [99], and hierarchical tasks up to full-stack development with workflow-based agent verification [43].
+Beyond fine-tuning on image–code pairs [46], training methods for visual code reward the rendered output:
+ScreenCoder optimizes the pixel similarity between the rendered page and the screenshot [47], RRVF </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Single training runs.Each training configuration is trained once. Long-horizon RL with 256K-token contexts
+and rollouts that often exceed a hundred turns is costly, so we do not repeat runs with different random
+seeds and report no seed variance. The gain over outcome-based training (12.4 points) is large relative to the
+largest score change under the hyperparameter variations of Sec. I (1.1 points).
+Granularity of step-level feedback.Bowerbird estimates each action&#x27;s contribution from the evidence
+available at its stage. Some edits, however, are useful mainly because they enable later changes: a preparatory
+refactor may simplify a subsequent implementation without immediately raising the estimated requirement
+progress. Evaluating short sequences of related edits could better capture these delayed contributions.
+Scope of strategy discovery.The strategies that Bowerbird discovers depend </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +413,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

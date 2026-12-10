@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Just-In-Time Agent Memory with Runtime Agentic Research</h1>
           <p class="hero-copy">Bingyu Yan, Chaofan Li, Hongjin Qian, Shuqi Lu, Chaozhuo Li, Zheng Liu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,287 @@
             <p>Memory is critical for AI agents. Many existing agent-memory systems follow an Ahead-of-Time (AOT) design, constructing memory before a specific request arrives. While this reduces online serving cost, such request-agnostic memory construction can discard fine-grained information that later becomes important. To add...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript provides a clear conceptual shift to runtime query-conditioned memory exploration, thoroughly executes and validates data synthesis with human audits, and shows consistent empirical gains across multiple diverse benchmarks.</p>
+      <p>The work honestly notes that online serving latency and token costs exceed lightweight static retrieval baselines, that training requires teacher model rollouts and multi-step RL, and that the Memorizer remains fixed during policy training.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:18:00.658435+00:00.</p>
+        <p>Coverage: 85693 of 85693 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory is critical for AI agents. Many existing agent-memory systems follow an
+Ahead-of-Time (AOT) design, constructing memory before a specific request ar-
+rives. While this reduces online serving cost, such request-agnostic memory con-
+struction can discard fine-grained information that later becomes important. To
+address this limitation, we propose Just-In-Time Agent Memory (JAM), a train-
+able framework for query-conditioned context construction at runtime. A Mem-
+orizer preserves complete raw histories in a hierarchical page-store with compact
+navigational summaries, while a Researcher iteratively retrieves, inspects, and
+integrates evidence for each request. To train these memory-use behaviors, we
+introduce Memory-Gym, an evidence-grounded data synthesis pipeline covering
+nine task types across six domains, and optimize the Researcher through verified-
+trajectory supervised </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>aMemorizerpreserves complete
+∗Project lead
+1
+arXiv:2609.34385v1  [cs.CL]  28 Sep 2026
+Memorizer
+Raw Memory
+Chunking
+Memory
+Construction
+Hierarchical Workspace
+Root Folder
+Subfolder 1
+raw_file2.txt
+root_readme.txt
+readme.txt
+···
+raw_file1.txt
+Researcher
+User Query
+Iterative Loop
+Thinking
+Selects action ��
+Explore
+Search(�)
+Open(�)
+Browse(�, �)
+Global
+Retrieval
+Mapping
+Fine-grained
+Reading Reflection
+ℰ� sufficient?
+Step + 1
+Final Summary �
+(a) The Framework of JAM
+Teacher
+Model Trajectories
+ LLM Judge
+Right &amp;
+High-quality
+Wrong or
+Low-quality
+Stage 1: Verified Trajectory SFT
+�𝑺�(�)
+Stage 2: Hint-guided GRPO
+ℛ� = |ℰ� ∩ ℰ�∗ ||ℰ�∗ | GRPOPolicyUpdate
+Gold Answer &amp; Source
+Current Trajectory
+��1 ��1 . . . ��� ���
+Hint
+if � mod �ℎ = 0
+(b) Researcher Optimization
+Figure 1: Overview of JAM. (a) The dual-agent JAM framework, where the Memorizer builds a hi-
+erarchical workspace and the Researcher </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sufficiency-assessment behaviors. Hint-guided Group Relative Policy Optimization
+(GRPO) then further improves multi-step evidence exploration under sparse feedback, enabling JAM
+to construct more accurate query-relevant contexts at runtime.
+Our contributions are summarized as follows: (1) We introduce a Just-In-Time paradigm, which
+shifts agent memory from static Ahead-of-Time compression to runtime query-conditioned context
+construction. (2) We propose JAM, a dual-component framework that instantiates this paradigm
+with a Memorizer for lightweight offline organization and a Researcher for runtime agentic research
+over complete historical records. (3) We introduce Memory-Gym, a scalable data synthesis pipeline
+that provides various training scenarios for memory agents, and develop a cascaded optimization
+workflow that combines verified-trajectory SFT with Hint-guided GRPO to improve </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Memorizer operates during the offline stage, converting accumulated agent histories into a hier-
+archical workspace that serves as JAM&#x27;s persistent page-store. Given a historyH={s 1, . . . , sT }, it
+preserves raw sessions while constructing compact navigational summaries through two lightweight
+operations:memorizingandworkspace writing. The same procedure supports both batch construc-
+tion from existing histories and incremental updates when new sessions are appended.
+First,memorizingproduces a concise memoµ i for each sessions i, summarizing its key information
+and serving as a lightweight descriptor for later organization and navigation:
+Memorizer.memorize(si,W &lt;i)→µ i,(2)
+whereW &lt;i denotes the workspace context before incorporatings i.
+Second,workspace writingstores the raw content ofs i as a source file and uses its memoµ i to
+organize the file within the hierarchical </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>During online serving, given a requestqand the hierarchical workspaceW, the Researcher itera-
+tively explores the workspace, collects useful information, and assesses sufficiency to construct an
+optimized context for the request.
+The Researcher is equipped with three workspace-access tools:open(p)reads the README and
+directory listing under pathp;search(κ)performs hybrid retrieval on candidate paths using BM25
+and dense embeddings; andbrowse(p, κ)reads a specific path and extracts query-relevant infor-
+mation. These tools define the action space for runtime exploration.
+We formulate the Researcher as an iterative thinking–exploration–reflection process. At stepi, the
+Researcher observes the requestqand the previous interaction trajectoryh i−1. It first performs
+thinkingto identify the current information needs and generate a set of memory-access actions:
+Ai ={a 1i , . . . , aKii } ∼πθ(· </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>JAM exposes runtime agentic research as a sequential and trainable process. We therefore focus
+on optimizing the Researcher, while keeping the Memorizer fixed to provide a stable hierarchi-
+cal workspace. As shown in Figure 1, Memory-Gym supports a cascaded optimization workflow:
+verified-trajectory SFT initializes the Researcher&#x27;s tool-use behavior, and Hint-guided GRPO further
+improves context construction under sparse task-level feedback.
+Verified-trajectory SFT.To initialize the Researcher with effective thinking, tool-use, and
+sufficiency-assessment behaviors, we first construct a supervised corpus of verified Researcher tra-
+jectories. Given a Memory-Gym instance and the workspace constructed by the Memorizer, a strong
+teacher model solves the task under the JAM workflow and produces an interaction trajectoryτ.
+We retain trajectories whose final answers are correct and whose </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>exploration processes are judged to
+be high-quality, using an LLM-as-a-judge to filter unsupported or shortcut behaviors such as shallow
+search without sufficient inspection. The remaining trajectories form a supervised datasetDSFT. We
+fine-tune the Researcher policy by maximizing the likelihood of demonstrated action sets:
+LSFT(θ) =−
+X
+τ∈D SFT
+|τ|X
+i=1
+logπ θ(Ai |q, hi−1).(5)
+This stage provides a stable behavioral initialization before policy optimization.
+Hint-guided GRPO.SFT provides a useful initialization, but multi-step exploration remains unsta-
+ble under sparse task-level feedback. We therefore apply Hint-guided GRPO from the SFT check-
+point, injecting lightweight hints during training rollouts to guide search and tool-use decisions.
+Specifically, everyK h steps, a hint generator produces a task-specific hintη k conditioned on the
+current interaction trajectory and the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference answer:˜s k =s k ⊕η k,ifkmodK h = 0.The hint
+provides high-level guidance about missing information, unexplored search directions, or potentially
+useful tool choices. It does not directly reveal the final answer or prescribe a complete search path.
+Hints are used only during training rollouts and are removed at inference time.
+We use source recall as the primary reward, since this stage aims to improve the Researcher&#x27;s ability
+to locate task-relevant information rather than merely imitate teacher trajectories. For a sampled
+trajectoryτ, letE τ denote the set of source sessions collected or cited by the Researcher, and let
+E ∗q denote the gold supporting session set provided by Memory-Gym. The reward is defined as
+R(τ) = Recall(E τ ,E ∗q ) = |Eτ ∩E ∗q ||E ∗q | .For each query, we sample a group ofGtrajectories{τ j}Gj=1
+and compute their rewards{R(τ j)}Gj=1. The advantageA j is </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets &amp; Metrics.We evaluate JAM on four long-context and memory-intensive bench-
+marks: LoCoMo Maharana et al. (2024), LongMemEval (LME) Wu et al. (2024), NarrativeQA
+6
+Table 1: Results of JAM and baselines on benchmarks. Best results are inbold; second-best results
+are underlined. Single-hop(SH); Multi-hop(MH); Temporal(TE); Open Domain(OD); Overall(OA).
+†: As Memory-R1 is not publicly released, we faithfully reported the results from the original paper.
+Method Base LLM LoCoMo LME NAQA HotpotQA
+SH MH TE OD OA 56k 112k 224k
+Training-free
+V ANILLA Qwen3.5-4B 48.15 32.98 42.66 19.63 42.45 54.80 31.23 63.56 53.04 36.97
+RAG Qwen3.5-4B 49.04 34.39 44.11 17.68 43.37 56.20 32.86 49.97 44.83 49.87
+A-MEM Qwen3.5-4B 46.99 29.88 42.56 18.65 41.17 56.80 31.30 27.08 25.39 28.32
+Mem0 Qwen3.5-4B 34.84 26.45 34.47 16.83 32.10 34.40 26.72 30.19 27.57 24.53
+MemoryOS Qwen3.5-4B 32.75 28.95 36.36 14.50 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>31.67 36.00 27.21 20.27 22.49 19.61
+LightMem Qwen3.5-4B 35.35 27.88 35.47 18.68 32.97 52.40 28.24 30.73 27.12 26.51
+Trained
+MEM1 MEM1-7B 28.56 20.48 32.46 14.73 27.11 32.40 23.86 33.94 32.47 27.32
+MemAgent MemAgent-14B 49.19 36.33 53.77 22.50 46.13 55.20 28.24 56.26 50.70 46.88
+Memory-R1-PPO† Mem-R1-8B† 32.52 26.86 41.57 45.30 41.05 – – – – –
+Memory-R1-GRPO† Mem-R1-8B† 35.73 35.65 49.8647.4245.02 – – – – –
+Our Method JAM
+with training Qwen3.5-4B55.14 40.21 62.5925.1252.09 65.20 45.72 64.56 59.28 58.69
+(NAQA) Koˇcisk`y et al. (2018), and HotpotQA Yu et al. (2025). These benchmarks cover long-term
+conversational memory, interactive memory, long-document reasoning, and multi-hop reasoning
+over dispersed evidence. We use the official evaluation metric for each benchmark: F1 for LoCoMo,
+NarrativeQA, and HotpotQA, and accuracy for LongMemEval.
+Baselines.We compare JAM against both </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports the performance of JAM and ten competitive baselines across four benchmarks,
+demonstrating the overall effectiveness of our framework for memory-intensive tasks.
+First, JAM exhibits strong generalization across heterogeneous settings. While several AOT-style
+memory systems remain competitive on dialogue-centric benchmarks such as LoCoMo, their per-
+formance often degrades on long-document and multi-hop reasoning benchmarks. In contrast, JAM
+remains consistently strong across different task types, suggesting that its hierarchical workspace
+and runtime agentic research enable more robust memory use across domains.
+Second, JAM performs strongly even against substantially larger trained memory agents. Despite
+using a Qwen3.5-4B backbone, JAM outperforms 7B–14B trained baselines across most settings.
+The results highlight the importance of effective training supervision: </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2: Memory-Gym supervision analysis. All
+trained variants use SFT only.
+Training data LoCoMo LME NAQA HotpotQA
+w/oSFT 48.59 48.80 34.98 45.44
+MemAgent data 48.60 55.20 31.9854.53
+Memory-R1 data 48.90 57.20 32.42 49.81
+SH only 50.59 58.80 34.40 50.45
+MH only 48.97 57.60 37.42 51.96
+SU only 49.43 59.80 40.94 50.86
+Memory-Gym50.70 60.20 41.5952.08
+To evaluate Memory-Gym, we first com-
+pare different supervision sources and task
+families under a fixed JAM framework and
+backbone, with all trained variants using
+SFT only. We then examine whether the
+learned memory-use behaviors transfer be-
+yond Memory-Gym&#x27;s source domains on
+LongCodeQA Rando et al. (2025).
+Supervision sources and task diversity.
+Table 2 shows that alternative supervision
+sources yield uneven gains across bench-
+marks. MemAgent-derived supervision per-
+forms best on HotpotQA, whereas both
+MemAgent- and Memory-R1-derived </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the Re-
+searcher on LongCodeQA, a code-comprehension bench-
+mark from a domain not represented in Memory-Gym,
+without using any LongCodeQA examples for training
+or adaptation. As shown in Table 3, overall accuracy
+increases from 54.08% for the untrained Researcher to
+65.67% after SFT and 75.54% after the full SFT+RL
+pipeline. Improvements are consistent across the 64K,
+128K, and 256K subsets. These results indicate that the
+memory-use behaviors learned from Memory-Gym transfer beyond its source domains, with policy
+optimization providing further gains.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4: Ablation results on different benchmarks.
+LoCoMo denotes the overall score. HotpotQA de-
+notes the average over 56k, 112k, and 224k settings.
+Method LoCoMo LME NAQA HotpotQA
+w/oTraining 48.59 48.80 34.98 45.44
+SFT Only 50.70 60.20 41.59 52.08
+GRPOw/oHint 51.42 62.40 43.62 55.64
+w/oMemorizer 49.06 64.00 38.87 57.72
+w/oResearcher 43.30 58.40 32.51 39.10
+w/oBM25 45.90 62.40 38.88 52.14
+w/oEmbedding 50.86 61.80 39.45 58.13
+Full 52.09 65.20 45.72 60.84
+To evaluate the contribution of each core
+component, we conduct systematic ablation
+studies by removing individual modules. The
+results are summarized in Table 4. First, Re-
+searcher optimization consistently improves
+performance. The untrained variant already
+benefits from the JAM framework, but re-
+mains limited on more challenging memory-
+intensive tasks. SFT improves the Researcher
+by providing high-quality trajectory </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5: Human–LLM agreement on 200 pre-filter candidates. The adjudicated human labels serve
+as the reference. Acceptance is the positive class for precision, recall, and F1. All values except
+Cohen&#x27;sκare percentages.
+Evaluator
+Accept
+rate AgreementκPrecision Recall F1
+Human reference 62.0 – – – – –
+MiniMax-2.5 58.5 91.5 0.823 95.7 90.3 92.9
+GPT-5.5 60.0 92.0 0.832 95.0 91.9 93.4
+Qwen3.5-122B-A10B 57.5 90.5 0.803 95.7 88.7 92.1</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>provide additional comparisons against the human reference. Precision, recall,
+and F1 treat acceptance as the positive class. As shown in Table 5, all three judges achieve over
+90% agreement andκ &gt;0.80with the adjudicated human labels. Their acceptance rates are slightly
+below the human reference, suggesting a moderately conservative tendency on this sample.
+Human audit of retained instances.We sample 200 instances from the 16,794 retained Memory-
+Gym instances, including 134 single-hop or multi-hop instances and 66 summarization instances.
+Table 6 reports criterion-level quality and inter-annotator agreement. Overall, 190 of the 200 in-
+stances satisfy all applicable criteria, yielding a 95.0% pass rate with a 95% Wilson confidence
+interval of 91.0%–97.3%. Criterion-level pass rates range from 95.5% to 99.5%. These results sup-
+port the quality of the retained instances while </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>F1
+(/workspace) (s/workspace) (/query) (s/query)
+Flat Raw Store 0 0 8174.29 17.11 3.57 49.06
+JAM Workspace 36924.51 79.536720.61 13.81 3.16 52.09
+Table 8: Effect of hierarchical workspace organization on LoCoMo. The Flat Raw Store is the
+w/o Memorizervariant in Table 4. Both settings preserve the same raw histories and use the same
+trained Researcher, retrievers, answer model, and action budget; the Flat Raw Store removes memos,
+hierarchical organization, and README navigation.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Performance across three independent inference runs using the same trained JAM check-
+point. Mean and sample standard deviation are reported across inference seeds.
+Method LoCoMo NarrativeQA HotpotQA
+Evaluated with our judge
+RAG 58.25 48.00 53.13
+A-MEM 54.74 45.00 35.68
+Mem0 46.23 43.00 38.02
+MemoryOS 47.66 40.00 30.21
+LightMem 48.57 40.00 41.15
+MEM1 39.22 37.00 40.36
+MemAgent 66.62 38.00 58.59
+JAM 79.16 68.00 69.79
+Reported in prior work
+Memory-R1-PPO 57.54 – –
+Memory-R1-GRPO 62.74 – –
+Table 11: LLM-judge accuracy (%) on three benchmarks. The upper block is evaluated using
+GPT-4o-mini. Memory-R1 results are reproduced from the original paper and are included only for
+reference because they are not re-evaluated under our judging pipeline. Dashes denote unreported
+results.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To assess whether JAM&#x27;s answer-quality gains persist beyond token-level F1, we additionally eval-
+uate LoCoMo, NarrativeQA, and HotpotQA using an LLM judge. For each question, GPT-4o-mini
+with temperature 0 receives the reference answer and system prediction and returnsCORRECTor
+WRONG; accuracy is the proportion of predictions judgedCORRECT. We follow the Memory-R1
+evaluation prompt for LoCoMo and adapt only the task description for NarrativeQA and HotpotQA.
+LongMemEval is not re-evaluated because its main metric is already accuracy. Memory-R1-PPO
+and Memory-R1-GRPO results are reproduced from the original paper and are shown separately for
+reference, rather than as directly comparable results under our evaluation pipeline.
+As shown in Table 11, JAM achieves the highest accuracy among methods evaluated under the
+same judging protocol on all three benchmarks. Compared with the strongest </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>baseline in this group,
+JAM improves accuracy by 12.54, 20.00, and 11.20 percentage points on LoCoMo, NarrativeQA,
+and HotpotQA, respectively. These results show that JAM&#x27;s gains persist under a complementary
+answer-level evaluation, providing additional evidence that the improvements are not limited to
+lexical-overlap-based scoring.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +359,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

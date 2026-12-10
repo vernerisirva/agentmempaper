@@ -13,11 +13,11 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Predict the Product, Not the Observation: Product-Level World Models for Coding Agents</h1>
           <p class="hero-copy">Qingyao Li, Xinyi Dai, Di Yin, Xing Sun, Weiwen Liu, Weinan Zhang, Yong Yu</p>
           <div class="paper-detail-actions">
-            <a class="paper-link" href="https://arxiv.org/abs/2612.04946v1">Open paper</a>
+            <a class="paper-link" href="https://arxiv.org/abs/2612.04946">Open paper</a>
             <a class="paper-detail-link" href="predict-the-product-not-the-observation-product-level-world-models-for-coding-agents-5e50619a.json">Download paper JSON</a>
           </div>
         </header>
@@ -40,7 +40,7 @@
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
             <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
-            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.04946">arXiv</a></div>
+            <p class="muted">No alternate source links recorded.</p>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Why included</p>
@@ -52,16 +52,411 @@
             <p>World models predict how an environment changes in response to actions, helping LLM agents plan and learn. Existing agent world models mostly predict the next observation. For coding agents, however, observations often fail to reflect meaningful changes in program behavior: an edit returns the same confirmation whet...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a well-motivated conceptual shift from observation-level to product-level world models in coding agents, substantiated by thorough ablation studies and multi-metric evaluations against relevant baselines.</p>
+      <p>The study is limited to one base model (Qwen3.6-27B) and teacher (Qwen3.8-27B), relies on repositories where executable official tests and render probes can be formulated, and does not yet integrate reinforcement learning.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:05:49.055472+00:00.</p>
+        <p>Coverage: 71653 of 71653 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On ProWM-Bench, which evaluates agent
+and world-model ability on the same real repos-
+itory tasks, PreVision improves trial-level task
+success over agent-only training by 10.4 percent-
+age points on SWE-MM and 7.7 points on SWE-
+rebench V2 + ScaleSWE, while also improving
+product-level prediction. These results show that
+learning to forecast product outcomes within the
+agent&#x27;s reasoning translates world-model capabil-
+ity into better task completion.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predicts the hidden
+product state before it acts, and no module or extra step is
+added at inference. The forecasts it learns from are grounded
+in verified outcomes and written into the agent&#x27;s own reason-
+ing. Concretely, PreVision (i) selects key decision points in
+successful agent trajectories, after edits, after new feedback
+and before finishing, and obtains forecasts of the product
+state that are verified against the official tests and a render
+probe on the current code; (ii) writes each verified forecast
+into the agent&#x27;s reasoning at that point, as a short first-person
+judgment of evidence, forecast and decision, keeping the
+original action; and (iii) trains the agent on these trajecto-
+ries together with a small share of auxiliary world-model
+examples. To evaluate both abilities on the same tasks, we
+further build ProWM-Bench, which traces agent rollouts on
+real repository issues </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+forecast-augmented trajectories and auxiliary WM examples (observation, tests and render). (d) At deployment the agent runs its native
+loop with no extra module.
+predicts the state of the product after the action,
+pϕ
 
-        <ul></ul>
+y(st)|h t, at
+
+, y(s) =
+
+ytest(s), yrender(s),(2)
+where y(s) denotes the product state of a code state s, con-
+sisting of the two signals by which the product is judged:
+• Official tests ytest(s): the outcome of the issue&#x27;s hidden
+tests on s, i.e., which fail-to-pass tests now pass, whether
+any pass-to-pass test breaks, and hence whether the issue
+is resolved.
+• Rendered behavior yrender(s): the result of a fixed ren-
+der probe on s. The probe builds the program, drives it
+through a public entry point with a fixed input and interac-
+tion, and records the rendered output (decision fields, text
+and DOM). Each probe is constructed so that its check
+fails on the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A forecast is only worth learning if it is correct, and only
+useful if it is made from what the agent can actually see.
+PreVision therefore produces forecasts from the agent&#x27;s view
+and keeps only those that the hidden outcome confirms.
+Decision points.We start from agent trajectories that solve
+their task under the official tests. A forecast matters most
+where the agent has to decide how to proceed, so in each
+trajectory we select decision points by a fixed rule: the turn
+after every edit (the product may have changed), the turn af-
+ter every new local test or render observation (new evidence
+has arrived), the turn of the first edit (the end of exploration),
+and the turn that finishes the episode (Figure 2a). Let D
+denote the set of decision turns of a trajectory. At a decision
+turn t∈ D, the code is in state st−1 and its true product
+state isy(s t−1).
+Forecast and verification.At each </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decision turn, a teacher
+model forecasts the product state from the agent&#x27;s view,
+ˆyt ∼π T
+
+· |ht, qt
+
+,(3)
+where ht is the agent&#x27;s context at that turn (the issue with its
+images, and all previous reasoning, actions and observations,
+including the file contents and command outputs the agent
+has seen) and qt is a product-state query that only specifies
+what to predict: whether the issue is resolved, whether none,
+some or all fail-to-pass tests pass, whether any pass-to-pass
+test breaks, and, for tasks with a render probe, how the page
+looks and whether it satisfies the issue. The query carries
+no outcome and no hidden test names, and the teacher can-
+not run tools. We accept ˆyt only if it agrees with y(st−1),
+comparing test fields exactly and render descriptions seman-
+tically; otherwise the teacher samples again, up to a fixed
+budget, and the point is dropped if no sample is </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Auxiliary world-model examples.The judgment passages
+teach the agent to forecast in context, at the moments that
+matter for its decisions. They do not, however, train the
+agent to predict the full product state explicitly, and each
+passage concerns only one decision. PreVision therefore
+adds auxiliary world-model examples from the same tasks,
+covering the observation, the official tests and the rendered
+behavior (Figure 2c): given the state before an action and
+the action, the model reasons and then predicts one of these
+in a fixed format, verified against the recorded outcome. The
+two data types are complementary. The examples provide
+broad, explicit supervision of how code changes affect the
+product, and the passages teach when to use this knowledge
+and how to act on it; the examples alone improve prediction
+but not decisions (Section 4.4).
+Objective.LetD traj be the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets. SWE-MMconsists of the 96 tasks in the de-
+velopment split of SWE-bench Multimodal (Yang et al.,
+2025a) for which a render probe could be built: JavaScript
+issues from five repositories whose fixes are often visible
+on screen. For training and cross-repository evaluation, we
+build a pool of 1,101 tasks from SWE-rebench V2 (Badert-
+dinov et al., 2026) and ScaleSWE (Zhao et al., 2026) in
+Python, JavaScript/TypeScript and PHP. Each task has a
+real issue, an executable environment, the reference fix, the
+official tests and an accepted render probe. We split the pool
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Product-Level World Models for Coding Agents
+Table 1.Main results on ProWM-Bench.Agent ability is the resolved rate over two attempts per task (trial) and the share of tasks
+solved in at least one attempt (task). WM ability is the cumulative product-level prediction: given the initial state and the public trajectory,
+predict the tool output text (Obs EM), whether the hidden official tests resolve the issue (Test Resolved) and the outcome of every official
+test (Test All-EM), and the rendered page&#x27;s fields and DOM changes (Render Field-EM, DOM-∆F1). Gray rows are reference models
+without fine-tuning on our data. Bold / underline: best / second best among the trained variants.
+Agent ability (resolved %) Product-level WM ability (%)
+SWE-MM R+S Obs EM Test Resolved Test All-EM Render Field-EM Render DOM-∆F1
+Model trial task trial task SWE R+S SWE R+S SWE R+S SWE R+S SWE </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>R+S
+Qwen3.8-Flash-Next 78.1 90.6 80.2 86.6 15.7 7.5 77.0 78.0 75.1 61.0 63.5 64.0 48.6 44.6
+DeepSeek-V4.1-Flash 85.4 89.6 82.4 87.1 10.8 14.5 67.5 60.0 66.7 51.0 60.7 54.0 19.8 15.4
+Kimi-K2.7-Code 28.6 41.7 37.4 43.6 7.9 6.0 67.2 57.5 66.1 49.5 65.2 71.0 45.9 49.6
+Kimi-K2.6 25.0 28.1 34.2 38.6 9.5 8.0 72.4 68.0 71.3 56.0 62.7 66.0 41.4 45.6
+Qwen3.8-27B 42.2 62.5 58.9 69.8 8.1 8.5 79.4 75.5 77.2 57.5 66.6 71.5 47.2 44.1
+Qwen3.6-27B 18.2 22.9 31.7 37.1 6.5 5.5 63.7 59.5 61.5 49.0 55.2 53.0 30.7 23.8
+Agent-SFT 54.7 71.9 56.9 67.8 6.2 6.5 75.1 69.5 72.9 57.5 68.8 64.5 27.6 35.6
+Obs-Think 51.0 67.7 55.4 67.8 5.2 4.5 57.2 59.5 55.3 47.5 34.5 27.0 26.5 16.5
+Struct-Forecast 55.7 69.8 50.5 62.9 6.0 4.5 46.6 45.5 45.0 35.5 40.1 28.5 14.5 14.3
+WM-Mix 52.1 74.0 57.7 66.8 7.6 7.5 78.075.0 75.9 59.064.4 68.5 32.8 42.3
+PreVision (ours) 65.1 79.2 64.6 74.8 7.9 7.577.5 77.075.6 59.0 70.2 71.0 35.0 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>45.9
+by repository into 899 training tasks and 202 test tasks from
+35 unseen repositories, excluding the SWE-MM reposito-
+ries from training. We call the test subsetSWE-rebench
+V2 + ScaleSWE(R+Sin tables and figures) after its two
+public sources: 56 tasks from SWE-rebench V2 and 146
+from ScaleSWE. This name denotes the render-eligible eval-
+uation subset under our repository split. SWE abbreviates
+SWE-MM in compact table headers.
+ProWM-Bench.ProWM-Bench measures agent ability
+(the resolved rate on SWE-MM and SWE-rebench V2 +
+ScaleSWE) and product-level world-model ability on the
+same tasks. The latter requires the true product state of in-
+termediate code, which we obtain in three steps.(i) Tracing
+rollouts.We run agents in OpenHands (Wang et al., 2025b)
+and freeze the exact repository state before every action;
+the official tests and the render probe are then run on each
+frozen state </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All-EM), exact match on the probe&#x27;s decision
+fields (Render Field-EM) and F1 of the predicted DOM
+changes (Render DOM-∆F1). The frozen benchmark, ren-
+der probes, and scorer are released on Hugging Face,1 and
+our training and evaluation code is released on GitHub.2
+Baselines.Our controlled baselines use the same agent
+trajectories and differ in how they incorporate world-model
+supervision.Agent-SFTtrains on the trajectories alone.
+Obs-Thinkfollows Dyna-Think (Yu et al., 2025): it uses
+the same 3,554 insertion points and the same first-person
+format as PreVision, but each passage forecasts the next tool
+observation from what the agent has seen, without hidden
+ground truth.Struct-Forecastinserts a structured predict-
+then-check block before key actions.WM-Mixfollows
+CWM (FAIR CodeGen Team, 2025): it mixes the same
+auxiliary WM examples into training at the same 30% share,
+but adds no </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>judgments to the trajectories.External-WM
+keeps Agent-SFT and lets a separate world model write
+the same kind of judgment before every action at inference
+time, as in WMA and WebDreamer (Chae et al., 2025; Gu
+et al., 2025). We also evaluate Qwen3.6-27B, Qwen3.8-27B
+and four frontier models—Qwen3.8-Flash-Next, DeepSeek-
+V4.1-Flash, Kimi-K2.7-Code and Kimi-K2.6—without fine-
+tuning on our data, to assess product-level prediction in
+existing models.
+Implementation details.All trained variants are fine-tuned
+from Qwen3.6-27B with LoRA (Hu et al., 2022) (rank 64 on
+all linear layers, peak learning rate2.5×10 −4 with cosine
+decay, global batch 12, context up to 100k tokens) on the
+same 545 successful trajectories collected by Qwen3.8-27B
+on the training tasks; the variants differ in how world-model
+supervision is incorporated. All agents run in OpenHands
+with a 100k-token budget and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PreVision converts world-model supervision into agent
+ability.As shown in Table 1, PreVision improves the re-
+solved rate over Agent-SFT by 10.4 / 7.7 points (trial) and
+7.3 / 7.0 points (task) on SWE-MM / SWE-rebench V2 +
+ScaleSWE. This demonstrates that a product-level world
+model, written into the agent&#x27;s reasoning as verified fore-
+casts, translates into agent ability that transfers to unseen
+repositories. On the world-model side, PreVision leads on
+eight of the ten columns among the trained variants and is
+competitive with the frontier references: its Test Resolved
+scores are close to Qwen3.8-Flash-Next (77.5 / 77.0 vs. 77.0
+/ 78.0), with higher Render Field-EM (70.2 / 71.0 vs. 63.5 /
+64.0).
+World-model ability alone does not make a strong agent.
+Qwen3.8-27B is comparable to PreVision on most WM
+columns but a weaker agent on SWE-MM (42.2 vs. 65.1),
+and WM-Mix, trained on the same </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>world-model exam-
+ples, matches PreVision as a world model but not as an
+agent (52.1 / 57.7). Predicting the product when asked dif-
+fers from using such predictions while acting (Section 4.4).
+Product-level prediction also remains challenging for the
+four frontier models: across the two datasets, Test All-EM
+ranges from 49.5 to 75.1% and Render Field-EM from 54.0
+to 71.0%, leaving substantial room for improvement on
+ProWM-Bench.
+The prediction target matters.Obs-Think, which writes
+forecasts at the same points and in the same format as Pre-
+Vision but predicts the next observation, falls below Agent-
+SFT on both lanes (51.0 / 55.4 vs. 54.7 / 56.9), and Struct-
+Forecast does not improve consistently (55.7 / 50.5). What
+the world model predicts matters as much as whether it
+predicts (Section 4.3).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a
+perfect observation-level world model would leave the agent
+uncertain, or misled, at most steps.
+Forecasting the product, not the observation, improves
+the agent.To test whether this matters for training, we
+compare Obs-Think and PreVision, whose inserted passages
+differ only in the prediction target (Figure 3b).
+Obs-Think falls below Agent-SFT on both lanes, while
+PreVision is well above it; even without the auxiliary WM
+examples, product-level passages alone reach 57.3 / 59.9,
+which is 2.6 / 3.0 points above Agent-SFT and 6.3 / 4.5
+points above Obs-Think. The prediction target, not the act
+of forecasting, determines whether forecasts help.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ability saturates early: 20% already reaches
+the level of the heaviest variants. Agent ability peaks at
+20–30% for the PreVision family and declines from 40% on,
+falling below Agent-SFT, while the WM-Mix family is never
+clearly above Agent-SFT. The forecasts in the trajectories,
+not the volume of WM data, carry the agent gain.
+An external world model hurts the agent.To test whether
+the world model needs to be inside the agent, we keep Agent-
+SFT unchanged and let a separate model (Qwen3.8-27B or
+PreVision) write the same kind of judgment at the start of
+the agent&#x27;s reasoning before every action (Figure 6).
+With Qwen3.8-27B as the world model, the resolved rate
+falls from 54.7 to 22.4 on SWE-MM and from 56.9 to 38.9
+on SWE-rebench V2 + ScaleSWE, while generation grows
+to 5.6 ×; given judgments it did not produce, the agent
+often enters loops of re-checking and re-running. PreVision
+as </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the external world model also falls below Agent-SFT
+(49.0 / 49.3) at 2.9× the tokens, whereas the same forecasts
+internalized in PreVision give 65.1 / 64.6 with fewer tokens
+than Agent-SFT (5.5M vs. 6.3M). A forecast helps only
+when the agent produces it as part of its own decision.
+Internalized forecasts also make learning faster.To com-
+pare how fast the two ways of adding world-model data
+0 10 20 30 40 50
+WM token share (%)
+45
+50
+55
+60
+Trial resolved (%)
+(a) Agent ability
+0 10 20 30 40 50
+WM token share (%)
+60
+65
+70
+75
+80
+85
+Score (%)
+(b) Explicit WM ability
+PreVision family
+WM-Mix family
+solid: R+S / T est Resolved
+dashed: SWE-MM / Obs F1
+Figure 5.Dose of WM examples.Share of WM supervised
+tokens (x) against (a) agent ability and (b) explicit WM ability.
+PreVision family: judgments + WM examples; WM-Mix family:
+WM examples only. Dose 0 is Agent-SFT.
+Table 2.Behavior and cost at </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model
+Figure 7.Training dynamics.(a) Explicit WM ability and (b)
+agent ability on R+S over training steps, for PreVision (30% WM
+examples) and WM-Mix-Heavy (52% WM examples). Step 0 is
+the base model.
+evaluation runs and marks whether it forecasts the hidden
+official outcome (&quot;will pass&quot;, &quot;still fails&quot;, or none); see
+Figure 8.
+PreVision forecasts in 10.1% / 14.2% of turns on SWE-MM
+/ SWE-rebench V2 + ScaleSWE, about 3.5 × as often as
+Agent-SFT (2.8% / 4.0%), and 96–98% of its voluntary
+stops are preceded by a forecast, compared with 71% / 88%
+for Agent-SFT. The agent forecasts the product by itself,
+especially before stopping.
+The forecast steers the next action.To test whether the
+forecast is used, we measure how often the next turn returns
+to editing code after a &quot;still fails&quot; forecast and after a &quot;will
+pass&quot; forecast.
+After &quot;still fails&quot;, PreVision edits 14.7 / 23.3 points more
+often </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SWE-MM R+S
+0.0
+2.5
+5.0
+7.5
+10.0
+12.5
+15.0
+2.8
+4.0
+8.3
+12.5
+10.1
+14.2
+(a) Rounds with an explicit
+official-outcome forecast (%)
+
+SWE-MM R+S
+0
+25
+50
+75
+100
+71
+88
+93
+9996 98
+(b) Voluntary stops preceded
+by such a forecast (%)
+Agent-SFT PreVision w/o WM data PreVision
+Figure 8.The forecast appears at test time.(a) Share of reason-
+ing turns that explicitly forecast the official outcome. (b) Share of
+voluntary stops preceded by such a forecast.
+acting on the result.
+The forecast also lowers the cost.We compare the turns,
+reasoning tokens, runaway episodes and voluntary stops
+of Agent-SFT, PreVision without WM data and PreVision
+(Table 2).
+PreVision takes a similar or slightly larger number of turns
+than Agent-SFT, but each turn uses 31–44% fewer reason-
+ing tokens, so the reasoning per episode drops by 22–24%.
+We see three reasons. First, the forecast states the current
+product status in a </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We asked what a coding agent&#x27;s world model should predict
+and how its predictions can improve the agent&#x27;s decisions.
+Since observations say little about whether code is correct,
+we proposed product-level world models that predict the
+official test outcomes and rendered behavior of the code
+product, and PreVision, which internalizes such a world
+model by writing verified product forecasts into the agent&#x27;s
+own reasoning. On ProWM-Bench, PreVision is the only
+approach that improves both world-model ability and agent
+ability, at lower inference cost; forecasting observations,
+mixing world-model data alone or consulting an external
+world model does not make a better agent.
+Limitations.We study one base model and one teacher, and
+product-level supervision requires executable environments
+with official tests and render probes. Extending product-
+level world models to reinforcement learning and </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transition of a teacher rollout. The pre-action
+state is summarized in the prompt, and the model reasons once and outputs a structured prediction for one of three targets
+(observation, official tests, rendered output); predictions are scored with the same scorer as the benchmark (Section B).
+Agent evaluation.Agents run in OpenHands with a total budget of 100k tokens per episode and at most 32k generated
+tokens per turn; a turn that reaches 32k tokens ends the episode. Sampling temperature is 0.7 and the number of turns is
+not limited. Each trial has a six-hour wallclock limit. The final code is scored by the official tests of each task. Reference
+models retain their native reasoning and tool-call formats; for DeepSeek-V4.1-Flash, the native reasoning-effort setting is 50
+and historical reasoning is retained.
+World-model evaluation.The model has no tools. For each item, the harness </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>resolved; the render branch receives
+the list of decision fields and the screenshot at s0 and predicts the rendered output. The model reasons once and outputs a
+single JSON object, with up to 32k output tokens. Answers that do not parse under the strict format are scored as wrong.
+B. PreVision Data Details
+Forecast verification.The teacher (Qwen3.8-27B) samples up to 16 forecasts per decision point and the first correct one
+is kept. Test fields are compared exactly; for render tasks, an LLM judge checks whether the predicted change, the issue
+condition and the description of the change agree with the probe output.
+Balancing.Because successful trajectories spend most of their steps before the fix, &quot;still fails&quot; forecasts would dominate.
+We balance the two outcomes to about 55:45 by thinning early, consecutive edits, and keep every point of the following
+kinds: the local tests pass but </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scenario.An LLM author receives the issue description and available images, the reference fix, the official
+test patch and access to a disposable repository container. It can inspect source files, nearby tests and build metadata, and
+run bounded diagnostic commands to identify the public entry point and the inputs that trigger the issue. It then writes
+a candidate probe and predicate. Access to the reference fix and test setup is restricted to this offline construction stage:
+the accepted probe must measure behavior from executing the current code, and must not identify the revision by reading
+grading assets, searching for the fix in source text or hard-coding an expected answer. The probe&#x27;s scenario and scoring
+fields are subsequently fixed for every evaluated model.
+Validation gates.Candidates are checked in the following order, with inexpensive mechanical checks preceding </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 reports every trained variant on the same metrics as Table 1, including the dose variants of Figure 5 and the ablations
+discussed in Section 4.4. PreVision w/o WM data inserts the judgment passages but adds no world-model examples;
+PreVision w/ JSON verdicts writes the same verified forecasts as structured JSON verdicts instead of first-person prose;
+WM-Mix-Heavy mixes world-model examples at 52% of the supervised tokens without judgments; PreVision-WM20,
+-WM40 and -Heavy change the share of world-model examples to 20%, 40% and 51%.
+Table 3.All trained variants on ProWM-Bench.Metrics as in Table 1. Bold: best among the trained variants.
+Agent ability (resolved %) World-model ability (%)
+SWE-MM R+S Obs EM Test Resolved Test All-EM Render Field-EM Render DOM-∆F1
+Model trial task trial task SWE R+S SWE R+S SWE R+S SWE R+S SWE R+S
+Agent-SFT 54.7 71.9 56.9 67.8 6.2 6.5 75.1 69.5 72.9 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>57.5 68.8 64.5 27.6 35.6
+Obs-Think 51.0 67.7 55.4 67.8 5.2 4.5 57.2 59.5 55.3 47.5 34.5 27.0 26.5 16.5
+Struct-Forecast 55.7 69.8 50.5 62.9 6.0 4.5 46.6 45.5 45.0 35.5 40.1 28.5 14.5 14.3
+WM-Mix 52.1 74.0 57.7 66.8 7.6 7.5 78.0 75.075.959.0 64.4 68.5 32.8 42.3
+WM-Mix-Heavy 52.6 72.9 56.4 67.8 7.6 7.0 77.2 78.5 74.8 61.0 66.8 68.5 38.249.0
+PreVision w/o WM data 57.3 75.0 59.9 71.3 4.9 5.5 65.3 69.0 62.9 56.5 39.3 39.0 29.9 24.5
+PreVision w/ JSON verdicts 52.6 68.8 56.7 67.8 5.4 5.5 70.5 66.5 68.3 55.0 57.9 60.5 33.6 39.2
+PreVision-WM20 55.2 71.9 57.7 70.8 7.6 7.078.3 80.075.663.068.5 65.542.635.6
+PreVision-WM40 54.2 70.8 54.7 66.3 7.9 7.578.374.5 75.1 58.0 67.4 68.5 37.5 37.8
+PreVision-Heavy 46.9 65.6 53.5 65.88.7 8.577.5 76.0 74.2 59.0 68.271.037.2 44.0
+PreVision (ours) 65.1 79.2 64.6 74.87.9 7.5 77.5 77.0 75.6 59.070.2 71.035.0 45.9</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.Section 4.5 shows that PreVision&#x27;s forecasts precede its decisions and correlate with the next action. To isolate
+the effect of the forecast on the next decision, we intervene on the judgment passage. At pre-stop decision points of the
+evaluation trajectories, the teacher rewrites the passage that opens the turn into three versions, and the model continues the
+turn from each version with four samples: C0, the original passage; C1, the passage without its decision sentence; and C2,
+C1 with the forecast flipped from &quot;will pass&quot; to &quot;still fails&quot; while the evidence sentences are kept verbatim. The flip effect is
+the change in voluntary stop rate from C1 to C2. We use 136 points from PreVision and 142 points from PreVision w/o WM
+15</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For PreVision w/o WM data, the corresponding
+changes are −3.6 and −1.9. Removing the decision sentence alone (C1−C0) lowers the rate by 4.4 points for PreVision
+and 2.3 for PreVision w/o WM data. These results show a modest effect of the judgment passage on stopping, with clearer
+evidence for the decision sentence than for the forecast itself: PreVision&#x27;s flip effect and its paired difference from Agent-SFT
+both have confidence intervals that include zero.
+16</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +477,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +493,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-05 21:35:51</li><li>Last seen by Paper Scout: 2026-12-09 19:37:18</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-05 21:35:51</li><li>Last seen by Paper Scout: 2026-12-10 19:21:51</li></ul>
             <ul><li>arXiv: 2612.04946</li><li>Hugging Face Daily Papers IDs: 2612.04946</li><li>arXiv IDs: 2612.04946</li></ul>
           </section>
           <section class="detail-panel">
@@ -106,7 +501,7 @@
             <p><a href="predict-the-product-not-the-observation-product-level-world-models-for-coding-agents-5e50619a.json">Download paper JSON</a></p>
             <details class="paper-more">
               <summary>Citation text</summary>
-              <p>Predict the Product, Not the Observation: Product-Level World Models for Coding Agents. Qingyao Li, Xinyi Dai, Di Yin, Xing Sun, Weiwen Liu, Weinan Zhang, Yong Yu. 2026-12-03. https://arxiv.org/abs/2612.04946v1</p>
+              <p>Predict the Product, Not the Observation: Product-Level World Models for Coding Agents. Qingyao Li, Xinyi Dai, Di Yin, Xing Sun, Weiwen Liu, Weinan Zhang, Yong Yu. 2026-12-03. https://arxiv.org/abs/2612.04946</p>
             </details>
           </section>
         </section>

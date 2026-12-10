@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>KMed-31B Technical Report</h1>
           <p class="hero-copy">KMed Team</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,277 @@
             <p>We present KMed-31B, a medical large language model post-trained from an open-weight model for on-premises deployment with limited hardware. Post-training a model for diverse medical tasks remains difficult, because improving one kind of task can lower performance on another. We attribute this to differences between...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript provides a well-reasoned and thoroughly documented post-training strategy addressing known multi-task degradation in medical models. The ablation studies (comparing Mix-RL, MOPD, and MOPD2) and cross-architecture validation on Qwen3.8-27B demonstrate robust execution and methodological rigor.</p>
+      <p>The report clearly discusses key limitations, including the lack of evaluation on electronic health records (EHR) or agentic tool-use clinical tasks, reliance on GPT-5-mini automated grading, sensitivity to response length under HealthBench rubric evaluation, and the absence of clinical deployment trials.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:11:40.258293+00:00.</p>
+        <p>Coverage: 98181 of 98181 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We present KMed-31B, a medical large language model post-trained from an open-
+weight model for on-premises deployment with limited hardware. Post-training a
+model for diverse medical tasks remains difficult, because improving one kind of
+task can lower performance on another. We attribute this to differences between
+tasks in expected output and available feedback. Medical question answering and
+diagnosis prediction have reference answers, whereas clinical inquiry has no single
+correct response and is judged with rubrics. We therefore divide medical training
+tasks into four categories by these two properties, train one specialist per category
+with a reward that its feedback supports, and integrate the specialists into a single
+student with Multi-teacher On-policy Delta Distillation (MOPD 2). For clinical
+inquiry, we build Synthetic Health Dialogue, a simulated corpus of </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>consultations
+with lay users and clinicians whose patient cases span common clinical presenta-
+tions in primary care. Relative to its base model, KMed-31B raises HealthBench
+Hard from 22.95 to 41.87 and HealthBench Professional from 37.92 to 50.20 in
+non-thinking mode, and from 23.80 to 51.48 and from 41.97 to 59.18 in thinking
+mode, while its scores on four multiple-choice medical benchmarks are maintained
+or slightly improved. KMed-31B has the highest unadjusted HealthBench Hard
+score among the compared models, including proprietary ones, and scores higher
+on HealthBench Professional than every open-weight model we compare, including
+models with more than ten times as many total parameters. Applied to another
+base model, Qwen3.8-27B, the same training recipe also raises both HealthBench
+scores. We describe the training recipe, data construction, and settings in detail so
+that </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>performance vs. price in thinking and non-thinking modes. Medical performance is
+the mean of the scores on HealthBench Hard, HealthBench Professional, MedXpertQA Text, JAMA
+Clinical Challenge, NEJM AI QA, and MedQA-USMLE. Blended prices use a 3:1 input-to-output
+token ratio. We plot Gemma-4-31B-IT at $0.25 per million tokens and assign the same price to
+KMed-31B. For the other models, we use the list prices reported by Artificial Analysis [8] (first-party
+API prices when available, otherwise the median across providers). Frontier curves are interpolated
+between Pareto-optimal points, and the arrow shows the thinking-mode increase from Gemma-4-31B-
+IT to KMed-31B.
+Bench Hard from 9.46 to 33.17 while lowering MedXpertQA Text from 22.41 to 17.55 [ 9]. In
+an Apertus-70B data ablation of Fully Open Meditron, adding synthetic clinical vignettes to the
+supervised fine-tuning (SFT) mixture </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(D-ROPD), our adaptation of rubric-based on-policy distillation (ROPD) [15]. In
+the final stage, we regenerate each query&#x27;s rubric from fixed reference responses produced by several
+models together with the specialist&#x27;s current rollouts (Section 3.1).
+To obtain a single model for deployment, we integrate the specialists through Multi-teacher On-policy
+Delta Distillation (MOPD 2). Multi-teacher on-policy distillation (MOPD) integrates separately
+trained domain specialists into a single student [16, 17], and our MOPD2 adopts the delta signal of
+on-policy delta distillation (OPD2) [18]. On the student&#x27;s own rollouts, the specialist associated with
+each task category supplies a token-level signal based on its log-probability difference from a fixed
+reference model (the pretrained Gemma-4-31B checkpoint), so that the signal reflects what each
+specialist acquired relative to that checkpoint </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RL.
+Task
+category
+Training
+stage Source Feedback # Trainexamples
+Open-ended QA RLVR MedQA-USMLE (open-ended) Answer match 9.3k
+Multiple-choice QA RLVR MedMCQA (filtered subset) Answer match 15.5k
+Diagnosis prediction RLVR MedCaseReasoning (rewritten) Answer match 13k
+Clinical inquiry SFT SHD (queries/responses) Response supervision 50k
+Clinical inquiry RL (RaR) SHD (queries/rubrics) Rubric judge 10k
+Clinical inquiry RL (D-ROPD) SHD (queries/reference responses) Rubric judge 2k
+settings in detail so that institutions requiring on-premises deployment can develop medical models
+from open-weight foundations.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our post-training recipe has two stages (Figure 4) and is defined by task categories, their rewards,
+and the integration procedure, without reference to a particular base model. We apply it to Gemma-
+4-31B-IT and also to Qwen3.8-27B, to examine whether it carries over to another model family
+(Section 5.2). First, we train one specialist teacher per task category, with a reward chosen according
+to the category&#x27;s expected output and the feedback available for training (Section 3.1). Each specialist
+keeps its own reward and training settings so that it is optimized for its target category and performs
+strongly within it. Second, we apply OPD 2 [18] to multi-teacher on-policy distillation (MOPD) [17],
+called MOPD2, to train a student to inherit the specialized teachers&#x27; performance in multiple domains
+(Section 3.2). For each model, the specialists and the student start from the same initial </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Specialist teachers are trained using RL with verifiable rewards (RLVR) for the three categories
+with reference answers and rubric-based rewards for clinical inquiry (Section 2.1). Training uses a
+leave-one-out variant of group relative policy optimization (GRPO) [31] on the RL prompts of each
+category (Table 1). For each prompt, the policy samples a group of G responses, and the advantage
+of response i with reward Ri is (Ri − ¯R−i)/σ−i, where ¯R−i and σ−i are the mean and standard
+deviation of the rewards other than Ri. If the rewards other than Ri are all equal, so that σ−i = 0,
+the advantage is Ri − ¯R−i. The policy loss is a PPO-style clipped surrogate [32] with a KL penalty
+toward the run&#x27;s initial checkpoint, whose coefficient is set per category.
+RLVR specialists.For the three answer-matching categories, we extract the final answer enclosed
+in answer tags and compare it with the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>diagnoses differ in surface form alone. A response truncated at the length
+limit receives 0. In the answer-matching categories, groups whose responses all receive the same
+reward are excluded from the training batch, and additional prompts are sampled, following the
+dynamic sampling of DAPO [33].
+Clinical inquiry specialist.Unlike the previous three tasks with clearly defined correct answers,
+clinical inquiry often involves open-ended questions with multiple clinically acceptable responses,
+requiring multi-criteria evaluation to assess response quality. Thus, we introduce a three-stage training
+process to build the clinical inquiry specialist. It starts with supervised fine-tuning (SFT), along
+with MedMCQA examples to retain multiple-choice performance. Then, we conduct two learning
+stages based on rubrics: (i) RL with Rubrics as Rewards (RaR) [34] and (ii) our Diversified </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ROPD
+(D-ROPD). Here, a rubric defines a set of criteria that a high-quality response should satisfy for a
+given clinical inquiry, covering aspects such as clinical accuracy, completeness, and patient safety.
+The clinical inquiry specialist training starts from SFT on Synthetic Health Dialogue (SHD) in Table 1.
+The SHD responses are generated with the context-and-premise prompt described in Section 2.2.3
+(full text in Appendix A.3). The next stage is reinforcement learning based on RaR. In RaR, we
+utilize rubrics written in advance for each query, and a judge reads the query, the rubric, and the final
+response and assigns one holistic rating, which is rescaled linearly to the unit interval as the reward,
+following the implicit variant of RaR [34]. The judge uses Gemma-4-31B-IT and does not receive a
+reference response.
+In the final stage, we introduce Diversified ROPD (D-ROPD), which </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>extends rubric-based on-policy
+distillation (ROPD) [15] from a single teacher to multiple teachers (Figure 5). Unlike RaR, which
+relies on predefined rubrics, D-ROPD dynamically generates rubrics based on the current policy&#x27;s
+responses and reference responses from diverse teachers. By leveraging multiple teachers, D-ROPD
+aims to construct evaluation criteria that capture different valid approaches to the same clinical
+inquiry, rather than favoring a particular reference response.
+Specifically, we use 2,000 clinical inquiry prompts from Table 1 and generate four reference responses
+for each query using distinct teacher models. These reference responses are generated once using the
+same context-and-premise prompt. For each training query, the rubric writer receives the reference
+responses with the current policy&#x27;s rollouts and generates a set of binary evaluation criteria with
+positive </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inquiry Current policy
+rollout
+Verifier
+rollout
+reward
+Figure 5: Comparison of ROPD and D-ROPD in the final training stage of the clinical inquiry
+specialist. ROPD samples several reference responses from one teacher model, whereas D-ROPD
+takes one reference response from each of four distinct teacher models, generated with the context-
+and-premise prompt.
+To compute rewards, a verifier evaluates the current policy&#x27;s rollouts against the generated rubric.
+The verifier receives the query, rubric, and both the policy and reference responses in shuffled order
+without revealing their sources. For each response, it determines whether each criterion is satisfied.
+The reward is then computed as the weighted fraction of satisfied criteria:
+r(y) =
+P</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>j wj
+,(1)
+where wj denotes the weight of criterion j, and bj(y)∈ {0,1}indicates whether response y satisfies
+the criterion. Both the rubric writer and the verifier use Gemma-4-31B-IT. Although reference
+responses are used for rubric generation and verification, they are excluded from the GRPO group
+and reward statistics.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We integrate the specialists trained in Section 3.1 into one student by using Multi-teacher OPD 2
+(MOPD2), which applies the delta signal of on-policy delta distillation (OPD2) [18] to multi-teacher
+on-policy distillation (MOPD) [17]. Although each specialist demonstrates improved performance
+on its own domain, it is hard to integrate multi-domain RL settings into one model. A feasible option
+is to use multi-domain RL with carefully tuned domain balance, yet we empirically observe that it
+is not simple to achieve multi-domain performance with a multi-domain RL framework. Thus, we
+employ MOPD based on the improved objective OPD2, which we call Multi-teacher OPD2 (MOPD2).
+Instead of the difference between teacher and student, it computes the log-probability difference
+between the specialist teacher and its base model, which inherits the knowledge obtained for specialist
+training. Our OPD </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>t)−logq 0(v|s t)
+and the distillation difference Dt(v) = logq c(v|s t)−logπ θ(v|s t), OPD2 centers both under the
+student and forms the advantage [18]
+A∆t = ∆t(yt)−E t [∆t(v)], A OPDt =D t(yt)−E t [Dt(v)],(2)
+ˆAt =A ∆t I A∆t AOPDt &gt;0 	 .(3)
+The advantage value is the centered delta, except when the delta signal is opposite to the original
+OPD signalA OPDt .
+Objective.For advantage centering, we approximate the expectation by a sum over the top-64
+vocabulary entries, rather than the 1,024 used by OPD2 [18]. When the sampled token is not in the
+top-64 vocabulary, it replaces the least probable entry. The student then minimizes
+L(θ) =− 1|B| Xy∈B 1|y| |y|Xt=1 ˆAt logπ θ(yt |s t)(4)
+over a batch B of rollouts, holding ˆAt fixed. We also use the KL divergence from the reference model
+as a regularizer for MOPD 2 training, similar to the RL recipe. For models that do not provide a
+pretrained </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluated in the corresponding mode, since
+generating reasoning traces increases output length and thereby inference latency and cost. The
+medical models include both open-weight and closed-weight models of varying sizes, and we indicate
+whether each uses thinking mode. We generate responses from KMed-31B using temperature1.0, top-
+p0.95 , and top-k64 , while the other models evaluated under our protocol use the default generation
+settings of their respective providers or serving configurations.
+HealthBench scoring.For HealthBench Hard and HealthBench Professional, each model receives
+the conversation provided in each example and generates the next assistant response. Each final
+assistant response is judged by GPT-5-mini, which marks every physician-written criterion as met or
+not met. Following the HealthBench scoring rule [1], an example&#x27;s score is the sum of the weights
+of the met </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>criteria, including negative weights, divided by the sum of all positive weights. Within
+10
+Table 2: Comparison with general-purpose models in non-thinking and thinking modes.
+Model HealthBenchHard HealthBenchPro.∗ MedXpertQAText JAMAC. C.† NEJMAI QA MedQA-USMLE
+Non-thinking, proprietary models
+Claude-Opus-5 38.2967.94 60.45 87.20 83.63 95.85
+GPT-5.6-sol38.5962.36 52.55 86.41 82.39 93.75
+Gemini-3.5-Flash-Lite 22.02 40.13 43.80 78.01 80.62 92.51
+Non-thinking, open-weight models and KMed-31B
+GLM-5.2 (753B) 21.29 41.39 30.03 76.06 70.74 84.66
+Qwen3.5-397B 27.47 44.47 35.8877.9475.91 90.10
+Gemma-4-31B-IT 22.95 37.92 53.86 75.89 75.54 93.08
+Qwen3.8-27B 26.72 41.79 33.99 74.08 67.92 85.91
+KMed-31B 41.87 50.20 56.3276.0678.03 94.38
+Thinking, proprietary models
+Claude-Opus-542.26 69.2062.2988.88 85.1396.33
+GPT-5.6-sol 36.14 66.45 59.51 87.71 85.08 96.41
+Gemini-3.1-Pro-Preview 23.14 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>49.3271.2787.80 85.0396.54
+Thinking, open-weight models and KMed-31B
+Kimi-K2.7-Code (1T) 34.25 50.30 48.11 82.96 81.43 94.81
+GLM-5.2 (753B) 23.23 46.34 51.4282.99 81.59 95.21
+Qwen3.5-397B 29.19 52.90 51.11 79.70 81.38 95.11
+Gemma-4-31B-IT 23.80 41.97 58.62 78.02 79.49 94.41
+Muse-Glimmer-30B 28.46 51.80 38.57 76.98 76.84 92.33
+Qwen3.8-27B 35.64 46.90 43.95 77.94 75.45 94.27
+KMed-31B 51.48 59.18 58.6477.86 79.75 94.38
+∗HealthBench Professional. †JAMA Clinical Challenge. HealthBench columns are avg@3 and multiple-choice columns are
+avg@10. Bold marks the best score in each column within each group.
+each run, we average the example scores, clip the mean to [0,1] , and multiply it by 100. The original
+HealthBench and HealthBench Professional reports use GPT-4.1 and GPT-5.4 as graders, respectively,
+so our scores are not directly comparable with the scores published there.
+Longer responses </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>87.52
+KMed-31BYes51.4859.18 58.6477.86 79.75 94.38
+∗HealthBench Professional. †JAMA Clinical Challenge. ‡Cura 1T uses feedback from HealthBench and MedXpertQA to
+guide iterative training data refinement and model selection. RReported by the model developers, with judges, decoding
+settings, and numbers of runs that differ across reports and are often unstated. Other scores are measured with our protocol
+(Section 4.1), except that the HealthBench scores of Baichuan-M2, Shanzhi-M1, MedGemma 27B, MeditronFO 27B, and
+L1-30B-A5B come from a single run. ¶Multiple-choice answers are scored by their leading option letter because the model
+rarely follows the required answer format. Bold marks the best score in each column.
+On HealthBench Professional, it scores 50.20 and 59.18, and the next highest scores are 44.47 and
+52.90, both for Qwen3.5-397B.
+Relative to Gemma-4-31B-IT, KMed-31B gains </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MOPD2 82% 57% 89% 17% 153% 103%
+∗HealthBench Professional. †JAMA Clinical Challenge. Mix-RL initializes from the clinical inquiry SFT checkpoint, whereas
+MOPD and MOPD2 initialize from Gemma-4-31B-IT.
+The medical models from other developers differ in whether they score well on health conversations
+or on examination questions. Shanzhi-M1 and Baichuan-M3 report HealthBench Hard scores of
+44.7 and 44.4, more than 20 points above Gemma-4-31B-IT in thinking mode (23.80), but score
+19.32 and 38.74 on MedXpertQA Text, where Gemma-4-31B-IT scores 58.62. On the four multiple-
+choice benchmarks of examination questions and clinical cases, the other developers&#x27; models score
+below Gemma-4-31B-IT wherever scores are available, with the exception of the MedXpertQA
+Text score reported for Cura 1T. This pattern is consistent with the cross-task trade-off discussed
+in Section 1. KMed-31B, in contrast, </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MOPD2 92% 61% 116% 113% 181% 110%
+∗HealthBench Professional. †JAMA Clinical Challenge. Mix-RL initializes from the clinical inquiry SFT checkpoint.
+Table 6: General benchmark performance before and after medical post-training.
+Model MATH-500 GPQADiamond τ-bench BFCL-v3 IFEval MMLU-Pro
+Gemma-4, non-thinking mode
+Gemma-4-31B-IT 97.40 80.30 70.50 74.96 90.94 85.12
+KMed-31B 98.00 83.50 69.50 72.33 88.23 85.94
+Qwen3.8, thinking mode
+Qwen3.8-27B 97.52 81.26 70.97 70.84 91.77 85.18
+Qwen3.8-27B (MOPD2) 98.40 89.73 71.52 71.82 91.93 86.10
+All results are avg@10. IFEval reports prompt-level strict accuracy; τ-bench reports pass 1; the other benchmarks report
+accuracy.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To assess whether our medical post-training recipe generalizes beyond the Gemma family, we apply
+the same specialist training and integration procedure to Qwen3.8-27B in thinking mode (Table 5).
+Since both the base model and the response mode differ from the non-thinking Gemma-4-31B-IT
+run, this experiment does not isolate the effect of model family.
+The resulting MOPD2 model scores above Qwen3.8-27B on all six medical benchmarks. MOPD2
+scores above the Multi-Teacher Reference on all four multiple-choice benchmarks, by +0.10 to
++1.62 points, and below it on HealthBench Hard ( −1.25) and HealthBench Professional (−6.01).
+Measured from Qwen3.8-27B, it recovers 92% of the reference gain on HealthBench Hard and 61%
+on HealthBench Professional, compared with 82% and 57% for Gemma-4-31B-IT in non-thinking
+mode (Section 5.1). In both settings, gap recovery is lower on HealthBench Professional </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on all six benchmarks, with the largest increase on
+GPQA Diamond (81.26 to 89.73). Performance on the evaluated general benchmarks is thus largely
+preserved in both settings.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Although the recipe improves HealthBench scores in both response modes and on two base models
+without more than a marginal decrease in the multiple-choice medical scores, our work has limitations,
+several of which we note here. Our task categories and medical benchmarks cover examination-style
+questions, diagnosis from case reports, and consultation dialogue, but not tasks on electronic health
+records, such as summarizing clinical notes or answering questions over structured patient data, or
+agentic tasks in which a model takes several steps with tools in a clinical environment [ 50]. The
+recipe trains a separate specialist for each category, so such tasks could be added as new categories
+with suitable rewards, and we leave this extension to future work. In addition, our HealthBench
+scores are graded by GPT-5-mini rather than by the graders of the original reports, and unadjusted
+rubric </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scores tend to favor longer responses. Under length adjustment, the ordering on HealthBench
+Hard changes (Appendix A.2), and keeping the gains with shorter responses is also left to future work.
+Some comparisons in Section 5 differ in initialization and training length, and most configurations
+were trained once, so small differences between them should be interpreted with caution. More
+broadly, our evaluation relies on benchmarks rather than studies in clinical settings, so the results do
+not show how KMed-31B would perform in patient care, where its outputs would require review by
+clinicians.</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model Unadjusted Length-adjusted Unadjusted Length-adjusted
+Claude-Opus-5 38.29 31.97 67.94 57.76
+GPT-5.6-sol 38.59 41.21 62.36 59.08
+Gemma-4-31B-IT 22.95 18.50 37.92 34.17
+KMed-31B 41.87 25.25 50.20 43.10
+All scores are avg@3.
+Since HealthBench scores can be sensitive to response length, we also report length-adjusted scores
+using the procedure introduced for HealthBench Professional [ 2]. For each example, let s denote
+the unadjusted rubric score before multiplication by 100 and ℓ the final-answer length in characters,
+excluding thinking tokens. The adjusted score is slen =s−c(ℓ−2000) , so a 2,000-character answer
+receives no adjustment. We use c= 2.94×10 −5 for HealthBench Professional and c= 7.84×10 −5
+for HealthBench Hard [74]. We average the adjusted example scores, clip the mean to [0,1] , and
+multiply by 100 for reporting.
+Table 9 reports the unadjusted and length-adjusted </blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scores in non-thinking mode. After adjustment,
+KMed-31B scores 25.25 on HealthBench Hard and 43.10 on HealthBench Professional, compared
+with 41.21 and 59.08 for GPT-5.6-sol and 31.97 and 57.76 for Claude-Opus-5, respectively. This
+changes the relative ranking of KMed-31B and both proprietary models on HealthBench Hard
+compared with the unadjusted results in Section 4.2. The differences between the unadjusted and
+adjusted scores imply mean final-answer lengths of approximately 4,100 and 4,400 characters for
+KMed-31B on HealthBench Hard and HealthBench Professional, respectively, compared with 1,700
+and 3,100 characters for GPT-5.6-sol. Our post-training does not explicitly constrain response length,
+25
+and improving concision while preserving the gains in unadjusted scores remains a direction for
+future work.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +343,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

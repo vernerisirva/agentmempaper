@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>LIFE-VLR: Revisiting Formation, Evolution, and Readout in Visual Latent Reasoning</h1>
           <p class="hero-copy">Hangui Lin, Yan Shu, Zequn Yang, Xuanming Shang, Yuhang Han, Wenbin Duan, Teng Long</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,281 @@
             <p>Visual latent reasoning uses continuous hidden states as intermediate representations and has shown promising gains on multimodal tasks. However, existing systems rely on untested assumptions about where latent states should be extracted, whether they need to change across steps, and what information the model can u...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper presents rigorous diagnostic controls, strong empirical results across multiple model architectures and sizes, detailed ablations, and a clear method description, satisfying high standards of scientific quality without methodological opacity.</p>
+      <p>The authors explicitly document limitations, noting that downstream accuracy gains are less consistent at larger model scales (e.g., 27B), RL validation is limited to one backbone and five benchmarks, and the three analyzed stages do not capture all failure modes of visual latent reasoning.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:50:00.568729+00:00.</p>
+        <p>Coverage: 136523 of 136523 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retain stronger visual alignment and often
+outperform the default final layer as state sources; (2) duringevolution, cross-step
+state variation is not required, whereas preserving visual focus improves accuracy
+even as state diversity decreases; and (3) duringreadout, task information is retained
+in latent states yet underutilized for answer prediction, creating a critical bottleneck
+alongside visual recovery. Guided by these findings, we propose a unified training
+procedure that combines visually aligned layer selection, visual subspace grounding,
+and a staged curriculum for visual and task readout. Across nine benchmarks, two
+frameworks (LVR and MONET), and three backbones spanning 3B to 27B parameters,
+our approach improves accuracy in 51 of 54 comparisons by up to 17.35 percentage
+points and maintains gains after reinforcement learning.
+∗Equal </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>readout as a distinct bottleneck alongside visual readout.
+Guided by these findings, we proposeLIFE-VLR, a unified training procedure that targets
+the three identified bottlenecks without introducing extra model parameters. Specifically, we
+extract latent states from visually aligned decoder layers, combine attention-guided steering
+with a region-grounding loss to preserve image evidence across steps, and strengthen both
+visual and task readout through a staged curriculum that withholds the image or question.
+Our main contributions are as follows:
+2
+LIFE-VLR: Revisiting Formation, Evolution, and Readout in Visual Latent Reasoning
+•Lifecycle Diagnosis of Visual Latent Reasoning.We examine formation, evolution,
+and readout, revealing three counter-intuitive bottlenecks: earlier layers show stronger
+visual alignment than the final layer, visual focus can matter more than state </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>diversity,
+and task information is retained yet underutilized.
+•A Unified, Bottleneck-Targeted Training Recipe.We translate our diagnostic insights
+into three complementary interventions that improve how latent states are extracted
+across layers, grounded in visual features across steps, and decoded for visual and task
+cues.
+•Broad Gains Across Scales, Frameworks, and RL.Across nine benchmarks, two frame-
+works (LVR and MONET), and three backbones (3B, 8B, and 27B), our approach im-
+proves accuracy in 51 of 54 comparisons by up to 17.35 percentage points, with gains
+persisting after reinforcement learning.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>range-based
+configurations outperform the fixed final-layer baseline in 16 of 18 comparisons, with the
+shallowest range (1–6) achieving the highest accuracy on every benchmark (Fig. 2b).
+Earlier layers retain stronger visual alignment than the final layer.To understand why earlier
+layers form stronger latent states, we probe hidden states at latent positions across decoder
+depth in both models using two metrics (Appendix D.1):target-crop cosine similaritybetween
+each layer&#x27;s hidden state and the mean visual embedding of an independently encoded crop
+of the annotated target box, andBBox enrichment, measuring attention to image tokens within
+that box, normalized by image-directed attention and the box&#x27;s share of image tokens. Both
+metrics peak well before the final layer (Fig. 2c). Shallow layers achieve substantially higher
+target-crop similarity than the final layer in both models, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across latent steps.
+(c) LVR-3B accuracy gains (top) and state diversity (bottom) under oracle BBox-guided visual steering, random
+steering, and decorrelation.
+T akeaway 1.The final-layer default is suboptimal, as earlier layers preserve stronger
+visual alignment and yield higher downstream accuracy, motivating visually aligned
+layer selection.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>these gains and degrades accuracy at largerβ. Strength-matched controls using
+random directions or mismatched images likewise fall short of target-region guidance, indi-
+cating that the gain is not explained by perturbation magnitude alone. Conversely, decorre-
+lation sharply increases diversity (bottom) yet yields erratic, inconsistent accuracy changes.
+T akeaway 2.State variation is not required for effective evolution; keeping states vi-
+sually grounded, unlike increasing diversity alone, improves accuracy.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>attn) and grounding supervision (L ground) preserve
+visual focus. For readout, a staged curriculum withholdsIor replacesQwith a generic instructionGso the
+MLLM learns to extract both visual and task cues fromZ.
+mismatched states also widens from 4.30 to 6.58 percentage points, indicating that adapted
+readout extracts additional question-specific cues rather than relying on image or dataset pri-
+ors alone. Because both the backbone and cached states remain fixed, these gains show that
+ZK encodes more task-relevant information than native decoding uses, making task readout
+an explicit bottleneck alongside visual recovery.
+T akeaway 3.Beyond visual recovery, latent states encode task-relevant cues that native
+decoding fails to fully extract, making task-conditioned readout an explicit bottleneck.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rather than defaulting to the final decoder layerL, we form states from an earlier, visually
+aligned layer. For training examplei, let ¯ei denote the mean of its bounding-box-selected
+image embeddings from the frozen visual encoder and merger. The initial forward pass on
+the full image–question prompt producesh (ℓ)i,1 , the raw output of decoder layerℓat the first
+latent-prediction position. For each local microbatch ofBexamples, we select the non-final
+9
+LIFE-VLR: Revisiting Formation, Evolution, and Readout in Visual Latent Reasoning
+layer with the highest mean cosine similarity:
+ℓ⋆ =arg max
+1≤ℓ&lt;L
+1
+B
+B
+∑
+i=1
+cos
 
-        <ul></ul>
+h(ℓ)i,1 , ¯ei . (2)
+We selectℓ ⋆ anew per microbatch and hold it fixed across the resulting latent trajectory. AllL
+decoder layers still execute, so selection changes the state source rather than decoder depth.
+At inference, we fixℓ ⋆ to the layer most frequently selected </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While steering states toward target visual regions counteracts drift across updates (Sec. 4.2),
+ground-truth regions are unavailable at inference. We therefore pairattention-guided steer-
+ing, which pulls evolving states toward model-attended image tokens, with a training-time
+region-grounding lossthat aligns raw predictions with ground-truth regions. Specifically,
+upon reading(I,Q)at the first latent-prediction position, we use the MLLM&#x27;s attention to
+select relevant original-image tokens and construct an orthonormal basisUattn from their em-
+beddings, defining a fixed visual subspace for the trajectory. WritingP U(z) =U(U ⊤z)for
+orthogonal projection onto the subspace spanned byU, we compute the steered statez ′t atsteptas
+zt =F (ℓ⋆)θ (I,Q,Z t−1),
+vt = (1−β)z t +βP Uattn (zt),
+z′t =∥z t∥2 vt∥vt∥2 ,
+(3)
+whereF (ℓ⋆)θ returns the raw predictionz t from layerℓ ⋆ (starting at the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>latent-start marker for
+t=1), and the steered statez ′t is appended toZin place ofz t. The coefficientβcontrols steer-
+ing strength, with the mixturev t preserving the component ofz t inside the visual subspace
+and scaling its off-subspace component by 1−β. Rescaling restores the original norm∥z t∥2,
+so steering adjusts direction without altering state magnitude.
+Because steering only adjusts states afterz t is produced, we also supervisez t directly. From
+bounding-box-selected image embeddings, we construct a target-region basisU reg and pe-
+nalize the normalized residual energy ofz t outside this subspace:
+Lground = 1K K∑t=1 ∥zt −P Ureg (zt)∥22max(∥zt∥22,ϵ) . (4)
+Here,ϵ&gt;0 ensures numerical stability. The region basisU reg provides training-time supervi-
+sion, whereas the attention basisUattn steers state updates during both training and inference
+(details in Appendix F.1).</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When(I,Q)remain fully visible during answer decoding, the reader can attend directly
+to the raw inputs rather than relying onZ(Sec. 4.3). To train the reader to extract both
+visual and task cues fromZ, we always generateZfrom the full(I,Q)during training, but
+condition answer decoding on(C,Z), where the external contextCavailable to the reader
+10
+LIFE-VLR: Revisiting Formation, Evolution, and Readout in Visual Latent Reasoning
+progresses through three stages:
+C:(I,Q)− →Q− →(I,G). (5)
+Here,Gis a fixed, question-free instruction prompting the reader to answer usingZ. Training
+first uses(I,Q)to establish answer prediction withZ, then removes the image to encourage
+visual readout fromZ, and finally restores the image while replacingQwithGto encourage
+task readout. Input withholding is applied only during training; at inference, the reader
+receives the full(I,Q)alongsideZ.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We combine grounding supervision under the full context(I,Q)with answer supervision un-
+der the scheduled reader contextC. For answer tokensA= (a 1, . . . ,a|A| ), witha &lt;j denoting
+preceding answer tokens, the training objective is
+Lread =− 1|A| |A|∑j=1 logp θ aj |C, sg(Z),a &lt;j  ,
+L=L read +λL ground,
+(6)
+with both losses averaged over examples andλweighting grounding supervision. The stop-
+gradient operator sg treatsZas fixed input, soL read updates the shared parametersθthrough
+the readout pass without backpropagating through state generation.
+To computeL, we first generateZwithout retaining the generation graph. Using the saved
+states, we then recomputezt under(I,Q)with gradients forL ground and evaluateL read under
+C, treatingℓ ⋆ and the visual bases as constants. For each readout pass, the input sequence
+and KV cache are rebuilt underCto exclude any withheld image or question. </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate LIFE-VLR within two visual latent reasoning frameworks, LVR [16] and
+MONET [36], across three MLLM backbones (Qwen2.5-VL-3B, Qwen3-VL-8B, and Qwen3.5-
+27B). Following each official implementation, we train LVR on Visual-CoT [26] and MONET
+on Monet-SFT-125K, comparing MLLMs trained with LIFE-VLR against those trained with
+the official recipe under identical data and optimization budgets. Across all frameworks and
+backbones, we set steering strengthβ=0.2, grounding-loss weightλ=0.1, and numerical
+stabilizerϵ=10 −8. Implementation details are provided in Appendix G.
+We report accuracy on nine benchmarks spanning high-resolution understanding, fine-
+grained perception, and visual reasoning, comprising VStarBench [39], HRBench4K,
+HRBench8K [37], BLINK [7], MMVP [33], MME-RealWorld [47], MMStar [3], VisualPuz-
+zles [30], and CVBench [32]. Evaluation uses VLMEvalKit [6] with its </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmark-specific
+prompting, answer extraction, and scoring procedures. At inference, LVR usesK=4 latent
+steps and MONET uses eight latent positions per segment. Further details are provided in
+Appendix J.
+11
+LIFE-VLR: Revisiting Formation, Evolution, and Readout in Visual Latent Reasoning
+Table 1:Results across nine visual reasoning benchmarks.Scores are accuracies (%). Bold indicates the better
+result within each baseline/+Ours pair; improvements are measured in percentage points.
+Backbone Method V ⋆
+HRBench
+4K
+HRBench
+8K BLINK MMVP
+MME-
+RealWorld MMStar
+Visual
+Puzzles CVBench
+Qwen2.5-VL
+3B
+LVR 66.49 56.38 52.75 43.66 61.33 47.65 49.67 28.42 48.22
+LVR +Ours 73.30 63.25 58.75 47.03 64.00 49.19 53.67 31.59 60.44
+Improvement +6.81 +6.87 +6.00 +3.37 +2.67 +1.54 +4.00 +3.17 +12.22
+MONET 64.92 62.75 58.13 39.24 56.33 51.73 45.60 22.26 49.08
+MONET +Ours 69.11 64.62 60.63 42.40 58.67 54.20 </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>47.40 24.66 56.20
+Improvement +4.19 +1.87 +2.50 +3.16 +2.34 +2.47 +1.80 +2.40 +7.12
+Qwen3-VL
+8B
+LVR 76.96 68.00 63.25 50.87 71.00 48.66 60.40 26.63 70.60
+LVR +Ours 80.63 74.38 69.12 58.97 77.00 60.21 61.07 28.25 71.45
+Improvement +3.67 +6.38 +5.87 +8.10 +6.00 +11.55 +0.67 +1.62 +0.85
+MONET 74.87 63.88 60.88 52.18 65.0049.7560.67 26.88 71.08
+MONET +Ours 77.49 70.50 67.50 55.71 68.6748.9761.80 27.74 77.75
+Improvement +2.62 +6.62 +6.62 +3.53 +3.67−0.78 +1.13 +0.86 +6.67
+Qwen3.5
+27B
+LVR 79.06 72.75 66.12 60.92 77.67 66.56 63.87 28.94 66.59
+LVR +Ours 82.72 75.75 70.50 63.97 80.33 70.27 65.13 34.50 83.94
+Improvement +3.66 +3.00 +4.38 +3.05 +2.66 +3.71 +1.26 +5.56 +17.35
+MONET 85.86 80.38 74.6264.7072.00 70.3968.8740.67 72.93
+MONET +Ours 87.43 82.12 77.7564.2876.00 71.7967.9342.38 75.66
+Improvement +1.57 +1.74 +3.13−0.42 +4.00 +1.40−0.94 +1.71 +2.73
+Table 2:SFT gains persist after RL.Each pair </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uses the same framework-specific RL procedure; bold marks the
+higher score.
+Training pipeline V ⋆ HR4K HR8K BLINK MMVP
+LVR→RL 68.59 60.12 54.62 46.87 67.67
+(LVR +Ours)→RL73.30 65.63 58.88 49.34 68.33
+MONET→RL 68.59 62.88 57.25 41.35 58.33
+(MONET +Ours)→RL71.73 65.12 60.25 43.66 60.67</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Main results.Across three backbones and nine benchmarks under matched budgets, LIFE-
+VLR (Oursin tables) outperforms the official LVR and MONET recipes in 51 of 54 com-
+parisons, with the three exceptions each within 1 percentage point (pp) (Table 1). LVR im-
+proves on all nine benchmarks at every scale, while MONET improves on nine, eight, and
+seven benchmarks at 3B, 8B, and 27B. Gains span high-resolution and fine-grained percep-
+tion (winning all six framework–backbone pairs on VStarBench, HRBench4K, HRBench8K,
+and MMVP , and reaching+11.55 pp on MME-RealWorld) as well as visual reasoning, reach-
+ing+12.22 pp and+17.35 pp on CVBench with 3B and 27B LVR.
+Persistence after RL.To test whether these SFT gains persist under subsequent reinforce-
+ment learning (RL), we apply continued RL to Qwen2.5-VL-3B under limited, framework-
+specific budgets matched within each baseline/LIFE-VLR pair </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Table 2). RL further im-
+proves our checkpoints on four of five benchmarks in each framework, while LIFE-VLR
+remains ahead of the corresponding RL baselines on all five (by up to+5.51 pp in LVR and
++3.14 pp in MONET).
+Component ablations.Evaluating state formation (F), state evolution (E), and readout train-
+ing (R) on LVR with Qwen2.5-VL-3B shows that each component alone improves over the
+baseline on all five benchmarks (Table 3). Combining all three matches or exceeds every
+12
+LIFE-VLR: Revisiting Formation, Evolution, and Readout in Visual Latent Reasoning
+Table 3:Component ablations.Accuracy (%) on Qwen2.5-VL-3B. F: source selection; E: visual preservation;
+R: readout training. Runs follow official LVR settings (Appendix K). Bold/underline indicate best/second-best
+scores.
+Components V⋆ HR4K HR8K BLINK MMVP</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our study has three main limitations. First, the controlled analyses focus on two frame-
+works and a limited set of diagnostic examples. Extending these analyses to larger models,
+broader data distributions, and additional architectures would help establish the generality
+of the findings. Second, downstream improvements are less consistent at larger model scales,
+and our RL validation covers one backbone and five benchmarks under framework-specific
+training recipes. Further evaluation is needed to understand how the identified bottlenecks
+and interventions behave under broader RL settings and at larger scales. Finally, formation,
+evolution, and readout provide a systematic basis for investigating visual latent states, but
+do not capture every factor affecting the effectiveness of visual latent reasoning. Our ap-
+proach does not resolve all bottlenecks, and further limitations remain to </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether the benefit of earlier-layer state sources can be explained solely by changing
+visual supervision, we vary the supervision layer and inference state source independently.
+We use the standard LVR-3B checkpoint supervised at layer 36 and train an additional check-
+point with visual MSE supervision at layer 3 for 5,000 updates following the official LVR
+procedure. Each checkpoint is evaluated using either layer 3 or layer 36 as the fixed state
+source. During training, each checkpoint extracts latent states from the layer receiving vi-
+sual supervision. Within each checkpoint, only the state source changes; the weights and
+supervision remain fixed. All conditions retain the full image and question, use four latent
+steps, and keep all decoder layers active.
+Table 5 shows that switching the state source from layer 36 to layer 3 improves mean accuracy
+under both supervision </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>configurations. For the layer-36-supervised checkpoint, the gain is
+1.44 percentage points. For the layer-3-supervised checkpoint, mean accuracy increases from
+50.03% to 52.93%. The benefit of earlier-layer state sources therefore persists when visual
+supervision is held fixed, ruling out supervision relocation as its sole explanation.</blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>denominator,
+including truncated outputs, and rounding is applied only after averaging. Correct-image
+guidance does not depend on the control assignment and is evaluated once.
+As shown in Fig. 7b, correct-image guidance achieves higher accuracy than both control
+means across the tested strengths. This comparison supports a contribution from image-
+matched visual information beyond perturbation strength alone.</blockquote></details></li><li><strong>Contribution clarity — page 30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LIFE-VLR: Revisiting Formation, Evolution, and Readout in Visual Latent Reasoning
+Table 7:Controls for adapter-based readout.Accuracy (%) on GQA512 using four cached states. Adapter results
+average training seeds 42, 43, and 44 at epoch eight; LVR-3B is the frozen baseline. Full-context evaluation reuses
+the same trained adapters. Wrong Q denotes states generated for another question about the same image. Bold
+marks the highest correct-state accuracy in each context.
+Reader Correct Wrong Q No latent
+Question withheld: I+G
+LVR-3B 17.38 13.09 0.59
+Paired adapter26.1719.60 0.59
+Shuffled adapter 18.03 16.80 0.59
+Full context: I+Q
+LVR-3B 46.88 45.51 47.66
+Paired adapter51.4350.78 47.66
+Shuffled adapter 49.48 49.48 47.66
+points for the shuffled adapter. Preserving the state–task correspondence during training
+therefore strengthens the use of task-matched states.
+To test whether adapter gains </blockquote></details></li><li><strong>Contribution clarity — page 44</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen2.5-VL-3B.Accuracy (%) is reported as mean±sample standard deviation
+over seeds 42, 43, and 44. Bold indicates the higher mean. Paired∆denotes +Ours minus LVR for each seed, in
+percentage points. MME-RW and VisPuz abbreviate MME-RealWorld and VisualPuzzles.
+Benchmark LVR +Ours Paired∆by seed
+42 43 44
+V⋆ 67.02±0.9171.73±1.39+6.81+4.71+2.62
+HRBench4K 59.13±2.5861.92±1.26+6.87+2.25−0.75
+HRBench8K 53.83±1.2857.83±0.94+6.00+4.38+1.63
+BLINK 43.70±0.4747.17±0.69+3.37+4.68+2.37
+MMVP 62.11±0.8464.11±0.19+2.67+1.33+2.00
+MME-RW 47.88±0.9850.22±1.20+1.54+2.90+2.58
+MMStar 51.62±1.9353.40±0.52+4.00+2.07−0.73
+VisPuz 29.48±1.1731.14±0.79+3.17+0.94+0.86
+CVBench 52.05±4.5659.14±1.37+12.22+2.17+6.87</blockquote></details></li><li><strong>Contribution clarity — page 45</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Considering only the additional seeds 43 and 44, the average
+paired improvement remains positive on every benchmark. The two negative comparisons
+occur with seed 44:−0.75 percentage points on HRBench4K and−0.73 on MMStar. These
+results show that the gains extend beyond the original seed-42 experiment.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +347,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

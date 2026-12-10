@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Dr.Credit: Rubric-Grounded Process Credit Assignment for Deep Research Agents</h1>
           <p class="hero-copy">Yingjian Zhu, Zhenyi Wang, Jiaxin Guo, Kun Ding, Ying Wang, Shen Huang, Xunjie Zhu, Pengjun Xie, Shiming Xiang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,231 @@
             <p>Rubric-based tasks are increasingly addressed through reinforcement learning (RL), with rubric scores used as training rewards. However, these rewards typically supervise final answers without distinguishing the contributions of intermediate decisions. Many existing credit assignment methods rely on ground-truth ans...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper provides a mathematically well-defined, conceptually sound approach to solving intermediate credit assignment in open-ended agentic tasks. The experimental design is thorough, including fair matched-baseline comparisons, informative ablations, and external benchmark evaluations scored by distinct evaluators.</p>
+      <p>The framework incurs higher latency per trajectory during RL scoring, relies on LLM-based rubric judging, and tests an 8B base model primarily with search and webpage visit tools.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:55:41.124926+00:00.</p>
+        <p>Coverage: 81412 of 81412 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rubric-based tasks are increasingly addressed through reinforcement learning
+(RL), with rubric scores used as training rewards. However, these rewards typ-
+ically supervise final answers without distinguishing the contributions of inter-
+mediate decisions. Many existing credit assignment methods rely on ground-
+truth answers to define process rewards, limiting their applicability to open-ended
+tasks without canonical solutions. To address this limitation, the proposed rubric-
+grounded credit uses task requirements as a shared reference for final answer eval-
+uation and process supervision. The information returned by tools is assessed for
+the additional support it provides toward satisfying each rubric relative to that
+rubric&#x27;s history of accepted support. By referencing these histories, credit distin-
+guishes new support from evidence already present in the trajectory while </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>specify what a satisfactory response should accomplish without
+prescribing a canonical answer to serve as a reference for turn-level credit assignment.
+To address this challenge, the key is to identify a reference for evaluating intermediate turns without
+relying on a canonical answer. The rubric set used to evaluate the final answer offers a natural refer-
+ence, since it defines task-specific requirements that remain applicable across different high-quality
+responses. Our core idea is to derive process credit from the additional support that newly obtained
+information provides toward satisfying each rubric. We maintain a separate support history for each
+rubric to assess these contributions and aggregate them into turn-level credit (Figure 1(c)). The
+credits are normalized into process advantages and combined with GRPO outcome advantages, ex-
+tending rubric-based supervision to </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>𝑂( 𝑂) 𝑂*
+Visit at turn tb
+Visit at turn tc
+Last visit at turn td
+web
+environment
+(search turns)…(search turns)……(search &amp;
+visit turns)
+∆𝐻
+∆𝐻
+𝐻!!,$
+𝐻!&quot;,$
+𝐻!&quot;,#
+𝐻!&quot;,%
+𝐻!#,$
+𝐻!#,#
+𝐻!#,%
+𝜙
+[think] [tool call] [tool response]…
+Figure 2:Overall framework of Dr.Credit, which incorporates rubric-grounded process credit into
+reinforcement learning for deep research agents.Left:the policy generates a group of rollouts for
+each query through ReAct interactions with the web environment.Center:an LLM judge assesses
+the additional support each tool turn provides relative to per-rubric evidence histories within its roll-
+out, then updates the histories with accepted support points.Right:process credits are normalized
+across research turns in the rollout group and added to GRPO outcome advantages.Bottom:an
+example rolloutO i. Black dashed boxes mark tool responses masked out of the loss.
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Ht,1, . . . , Ht,K ), forms the history bank in Figure 2, preserving prior
+support as the rubric-specific reference for assessing subsequent information.
+History-Aware Credit Assignment.The assessorJcompares the current informatione t with
+historiesH t, evaluating additional support per rubric and identifying the support increments:
+(gt,∆H t) =J(q,R q, et,H t).(2)
+Here,g t = (gt,k)Kk=1 contains nonnegative per-rubric contributions, and∆H t = (∆Ht,k)Kk=1 con-
+tains the corresponding support increments, with∆H t,k ⊆ Sk(q). Eachg t,k measures the support
+thate t adds relative toH t,k, with zero assigned when no additional support is established; the sum
+of these contributions defines the rubric-grounded credit for the current turn as
+crgt =
+KX
+k=1
+gt,k.(3)
+Once the contributions have been assessed against the existing histories, the accepted support incre-
+ments update the reference </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for the same question.
+These separately normalized advantages provide the two inputs to the fusion step on the right of
+Figure 2, where the process term supplements the outcome advantage on each non-final turn:
+eAi,t =
+AOi +A rgi,t,0≤t &lt; T i,
+AOi , t=T i. (6)
+To apply this turn-level signal to token-level updates, letP i contain the policy-generated token
+positions inO i, and lett(i, j)identify the turn containing tokenx i,j. All tokens in that turn share
+eAi,t(i,j), while the policy ratio remainsρ i,j(θ) = πθ(xi,j |q,xi,&lt;j )πold(xi,j |q,xi,&lt;j ), wherex i,&lt;j includes earlier
+policy tokens and environment observations. Substituting eAi,t(i,j) into the GRPO surrogate gives
+the following objective, averaged over all policy-generated tokens in the sampled rollout group
+JDr.Credit(θ) =E (q,Rq)∼D,{O i}∼πold(·|q)
+&quot;
+1PG
+i=1 |Pi|
+GX
+i=1
+X
+j∈Pi
+min
 
-        <ul></ul>
+ρi,j(θ) eAi,t(i,j),
+clip
+
+ρi,j(θ),1−ϵ,1 +ϵ
+ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mechanisms for a
+basic deep research agent equipped with only two common tools.Searchdiscovers candidate
+sources and returns snippets, whileVisitextracts the content of selected webpages.Visitpro-
+vides the main body of evidence for the final report and is the primary focus of our credit assessment.
+Searchreceives credit for discovering sources that yield additional support and for evidence avail-
+able directly in its snippets, as illustrated in Figure 3. The resulting Visit and Search credits, denoted
+cvt andc st , providec i,t for policy optimization in Section 3.2.
+For aVisitturn, the page evidence serves ase t. An LLM judge implementsJby assessing
+the additional support this evidence provides relative to each rubric&#x27;s historyH t,k and assigning a
+contribution scoreg t,k. These per-rubric scores are aggregated into Visit creditc vt following the
+summation in Equation 3. For positive </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1: Overall performance on four deep research benchmarks. Dr.Credit outperforms all open
+deep research baselines on every metric, including all submetrics, and is competitive with proprietary
+systems. Average is the unweighted mean of the four benchmark-level scores. Bold denotes the best
+scores across the lower three model groups. ∗ and † indicate results taken from DeepRubric (Zhu
+et al., 2026a) and ResearchRubrics (Sharma et al., 2026), respectively.
+Methods DeepRubric (val) ResearchQA DeepResearchBench ResearchRubrics Average
+Overall Factual Logical Overall Comp. Depth Instr. Read.
+Frontier Proprietary Models
+Kimi K3 + Our Tools 71.5 55.5 90.2 76.7 48.4 47.2 47.5 50.2 49.5 58.0 63.6
+GPT-5.6-luna + Our Tools 73.2 55.6 93.9 73.2 48.8 47.3 48.4 50.4 49.8 56.6 63.0
+DeepSeek-V4-Pro + Our Tools 68.4 52.7 87.0 78.0 44.5 43.5 43.7 46.1 45.6 50.8 60.4
+Opus 4.8 + Our Tools 71.0 55.2 89.7 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>72.9 45.5 43.6 44.8 47.7 47.6 51.5 60.2
+GLM-5.3 + Our Tools 68.9 54.2 85.9 72.1 45.6 44.4 45.5 46.1 46.0 52.5 59.8
+Perplexity Deep Research – – – 75.3∗ 42.3∗ 40.7∗ 39.3∗ 46.4∗ 44.3∗ 48.7† –
+Gemini Deep Research – – – 68.5∗ 48.8∗ 48.5∗ 48.5∗ 49.2∗ 49.4∗ 61.5† –
+OpenAI Deep Research – – – 79.2∗ 46.9∗ 46.8∗ 45.2∗ 49.2∗ 47.1∗ 59.7† –
+Naive RAG
+Qwen3-8B + RAG 31.6 20.9 44.2 46.0 22.3 19.0 14.3 32.8 26.6 26.2 31.5
+Qwen3.5-9B + RAG 42.5 25.4 63.4 47.2 26.1 22.5 18.6 36.1 31.3 32.9 37.2
+Qwen3.6-35B-A3B + RAG 57.7 38.1 81.0 59.1 36.7 33.7 32.3 44.3 39.3 43.6 49.3
+Open Deep Research Models
+ASearcher-Web-7B 12.3 7.8 16.919.4 ∗ 7.8∗ 5.1∗ 1.7∗ 15.2∗ 11.8∗ 7.6 11.8
+Search-R1-7B 10.3 7.2 14.327.9 ∗ 9.5∗ 5.2∗ 2.1∗ 18.6∗ 16.8∗ 5.2 13.2
+WebExplorer-8B 45.0 37.0 53.364.8 ∗ 36.7∗ 33.7∗ 28.5∗ 45.7∗ 42.2∗ 29.5 44.0
+Tongyi DeepResearch-30B-A3B 57.3 44.3 72.466.7 ∗ 40.6∗ 39.1∗ 34.3∗ 46.8∗ 45.4∗ 37.1 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>50.4
+Qwen3-8B-Based Deep Research Agents
+Qwen3-8B + Our Tools 40.5 30.0 52.8 48.1 28.8 26.6 23.3 35.4 33.0 33.0 37.6
+DeepRubric-8B + Our Tools 62.5 43.6 85.6 73.5 41.6 39.7 39.1 45.4 44.3 43.1 55.2
+DR Tulu-8B + Our Tools 60.4 41.7 83.3 72.9 42.9 41.2 42.4 45.6 43.2 45.8 55.5
+Qwen3-8B-SFT 59.3 45.2 75.3 69.2 40.3 39.3 34.6 45.4 41.8 40.9 52.4
+Qwen3-8B-GRPO 67.4 52.5 84.0 75.4 43.2 42.1 40.9 46.8 44.0 46.8 58.2
+Dr.Credit (Ours) 70.6 54.0 90.0 79.8 46.1 45.1 44.7 48.7 46.7 50.3 61.7</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>additional
+support, partial new support, and high-value new evidence correspond tog t,k = 0,0.2, and0.5,
+respectively, while each accepted rubric match in aSearchsnippet contributesη= 0.1toc snpt . To
+keep turn-level credits on a shared scale before process-advantage normalization, the sums defining
+Visit creditc vt , navigation creditc navt , and Search creditc st are capped at1. An offline analysis in
+Appendix B.3 reports similar normalized process advantages across alternative parameter settings.
+With these credit settings, RL starts from a Qwen3-8B checkpoint obtained after two epochs of SFT
+on 1,505 filtered research trajectories. Dr.Credit is then trained on 7,149 query–rubric pairs for 200
+steps, with 32 queries per batch andG= 8rollouts per query. For both process and outcome super-
+vision, Qwen3.6-35B-A3B performs history-awareVisitassessment and independentSearch
+snippet </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matching, as well as evaluating rubric satisfaction and citation quality in final reports. The
+corresponding judge prompts are provided in Appendix D, while Appendix A documents data con-
+struction, training and interaction settings, and the definitions of each outcome reward component.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 shows that Dr.Credit is competitive with frontier models, surpassing DeepSeek-V4-Pro,
+Opus 4.8, and GLM-5.3 in average score while approaching Kimi K3 and GPT-5.6-luna. With an
+8B backbone, Dr.Credit achieves an average score of 61.7 and outperforms all models in the Naive
+RAG and Open Deep Research Models groups across every metric and submetric, including larger
+models such as Qwen3.6-35B-A3B and Tongyi DeepResearch-30B-A3B.
+Among deep research agents built on the same Qwen3-8B base model, Dr.Credit achieves the highest
+scores on all four benchmarks and their submetrics. The results for DeepRubric-8B and DR Tulu-8B
+in Table 1 are from our evaluations using the same web search and web visit tools as Dr.Credit (see
+Appendix A.3). Under matched training and evaluation settings, Dr.Credit improves over the GRPO
+baseline on all four benchmarks, with a 3.5-point average gain from </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adding process credit. Beyond
+the in-domain DeepRubric validation set, Dr.Credit achieves clear gains on all three external bench-
+marks, suggesting that our credit assignment framework improves out-of-domain generalization.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To understand which design choices contribute to Dr.Credit&#x27;s performance, we conduct three groups
+of ablation experiments. Specifically, we evaluate the process credit design, the benefits of combin-
+ing outcome and process supervision, and the contribution of per-rubric evidence history.
+Table 2:Ablation of process credit designs.Visit denotes history-aware credit for Visit turns; gray
+shading marks the final Dr.Credit configuration. DRub, RQA, DRB, and RR denote DeepRubric
+(val), ResearchQA, DeepResearchBench, and ResearchRubrics, respectively. Avg is the arithmetic
+mean of the four benchmark scores;boldmarks the best score per benchmark and the highest Avg.
+Visit Navigation Snippets Discount DRub RQA DRB RR Avg
+✓ ✗ ✗ ✗ 68.8 76.8 44.7 48.6 59.7
+✓ ✓ ✗ ✗ 70.878.4 45.0 47.2 60.4
+✓ ✓ ✓ ✗ 70.6 79.8 46.1 50.3 61.7
+✓ ✓ ✗ ✓ 68.2 77.3 44.5 45.9 59.0
+✓ ✓ ✓ ✓ 68.0 78.0 45.3 48.1 59.9
+Process </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(a) removing either
+outcome or process advantage from research-turn
+supervision; (b) removing evidence history when
+computing process credit. Each ablation is relative
+to full Dr.Credit. Values are score changes, with
+∆Avg3 averaged across the three benchmarks.
+Removed∆DRub∆RQA∆DRB∆Avg 3
+(a) Outcome and Process Supervision
+ProcessA rg -3.2 -4.4 -2.9 -3.5
+OutcomeA O -1.2 -3.6 -2.1 -2.3
+(b) Evidence History
+History -3.0 -3.9 -2.1 -3.0
+Outcome and Process Supervision.As
+shown in Table 3(a), removing the process ad-
+vantageA rg reduces Dr.Credit to GRPO and
+lowers the three-benchmark average by 3.5
+points. This gap demonstrates the value of
+rubric-grounded process credit as additional
+supervision for research turns. However, re-
+lying on process supervision alone for these
+turns also lowers the average by 2.3 points.
+These results suggest complementary roles
+for the two signals: process </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The policy context limit is 32,768 tokens for SFT, RL, and the main-table evaluations. RL and
+evaluation allow at most 20 assistant turns, including the final answer, with up to 8,192 generated
+tokens per turn. Tool observations consume context, and the final report must fit within the remaining
+13
+context. Each question receives one research attempt and one evaluated report; the separate turn-
+budget experiment is defined in Appendix B.1.
+If the turn or context limit is reached without a valid report, tool use stops and the evaluated model
+completes the report from the original question and collected trajectory. Evaluation uses temperature
+0.6, top-p0.95, and top-k20, except that Opus 4.8 uses provider defaults and GPT-5.6-luna omits
+top-kfrom API requests. DeepRubric and DR Tulu retain their method-specific prompts with tool
+calls adapted to the shared services. In Table 1,∗ and † </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>identify results reported by DeepRubric (Zhu
+et al., 2026a) and ResearchRubrics (Sharma et al., 2026), respectively; unmarked values come from
+the present evaluations. The Average column reports the unweighted four-benchmark mean only
+when all scores are available.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation covers 128 DeepRubric-Val questions, the same 776-question ResearchQA subset used
+by DR Tulu (Shao et al., 2026), 100 DeepResearchBench questions, and 101 ResearchRubrics ques-
+tions. DeepRubric-Val measures weighted rubric satisfaction, with factual and logical breakdowns in
+the main table. For ResearchQA, DeepSeek-V4-Flash scores rubric coverage at five levels, mapped
+to0,0.25,0.5,0.75, and1before averaging rubric scores within each evaluation question.
+DeepResearchBench reports are cleaned with GPT-5.4-mini (gpt-5.4-mini-2026-03-17)
+and scored with Gemini-3.1-Pro-Preview (gemini-3.1-pro-preview) under RACE, which
+reports comprehensiveness, insight, instruction following, readability, and an overall score. Re-
+searchRubrics uses binary judgments from Gemini-2.5-Pro: the weighted sum of satisfied rubrics is
+divided by the sum of positive weights, retaining penalties from </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>satisfied negative-weight rubrics.
+Benchmark scores aggregate questions on a 100-point scale without auxiliary training rewards.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both methods use the following weighted sum of report quality and auxiliary rewards:
+rO = 0.70r rubric + 0.05r format + 0.05r search + 0.15r cite + 0.05r length.(8)
+Rubric judgments range from 0 to 4 and are divided by four before weighted aggregation as in
+Equation 1. The format component checks the answer block, citation markup, query-bearing calls,
+and reasoning blocks; the call-count and report-length components increase linearly up to their caps.
+The call-count reward is shared by both methods and is separate from Dr.Credit&#x27;s evidence-based
+Search credit. If no nonempty final report can be extracted, the outcome reward is zero.
+Citation reward isr cite = 0.4r ID + 0.6r semantic, wherer ID measures the fraction of well-formed
+source references that resolve to trajectory evidence. For each assessable claim, semantic support is
+the harmonic mean of joint source support and the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +303,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

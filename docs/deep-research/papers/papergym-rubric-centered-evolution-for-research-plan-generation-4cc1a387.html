@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>PaperGym: Rubric-Centered Evolution for Research-Plan Generation</h1>
           <p class="hero-copy">Yuhan Wang, Zhengxi Lu, Yuchen Yan, Kaitao Song, Wenqi Zhang, Weiming Lu, Jun Xiao, Yueting Zhuang, Yongliang Shen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,323 @@
             <p>Research planning is the decisive capability of AI scientists. Yet a research plan admits no verifiable answer, so reinforcement learning lacks the environment it requires: tasks paired with a critic. Rubrics extracted from scientific papers can supply the critic. Existing pipelines, however, draw the question and t...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a rigorous, reproducible framework addressing concrete failure modes in rubric-based RL for open-ended scientific planning. The experimental design includes thorough baseline comparisons, detailed prompts, and independent multi-LLM win-rate evaluations corroborating headline outcomes.</p>
+      <p>The authors document that GRPO induces reward hacking where the model generates longer responses to hit criteria, resulting in trade-offs where soundness and execution quality win rates decline relative to OPSD alone.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-09-01T11:48:21+00:00.</p>
-
-        <ul><li>The contribution is stated explicitly.</li><li>The available text identifies data or a benchmark used by the work. — page 3</li><li>A baseline or comparison system is described. — page 1</li><li>Quantitative evaluation signals were detected. — page 6</li><li>Limitations or threats to validity are acknowledged. — page 3</li></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:44:43.972007+00:00.</p>
+        <p>Coverage: 97551 of 97551 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>synthesized from the research goal and background, while the criteria
+are derived from the method and experiments. The criteria span methodological innovation and
+experimental design, and criterion leakage falls to 3.7%, versus 11.90% to 34.10% in existing datasets.
+Training uses the rubric twice: first as privileged context for OPSD&#x27;s self-teacher, then as the reward
+for GRPO. Across Qwen3-1.7B/4B/8B, this schedule outperforms supervised fine-tuning, either stage
+alone, and the reverse ordering, improving five-benchmark averages by +5.6, +5.0, and +4.8 points.
+With the recipe held fixed, models trained onPaperGym-20kwin 58.1% of three-way comparisons,
+against 28.2% for RubricHub Science. The trained Qwen3-8B reaches 73.48 on ResearchQA, above
+the far larger Kimi K2.6. We release the pipeline, the 20,000-instance corpus PaperGym-20k, and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the generated plans against the criteria, and we find that it
+overfits the privileged context (Figure 3).
+In this paper, we introducePaperGym, a unified framework that turns each research paper into a complete
+training environment. The pipeline exploits the inherent structure of a paper to separate the sources of the
+two components: the question is synthesized only from the research goal and background, while the reference
+answer is derived only from the method and experimental design. This single constraint cuts criterion leakage
+to 3.7%, three to nine times lower than in existing datasets. Each instance carries ten atomic binary criteria
+that examine both methodological innovation and experimental design. Training then extracts the full value
+of the rubric by using it twice in a rubric-centered evolution of the plan distribution: as privileged context for
+a self-distillation teacher, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We formalize research-plan generation as learning a policyπθ(a|q )that produces a coherent solutiona given
+a research questionq. We turn each paper into a complete training environment whose task is the question
+and whose critic is the rubric. To address the two weaknesses of existing rubric-based pipelines identified in
+the introduction, our framework draws the question and the criteria from disjoint paper sections to eliminate
+criterion leakage, and consumes the rubric twice in a two-stage evolution, first as privileged context for a
+self-distillation teacher and then as the reward for GRPO, to recover the dense supervision that scalar rewards
+discard. The framework thus decomposes quality into independently verifiable criteria via a structured Rubric
+(Figure 1), comprising a data generation stage and a rubric-based training stage.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per
+section. In thereducestep, we group extractions by stage and merge duplicates, yielding a coherent four-stage
+summary per paper (Section D.1).
+Given this representation, we frame the training task as open-ended question answering: the research question is
+synthesized from the Research Goal and Background, and the reference answer from the Research Method and
+Experimental Design. Because question and answer are drawn from disjoint paper sections, this construction
+prevents criterion leakage at its source.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To validate the quality of the framework, we train policies on it for research-plan generation. Both stages are
+supervised by the same rubrics and together form a two-stage, rubric-centered evolution paradigm.
+Rubric-Conditioned OPSD.We apply On-Policy Self-Distillation (OPSD) (Zhao et al., 2026) to build a broad
+prior for research-proposal generation. The student generates on-policy rollouts, while the rubric-conditioned
+teacher evaluates the same rollout prefixes with the rubrics as privileged information withheld at inference;
+the student matches the teacher by minimizing their KL divergence:
+LOPSD(θ) =E (x,R)∼D
+
+Eˆy∼πθ(·|x) 1|ˆy|
+|ˆy|∑
+n=1
+JSDβ(sg(πθ(·|x,R,ˆy &lt;n))∥π θ(·|x,ˆy&lt;n))
+
+,(1)
+wheresgdenotes the stop-gradient operator. Moreover, the rubric enumerates the full set of quality criteria
+rather than one realized solution. Because it specifies evaluation principles rather than </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a single target
+completion, the teacher preserves a broader set of valid continuations than answer-conditioned distillation
+(Section B.1), while supplying abstract principles aligned with the second-stage reward.
+GRPO with Rubric-as-Rewards.In the second stage, we align the policy with Group Relative Policy
+Optimization (GRPO) (Shao et al., 2024) against rubric-based rewards. The reward is produced by a frozen
+5
+copy of the base model, which performs self-grading: conditioned on the research question, the reference
+answer, and the rubric, it grades each candidate response criterion by criterion and emits binary verdicts parsed
+into per-criterion scores, eliminating the need for a separately trained external reward model (Section B.4).
+The per-set scoresri,spec and ri,gen average the binary criterion verdicts over the specialized and general
+criterion setsR spec andR gen, respectively, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the rewardri of a responseoi combines the two as
+ri =αr i,spec + (1−α)r i,gen,(2)
+and we setα = 0.7in all experiments to place greater emphasis on task-specific scientific fit while maintaining
+nonzero pressure on general proposal quality, a choice validated by the sensitivity analysis in Section B.2. We
+then optimize the policy with the GRPO objective
+JGRPO(θ) =E{oi}Gi=1∼πθold (·|x)
+[
+1
+G
+G∑
+i=1
+(
+min(ρiAi,clip(ρ i,1−ε,1 +ε)A i)
+−βD KL(πθ(·|x)∥π ref (·|x))
+)]
+,(3)
+where ρi = πθ(oi|x )/πθold (oi|x )is the sequence-level probability ratio of thei-th response andAi is its
+group-normalized advantage, obtained by standardizing the rubric-based rewardri of equation 2 against the
+mean and standard deviation of the group rewards; the KL penalty to the reference policyπref prevents
+excessive drift.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets and Benchmarks.(1) Training data.We train on the computer-science subset of PaperGym-
+20k, which comprises∼10,000 instances derived from arXiv papers published between January 2015 and
+December 2025.(2) In-domain benchmarks.We construct held-out benchmarks from papers released after
+January 2026 across three domains (cs, econ, physics), sampling 400 papers per domain with two test
+instances each: PaperGym-Innov derives the question from Research Goal and Background, uses Research
+Method as the reference answer, and scores along the innovation dimension; PaperGym-Design additionally
+incorporates Research Method into the question, uses Experimental Design as the reference answer, and scores
+along the design dimension (Section D.3).(3) Out-of-domain benchmarks.Generalization is assessed on
+ResearchQA (Yifei et al., 2025) (750 instances, 10 per field), ResearchPlanGen-ML (Goel et </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2025) (full test
+set), and RubricHub Science (Li et al., 2026c) (800 instances). All responses are scored by DeepSeek-V4-Flash
+via an LLM-as-a-judge protocol that rates rubric coverage per criterion.
+Baselines.We compare against two categories of baselines. The first consists of training-strategy baselines
+applied at every Qwen3 scale (Yang et al., 2025): the untrained base model, supervised fine-tuning (SFT) on
+the reference answers, and the single-stage OPSD and GRPO variants. The second consists of reference models
+evaluated without any fine-tuning on our data, spanning the general-purpose models Qwen3.5-Plus (Qwen,
+2026), DeepSeek-V4-Flash (Xu et al., 2026), GLM-5.1 (Zeng et al., 2026), Kimi K2.6 (Kimi, 2026), GPT-
+5.1 (Singh et al., 2025) and Claude-Sonnet-5 (Anthropic, 2026), together with three models specialized for
+scientific tasks, Intern-S1-Mini (8B) (Bai et al., 2025), </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their own
+verifiers, whereas the 1.7B model, whose scoring ability is insufficient, is scored by the 4B model.
+6
+Table 1Main results across model scales and training strategies. Subscripts denote changes relative to the corresponding
+base model. The best result in each section per column is inbold.
+RubricHub ResearchPlan ResearchQA PaperGym Avg
+Science-GenML Innov Design
+Proprietary Models
+Qwen3.5-Plus 63.74 47.32 75.12 27.28 27.07 48.11
+GLM-5.163.9351.89 78.69 30.44 28.73 50.74
+Kimi K2.6 63.31 54.49 73.19 31.12 36.07 51.64
+Claude-Sonnet-5 60.10 60.03 66.04 36.1739.6352.39
+DeepSeek-V4-Flash 62.04 52.9779.5929.82 37.74 52.43
+GPT-5.1 63.7561.6676.5236.5934.1154.53
+Rubric-based Models
+Intern-S1-Mini 42.69 18.43 68.60 7.48 4.48 28.34
+Rebicon-Preview 56.83 25.4076.5920.88 20.42 40.02
+S1-VL-RL57.77 29.2372.0922.31 23.68 41.02
+PaperGym-20k Trained Models
+Qwen3-1.7B 31.84 4.89 55.14 10.76 8.58 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>22.24
+w/ SFT 31.95+0.115.85+0.9657.36+2.2211.88+1.128.50-0.0823.11+0.87
+w/ OPSD 34.31+2.476.75+1.8660.61+5.4714.16+3.4010.45+1.8725.26+3.01
+w/ GRPO 31.62-0.225.34+0.4555.67+0.5311.47+0.718.60+0.0222.54+0.30
+w/ OPSD + GRPO34.90+3.068.37+3.4865.93+10.7917.38+6.6212.45+3.8727.81+5.56
+Qwen3-4B 41.97 13.48 63.15 16.12 13.89 29.72
+w/ SFT 41.57-0.4012.14-1.3464.87+1.7217.90+1.7815.04+1.1530.30+0.58
+w/ OPSD 44.03+2.0615.71+2.2366.93+3.7818.98+2.8615.06+1.1732.14+2.42
+w/ GRPO 43.64+1.6713.60+0.1266.97+3.8218.57+2.4515.95+2.0631.75+2.02
+w/ OPSD + GRPO45.15+3.1816.93+3.4570.74+7.5922.81+6.6918.19+4.3034.76+5.04
+Qwen3-8B 46.07 20.28 66.65 18.69 17.03 33.74
+w/ SFT 45.29-0.7817.91-2.3767.53+0.8817.52-1.1715.68-1.3532.79-0.96
+w/ OPSD 47.41+1.3423.17+2.8969.17+2.5221.42+2.7318.04+1.0135.84+2.10
+w/ GRPO 48.09+2.0220.76+0.4871.02+4.3720.26+1.5719.17+2.1435.86+2.12
+w/ OPSD + </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GRPO49.41+3.3423.53+3.2573.48+6.8324.47+5.7821.88+4.8538.55+4.81</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We present the results in three parts: the gain of the two-stage schedule within a fixed model family, the
+comparison with existing specialized and general-purpose models, and a win-rate study that isolates the
+contribution of the training data.
+Within-Model Training Strategies.Table 1 presents the main results across model scales and training
+strategies. Relative to the untrained Qwen3 models, supervised fine-tuning (SFT) on the reference answers
+yields only marginal or even negative gains (dropping by−0.96on average at the 8B scale). SFT merely
+imitates the single reference answer, collapsing the output distribution into a narrow mode and thereby failing
+to instill rubric alignment. In contrast, OPSD aligns the model&#x27;s output distribution with a rubric-conditioned
+teacher while preserving output diversity: at minimal training cost, it matches single-stage GRPO performance
+(e.g., 35.84 </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vs. 35.86 average at the 8B scale, Table 1), thereby providing a stable initial strategy. Its entropy
+dynamics explain why this warm-up helps (Figure 4): entropy rises steadily during OPSD as new knowledge
+is absorbed, yielding a broad, well-structured prior on which the second-stage GRPO converges sharply to
+complete the final policy optimization. Accordingly, the OPSD+GRPO scheme achieves the highest score
+on every test set at every scale, improving the average score by+5.56,+5 .04, and+4.81on Qwen3-1.7B,
+4B, and 8B, respectively, confirming that the OPSD warm-up promotes rapid convergence of the subsequent
+GRPO stage and that the two stages are complementary.
+7
+Table 2 Win Rate Results.For each criterion, we report the percentage of comparisons in which each model is selected
+as the best among the baseline trained onPaperGym-20k , the baseline trained onRubricHub Science, and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rubric-centered training pipeline produces highly competitive
+models against both specialized scientific-task models and mainstream general-purpose LLMs. On the in-
+domain benchmarks, the fine-tuned Qwen3-8B outperforms the scientific-task baselines Intern-S1-Mini and
+Rebicon-Preview on both PaperGym-Innov (24.47 vs. 7.48 and 20.88) and PaperGym-Design (21.88 vs. 4.48
+and 20.42), and also surpasses S1-VL-RL on ResearchQA (73.48 vs. 72.09). Among general-purpose LLMs,
+the same model is highly competitive on ResearchQA, even surpassing Kimi K2.6 (73.48 vs. 73.19). These
+results demonstrate that our rubric-centered data construction and the two-stage evolution training paradigm
+are highly competitive across diverse scientific tasks.
+Win Rate.Table 2 reports the three-way win rates of the baseline trained on PaperGym-20k, the baseline
+trained on RubricHub Science, and the untrained base </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model on ResearchPlanGen-ML, a benchmark indepen-
+dent of all training data, following the judge protocol in Section C.2. The model trained on PaperGym-20k
+achieves the best performance across all dimensions, winning 58.1% of Overall Score comparisons, compared
+with 28.2% for its RubricHub-trained counterpart and 13.7% for the base model. Since all three models share
+the same training regimen, these margins highlight the value of our rubric-centered data construction.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To quantify the criterion leakage of our decoupling pipeline, we present DeepSeek-V4-Flash with each research
+question and its associated rubric and ask whether each criterion can be directly inferred from the question
+alone (Section A.2). As shown in Table 3, the four-stage decomposition suppresses spurious correlations
+between the input and the target, keeping the leakage rate at only 3.73%, 4.71%, and 4.97% on PaperGym-20k,
+8
+0 2 4 6 8 10 12 14 16
+Data Size (k)
+0.00
+0.01
+0.02
+0.03
+0.04
+0.05
+ Score
+y = 0.0054 x0.6589 0.0006
+y = 0.0072 x0.5877 0.0014
+PaperGym-Innov
+PaperGym-Design
+0 40 80 120 160 200 240 280 320 360 400
+Training Steps
+0.540
+0.560
+0.580
+0.600
+0.620
+0.640
+0.660
+0.680
+Accuracy
+Stage 1 Stage 2OPSD
+GRPO
+Figure 3 Left:Data scaling law with GRPO training.Right:Training dynamics across two-stage orderings of OPSD
+and GRPO on Qwen3-1.7B.
+Table 3Criterion leakage </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comparison.
+Leakage Rate
+PaperGym-20k3.73%
+PaperGym-Innov 4.71%
+PaperGym-Design 4.97%
+HealthBench 11.90%
+RubricHub Science 17.39%
+ResearchPlanGen-ML 31.29%
+ResearchPlanGen-ArXiv 34.10%
+ResearchQA 19.22%
+Table 4Ablation on data construction pipeline.
+Innov Design
+Full Pipeline (Ours)14.16 10.45
+Rubric Generation
+RQ-only 13.19 10.24
+RA-only 12.29 9.34
+Innovation dim. only 14.13 9.93
+Model Scale
+Extract→Qwen3-8B 13.19 9.78
+Rubric→Qwen3-8B 12.16 9.27
+PaperGym-Innov, PaperGym-Design, respectively, compared with 11.90%–34.10% for existing benchmarks.
+This roughly 3–9×reduction establishes a clean foundation for subsequent training.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To isolate the contribution of each design choice in our data-construction pipeline, we evaluate six configurations
+that vary rubric source, dimension, and model capability (Table 4), each trained by fine-tuning Qwen3-1.7B
+with OPSD for 200 steps on the resulting dataset. The full pipeline achieves the best overall performance,
+confirming the value of combining both rubric sources and dimensions.
+Rubric Generation.The full pipeline outperforms all rubric-related variants. Both single-source variants
+fall below the full pipeline:RQ-only by -0.97 / -0.21 andRA-only by -1.87 / -1.11, confirming that neither
+rubric source alone provides sufficient supervision and that integrating the two is necessary. Restricting the
+rubric to the innovation dimension alone (-0.03 / -0.52) likewise underperforms, validating our complementary
+dual-dimensional design.
+Model Scale.Using Qwen3-8B for extraction </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>During GRPO training, each candidate response is scored by a frozen copy of the base policy model, which
+acts as its own verifier; for the 1.7B model, whose self-scoring is unreliable, the 4B model serves as the scorer.
+The scorer is conditioned on the research question, the instance-specific rubric, and the reference answer,
+and grades each response in two independent passes: once against the instance-specific (specialized) rubric
+and once against seven general criteria that check whether the plan handles all stated criteria, provides a
+detailed and specific solution, leaves no overlooked flaws, is well justified, is cost- and effort-efficient, raises
+no ethical issues, and remains consistent with the overall plan. For every criterion the scorer emits a strict
+binary verdict: 1 only if the answer completely satisfies the criterion with quality comparable to or better
+than the reference </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To further verify the quality of our framework and the capability gains from training, we conduct pairwise
+win-rate comparisons among four Qwen3-1.7B settings: (i) the untrained base model; (ii) 200 OPSD steps on
+the computer-science subset of PaperGym-20k; (iii) 200 OPSD steps on RubricHub Science under identical
+OPSD hyperparameters; and (iv) the full two-stage schedule, i.e., 200 OPSD steps followed by 200 GRPO
+steps on the computer-science subset of PaperGym-20k.
+Figure 6 reports the pairwise win rates on ResearchPlanGen-ML, a benchmark independent of all training
+data, scored by three expert judges (DeepSeek-V4-Flash, Kimi K2.6, and GLM-5.1). Our OPSD model defeats
+the RubricHub-trained OPSD model by 68.0% overall, confirming the higher quality of our benchmark, while
+both our OPSD and two-stage models defeat the untrained base model (73.6% and 68.2% overall), confirming
+genuine </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>capability gains from training.
+However, GRPO in the second stage improves the model unevenly across criteria. Against the same base model,
+the two-stage model gains on goal alignment (66.0% to 71.1%) and novel insight (63.2% to 80.0%), but loses
+ground on scientific soundness (72.0% to 62.1%), execution quality (71.9% to 66.3%), and expected research
+impact (73.5% to 71.6%). We attribute this redistribution to two factors. First, methodological-innovation
+rubrics dominate our dataset, so innovation-oriented criteria receive both the densest reward signal and the
+largest headroom, since the model starts lowest there, explaining the gains on novel insight and goal alignment.
+Second, the model exhibits reward hacking, producing longer responses to match more rubric items, and the
+resulting increase in output complexity lowers the scores on the remaining criteria.
+0% 20% 40% 60% 80% </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>100%
+Impact
+Execution
+Soundness
+Novelty
+Goal Alignment
+Overall
+29.5% 66.1% 4.5%
+31.6% 68.1% 0.3%
+31.7% 66.9% 1.4%
+20.3% 54.6% 25.0%
+27.0% 62.3% 10.7%
+31.9% 68.0% 0.2%
+OPSD(ours) vs OPSD(RubricHub)
+0% 20% 40% 60% 80% 100%
+Impact
+Execution
+Soundness
+Novelty
+Goal Alignment
+Overall
+23.0% 73.5% 3.5%
+27.1% 71.9% 1.1%
+26.8% 72.0% 1.2%
+13.6% 63.2% 23.2%
+23.8% 66.0% 10.2%
+26.2% 73.6% 0.2%
+OPSD(ours) vs Base
+0% 20% 40% 60% 80% 100%
+Impact
+Execution
+Soundness
+Novelty
+Goal Alignment
+Overall
+24.2% 71.6% 4.2%
+33.5% 66.3% 0.2%
+37.3% 62.1% 0.6%
+8.7% 80.0% 11.3%
+23.9% 71.1% 5.0%
+31.5% 68.2% 0.3%
+OPSD-&gt;GRPO vs Base
+Win Fail Tie
+Figure 6Pairwise win rates of fine-tuned Qwen3-1.7B variants on ResearchPlanGen-ML. Models trained on our data
+outperform the RubricHub-trained counterpart, and both trained models defeat the untrained base model, evidencing
+benchmark quality gains and genuine training </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To isolate the contribution of the training data, all three models are built from Qwen3-1.7B, and the two trained
+models share an identical 200-step OPSD recipe with the same hyperparameters as the main experiments
+(Section 4.1): the untrained base model, the model trained on the computer-science subset of PaperGym-20k,
+and the model trained on RubricHub Science. The only difference between the two trained models is the
+training corpus. These correspond to settings (i)–(iii) of the pairwise study in Section C.1.
+We score all 685 instances in ResearchPlanGen-ML through three-way comparisons with an LLM-as-a-judge
+protocol under the supervision of three expert judges: DeepSeek-V4-Flash, Kimi K2.6, and GLM-5.1. For each
+research question, we collect one response from each of the three models under comparison and present the
+question together with the three responses to every judge. To </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>eliminate positional bias, the three responses
+are randomly assigned to the labels Plan A, Plan B, and Plan C before being shown, and the judge is never
+told which label corresponds to which model. Each judge independently evaluates the three plans along five
+20
+criteria (goal alignment, novel insight, scientific soundness, execution quality, and expected research impact)
+and ranks them from best to worst for each criterion. The judge also assigns each plan an overall score from 1
+to 10 that reflects its value as a research blueprint.
+Per-criterion rankings are aggregated across the three judges via majority voting: for each criterion, the model
+that receives the most votes (i.e., is ranked highest by the most judges) is declared the winner. When the
+three judges split their votes (one vote for each model), a fourth expert judge (Gemini 3.7 Flash) serves as a
+tie-breaker. The overall </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

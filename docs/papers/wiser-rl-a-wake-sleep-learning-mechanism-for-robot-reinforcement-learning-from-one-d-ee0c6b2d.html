@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration</h1>
           <p class="hero-copy">Kwunhang Wong, Yang Bai, Qingyang Bao, Liudi Yang, Chenzhi Liu, Jiehong Lin, Wei Huang, Lin Li, Ziyuan Liu, Yujie Yang, Gitta Kutyniok, Zhongrui Wang, Xiaojuan Qi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,591 @@
             <p>A robot learning from one human demonstration may rarely succeed on its own, leaving reinforcement learning (RL) with little reward feedback. We introduce WISER-RL ({W}ake--sleep policy improvement loop, {I}mitation, and {S}elective {E}xperience {R}eplay), a composite reinforcement learning framework that turns assi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a well-formulated, reproducible algorithmic system that addresses sample efficiency and sparse reward exploration in robotic RL starting from one demonstration. Experimental results across standardized simulation suites and hardware trials are rigorously presented with proper baselines and ablations.</p>
+      <p>The authors identify real-world limitations, including the continued requirement for human operators to perform physical workspace resets between episodes and intervene during hardware or control execution failures.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:02:32.277134+00:00.</p>
+        <p>Coverage: 44715 of 44715 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>IBRL DSRL-SAC DAWR
+RL100 Q-Planning
+Success rate (%)
+LIBERO Goal-9
+0
+50
+100
+LIBERO Long-5
+GPT usage of WISER-RL-Offline
+Tokens (M)
+0
+1
+2
+0 2 4 6 8 10 0 2 4 6 8 10
+Round
+0 2 4 6 8 100 2 4 6 8 10
+Round
+Figure 1.WISER-RL overview.Starting from one human demonstration, GPT-guided bootstrap initializes a diffusion policy. During
+wake, action disagreement triggers retrieval-guided GPT takeover to acquire experience; during sleep, CAER-weighted imitation and
+offline RL consolidate replay into the policy used in the next round. Final online PPO refines autonomous execution. Right: autonomous
+offline success versus five baselines on LIBERO Goal-9 and Long-5, together with per-round GPT token usage. Autonomous evaluation
+disables GPT and retrieval; online-refinement results are reported separately.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A robot learning from one human demonstration may rarely
+succeed on its own, leaving reinforcement learning with
+little reward feedback. We introduce WISER-RL (Wake–
+sleep policy improvement loop,Imitation, andSelective
+ExperienceReplay), a composite reinforcement learning
+framework that turns assisted practice into autonomous
+control. During wake, GPTDAgger monitors disagreement
+among actions sampled by a diffusion policy. When dis-
+agreement crosses a threshold, a frozen GPT controller uses
+retrieved experience to continue the episode. During sleep,
+Conflict-Aware Experience Reweighting (CAER) compares
+visually matched successful trajectories and downweights
+conflicting action windows with more steps remaining to
+success. The policy imitates the reweighted successes and
+learns from both successes and failures through offline
+advantage-guided RL before collecting the next round. </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Af-
+ter final online PPO refinement, the autonomous policy suc-
+ceeded in 100% evaluations on each of six LIBERO tasks
+and 100% trials on each of two real-robot tasks.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>still learn from the out-
+comes of both trajectories. Our contributions are threefold:
+1.Composite learning through WISER-RL.We intro-
+duce an offline recurring wake–sleep mechanism that
+connects contextual experience acquisition with imita-
+tion and outcome-guided policy improvement, followed
+by final online refinement. Each consolidated policy
+drives subsequent interaction, providing a route from
+limited human demonstrations to autonomous control.
+2.Conflict-aware consolidation through CAER.We
+identify conflicting action replay memory across visu-
+ally matched successful continuations and reweight im-
+itation exposure according to observed efficiency, ad-
+dressing direct imitate GPT policy unstable data source
+within the WISER-RL loop.
+3.Simulation and real-robot evaluation.Starting from
+one human demonstration per task, we demonstrate re-
+ducing GPT token cost and increasing </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>autonomous suc-
+cess across training stages. After online refinement,
+the policy succeeded in 50/50 evaluations across six
+LIBERO tasks and 20/20 across two real-robot tasks.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DAgger [31] counters the compounding errors of BC by
+rolling out the learned policy, querying an expert at learner-
+visited states, and retraining on the aggregated data. Be-
+cause labeling every visited state is costly, HG-DAgger have
+human intervene only when needed at the expert&#x27;s own dis-
+cretion [13]. We proposeGPTDAggeras a hybrid be-
+haviour policy to keep human out of the loop inWakephase
+to guide uncertain DiT rollout towards completion. The re-
+sulting rollouts are aggregated in buffer for consolidation.
+3
+1
+(a1) Score disagreement
+Front + Wrist
+DiT
+π
+r
+-1
+N chunks
+Agree:
+U
+ ≈ 0
+Diverge:
+U
+ → 1
+U
+(
+o
+t
+)
+EMA
+m
+t
+Pairwise disagreement + EMA
+2 (a2) First threshold crossing
+t
+ = 20
+t
+c
+ = 86
+T
+ = 143
+τ
+r
+ = 0.60
+m
+ = 0.631
+No score samples
+DiT prefix (66 steps)
+GPT (57 steps) (a3) Contextual control + replay
+Live RGB
+Front
+Wrist
+Demo + Retrieval
+Task + </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and executed transitions enter replay. (b) Failure-detection
+ROC curves across four LIBERO suites; circles and squares mark thresholdsτ= 0.6and0.8. (c) Cumulative flagging of failed (solid)
+and successful (dashed) trajectories using suite-specific ROC-selected thresholds. (d) Median EMA disagreement in rounds 1 and 9, with
+interquartile bands. Horizontal lines mark thresholds0.6and0.8.
+Action Disagreement Trigger.Given the observationo t
+and task instructionℓat roundr, we drawN≥2candi-
+date chunksX (1)t , . . . , X(N)t ∈R H×d from the DiT chunk
+distributionπ=π r−1(· |ot, ℓ)by denoising independent
+Gaussian noise samples under the same conditioning. Using
+a Gaussian kernelk h(X, X′) = exp−∥X−X ′∥2F /(2h2)
+with bandwidthhto measure the agreement of two chunks,
+we define the uncertainty ofπas the expected disagreement
+of two independent samples:
+Vh(π)≜1−E X,X ′iid∼π
 
-        <ul></ul>
+kh(X, X′)
+= </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A successful episode does not necessarily mean that all ac-
+tions were perfectly executed. It may contain retries, de-
+tours, and conflicting local action targets. The success label
+only records the final outcome, while it could degrade qual-
+ity for continual imitation in replay aggregation.
+Conflict-Aware Experience Reweighting.We propose
+CAER to reweight observation–action windows from suc-
+cessful episodes in accumulated replay. At roundr, a node
+i= (e, t)indexes the window starting at steptof success
+episodee∈ D+r , with front- and wrist-camera images and
+recorded action chunkX i. A frozen visual CLIP encoder
+maps the images toz i, the unit-normalized mean of the two
+camera features with∥z i∥2 = 1. For each nodei, letE i con-
+tain windows from every other successful episode inD +r .
+Then setP r contains the unordered reciprocal matches
+b(i) = arg max
+j∈Ei
+z⊤i zj,
+{i, j} ∈ Pr ⇐ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>⇒b(i) =jandb(j) =i.
+(6)
+Nodes with emptyE i remain unmatched; equal similarities
+are resolved by a fixed ordering of episode and window
+identifiers. Each unordered reciprocal pair is considered
+once per round. For its recorded normalized action chunks
+Xi, Xj ∈R H×d, we compute
+Cij = max(0, z⊤i zj)
+
+1−exp
+
+− ∥(Xi −X j)∥2F
+2h2
+
+.
+(7)
+Only pairs withC ij &gt; δ, whereδis the conflict thresh-
+old, are treated as conflicting to reweight. This retrospec-
+tive score compares stored continuations, whereas theWake
+score compares current policy samples for intervention.
+Fig. 4a illustrates the matched observations of Goal-2
+and Long-2 as examples. For a matched nodei= (e, t)
+at steptof episodee, letT e be that episode&#x27;s successful ter-
+mination step andc i =T e −tthe observed remaining steps
+to success. For each conflicting pair withc i &lt; cj, CAER
+halves the weight of windowj(Fig. 4b and c). </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Letn r(j)
+count the rounds throughrin whichjis the longer continu-
+ation of a conflicting pair. Each window enters replay with
+unit weight, so its entry in the weight vectorwr of Algo. 1 is
+wr(j) = 2−nr(j). A pair that qualifies in successive rounds
+progressively reducesj&#x27;s imitation exposure andanchors
+towardsi. Equal remaining lengths leave both weights un-
+changed. BC then draws a successful episodeeuniformly,
+and draws its window starttaccording to
+pr(t|e) = 2−nr(e,t)P
+u∈We 2−nr(e,u) ,(8)
+whereW e is the set of eligible window start indices in
+episodee. The resulting BC replay distribution assigns win-
+dow(e, t)probabilityq +r (e, t) =p r(t|e)/|D +r |. CAER
+therefore changes local imitation exposure while preserving
+each episode&#x27;s total sampling mass. Original experience re-
+mains available to retrieval and offline RL.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm 1WISER-RL training
+Input:Human seedd h, initial policyπ init, rollout sizeN roll,
+roundsR, intervention thresholds{τ r}.
+Bootstrap: seed and GPT experience
+1:B 0 ←GPTCollect(d h, Nroll)
+2:D 0 ← Dh ∪Valid(B 0);w 0 ←1
+3:π BC0 ←BC(π init,D +0 , w0)
+4:π 0 ←OfflineRL(π BC0 ,D 0)
+5:forr= 1, . . . , Rdo
+Wake: GPT-assisted rollout collection
+6:B r ←GPTDAgger(π r−1,D r−1, τr, Nroll)
+7:D r ← Dr−1 ∪Valid(B r)
+Sleep: selective replay and consolidation
+8:w r ←CAER(D +r , wr−1)
+9:π BCr ←BC(π r−1,D +r , wr)
+10:π r ←OfflineRL(π BCr ,D r)
+11:end for
+Final online refinement: fresh autonomous interaction
+12:π final ←OnlinePPO(π ⋆R)
+13:Evaluateπ final without GPT assistance
+Output:Refined policyπ final
+Imitation and offline reinforcement learning.At round
+r, diffusion policy initializes fromπ r−1 and minimizes the
+per-window loss in Eq. 2 under the CAER distributionq +r .
+For windowi= (e, t), </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>leto i andX i denote its observation
+and recorded action chunk. The round-rBC objective is
+LBC,r(θ) =E i∼q+r
+
+Ldiff (θ;o i, Xi)
+
+.(9)
+Offline RL initializes the actor fromπ BCr and fits twin
+criticsQ r,1, Qr,2 to bootstrapped return targets onD r, in-
+cluding failed transitions. The value functionV r is fitted
+by IQL expectile regression [15, 16]. The critics evaluate
+a=X 1:H ′, the executedH ′-action prefix of a normalized
+chunk, where1≤H ′ ≤H; BC and disagreement use the
+fullH-action chunk. The raw advantage is
+bAr(o, a) = mini∈{1,2} Qr,i(o, a)−Vr(o).(10)
+The actor uses eAr = ( bAr −µ B)/max(σ B, ϵA), where
+µB, σB are the candidate minibatch mean and standard de-
+viation andϵ A &gt;0prevents division by zero. Letq r sample
+observations from valid replay, and letx K:0 ∼p ref (· |o)
+be a reference diffusion chain withKdenoising steps. The
+final samplex 0 is decoded and re-normalized to </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Final refinement starts from the last consolidated diffusion
+policy. With GPT takeover disabled, a fixed snapshot of the
+policy collects each batch of fresh rollouts. Diffusion PPO
+uses observed rewards and a learned value baseline to up-
+date the policy before the next batch [27, 33]. We evaluate
+the resulting policy autonomously with retrieval disabled.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task and Evaluation.For simulation tasks, we evalu-
+ate six LIBERO tasks: Goal-2, Goal-9, Spatial-5, Long-2,
+Long-5, and Long-8 [18]. The comparison baselines in-
+clude IBRL, DSRL-SAC, DAWR, Q-Planning, and RL100.
+For real-world experiments, we evaluate WISER-RL with
+a 6-DoF SO-101 robot arm on two manipulation tasks: (1)
+&quot;Stack green C block&quot;: rotating light-green C-shaped block
+to align with dark-green C-shaped block and stacking it
+on top, testing precise alignment and placement; (2) &quot;Ba-
+nana and red pepper&quot;: picking up banana and red pepper
+and placing both in the basket, testing long-horizon object
+grasping. The comparison baselines include RL100.
+Implementation Details.For simulation tasks, WISER-
+RL, RL100, IBRL, DSRL-SAC, DAWR, and Q-Planning
+are all provided with 1 demonstration in round zero and
+continually expand 10 rollouts in each round, for a total of
+10 rounds. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation is performed on 50 official LIBERO
+states. For real-world tasks, WISER-RL bootstraps 20
+demonstrations from 1 human demonstration in round zero,
+while RL100 is provided with 20 human demonstrations
+and continually expands 10 rollouts in each round, for a to-
+tal of 5 rounds. We schedule WISER-RLτ r linearly from
+0.6 to 0.8 acrossRrounds and report GPT tokens as a col-
+lection cost. Methods share each task&#x27;s instruction, obser-
+vation interface, and action representation.RL100 serves
+as our no-GPT baseline: it expands replay in simulation
+/ real-world tasks with its own policy rollouts and uses the
+accumulated experience for imitation and offline RL.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 5 compares autonomous success as replay grows. On
+Long-8, only WISER-RL regularly completes the task un-
+6
+0
+2
+4
+6
+8
+10
+Round
+0
+50
+100
+Success rate (%)
+Libe
+r
+o Goal-2
+0
+2
+4
+6
+8
+10
+Round
+Libe
+r
+o Goal-9
+0
+2
+4
+6
+8
+10
+Round
+Libe
+r
+o Spatial-5
+0
+2
+4
+6
+8
+10
+Round
+Libe
+r
+o Long-2
+0
+2
+4
+6
+8
+10
+Round
+Libe
+r
+o Long-5
+0
+2
+4
+6
+8
+10
+Round
+Libe
+r
+o Long-8
+0
+2
+4
+6
+8
+10
+Round
+0
+2
+4
+6
+WISER-RL-O
+f
+fline
+GP
+T
+ tokens (M)
+0
+2
+4
+6
+8
+10
+Round
+0
+2
+4
+6
+8
+10
+Round
+0
+2
+4
+6
+8
+10
+Round
+0
+2
+4
+6
+8
+10
+Round
+0
+2
+4
+6
+8
+10
+Round
+IBR
+L
+DSRL-SAC
+D
+A
+WR
+Q-Planning
+RL100
+WISER-RL-O
+f
+fline (Ours)
+Figure 5.Offline learning on six LIBERO tasks.Autonomous success (top) and per-round WISER-RL GPT token usage (bottom). For
+WISER-RL and GPTDAgger, round 0 reports the policy after initial offline RL.
+0 100 200 300
+PPO iteration
+0
+50
+100Success rate (%)
+Libero Goal-2
+0 80 160 240 320
+PPO iteration
+Libero Goal-9
+0 50 100 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluation supplies the complementary measure.
+Table 1 separates initial BC from the subsequent offline
+updates. Round zero in Fig. 5 already includes offline RL.
+Summed over the six task evaluations, autonomous suc-
+cesses rise from 195/300 at bootstrap to 248/300 at the
+best GPTDAgger checkpoints and 260/300 with CAER.
+GPTDAgger improves on bootstrap BC on every task.
+CAER contributes a further gain on four tasks, with a tie on
+Long-5 (46/50) and a one-trial decrease on Spatial-5 (45/50
+to 44/50). The largest CAER gain occurs on Long-8 (28/50
+to 33/50). Figure 4 illustrates why a successful outcome
+alone can be ambiguous supervision. Two visually matched
+Goal-2 windows lead to success in 91 and 240 further steps.
+CAER halves the imitation weight of the slower conflicting
+WISER-RL
+Bootstrap Offline Online
+TaskInitial BC +GPTDAgger +CAER Refinement
+Goal-2 36/50 40/50 43/5050/50
+Goal-9 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>26/50 45/50 48/5050/50
+Spatial-5 39/50 45/50 44/5050/50
+Long-2 41/50 44/50 46/5050/50
+Long-5 39/50 46/50 46/5050/50
+Long-8 14/50 28/50 33/5050/50
+Table 1.WISER-RL on LIBERO.Autonomous successes in 50
+trials per task after bootstrap BC, at the best offline checkpoint for
+each variant, and after online PPO.
+window. Both trajectories still supply reward information
+to offline RL, so the same successful episode can be infor-
+mative for value learning even where its actions provide a
+poor imitation target.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 5 establishes how often the offline policy reaches
+the terminal reward before online updates begin. Figure 6
+then follows fresh autonomous PPO batches. On Goal-
+9 and Long-8, WISER-RL collects successful trajectories
+early, while RL100 initially receives fewer positive out-
+comes. With takeover disabled, every such trajectory sup-
+7
+Step 0
+Grasp
+Step 103
+Rotate and align
+Step 146
+Place
+Step 248
+Final
+Step 250
+Step 0
+Banana grasp
+Step 71
+Banana placed
+Step 184
+Pepper grasp
+Step 238
+Final
+Step 334
+0
+1
+2
+3
+4
+5
+Round
+0%
+20%
+40%
+60%
+80%
+100%
+Success rate
+(a) Stack green C block
+RL100
+WISER-RL-Offline (Ours)
+GPT assisted success
+81.8%
+0
+1
+2
+3
+4
+5
+Round
+0%
+20%
+40%
+60%
+80%
+100%
+Success rate
+(b) Banana and red pepper
+RL100
+WISER-RL-Offline (Ours)
+GPT assisted success
+0
+1
+2
+3
+4
+5
+Round
+0
+5
+10
+15
+20
+25
+30
+35
+40
+GPT tokens (millions)
+(c) GPT token consumption
+stack green C block
+place banana </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and red pepper
+95.5%
+(a)
+(b)
+Figure 7.Real-robot results.Task keyframes, autonomous offline
+success (a,b), and GPT token usage (c). Dotted black lines denote
+GPT-assisted collection success; round 0 is bootstrap.
+plies reward feedback on a complete sequence of actions
+chosen by the DiT itself. On Long-5, Goal-2, and Spatial-
+5, WISER-RL converge with slightly faster than RL100, so
+the GPT guided trajectories support policy improvement.
+Table 1 reports the selected policies&#x27; autonomous evalua-
+tions. Section 4.1 specifies 50 official LIBERO states and
+three evaluation seeds. The table reports successes out of
+50 per task, whereas each point in Fig. 6 measures the pol-
+icy collecting that training batch. All six WISER-RL poli-
+cies reach 50/50 after refinement. Long-8 accounts for 17 of
+the 40 additional successes over the best offline checkpoints
+(33/50 to 50/50), compared with two on </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 7 compares round-zero policies trained from two
+sources of supervision. WISER-RL uses only one hu-
+man demonstration to bootstrap GPT collection of 20 more
+trajectories per task, while RL100 trains from 20 human
+demonstrations at start. The resulting autonomous policies
+tie on banana-and-pepper placement (6/20 each). On green-
+block stacking, which requires precise rotational alignment,
+WISER-RL starts two successes behind RL100 that uses
+Task Initial Bootstrap BC Offline Online
+Stack green C block 5/20 15/2020/20
+Banana and red pepper 6/20 17/2020/20
+Table 2.WISER-RL on the real-world robot.Autonomous suc-
+cesses/20 after bootstrap BC, offline policy improvement, and on-
+line PPO refinement.
+offline human demonstrations (5/20 versus 7/20). Still, it
+shows GPT collection quality can be comparable to that of
+expert collection on diffusion policy BC.
+The advantage emerges during </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>replay expansion. Both
+methods collect ten rollouts per round for five rounds.
+RL100 adds the policy&#x27;s own rollouts, while GPTDAg-
+ger allows a frozen vision-language controller to take over
+when the DiT&#x27;s candidate actions disagree. By round five,
+the autonomous WISER-RL policy leads RL100 on stack-
+ing (15/20 versus 12/20) and on the two-object basket task
+(16/20 versus 12/20). Across these rounds, WISER-RL
+gains 50 percentage points on each task, compared with 25
+and 30 points for RL100, respectively.
+The dotted lines report success during GPT-assisted col-
+lection (81.8% for stacking and 95.5% for basket place-
+ment), with the largest token cost at bootstrap. Table 2 re-
+ports autonomous evaluation at the best offline checkpoint:
+15/20 for stacking and 17/20 for basket placement, which
+peaks in round four. Online PPO brings both tasks to 20/20.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In simulation, WISER-RL uses a frozen VLM to guide ac-
+tion selection, allowing the wake–sleep loop to collect ex-
+perience and improve the policy without human interven-
+tion after the initial demonstration. On the physical robot,
+operators still reset the workspace between episodes and in-
+tervene when hardware or control failures interrupt execu-
+tion. Future work should evaluate whether dedicated reset
+and recovery policies can reduce both the number of robot
+interactions and the amount of operator assistance required
+to reach a fully autonomous policy consolidation.
+8</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +657,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

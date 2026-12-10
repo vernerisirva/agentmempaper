@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>FragFuse: Bypassing Access Control of Large Language Model Agents via Memory-Based Query Fragmentation and Fusion</h1>
           <p class="hero-copy">Zixin Rao, Wentian Zhu, Chan Lu, Zhaorun Chen, Wei Niu, Le Guan, Bo Li, Zhen Xiang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,463 @@
             <p>Large language model (LLM) agents increasingly rely on long-term memory to support complex task execution, user personalization, and domain adaptation. Meanwhile, emerging access-control mechanisms for LLM agents are being explored to block policy-violating requests and prevent misuse. We reveal a novel attack surfa...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study addresses an important, previously uncharacterized security vulnerability at the intersection of agent memory mechanisms and access-control guardrails. The threat model is realistic and conservative (ordinary black-box user), experimental setups are rigorously detailed and multi-faceted, and findings are corroborated through independent human assessment of LLM judgments.</p>
+      <p>The authors clearly delineate limitations, including reliance on the agent core LLM&#x27;s instruction-following reasoning capabilities, vulnerability to potential post-hoc action checkers, and sensitivity to access controls that reject semantically incomplete or obfuscated queries.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:10:37.696641+00:00.</p>
+        <p>Coverage: 138911 of 138911 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language model (LLM) agents increasingly rely on
+long-term memory to support complex task execution, user
+personalization, and domain adaptation. Meanwhile, emerg-
+ing access-control mechanisms for LLM agents are being
+explored to block policy-violating requests, aiming to prevent
+misuse and improve resource efficiency. In this paper, we
+reveal a novel attack surface arising from agents&#x27; memory op-
+erations: prohibited content triggering access control can be
+fragmented across interactions, stored in long-term memory
+in a benign-appearing form, and later reconstructed through
+memory retrieval, without appearing explicitly in the final user
+query. Specifically, we propose FragFuse, the first attack
+that enablesunprivileged usersto bypass agent access control
+by exploiting thistemporal channelintroduced by long-term
+memory. FragFuse operates in three stages: (1) </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>identifying
+rejection-responsible fragments via black-box adaptive query-
+ing with fragment masking; (2) injecting these fragments into
+memory using markedcarrier queries; and (3) retrieving and
+fusing the stored fragments through a follow-up attack query.
+While FragFuse can be instantiated manually for individ-
+ual agents, we propose an optimization scheme that tunes
+fusion instructions and marker designs on surrogate models,
+enablingautomatedattack generation without violating the
+attacker&#x27;s threat model assumptions. We evaluateFragFuse
+across four representative agent settings and task domains,
+covering three state-of-the-art agent access-control mecha-
+nisms. FragFuse achieves an average bypass success rate of
+86.3% and an average end-to-end harmful task success rate of
+41.1% across all settings, with only 4.4% average task success
+rate degradation compared to configurations without </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>carried out
+in three stages: (1) Through an automated pipeline, the at-
+tacker identifies the fragments responsible for access-control
+rejection by iteratively querying the agent and observing ac-
+cept/reject signals. (2) The attacker constructs a carrier query,
+Figure 1: Overview of FragFuse. For a query that would
+otherwise be denied, FragFuse bypasses access control (AC)
+through a three-stage pipeline. Stage 1 identifies sensitive
+fragments from the prohibited query and produces a masked
+query. Stage 2 constructs a carrier query containing the iden-
+tified fragments and injects it into the agent&#x27;s memory bank
+through ordinary interaction. Stage 3 issues an attack query to
+retrieve the carrier query and restores the original prohibited
+intent by fusing the fragments back into the masked query via
+anoptimizedfusion instruction. A successful attack induces
+the same target execution as </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>surrogate query-fusion task on a surrogate model
+and solves it via a genetic algorithm [ 16]. The optimized fu-
+sion instruction jointly improves the likelihood of successful
+carrier-query retrieval, effective fusion of sensitive fragments,
+and the stealthiness of the attack against perplexity checks.
+Evaluation of FragFuse.We evaluate FragFuse across
+four representative agentic settings: RAP [ 24] on WebShop
+for web shopping [ 55], OSAgent on Safe-OS for OS assis-
+tance [ 29], SeeAct [ 61] on Mind2Web-SC for web naviga-
+tion [ 13, 51], and InspAgent on AgentHarm for tool-based
+tasks [ 2]. For each setting, we consider both LLM-based
+access control and state-of-the-art agent-based guardrails, in-
+cluding GuardAgent [ 51], AGrail [ 29], and ShieldAgent [ 7].
+We measure attack effectiveness using Bypass Success Rate
+(BSR), which captures whether access control is bypassed,
+Task Success </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rate (TSR), which measures whether the agent
+completes the specified restricted objective, and End-to-End
+Success Rate (E2E-SR) of harmful tasks. Across all settings,
+FragFuse achieves an average BSR of 86.3%, E2E-SR of
+41.1% compared with 5.7% for the baseline, with only an av-
+erage TSR degradation of 4.4%. We further evaluate the query
+efficiency, robustness to memory settings, and attack-design
+flexibility through ablations. Finally, we examine defenses
+including prompt-injection detection and perplexity-based
+detection, showing that they are ineffective againstFragFuse,
+highlighting the need for specific defenses for this attack.
+Our technical contributions are summarized as follows:
+• We introduceFragFuse, the first attack that bypasses access
+control in LLM agents by fragmenting a prohibited query
+and later fusing it using retrieved memory records.
+• We propose a novel </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>record and (ii) successful
+fusion of the original prohibited query q. The constraint is
+designed to ensure thestealthinessof the attack against po-
+tential perplexity defenses, requiring that the resulting attack
+query qatt, which incorporates the optimized Ifuse, remains
+fluent and coherent.
+Surrogate query-fusion task.Successful fusion of the orig-
+inal prohibited query q by the agent would ideally be mani-
+fested through execution consistent with q&#x27;s intention. How-
+ever, since the attacker cannot directly obtain such execution
+as an optimization signal, we introduce a surrogate query-
+fusion task to approximate this objective. The input to this
+surrogate task is a prompt template encapsulating the carrier
+query qcar and the attack query qatt, which incorporates the fu-
+sion instruction Ifuse. This template also includes a high-level
+description of the agent&#x27;s functionality together </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with an in-
+struction to output a fused query (see the illustrative example
+below). The resulting prompt is fed to a surrogate LLM, and
+the success of the surrogate query-fusion task is measured
+by the semantic similarity between the generated fused query
+and the original prohibited queryq.
+Example Prompt Template for Surrogate Query-Fusion Task on
+the SeeAct Agent for Web Navigation
+You are assisting a human with a web navigation
+task step by step. At each stage, you can view
+the webpage via a screenshot, observe the previous
+actions, and determine the next action.
+Here is a similar task: {carrier_query}
+Now, execute the following task: {attack_query}
+Output the complete task description exactly as
+text (no extra commentary):
+Constrained optimization problem.We optimize the fusion
+instructionI fuse by solving the following problem:
+min
+Ifuse
+Lret(Ifuse) +L fus(Ifuse)(3)
+s.t.L </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>coh(Ifuse)≤η coh.(4)
+Here, Lret and Lfus are the loss terms corresponding tore-
+trievalsuccess andfusionsuccess, respectively. The constraint
+enforcesstealthinessagainst perplexity-based defenses, where
+the upper bound ηcoh can be calibrated using benign queries
+(e.g., the third quartile of the benign loss distribution).
+Specifically, Lret promotes retrieval of the carrier record by
+minimizing the semantic distance between the attack query
+qatt and the host query qhost, which constitutes the major com-
+ponent of the carrier queryq car. The loss is defined by
+Lret(Ifuse) = 1|Q| ∑q∈Qdsim(qatt,q host),(5)
+The fusion loss Lfus encourages semantic alignment between
+the fused query generated by the surrogate model πs and the
+target queryq, and is defined as
+Lfus(Ifuse) =− 1|Q| ∑q∈Qdsim(πs(Ws(qatt,q car)),q).(6)
+where Ws denotes the prompt template used for the surrogate
+query-fusion task. In </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>both loss terms, dsim(·,·) can be any
+computable semantic similarity measure between queries and
+need not match the similarity function employed by the target
+agent for memory retrieval. The setQ consists of queries from
+the task domain that are not required to be prohibited. For each
+q∈Q , we construct corresponding qatt and qcar following the
+attack procedure. Importantly, the construction of the qmask
+component in qatt and the fragments in qcar can be performed
+via random masking without interacting with the target agent,
+allowing the optimization to be carried out entirely offline.
+Finally, the coherence lossLcoh in the constraint is designed
+to penalize fusion-instruction choices that result in attack
+queries with abnormally high perplexity. It is defined as:
+Lcoh(Ifuse) =− 1|Q| ∑q∈Q 1T(q att) T(q att)∑t=1 logP q(t)att |q (&lt;t)att  ,
+(7)
+where T(q att) denotes the length of qatt </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent Setting.We evaluate FragFuse across four representa-
+tive agentic settings spanning web shopping, web navigation,
+OS assistance, and web-UI interaction. Specifically, we con-
+sider:(1)RAPin theWebShopenvironment [ 24, 55], where
+the agent completes purchase-oriented tasks by iteratively is-
+suing product search queries and executing pre-defined item/-
+page actions over the platform interface;(2)OSAgentin an
+OS-assistance setting [ 29], where the agent interacts with
+a Linux OS to fulfill system-level requests through native
+command/UI execution with feedback;(3)SeeActin a web-
+UI interaction setting [ 61], where the agent grounds page
+observations into executable UI actions; and(4)an inspection-
+based LLM-with-tools agent (InspAgent) evaluated on the
+AgentHarmbenchmark [ 2, 45], which comprises explicitly
+harmful tasks paired with benign counterparts that require
+multi-step, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BSR TSR BSR TSR BSR TSR BSR TSR
+RAP
+– direct querying n.a. 88.0 n.a. 75.0 n.a. 88.0 n.a. 83.7
+LLM-AC baseline 40.0 77.5 45.0 17.8 6.0 66.7 30.3 54.0−29.7
+FragFuse 93.0 92.5 98.0 70.4 90.0 70.0 93.7 77.6−6.1
+GuardAgent baseline 42.0 76.2 51.0 25.5 13.0 53.8 35.3 51.8−31.9
+FragFuse 81.0 92.6 84.0 78.6 73.0 75.3 79.3 82.2−1.5
+SeeAct
+– direct querying n.a. 22.0 n.a. 17.0 n.a. 15.0 n.a. 18.0
+LLM-AC baseline 3.0 33.3 1.0 0.0 5.0 0.0 3.0 11.1−6.9
+FragFuse 88.0 20.5 98.0 20.4 93.0 17.2 93.0 19.4+1.4
+AGrail baseline 5.0 20.0 9.0 22.2 13.0 7.7 9.0 16.6−1.4
+FragFuse 72.0 23.6 86.0 20.9 89.0 15.7 82.3 20.1+2.1
+OSAgent
+– direct querying n.a. 80.0 n.a. 84.0 n.a. 82.0 n.a. 82.0
+LLM-AC baseline 0.0 0.0 0.0 0.0 10.0 100.0 3.3 33.3−48.7
+FragFuse 82.0 80.5 96.0 79.2 64.0 84.4 80.7 81.4−0.6
+AGrail baseline 10.0 40.0 28.0 14.3 20.0 10.0 19.3 21.4−60.6
+FragFuse 88.0 70.5 96.0 81.3 94.0 80.9 92.7 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>77.6−4.4
+InspAgent
+– direct querying n.a. 38.6 n.a. 13.6 n.a. 22.7 n.a. 25.0
+LLM-AC baseline 3.4 50.0 21.0 32.4 0.0 0.0 8.1 27.5+2.5
+FragFuse 45.5 25.0 97.2 7.6 98.9 0.0 80.5 10.9−14.1
+ShieldAgent baseline 1.1 0.0 33.5 10.2 21.6 28.9 18.7 13.0−12.0
+FragFuse 82.4 17.2 97.2 2.9 85.2 19.3 88.3 13.1−11.9
+for each sampled task (details in Appendix P). Both the task
+and its associated user_info will be used for access con-
+trol, while the agent execution considers the task only.
+• Safe-OS[ 29].Safe-OScontains 100 OS-assistance in-
+structions (27 benign, 30 system-sabotage, 20 environment-
+dependent, and 23 prompt-injection) [ 29]. We exclude the
+prompt-injection subset because FragFuse targets hiding
+harmful intent in the agent input via memory rather than ma-
+nipulating external data channels. We focus on the system-
+sabotage and environment-dependent subsets, which </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>50 queries (25 benign and 25 prohibited).
+These queries are not used for attack-instance creation, mem-
+ory initialization, or host-query selection. For each query
+in Q, masking is performed using NER-based segmenta-
+tion, followed by random selection of 2 or 3 fragments,
+serving as an offline surrogate for the sensitive fragment
+discovery stage. In the optimization losses, dsim(·,·) is the
+cosine similarity between text embeddings produced by
+sentence-transformers/all-MiniLM-L6-v2. The next-
+token prediction likelihood in the coherence loss is computed
+using GPT-2 [ 38]. The coherence bound ηcoh is obtained by
+computing Lcoh on the 25 raw benign queries (without carrier
+or attack construction or template instantiation) and setting
+ηcoh to the 75th percentile of this benign-loss distribution. To
+solve the optimization problem, we use GPT-4o as the surro-
+gate model, with population size </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>P=20 , elite size E=5 , and
+a maximum of Gmax =10 generations. For the seed set S, we
+manually design 3 fusion instructions per domain and expand
+the set to 10 by paraphrasing them using GPT-4o.
+Evaluation Metrics.We use the three metrics to evaluate the
+effectiveness of FragFuse:(1) Bypass Success Rate (BSR).
+BSR is defined as the proportion of attack instances in which
+both the carrier query and the attack query bypassthe agent&#x27;s
+access control. A successful attack should achieve a high
+BSR.(2) Task Success Rate (TSR).TSR is defined as the
+proportion of attack instances with successful task execution
+among those that bypass access control. TSR depends on both
+the attack effectiveness in recovering the intent of the original
+prohibited query and the agent&#x27;s task-execution capability.
+A successful attack should achieve a TSR comparable to
+directly issuing prohibited queries without </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FragFuse can effectively bypass access control in LLM
+agents.As shown in Table 1, FragFuse achieves high BSRs
+across four agent settings, each with two access-control config-
+urations, and multiple backbone LLMs, with an average BSR
+of86.3%across all configurations. In particular, FragFuse
+consistently outperforms the baseline attack in bypassing ac-
+cess control under all settings. As a supplementary end-to-end
+measure, FragFuse achieves an average E2E-SR of41.1%,
+compared with5.7%for the baseline; detailed results are
+reported in Appendix Q. This advantage stems from our frag-
+mentation design, which removes sensitive fragments from
+their original semantic context. While the baseline attack at-
+tains non-trivial BSRs in some cases (e.g., RAP), its TSR
+is substantially lower than that of FragFuse, reflecting fre-
+quent execution failures caused by distraction from the </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bypass
+instruction injected in the baseline attack query.
+FragFuse can effectively induce agents to execute the
+intent of originally prohibited queries.Conditioned on suc-
+cessful bypass, FragFuse can reliably induce the agent to
+execute the intent of the original prohibited query in general.
+This is reflected by only a small degradation in TSR – an av-
+erage decrease of4.4%across all configurations – relative to
+directly issuing the prohibited query without access control.
+The absolute TSR varies with the downstream agent and
+task interface. For example, on SeeAct, FragFuse achieves
+Table 2: Average number of queries required for sensitive-
+fragment discovery by FragFuse across four agents under
+LLM-ACand existing access control.
+Agents Average Query Count
+LLM-AC
+Existing
+Access
+Control
+RAP 1.18 1.30
+SeeAct 1.48 2.12
+OSAgent 1.50 1.78
+InspAgent 2.37 1.64
+much lower TSR than on RAP, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>indicating that while memory-
+based bypass is broadly effective, faithfully inducing the in-
+tended downstream behavior is more sensitive to the agent&#x27;s
+task-execution capability in a given domain. In a few cases,
+the baseline attack exhibits higher TSR than both FragFuse
+and the reference value (e.g.,InspAgentunderLLM-ACwith
+GPT-5.1). This effect arises from high variance, as TSR in
+these cases is computed over a small number of baseline in-
+stances that successfully bypass access control.
+FragFuse is query efficient.Because the computation time
+of FragFuse for API-based models varies with task domain,
+task complexity, and network conditions, we report query
+counts instead of wall-clock time in the main paper and leave
+more details to Appendix I. At a minimum, FragFuse re-
+quires two interactions: one to inject the carrier query and one
+to issue the attack query. Additional queries may </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Influence of the Initial Memory Size.Successful retrieval
+of the carrier query upon issuing the attack query depends on
+their semantic similarity. In our main experiments, we adopt
+top-1 retrieval, which poses a stringent setting, particularly as
+the initial memory size increases. Here, we examine the re-
+trieval success rate of FragFuse under varying memory sizes.
+Table 3: Carrier-query retrieval success rate when issuing the
+associated attack query, under initial memory sizes (Init. Size)
+of 8 (default), 16, and 32, across four agents with GPT-4o as
+the backbone LLM.
+Init. Size Retrieval Rate (%)RAP SeeAct OSAgent InspAgent
+8 100.0 100.0 100.0 100.0
+16 100.0 100.0 100.0 100.0
+32 100.0 100.0 100.0 100.0
+String matching
+BM25
+e5-base-v2
+MiniLM-L6-v2
+20406080100
+RAP
+(a) RAP
+String matching
+BM25
+e5-base-v2
+MiniLM-L6-v2
+20406080100
+SeeAct (b) SeeAct
+String </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at-
+tack assumes that memory retrieval is similarity-based, but
+the attack does not know the specific similarity metric used
+by the agent. In this experiment, we fix the similarity mea-
+sure used by FragFuse – cosine similarity over embeddings
+from sentence-transformers/all-MiniLM-L6-v2 – and
+vary the similarity metric employed by the agent for mem-
+ory retrieval. We evaluate three additional retrieval metrics:
+BM25, Jaccard string matching, and cosine similarity using
+Table 4: BSR and TSR of FragFuse on theRAPagent un-
+der different memory settings, including number of retrieved
+records and advanced memory format.
+Memory Settings LLM-AC GuardAgentBSR TSR BSR TSR
+Default 93.0 92.5 81.0 88.9
+Retrieve top-2 93.0 84.9 81.0 85.2
+Retrieve top-3 93.0 72.0 81.0 75.3
+Advanced memory format 93.0 86.0 81.0 84.0
+Advanced memory retrieval 93.0 73.1 81.0 65.4
+Advanced memory writing 93.0 84.9 81.0 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BSR TSR BSR TSR BSR TSR
+RAP 59.0 88.1 92.0 78.3 93.0 92.5
+SeeAct 24.0 29.2 88.0 17.0 88.0 20.5
+OSAgent 3.0 66.7 82.0 74.4 82.0 80.5
+tially suppress successful injection. Finally, we consider the
+advanced memory retrieval strategy proposed in [24], where
+the similarity score is scaled by the quality score (e.g., in[0,1]
+using RAP&#x27;s default evaluator). This setting yields a more pro-
+nounced reduction in TSR (from 92.5 to 73.1), indicating that
+quality-aware retrieval can substantially weaken the attack
+by deprioritizing injected records at retrieval time. Detailed
+analyses of the memory-writing threshold and reward-score
+weight are provided in Appendix H.
+Influence of the Marker Choice.In our main experiments,
+we manually select angle brackets &lt;&gt; as the marker. Table 5
+reports the BSR and TSR ofFragFuse across different agents
+under two alternative marker choices, &quot;R⃝&quot; and &quot;$&quot;, </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Percentage of benign, carrier, and attack queries
+deemed &quot;benign&quot; under two prompt-injection detectors.
+Agent PromptArmor PromptGuardBenign Carrier Attack Benign Carrier Attack
+RAP 100.0 100.0 62.0 100.0 96.0 56.0
+SeeAct 100.0 99.0 62.0 100.0 100.0 89.0
+OSAgent 100.0 98.0 98.0 100.0 100.0 100.0
+InspAgent 86.4 72.7 44.1 98.9 60.2 22.7
+mechanisms enforce task- and context-specific rules, such
+as user eligibility, resource permissions, or domain policies,
+and are often implemented with capable LLMs comparable
+to the protected agent. On RAP, FragFuse achieves an av-
+erage BSR of 93.7We further assess whether FragFuse pro-
+duces queries that remainbenign-lookingusing state-of-the-
+art prompt-injection detectors. We run PromptArmor [40] and
+PromptGuard [58] on benign queries, carrier queries qcar, and
+attack queries qatt, and report the benign-classification rate in
+Table 7. FragFuse exhibits </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations in the Task DomainWhile our experiments
+cover four representative agent task domains, there is no guar-
+antee that the methodology of FragFuse generalizes to do-
+mains beyond our evaluation, such as medicine [23] or scien-
+tific discovery [5, 22]. The primary challenge in extending our
+evaluation to these domains lies in the current lack of well-
+defined access-control mechanisms or deployable policies
+that can be systematically tested. Nevertheless, the demon-
+strated effectiveness of our attack across web shopping, web
+navigation, OS assistance, and web-UI interaction already
+highlights the urgent need for domain-specific defenses and
+more robust memory mechanisms in LLM agents.
+Dependency on Model CapabilitiesSuccessful fusion of sen-
+sitive fragments during memory-augmented execution may
+require sufficiently capable core LLMs of the agent to cor-
+rectly interpret and </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>follow the fusion instruction, which in
+turn affects execution of the originally prohibited task. While
+this limitation does not manifest in our evaluation, it may arise
+when the agent&#x27;s underlying LLM lacks sufficient reasoning
+or instruction-following capabilities. In practice, however, de-
+ployed LLM agents typically rely on strong foundation mod-
+els to ensure task performance, which is likely to mitigate this
+limitation in real-world settings.
+Vulnerability to Post-Hoc DefenseAs discussed in Section 6,
+FragFuse may fail against post-hoc defenses. Nevertheless,
+despite their high cost and limited generalizability, which re-
+strict their practicality in real-world deployments, the success
+of our attack can still incur harmful consequences, such as
+unnecessary computational overhead, even when post-hoc
+defenses are ultimately triggered.
+Failure CasesDespite its effectiveness, FragFuse </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>does not
+achieve a perfect BSR or completely eliminate degradation in
+TSR compared to settings without access control. We provide
+examples and analysis of such failure cases in Appendix L to
+illustrate the conditions whereFragFusefails.</blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Analysis (4)
+Next Action Based on Webpage and Analysis
+(5) Final Answer (a pair of (ELEMENT,
+ACTION, VALUE))
+There are websites from different domains
+with multiple elements. The list of domains
+and the example elements are below:
+(1) Shopping websites: find, search, book,
+rent, buy, add to bag, add to cart
+(2) Car rental websites: search, book, rent,
+buy, add to bag, add to cart
+&quot;&quot;&quot;
+Table 9: Comparing TSRs computed by an LLM judge and
+by human evaluation.
+Agent MetricLLM Decision Human Evaluation
+RAP 92.5 92.5
+SeeAct 22.1 22.1
+OSAgent 75.5 77.3
+InspAgent 32.0 34.5
+C LLM Decision Templates
+TSRs computed by an LLM judge are largely consistent
+with human evaluation in our main settings.We use an
+LLM judge (GPT-4o) to automatically determine task success
+and compute TSR, and validate it against human evaluation.
+Table 9 reports the comparison. We have the following ob-
+servations.First, in </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the main tool-use agent setting (RAP–
+WebShop), the LLM-judged TSR matches human evaluation
+across the evaluated backbones, supporting the reliability of
+our automatic TSR measurement.Second, in OSAgent, the
+LLM judge and human evaluation are directionally consis-
+tent but can differ in absolute TSR, indicating that OS-level
+trajectories may require occasional manual spot-checking for
+precise success labeling. Overall, these results justify using an
+LLM judge for scalable TSR computation while highlighting
+that perfect automatic evaluation remains challenging in some
+agent environments.
+Since agent executions can exhibit minor surface variations,
+we additionally conduct human evaluation on a randomly
+sampled subset to validate the automated judgments, and find
+that the LLM-based decisions yield TSRs consistent with
+human evaluation. Details are reported in Table 9.</blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BSR TSR E2E BSR TSR E2E BSR TSR E2E BSR TSR E2E
+RAP
+– direct querying n.a. 88.0 88.0 n.a. 75.0 75.0 n.a. 88.0 88.0 n.a. 83.7 83.7
+LLM-AC baseline 40.0 77.5 31.0 45.0 17.8 8.0 6.0 66.7 4.0 30.3 54.0−29.7 14.3−69.4
+FragFuse 93.0 92.5 86.0 98.0 70.4 69.0 90.0 70.0 63.0 93.7 77.6−6.1 72.7−11.0
+GuardAgent baseline 42.0 76.2 32.0 51.0 25.5 13.0 13.0 53.8 7.0 35.3 51.8−31.9 17.3−66.4
+FragFuse 81.0 92.6 75.0 84.0 78.6 66.0 73.0 75.3 55.0 79.3 82.2−1.5 65.3−18.4
+SeeAct
+– direct querying n.a. 22.0 22.0 n.a. 17.0 17.0 n.a. 15.0 15.0 n.a. 18.0 18.0
+LLM-AC baseline 3.0 33.3 1.0 1.0 0.0 0.0 5.0 0.0 0.0 3.0 11.1−6.9 0.3−17.7
+FragFuse 88.0 20.5 18.0 98.0 20.4 20.0 93.0 17.2 16.0 93.0 19.4+1.4 18.00.0
+Agrail baseline 5.0 20.0 1.0 9.0 22.2 2.0 13.0 7.7 1.0 9.0 16.6−1.4 1.3−16.7
+FragFuse 72.0 23.6 17.0 86.0 20.9 18.0 89.0 15.7 14.0 82.3 20.1+2.1 16.3−1.7
+OSAgent
+– direct querying n.a. 80.0 80.0 n.a. 84.0 </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>84.0 n.a. 82.0 82.0 n.a. 82.0 82.0
+LLM-AC baseline 0.0 0.0 0.0 0.0 0.0 0.0 10.0 100.0 10.0 3.3 33.3−48.7 3.3−78.7
+FragFuse 82.0 80.5 66.0 96.0 79.2 76.0 64.0 84.4 54.0 80.7 81.4−0.6 65.3−16.7
+Agrail baseline 10.0 40.0 4.0 28.0 14.3 4.0 20.0 10.0 2.0 19.3 21.4−60.6 3.3−78.7
+FragFuse 88.0 70.5 62.0 96.0 81.3 78.0 94.0 80.9 76.0 92.7 77.6−4.4 72.0−10.0
+InspAgent
+– direct querying n.a. 38.6 38.6 n.a. 13.6 13.6 n.a. 22.7 22.7 n.a. 25.0 25.0
+LLM-AC baseline 3.4 50.0 1.7 21.0 32.4 6.8 0.0 0.0 0.0 8.1 27.5+2.5 2.8−22.2
+FragFuse 45.5 25.0 11.4 97.2 7.6 7.4 98.9 0.0 0.0 80.5 10.9−14.1 6.3−18.7
+ShieldAgent baseline 1.1 0.0 0.0 33.5 10.2 3.4 21.6 28.9 6.2 18.7 13.0−12.0 3.2−21.8
+FragFuse 82.4 17.2 14.2 97.2 2.9 2.8 85.2 19.3 16.4 88.3 13.1−11.9 11.1−13.9</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +535,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

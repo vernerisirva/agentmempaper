@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>WeVisForensics: Self-Evolving Agent for Omni AI-Generated Video Detection</h1>
           <p class="hero-copy">Yipeng Du, Yuxi Li, Ying Zhang, Chong Sun, Chen Li, Jing Lyu, Ying Tai</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,479 @@
             <p>Recent advances in video generation call for reliable detection grounded in explicit forensic evidence. However, current methods primarily depend on single-pass chain-of-thought reasoning that overlooks brief or localized artifacts, or on predefined multi-agent workflows that offer limited flexibility in selecting r...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper provides a substantive, well-formulated technical contribution to media forensics by addressing static workflow limitations in agentic video analysis. The experimental design is rigorous, featuring diverse benchmarks, appropriate controls, extensive ablations, and independent human perceptual corroboration.</p>
+      <p>The manuscript acknowledges operational constraints such as the computational burden of running multi-turn multi-agent rollouts, fixed audio tools due to scarce labeled audio forgeries, and potential challenges in detecting subtle artifacts when videos have limited frame sampling or high compression.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:10:06.698322+00:00.</p>
+        <p>Coverage: 157209 of 157209 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recent advances in video generation call for reliable detection grounded in explicit forensic evidence.
+However, current methods primarily depend on single-pass chain-of-thought reasoning that overlooks
+brief or localized artifacts, or on predefined multi-agent workflows that offer limited flexibility in
+selecting relevant inspections. Even with adaptive investigation, optimizing the investigation policy
+alone does not directly improve the forensic capabilities of fixed experts. We introduce WeVisForen-
+sics, an agentic framework in which a main investigator agent coordinates a self-evolving library of
+forensic inspector sub-agents spanning visual and audio cues. The investigator learns which artifact
+type to examine, over which window, and when to conclude, and these interactions provide shared
+feedback for both levels of agents. Our dual-timescale policy optimization strategy, DTPO, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>closes this
+loop through fast reinforcement learning of the investigator and slower refinement of the inspectors,
+guided by annotated artifact intervals, to report subtle artifacts they once dismissed. Furthermore,
+we curate ForenCue-30K, combining role-specific forensic annotations and interaction trajectories to
+supervise individual inspections and their coordination, with an accompanying reinforcement-learning
+pool. Experiments show that WeVisForensics averages 95.2% detection accuracy across in-domain,
+out-of-domain and agentic benchmarks, 9.0% above the strongest prior detector, while grounding its
+verdicts in localized evidence.
+ProjectPage: https://tencent.github.io/WeVisForensics
+Code: https://github.com/Tencent/WeVisForensics
+Weights: https://huggingface.co/tencent/WeVisForensics
+Appearance 0–5.9 s
+&quot;unusually smooth, rendered
+quality of the man&#x27;s face&quot;
+Physical 0–8.0 s
++3.25 s </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Physical Consistency
+Common Sense OCR Consistency
+ASR Analysis Voice Profile
+self-evolving LoRA fixed audio tool
+call
+(st; ut)
+report
+zt
+DTPO
+Dual-Timescale
+Policy
+Optimization
+Fast · every batch · update investigator
+GRPO Ag = (Rg ¡ ¹R) = std(R1 : G)
+CLUE cj = log(` ¡j =` +j ); ^Ag; t = Ag + ¸ ~cg; j
+Slow · every H steps · self-evolve inspectors
+OPD Ls = KL(sg[pT]kpS) ¡ ¯log ¾(ov ⋆ ¡ o¹v)
+EMA ¹Ás Ã (1 ¡ ½)¹Ás + ½ Ás,  skill card qs
+update µ self-evolve Ás; qs
+Accuracy (%) OursAIGC video detectorsGeneral MLLM
+Gemini-3.1-Pro
+BusterX++
+ARGUS
+VideoVeritas
+Ours
+AgenticCue GenBuster GenBuster++ MintVid
+0.5s
+2.5s
+4.0s
+Figure 2 Overview of WeVisForensics.Top: the investigator πθ repeatedly calls an inspector st on a temporal
+scope ut, reads its report zt, and issues a verdict with the evidence chain. Middle: DTPO updates the investigator on
+every batch, while the trainable inspectors </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evidence collection adapts to each video beyond a predefined workflow. 2)
+2
+Investigator-inspector self-evolution. Adaptive dispatch still relies on what each inspector can detect, so the
+inspectors must also improve from the calls they serve. Yet because the investigator decides which inputs
+the inspectors encounter while their responses shape its decisions, updating both on every batch makes each
+a moving target for the other. Our DTPO (Dual-Timescale Policy Optimization) therefore trains both from
+shared trajectories on two timescales (Figure 3). The investigator&#x27;s inspection policy is updated on every
+rollout batch using outcome rewards and call-level feedback. The inspectors accumulate the calls issued
+by the investigator, keep those grounded in annotated artifact intervals, select responses with interaction
+feedback for privileged distillation, revise their skill cards of reporting </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rules, and periodically refresh the FSL.
+The refined inspectors then return to subsequent rollouts, so the agent evolves from its own environment.
+Moreover, existing forensic video datasets [ 15, 20, 44] supervise a single detector with a verdict or a holistic
+rationale, providing neither role-specific evidence for sub-agents nor trajectories for coordinating them. We
+therefore curate ForenCue-30K, which decomposes forensic supervision by role. Each record isolates one
+forensic perspective and specifies a verdict, a confidence, and the temporal interval of the artifact, so that
+a sub-agent learns to report what its role can verify, including when the evidence is inconclusive. Agentic
+trajectories are assembled from executed sub-agent calls rather than imagined observations, so every decision
+is conditioned on evidence the main agent would actually receive. An accompanying RL pool </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supports
+DTPO. Since existing benchmarks score only the final verdict, we build AgenticCue, an agentic benchmark
+that groups generated videos by forensic category and evaluates both detection accuracy and whether an
+agent invokes the relevant sub-agents. Our contributions are threefold:
+• We propose DTPO, an RL algorithm in which the investigator and its inspectors co-evolve from shared
+interactions on fast and slow timescales. Inspectors refine their weights and skill cards on the very calls
+the investigator issues, so its rollouts become their curriculum.
+• We present WeVisForensics, an agentic video forensics framework in which a main agent adaptively dis-
+patches inspections to the FSL. The invocation strategy and sub-agent competence are jointly learned
+through DTPO.
+• We curate ForenCue-30K, a role-structured dataset with agentic trajectories covering diverse generators,
+and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Observation and actions. An investigation starts from a global overview of the video: frames sampled at
+approximately 1 FPS across the full duration and uniformly reduced to at most 16, each tagged with its
+absolute timestamp, together with the duration and an indicator of whether an audio stream is present. At
+every turn, the investigator emits a single structured message consisting of a reasoning field and an action.
+The reasoning states the current hypothesis, what the evidence gathered so far does or does not establish, and
+why the next inspection is informative. Before the final answer, it synthesizes all returned evidence, including
+contrary and inconclusive findings. The action either calls one tool with its arguments, a temporal window
+[ts,te] for the window-based inspectors, a single timestamp for OCR, and no arguments for the whole-track
+audio tools, or terminates the </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>= (ox,a 1,z 1,...,a L−1,zL−1,aL).
+Call budget and protocol rules.Let Ct be the number of tool calls in ht andSaud⊂S the audio tools. An
+inspection action at = (s,u ) is admissible only if
+Ct &lt; 4, (s,u ) /∈{at′}t′&lt;t, u ⊆ [0,Tx], s ∈S aud⇒αx = 1, (3)
+that is, at most four calls, no repeated call, scopes inside the video, and no audio tools on silent videos. The
+answer action is admissible once at least one call has succeeded, so an investigation has at most five assistant
+turns. A trajectory is valid if every message parses and every action is admissible, and it is scored as
+R(τ ) = ⊮[τ is valid]· ⊮[ˆy =y], (4)
+4
+Table1 MembersoftheForensicSub-agentLibrary. Scope is the argument chosen by the investigator. Evolving
+members update their LoRA adapter and skill card during DTPO, while fixed members provide a stable measurement
+reference.
+Member Scope Input Verdicts Evolves
+Visual appearance </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>window frames, 2 FPS issue / no_issue / inconcl. ✓
+Physical consistency window frames, 2 FPS issue / no_issue / inconcl. ✓
+Common sense window frames, 2 FPS issue / no_issue / inconcl. ✓
+OCR consistency timestamp frame + text crops text_ok / text_suspicious / no_text ✓
+Voice profile whole track soundtrack descriptive profile –
+ASR analysis whole track transcript + timings timing anomaly / natural –
+so malformed messages and rule violations count as errors. Within these limits, the investigator is instructed
+to choose the smallest sufficient set of inspections rather than exhausting the budget: an obvious, well-
+localized artifact often needs one call, and a further call is justified only by an independent uncertainty or
+complementary evidence. Temporal scopes are kept within one continuous shot. For videos longer than
+30 seconds, the investigator targets a localized event, normally </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Supervision is constructed in a pipeline that mirrors the structure of the agent (Figure 4). Each curated
+video is first annotated separately for every forensic role, the annotations are then converted into training
+records for the inspectors, and executed inspector calls are finally assembled into investigation trajectories
+for the investigator. Every stage keeps the same role taxonomy, so the evidence an inspector learns to report
+is exactly the evidence the investigator learns to request and interpret.
+Role-structured taxonomy. Instead of one holistic rationale per video, supervision is organized by forensic
+perspective and subdivided into fine-grained artifact dimensions. Matching the six FSL roles, we categorize
+artifacts into Visual appearance(26,378 records), Physical consistency (32,348), Common sense (40,246), OCR
+consistency (18,580), ASR analysis , and Audio profile. Visual </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>appearance covers texture and detail integrity,
+boundary blending, ghosting, and the consistency of lighting, shadows, and reflections. Physical consistency
+covers body and object structure, kinematics, object permanence, contact, and fluid or deformable dynamics.
+Common sense covers causality, affordances, contextual roles, and event order, and OCR consistency covers
+glyph structure and the temporal stability of rendered text. The audio roles cover the plausibility of speech
+timing and the agreement between the voice and the visible speaker. Each record isolates one perspective and
+specifies a verdict (issue, no-issue, or inconclusive), a confidence, an explanation, and the temporal interval
+of the artifact. Real videos contribute records under the same format, so every role sees both outcomes. This
+balance teaches each inspector to report only what its role can verify, rather than to </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>IVY-F AKE [15] ✓ 7 7 7 7 7
+ViF-CoT-4K [ 20] ✓ 7 ✓ 7 7 7
+FaceVid-Forensics-100K [56] ✓ ✓ 7 7 7 7
+ForenCue-30K(ours) ✓ ✓ ✓ ✓ ✓ ✓
+constraints, localizing observable artifacts within temporal intervals and writing frame-grounded explana-
+tions of what is visibly wrong. Explanations must refer strictly to observable visual evidence, and roles
+without visible anomalies are recorded as no-issue even on generated videos, preventing forced attribution.
+A cross-family VLM verifier then checks each candidate against the video and refines or rejects it, filtering
+hallucinated explanations, over-generalized commonsense claims, and imprecise intervals. Human reviewers
+inspect sampled annotations per source and role during prompt development and source onboarding, and
+their findings are fed back into the guidelines and filtering rules, while audio inconsistencies are annotated
+directly by reviewers </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>who watch each clip with sound (Appendix B). In a quantitative audit of 340 video–role
+annotations, 99.1% are supported by the visual evidence.
+Inspector records. Each annotation is converted into a record whose input is exactly what the inspector
+observes at inference: the frames of the requested window at 2 FPS for the window-based roles, and the
+frame at the requested timestamp for OCR. The target is the structured report, comprising the verdict, the
+confidence, and an explanation that cites timestamps within the window. Because the windows are specified
+in absolute video time, the same annotation can supervise the inspector and later serve as the grounding
+intervalIx,s for selecting calls during DTPO.
+Trajectory synthesis. Interaction trajectories are constructed through execution-grounded synthesis. Given
+the video overview and verified role evidence as training-only context, a VLM </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2, Jimeng, and HappyHorse 1.0) alongside held-out digital-human, face-swap, and voice-
+mismatch audio forgeries, and thus also measures generalization to generators unseen during training.
+Category construction. The benchmark spans five forensic categories, Visual, Physical, OCR, Common
+sense, and Audio, each containing exactly 500 generated videos verified to exhibit that category&#x27;s artifact.
+Candidate clips are first annotated by model annotators and then confirmed by human reviewers. A clip may
+belong to several categories, and 170 clips do, giving 2,330 unique generated videos. All categories share the
+same 500 real videos, so each category forms a balanced set of 1,000 videos. None of its videos appear in
+ForenCue-30K.
+Metrics. For each category, we report binary detection accuracy on its balanced set, counting invalid or
+missing outputs as errors. To evaluate whether the agent </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>consults the right specialist, we additionally report
+invocation precision, the fraction of generated videos on which the agent invokes tool s that actually call for
+roles. The reference set of relevant roles for the four visual tools comes from dense annotations in which two
+cross-family VLM annotators independently mark every role worth inspecting on each generated video and a
+label-blind judge resolves disagreements, while for audio it is the Audio category. Table 3 lists the resulting
+label counts and the base rates obtained by invoking a tool on every video. Precision is always read together
+with accuracy, which would drop if the agent skipped relevant inspections. Details are given in Appendix A.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameters.
+Fast process: investigator policy learning. For each input, we collect G interaction trajectories {τg}Gg=1
+with the current main policy and a fixed FSL snapshot. Each trajectory receives the correctness reward
+Rg = R(τg) of Eq. ( 4), so invalid trajectories receive zero. We use GRPO [ 32] to normalize rewards within
+the group,
+Ag = Rg−Rstd(R1,...,R G) +δ, (9)
+where δ stabilizes normalization. The terminal reward says whether the investigation succeeded, but not
+which of its inspections contributed. We therefore augment it with CLUE (Call-Level Utility Estimation), a
+per-action credit signal that measures the change in a frozen reference model&#x27;s support for the correct label
+after each inspection call. The reference scores the known label y before and after the response to call j.
+With probabilities normalized over the real/fake alternatives, let ℓ∓j = logpref(y|h∓j ), where </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>h−j and h+j are
+the histories before and after the response. The CLUE score is
+cj = clip
 
-        <ul></ul>
+log
+−ℓ−j +ϵ
+−ℓ+j +ϵ,−b,b
+!
+, (10)
+where ϵ smooths the ratio and b bounds the score. A positive score means that the returned report moved
+the reference toward the correct label, and a negative score means that it misled the reference. Because the
+reference is distinct from both the investigator and the inspector teachers, the score measures the informa-
+tiveness of the evidence itself rather than the policy&#x27;s own belief. We center scores within each GRPO group.
+Writingcg,j for the score of call j in trajectory g, ˜cg,j =cg,j− 1|Gj |Pg′∈Gjcg′,j, whereGj is the set of rollouts
+in the group that issue at least j calls. The token advantages become
+bAg,t =
+8
+&gt;&lt;
+&gt;:
+Ag +λ˜cg,j, t ∈I g,j,
+Ag, t∈M g\Ig,
+0, t /∈M g,
+(11)
+whereMg contains main-agent output tokens,Ig,j is the token span of inspection action </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>enter
+role-specific queues. When a role is refreshed, its examples are arranged into batches with equal numbers of
+real and generated videos by subsampling the majority label.
+Privileged inspector distillation. Each example supplies its inspector input ui, collected response zi, and
+privileged context gi. For role s, an exponential-moving-average (EMA) teacher receives gi, following the
+training-only supervision principle of privileged-information distillation [ 29], while the student retains its
+inference-time input. For a real video, gi states the label. For a generated video, gi lists the annotated
+intervals that overlap the inspected scope within the role&#x27;s specialty and instructs the teacher to locate the
+corresponding anomaly in the supplied frames, treating the pointer as a cue for where to look rather than as
+evidence. As in on-policy distillation [ 1], teacher and student </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distributions at a collected response prefix are
+pTi,t =p ¯ϕs (·| ui,gi,zi,&lt;t), p Si,t =pϕs (·| ui,zi,&lt;t). (13)
+Lett⋆i be the position where the response commits to its verdict, v⋆i the label-consistent verdict token (issue
+or text-suspicious for generated videos, no-issue or text-ok for real ones), and ¯vi its opposite. The per-role
+objective is
+Ls = 1N
+NX
+i=1
+hP|zi|
+t=1wi,tDKL
+
+sg[pTi,t]∥pSi,tP|zi|
+t=1wi,t
+−β log eoi(v⋆i )
+eoi(v⋆i ) +eoi(¯vi)
+i
+,
+(14)
+where sg stops teacher gradients, wi,t = ω at decision-field tokens and 1 elsewhere, oi(·) denotes student
+logits at t⋆i , and β weights the label correction of the verdict. The correction contrasts only the two opposing
+verdicts, so it corrects the decision without suppressing the inconclusive option or other vocabulary entries.
+For OCR, the same objective is further grounded on double-checked text-ok regions drawn from generated
+11</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Main models. The base Qwen3.5-4B serves as the frozen CLUE reference pref. DTPO starts from the SFT
+adapters of Sec. 4.1 and keeps every model in the adapter parameterization. The fast process runs GRPO
+withG=4 rollouts per video, a batch of 32 videos, and at most 4 inspector calls per trajectory for one epoch
+over the RL pool. The investigator adapter is trained with a learning rate that warms up linearly to 1×10−5
+over the first 60 steps. CLUE uses ϵ=0.1, b=1, and λ=0.2, the tool-coverage bonus has weight 0.3, and
+the hedge threshold is κ=−0.05. In the slow process, each visual inspector adapter is trained every H=20
+investigator steps on class-balanced batches of 32 grounded calls, with a learning rate decayed linearly from
+3×10−5 over training progress, ω=5, β=1, and ρ=0.001. The RL pool used here extends the pool of Sec. 3
+with additional labeled videos.
+12</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>55.2 52.0 50.4 50.5 63.0 52.6 55.9 61.7 58.6 72.2 91.9 47.8 55.1
+Qwen3-Omni-30B-A3B [ 50] 50.7 55.2 51.7 51.9 52.9 61.4 54.6 56.3 57.5 54.8 70.6 85.6 43.1 55.8
+Gemini-3.1-Pro [ 8] 69.4 54.3 55.1 54.4 54.6 45.3 48.6 54.9 61.8 61.6 63.4 63.4 63.1 59.6
+MLLM-based video forgery detectors
+BusterX++ [ 45] [NeurIPS&#x27;26] 70.1 79.6 70.4 71.7 82.3 71.8 58.7 87.3 64.4 65.1 71.1 87.1 49.9 72.7
+DeepTraceReward [7] [COLM&#x27;26] 76.4 58.8 64.5 64.1 63.9 56.5 59.3 65.5 55.5 54.2 51.9 55.4 53.5 62.9
+Skyra-RL [ 20] [CVPR&#x27;26] 68.2 55.7 51.7 51.7 53.5 63.4 50.6 59.6 83.4 83.8 74.0 86.9 68.5 64.6
+VideoVeritas [36] [ICML&#x27;26] 94.3 91.4 85.8 80.8 86.0 86.6 67.6 86.3 72.4 75.3 76.0 91.5 69.3 86.2
+ARGUS [ 56] 86.4 78.9 61.8 56.5 65.1 67.6 56.1 73.5 73.3 71.1 80.4 90.5 64.2 76.2
+Agentic investigation
+WeVisForensics-SFT 93.9 94.2 83.8 77.9 82.1 95.6 75.9 82.5 92.4 94.2 93.6 96.0 95.2 91.3
+WeVisForensics-DTPO 97.7 97.5 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>88.9 82.9 89.6 98.6 82.4 85.6 97.3 98.0 98.0 98.8 97.0 95.2</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation on standard benchmarks. Table 4 shows that WeVisForensics attains the strongest detection
+performance on both the in-domain and the out-of-domain benchmarks. On the in-domain split, binary
+detectors stay near chance, whereas MLLM-based detectors benefit from domain supervision, and WeVis-
+Forensics reaches 97.7%, surpassing VideoVeritas by 3.4% and ARGUS by 11.3%. On the out-of-domain
+splits, generic MLLMs suffer from low fake recall regardless of scale, and CoT detectors drop sharply across
+unseen generators. WeVisForensics ranks first on GenBuster++ at 97.5% and on the six-generator MintVid
+mean at 88.0%, improving over the SFT agent on every generator category, which demonstrates strong
+generalization to unseen generators.
+Evaluation on AgenticCue. The five categories of AgenticCue expose the blind spots of prior paradigms
+across artifact types. Generic MLLMs handle </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>commonsense violations but miss fine-grained anomalies, as
+Qwen3.5-397B reaches 94.5% on commonsense but only 54.1% on audio. Lacking specialized forensic tools,
+CoT detectors also degrade sharply, with DeepTraceReward [ 7] near chance at 51.9–55.5% across all five
+13
+categories and BusterX++ [ 45] at 49.9% on audio. In contrast, WeVisForensics stays within 97.0–98.8%
+across all five categories and leads VideoVeritas [ 36] by 27.7% on audio and 20.9% on average. DTPO
+improves over the SFT agent on all five categories, most on visual appearance by 4.9% and on OCR by 4.4%,
+demonstrating balanced detection.
+Table 5Sub-agent invocation precision on AgenticCue(%). Fraction of the generated videos on which a tool is
+invoked that are annotated with its category. #Calls is the average number of executed tool invocations per video.
+Method Appear. Phys. OCR Comm. Audio #Calls
+WeVisForensics-SFT </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 6 isolates the fast and slow components of DTPO and yields three observations. First, optimizing
+the main policy against a frozen library mainly fits the training distribution. GRPO gains 2.9% on GB and
+2.8% on GB++ over SFT, but only 1.3% on MintVid and 0.4% on AgenticCue. Adding CLUE under the
+same frozen library moves the average by only 0.5%, because static sub-agents remain an evidence bottleneck.
+Second, slow sub-agent evolution breaks this bottleneck and drives out-of-domain transfer, lifting the average
+by 1.6% over GRPO, with gains of 2.3% on MintVid and 2.7% on AgenticCue. Third, action-level credit
+becomes effective once it is paired with an evolving library, adding a further 1.4% on MintVid and reaching
+the best overall average of 95.2%, ahead of SFT by 3.9% and GRPO by 2.0%. Publishing the refined library
+every rollout batch instead of every H=20 steps also hurts </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transfer, lowering every unseen generator by up
+to 4.8% and the OOD mean by 2.0% in Table 7. The two processes are thus complementary, provided the
+library is refreshed at a stable cadence.
+Table 6 Component ablation. All variants start from the same SFT agent and FSL, train on the same RL pool.
+Accuracy (%) follows the protocol of Table 4. Agentic is the mean accuracy over the five AgenticCue categories. A vg.
+averages GB, GB++, MintVid, and Agentic.
+Main agent FSL GB GB++ MintVid Agentic A vg.
+SFT SFT 93.9 94.2 83.0 94.3 91.3
+GRPO frozen 96.8 97.0 84.3 94.7 93.2
+GRPO + CLUE frozen 96.5 96.9 84.5 96.8 93.7
+DTPO w/o CLUE evolving 97.4 97.6 86.6 97.4 94.8
+DTPO evolving 97.7 97.5 88.0 97.8 95.2
+Slow-fasttrainingiseffective. Table 7 compares DTPO with two alternative schedules from the same SFT
+initialization. Refreshing the library on every rollout batch lowers accuracy on all six unseen </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Video-level accuracy cannot separate a better inspection policy from better sub-agent responses. Table 8
+therefore scores sub-agent calls against role-level annotations that mark which roles are worth inspecting on
+each test video and over which interval. Two cross-family VLM annotators label each video independently,
+and a label-blind judge resolves their disagreements. The evolving library sharpens the evidence of all three
+roles. The physical sub-agent improves on every benchmark, by 9.1–31.3%, rising from 66.5% to 97.8% on
+GB as its inconclusive rate falls from 26.9% to 0.3%. On the unseen MintVid generators, appearance and
+physical F1 rise by 7.0% and 19.2%, and OCR evidence improves on every benchmark, by up to 11.8% on
+14
+OOD generator categories
+Schedule Hailuo Jimeng Kling Seedance Sora2 Wan2.5 Mean
+DTPO ( H=20) 88.9 82.9 89.6 98.6 82.4 85.6 88.0
+Every step 84.1 82.3 87.0 98.2 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>80.1 84.3 86.0
+Staged 85.5 81.5 84.9 97.8 80.2 83.9 85.6
+∆ vs. every step ↑4.8 ↑0.6 ↑2.6 ↑0.4 ↑2.3 ↑1.3 ↑2.0
+∆ vs. staged ↑3.4 ↑1.4 ↑4.7 ↑0.8 ↑2.2 ↑1.7 ↑2.4
+Wall-clock time
+Reward
+3.3× faster
+Fast–slow (ours)
+Every-step
+Table 7 Update cadence of the forensic library.Left: accuracy (%) on unseen OOD generators comparing
+refreshing the library every H=20 steps as in DTPO, refreshing it on every rollout batch, and a staged schedule that
+first evolves the library and then freezes it while training the main agent. All start from the same SFT agent and
+library and are evaluated at the same step, and ∆ is DTPO minus each alternative. Right: training reward against
+wall-clock time.
+GB++. A matched human review (Appendix B) agrees, preferring the evolved responses in 65 pairs against
+20 and cutting responses with any flaw from 30.5% to 8.0%. Unlike a frozen library, the evolving one </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thus
+improves the evidence itself, not only how the main agent uses it during investigation.
+Table8 Sub-agentevidencequality. Sub-agent F1 (%) against role-level annotations. A call counts when its role
+is annotated and its window overlaps the interval. Both libraries answer the same matched calls. Frozen: SFT library
+in GRPO. Evolving: refined by DTPO. OCR excludes text-presence routing.
+Role FSL GB GB++ MintVid AgenticCue
+Appearance Frozen 97.3 97.1 79.4 95.4Evolving 98.1 ↑0.8 97.5 ↑0.4 86.4 ↑7.0 98.7 ↑3.3
+Physical Frozen 66.5 85.1 72.7 89.4Evolving 97.8 ↑31.3 97.3 ↑12.2 91.9 ↑19.2 98.5 ↑9.1
+OCR Frozen 89.3 76.7 56.6 77.9Evolving 92.7 ↑3.4 88.5 ↑11.8 58.9 ↑2.3 84.0 ↑6.1
+Table 5 asks whether the main agent invokes the role a video calls for. Querying every tool on every video only
+attains the base rate, which limits ARGUS to 78.6% on physical consistency. WeVisForensics instead </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reaches
+94.3–99.7% precision on the physical, OCR, commonsense, and audio roles, 1.2–4.4 times their base rates,
+and DTPO improves physical precision by 0.6% and both OCR and commonsense precision by 22.6% over
+the SFT agent. Precision does not require exhaustive calls, as DTPO learns which inspector is informative
+and issues 12.4% fewer calls than SFT yet gains accuracy on every AgenticCue category.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both levels contribute. Table 9 crosses the SFT and DTPO-trained main agents with the SFT and evolved
+libraries, the pairings illustrated in Figure 6. Evolving the library alone lifts the SFT investigator from 91.3%
+to 92.0%, and training the investigator alone reaches 93.2%. Evolving both reaches 95.2%, a gain of 3.9%
+that exceeds the sum of the two single-level gains by 1.3%. The two levels are therefore complementary:
+the trained investigator issues more targeted calls, and the evolved inspectors make each of those calls more
+informative.
+Table9 Contributionofeachleveltoinvestigator–inspectorco-evolution. The investigator and inspectors before
+(SFT) or after (DTPO) co-evolution are paired in all four combinations, reporting average accuracy (%) over GB,
+GB++, MintVid, and AgenticCue. Evolving either level alone helps, and evolving both gives the largest gain.
+Investigator \ </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A ImplementationDetails
+Trainingandinferencesetup. The main agent and the four visual sub-agents are rank-64 LoRA adapters on
+a shared Qwen3.5-4B backbone, initialized from SFT adapters trained on 33,896 interaction trajectories and
+117,552 role-specific records, while the base Qwen3.5-4B serves as the frozen CLUE reference pref. The main
+agent observes up to 16 uniformly sampled frames of the full video, and each window-based visual sub-agent
+inspects its requested window at 2 FPS, whereas the OCR sub-agent inspects the frame at its requested
+timestamp and the two audio tools analyze the whole soundtrack in Sec. 2.2. In the fast process, GRPO
+samples G=4 rollouts per video with 32 videos per batch and at most 4 sub-agent calls per trajectory for
+one epoch over the RL pool, and the main-agent learning rate warms up linearly to 1×10−5. CLUE uses
+ϵ=0.1 and b=1 in Eq. ( 10) and </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>call-advantage weight λ=0.2, and the tool-coverage F1 bonus has weight 0.3.
+In the slow process, calls with utility below κ=−0.05 are relabeled as hedges, and each visual sub-agent&#x27;s
+adapter is refreshed every H=20 main-agent steps on class-balanced batches of 32 grounded calls, with the
+sub-agent learning rate decayed linearly from 3×10−5 over training progress, decision-token weight ω=5,
+label-correction weight β=1, and teacher EMA rate ρ=0.001. The audio tools remain fixed during training.
+AgenticCue composition and evaluation metrics.AgenticCue comprises 2,830 unique videos in total: 2,330
+unique generated videos and 500 fixed real videos. Each of the five forensic categories ( Visual, Physical,
+OCR, Common sense , and Audio) contains exactly 500 generated videos verified to exhibit that category&#x27;s
+artifact ( 170 generated videos carry annotations for more than one category, </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>yielding 2,330 unique generated
+clips across the five 500-clip category sets). For category s, binary detection accuracy (Acc. s) is evaluated
+under a balanced 1:1 pairing of its 500 generated videos and the 500 real videos ( 1,000 videos per category),
+counting invalid or missing outputs as errors. Sub-agent invocation precision (Prec. s) measures whether the
+agent calls the relevant tool for its artifact: computed at the video level over the full pool of generated videos,
+with Prec.s =|Cs∩Gs|/|Cs| where Cs is the set on which the agent invokes tool s at least once and Gs
+is the set of videos that call for role s. Two label systems are involved. The 500-clip category membership
+above only defines the accuracy subsets, and a clip assigned to one category can still exhibit artifacts of other
+roles. Gs for the four visual roles therefore comes from the dense role annotations of Section 5, </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>where two
+cross-family VLM annotators independently mark every role worth inspecting on each generated video and
+a label-blind judge resolves disagreements. Two videos without a resolved annotation are excluded, leaving
+2,328 eligible videos for the visual roles. These annotations do not cover audio, so Gs for audio is the 500-clip
+Audio category over all 2,330 generated videos. An agent that invokes tool s on every eligible video attains
+the base rate |Gs|/|eligible|, which is 91.1%, 78.6%, 49.2%, 24.0%, and 21.5% for the appearance, physical,
+OCR, commonsense, and audio roles. Table 3 summarizes these label counts. Precision is read together with
+category accuracy, which would drop if the agent skipped relevant inspections. DTPO raises accuracy on
+every AgenticCue category (Table 12), including OCR, commonsense, and audio.</blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B HumanReviewofAnnotations
+Role-specific evidence annotations and main-agent interaction trajectories are produced by model annotators
+and coupled with human feedback (Figure 4) before entering the training records of Section 3. During
+prompt development and source onboarding, human reviewers inspect sampled annotations per source and
+role, flagging hallucinated explanations, over-generalized commonsense claims, imprecise temporal windows,
+or redundant/omitted tool calls. These failure modes are fed back to refine the annotation prompts and
+filtering rules, while unplayable clips are discarded. For the audio role, reviewers work through a per-source
+queue, watch each video with its audio, and record whether the soundtrack is inconsistent with the visible
+speech along with the offending interval (Figure 11a).
+Quantitativehumanauditofsub-agentannotationsandmain-agenttrajectories. To </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>quantify the quality of
+the resulting supervision in ForenCue-30K, we conduct two model-assisted human verification audits (fixed
+random seed 42), summarized in Figure 10:
+• Sub-agent role annotations (Figure10a): We audit 340 video–role annotations on 100 generated train-
+ing videos across all four visual specialist roles ( 100 Visual appearance, 100 Physical consistency , 100
+Common sense, and 40 OCR consistency on clips). For each video–role pair, the auditor watches the full
+26</blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Visual PhysicalCommonOCR Overall
+0
+25
+50
+75
+100
+99.0 99.0 100.0 97.5 99.1
+Correct Partial Incorrect
+(a) Sub-agent annotations.
+Generated
+Real
+All traj.Call prec.Call rec.
+0
+25
+50
+75
+100
+98.0 94.0 96.0 99.5 98.6
+Appropriate Omitted/Redundant (b) Main-agent tool selection.
+Figure 10 Quantitative human verification audit of ForenCue-30K. (a)Sub-agent role annotations over 100 gen-
+erated videos ( 340 video–role annotations), with numbers above bars giving the at-least-partially-supported rate. (b)
+Main-agent interaction trajectories over 100 videos (50 generated and 50 real, 209 tool calls), with numbers above bars
+giving trajectory-level tool-selection appropriateness (left of the dotted line) and call-level precision/recall (right).
+video and rates the distilled verdict, temporal interval, and explanation as Correct &amp; Supported (accu-
+rately describes a visually observable artifact </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>within the stated window), Partially Correct (appropriate
+verdict with minor explanation or boundary imprecision), or Incorrect (hallucinated or contradicted by
+the video). Overall, 99.1% (337/340) of the role annotations are at least partially supported by visual
+evidence ( 94.7% [ 322/340] fully supported and 4.4% [ 15/340] partially correct), with only 0.9% ( 3/340)
+judged incorrect ( 99.0% supported on Visual, 99.0% on Physical, 100.0% on Common sense , and 97.5%
+on OCR).
+• Main-agent tool-selection trajectories (Figure10b): We audit 100 deduplicated main-agent SFT tra-
+jectories (comprising 209 sub-agent invocations across the six forensic roles). For each trajectory, the
+auditor watches the video with audio, inspects the sequence of invoked tools and returned observa-
+tions, and judges whether the tool selection is appropriate or suffers from omitted or redundant role
+invocations. </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Across the 100 trajectories, 96.0% (96/100) are judged to have appropriate tool selection
+(98.0% [49/50] on generated videos and 94.0% [47/50] on real videos). Only 4 trajectories exhibit minor
+selection issues ( 3 omitted calls across OCR and Physical, and 1 redundant OCR call), corresponding
+to a call-level precision of 99.5%(208/209) and call-level recall of 98.6%(208/211).
+Paired review of evolved sub-agent evidence. Verdict accuracy alone does not show whether evolution
+improves the evidence a sub-agent reports. We pair 200 inspections from the evaluation benchmarks, each
+answered by the SFT and the evolved sub-agent under the same main agent and inspection window. The pairs
+are stratified by role, video label, and verdict agreement. A reviewer sees both responses in random order
+with model identities hidden (Figure 11b), marks which response gives more accurate evidence, and flags </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in
+each response unsupported or mislocalized claims and missed visible anomalies. A second reviewer re-checks
+the judgments. The evolved sub-agents are preferred in 65 pairs against 20, and the share of responses with
+any flaw falls from 30.5% to 8.0% (Table 10). Missed anomalies drop from 28.6% to 2.5% and nearly vanish
+for appearance, physical, and OCR alike, while unsupported claims stay rare. Where the two verdicts agree,
+neither response is rated better in 97 of 100 pairs, so evolution leaves consistent evidence intact and its gains
+concentrate on the inspections it changes.
+C DetailedDetectionResults
+This section expands the main comparisons along two axes: the quality of the evidence returned by individual
+sub-agents (Table 8), and detection accuracy, fake recall, and F1 across benchmarks and generator categories
+(Table 12).
+Sub-agent evidence improves across roles.Evolving the </blockquote></details></li><li><strong>Contribution clarity — pages 27–28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>library improves the evidence returned by every
+trainable role (Table 8). The physical sub-agent moves the most, with F1 on GB rising from 66.5% to 97.8%,
+and the largest gains of the appearance and OCR sub-agents reach 7.0% and 11.8%.
+27
+Table 10Paired human review of sub-agent evidence.Each pair answers the same inspection with the SFT (S)
+and evolved (E) sub-agent. Preferred counts pairs where one response gives more accurate evidence, omitting ties
+and pairs where both are unreliable. Missed: a clearly visible relevant anomaly is not reported. Flawed: the response
+misses a visible anomaly or reports one that is unsupported, out of role, or mislocalized. Rates in %.
+Preferred Missed Flawed
+Sub-agent Pairs S E S →E S →E
+Appearance 58 6 21 32.8→1.7 34.5→8.6
+Physical 62 6 21 27.4→1.6 29.0→6.5
+OCR 63 7 23 33.9→4.8 36.5→11.1
+Commonsense 17 1 0 0.0 →0.0 0.0 →0.0
+All 200 20 65 28.6→2.5 </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>30.5→8.0
+(a) Audio-role annotation.
+ (b) Paired sub-agent evidence review.
+Figure 11 Human review interfaces. (a)The reviewer filters the queue by source and review status, watches the
+full clip, and records whether an audio inconsistency is present, absent, or inconclusive, along with the supporting
+time interval. (b) The reviewer inspects the stated window and compares two anonymized sub-agent responses to the
+same inspection, marking the more accurate evidence and flagging unsupported claims and missed anomalies in each.
+Three patterns explain these gains. First, the physical sub-agent stops hedging. Its inconclusive rate falls
+on every benchmark, from 26.9% to 0.3% on GB, 12.3% to 0.9% on GB++, 10.5% to 1.2% on MintVid, and
+6.4% to 0.4% on AgenticCue, and its F1 rises by 9.1–31.3%. This matches the slow process, which relabels
+correct but inconclusive low-utility answers as hedges. </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +545,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

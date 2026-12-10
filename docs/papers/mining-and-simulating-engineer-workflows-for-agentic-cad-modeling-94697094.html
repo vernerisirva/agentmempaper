@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Mining and Simulating Engineer Workflows for Agentic CAD Modeling</h1>
           <p class="hero-copy">Sunqi Fan, Runqi Yin, Lingshan Chen, Zhiguang Liu, Yongming Rao, Qunce Xu, Shi-Min Hu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,472 @@
             <p>Large Language Models (LLMs) are increasingly employed to automate CAD modeling, yet most Agentic CAD systems either generate intermediate modeling code like CadQuery or emit low-level API calls one by one. The former struggles to generate complex CAD models in a single pass, whereas the latter creates excessively l...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous, thoroughly documented, and well-controlled study introducing an effective agentic interface for CAD modeling, substantiated by deterministic, independent geometric and kinematic evaluations on diverse benchmarks.</p>
+      <p>The action space is scoped to parametric solid and mechanism modeling, omitting sheet-metal edge flanges, surface design, weldments, and CAM, and focuses on synthesis from scratch rather than human-in-the-loop repair.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:49:19.013477+00:00.</p>
+        <p>Coverage: 190523 of 190523 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large Language Models (LLMs) are increasingly employed
+to automate CAD modeling, yet most Agentic CAD systems
+either generate intermediate modeling code like CadQuery
+or emit low-level API calls one by one. The former struggles
+to generate complex CAD models in a single pass, whereas
+the latter creates excessively long-horizon tasks in which er-
+rors accumulate. To overcome these limitations, we present
+Workflow-CAD, a closed-loop agentic CAD modeling system
+whose action space consists of engineer-level workflows ex-
+tracted from massive feature trees and assembly relations.
+We also introduce Workflow-CAD-Bench, a holistic Agentic
+CAD Modeling benchmark spanning text-to-part generation,
+arXiv:2611.38444v1  [cs.AI]  28 Nov 2026
+finer actions→ long horizon, errors accumulate free-form code→ few intermediate checks
+engineer-level actions
+Action
+granularity
+Action trace
+Action unit
+Feedback </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>existing interfaces either require long sequences
+of low-level actions or place an entire modeling procedure
+inside free-form code with limited intermediate checks.
+We therefore introduce theworkflowto resolve this trade-
+off. A workflow is a typed, reusable composition of modeler
+actions that expresses an engineer&#x27;s intent while hiding low-
+level API conventions. It is more structured than free-form
+code, substantially shorter-horizon than GUI or atomic in-
+teraction, and still executes inside the native CAD system.
+Crucially, a workflow is not merely a macro that batches API
+calls. It resolves semantic geometric references, normalizes
+modeler-specific coordinate conventions, validates inputs
+before execution, checks the resulting geometric effect, and
+rolls back ineffective or invalid changes. The agent can
+consequently plan in terms of design intent while retaining
+closed-loop </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Professional Engineers
+Workflow-CAD Agent (Ours)
+Requirements
+Text brief
+&quot;A flange with four Ø8
+holes on a Ø60 circle&quot;
++
+Image / drawing
+reference images or
+three-view drawings
+Engineer operates
+CAD software
+CAD Feature Tree
+Feature 1Extrude
+Feature 2Cut
+Feature 3Revolve
+Feature nFillet CAD part
+assemble
+CAD assembly
+Professional CAD data
+CAD-1K147 parts,
+924 features + videos
+AutoMate97,817
+assemblies,1.29M mates
+Fusion 3608,625 parts,
+8,251 assemblies
+classify · count · encapsulate statistical summarizationWorkflow Extraction
+LLM
+Multimodal LLM
+invoke
+state + views
+Part Workflows (26)
+extrude cut
+revolve hole
+fillet view_model
+pre-check
+ rollback CAD part
+Assembly Workflows (22)
+joint mesh_gears
+close_loop screw_pair
+rack_pinion check_dof
+DoF check
+ rollback CAD assembly
+check_motion
+Kinematically
+valid assembly
+WORKFLOW-CAD
+Figure 3. Overview of Workflow-CAD. Top: human </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>engineers operate CAD software, producing large collections of CAD models with
+complete editing histories. Bottom: an agent uses workflows mined and extracted from these histories to construct CAD models automatically
+in the same way as human engineers.
+incidental to the design task.
+The central question is then which workflows should be
+included in this action space. A catalog designed only from
+intuition can omit important operations, duplicate special
+cases, or encode the habits of its authors rather than those
+of practicing engineers. We instead extract workflows from
+massive human-created CAD parts and assemblies from
+different data sources. Their feature trees and assembly re-
+lations record how engineers construct and validate models.
+We identify recurring engineering intent and construction
+patterns, including reusable profiles and parameterized fea-
+tures for parts, and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recurring structural and kinematic pat-
+terns for assemblies. A pattern is retained as a workflow
+only when it can be expressed with reusable parameters,
+checked before execution, and verified by an explicit success
+condition. The resulting workflows therefore distill engineer-
+ing practice rather than merely imitating isolated command
+sequences. Building on these mining results, we present
+Workflow-CAD, a closed-loop agent whose action space is
+engineer-level workflows for CAD modeling.
+Many prior methods are limited to modeling individual,
+static parts [ 2, 13, 17, 42]. However, in practice, a func-
+tional product is usually an assembly of multiple components
+whose geometry, constraints, and motion are inseparable:
+parts that look correct in isolation may interfere after assem-
+bly, remain under-constrained, or fail to transmit the intended
+motion. Workflow-CAD therefore treats </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>assembly construc-
+tion and motion verification as first-class agent actions. It
+creates native mate and joint structures, checks mobility and
+interference, drives the mechanism, and verifies the resulting
+kinematics before completion. These capabilities translate
+into large gains in our benchmark (Tab. 3): Workflow-CAD
+exceeds CADDesigner by 22 percentage points in pass@1
+on the assembly track, 40.5 points in structure score, and
+32.0 points in motion score. Visualizations are provided in
+Fig. 1 and Appendix Section J.
+Progress in this direction is also hindered by the lack of
+a comprehensive agentic CAD benchmark. Existing eval-
+uations largely emphasize a single input modality or iso-
+lated part generation, and commonly compare an output
+against one reference shape or judge its rendered appear-
+ance [22, 51]. Such protocols do not reveal whether every
+stated requirement is satisfied, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whether an alternative valid
+design is accepted, or whether an assembled mechanism
+actually moves as intended. To fill this gap, we introduce
+Workflow-CAD-Bench, a holistic benchmark spanning text-
+to-part, three-view reconstruction, and motion-aware assem-
+bly tasks. It evaluates delivered geometry with determinis-
+tic, fine-grained checks and evaluates assemblies through
+both their constraint structure and dynamic motion. The
+benchmark thereby tests not only plausible geometry, but
+functionally valid engineering models. We systematically
+compare a broad range of agentic CAD systems and LLM
+backbones, showing that GPT-6-Astra achieves outstanding
+CAD modeling performance when paired with our agentic
+system, outperforming the human baseline by 52 percentage
+points in overall pass@1.
+Contributions.Our contributions are threefold:
+• We formulate agentic CAD as an action-space design </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prob-
+lem and introduce engineer-level workflows as an interface.
+We build Workflow-CAD, an efficient and practical agen-
+tic CAD modeling system for both part construction and
+motion-aware assembly.
+• Our key methodological innovation is a data-driven ap-proach that mines reusable workflows from large collec-
+tions of static feature trees and assembly relations, distill-
+ing the construction experience encoded in human-created
+CAD models into workflows.
+• We introduce Workflow-CAD-Bench, a holistic and multi-
+track benchmark for agentic CAD modeling, together with
+verified evaluation scripts that jointly measure static ge-
+ometry and dynamic mechanism behavior.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mining part workflows.We extract part workflows from
+approximately 8,500 CAD parts with complete feature trees,
+drawn from two data sources (CAD-1K [35] and Fusion 360
+Gallery [48]). Full corpus statistics are given in Appendix
+Section A. For each part, we gather two types of information:
+(i) the native feature type and its predecessor in the feature
+tree, (ii) for every sketch used by a downstream modeling
+feature, a structural summary of its geometric element types,
+connectivity, and contour types. We convert this information
+into workflows in three steps: group recurring operations by
+engineering intent, factor their sketches into shared profile
+primitives, and retain only candidates that are common and
+can be checked reliably.
+Table 2. Workflow design principles.
+# Principle Design and runtime behavior
+1A shared
+coordinate frame
+Canonical(u, v)coordinates; runtime
+mapping to the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The resulting catalog contains 25 extracted modeling
+workflows and eight shared profile primitives. We addition-
+ally add a visual inspection workflow, giving the multimodal
+part agent 26 callable workflows in total. Full evidence and
+schemas are provided in Appendix Section A.
+Mining assembly workflows.Part feature trees do not
+reveal how components should be connected or move, so</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sources (AutoMate [ 19] and the Fusion 360 Gallery As-
+sembly dataset [48]). AutoMate provides large-scale mate
+graphs, while Fusion adds joint order and the geometry used
+to create each joint; full dataset statistics are given in Ap-
+pendix Section B. We treat components as graph nodes and
+mates or joints as edges, then record the following statistics:
+grounded component, joint semantics, breadth-first depth
+from the grounded component, independent cycles, coupled
+relations, and estimated mobility.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We distill these regularities into five natural-language
+strategies that guide the order of construction, and use them
+to organize 20 mined executable workflows. A strategy tells
+the agent how to proceed, whereas a workflow is a concrete
+action it can call on the current assembly state; one strategy
+may invoke several workflows, and one workflow may sup-
+port several strategies. We additionally provide prescribed-</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pose validation (check pose) and native visual inspection
+(view assembly), giving 22 callable workflows in total.
+Detailed evidence, the strategy-to-workflow mapping, and
+the complete catalog are provided in Appendix Section B.
+Each callable workflow validates its own operation. For
+example, the mined revolute joint workflow captures
+the common shaft-in-hole pattern. Given the cylindrical and
+end faces of the two components, it aligns their axes with a
+concentric mate and seats the parts with a coincident mate,
+leaving only rotation about the shared axis.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At each turn, the LLM selects a workflow from the latest
+structured observation. The runtime resolves references,
+validates inputs, executes the underlying operations, verifies
+their effect, and either returns the updated native state or
+rolls back with a repair hint.
+Part-agent loop.Part workflows verify feature effects
+through volume, extent, and body-count changes. Part-level
+finish is refused unless exactly one solid body exists.
+Prompt and details are provided in Appendix Section A.
+Assembly-agent loop.The five strategy recipes are included
+in the task brief, and the 22 assembly workflows are exposed
+through function calling. Assembly workflows operate on
+components, joints, and motion. A failed multi-mate op-
+eration removes its partial mate set, and a conflicting loop</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>plementary tracks: 100 text-to-part tasks evaluate geometry
+generated from design briefs; 50 three-view-to-part tasks
+Table 3. Unified results of agentic CAD modeling systems on the three Workflow-CAD-Bench tracks. Except for IterCAD, which uses its
+own trained model, all systems use Qwen3.8-Flash-Next [41] as the LLM backbone. Tokens denote the mean token count per task within
+each track and overall. Overall pass@1, score and token costs aggregate performance across the three tracks. The best and second-best
+available values in each column are shown in red and blue, respectively; lower is better for Tokens, while higher is better for all other metrics.
+&quot;–&quot; means that a method does not support the corresponding track.
+Text-to-part Three-view-to-part Assembly Overall
+SystemPass@1 Score Form Tokens Pass@1 Score Image Tokens Pass@1 Score Motion Tokens Pass@1 Score Tokens
+text-to-cad [13] </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.16 29.3 0.33 64.6k - - - - - - - - - - -
+Multi-Agent-CAD [42] 0.21 42.6 0.52 69.0k - - - - - - - - - - -
+IterCAD [17] 0.06 22.9 0.22 9.1k 0.04 17.9 13.6 18.7k - - - - - - -
+ComAct [2] 0.12 33.4 0.53 272.2k 0.14 41.6 54.1 285.0k - - - - - - -
+Atomic API 0.23 40.2 0.49 29.8k 0.36 61.4 71.0 31.3k 0.00 22.8 4.1 139.9k 0.21 41.2 57.7k
+Human Baseline 0.56 78.5 1.00 - 0.44 76.2 78.8 - 0.22 70.2 43.2 - 0.45 75.9 -
+CADDesigner [11] 0.85 96.5 0.96 228.6k 0.76 93.6 97.0 170.6k 0.28 50.6 36.3 4373.2k 0.69 84.3 1250.3k
+Workflow-CAD (ours) 0.88 96.5 0.98 170.1k 0.84 96.4 97.6 136.7k 0.50 91.1 68.3 2691.0k 0.78 95.1 792.0k
+evaluate reconstruction from orthographic drawings; and 50
+motion-aware assembly tasks evaluate component geometry,
+mating structure, and functional motion. Different evalua-
+tion methods are used for each track. Evaluation uses only
+the delivered CAD model.
+CAD model production </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each text-to-part task contains a natural language design
+brief that gives the target dimensions and functional details.
+The 100 tasks span common sketch-and-feature modeling as
+well as rare operations such as routed sweeps and loft transi-
+tions. Difficulty level is orthogonal to these part categories.
+The track contains 50 easy, 30 medium, and 20 hard tasks.
+Geometric checks.We use per-task geometric checks that
+directly test the requirements in each brief. These checks
+are executed deterministically using a unified Python script.
+Below are some common geometric checks:(1) Topology:
+one valid closed solid.(2) Envelope: sorted bounding box,
+box in a part frame, footprint, total height.(3) Features
+and relations: whether required features have the correct
+counts, dimensions, and spatial relationships.(4) Material
+distribution: whether thicknesses, openings, cross-sections,
+and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>symmetries match the specification.(5) Volume.The
+complete check catalog is in Appendix Section D. Every
+geometric check has a weight. Thetask scoreis the weighted
+percentage of checks that pass.Pass@1is the fraction of
+tasks solved in a single autonomous run: the agent may act
+over multiple turns without human intervention, and its final
+delivered model must pass all checks. Two checks are shared
+in every task: a single valid solid, and the primary body that
+carries the other features. Their joint pass rate is reported as
+thecore-formrate.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This track contains 50 third-angle engineering drawings with
+dimensions and callouts. The agent must infer all geometry
+from the image. The tasks use the same part taxonomy as
+the text-to-part track and range from basic prismatic parts to
+multi-feature models (Appendix Section C).
+Drawing-grounded geometric checks.In this track, every
+geometric check is grounded in a dimension, note, or visible
+geometric relation in the drawing. The 50 tasks contain 349
+explicit check items (7.0 per task). They verify solid count,
+envelope, sections, bores, pockets, wall and floor thicknesses,
+feature positions, patterns, symmetry, and volume where the
+drawing fully determines it.
+Projection-similarity check.We also report an image score
+by comparing the predicted model and the reference model
+through projections along three orthogonal directions. Each
+direction produces silhouette, near-depth, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The assembly track contains 50 tasks in which the agent must
+create the specified components and assemble them with the
+required motion. Briefs define component geometry and
+functional relationships but omit initial poses and assembly
+steps. The suite covers 629 component occurrences across
+transmissions, closed-loop linkages, and articulated systems
+with one to four degrees of freedom; case-level details are
+provided in Appendix Section C. Each delivered assembly
+is evaluated by the following two checks.
+Assembly-structure checks.The structure evaluator reads
+component transforms, mates, and referenced geometry from
+the delivered assembly. It scores rigid groups, semantic
+joints, mobility, grounding, mate validity, and motion cou-
+plings while accepting different mate decompositions that
+realize the same joint. The constraint formulation and crite-
+rion weights are detailed in Appendix </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section D.
+Motion checks.Motion is evaluated in two ways. For
+33 mechanisms with a single rotary input, the evaluator
+independently drives that input and measures trajectories,
+task-specific kinematics, interference, and unintended drift.
+For the other 17 mechanisms, it places the assembly in three
+prescribed configurations and checks key-point positions,
+interference, and fixed bodies. Both protocols use gated
+scoring so that a jammed, incomplete, or drifting mechanism
+cannot receive high motion credit; exact weights, sampling,
+and tolerances are in Appendix Section D.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We validate all three track evaluators with independently
+constructed references that must score 100 and targeted neg-
+ative controls that must trigger the intended failures. For
+text-to-part, all 100 references pass, and 206 geometric mu-
+tants are detected as expected. For three-view-to-part, all
+50 references score 100, while 133 geometric mutants, ro-
+tated references, and mirrored asymmetric controls verify
+defect sensitivity and pose invariance. For assembly, all
+50 references score 100 on both structure and motion with
+zero sampled interference; injected mating and motion faults
+are also correctly detected. Further validation details are
+provided in Appendix Section D.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 shows that Workflow-CAD is the strongest system
+across the full benchmark. It achieves the best or tied-best
+quality on every track. Compared with CADDesigner, the
+strongest baseline evaluated on all three tracks, Workflow-
+CAD improves overall pass@1 by 9 percentage points and
+score by 10.8 points, while reducing the average token count
+by 37%. The advantage is consistent across input modali-
+ties and becomes larger as the task requires more sequential
+decisions. The clearest advantage is on motion-aware as-
+sembly, the most long-horizon track. Compared with CAD-
+Designer, Workflow-CAD raises pass@1 from 0.28 to 0.50,
+structure score from 50.6 to 91.1, and motion score from
+36.3 to 68.3. It therefore produces substantially more com-
+plete assemblies and more often realizes the required motion,
+while using 38% fewer tokens. The text-to-cad, Multi-Agent-
+CAD, IterCAD, and ComAct </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We also evaluate on the Text2CAD benchmark [22], whose
+ground-truth models are drawn from the DeepCAD test
+split [51]. Following the evaluation protocol of CADDe-
+signer [11] and Pointer-CAD [40], we use the abstract-level
+descriptions as prompts, remove duplicate models, and sam-
+ple 200 test cases stratified by command-sequence length.
+We report intersection over union (IoU), Chamfer distance
+(CD), and Hausdorff distance (HD). Each shape is normal-
+ized by its own bounding box before scoring. To calibrate
+the metrics, we include a prompt-agnostic cube baseline that
+outputs the same axis-aligned unit cube for every test case.
+This baseline measures the score obtainable without using
+any information from the text; a meaningful method should
+clearly outperform it. Table 5 shows that Workflow-CAD
+achieves the best all-case IoU, succeeds on all 200 cases, and
+surpasses the cube baseline on </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the largest number of cases.
+Table 5. Results on the 200 Text2CAD test cases. Success requires
+a generated solid with nonzero volume. CD and HD are averaged
+over successful cases only, whereas &quot;IoU&quot; assigns zero IoU to
+failed cases. Consequently, methods with high failure rates can
+report deceptively low CD and HD. &quot;Above cube&quot; counts cases
+whose IoU exceeds that of the cube baseline.
+System Succ.↑IoU↑CD×10 3 ↓HD↓&gt;Cube↑
+Cube baseline100.0%0.127 157.6 0.512 –
+Multi-Agent-CAD [42] 58.5% 0.119 44.30.30879/200
+text-to-cad [13] 90.0% 0.172 44.1 0.316 132/200
+Atomic API 94.5% 0.173 47.6 0.327 142/200
+CADDesigner [11]100.0%0.18543.10.318 154/200
+Workflow-CAD100.0% 0.18644.2 0.320156/200</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Workflow vs. Atomic API.The Atomic API row in Tab. 3
+replaces our engineer-level workflows with low-level, atomic
+SolidWorks API calls; other settings are kept the same.
+Across the three tracks, this change reduces overall pass@1
+from 0.78 to 0.21 and score from 95.1 to 41.2. Execution
+traces explain this degradation. Atomic API requires the
+model to specify long sequences of coordinates, entity selec-
+tions, sketch elements, feature options, and mates without
+workflow-level semantic references or local recovery. On the
+text-to-part track, 21 of 100 runs exhaust the output budget
+without producing an executable plan. The assembly track is
+more fragile: all 44 executable plans stop at their first failed
+operation, in 42 cases because a referenced face cannot be
+resolved, so no plan reaches the final save step. Workflows
+instead package these low-level sequences behind semantic
+inputs, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>effect checks, rollback, and updated observations,
+allowing the agent to repair one engineering step before con-
+tinuing. Consequently, Atomic API&#x27;s lower token count in
+Tab. 3 mainly reflects missing or prematurely terminated
+trajectories rather than greater efficiency. The Text2CAD
+results (Tab. 5) also show that Workflow-CAD significantly
+outperforms the Atomic API.
+Workflow components.Table 6 reports the leave-one-
+component-out experiments on all 50 three-view-to-part
+tasks. We identify several key components and features
+of the workflow, each of which corresponds to one of the
+workflow design principles presented in Tab. 2. By removing
+these features while keeping all other parts of the system un-
+changed, we observe a significant performance degradation.
+These results demonstrate the effectiveness of the proposed
+workflow design principles. Detailed descriptions of the
+ablation </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>studies are in Appendix Section I.
+Table 6. Ablation of workflow components on three-view-to-part
+tasks using Qwen3.8-Flash-Next. Small red values denote the
+absolute decrease in pass@1 relative to the full workflow.
+Variant Pass@1 Score Image Tokens
+Workflow (full) 0.84 96.4 97.6 136.7k
+– canonical(u, v)frames 0.64 (0.20↓) 86.4 91.6 410.6k
+– semantic face references 0.70 (0.14↓) 91.0 95.1 138.9k
+– profile pre-checks 0.76 (0.08↓) 92.1 94.6 128.4k
+– post-check &amp; rollback 0.80 (0.04↓) 92.1 94.4 137.4k
+– native visual inspection 0.80 (0.04↓) 91.7 94.7 114.5k</blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Text-to-part evaluation combines a deterministic geometric
+checker with an independent validation suite. The evalu-
+ator receives each submitted model in STEP format and
+evaluates it using OpenCASCADE, an open-source CAD
+geometry kernel that provides B-rep parsing, topology and
+geometry queries, and shape analysis. The checker operates
+only on the resulting B-rep, without access to the feature
+tree, sketches, construction history, or agent report. Table 19
+summarizes its deterministic checks for topology, geometric
+relations, material distribution, symmetry, and volume. We
+then validate every check against independently built refer-
+ences, admissible alternative constructions, targeted defects,
+and failures observed in agent runs.
+Geometric check example.Listing 2 shows the checks for
+the end cap task (task 27), which is graded by five explicit
+items. Entities select the ∅60 outer </blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As described in the main text, assembly evaluation combines
+a structure score with one of two motion scores, depend-
+ing on whether the task specifies a continuous rotary input
+or three target configurations. We now detail the scoring
+protocol in the following paragraphs.
+Assembly structure.The evaluator reopens the delivered
+assembly and reads component transforms, mate definitions,
+and the geometry referenced by every mate. A screw-theory-
+based constraint matrix scores six requirements: rigid-body
+grouping (20 points), semantic joint types (25 points), total
+mobility (15 points), grounding and absence of floating com-
+ponents (10 points), absence of over-defined or failed mates
+(10 points), and gear coupling (including ratio, direction,
+axis alignment, and center distance, 20 points). Different
+native mate decompositions are accepted when they impose
+the same semantic </blockquote></details></li><li><strong>Contribution clarity — page 39</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one complete sequence of low-level SolidWorks
+operations and then executes that sequence without observ-
+ing intermediate geometry, correcting arguments, or rolling
+back ineffective calls. Three-view-to-part first parses the
+drawing and then generates the same type of one-shot atomic
+plan. Assembly likewise uses a one-shot plan composed of
+component insertion, pose, grounding, and individual mate
+operations; aggregated joint, loop-closure, coupling, and
+motion-repair workflows are unavailable.
+Execution, evaluation, and reporting protocol.Evalu-
+ation is separated from agent execution. Part geometry is
+scored offline from exported STEP files, while assembly
+evaluation reads the delivered components and constraints
+and independently executes the prescribed structural and
+motion checks. In every track, the evaluator receives only
+the final artifact and task rubric, never the agent </blockquote></details></li><li><strong>Contribution clarity — page 45</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>87.8 166.5k 0.42 76.5 53.2 3454.9k 0.60 78.4 1014.5k
+Data-mined Workflow 0.88 96.5 0.98 170.1k 0.84 96.4 97.6 136.7k 0.50 91.1 68.3 2691.0k 0.78 95.1 792.0k
+K. Limitation
+Our workflow coverage is deliberately limited to parametric
+solid and mechanism modeling in SolidWorks. The factor-
+ized profile, feature, reference, joint, and coupling interfaces
+cover a broad operation space, but they do not expose engi-
+neering drawings, simulation, CAM, weldments, routing, or
+the full surface-design and sheet-metal modules.
+Workflow-CAD-Bench evaluates multi-turn CAD model-
+ing from scratch. It does not assess human–agent collabora-
+tion or an agent&#x27;s ability to inspect and modify an existing
+CAD model created by a human user.
+L. Human participants and ethics statement
+This work involves two groups of human participants: (i)
+the participants who produced the human baseline in Tabs. 3
+and 4, and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +538,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

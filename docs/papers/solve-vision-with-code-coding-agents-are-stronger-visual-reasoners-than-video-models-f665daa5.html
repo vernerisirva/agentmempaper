@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models</h1>
           <p class="hero-copy">Dezhi Luo, Fengyuan Yu, Haotian Zhang, Zehong Zhao, Ran Ji, Siyuan An, Huayi Qin, Qingying Gao, Zhongang Cai, Lei Yang, Ziqi Huang, Ruisi Wang, Maijunxian Wang, Hokin Deng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,167 @@
             <p>Video generation models are increasingly evaluated as visual reasoners: given a first frame and a natural-language prompt, can the model produce the video in which the specified task is carried out? The paradigm is considered advantageous because the reasoning is native to the visual medium, unfolding directly in th...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The empirical findings are robust, methodologically clean, and thoroughly analyzed with both aggregate benchmarks and qualitative code analysis without circularity or evaluation overclaims.</p>
+      <p>The authors explicitly acknowledge that VBVR-Pro-Bench features procedurally generated, synthetic geometry with exact pixel rules, favoring programmatic methods over video models, and that execution costs and iteration budgets are asymmetric between agents and generative single-pass models.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:03:27.290308+00:00.</p>
+        <p>Coverage: 75246 of 75246 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SOLVE-VISION-WITH-CODE.COMSolve Vision with Code
+(Xu et al., 2026), a 500-instance suite spanning five cognitive categories with symbolic ground
+truth, the agent receives the same first frame and prompt as the video model, with no access to
+ground truth, metadata or generation models, and one attempt per instance. Three closed-model
+agents (Codex with gpt-6-astra, Claude Code with Fable 5.1 and Gemini CLI with Gemini 3.1 Pro)
+score 0.923, 0.894 and 0.893, each more than 0.22 above the strongest video model. Among 23
+runnable open-weight models, the best, GLM-5, reaches 0.572, above all video models except the
+RL-trained one. Together, we show that for tasks whose solutions can be computed from a first
+frame and a prompt, program synthesis is currently a substantially more reliable route to visual
+reasoning than video generation. We further distinguish depictive programs, which navigate </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comprises 100 task families with five instances each, and the evaluator scores
+the output frames across five cognitive categories:abstraction,perception,spatiality,transformationand
+knowledge. Current video models remain substantially below the ceiling of this benchmark, including the
+strongest entry, a model RL-trained on the benchmark&#x27;s task families with the evaluator as verifiable reward.
+We address the same benchmark under a controlled change of medium, motivated by the observation that, for
+most VBVR-Pro tasks, the correct output is a deterministic function of the first frame and the prompt. A model
+that denoises pixels must recover this function implicitly within the generative process, whereas a model that
+writes code can state it explicitly and delegate rendering to an interpreter. We therefore replace the medium
+of the answer and hold every other element of the evaluation </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed. A coding agent receives the same first
+frame and prompt, together with the required container specification (frame size, frame rate, frame count and
+duration), and writes a program that renders the answer video. It has no access to the ground truth, the task
+generator or the task metadata, may not invoke an image or video generation model, runs in a CPU sandbox
+with standard Python imaging libraries under a 30-minute wall-clock budget, and has one attempt per instance.
+The output is scored by the unmodified official evaluator, and an instance without a delivered video scores
+zero, as it would for a video model that fails to generate (Fig. 1). This instantiates the program-synthesis route
+to visual reasoning (Gao et al., 2023; Chen et al., 2023; Sur´ıs et al., 2023; Gupta &amp; Kembhavi, 2023) on a
+benchmark designed for video models and assessed on their terms; related work is </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task statement.Each instance runs in a fresh container holding only its inputs together with a task statement
+generated by the harness. The statement is identical in structure for every agent and instance; only the
+instance-specific output format varies. It instructs the agent to write a program that renders the answer video
+and imposes three constraints: no image or video generation model may be called, only what the prompt
+requires may change, and the action must unfold over the full clip.
+Sandbox.The container is a CPU-only Python environment, standard imaging and scientific libraries, and a
+set of fonts preinstalled. The agent runs as an unprivileged user under fixed resource limits and a 30-minute
+wall-clock budget, with network access enabled for model API calls and package installation. The rules forbid
+generative image and video models, confirmed by an audit of every event log </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every video is scored by the official VBVR-Pro-Bench evaluation kit, unmodified, in the mode used for
+the published leaderboard. Each task family&#x27;s rule-based evaluator compares the video with the symbolic
+ground truth using classical computer vision and OCR and returns a score in [0,1] . An instance without a
+video scores 0, as it does for a video model that fails to generate. A system&#x27;s score is the mean over all 500
+instances; category scores follow the weighting defined in Sec. 2.2. Video-model scores are those published
+with VBVR-Pro (Xu et al., 2026), computed with the same kit; we do not rerun those models.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 reports the overall score of every system on the 500 instances of VBVR-Pro-Bench: the three closed-
+model coding agents, the 23 open-weight models that can be run as coding agents (DeepSeek R1 excluded),
+and the 11 highest-scoring of the 14 video models on the published leaderboard (Xu et al., 2026). All 37
+systems are scored by the same unmodified evaluator; an instance without a video scores 0, as it would for a
+video model that fails to generate.
+Overall Ranking.The three closed-model agents occupy the top three places, each delivering a video on all
+500 instances (Tab. 2). The best-performing video model, VBVR-Pro-Wan2.2-I2V-A14B, was trained with
+reinforcement learning on the in-domain task families using the benchmark&#x27;s evaluators as reward (Xu et al.,
+2026); it scores 0.670, a gap of 0.253 below Codex. The next-strongest video model, VBVR-Pro-Wan2.1-I2V-
+14B, is a further </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.108 behind.
+4
+SOLVE-VISION-WITH-CODE.COMSolve Vision with Code
+Table 2VBVR-Pro-Bench leaderboard, 100 task families × 5 instances, for coding agents and video models.
+All videos are scored by the unmodified official evaluator; the score is the mean over all 500 instances, and an
+instance without a video scores 0. Coding-agent rows are our runs (one attempt per instance, sandboxed, no
+image or video generation model); video-model rows are the published VBVR-Pro leaderboard numbers (Xu
+et al., 2026), not rerun.Rankis the position among all 37 systems.Videosis the number of instances, out of
+500, for which the agent wrote a video (— for video models, which we did not run). The best coding agent
+and the best video model are shaded. †No video in any attempt (the model never calls a tool).
+Rank System Score Videos Rank System Score Videos
+Coding agents, closed models Coding agents, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SOLVE-VISION-WITH-CODE.COMSolve Vision with Code
+Table 3Score by task category for the three closed-model agents and the eight best open-weight models
+over all 500 instances, with the kit&#x27;s label weighting (a family with k labels counts 1/k toward each; number
+of families carrying each label in the second header row; best per column among the agents in bold, second
+underlined). The last row is the best video model: its category scores are VBVR-Pro&#x27;s published per-split
+category scores (Xu et al., 2026, Table 4) combined with the same weights (inputs rounded to three decimals),
+and its Overall is the published leaderboard score.
+SystemAbstraction Perception Spatiality Transformation KnowledgeOverall
+Families per label(25) (39) (17) (19) (20) (100)
+Coding agents, closed models
+Codex (gpt-6-astra)0.9640.942 0.9030.908 0.872 0.923
+Claude Code (Fable 5.1) 0.828 0.934 0.901 0.9330.851 </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>open-weight agents make roughly 40–50 calls and more than twenty times as many
+input tokens as Codex, yet score lower by more than 0.3 (Tab. 4, with the full accounting in Sec. B). Beyond
+the minimum tool use required to deliver a video, call count does not predict score (as shown in Fig.2).
+6
+SOLVE-VISION-WITH-CODE.COMSolve Vision with Code
+2 5 10 20 50 100 200
+Tool calls per instance (mean, log scale)
+0
+0.2
+0.4
+0.6
+0.8
+1.0Score
+Codex
+Claude Code
+Gemini CLI
+GLM-5
+Kimi K2.5
+MiniMax M2.5
+Qwen3-Coder-Next
+Qwen3-32B, Llama 4 Maverick
+Coding agent, closed model
+Coding agent, open-weight model
+Area ∝  videos produced / 500
+Figure 2Score against tool calls per instance.
+The three closed agents score within 0.030 of one an-
+other but differ substantially in cost (Tab. 4). Relative to
+Codex, Claude Code uses roughly three times as many
+tool calls and four times as many input tokens, and Gem-
+ini </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A coding agent&#x27;s score does not reveal how its program arrives at the answer. We classified the 1,385 solve
+programs with which the three closed agents solve their own instance, and identified two reasoning strategies,
+distinguished by whether the program obtains the answer from the image or operates on values fixed in
+advance. Adepictiveprogram navigates the pixel array of the first frame—filtering colours, measuring regions,
+locating objects—as one navigates a stored visual representation, and derives its answer from what it finds
+there. Its procedure is therefore tied to the task family rather than to the instance, and transfers to any instance
+of the same family. Apropositionalprogram operates on hard-coded values—coordinates, colour values, cell
+indices—that the agent established beforehand and that the program only renders. It externalises the conclusion
+rather than the procedure </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frame on the two
+instances. The grey band marks programs that fall between the two: they transfer only part of their answer, or
+draw a different but incorrect one. A task family that carries two category labels is split equally between them,
+and one with three labels is split three ways, as in Tab. 3.
+the code can find in the pixels. The share falls to 33% forAbstractionand 27% forKnowledge, where the
+propositional share is highest (26% and 28%, against 6% forTransformation); these tasks require recognising
+a rule or applying stored knowledge, and the agent more often settles the answer in the session.Spatialitylies
+between the two, combining scene reading with path and relation computation (Sec. D.3). Among the closed
+agents, Claude Code keeps the measurement in the program more often (61% depictive) than Codex (35%).
+Gemini CLI opens the frame on only 10 of 500 instances (2.0%), yet </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>visual
+representations through symbolic operations, serving a similar function for visually grounded agents (Yang
+et al., 2025b), so that &quot;native visual reasoning&quot; is not the exclusive province of systems that purely manipulate
+visual information (like video models), in accordance with some interpretations of human visual reasoning.
+Several features of the benchmark and the comparison limit how far these findings generalise. Although
+VBVR-Pro-Bench was designed for video models, its tasks are generated and rendered by code, with flat
+colours, exact geometry and deterministic evaluators, a setting in which programmatic solutions are especially
+natural. The agents can decompose such scenes into colour masks, connected components and grid cells, in
+9
+SOLVE-VISION-WITH-CODE.COMSolve Vision with Code
+effect recovering the symbolic description from which the frame was rendered, and then </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>produce the answer
+by editing pixels. This may not transfer to real-world scenarios in which objects are textured, occluded and
+variably lit, no symbolic ground truth exists, and an answer cannot be produced by editing a few regions of the
+first frame without a generative model. The comparison is also asymmetric: the agents use tools, a sandbox
+and up to 30 minutes of iteration, whereas the video models produce a single sample, and agent cost varies by
+more than an order of magnitude across models.
+These limitations point to several directions for future work. Because the evaluator is deterministic, it can
+also serve as a reward, making a natural next step the training of the code-writing policy with GRPO (Shao
+et al., 2024), mirroring the reinforcement learning that VBVR-Pro applied to video models (Xu et al., 2026).
+The protocol could also be extended from a single first frame to </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>causal reasoning and abstract logic. VBVR (Wang et al., 2026a) and its successor VBVR-Pro (Xu et al., 2026)
+scale the question further. Hundreds of procedural generators produce first-frame, prompt and answer-video
+triples; a rule-based evaluator scores each task family; and VBVR-Pro-Bench holds 50 families out of all
+training to separate in-distribution performance from generalisation. VBVR-Pro additionally post-trains video
+models using the same evaluators as verifiable rewards under GRPO (Shao et al., 2024; DeepSeek-AI, 2025)
+adapted to flow and diffusion architectures (Liu et al., 2026; Xue et al., 2025); its RL-trained checkpoints
+are the strongest video models on the benchmark. Most video generation benchmarks score with learned
+components. VBench (Huang et al., 2024) mixes feature-based perceptual metrics; VideoScore (He et al.,
+2024b) trains a video-language judge; and </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM-as-a-judge protocols carry known positional and verbosity
+biases (Zheng et al., 2023). VBVR-Pro instead evaluates with classical computer vision against symbolic
+ground truth, so the same video always receives the same score and the score can serve directly as a reward
+signal. This property makes the comparison in our paper exact: a coding agent and a video model are graded
+by the same deterministic function on the same 500 instances.
+Code-driven visual reasoning.Writing a program has long been a route to visual understanding. Visual
+Programming (Gupta &amp; Kembhavi, 2023) and ViperGPT (Sur ´ıs et al., 2023) prompt a language model to
+compose vision-module calls into executable Python; Visual Sketchpad (Hu et al., 2024) lets a multimodal
+model externalise intermediate results as drawn images. These systems produce text answers. On the language
+side, program-aided reasoning (Gao et al., </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +233,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

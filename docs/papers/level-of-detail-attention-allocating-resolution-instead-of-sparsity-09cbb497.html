@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Level of Detail Attention: Allocating Resolution Instead of Sparsity</h1>
           <p class="hero-copy">Daniel Goldstein, Masahiro Shimose, Eugene Cheah</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,313 @@
             <p>Most sparse attention methods attend to a subset of keys, ignoring the rest and thereby amplifying any mistakes while entirely removing the ignored set from softmax normalization. We introduce Level of Detail (LoD) Attention, a training-free approximation to dense softmax attention that represents less important key...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a conceptually sound, thoroughly detailed, and training-free method for long-context attention approximation with solid empirical verification across standard external benchmarks and hardware profiling.</p>
+      <p>The authors clearly outline practical systems trade-offs including metadata memory overhead, reduced gains on short contexts, hardware/kernel portability challenges, and the preliminary, small-scale nature of the video evaluation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:03:52.255880+00:00.</p>
+        <p>Coverage: 61677 of 61677 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Most sparse attention methods attend to a subset of keys, ignoring the rest and
+thereby amplifying any mistakes while entirely removing the ignored set from
+softmax normalization. We introduce Level of Detail (LoD) Attention, a training-
+free approximation to dense softmax attention that represents less important keys
+and values at reduced resolution instead of discarding them. For language inference,
+LoD requires no changes to pretrained model weights and achieves 𝑂(𝑁 3/2)
+prefill work and 𝑂(𝑁 1/2) work per decode step. Experiments on Qwen3.8 and
+K2 Horizon show that LoD largely preserves aggregate quality. On Qwen3.8,
+two-tier LoD accelerates attention computation by over 6x during both prefill and
+decode in our 128K prompt batch size 8 benchmarks. Its similarity-based grouping
+scheme also permits the reduction of the LLM key-value cache to a compact INT4
+representation, saving VRAM </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to the final softmax.
+• A weight-preserving retrofit for pretrained LLMs, with online semantic regions, region-
+owned exact pages, and a square-root schedule that gives 𝑂(𝑁 3/2) sequence attention
+work.
+• A recursive three-tier implementation that opens the two highest-scoring pages per routed
+region, keeps the disjoint residual summarized, and merges coarse, local, and exact-page
+branches by log-sum-exp (LSE).
+• Region-owned mean-residual INT4 storage that cuts LLM allocated recursive KV-cache
+storage increasingly with context length and by over 50% by 128K, while recursive routing
+limits reconstruction costs to the small exact frontier rather than the full history.
+• A locality-based video instantiation of the LoD resolution-frontier framework, using spa-
+tiotemporal pages and a key-cancellation correction to summary mass, with measured
+denoising speedups and limited quality </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>every
+open region summary with all of that region&#x27;s original KV entries:
+LODtwo−tier(𝑞)=
+𝑁loc+ ˝𝑟∉𝑂(𝑞) e𝑁𝑟+ ˝𝑟∈𝑂(𝑞) 𝑁𝑟
+𝑍loc+ ˝𝑟∉𝑂(𝑞) e𝑍𝑟+ ˝𝑟∈𝑂(𝑞) 𝑍𝑟 .(3)
+A selected region&#x27;s summary is switched off when its KV entries are switched on, so there is no
+double counting. Opening every region in this two-tier form recovers dense attention exactly.
+3
+Preprint
+Our LLM implementation also provides a recursive three-level variant for decode. After routing to a
+region𝑟, it scores the summaries of pages inside that region and opens up to the two highest-scoring
+distinct pages. Let𝑚 𝑟 =min{2,|P 𝑟|}. The selected page set is
+𝑆𝑟(𝑞)∈arg max
+𝑆⊆P𝑟
+|𝑆|=𝑚𝑟
+∑︁
+𝑝∈𝑆
 
-        <ul></ul>
+𝑠(𝑞, ¯𝑘𝑝)+log𝑛 𝑝
+
+,(4)
+with ties broken deterministically. Define the opened entries and the remaining residual as
+𝑈𝑟(𝑞)=
+Ø
+𝑝∈𝑆𝑟(𝑞)
+𝑝, 𝑅 𝑟(𝑞)=𝑟\𝑈 𝑟(𝑞).(5)
+Only the KV entries in𝑈𝑟(𝑞) receive exact attention. The rest of the routed region is </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>represented by
+one residual summary, whose statistics are
+𝑛𝑅𝑟(𝑞) =𝑛 𝑟−
+∑︁
+𝑝∈𝑆𝑟(𝑞)
+𝑛𝑝,
+𝐾𝑅𝑟(𝑞) =𝐾 𝑟−
+∑︁
+𝑝∈𝑆𝑟(𝑞)
+𝐾𝑝,
+𝑉𝑅𝑟(𝑞) =𝑉𝑟−
+∑︁
+𝑝∈𝑆𝑟(𝑞)
+𝑉𝑝.
+(6)
+Using these statistics in Eq. (2) gives
+LODthree−tier(𝑞)=
+𝑁loc+ ˝𝑟∉𝑂(𝑞) e𝑁𝑟+ ˝𝑟∈𝑂(𝑞) ˝𝑝∈𝑆𝑟(𝑞) 𝑁𝑝+ e𝑁𝑅𝑟(𝑞)
+𝑍loc+ ˝𝑟∉𝑂(𝑞) e𝑍𝑟+ ˝𝑟∈𝑂(𝑞) ˝𝑝∈𝑆𝑟(𝑞) 𝑍𝑝+ e𝑍𝑅𝑟(𝑞)  ,(7)
+where an empty residual is omitted. Page summaries are an intermediate routing level; unselected
+pages are not read exactly and are not individually added to the final softmax. They are represented
+jointly by the single residual summary.
+Frontier invariant.Every original KV entry is represented exactly once at the active frontier:
+directly, or inside exactly one summary whose represented set is disjoint from all exact entries.
+Dense attention is recovered by refining the complete hierarchy to base KV entries.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Write ¯𝑥𝑟 =𝑛 −1𝑟 ˝𝑖∈𝑟 𝑥𝑖. Because 𝑠(𝑞,·) is linear in 𝑘 after the model&#x27;s native transformations,
+𝑠(𝑞, ¯𝑘𝑟)=¯𝑥 𝑟. The exact regional log-mass decomposes as
+log𝑍𝑟 =log𝑛 𝑟+¯𝑥𝑟+𝐽𝑟, 𝐽 𝑟 =logE 𝑖∈𝑟[𝑒𝑥𝑖]−E 𝑖∈𝑟[𝑥𝑖]≥0.(8)
+For this population-only estimator, the summary is a Jensen lower bound on regional mass. It is exact
+when all regional logits are equal, and becomes conservative as within-region score variance grows.
+(These properties do not generally hold after adding the video key-cancellation correction.) Opening
+a large estimated-mass region removes an error term that has large leverage on the global denominator.
+This motivates routing by the coarse log-mass𝑠(𝑞, ¯𝑘𝑟)+log𝑛 𝑟, subject to an exact-work budget. The
+same Jensen lower bound underlies the centroid-based attention estimation in RetroInfer (Chen et al.,
+2026b).
+Mass alone is not the complete output-error objective. The regional </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>numerator error is
+𝑁𝑟− e𝑁𝑟 =(𝑍 𝑟− e𝑍𝑟)¯𝑣𝑟+
+∑︁
+𝑖∈𝑟
+𝑒𝑥𝑖(𝑣𝑖−¯𝑣𝑟).(9)
+The first term is the missing Jensen mass; the second is a score-value covariance. A region can have
+modest mass yet contain a decisive value, or have high mass but nearly constant values. We therefore
+use high estimated mass as a simple, hardware-friendly first criterion, not as a theorem that top mass
+is always the optimal route objective.
+In fact, in Video LoD we use a more complex objective that does take into account value variance as
+we found that it was helpful there.
+4
+Preprint</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Suppose a length-𝑁 history has𝑀(𝑁) semantic regions, an always-exact field of width𝑊, at most𝐾
+routed regions, pages of capacity𝑃, and a refinement limit𝐵 on region population. Two-tier query
+work is𝑂((𝑀+𝑊+𝐾𝐵)𝑑) . Recursive decode additionally scores at most𝐾⌈𝐵/𝑃⌉ page summaries
+and reads𝐾𝑃 exact entries, giving𝑂((𝑀+𝑊+𝐾⌈𝐵/𝑃⌉+𝐾𝑃)𝑑) . Prefill fully refines its routed
+regions but remains bounded by the two-tier expression. We use𝑀(𝑁)=16
+√
+𝑁,𝐵=1024 ,𝐾=8 ,
+𝑃=16 , and fixed𝑊, giving𝑂(
+√
+𝑁) work per query and𝑂(𝑁 3/2) work over causal prefill, including
+state maintenance. The coarse state is sublinear under the square-root schedule, but this does not
+imply sublinear memory usage.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The cache owns four objects per replaced layer: the exact local field, coarse state, region ownership
+metadata, and the archive of original KV entries organized into pages. Our optimized recursive path
+computes closed-region summaries plus local attention, selects up to two pages within each routed
+region, adds a disjoint residual summary for the rest of that region, computes exact attention over the
+selected pages, and merges the branches using their LSEs. This is algebraically equivalent to one
+softmax over Equation 7.
+Page-mean-relative INT4 pagesQuantization is applied only after semantic ownership is known.
+For each key or value vector𝑥𝑗 in a centroid-owned page𝑝, the archive stores a page mean and a
+signed four-bit residual,
+ˆ𝑥𝑗 =¯𝑥𝑝+𝑠 𝑝,𝑔𝑄4
+(𝑥𝑗,𝑔−¯𝑥𝑝,𝑔)/𝑠𝑝,𝑔,(12)
+with four-channel groups and signed codes in[−7,7] . Scales are initialized from the residual range
+and the release </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate all three LoD modes versus full attention on eight 64k token documents from the Prolong
+dataset. Perplexity stays within 0.26% of full attention across all models and methods.
+Table 1: Perplexity across eight 65,536-token ProLong documents. Parentheses show the relative
+change from full attention.
+Model Full attention Two-tier BF16 Three-tier BF16 Three-tier INT4
+Qwen3.8-27B 1.557 1.561 (+0.228%) 1.561 (+0.216%) 1.561 (+0.255%)
+K2-Horizon-32B 1.642 1.643 (+0.092%) 1.643 (+0.095%) 1.644 (+0.112%)</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test Qwen and K2 Horizon on the full 503 example set of LongBench v2 (Bai et al., 2025).
+We disable model thinking, constrain the answer to A/B/C/D, and cap input at 131,072 tokens by
+retaining the first and last halves, causing 205 Qwen and 181 K2 prompts to be truncated. We observe
+comparable performance using LoD versus full attention.
+Table 2: LongBench v2
+Model Full attn Two-tier BF16↑Three-tier BF16↑Three-tier INT4↑
+Qwen3.8-27B 52.09% 52.09% 52.68% 52.68%
+K2-Horizon-32B 41.75% 43.94% 43.74% 41.55%</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate LoD on RULER (Hsieh et al., 2024) using LM Eval Harness (Gao et al., 2024) at 64k
+context length in two-tier mode, and find similar aggregate results to full attention: Qwen 94.39
+LoD/96.17 full, and K2 Horizon 92.04 LoD/93.06 full. Individual regressions concentrate in NIAH
+Multikey 2/3 and QA: both models decline on HotpotQA and SQuAD QA, while Qwen alone declines
+on frequent-words extraction. For full results by category please see Table 3 in Appendix A.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TP4 / B8
+8K 16K 32K 64K 128K
+Context length
+0
+20
+40
+Decode
+(ms / batch step)
+8K 16K 32K 64K 128K
+Context length
+8K 16K 32K 64K 128K
+Context length
+Full T wo-tier BF16 Three-tier BF16 Three-tier INT4
+Figure 3: Qwen3.8-27B attention prefill and decode timings
+Prefill and decode attention speedups range from 4x to over 13x at 128k token context length on Qwen.
+Interestingly, the results are more muted for K2 Horizon. We theorize that this is due to differences in
+head size, GQA ratio, and head count: LoD must do routing and top-8 selection separately for 64
+query heads on K2 Horizon versus only 24 for Qwen. With small head-size and more heads, K2&#x27;s
+attention is more parallelizable and efficient to compute, so LoD&#x27;s fixed costs cause speedups to
+appear in longer context regimes. We may need to optimize the LoD implementation for K2 Horizon
+in a different manner to unlock further </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Video LoD preserves the disjoint coverage principle but changes the region constructor and scoring
+formulas, adding a key-cancellation correction to closed-summary logits. We apply the two-tier
+method for simplicity. Our application to MiniMax-H3 (Chen et al., 2026a) receives an exact text
+prefix followed by audio and video tokens. Raster order is permuted into tile-major order so each
+64-token page is a compact locality region. Audio pages are 64-tokens long and video pages are
+4×4×4 space-time blocks. Each query page is mapped to one KV page set.
+The common component across LLM and video scoring is𝑞⊤ ¯𝑘+log𝑛 . Our video scoring targets
+approximation error, while LLM LoD primarily targets attention mass. To achieve this, we add
+explicit query/key cancellation correction, a 1.5 mass exponent, and value variance. See Appendix B
+for details.
+Similarly to the local window used in LLM LoD, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>c=16 rose from 4.29
+to 10.59 s/step (2.47x). Consequently, LoD&#x27;s speedup over dense increased from 2.97x to 4.95x.
+Appendix C reports the timing table. We compare to dense attention and Sol Attention (Li et al.,
+2026a) using VBench (Huang et al., 2024). We also run a custom frame-aligned comparison against
+the dense-attention reference, reporting the average cosine similarity between corresponding frames
+in DINO (Caron et al., 2021) and CLIP (Radford et al., 2021) feature spaces. All tests are run against
+the same variety of prompts at c=16 and c=64, or equivalent amounts of Sol Attention. We find
+broadly similar results to Sol Attention in both speed and quality. Please see Appendix C for full
+Video LoD results.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Systems trade-offs remain.Region ownership, page pools, quantization metadata, routing scratch,
+and coarse state all consume memory. End-to-end gains depend on context length, attention share,
+batch shape, hardware, and model-specific optimization. Short video clips and short LLM contexts
+see little benefit. Kernel portability and interaction with continuous batching require further work.
+Video evaluation is limited in scale.We evaluate four prompts, one seed, and two attention budgets;
+these results demonstrate cross-modal transfer and practical performance but are not population-level
+estimates of quality parity. We treat video as evidence that the resolution-frontier framework transfers,
+not as evidence that quality is maintained at a specific level of retained attention.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task Full Attn↑2-tier LoD↑3-tier BF16↑3-tier INT4↑
+Qwen3.8-27B-FP8
+NIAH single 1 100.00 100.00 100.00 100.00
+NIAH single 2 100.00 99.60 99.80 99.60
+NIAH single 3 100.00 99.80 99.60 99.60
+NIAH multikey 1 100.00 99.00 100.00 99.80
+NIAH multikey 2 100.00 96.20 94.40 95.20
+NIAH multikey 3 100.00 92.60 88.80 86.80
+NIAH multiquery 100.00 99.90 99.85 99.80
+NIAH multivalue 100.00 99.15 97.50 97.45
+Common-words extraction 99.98 99.90 99.96 100.00
+Frequent-words extraction 99.40 98.87 98.47 98.33
+HotpotQA 72.00 67.20 65.60 65.60
+SQuAD QA 78.85 74.88 72.53 72.33
+Variable tracking 100.00 99.96 99.96 99.96
+Mean over all 13 tasks 96.17 94.39 93.57 93.42
+K2-Horizon-32B-FP8
+NIAH single 1 100.00 100.00 100.00 100.00
+NIAH single 2 100.00 100.00 100.00 100.00
+NIAH single 3 100.00 100.00 100.00 100.00
+NIAH multikey 1 100.00 99.60 99.60 99.40
+NIAH multikey 2 99.00 93.00 80.60 78.60
+NIAH multikey 3 100.00 </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>98.20 79.80 80.80
+NIAH multiquery 100.00 100.00 99.95 100.00
+NIAH multivalue 97.70 95.95 96.20 94.95
+Common-words extraction 92.10 94.90 94.86 94.68
+Frequent-words extraction 85.33 85.40 85.40 84.73
+HotpotQA 60.40 57.40 57.00 56.20
+SQuAD QA 75.30 72.08 71.37 68.07
+Variable tracking 100.00 100.00 100.00 100.00
+Mean over all 13 tasks 93.06 92.04 89.60 89.03
+14
+Preprint</blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate cache memory usage for both Qwen and K2 in three-tier INT4 mode versus full attention.
+Results are shown in Table 4. With no overhead the theoretical maximum savings is 75%, and future
+16
+Preprint
+work may be able to approach that by optimizing storage methods for the LoD regions and other
+overhead.
+Table 4: Three-tier INT4 cache memory usage vs. full attention. Persistent attention-cache capacity
+allocation for one request, with configured capacity equal to the listed context. LoD includes summary,
+scale, and index storage; both LoD and Full exclude weights, workspaces, and unchanged recurrent
+state. BF16 payload is calculated from geometry; LoD allocation is measured.
+Model Context Full BF16 K/V Three-tier INT4 Reduction↑
+Qwen3.8-27B
+8K 0.500 GiB 0.430 GiB 13.9%
+16K 1.000 GiB 0.685 GiB 31.5%
+32K 2.000 GiB 1.103 GiB 44.9%
+64K 4.000 GiB 1.925 GiB 51.9%
+128K 8.000 GiB 3.413 </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>genuinely small constituent vectors, we define the norm-restoration
+factors
+𝑟𝑞 =
+𝑛−1𝑔 ˝𝑖∈𝑔∥𝑞𝑖∥2
+max∥¯𝑞𝑔∥2,𝜖 norm, 𝑟 𝑘 =
+max
+
+𝑛−1𝑝 ˝𝑗∈𝑝∥𝑘𝑗∥2,𝜖 norm
+max∥ ¯𝑘𝑝∥2,𝜖 norm ,(14)
+where𝜖norm =10−12. Except when the denominator is clamped,𝑟𝑞 ¯𝑞𝑔 and𝑟𝑘 ¯𝑘𝑝 retain the directions
+of the mean vectors while restoring their norms to the average norms of their constituent vectors.
+We define the cancellation-corrected coarse log-mass proxy
+𝑀(𝑔,𝑝)= (𝑟𝑞 ¯𝑞𝑔)⊤(𝑟𝑘 ¯𝑘𝑝)√
+128
++log(𝑛 𝑝𝑟𝑘).(15)
+The first term is the corrected similarity between the query-block and key-page representatives. The
+population term log𝑛𝑝 accounts for the number of keys represented by the page, while the additional
+log𝑟𝑘 incorporates the key cancellation correction into its effective coarse mass. This quantity is a
+heuristic proxy for the aggregate block-to-page attention mass; it is not the exact log-sum-exp of all
+constituent </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>query-key logits. log𝑟𝑘 is also included in the final closed-page bias;𝑟𝑞 and multiplication
+of the routing dot product by𝑟 𝑘 are routing-only.
+Attention mass alone does not determine the error introduced by replacing a page with its mean value.
+We therefore measure the page&#x27;s value dispersion using the trace of its population covariance:
+Var(𝑉𝑝)= 1𝑛𝑝 ∑︁𝑗∈𝑝
+
+𝑣𝑗−¯𝑣𝑝
+
+22 = 128∑︁𝑑=1 &quot; 1𝑛𝑝 ∑︁𝑗∈𝑝 𝑣𝑗,𝑑−¯𝑣𝑝,𝑑 2#.(16)
+Thus Var(𝑉𝑝) is the sum of the channelwise population variances, not an unbiased sample variance.
+It is computed separately for each attention head. A page whose values are nearly constant can be
+represented accurately by its mean, whereas a page with heterogeneous values has greater potential to
+benefit from exact refinement.
+The final routing priority is
+𝑆video(𝑔,𝑝)=1.5𝑀(𝑔,𝑝)+log maxVar(𝑉𝑝),𝜖 var ,(17)
+where𝜖var =1.17549435×10 −38, the smallest positive normal FP32 value. </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Equivalently, up to a
+monotonic logarithm, pages are ranked by
+mass(𝑔,𝑝) 1.5 maxVar(𝑉𝑝),𝜖 var, mass(𝑔,𝑝)=𝑒 𝑀(𝑔,𝑝) .(18)
+This score is a hardware-friendly heuristic for the benefit of replacing a coarse page summary with its
+exact keys and values; it is not claimed to be the complete query-conditioned output error.
+The implementation stores the query and key means in BF16 and accumulates the norm corrections
+and value variance in FP32. It evaluates the equivalent score using base-two logarithms and clamps
+small denominators and variances as shown above. Changing the logarithm base does not alter the
+page ordering when all terms are converted consistently.
+18
+Preprint</blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dense∞0.990558 0.977106 0.996943 0.682821 77.6078
+LoD 16 0.987879 0.9836100.9956660.667480 65.5043
+Sol 160.988655 0.9842750.9953260.682173 65.9876
+LoD 64 0.989721 0.974463 0.9969330.71775374.1687
+Sol 640.992579 0.984999 0.9970100.67586875.3590
+Dancer Dense∞0.835701 0.923646 0.990344 0.614466 60.3605
+LoD 160.849628 0.951011 0.978198 0.60537257.9578
+Sol 16 0.830238 0.931357 0.972222 0.60262960.0304
+LoD 640.839046 0.9356350.9799900.58624950.7615
+Sol 64 0.818861 0.9346040.9815810.57379462.3608
+Boat Dense∞0.885720 0.930339 0.994445 0.656681 58.6513
+LoD 16 0.8936880.9456170.9924060.69183164.6896
+Sol 160.9216530.9266570.9924230.67019266.4908
+LoD 640.8793900.924774 0.992015 0.645682 66.4601
+Sol 64 0.8292220.931478 0.993625 0.647736 69.2625
+20
+Preprint
+Dense
+Early  ·  frame 17  ·  0.71 s
+ Middle  ·  frame 87  ·  3.62 s
+ Late  ·  frame 157  ·  6.54 s
+LoD
+c = 16
+Sol
+matched
+Starship — scene </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +379,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +395,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-09 18:11:42</li><li>Last seen by Paper Scout: 2026-12-09 19:33:58</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-09 18:11:42</li><li>Last seen by Paper Scout: 2026-12-10 19:21:49</li></ul>
             <ul><li>arXiv: 2612.06330</li><li>Hugging Face Daily Papers IDs: 2612.06330</li><li>arXiv IDs: 2612.06330</li></ul>
           </section>
           <section class="detail-panel">

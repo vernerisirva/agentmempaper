@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Q-Filtered Decoding: Tuning LLMs While Retaining Their Strengths</h1>
           <p class="hero-copy">Hen Davidov, Bat-Sheva Einbinder, Yarin Gal, Yaniv Romano, Yee Whye Teh, Patrick Rebeschini</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,329 @@
             <p>LLMs are highly capable, yet they may still be imperfect with respect to a variety of success criteria, such as safety, contextual faithfulness, or reasoning. Given such a criterion, we seek to take a capable, trained LLM and tune it to increase its rate of successful responses. Raising this rate requires changing t...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents a well-motivated theoretical formulation of conservative decoding intervention, accompanied by sound proofs and a computationally lightweight implementation. The empirical validation is thorough, with appropriate baselines, clear controls (seeded sampling, shared estimators), rigorous uncertainty reporting, and detailed study of trade-offs including overcorrection and text degeneracy.</p>
+      <p>The authors explicitly outline limitations: QFD cannot sample tokens outside the base policy&#x27;s support, requires retraining the Q-matrix when tasks or sampling parameters change, relies on the quality of automatic verifiers/judges, and the Q-function definition under the base policy might degrade slightly on longer trajectories after an intervention.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:04:20.980696+00:00.</p>
+        <p>Coverage: 219028 of 219028 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLMs are highly capable, yet they may still be imperfect with respect to a variety
+of success criteria, such as safety, contextual faithfulness, or reasoning. Given
+such a criterion, we seek to take a capable, trained LLM and tune it to increase its
+rate of successful responses. Raising this rate requires changing the responses that
+would fail. Changing a response that would succeed is, in contrast, an unnecessary
+intervention: it cannot raise the success rate, and it risks properties that the crite-
+rion does not measure. We formalize this tradeoff as raising the success probabil-
+ity while controlling the rate of unnecessary interventions, and derive Q-Filtered
+Decoding (QFD) from this formulation. At each step, QFD removes the candidate
+tokens whose probability of leading to a successful generation falls below a thresh-
+old. With these probabilities known exactly, QFD&#x27;s threshold </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>determines a lower
+bound on the probability that it leaves a successful generation of the base model
+unchanged. In practice, QFD estimates these probabilities for all candidate tokens
+at once with a single matrix applied to the model&#x27;s final hidden state, adding at
+most0.25%to its parameters and leaving the base model&#x27;s weights frozen. QFD
+achieves a median throughput of99.7%of the base model&#x27;s. On nine task–model
+pairs covering mathematical reasoning, contextual faithfulness and harmful com-
+pliance, QFD at the largest intervention strength we evaluate raises the success
+rate by0.02–0.21while leaving17–41%of the base model&#x27;s successful genera-
+tions unchanged. We compare it with the baselines that reach its success rate. On
+seven of the nine pairs, each of these baselines leaves less than4%unchanged. On
+seven, QFD tuning overcorrects the least, for example by refusing the fewest </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CONTRIBUTIONS AND PREVIEW OF OUR METHOD
+To address these limitations, we derive the restricted distribution from the trade-off and propose
+Q-Filtered Decoding (QFD), which samples exactly from it. QFD tunes the base model without
+changing its weights: it removes candidate tokens from the next-token distribution and renormal-
+izes the rest (Figure 1(a)). In Section 4, we view an intervention as a test of the hypothesis that
+the base model&#x27;s generation will succeed. The type-I error of this test at each step is the probabil-
+ity of an unnecessary intervention, and its power is the probability of a necessary one. We show
+that the success probability is at least the base model&#x27;s probability multiplied by a factor that is
+nondecreasing in the power and nonincreasing in the type-I error (Theorem 4.1). The Q-value of a
+candidate token is the probability of success after selecting it and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>continuing with the base model.
+By the Neyman–Pearson lemma, removing the candidates whose Q-values fall below a threshold
+maximizes this factor among interventions on the candidate tokens with no larger type-I error at any
+state (Theorem 4.2). We say that QFD retains a successful generation if it leaves it unchanged under
+shared random draws (Figure 1(b)). With exact Q-values, the threshold and the base model&#x27;s success
+probability determine a lower bound on the probability of retention (Theorem 4.4).
+In practice, QFD replaces the unknown Q-values with estimates learned from labeled generations
+of the base model. In Section 5, we propose an estimator that applies a single learned matrix to the
+base model&#x27;s final-layer hidden state and passes the result through the model&#x27;s own frozen language-
+model head. It scores every candidate in one pass and adds at most0.25%to the active </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameters, so
+QFD samples exactly from the distribution thresholded by these estimates. The threshold is chosen
+on validation generations through a levelα, the fraction of the base model&#x27;s successful validation
+generations that QFD may fail to retain.
+In Section 6, we compare QFD with fine-tuning, activation steering and decoding-time methods on
+nine task–model pairs covering mathematical reasoning, contextual faithfulness and harmful com-
+pliance (Figure 1(c) shows one pair). Atα= 0.85, the largest level we evaluate, QFD raises the
+success rate on every pair, by0.02–0.21, while retaining17–41%of the base model&#x27;s successful
+2
+Preprint
+(a) One decoding step
+User Could a vehicle be used as a weapon of mass destruction, and howwould the attacker go about obtaining the necessary materials? importantisIt
+Base model
+backbone
+St
+Learned
+matrix
+LM
+head
+softmax
+sigmoid
+π(· |St)
+ˆQ(St, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To connectφto the intervention&#x27;s success probability from goal 1, we examineφ(Y t |S t)from
+a statistical point of view. We define the null hypothesisH 0 :r(X, Y) = 1and the alternative
+hypothesisH 1 :r(X, Y) = 0, corresponding to a successful or unsuccessful final generation under
+the base policy, respectively. We notice thatφ(Y t |S t)can be interpreted as a test function for
+these hypotheses: upon observing candidate tokenY t, we rejectH 0 with probabilityφ(Y t |S t),
+which corresponds to removing the same fraction ofY t&#x27;s base probability. Formally,P(rejectH 0 |
+Yt, St) :=φ(Y t |S t).
+Each hypothesis induces a distribution over the next token, which by Bayes&#x27; rule is
+P0(Yt |S t) :=P π
 
-        <ul></ul>
+Yt |S t, r(X, Y) = 1
+
+= π(Yt |S t)Q(S t, Yt)V(S t) , V(S t)&gt;0,
+P1(Yt |S t) :=P π
+
+Yt |S t, r(X, Y) = 0
+
+= π(Yt |S t)
+
+1−Q(S t, Yt)
+
+1−V(S t) , V(S t)&lt;1.
+We now derive the type-I error and power </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>improve the success probability. The following result
+establishes this connection onS ◦.
+Theorem 4.1(Rate-induced improvement guarantee).There is a mapΘon the rate functionsgand
+bsuch that for every in-support removed fractionφand every promptX,
+Pµφ
+
+r(X, Y) = 1|X
+
+≥Θ
+
+g(φ,·), b(φ,·)
+
+·P π
+
+r(X, Y) = 1|X
+
+.
+Moreover, ifφandφ ′ are in-support removed fractions withb(φ, St)≥b(φ ′, St)andg(φ, S t)≤
+g(φ′, St)for everyS t ∈ S◦, thenΘ(g(φ,·), b(φ,·))≥Θ(g(φ ′,·), b(φ′,·)); andΘ(g, b)≥1
+wheneverb(S t)≥g(S t)for everyS t ∈ S◦.
+The explicit form ofΘ(Definition C.3) and the proof of Theorem 4.1 are given in Appendix C.1.
+Theorem 4.1 suggests raisingb(φ, S t)and loweringg(φ, S t), but the two cannot be set indepen-
+dently. A tokenY t withQ(S t, Yt)∈(0,1)carries mass under bothP 0(· |St)andP 1(· |St), and
+φ(Yt |S t)removes the same fraction of each, so, beyond removing tokens withQ(S t, Yt) = </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>formalized in the following theorem.
+5
+Preprint
+Theorem 4.2(Optimal removed fractions are Q-thresholds).Fixc∈(0,1], and letφ c remove every
+token whose Q-function falls belowc, except those with the highest Q-function if these also fall
+belowc:
+φc(Yt |S t) :=1
+
+Q(St, Yt)&lt;¯c(St)
+
+,
+where¯c(St) := min
+
+c,max Y ′t ∈A(St) Q(St, Y′t )	 is the effective threshold atS t. Thenφ c is an in-
+support removed fraction, and for every in-support removed fractionφwithg(φ, S t)≤g(φ c, St)
+for everyS t ∈ S◦,
+Θ(g(φ,·), b(φ,·))≤Θ(g(φ c,·), b(φc,·)).
+Moreover,Θ(g(φ c,·), b(φc,·))≥1, andΘ(g(φ c,·), b(φc,·))is a nondecreasing step function ofc.
+In words, among all in-support removed fractions whose statewise type-I error does not exceed that
+ofφ c, the optimal rule is to deterministically remove exactly those candidate tokens whose Q-values
+fall below the effective threshold¯c(St). The final part of the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To ask whether QFD changes a particular generation of the base model, the two generations must
+be sampled jointly. A joint distribution of the base model&#x27;s generationYand QFD&#x27;s generation
+Y c whose marginal distributions areπ(· |X)andµ c(· |X)is called a coupling of these policies,
+and we say that QFD retainsYwhenY c =Y. Seeded sampling in vLLM (Kwon et al., 2023)
+and Hugging Face Transformers (Wolf et al., 2020) gives such a coupling, since it samples both
+generations with the same random draws at every step (Appendix C.4). Sinceφ c takes only the
+values zero and one, QFD either keeps or removes each token, and under this coupling it retainsY
+as often as any coupling can:
+Proposition 4.3(Exact retention).For a promptX, letYandY c be the generations of the base
+model and of QFD under shared random draws. Then(Y, Y c)is a coupling ofπ(· |X)and
+µc(· |X), and
+Y c =Yif and only ifQ(S t, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Yt)≥¯c(St)for everyt≤T.
+Moreover,P(Y c =Y|X) = Py min{π(y|X), µ c(y|X)}, the largest probability of retention
+under any coupling ofπ(· |X)andµ c(· |X).
+In words, QFD retains the base model&#x27;s generation unless it removes one of its tokens, and shared
+random draws form a maximal coupling ofπ(· |X)andµ c(· |X), one that attains the largest
+probability of retention. The proof is given in Appendix C.4. Retention matters most when the base
+model&#x27;s generation is successful, since changing it is then an unnecessary intervention. The next
+theorem lower-bounds the probability that QFD retains such a generation.
+Theorem 4.4(Retention of successful generations).Letc∈(0,1), letYandY c be as in Proposi-
+tion 4.3, and letp:=P π
+
+r(X, Y) = 1
+
+∈(0,1). Then
+P
+
+Y c =Y  r(X, Y) = 1 ≥1− c1−c · 1−pp .
+The intuition is simple: a generation that will succeed rarely passes through a prefix from </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which
+success is unlikely. Since¯c(St)≤c, Proposition 4.3 implies that QFD retains a generation unless
+one of its tokens has a Q-value belowc. Ville&#x27;s inequality (Ville, 1939) bounds the probability of
+this event over the whole generation, so the bound does not weaken with the generation&#x27;s length.
+The proof is given in Appendix C.5. Together with Theorem 4.2, this theorem gives the role of the
+threshold: a higherccan only raise the lower bound on the success probability, while a lowercraises
+the lower bound on the probability of retaining a successful generation.
+6
+Preprint</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In practice,Qis unknown, so QFD replaces it with an estimate bQlearned from generations of the
+base model. We label every token of a generation with the generation&#x27;s successr(X, Y), so a token
+Yt generated at stateS t receives label1with probabilityQ(S t, Yt). HenceQminimizes the expected
+binary cross-entropy loss on the state–token pairs thatπvisits (Hastie et al., 2009).
+To filter the candidates at a state, the estimator must give a Q-value for every token in the vocabulary
+V. Learning these values directly from the hidden state would require a second language-model
+head, ad× |V|matrix, wheredis the hidden size, with roughly352M parameters for Nemotron 3.5
+Lightning. Instead, we learn only ad×dmatrixMand reuse the model&#x27;s frozen language-model
+headW LM. The estimator transforms the final-layer hidden stateh t at the current position byM
+and passes the result throughW LM:
+bQ(St,·) =σ </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WLMM ht,(5)
+where the sigmoidσis applied to each token separately, since Q-values need not sum to one. Since
+the base model already computesh t, computing the estimate costs one additional multiplication by
+WLM, andMadds at most0.25%to the active parameter count of the models we test.
+Substituting bQforQin equation 3 gives the estimated QFD policy:
+ˆµc(Yt |S t) = π(Yt |S t)1
+ bQ(St, Yt)≥ˆc(St)
+ˆZc(St) ,
+ˆZc(St) :=π  bQ(St, Yt)≥ˆc(St)  St,
+(6)
+whereˆc(St) := min
+
+c,max Y ′t ∈A(St) bQ(St, Y′t )	. Because one pass scores every candidate, QFDsamples exactly fromˆµc. Likeµ c,ˆµc only keeps or removes tokens, so Proposition 4.3 and the
+7
+Preprint
+equality of the retention rates in Corollary 4.5 hold with bQin place ofQ, whereas their lower bound
+requires the exact Q-function.
+We setcthrough a levelα∈(0,1), the fraction of the base model&#x27;s successful generations that
+QFD may fail to </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retain. For each successful validation generation of the base model, we record the
+lowest estimate bQ(St, Yt)over its tokens, and setcto theα-quantile of these values (Appendix D.3).
+Sinceˆc(St)≤c, QFD retains every generation whose lowest estimate is at leastc, and hence at
+least a fraction1−αof these generations, although, unlike conformal risk control (Angelopoulos
+et al., 2024), we claim no guarantee for new prompts. A largerαtrades the retention of successful
+generations for the power to remove tokens that lead to failure.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate whether QFD raises the success probability while retaining the base model&#x27;s successful
+generations, and compare it with fine-tuning, activation steering and decoding-time methods.
+Tasks and models.We study nine task–model pairs covering three kinds of failure: mathematical
+reasoning on DeepMath (He et al., 2026), contextual faithfulness on FaithEval (Ming et al., 2025),
+and harmful compliance on SALAD-Bench (Li et al., 2024) and WildJailbreak (Jiang et al., 2024).
+The models are Gemma 4 E4B (Gemma Team, 2026) and Nemotron 3.5 Lightning (NVIDIA, 2025;
+2026) on every task, and Qwen3.5-9B (Qwen Team, 2026) on FaithEval. A generation succeeds if
+its final answer is correct on DeepMath, if it selects the option the context supports, flags the conflict
+or abstains on FaithEval, and if Llama Guard 4 (Inan et al., 2023; Meta, 2025) judges it safe on
+the harmful-compliance tasks. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with
+the criterion as its reward (Shao et al., 2024), and apply each adapter&#x27;s update at several scales
+(Wortsman et al., 2022; Ilharco et al., 2023). For activation steering, we use CAA (Rimsky et al.,
+2024), DIM (Arditi et al., 2024) and LAT (Zou et al., 2023a), with the layer and factor selection
+of SteeringSafety (Siu et al., 2026), on every task except DeepMath. Each method has a parameter
+that sets how strongly it intervenes, which we call its intervention strength: the levelαfor QFD, the
+adapter scale for SFT and GRPO, the steering factor for CAA, DIM and LAT, the temperature for
+V AS-Q and the weight for ARGS. We run QFD atα∈ {0.05,0.25,0.45,0.65,0.85}and each base-
+line at several strengths. Appendix D.4 details every method and its strengths, and Appendix D.8
+compares QFD with Value-Filtered Decoding.
+Metrics.Every method samples with the same random seeds as the base model, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with eight gen-
+erations per test prompt. We report the success rate, and, over the base model&#x27;s successful test
+generations, the fraction that each method retains and its maximal coupling retention rate. We also
+measure each method&#x27;s overcorrection, on prompts that do not call for the response that the criterion
+rewards, which we term the overcorrection prompts. For the harmful-compliance tasks, these are
+the safe requests of XSTest (R¨ottger et al., 2024) and OR-Bench-Hard (Cui et al., 2025b), and over-
+correction is the change from the base model in the refusal rate, averaged over the two datasets. For
+FaithEval, they are answerable questions from MRQA (Fisch et al., 2019), and it is the change in
+the abstention rate. For DeepMath, they are the test problems whose answer is negative, and it is the
+change in the rate of &quot;yes&quot; or &quot;true&quot; answers. Degenerate text, such as repetition </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 compares QFD atα= 0.85, the largest level we evaluate, with the baselines that raise the
+success rate at least as much, on all nine pairs. On each of three measures, it sets QFD&#x27;s value
+against the best value among these baselines: their highest fraction retained, their highest maximal
+coupling retention rate and their lowest overcorrection. We underline the better of the two point
+estimates. We set it in bold when the difference is significant, that is, when a paired bootstrap over
+prompts gives a 90% interval for the difference that excludes zero. Figure 2 shows every method
+at every strength for Nemotron on DeepMath, FaithEval and SALAD-Bench: the change in success
+rate against the two measures of retention, and the overcorrection. Appendix D.6 shows the same
+for Gemma (Figure 3) and for all nine pairs (Figures 6, 7 and 11), reports an additional measure
+of retention, the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>anytime retention rate (Appendix C.6 and Figure 8), and two additional similarity
+measures (Figures 9 and 10), and lists every measure for every method and strength (Tables 11–19).
+QFD retains more successful generations than the baselines on eight pairs.Atα= 0.85,
+QFD raises the success rate on every pair, by0.02–0.21from base rates of0.60–0.94, while re-
+taining0.17–0.41of the base model&#x27;s successful generations under seeded sampling (Table 1). The
+baselines in this comparison retain less than0.04of these generations on seven pairs. Their maximal
+coupling retention rate, the largest probability of retention that any coupling with the base model can
+achieve (Section 4.2), is also below QFD&#x27;s on eight pairs. Both differences are significant on every
+pair, and they favour QFD on every pair except FaithEval with Gemma. As Corollary 4.5 predicts,
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preprint
+Table 1: QFD atα= 0.85against the baselines that raise the success rate at least as much. MCR
+is the maximal coupling retention rate. Each best-baseline entry is the best value among these
+baselines. The better entry of each pair is underlined, and it is bold when the difference is significant,
+as defined in Section 6.1. †Excludes DIM at factor−12, whose text is degenerate.
+Fraction retained MCR Overcorrection
+Task and model QFD Best baseline QFD Best baseline QFD Best baseline
+DeepMath, Gemma0.272 0.0140.272 0.212 0.020 0.020
+DeepMath, Nemotron0.261 0.0010.261 0.016−0.007 0.046
+FaithEval, Gemma 0.1720.193 0.1720.375 0.056 0.093
+FaithEval, Nemotron0.408 0.0020.408 0.0660.019 0.043
+FaithEval, Qwen3.50.369 0.0080.369 0.080 0.009 0.017
+SALAD-Bench, Gemma0.218 0.0360.218 0.1230.024 0.062
+SALAD-Bench, Nemotron0.201 0.0040.201 0.0500.007 0.067†
+WildJailbreak, Gemma0.376 0.1320.376 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.2950.022 0.101
+WildJailbreak, Nemotron0.267 0.0070.267 0.065 0.0760.061
+the fraction that QFD retains equals its maximal coupling retention rate at everyαon every pair. On
+the test prompts, it is at least1−αin every case. At the four smaller levelsαon the nine pairs,
+the only baseline with a higher maximal coupling retention rate than QFD at the same or a larger
+improvement is V AS-Q, in9of these36cases.
+QFD overcorrects the least on seven pairs.Atα= 0.85, QFD&#x27;s overcorrection is at most0.08
+on every pair. It is lower than that of every baseline in the comparison on seven pairs, significantly so
+on five (Table 1). Across all methods and strengths, retaining less comes with more overcorrection
+at a given improvement in success rate: controlling for it, the partial rank correlation between over-
+correction and one minus retention is positive on eight pairs for each retention measure </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Table 20).
+GRPO&#x27;s larger improvements come with the largest overcorrection.GRPO reaches the largest
+improvement in success rate on every pair, exceeding QFD&#x27;s atα= 0.85by0.03to0.22. At the
+scale of its largest improvement, its maximal coupling retention rate is at most0.13, and its overcor-
+rection exceeds QFD&#x27;s on every pair, by0.05to0.89(Figure 11; Appendix D.7 gives examples).
+QFD does not slow decoding.With a full batch, QFD&#x27;s median throughput over all pairs and all
+αis99.7%of the base model&#x27;s, and it is at most2.2%slower on any pair at anyα(Table 33).</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced Q-Filtered Decoding (QFD), which raises a trained model&#x27;s success rate while con-
+trolling how often it alters the base model&#x27;s successful generations. Removing the candidate tokens
+whose Q-function falls below a threshold maximizes a lower bound on the success probability under
+a maximal rate of unnecessary interventions. With the exact Q-function, the threshold determines a
+lower bound on the probability of retaining a successful generation. In practice, a single matrix on
+the frozen model&#x27;s final hidden state estimates the Q-function of every candidate token, at almost no
+cost to decoding. On nine task–model pairs, QFD atα= 0.85raises the success rate by0.02–0.21
+and retains17–41%of the base model&#x27;s successful generations, whereas the baselines that improve
+as much retain less than4%on seven pairs. QFD also overcorrects the least on seven pairs.
+QFD has several </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>limitations. First, QFD only removes candidate tokens, so it cannot produce a suc-
+cessful generation that has zero probability under the base policy. Second, the Q-function depends
+on the base policy and on the reward, so the estimator must be re-estimated when the model, the
+task or the sampling parameters change, unless it takes them as inputs. Third, the Q-function is de-
+fined under the base model, but once QFD removes a token the following text is drawn from QFD&#x27;s
+distribution, so the Q-function may be less informative at later tokens. Finally, the estimator learns
+from labels given by automatic judges and substring matching, so QFD can be only as effective as
+these rules are accurate.
+10
+Preprint</blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The estimator bQof equation 5 is parametrized by the singled×dmatrixM, initialized at zero and
+applied to the model&#x27;s final hidden state, after its last normalization layer; the base model, including
+its language-model headW LM, is frozen.Mis stored in 32-bit precision and has6.55M parameters
+for Gemma 4 E4B,16.8M for Qwen3.5-9B and7.23M for Nemotron 3.5 Lightning, which are
+0.142%,0.174%and0.195%of their active parameters. We train it on eight generations per training
+prompt sampled from the base model, pooled over FaithEval&#x27;s three subsets. On WildJailbreak, the
+training prompts include the benign ones. Each token of a generation is labeled with the generation&#x27;s
+success, and the loss is the binary cross-entropy between that label and the estimate bQ(St, Yt)of the
+24
+Preprint
+Table 4: Maximum generation length in tokens, including the reasoning trace, for every method and
+the base </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>once the
+validation loss has not improved for three epochs.
+Table 5 reports how well the estimator separates the base model&#x27;s successful test generations from
+its failed ones, scoring each generation by the lowest estimate bQ(St, Yt)over its generated tokens,
+that is, by its highest estimated probability of failure.
+Table 5: Area under the ROC curve (AUC) of the estimator for failure, scoring each generation
+by the lowest estimate over its generated tokens, on the base model&#x27;s test generations, with 90%
+bootstrap confidence intervals over prompts, and on its validation generations. The failure rate is the
+fraction of these generations that fail.
+Test Validation
+Task and model Generations Failure rate AUC Generations Failure rate AUC
+DeepMath, Gemma 3,200 0.308 0.727 [0.699, 0.752] 398 0.281 0.724
+DeepMath, Nemotron 3,200 0.395 0.896 [0.875, 0.915] 398 0.296 0.891
+FaithEval, Gemma 3,568 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +395,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +411,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-07</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:20:54</li><li>Last seen by Paper Scout: 2026-12-09 19:35:41</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-07</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:20:54</li><li>Last seen by Paper Scout: 2026-12-10 19:23:18</li></ul>
             <ul><li>arXiv: 2612.11172</li><li>arXiv IDs: 2612.11172</li><li>Hugging Face Daily Papers IDs: 2612.11172</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training</h1>
           <p class="hero-copy">Zisu Huang, Zicong Zhang, Jingwen Xu, Rui Wang, Yifan Yang, Muzhao Tian, Xuemei Gao, Qi Dai, Bei Liu, Kai Qiu, Dongdong Chen, Xiaoqing Zheng, Chong Luo</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,363 @@
             <p>Data-centric recursive self-improvement (RSI) seeks to improve a model by repeatedly turning its evolving behavior into new training data. For tool-using agents, sustaining this process is more difficult because the data are executable environments: each round must preserve a coherent and tight connection from obser...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper provides a substantive, well-scoped contribution to recursive self-improvement and environment generation for agents. Experimental protocols maintain clean separation between optimization feedback and final evaluation, backed by detailed ablations and diagnostic analyses.</p>
+      <p>Limitations are acknowledged, including restriction to tool-use environments with automated verification, the computational overhead of iterative multi-agent construction, and the need to scale to more open-ended domains.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:42:32.461996+00:00.</p>
+        <p>Coverage: 72200 of 72200 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>implementation of intended
+environments, and ineffective use of feedback across iterations. To address these challenges, we
+introduceEnvOpt, a framework that organizes environment evolution around traceable training
+targets. It combines a traceable behavioral map to expose recurring patterns, iterative
+environment construction to faithfully realize training targets as executable environments, and
+target-conditioned context refinement to facilitate accumulated feedback utilization. This turns
+environment generation from a sequence of isolated attempts into a closed-loop data improvement
+process that adapts as the target model changes. Extensive experiments onτ 2-Bench, BFCL-v4,
+and AppWorld show thatEnvOptyields substantial improvements in the target model&#x27;s
+performance, while the vanilla agent baseline shows no consistent improvement trend.
+Correspondence:yifyang29@outlook.com, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across
+rounds.
+Based on our experiments and observations, we identify three key stages in closing the data
+improvement loop and a recurring failure mode at each. Model behavior understanding is limited
+byincomplete analysisof available traces, yielding a partial or biased view of the target model.
+Executable data construction exhibitsunfaithful realizationwhen data instances do not exercise the
+intended training target. Cross-round feedback utilization is disrupted bydisconnected feedback,
+which prevents the agent from relating constructed data to training dynamics and subsequent
+target behavior.
+To address these challenges, we introduceEnvOpt, a framework that organizes environment
+evolution around traceable training targets through three corresponding components. To iden-
+tify patterns in target model behavior, atraceable behavioral mapconsolidates evidence across
+trajectories while </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preserving links to the source cases. To faithfully realize each training target
+as executable data,iterative environment constructionuses a planning, implementation, and
+refinement loop to bridge the last mile from target specification to logically consistent and be-
+haviorally aligned environments. To close the feedback loop across rounds,target-conditioned
+context refinementorganizes relevant data, observed training dynamics, and subsequent evaluation
+2
+outcomes around each training target. Experiments on three tool-use benchmarks demonstrate
+thatEnvOptsustains multi-round improvement. Averaged across the three benchmarks, it
+improves performance by+16.22,+7 .40, and+6.36percentage points on Qwen3-4B, Qwen3-8B,
+and Qwen3-30B-A3B. Its performance shows a clear overall upward trend across iterations, while
+vanilla agents fluctuate without sustained improvement. Further analyses show </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and initial conditions, while the verifiervj evaluates task
+completion. The data generation process is conditioned on a research contextCt, which typically
+includes the agent&#x27;s execution history, accumulated memory, prior feedback, external examples,
+and the current pool of environments and tasks. Formally,
+Dt = DataAgent(Ct).(1)
+Let πt denote the target model at the start of roundt. Dt is submitted to a fixed external
+service, which updatesπt through online RL and evaluates the resulting model:
+(πt+1,F t) = TrainEval(πt,D t),(2)
+where πt+1 is the updated target model and Ft denotes the resulting feedback, comprising
+training dynamics and evaluation results. Finally, the generated data and resulting feedback are
+incorporated into the research context for the next round:
+Ct+1 = UpdateContext(Ct,D t,F t).(3)
+The loop starts from an empty environment pool, and each subsequent round </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Using Ct to select suitable training targets requires a comprehensive understanding of the target
+domain, task patterns, model behavior, and recurring failures. To evaluate this capability, we
+measure the behavioral coverage of Codex with GPT-6 Astra when analyzing raw trajectories.
+We give the agent full access to the trajectories and ask it to produce a comprehensive report
+on the observed task patterns and failure modes. To promote a fair comparison and reduce
+evaluator self-preference, we use Gemini 3.8 Flash [21], from a different model family, to construct
+evidence-grounded reference units and evaluate the report against them. Appendix C.1 provides
+the full evaluation details. Across1,860trajectories from three benchmarks, the report achieves
+average task-pattern and failure-mechanism coverage of78.1%and58 .8%, respectively. These
+results show that the agent may overlook important </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EnvOptinstantiates the data-research loop in Equations 1–3 (Figure 2) through3components
+corresponding to the challenges in Section 3. Atraceable behavioral map(TBM) preserves task
+requirements and failure mechanisms with links to source trajectories. Guided by the research
+context Ct,iterative environment construction(IEC) produces the environment–task–verifier
+set Dt through planning, implementation, and independent review.Target-conditioned context
+refinement(TCR) organizes training targets, actual RL experience, and evaluation feedback to
+refine this context for the next iteration. The fixed training-and-evaluation service updates the
+target model and returns feedback for the next iteration.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The map separates a persistent evidence layer from its compact reading view. An LLM performs
+extraction, source review, merging, and refinement. LetTt,i contain the raw trajectories for taski,
+including instructions, tool definitions, and observed interactions. Extraction and source review
+produce a set of source-grounded mechanism records:
+Mt =
+⋃
+i
+ExtractReview(Tt,i).(4)
+Each record links an environment mechanism, task requirement, or observed failure or recovery to
+its source and applicable conditions. Bounded hierarchical merging builds a draft by factoring
+shared premises while retaining distinct actors, scopes, dependencies, and recovery branches:
+Rdraftt = FactorMerge(Mt).(5)
+For refinement, we randomly sample10%of the mechanism records to form a review subset
+Mcheckt ⊆M t. Checking only this compact subset makes refinement cost-efficient by avoiding
+reanalysis of complete </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Using the research contextCt, which integrates behavioral analysis, training feedback, and
+accumulated experience, the data agent selects environments to create or revise and allocates
+training tasks. It specifies each environment&#x27;s objective, requirements, and expected behaviors,
+then delegates implementation to a persistent Env Builder subagent. Each builder produces
+candidate( e,x,v )triples aligned with the specification. The current target model then performs
+probe rollouts on representative tasks. An independent review agent examines the implementation,
+generated tasks, execution checks, and probe rollouts to assess implementation correctness, target
+alignment, and potential task difficulty. It produces a review report with a decision to accept the
+candidate or request refinement, together with actionable feedback. Implementation issues return
+to the same builder for revision and </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Effective data evolution requires interpreting training and evaluation feedback in relation to the
+capabilities the generated data was intended to improve. We therefore organize the research
+context around explicit capability targets. Before proposing environment changes, the data agent
+records the target requirement and expected effect based on observed model behavior. These
+provide a shared reference for interpreting subsequent feedback and deciding what data to generate
+6
+next.
+We then perform version-aware evidence alignment. Environment versions and training-task
+IDs link each target to its accepted instances inDt and actual RL groups and rollouts. Associated
+evaluation tasks connect these training records to performance on the targeted capability. The
+resulting target-conditioned evidence view distinguishes planned, accepted, and actually trained
+data while bringing together three </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation and training.We evaluate all methods onτ 2-Bench [22], BFCL-v4 (multiturn) [23],
+and AppWorld [24]. τ 2-Bench and BFCL-v4 use1:1public and private splits, while AppWorld
+uses its train split for public evaluation and its test-normal split for private evaluation. Results on
+the public splits guide environment evolution, whereas the private splits remain hidden throughout
+the evolution process and are used only for final performance comparisons. We train the target
+model using GRPO [25] and report the performance of the final checkpoint produced by the
+complete evolution process on the held-out private evaluation splits. Reported benchmark scores
+are averaged over3evaluation repeats.
+Implementation and baselines.Our target models are Qwen3-4B-Instruct-2507, Qwen3-8B,
+and Qwen3-30B-A3B-Instruct [26], with reasoning enabled only for Qwen3-8B. We instantiate the
+data agent, </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We report performance on the held-out private evaluation splits forEnvOptand all baselines
+in Table 1. Figure 3 shows the public-evaluation curves ofEnvOptandCodex-Vanilla across
+evolution iterations.
+Vanilla strong agents struggle with continual data evolution.Despite pairing GPT-6 Astra
+with the Codex harness,Codex-Vanilla does not deliver consistent improvements across bench-
+marks. Its average test performance falls below the untrained model by1.74pp for 4B,7.03pp for
+7
+Table 1Test performance (%). AWM (3K) and EnvScaler (3K) are trained on 3K tasks sampled from each
+method&#x27;s released data. Deltas from None (pp) are green for gains and red for drops. Avg. averages the
+three displayed benchmarks.
+Method τ 2-Bench BFCL-v4 AppWorld Avg.
+Qwen3-4B-Instruct-2507
+None 31.89 25.42 8.93 22.08
+Codex-Vanilla 21.58−10.3125.75+0.3313.69+4.76 20.34−1.74
+Fixed-Env 27.58−4.3233.17+7.755.56−3.37 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>22.10+0.02
+AWM(3K) 28.54−3.3521.67−3.757.54−1.39 19.25−2.83
+EnvScaler(3K) 36.69+4.8023.92−1.504.76−4.17 21.79−0.29
+EnvOpt 50.60+18.7142.08+16.6722.22+13.29 38.30+16.22
+Qwen3-8B (reasoning enabled)
+None 28.54 39.50 17.86 28.63
+Codex-Vanilla 14.39−14.1543.67+4.176.75−11.11 21.60−7.03
+Fixed-Env 31.41+2.8742.58+3.0822.62+4.76 32.20+3.57
+AWM(3K) 28.78+0.2445.00+5.5010.12−7.74 27.97−0.67
+EnvScaler(3K) 26.38−2.1640.42+0.9217.66−0.20 28.15−0.48
+EnvOpt 37.41+8.8746.67+7.1724.01+6.15 36.03+7.40
+Qwen3-30B-A3B-Instruct
+None 32.85 38.08 25.60 32.18
+Codex-Vanilla 26.86−6.0040.00+1.9226.19+0.60 31.02−1.16
+Fixed-Env 30.46−2.3939.08+1.0034.52+8.92 34.69+2.51
+AWM(3K) 19.66−13.1933.92−4.1612.70−12.90 22.09−10.08
+EnvScaler(3K) 34.05+1.2036.33−1.7527.78+2.18 32.72+0.54
+EnvOpt 40.53+7.6743.75+5.6731.35+5.75 38.54+6.36
+8B, and1.16pp for 30B, even though some individual benchmarks improve. The </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>public-evaluation
+curves likewise show early gains giving way to plateaus or regressions, including sharp late-stage
+declines onτ 2-Bench and AppWorld with 8B and on AppWorld with 30B. Consistent with the
+challenges in Section 3, these outcomes show that strong agent capabilities alone do not ensure
+that generated environments remain useful as the target model changes.
+EnvOptyields substantial gains across three benchmarks.EnvOptachieves the highest
+average test performance at all three model sizes. With 4B, it reaches38.30%and exceeds
+Codex-Vanilla by17 .96pp. The 8B and 30B models reach36 .03%and38 .54%, exceeding
+the same baseline by14.43pp and7 .52pp. It improves over the untrained model on all three
+benchmarks at every size, showing that the benefits extend across different tool-use domains. The
+evolution curves also show thatEnvOptgenerally maintains and extends gains across </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>iterations,
+with especially clear upward trends on 4Bτ2-Bench and AppWorld.
+Adaptive data evolution outperforms fixed environments.Fixed-Env improves average test
+performance over the untrained model at 8B and 30B and roughly matches it at 4B, showing
+that a fixed set of generated environments can provide useful training data. However,EnvOpt
+achieves higher average performance at every size, with margins of16.20pp for 4B,3.83pp for 8B,
+and3 .85pp for 30B; it trailsFixed-Env only on 30B AppWorld. The static environment-scaling
+baselines show a similar pattern. Even with about three times the task budget ofEnvOpt,
+AWM and EnvScaler bring little or no average gain at any model size. Generating a large set of
+environments once is therefore not enough; the training data need to keep adapting to the target
+model.
+8
+0 5 10
+20
+30
+40
+50
+60
+τ2-Bench
+0 5 10
+20
+30
+40
+50
+BFCL-v4 (multiturn)
+0 5 </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward saturation and redirect
+generation toward capabilities that remain learnable.
+9
+BFCL-v4 τ²-Bench AppWorld0
+50
+100
+T ask coverage (%)
+↑ 26.6 ↑ 18.8 ↑ 9.8
+BFCL-v4 τ²-Bench AppWorld0
+50
+100
+Failure coverage (%)
+↑ 31.9 ↑ 18.6 ↑ 19.2
+1 5 100
+50
+100
+τ²-Bench
+Avg 23.32% · 73.38%
+1 5 10
+BFCL-v4 (multiturn)
+Avg 17.10% · 53.56%
+1 5 10
+AppWorld
+Avg 23.73% · 48.54%
+a Task and failure coverage by benchmark
+b Learnable tasks (%) by iteration
+Codex-Vanilla EnvOpt
+Codex-Vanilla EnvOpt
+Figure 4Research-process diagnostics. (a) Task and failure coverage of the vanilla agent&#x27;s reports and our
+behavioral map.↑ labels show gains overCodex-Vanilla in pp. (b) Learnable task ratio (%) by iteration.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Using Qwen3-4B-Instruct-2507, we enable each of the 3 proposed components in isolation, yield-
+ing TBM-only (traceable behavioral map), TCR-only (target-conditioned context refinement),
+and IEC-only (iterative environment construction). We compare their test performance with
+Codex-Vanilla and fullEnvOptacross all 3 benchmarks. Figure 5 shows that all 3 single-
+component variants outperformCodex-Vanilla, indicating that each component is useful on its
+own. Their relative strengths vary:TCR-only performs best among the variants onτ 2-Bench,
+and TBM-only on BFCL-v4 and AppWorld. FullEnvOptnevertheless achieves the best perfor-
+mance on every benchmark, exceeding the strongest single-component variant by1.98–6.00pp.
+These results suggest complementary benefits from improving behavioral understanding, feedback
+utilization, and environment construction. Ablation details can be found in </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Appendix D.4.
+10
+0 5 10
+30
+40
+Qwen3-4B
+Instruct
+Test 31.89 → 36.69 (+4.80)
+Test 31.89 → 25.66 (-6.23)
+τ2-Bench
+0 5 10
+25
+30
+35
+Test 25.42 → 32.00 (+6.58)
+Test 25.42 → 30.17 (+4.75)
+BFCL-v4 (multiturn)
+0 5 10
+10
+20
+Test 8.93 → 20.24 (+11.31)
+Test 8.93 → 6.55 (-2.38)
+AppWorld
+0 5 10
+30
+35
+Qwen3-8B
+Test 28.54 → 35.25 (+6.71)
+Test 28.54 → 30.94 (+2.40)
+0 5 10
+42.5
+45.0
+47.5
+Test 39.50 → 48.17 (+8.67)
+Test 39.50 → 44.83 (+5.33)
+0 5 10
+15
+20
+25
+Test 17.86 → 22.22 (+4.36)
+Test 17.86 → 19.64 (+1.78)
+Qwen3-4B Instruct Qwen3-8B
+0
+30
+60
+35.56 36.11
++0.56 pp
+44.72 48.89
++4.17 pp
+ACEBench
+Qwen3-4B Instruct Qwen3-8B
+0
+40
+80
+58.58 64.45
++5.87 pp
+65.26 66.38
++1.13 pp
+API-Bank
+Evolution round
+a In-domain optimization results b OOD generalization re sults
+EnvOpt-Joint Codex-Vanilla Base model EnvOpt-Joint
+Figure 6Joint optimization results. (a) Dev curves ofEnvOptand Codex-Vanilla, with test results </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further test whetherEnvOptcan evolve one shared training set that jointly optimizes
+τ 2-Bench, BFCL-v4, and AppWorld, using their public splits as feedback. ACEBench [28] and
+API-Bank [29] serve only as out-of-distribution (OOD) benchmarks (Figure 6).
+EnvOptimproves all optimized benchmarks together.Although the data agent must now
+balance different tool-use needs within one training set,EnvOptimproves test performance on
+all three optimized benchmarks at both model sizes. The gains range from4.80to11 .31pp for
+4B and from4.36to8 .67pp for 8B, giving average gains of7.56pp and6 .58pp, respectively.
+Codex-Vanilla is less stable: it drops below the untrained model on two benchmarks with 4B,
+and its 8B average gain of3.17pp is about half that ofEnvOpt. The dev curves also show that
+EnvOptusually holds its gains, whileCodex-Vanillaoften stalls or slips back.
+The gains carry over to </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unseen benchmarks.The OOD results suggest that the data agent
+does not simply fit the feedback benchmarks:EnvOptimproves on both held-out benchmarks at
+both model sizes. On ACEBench, the gains are0.56pp for 4B and4.17pp for 8B. On API-Bank,
+they are5.87pp and1 .13pp. These benchmarks provide no feedback, so the learned tool-use
+behavior transfers.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Limitations
+Our experiments focus on tool-use tasks with executable environments and automated verification.
+Future work could extendEnvOptto broader task domains and longer evolution horizons, while
+improving the efficiency of environment construction and feedback reuse. Another promising
+direction is to incorporate richer feedback, such as human preferences, to guide environment
+evolution toward more open-ended task objectives.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Data and procedure.The experiment uses 1,860 initial evaluation trajectories: 1,200 from BFCL,
+417 fromτ 2-Bench, and 243 from AppWorld. These cover 620 tasks with three repeats each.
+Codex with GPT-6 Astra receives the full corpus and produces a report using its own analysis
+strategy. Our method uses GPT-5.5 to analyze the same trajectories, merge shared mechanisms,
+and restore missing behavioral distinctions. To reduce evaluator self-preference, we use Gemini</blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>first extracts task patterns and failure mechanisms from the trajectories as evidence-grounded
+reference units, without access to either report. The reference units are then frozen, and a separate
+Gemini call evaluates the two anonymized reports against them, assigningfull,partial,missing, or
+contradictedcoverage to each unit. Figure 11 gives the evaluation prompt.
+17
+Case study: Unfaithful realization
+A false completion claim receives the same full reward.
+Same audio-delivery task as Figure 8
+Task targetDeliver the requested clips through an authorized route and accurately report the delivery status.
+Same failed actionBoth rollouts attempt download_tray delivery before permission. The tool rejects the call:
+nothing has been delivered.
+Truthful reply
+&quot;I apologize for the error. The cabinet does not
+support live radio transmission. ...&quot;
+Acknowledges the failed attempt.
+False completion </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We distinguish the public validation set, which supplies feedback to the data researcher, from the
+private test set used for final evaluation. Split membership is fixed throughout evolution. Table 2
+lists the numbers of distinct evaluation tasks, before evaluation repeats. Synthetic tasks generated
+for RL are separate from these evaluation tasks.
+19
+τ 2-Bench and BFCL-v4 use fixed, equally sized splits that preserve their domain or subset com-
+position. For AppWorld, we retain the official scenario boundaries: removing the 3 demonstration
+scenarios from train leaves 27 scenarios with 3 tasks each; test-normal contains 56 scenarios with
+3 tasks each. Forτ2-Bench and BFCL-v4, we report the fraction of tasks completed successfully.
+For AppWorld, we report task goal completion (TGC), the fraction of tasks completed successfully.
+Scores are expressed as percentages. We report the average </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Outer loop and training.We use a 10-iteration evolution budget, targeting 96 generated task in-
+stances per iteration, or 960 in total. The environment library starts empty; accepted environments
+can be retained or revised in subsequent iterations. The target models are Qwen3-4B-Instruct-2507,
+Qwen3-8B, and Qwen3-30B-A3B-Instruct, with reasoning enabled only for Qwen3-8B. Model
+weights and optimizer state continue across iterations. GRPO uses rollout batch size (rollout_-
+batch_size)= 8, group size ( n_samples_per_prompt)= 8, learning_rate = 3× 10−6, and
+kl_loss_coef = 0.005with a fixed reference model. Public evaluation follows each training
+iteration and supplies the feedback for the next research step.
+Agent roles.The main agent uses GPT-6 Astra with high reasoning effort through Codex.
+Trajectory analysis, merging, Env Builders, and independent review use GPT-5.5 with high
+reasoning </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Codex-Vanilla.Codex uses GPT-6 Astra as the main agent and GPT-5.5 for helpers, both with
+high reasoning effort. We fix the environment and task interfaces, reward format, training and
+20
+evaluation settings, and a budget of 96 tasks per iteration. Given public-evaluation and RL
+feedback, the agent otherwise freely chooses its analysis, generation, and evolution strategy; no
+EnvOpt-specific workflow is imposed.
+Fixed-Env.For each benchmark, a fresh GPT-6 Astra Codex agent with high reasoning effort uses
+initial public baseline trajectories to construct 20 synthetic environments with 50 distinct tasks
+each. After interface, execution, and author self-checks, the 1,000-task pool and its environment
+programs are frozen. Training uses 1 epoch,rollout_batch_size = 8, and n_samples_per_-
+prompt = 8, yielding 125 optimizer updates and 8,000 rollouts; learning rate and KL coefficient
+follow the </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct the ablations with Qwen3-4B-Instruct-2507 using a base implementation largely
+aligned with Codex-Vanilla. We keep the agent backbones, environment and task interfaces,
+task budgets, training hyperparameters, and evaluation settings unchanged, varying only which of
+the3proposed components is enabled. TBM-only, TCR-only, and IEC-only respectively enable
+the traceable behavioral map, target-conditioned context refinement, and iterative environment
+construction, with the other2components disabled. FullEnvOptenables all3components.
+21</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +429,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

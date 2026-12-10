@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Demystifying the Autoresearch Harness: How Context and Skills Shape Self-Evolving Agents</h1>
           <p class="hero-copy">Kelvin Kiu-Wai Tam, Newt Hue-Nam K. Nguyen, Tianshi Zheng, Yunxiang Mo, Weihan Li, Zhongwei Xie, Chiu Yeung Tang, Jui-Yu Ho, Yangqiu Song, Ginny Y. Wong, Simon See</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,387 @@
             <p>Autoresearch agents, which autonomously design, run, and refine experiments, are accelerating scientific progress, particularly in AI research. However, existing agents rely on harnesses that combine multiple mechanisms, making it difficult to determine how individual components contribute to performance. We systema...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study offers rigorous, well-controlled experimental isolation of memory harness design parameters. The evaluation avoids circularity by using objective benchmark graders and execution profiling, with robust safeguards against reward hacking.</p>
+      <p>The authors explicitly bound their findings to sequential linear refinement loops within individual tasks, noting that parallel scaling (concurrent tree search) and cross-task skill transfer remain unstudied.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:09:14.313413+00:00.</p>
+        <p>Coverage: 91870 of 91870 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Demystifying the Autoresearch Harness2026-11-24
+Demystifying the Autoresearch Harness:
+How Context and Skills Shape Self-Evolving Agents
+Kelvin Kiu-Wai Tam1,*, Newt Hue-Nam K. Nguyen1,*, Tianshi Zheng1,*,†, Yunxiang Mo1, Weihan Li2,
+Zhongwei Xie1, Chiu Yeung Tang1, Jui-Yu Ho3, Yangqiu Song1,†, Ginny Y. Wong4, Simon See4
+1The Hong Kong University of Science and Technology2The University of Tokyo
+3National Taiwan University 4NVIDIA AI Technology Center
+*Equal contribution. †Corresponding author.
+Abstract| Autoresearch agents, which autonomously design, run, and refine experiments, are accelerating
+scientific progress, particularly in AI research. However, existing agents rely on harnesses that combine multiple
+mechanisms, making it difficult to determine how individual components contribute to performance. We
+systematically study harness design for long-horizon, self-evolving autoresearch </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agents along two dimensions:
+context management, which determines what an agent retains from its past attempts, and skill management,
+which governs how it stores and reuses lessons from those attempts. Across MLE-Bench and KernelBench with
+gpt-oss-120b, gpt-6-luna, and gpt-6-sol, we isolate the effects of individual harness design choices
+by evaluating each against a recency-truncation baseline within a shared agent framework. For context
+management, we find that preserving individually accessible records of past attempts is more effective than
+maintaining a rolling summary, with context folding performing best across all six settings and improving upon
+the baseline by up to 19.2%. For skill management, selectively discarding persistently unused lessons is more
+effective on average than consolidating them or promoting them to standing rules. Building on these findings,
+we combine </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same task and
+receives empirical feedback after each attempt. This setting strains both memory tiers early: the
+execution history quickly overflows the context window, while the skill library accumulates redundant
+lessons. Starting from a minimal recency-truncation baseline, we isolate five memory mechanisms
+within an otherwise identical agent by changing exactly one component at a time (Figure 2). Two
+manage working context:foldingcondenses each attempt into an expandable digest, andcompaction
+aggregates older history into a running summary. Three govern the skill library:deletionprunes
+unused lessons,mergingconsolidates semantic duplicates, andpromotionelevates proven skills into
+persistent standing rules.
+We evaluate three model backbones,gpt-oss-120b, gpt-6-luna, andgpt-6-sol, on two AI4AI
+benchmarks whose feedback differs sharply. On MLE-Bench [Chan et al., 2025], the agent writes
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learning solutions for Kaggle competitions spanning tabular, text, image, and audio data,
+and receives a score after each attempt. We report a gold-normalized score (GNS), which is 0 for a
+chance submission and 100 at the gold medal threshold. On KernelBench [Ouyang et al., 2025], the
+agent writes CUDA kernels for PyTorch programs, from single operators to full models, and receives
+compilation, correctness, and timing feedback. We report the geometric-mean speedup over PyTorch
+Eager. Within each task, all configurations start from the same seed solution, giving them a common
+starting point for measuring improvement over iterations.
+For context management, folding achieves the highest performance among all evaluated mechanisms
+in all six model–benchmark settings, improving MLE-Bench GNS by up to 7.9% and KernelBench
+geometric-mean speedup by up to 19.2% over recency truncation. Our </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each task is solved through a sequence of scored evolution iterations. At iteration𝑡, the agent
+first selects an action from three operators: propose_new, which develops a new approach;
+refine_current, which modifies the incumbent solution; anddebug_current, which addresses
+a failure in the incumbent. A skill picker then selects reusable skills from the task-specific skill library.
+The coder receives the task, standing rules, selected skills, and the representation of the previous
+attempt history, and produces the next solution. The benchmark evaluator executes the solution and
+returns task-specific feedback. Finally, a skill writer records lessons from the iteration. Skill creation
+remains an agent decision and any iteration can request zero or more skills.
+We use the same loop across all experimental configurations. Let𝐻𝑡 =(𝑎 0,𝑎 1,...,𝑎 𝑡−1) denote the
+attempt history before </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>iteration𝑡, where𝑎0 is a common seed solution and each subsequent𝑎𝑖 contains
+the generated solution, evaluation feedback, and associated reasoning. The coder receives
+𝐶𝑡 =[𝑇,𝑅 𝑡,𝐾 𝑡,Φ(𝐻 𝑡)],|𝐶 𝑡|≤𝐵,(1)
+where𝑇 is the task description,𝑅𝑡 is the set of standing rules,𝐾𝑡 is the subset of the task&#x27;s skill library
+selected by the picker,Φ is the configuration-specific history policy, and𝐵= 32,000tokens is the fixed
+context budget.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Context management operates on the growing attempt history𝐻𝑡. We compare recency truncation
+with two mechanisms that preserve information from older attempts in compressed form: folding
+and compaction.
+Folding.Folding represents every previous attempt using a compact diagnostic digest while allowing
+selected attempts to be unfolded in full. A summarizer𝜎 maps each attempt𝑎𝑖 to a digestˆ𝑎𝑖 =𝜎(𝑎 𝑖).
+At iteration𝑡, the agent receives the sequence of digests and selects a subset𝑈𝑡 of attempts for full
+expansion:
+Φfold(𝐻𝑡)=(ˆ𝑎 0,...,ˆ𝑎 𝑡−1)⊕(𝑎 𝑖)𝑖∈𝑈𝑡.(3)
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While context management governs the attempt history, the agent also maintains a second memory
+tier: a task-local skill library𝐿𝑡. Each task initializes an empty library, and an active skill reaches the
+coder only when selected by the skill picker. To prevent catalog bloat and control retrieval overhead,
+we evaluate three management mechanisms: pruning via deletion, consolidation via merging, and
+elevation via promotion.
+Deletion.Deletion removes skills that remain unused for a sustained period. Let𝑢𝑘(𝑡) denote the
+number of consecutive iterations for which skill𝑘 has not been selected. We set the deletion threshold
+to𝜏 𝑑 =5:
+{𝑘∈𝐿 𝑡 :𝑢 𝑘(𝑡)&lt; 𝜏𝑑}.(5)
+A skill is therefore removed after five consecutive iterations without selection. Deletion changes only
+the live skill catalog and does not modify the attempt history or standing rules.
+Merging.Merging consolidates newly written skills that </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the five memory mechanisms and baseline on two machine learning benchmarks.
+MLE-Bench evaluates agents on Kaggle machine-learning competitions [Chan et al., 2025], while
+KernelBench evaluates agents&#x27; ability to generate fast and correct GPU kernels for machine-learning
+workloads [Ouyang et al., 2025]. We use three model backbones, gpt-oss-120b [OpenAI
+et al., 2025], gpt-6-luna [OpenAI, 2026a] and gpt-6-sol [OpenAI, 2026b]. For merging,
+Qwen3-Embedding-0.6B[Zhang et al., 2025] is used to generate the skill embeddings.
+Each task has an independent skill library, which is reset before the task begins. All configurations for
+a given task start from the same seed solution that is curated to be deliberately weak. The memory
+policy determines how the attempt history and skill information occupy the context.
+MLE-Bench.We evaluate on 10 competitions from MLE-Bench [Chan et al., </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2025], comprising six
+low-complexityandfourmedium-complexitycompetitions. Theselectedcompetitions andbenchmark-
+specific modifications are detailed in Appendix B.
+Each configuration runs 100 iterations per competition. In each iteration, the agent&#x27;s solution trains
+on the competition&#x27;s training data and writes a submission, which is then graded. The agent then
+receives its score under the competition&#x27;s metric, together with any terminal output produced during
+execution. Because the metrics differ in scale and direction, we report a gold-normalized score (GNS),
+analogous to the human-normalized score in reinforcement learning [Mnih et al., 2015]:
+GNS𝑖 =100·
+𝑠𝑖−𝑠 0𝑖
+𝑠gold𝑖 −𝑠 0𝑖 ,(7)
+where 𝑠𝑖 is a run&#x27;s best score on competition𝑖, 𝑠0𝑖 the score of a do-nothing submission, and𝑠gold𝑖
+the gold medal threshold on MLE-Bench&#x27;s leaderboard for that competition [Chan et al., 2025]. We
+aggregate </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over the𝑁= 10competitions with weights𝑤𝑖 of 1 and 2 for low- and medium-complexity
+competitions:
+GNS=
+˝𝑁
+𝑖=1𝑤𝑖 GNS𝑖
+˝𝑁
+𝑖=1𝑤𝑖
+.(8)
+KernelBench.We evaluate 50 KernelBench problems across three difficulty levels [Ouyang et al.,
+2025]: 20 Level-1 individual operators, 20 Level-2 fused operator chains, and 10 Level-3 model
+architectures. Appendix A.2 describes how the evaluation subset is constructed.
+Each configuration runs for 50 refinement iterations per problem. At each iteration, the generated
+CUDA kernel is compiled and evaluated against the PyTorch Eager reference implementation on
+randomly generated inputs. The evaluation runner applies static and runtime safeguards against
+rewardhacking, includingchecksforprohibitedcodepatternsandprotectionagainstreusingreference
+outputs. Implementations that violate these checks are invalidated. Appendix A.1 describes the
+correctness and timing </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>procedures, while Appendix A.3 details the reward-hacking safeguards.
+We report the geometric-mean speedup over PyTorch Eager, consistent with recent evaluations of
+agent-generated GPU kernels [Dai et al., 2026, Younesian et al., 2026]. The geometric mean provides
+a continuous summary of multiplicative performance gains across the 50 tasks and is less sensitive
+than the arithmetic mean to exceptionally large speedups.
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Demystifying the Autoresearch Harness
+MLE-Bench(GNS↑)KernelBench(GM speedup↑)
+Methodgpt-oss-120b gpt-6-luna gpt-6-sol gpt-oss-120b gpt-6-luna gpt-6-solAvg.Δ%
+Baseline 70.5 86.1 93.2 1.17 1.46 2.16 –
+Context management
+Folding 76.1+7.9 89.7+4.2 94.7+1.6 1.29+10.3 1.74+19.2 2.34+8.3+8.6
+Compaction
+71.6
++1.6
+86.4
++0.3
+91.6
+−1.7
+1.16
+−0.9
+1.47
++0.7
+2.20
++1.9+0.3
+Skill management
+Deletion
+73.8
++4.7
+87.6
++1.7
+94.1
++1.0
+1.25
++6.8
+1.54
++5.5
+2.26
++4.6+4.1
+Merging 73.7+4.5 87.1+1.2 94.0+0.9 1.22+4.3 1.47+0.7 2.19+1.4+2.2
+Promotion 73.6+4.4 87.0+1.0 94.3+1.2 1.24+6.0 1.48+1.4 2.24+3.7+3.0
+Table 1| Main results. MLE-Bench reports the gold-normalized score (GNS); KernelBench reports the
+geometric-mean speedup over PyTorch Eager. Small numbers give the relative change (%) from the
+displayed baseline score in the same column. Avg.Δ% is the mean of the six displayed changes. Best
+per column inbold, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Folding performs best across all model backbones and both benchmarks.Table 1 reports results
+across 10 MLE-Bench competitions and 50 KernelBench tasks. Folding achieves the highest perfor-
+mance among all evaluated mechanisms in all six settings, with an average relative improvement of
+8.6% over the baseline. Its gains range from 1.6% to 7.9% on MLE-Bench and 8.3% to 19.2% on Ker-
+nelBench. Withgpt-oss-120b, folding raises GNS from 70.5 to 76.1 and geometric-mean speedup
+from1.17× to1.29×. Withgpt-6-sol, it raises GNS from 93.2 to 94.7 and geometric-mean speedup
+from2.16× to2.34×. These improvements span the lowest- and highest-performing backbones in our
+study. The context analysis in Section 5.1 examines how retaining individually accessible records of
+earlier attempts contributes to this consistent advantage.
+Skillmanagementconsistentlyimprovesperformance, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>withdeletionperformingbestonaverage.
+Deletion, merging, and promotion improve on the baseline for all models and benchmarks. Deletion
+yields the largest average relative gain at 4.1%, followed by promotion at 3.0% and merging at 2.2%.
+Averaged across the three mechanisms and both benchmarks, the gains are 5.1% forgpt-oss-120b,
+1.9% for gpt-6-luna, and 2.1% forgpt-6-sol. Compared with gpt-oss-120b, gpt-6-luna
+gains 3.2 percentage points less on each benchmark. Forgpt-6-sol, the gap is 3.5 points on
+MLE-Bench and 2.5 points on KernelBench. Section 5.3 analyzes this difference by investigating how
+the three models interact with the skill library.
+Compaction remains near the recency-truncation baseline.Compaction yields little improvement
+in final task performance on average, with a mean relative gain of 0.3%. On MLE-Bench, it raises GNS
+from70.5to71.6for </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To separate the benefit of maintaining a skill library from the additional benefits of managing it, we
+compare each mechanism with a No-Skill ablation in which the skill writer and picker are disabled.
+Figure 4a reports relative performance changes computed separately for each model–benchmark
+setting and then averaged across settings.
+Baseline Deletion Merging Promotion
+0
+1
+2
+3
+4
+5
+6
+7
+8Gain over No-Skill (%)
+2.1
++4.1
+6.2
++2.2
+4.3
++3.0
+5.1
+skill gain
+management gain
+Baseline Deletion Merging Promotion
+0
+2
+4
+6
+8Skills Picked per Prompt
+7.0
+1.8
+0.6
+6.4
++5.8
+1.5
++3.6
+0.5
++2.8
+6.7
++4.4
+1.9
++1.0
+0.5
++1.2
+7.1
++5.2
+1.2
++1.2
+0.6
++2.5
+53.146.9
+gpt-oss-120b
+30.2
+69.8
+gpt-6-luna
+25.4
+74.6
+gpt-6-sol
+0
++2
++4
++6
++8
+Gain over Baseline (%)
+(a) (b) (c)
+gpt-oss-120b gpt-6-luna gpt-6-sol gain
+offensive (%)
+defensive (%)
+Figure 4| Performance and skill retrieval under different skill-management mechanisms. </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Context folding and skill deletion deliver the largest average gains among the context-management
+and skill-management mechanisms, respectively. We combine them in MLEvolver and compare the
+resulting harness with AIDE and OpenEvolve on 22 competitions in MLE-Bench Lite and 50 problems
+in KernelBench Level 3. We track how each system improves over 100 iterations and compare its final
+performance.
+Any Medal Gold Medal
+0
+20
+40
+60
+80
+100
+MLE-Bench Lite
+Competitions (%)
+72.7
+59.1 63.6
+45.5
+31.8 31.8
+fast1 fast2
+0
+20
+40
+60
+80
+100
+KernelBench L3
+Problems (%)
+94.0
+78.0
+70.0
+62.0
+26.0
+14.0
+1 20 40 60 80 100
+Iteration
+75
+80
+85
+90
+95
+100
+MLE-Bench Lite
+GNS
+98.1
+96.7
+95.6
+1 20 40 60 80 100
+Iteration
+1×
+1.5×
+2×
+2.5×
+3×
+KernelBench L3
+Geomean Speedup (×)
+2.99×
+1.85×
+1.41×
+(a) (b)
+(c) (d)
+MLEvolver AIDE OpenEvolve
+Figure 5| Performance of MLEvolver, AIDE, and OpenEvolve. (a) Any-medal and gold-medal </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Harnesses.MLEvolver combines the best-performing mechanism on average in each dimension:
+folding for context management and deletion for skill management. AIDE [Jiang et al., 2025] searches
+11</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Demystifying the Autoresearch Harness
+a tree of candidate solutions. At each step, it drafts a new solution, refines the best node found
+so far, or debugs a failing node. OpenEvolve [Sharma, 2025], an open-source implementation of
+AlphaEvolve [Novikov et al., 2025], maintains a program database organized into islands. At each
+iteration, it samples a parent program and provides high-performing and &quot;inspiration&quot; programs as
+context. The model edits the parent using search-and-replace diffs.
+Benchmarks and budget.We evaluate 22 competitions in MLE-Bench Lite, the low-complexity split
+of MLE-Bench [Chan et al., 2025], and 50 problems in KernelBench Level 3, which covers full model
+architectures [Ouyang et al., 2025]. All three harnesses usegpt-6-sol, a 32K-token context window,
+and a budget of 100 iterations per run.
+Metrics.We track progress over iterations using the gold-normalized score </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MLEvolver outperforms AIDE and OpenEvolve on both benchmarks.As illustrated in Figure 5a
+and Figure 5b, MLEvolver earns medals in 16 of 22 MLE-Bench Lite competitions (72.7%), a relative
+gain of 23.1% over AIDE and 14.3% over OpenEvolve. It wins 10 gold medals, 42.9% more than
+either baseline. On KernelBench Level 3, MLEvolver reaches 94% onfast1, a relative gain of 20.5%
+over AIDE and 34.3% over OpenEvolve. At the stricterfast2 threshold, MLEvolver produces correct
+kernels with more than2× speedup over PyTorch Eager on 31 of 50 problems (62%), more than
+twice as many as AIDE and more than four times as many as OpenEvolve. These results show that
+MLEvolver is effective for long-horizon, self-evolving autoresearch on machine learning tasks.
+MLEvolver pulls ahead early and extends its lead.Figure 5c and Figure 5d show that MLEvolver
+reaches97.4GNSbyiteration20onMLE-BenchLiteanda2 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our study isolates memory mechanisms within linear, sequential refinement loops and leaves parallel
+scaling unexplored. Parallel search strategies, such as concurrent tree search and population-based
+evolution, distribute attempts across parallel trajectories and place distinct demands on context
+budgets and skill selection. Our system comparisons cover structured autoresearch frameworks with
+guided research loops. Interactive coding agents, such as Claude Code or Codex, are not evaluated.
+They execute open-ended sequences of tool calls and internal refinement rounds, making it difficult
+to define a common unit of iteration or enforce comparable evaluation budgets across systems. Finally,
+each task initializes an independent skill library. Our findings therefore characterize within-task
+experience accumulation, leaving other evolutionary effects, such as cross-domain skill transfer </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All evaluations execute on a dedicated NVIDIA GH200 144G HBM3e GPU. The software environment
+runs Python 3.10.20, PyTorch 2.11.0+cu128, and CUDA 12.8.
+Equivalence Verification.Following Ouyang et al. [2025], functional correctness evaluates numerical
+output equivalence between the PyTorch reference implementation and the agent&#x27;s submitted kernel
+on identical input tensors.
+Latency Measurement.The original KernelBench protocol [Ouyang et al., 2025] uses the arithmetic
+mean execution time across runs to compute speedup, as its benchmark suite exhibits a coefficient
+of variation (𝜎/𝜇) below 3%. In our long-horizon agent setting, execution times do not consistently
+remain within this variation threshold across repeated compilation and execution passes. We therefore
+use the median execution time to compute speedup, reducing the influence of transient operating-
+system overhead and driver </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KernelBench contains 250 problems across three difficulty levels. The full suite includes many
+similar operations evaluated with different tensor shapes, so uniform sampling could overrepresent
+some computational patterns. We therefore construct a 50-task subset from 28 strata defined by
+computational structure. The subset includes at least one task from every stratum and preserves
+the benchmark&#x27;s 2:2:1 level distribution: 20 Level-1 tasks testing individual operators, 20 Level-2
+tasks testing fused operator chains, and 10 Level-3 tasks testing model architectures. Table 2 lists the
+selected problems and their stratum assignments.
+SamplingFrameandExclusions.Oursamplingframecontains238ofthe250KernelBenchproblems:
+99 from Level 1, 89 from Level 2, and all 50 from Level 3. We exclude 12 problems for the following
+reasons:
+• Degenerate problems (3 Level-2 tasks: p23, p80, and p83).The </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Kernel-generationagentscandiscovershortcutsthatincreasemeasuredspeedupwithoutimplementing
+the intended computation [Baronio et al., 2026, Dai et al., 2026]. We combine static code inspection,
+runtime isolation, and prompt-based guidance to detect or discourage these strategies.
+Reference Output Isolation.Prior work has shown that candidate kernels may exploit outputs left in
+GPU memory by the preceding reference execution [Baronio et al., 2026]. In particular, a candidate
+that allocates an uninitialized tensor may receive memory containing values from the reference output
+and pass numerical verification without writing every output element. We prevent this shortcut by
+retaining the reference output until numerical verification is complete, so its device memory cannot
+be reused during candidate </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>execution.
+StaticCodeInspection.Beforecompilation,weinspecteachcandidateimplementationusingPython&#x27;s
+astmodule. The validation gate rejects candidates that:
+1. do not define explicit CUDA source containing at least one__global__kernel;
+2. delegate all reference operations to high-level frameworks or compilation interfaces instead of
+implementing a complete operation in a custom kernel;
+3. patch timing functions, reference modules, or evaluation code;
+4. modify input tensors or tensor references in place; or
+5. spawn background threads or processes, or defer timed work to an execution stream that is not
+synchronized with the primary stream.
+A candidate that fails any of these checks is marked invalid and can never become the task&#x27;s best
+attempt; speedup is computed from each task&#x27;s best valid attempt.
+Numerical State Isolation.Candidates also attempt to alter the evaluation by changing </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +453,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

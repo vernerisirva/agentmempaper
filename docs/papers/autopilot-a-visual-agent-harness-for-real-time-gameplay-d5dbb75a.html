@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>AutoPILOT: A Visual Agent Harness for Real-Time Gameplay</h1>
           <p class="hero-copy">Mark Zhao, Pengcheng Wang, Rui Yang, Jiarui Yao, Xirui Jiang, Yuxi Chen, Bingxuan Li, Hanyang Chen, Ke Yang, Manling Li, Tong Zhang, Huan Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,202 @@
             <p>Multimodal foundation models can play video games well when the game waits for them, but often fail when it keeps running. We find that much of this gap lies in the harness, which decides what the model sees, what it remembers, and how its outputs become actions over time. Existing harnesses such as VISTA improve th...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a substantive, rigorously evaluated systems contribution to foundation model agent scaffolding. The experimental design employs external game environments with objective programmatic ground-truth success criteria, paired statistical tests, thorough component ablations, and cross-benchmark validation without circular evaluation dependencies.</p>
+      <p>The authors transparently discuss key limitations, noting that run-time programmatic visual parsing and control code synthesis are more difficult in complex 3D scenes than in 2D browser games, that most hostile real-time wins rely on automatic retries after early failure, and that concurrent execution while the model reasons remains challenging to exploit effectively.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:12:51.653345+00:00.</p>
+        <p>Coverage: 104459 of 104459 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multimodal foundation models can play video games well when the game waits for them, but
+often fail when it keeps running. We find that much of this gap lies in the harness, which decides
+what the model sees, what it remembers, and how its outputs become actions over time. Existing
+harnesses such as VISTA improve the first two, yet turn each model call into at most one action,
+so the agent acts only as often as its model thinks. We introduce AutoPILOT, which changes the
+third: in each model call, the model can send a primitive action, start an open-loop macro, or
+write a closed-loop controller that keeps playing from the screen without further model calls until
+it hands control back. To evaluate agents in real-time games, we build AFK-Bench, 120 diverse
+browser games grouped by how they respond to inaction and playable in real time or with the
+clock paused. With GPT-6.1 Sol under the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environmentsadvance only when the agent acts. A lost game restarts within fixed budgets of
+model calls, game time and environment steps. Every game can be played in real time or paused, and
+the difference measures what real time costs the agent.
+With the same model (GPT-6.1 Sol) and budgets, AutoPILOT succeeds in 68.6% of real-time episodes
+on AFK-Bench, against 38.3% for VISTA, and in 62.5%vs. 16.7% of hostile real-time ones. Running
+the clock costs AutoPILOT 4.5 points on AFK-Bench and 2.9 on GameWorld, against 17.8 and 41.2
+for VISTA, and AutoPILOT leads even with the clock paused (73.1%vs. 56.1%), because one model
+call can execute a whole plan. The gains hold with Claude Opus 5.5, three open-source models and one
+more closed model, and AutoPILOT uses 47% fewer tokens and reaches VISTA&#x27;s final success rate at
+0.2×its API cost (Fig. 4d).
+2</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Fig. 1b, each model call may invoke one of three tools that act on the game. They differ
+in how long they act without the model and whether they read the screen.
+Primitive action (act).The model sends one action.actalso stops any running macro or controller.
+Open-loop macro (run macro).The model writes a sequence of actions,e.g. a menu route learned from
+earlier interaction, and the worker sends them without looking.
+Closed-loop controller (python).The model writes a short Python function run(api) that the worker
+executes for up to 120 s in a sandbox with one CPU, 1 GB of memory and no network access. Sec. B
+gives the full setup. It reads frames with api.observe(), decides with ordinary code, and acts with
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For delegation to be safe, control must return to the model once the running program no longer fits the
+situation. While a macro or controller runs, the model&#x27;s tool call blocks: the model waits instead of
+producing tokens, and the game is played by the worker. The call returns with a fresh frame on one of
+sixwake events:
+• From the program.Handoff: the controller requests one with a reason,e.g. on reaching a goal or
+seeing something it was not written for. It may keep playing while the model reads the reason.
+Return: run ends at the stopping condition the model wrote or with an error.Macro done: all macro
+actions are sent.
+• From the harness.Decision screen: the game waits for a choice, such as in a shop.Scene change:
+most of the screen differs from a second earlier and then holds still. The harness then stops the
+program, since its plan may no longer fit.Timeout: the program has run </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AFK-Bench contains three environment types that vary the cost of inaction, and two clock protocols
+that play the same games in real time and paused, to test whether an agent acts well in real time.
+Games and tasks.AFK-Bench consists of 120 browser games, each with one task and an official
+success check, played in a real browser. The games span shooters, platformers, arcade and action
+games, puzzles and board-like games. Sec. E describes how we collected them from public game sites
+and validated each with 13 scripted checks. Success and progress are computed from the game state by
+the benchmark&#x27;s evaluator. This state is never exposed to the agent, which sees only rendered frames
+plus restart and decision-screen events (Sec. B).
+Environment types.We divide the games into three types of 40 by what happens when the agent
+does nothing. To assign each game, a scripted probe stops all actions </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for 60 s and checks whether the
+attempt fails, the world keeps changing, or nothing happens. Fig. 3 shows three example games of each
+type, together with how often VISTA and AutoPILOT win them in real time.
+•Hostile real-time environments, where inaction risks failure: an idle agent loses the attempt, health or
+a life. In the shooterPraxis Fighter X, a ship that does not dodge is destroyed within seconds.
+•Benign real-time environments, where the world keeps moving but inaction causes no direct harm: an
+idle agent loses time, not the attempt, as inTiny Truck Racing.
+•Turn-based environments, where the game changes only when the agent acts and no countdown runs,
+as in the box-pushing puzzleTrichromat.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the success rate (SR): the fraction of episodes in which the game&#x27;s official
+success check fires before any budget is used up. Because an episode can span several attempts, SR
+measures whether an agent wins within its budgets, possibly after earlier losses. Sec. 5.3 also reports
+success on the first attempt. The mean progress (PG) gives a finer signal. It averages over episodes the
+highest progress reached in any attempt, which the evaluator normalizes to [0 , 1] for each game. We
+also report the number of model calls, tokens and API cost per episode.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Random 10.0.3602.5.2145.0.1995.8.258
+Codex only GPT-6.1 Sol 17.5.46936.7.59462.5.81138.9.625
+Claude Code only Claude Opus 5.5 20.0.48625.0.54452.5.72932.5.586
+GPT-6.1 Sol 16.7.44237.5.59560.8.80138.3.613
+Claude Opus 5.5 17.5.45327.5.50245.0.73330.0.563
+DeepSeek-V4.1-Flash 10.0.31325.0.50625.0.57620.0.465
+Qwen4-Max 7.5.29810.0.37725.0.52814.2.401
+GLM-5.3-Flash 5.0.2262.5.1882.5.0723.3.162
+VISTA
+Hy4-flash 7.5.2200.0.1862.5.1573.3.188
+GPT-6.1 Sol 62.5.784 60.0.777 83.3.912 68.6.824
+Claude Opus 5.5 47.5.671 42.5.657 70.0.882 53.3.737
+DeepSeek-V4.1-Flash 40.0.642 30.0.539 47.5.667 39.2.616
+Qwen4-Max 25.0.540 25.0.484 32.5.606 27.5.543
+GLM-5.3-Flash 12.5.421 10.0.428 32.5.516 18.3.455
+AutoPILOT
+Hy4-flash 30.0.532 25.0.477 42.5.716 32.5.575
+Table 2 Main results on AFK-Bench.Success rate (%) with mean progress in small type. Bold: best overall
+success rate for each model and clock. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models.We compare all harnesses with two closed models. We access GPT-6.1 Sol through the Codex
+app server [27] and Claude Opus 5.5 through the Claude Code CLI [ 2]. VISTA and AutoPILOT also
+run with three open-source models, DeepSeek-V4.1-Flash [ 8], GLM-5.3-Flash [ 58] and Hy4-flash [ 40].
+They also run with one more closed model, Qwen4-Max [ 32]. We access these four models through
+OpenAI-compatible APIs. Sec. F.2 adds paired tests for these four models and GameWorld results for
+Qwen4-Max and Hy4-flash. It also runs AutoPILOT with GPT-6 Astra [ 28] and Claude Fable 5.2 [ 1].
+All main runs use low reasoning effort. Hy4-flash has a single thinking mode. Sec. 5.4 compares low
+and high effort for GPT-6.1 Sol and Claude Opus 5.5.
+Baselines.We compare against three visual agent harnesses.VISTA[ 12] is the previous state-of-the-art
+visual harness on ARC-AGI-3 [ 3] and GameWorld. We run its </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AutoPILOT outperforms existing harnesses.As Tab. 2 shows, AutoPILOT nearly doubles the real-time
+success rate of existing harnesses: 68.6% against 38.3% for VISTA and 38.9% for Codex with GPT-6.1
+Sol, and 53.3% against 30.0% and 32.5% for VISTA and Claude Code with Claude Opus 5.5, while
+costing$0.89 per episode against$1.50 for VISTA with GPT-6.1 Sol (Tab. 4). The margin is largest in
+hostile real-time environments (62.5%vs. 16.7% with GPT-6.1 Sol) and remains large in the other two
+types. The no-op and random agents win at most 5.8%. Of the 360 paired GPT-6.1 Sol episodes, 111
+are won only by AutoPILOT and 2 only by VISTA.
+Open-source models and Qwen4-Max.The three open-source models and the closed Qwen4-Max show
+the same pattern at lower success rates. With each of them, AutoPILOT outperforms VISTA under
+both clocks, by 13.3 (Qwen4-Max) to 29.2 points (Hy4-flash) in real time, and </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VISTA&#x27;s tools and adds only our prompt, budget line and restart
+notices. It still outperforms VISTA on the same seed, butthese additions matter far less than the two
+9
+AutoPILOT: A Visual Agent Harness for Real-Time Gameplay
+Env. % of tool calls % of env steps Steps per gameactmacro ctrl. otheractmacro ctrl.
+Hostile 37 10 46 7 1 1 98 1043
+Benign 46 25 25 4 4 7 89 693
+Turn-based 43 36 17 4 6 26 68 307
+All 43 25 27 5 3 7 90 681
+Table 3 Tool calls and steps of AutoPILOT(GPT-6.1 Sol, real time). Share of tool calls and environment steps
+by tool (each sums to 100%), and steps per game. Macros and controllers (ctrl.) send many steps per call.
+&quot;Other&quot; covers note and inspection tools.
+Success (%)
+Harness Hostile Overall Calls Tokens$/ep.
+Codex 17.5 38.9 81 5.1M 1.35
+VISTA 16.7 38.3 80 5.3M 1.50
+AutoPILOT 62.5 68.6 43 2.8M 0.89
+No controller 50.8 64.7 58 4.6M 1.31
+No macro62.567.5 46 3.1M </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model Harness Paused Real time
+VISTA84.1.91742.9.653GPT-6.1 Sol AutoPILOT 82.9.911 80.0.900
+VISTA 67.1.83041.2.623Claude Opus 5.5 AutoPILOT 72.4.855 67.6.845
+Table 6 Results on GameWorld.Success rate (%) on its 170
+tasks, with mean progress in small type. Bold marks the best
+per model and clock.
+We also evaluate both harnesses on
+GameWorld [29], whose 170 tasks in 34
+browser games do not overlap with AFK-
+Bench, using the same budgets (Tab. 6).
+With the clock paused, the two harnesses
+are close (84.1%vs. 82.9% with GPT-</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>records the source of 112 of them and pins every game file by its hash. Of
+these, 94 are on itch.io, 10 on Armor Games, 3 on Kongregate, 3 on Newgrounds, 1 on Not Doppler
+and 1 on GitHub. Tab. 9 lists each game&#x27;s author, source and licence. Eight games carry a licence
+stated by their author. The other 112 games state no licence, so we treat their terms as unknown.
+Selection.From a pool of 568 collected games, each game was assigned an environment type from its
+description and idle probes. A task was admitted only after a scripted acceptance test that uses no
+model and runs with the same code and browser image as the reported runs. Its 13 checks test whether
+a scripted policy can win in real time. They also require that pausing through either harness stops the
+game clock and that resuming restores normal speed. Score, prompt and screen must agree, the game
+must show no undeclared freeze, </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and failures and restarts must be detected. Memory must stay within
+its limit, and 60 s of idling must cause no penalty in turn-based games but must cause one in hostile
+real-time games. The game&#x27;s own pause must be blocked, and phases the agent cannot control must be
+recognized. The budget must be feasible, the prompt must name only allowed keys, and the game state
+must be sampled at a regular rate. The 120 tasks were frozen before any run reported here. For games
+whose danger appears only after some play, a second probe first plays a scripted policy for up to 120 s
+and then idles for 60 s.
+Episode rules.All runs block the games&#x27; own pause and restart controls. From the moment a game
+reports a failure until it is playable again, all actions are discarded but still counted as steps, including
+those of a running controller. This time does not count as game time, and neither does loading </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Runs.The configurations with GPT-6.1 Sol in Tab. 10 and VISTA with GPT-6.1 Sol under the paused
+clock consist of three runs over all 120 tasks. All other configurations are run once per task.
+Harness (real time, GPT-6.1 Sol) run 1 run 2 run 3 mean
+Codex 39.2 37.5 40.0 38.9
+VISTA 37.5 39.2 38.3 38.3
+AutoPILOT 69.2 68.3 68.3 68.6
+No controller 66.7 65.0 62.5 64.7
+No macro 65.0 70.0 67.5 67.5
+AutoPILOT, high effort 71.7 72.5 70.8 71.7
+AutoPILOT, direct API 68.3 65.8 69.2 67.8
+AutoPILOT, paused clock 71.7 75.8 71.7 73.1
+Table 10Success rate (%) in each of the three runs, with random seeds 42, 43 and 44. Each run covers 120
+tasks.
+Intervals and paired tests.Tab. 11 gives a 95% bootstrap interval over tasks for the overall success rate
+of each harness with GPT-6.1 Sol and Claude Opus 5.5, and exact McNemar tests on paired episodes
+of the same task for the comparisons in Sec. 5.
+By game </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AutoPILOT: A Visual Agent Harness for Real-Time Gameplay
+Model, clock Harness SR (%) 95% interval Run std
+GPT-6.1 Sol, paused VISTA 56.1 [48.3, 63.9] 1.0
+AutoPILOT 73.1 [65.8, 80.0] 2.4
+GPT-6.1 Sol, real time Codex 38.9 [30.8, 47.2] 1.3
+VISTA 38.3 [30.3, 46.4] 0.8
+AutoPILOT 68.6 [61.1, 76.1] 0.5
+Claude Opus 5.5, paused VISTA 39.2 [30.8, 48.3] –
+AutoPILOT 60.8 [51.7, 69.2] –
+Claude Opus 5.5, real time VISTA 30.0 [21.7, 38.3] –
+AutoPILOT 53.3 [44.2, 62.5] –
+Comparison (Avs. B) Pairs A only B onlyp
+GPT-6.1 Sol, AFK-Bench
+AutoPILOTvs. VISTA, real time 360 111 2 10 −30
+Codexvs. VISTA, real time 360 18 16 0.86
+AutoPILOTvs. VISTA, paused 360 71 10 2×10 −12
+VISTA pausedvs. real time 360 82 18 6×10 −11
+AutoPILOT pausedvs. real time 360 34 18 0.036
+AutoPILOTvs. No controller 360 28 14 0.044
+AutoPILOTvs. No macro 360 23 19 0.64
+Highvs. low effort 360 27 16 0.13
+Direct APIvs. Codex app server 360 </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AutoPILOT relies on model-written perception and control code, which is easier in 2D browser games
+than in cluttered 3D scenes. In hostile real-time environments most of its wins come after a restart,
+so winning an unseen real-time game at the first attempt remains open. Following Active-Prompt [ 9],
+future work could collect human demonstrations from other games at points where the model is
+uncertain. Models also rarely let a controller keep playing after a handoff, and doing so by default did
+not add wins, as Sec. F.3 reports.
+33</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +268,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

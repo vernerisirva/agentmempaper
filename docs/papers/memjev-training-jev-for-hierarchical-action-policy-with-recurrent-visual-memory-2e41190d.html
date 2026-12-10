@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory</h1>
           <p class="hero-copy">Jangho Park, Beomsu Kim, Gihyun Kwon, Jong Chul Ye</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,429 @@
             <p>History-dependent embodied tasks require robots to remember past observations when choosing the next subgoal and target object. Once such a decision is made, a pretrained action policy can execute it from the current observation without retraining. The remaining challenge is to maintain and efficiently query a compa...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript offers a clearly scoped architectural contribution with sound experimental design, excellent controls, clear causal ablation studies, and robust hardware validation.</p>
+      <p>The work candidly notes dependency on external proposals (candidate subgoals and object pointing models), and highlights remaining performance limits on specific fine-grained suites like Permanence.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:53:05.546343+00:00.</p>
+        <p>Coverage: 73370 of 73370 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>History-dependent embodied tasks require robots to remem-
+ber past observations when choosing the next subgoal and
+target object. Once such a decision is made, a pretrained
+action policy can execute it from the current observation
+without retraining. The remaining challenge is to maintain
+and efficiently query a compact representation of the grow-
+ing visual history at bounded cost. We presentMemJev, a
+high-level memory system built on an open-source vision-
+language variant of Jev, a decision-making model. We train
+it to keep the visual history in a fixed-size recurrent state,
+and it scores candidate subgoals and objects in a single
+forward pass. Decision questions read temporary copies
+of this state alongside recent frames, keeping persistent
+history separate from decision queries. With fixed recent-
+window and candidate budgets, history storage and history-
+dependent computation per </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decision remain bounded inde-
+pendently of episode length. We train the model on decision
+questions and memory questions derived from RoboMME
+demonstrations. Across all 16 RoboMME tasks with a
+frozen low-level policy, MemJev achieves 57.3% mean suc-
+cess over three seeds, compared with 33.8% for Qwen-VL
+subgoals and 42.5% for MemER under the same policy and
+test episodes, while taking a median of 158 ms per decision,
+against more than 1 s for both methods, and keeping the
+history in a fixed-size memory as the episode grows longer.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MemJev scores all candidate subgoals and target
+objects in one forward pass per question instead of generat-
+ing the subgoal as text, making most decisions several times
+faster than text generation. Our contributions are as follows.
+• We propose MemJev, in which a decision-making VLM
+with recurrent visual memory selects grounded subgoals
+for a frozen low-level policy.
+• We propose a training method that gives a decision-
+making model memory, with decision and memory ques-
+tions built from robot demonstrations.
+• MemJev reaches 57.3% mean success on RoboMME,
+14.8 points above the best method with the same low-level
+policy, and its per-decision memory cost stays constant
+while theirs grows with the episode.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>initializedM 0 =S t−1, the recurrent
+memory matrix is updated via
+Mi =α iMi−1 +β i ki
 
-        <ul></ul>
+vi −α iM⊤i−1ki⊤, (4)
+fori= 1, . . . , m, after whichSt =M m. This recur-
+rence applies to the corresponding matrix in each recurrent
+layer and head, whose indices are omitted. The keyk i,
+valuev i and gatesα i, βi ∈(0,1)are computed from to-
+keniof framex t (Appendix A.1). A frame older thanW
+Algorithm 1Training of MemJev
+Require:training questions(ℓ, x 1:t, q,Y, y⋆)(Sec. 4); windowW
+1: trainρ ψ separately: minimize−logρ ψ(C |ℓ)▷subgoal predictor
+2:foreach training stepdo▷decision-making VLM
+3: sample(ℓ, x 1:t, q,Y, y⋆)
+4:S 0 ←state after readingℓ
+5:forτ= 1, . . . , tdo▷alltframes update the state
+6:S τ ←f θ(Sτ−1 , xτ ), with attention onℓandx τ−W+1:τ
+7:L ← −logp θ(y⋆ |S t, xt−W+1:t , ℓ, q,Y)▷Eq. (6)
+8: update the LoRA parameters ofθwith∇ θL, backpropagated
+throughS 1, . . . , St
+frames therefore </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reaches a decision only through the state,
+and Eq. (2) becomes
+pθ(y|S t, xt−W+1:t , ℓ, q,Y), y∈ Y,(5)
+whose input has a fixed size.
+Training objective.A training example(ℓ, x 1:t, q,Y, y⋆)
+consists of the instructionℓ, the framesx 1:t of a training
+episode up to framet, a questionqasked at that frame, its
+optionsY, and the correct optiony ⋆ ∈ Y(Sec. 4). We
+minimize the cross-entropy of the correct option,
+L(θ) =−logp θ(y⋆ |S t, xt−W+1:t , ℓ, q,Y).(6)
+HereS t is the state after all framesx 1:t, andx t−W+1:t are
+the lastWframes, which are the only frames visible to at-
+tention. As summarized in Algorithm 1, each example is
+processed in one forward pass overx 1:t and the question:
+the fast-weight update runs over all frames from the first
+one, and the attention layers apply the mask. The gradi-
+ent ofLis backpropagated through all statesS 1, . . . , St, so
+the update at every frame is </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The decision-making VLM answers a question by scoring a
+given set of options (Eq. (2)), so a training example needs a
+question, its options and the correct option in addition to the
+instruction and the frames. Manipulation datasets provide
+Table 1.Success rates (%) on the 16 RoboMME test tasks. Bolddenotes the highest score and underline the second-best among non-
+oracle methods. †Ground-truth subgoals. ‡Numbers from the original papers [8, 24], as no public checkpoint is available.
+Counting Permanence Reference Imitation
+Bin Pick Swing Stop Video Button Video Button Pick Video Video Video Move Insert Pattern Route
+Method Fill Xtimes Xtimes Cube Umsk Umsk UmskS UmskS HighL Repick PlcBtn PlcOrd Cube Peg Lock Stick Avg.
+Frozen GroundSG policy
+Oracle subgoals† 83.3 100.0 99.3 34.0 99.3 96.7 98.7 77.3 54.7 98.0 100.0 98.7 88.0 20.7 94.7 58.0 81.3
+Gemini subgoals [8]‡ 26.0 18.0 4.0 3.0 36.0 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>50.738.735.3 30.0 80.7 36.050.078.756.8
+MemJev (ours)75.383.3 87.3 22.0 85.3 45.352.015.382.016.080.7 82.774.0 8.0 67.340.757.3
+instructions, observations and actions, but not decisions
+in this form; we propose a procedure that converts robot
+demonstrations into such multiple-choice decision data and
+describe it below.
+We use the 1,600 demonstrations of the RoboMME
+training split [8], which annotates every demonstration with
+the subgoal that is being executed at each control step.
+We generate the questions from these annotations by fixed
+rules, without manual labeling: for a frame sampled from
+a demonstration, a sentence template is filled with the op-
+tions and the correct answer that the annotations give at
+that frame. For instance, the template &quot;Has the robot al-
+ready finished this step:c?&quot; receives the answer &quot;yes&quot; when
+the annotated interval of subgoalcends before the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sampled
+frame. The annotations and simulator records are used only
+to construct the questions and their answers; the model re-
+ceives the instruction, the frames up to the sampled one, and
+the question. Validation episodes are used only to measure
+question accuracy, and test episodes only for closed-loop
+evaluation. The questions fall into two groups: decision
+questions, which are the questions asked during execution,
+and memory questions, which ask about events that are no
+longer visible.
+Decision questions.The first group contains the two
+questions that MemJev answers at deployment (Sec. 3.3),
+asked along the demonstrations: 29.5K subgoal questions,
+whose answer is the subgoal annotated for that step, and
+4.0K object questions, whose answer is the marked object at
+the target position recorded by the simulator (Appendix B).
+Memory questions.The second group asks about events
+that are </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>no longer visible, so that the state has to carry them.
+It contains 12.3K questions about the video demonstration,
+such as which movement was shown first, on which target
+the cube was placed the second time, or which cube was
+picked up, and 1.8K object questions asked after the con-
+tainers have been swapped. In addition, questions about
+the progress of the episode are not stored in advance but
+sampled anew at every training step from the subgoal an-
+notations: which subgoal is due, whether a given step is
+finished, how many times a step has been completed, which
+step was finished most recently, and which step the demon-
+stration showed first.
+Question sampling.The stored decision and memory
+questions form a pool of 47.6K questions. Training samples
+are drawn from this pool and from the generated progress
+questions; half of the generated questions are chosen so
+that the event that </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark and metrics.RoboMME [8] contains 16
+manipulation tasks organized into Counting, Permanence,
+1st target 2nd target 3rd target Qwen-VL subgoals
+chooses the 2nd target
+MemER
+chooses an unused target
+MemJev (ours)
+chooses the 3rd target
+Demonstration video Execution: place the cube on thethirdtarget of the demonstration
+Figure 3.Qualitative comparison on a VideoPlaceOrder test episode.The instruction asks for the third target of the demonstration
+(white rings); each high-level model chooses a target (solid ring; dashed: correct) and the same low-level policy places the cube there, so
+both failures come from the high-level choice.
+Reference, and Imitation suites. We evaluate 50 test
+episodes per task, with a maximum of 1,300 control steps
+per episode, and report success rates by suite and averaged
+across tasks. Our results in Tab. 1 are averaged over three
+seeds. Baselines with </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>released checkpoints are evaluated in
+the same environment as MemJev. Beyond RoboMME, we
+also evaluate MemJev on a real robot; the setup and results
+are given in Appendix D.
+Models and execution.All evaluations of MemJev use
+the released GroundSG checkpoint with fixed weights,
+aπ 0.5 [25] policy fine-tuned on RoboMME to follow
+grounded subgoals [8]. The high-level model has 9B pa-
+rameters and selects subgoals and target objects, with pre-
+trained Qwen3-VL models [2] supplying candidate points
+without fine-tuning (Appendix A.3). A frame is taken ev-
+eryH= 16control steps, in the demonstration video and
+during execution, and a decision is made at every frame of
+the execution using the recurrent state and the lastW= 8
+frames. The high-level modules use camera images, the in-
+struction, and a demonstration video when provided, with-
+out access to simulator state during </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluation.
+Baselines.We distinguish systems that use the frozen
+GroundSG policy from methods that train their own
+memory-conditioned policies. In the first group only the
+source of the grounded subgoal changes, which isolates the
+high-level decisions: Oracle subgoals passes the ground-
+truth subgoal and gives the success that the policy reaches
+with correct decisions, Gemini and Qwen-VL subgoals gen-
+erate the subgoal with a VLM, and MemER generates it
+from retained keyframes. The second group provides con-
+text for the broader benchmark. Rows marked with ‡ in
+Tab. 1 are taken from the original papers; all other rows are
+evaluated by us. For TokenDrop, TTT and RMT we show
+the variant with the highest average in [8].</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports 57.3% mean success for MemJev over three
+seeds, against 33.8% for Qwen-VL subgoals and 42.5% for
+MemER with the same low-level policy and test episodes;
+Table 2.Decision latency.Memory: memory computation of one
+decision (ms), and Late mem. the same at the end of an episode;
+Decision: all model calls of one decision (median, ms); Episode:
+all model calls of one episode (s); Succ.: test success (%).
+Method Memory Late mem. Decision Episode (s) Succ.
+Qwen-VL subgoals 1,193 1,757 1,161 25.3 33.8
+MemER 1,752 2,387 1,797 39.4 42.5
+MemJev (ours)113 111 158 19.7 57.3
+our method ranks first or second on 8 of the 16 tasks
+among the non-oracle methods. The gain over MemER,
+the stronger of the two baselines, is largest in the Refer-
+ence, Imitation and Counting suites (26.2, 20.3 and 16.5
+points), whose decisions depend on events that lie many
+frames back, such as the order of the </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 times all models of a method on one GPU: the
+memory computation of one decision (Memory), the same
+in the last 100 control steps of an episode (Late mem.),
+and all model calls of one decision (Decision, median)
+and of one episode. The memory computation of Mem-
+Jev takes 113 ms per decision and does not grow over an
+episode, whereas the subgoal calls of Qwen-VL subgoals
+and MemER grow with the episode. Our median decision
+takes 158 ms, 7.3 and 11.4 times less than those of Qwen-
+VL subgoals and MemER. Object questions occur in about
+12% of the decisions and call the pointing models; summed
+over an episode, all model calls of MemJev take 19.7 s on
+average, the lowest of the three methods.
+Table 3.Memory interventions on the final model.Test success
+(%), averaged over the 16 tasks (Avg.) and per suite; Full is the
+unchanged state.
+Condition Avg. Counting Permanence Reference </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Interventions on the state.Question accuracy and task
+success alone do not establish which historical information
+the model uses. We therefore change what the recurrent
+state contains during evaluation of the final model, keep-
+ing its weights, the frozen policy, and the 800 test episodes
+unchanged (Tab. 3). We test three interventions:
+•No memory.At every decision, the recurrent state is
+cleared and rebuilt from only the most recent eight
+frames. The model therefore keeps the recent window
+but no earlier history.
+•Memory frozen.Execution frames are not written into the
+state, so the state holds only the demonstration. The last
+seven executed frames remain visible through the atten-
+tion window.
+•Swap.Before each decision, the state is replaced by the
+state of a different episode of the same task, taken at the
+corresponding point.
+All three interventions lower mean success, and for
+each </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of them the episodes solved only by the full model
+outnumber those solved only under the intervention (Ap-
+pendix C.1). Resetting the state at each decision lowers suc-
+cess from 57.3% to 26.8%, with lower scores in every suite.
+Removing executed frames lowers Counting from 67.0% to
+13.0%, whereas the other three suites decrease less. Replac-
+ing the state with that of another episode lowers success to
+36.6%. These measurements show that changing the con-
+tents of the state lowers closed-loop success and that the
+affected suites depend on which frames are removed.
+Memory training and the recurrent state.Table 4 trains
+the 9B model for 20,000 steps with the recurrent memory
+on or off and with or without the memory questions, keep-
+ing the schedule and the number of questions per step fixed;
+with memory off, every question sees only the last eight
+frames, in training and at test. Training </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>without the recur-
+rent memory lowers test success from 57.3% to 38.2%, with
+the largest drop in Reference (65.3% to 38.0%). Remov-
+ing the memory questions lowers success by 9.7 points with
+memory and by 4.7 points without it, so these questions help
+mainly when the state can carry the events they ask about.
+The model without memory is tested in the condition it was
+trained for, so its lower success is not a mismatch between
+Table 4.Training with and without memory.Test success (%)
+when the model is trained with or without the recurrent memory
+(Memory) and with or without the memory questions (Mem. Q.);
+without memory, every question sees only the last eight frames.
+Memory Mem. Q. Avg. Counting Permanence Reference Imitation
+✓ ✓57.367.049.5 65.3 47.5
+✓– 47.668.041.0 42.5 39.0
+–✓38.2 41.5 38.5 38.0 35.0
+– – 33.5 39.0 35.5 30.0 29.5
+0 10 20 30 40 50 60
+Time (s)
+0
+20
+40
+60
+80
+100
+Decision </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All closed-loop results in this section use the RoboMME
+test split: 16 tasks with 50 episodes each and at most 1,300
+control steps per episode. The low-level policy is the frozen
+GroundSG checkpoint, and question accuracy is measured
+on 1,566 validation questions. C, P, R, and I denote the
+Counting, Permanence, Reference, and Imitation suites, and
+Avg. is the mean success rate over the 16 tasks. The inter-
+vention rows of Tab. 3, the ablation rows of Tab. 4 and the
+training-duration results of Fig. 5 are single evaluation runs.
+In this run, the final model reaches 56.9%, and the 57.3% of
+Tabs. 1, 3 and 4 is its mean over three seeds.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>No memory, Memory frozen and Swap are defined in
+Sec. 5.4, and a fourth condition,No demo, does not write the
+frames of the demonstration video into the state. Every con-
+dition lowers the mean success of the full model (Tab. 3).
+Under No demo, success is 33.9%: Counting, whose tasks
+have no demonstration video, stays at 68.5%, while Perma-
+nence falls to 21.5%, Reference to 35.0% and Imitation to
+10.5%. For every condition, the episodes solved only by
+the full model outnumber those solved only under the con-
+dition (259 against 18 for No memory, 153 against 14 for
+Memory frozen, 187 against 25 for Swap and 224 against
+40 for No demo). When attention covers only the current
+frame, the model trained on our memory questions answers
+91.1% of the memory questions with the recurrent state and
+33.7% without it, whereas the public checkpoint answers
+35.7% and 31.2%, so the state carries the </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 8 evaluates two further conditions on the same 800
+test episodes and the same three seeds as Tab. 1.
+The 4B row trains the public 4B checkpoint of the
+decision-making VLM [34] with the same training ques-
+tions, the same 20,000-step schedule, and the same rank-16
+LoRA placement as the 9B model. Its backbone also has
+24 recurrent layers with 32 heads andd k =d v = 128, so
+the persistent state occupies 48.00 MiB, the size reported for
+the 9B model in Appendix A.1. Mean success is 56.1%, so
+the recurrent state carries the history of an episode at both
+model sizes, with the same memory footprint.
+The wording row changes the questions at evaluation
+only and leaves the weights of the final 9B model un-
+changed. Each question is rewritten in one of three word-
+ings that do not occur in training: the sentence that describes
+the frames and the question sentence are both replaced, the
+option </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strings are kept, and the wording of an episode is
+chosen by a hash of its task and index. One of the three
+asks&quot;What subgoal is the robot supposed to be working
+on at this moment?&quot;in place of&quot;Which subgoal should
+the robot be executing now?&quot;. Accuracy on the 1,566 val-
+idation questions is 90.2% under the rewritten wordings,
+against 90.3% with the training wording, and mean success
+is 56.8%.
+Table 8.Model size and question wording.Test success (%) as
+the mean over three seeds, with the suite means in the last four
+columns.
+Condition Success C P R I
+MemJev, 9B (final model) 57.3 67.0 49.5 65.3 47.5
+MemJev, 4B 56.1 63.0 51.3 66.5 43.5
+9B, unseen question wording 56.8 67.5 49.5 64.5 45.8</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the top camera
+whose frames the high-level model receives.
+Models.The high-level model has 4B parameters. It
+starts from a 4B model trained on RoboMME with the pro-
+cedure of Appendix A.2 and is fine-tuned with LoRA for
+4,000 further steps on the questions above, with a window
+ofW= 8frames, which covers 1.6 s. Qwen-VL sub-
+goals and MemER are Qwen3-VL models [2] trained with
+rank-16 LoRA in the input formats of their RoboMME im-
+plementations [8]: Qwen-VL subgoals receives ten frames
+sampled uniformly from the past and the current frame,
+and MemER receives its retained keyframes and the current
+window of eight frames. Qwen-VL subgoals is trained on
+the same questions as MemJev, and MemER on the demon-
+strations of the three tasks in its window format. All three
+models are trained on the same number of samples. On
+the robot the high-level model runs on the RTX 4090 GPU
+of the robot&#x27;s </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first measure whether the selected cup is correct on
+demonstrations that a model has not seen. We divide the
+50 demonstrations of each task into five groups of ten, and
+evaluate a model on each group after training it on the re-
+maining 40 demonstrations.
+capsules shown cups swapped before the instruction
+Shell game: demonstration by a person Execution: pick up the cup that hides thenavycapsule
+Qwen-VL subgoals
+left cup: bronze capsule
+MemER
+middle cup: empty
+MemJev (ours)
+right cup: navy capsule
+4th lift 5th lift 6th lift
+Pick-and-drop: demonstration by a person Execution: pick up the cup that was liftedfifth
+Qwen-VL subgoals
+picks the middle cup
+MemER
+picks the left cup
+MemJev (ours)
+picks the left cup
+right cup: 2 taps middle cup: 3 taps left cup: 4 taps
+Tap count: demonstration by a person Execution: pick up the cup that was tappedtwice
+Qwen-VL subgoals
+picks the middle </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare the three high-level models on 30 shell-game,
+50 pick-and-drop and 30 tap-count decisions, all made in
+trials on the real-robot. In each trial, a person performs one
+of the three tasks in front of the robot&#x27;s top camera, and the
+video is the demonstration. In the shell game the person
+hides the two capsules under cups and swaps the cups, in
+pick-and-drop the person lifts the cups one at a time, and
+in tap count the person taps the cups with a spoon. None
+of the three models saw these demonstrations in training.
+After the demonstration, the instruction asks the robot to
+pick up one cup, namely the cup that hides the capsule of
+a given color, the cup that was liftedk-th, or the cup that
+was tapped a given number of times. The high-level model
+selects the cup from the demonstration, and the low-level
+policy picks it up. A decision is correct when the model
+selects the cup that </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the instruction asks for. In the shell
+game, this is checked by the capsule under the cup that the
+robot lifts.
+Table 10 gives the share of correct decisions. MemJev
+selects the correct cup in 80.0% of the shell-game decisions,
+94.0% of the pick-and-drop decisions and all tap-count de-
+cisions. Qwen-VL subgoals reaches 36.7%, 84.0% and
+60.0%, and MemER 33.3%, 62.0% and 76.7%. MemER
+issued no pick subgoal in one trial on the robot, which is
+counted as incorrect, and in one further trial its correct sub-
+goal did not reach the policy, which is counted as correct.
+Figure 8 shows one trial of each task, and MemJev selects
+the correct cup in all three. In the shell game, the instruction
+asks for the cup that hides the navy capsule after the cups
+have been swapped. Qwen-VL subgoals selects the cup that
+hides the bronze capsule and MemER selects an empty cup,
+whereas MemJev selects the right </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cup, which hides the navy
+capsule. In pick-and-drop, the instruction asks for the cup
+that was lifted fifth of seven lifts. MemER and MemJev se-
+lect this cup, while Qwen-VL subgoals selects the middle
+cup, which the person lifted last. In tap count, the instruc-
+tion asks for the cup that was tapped twice, whose taps are
+the first and third of nine. Qwen-VL subgoals selects the
+cup tapped three times, and MemER selects the cup tapped
+four times, which received the last taps of the demonstra-
+tion, whereas MemJev selects the right cup. Videos of the
+trials on the robot are given on the project page.
+Table 10.Comparison on the real-robot tasks.Correct deci-
+sions (%) on 30 shell-game, 50 pick-and-drop and 30 tap-count
+decisions.
+Method Shell game Pick-and-drop Tap count
+Qwen-VL subgoals 36.7 84.0 60.0
+MemER 33.3 62.0 76.7
+MemJev (ours)80.0 94.0 100.0</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +495,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

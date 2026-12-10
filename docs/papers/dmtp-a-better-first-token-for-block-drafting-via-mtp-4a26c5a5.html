@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>DMTP: A Better First Token for Block Drafting via MTP</h1>
           <p class="hero-copy">Yuhao Shen, Jianuo Huang, Yi Zhang, Yang Xu, Hao Yu, Xin Wang, Yucheng Li, Huiqiang Jiang, Xi Lin, Di Liu, Jun Zhang, Tianyu Liu, Bo Zheng, Dayiheng Liu, Jianwei Zhang, Cong Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,460 @@
             <p>Speculative decoding accelerates Large Language Model (LLM) inference by verifying lightweight draft proposals in parallel. Parallel block drafters such as DFlash generate multiple candidates in a single pass, yet strict left-to-right verification discards the entire block whenever the first candidate is rejected. C...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a scoped, well-engineered architectural innovation addressing speculative decoding bottlenecks. The experiments are extensive, rigorous, and controlled across varied models and realistic serving conditions.</p>
+      <p>The authors explicitly discuss limitations, noting the dependence on native MTP target coverage, the latency contribution of projecting through the full-vocabulary LM head, and the off-policy distribution mismatch during frozen-MTP SFT.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:53:31.946727+00:00.</p>
+        <p>Coverage: 131524 of 131524 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Speculative decoding accelerates Large Language Model (LLM) inference by verifying
+lightweight draft proposals in parallel. Parallel block drafters such as DFlash generate
+multiple candidates in a single pass, yet strict left-to-right verification discards the entire
+block whenever the first candidate is rejected. Conversely, native Multi-Token Prediction
+(MTP) modules trained alongside the target model offer strong first-token accuracy and
+out-of-distribution generalization, but incur serial latency when extended across multiple
+steps. To address these limitations, we introduceDMTP, a cooperative speculative
+decoding framework where native MTP initiates each block and DFlash generates the
+remaining continuation in parallel. Specifically, MTP proposes the first token and injects
+its hidden state into DFlash via a lightweight residual on that token&#x27;s embedding to
+leverage extra </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predictive information from MTP . Conditioning parallel drafting on a
+concrete first token both inherits MTP&#x27;s first-token accuracy and shifts the remaining
+block one step forward, making subsequent tokens easier to predict. Across short- and
+long-context benchmarks on Qwen3.6-27B, Qwen3.6-35B-A3B, and Qwen3.8-Next-120B,
+DMTP consistently outperforms DFlash and DFlash2 while surpassing Native MTP on
+nearly all workloads. It improves accepted length by up to 35.64% over DFlash2 on
+long-context workloads and boosts workload-serving throughput over DFlash by 17.10%–
+23.75%. Moreover, DMTP is orthogonal to existing MTP and DFlash optimizations, with
+further gains from checkpoint adaptation and joint fine-tuning.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>candidate T1 to native MTP and predicts
+T2–T7 in parallel. Both A and T1 serve as dual anchors, while MTP&#x27;s normalized hidden state enters only through a
+zero-initialized residual on theT 1 embedding, leaving DFlash&#x27;s target-context KV interface unchanged.
+We introduceDMTP, which lets DFlash reuse native MTP&#x27;s pretrained capabilities while retaining
+parallel continuation (Figure 1). In each round, MTP takes the last committed token A and target features
+to propose the first candidate T1 and its hidden state. DFlash then takes the dual-anchor prefix [A, T1]
+followed by K− 1 mask tokens ( K= 7 in our main setup) to predict T2, . . ., TK in one parallel pass.
+Orthogonal to existing MTP and parallel-drafting optimizations (such as DFlash and DFlash2), DMTP
+offers three key advantages:
+1) Higher first-token accuracy and OOD generalization.Reusing native MTP to propose T1 brings
+its </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pretraining-scale first-token accuracy into parallel drafting without incurring multi-step sequential
+latency. On Qwen3.6-35B-A3B, DMTP raises first-token acceptance over DFlash from 71.00% to 81.81%
+on Code and from 59.33% to 71.79% on SWE (+10.81 and +12.46 percentage points). Because MTP is
+pretrained alongside the target model on broad corpora, DMTP generalizes reliably to OOD workloads
+beyond DFlash&#x27;s SFT data while still supporting joint fine-tuning on specialized domains.
+2) Prefix-shifted parallel continuation.Providing T1 upfront shifts DFlash&#x27;s parallel window one step
+forward so that T2 occupies what was originally DFlash&#x27;s first predicted slot. As a result, T2, . . ., TK are
+learned more thoroughly during training and drafted one step closer to a concrete prefix at inference,
+lifting acceptance across all subsequent positions. Even under matched first-token accuracy, this </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shift
+alone increases accepted length by 5.97%–9.90%.
+3) Lightweight MTP hidden-state injection.Normalizing and adding MTP&#x27;s hidden state to the T1
+embedding via a lightweight residual lets DFlash leverage extra predictive cues beyond a discrete token
+ID, without adding sequence tokens or changing its KV interface.
+We evaluate DMTP across short- and long-context benchmarks as well as multi-GPU serving on Qwen3.6-
+27B, Qwen3.6-35B-A3B, and Qwen3.8-Next-120B. On Qwen3.6-35B-A3B, DMTP increases accepted
+length by 10.68%–28.25% over DFlash and boosts four-GPU serving throughput in SGLang (Zheng
+et al., 2024) by 17.10%–23.75%. It similarly outperforms DFlash, DFlash2 (by up to 35.64% on held-out
+long-context suites), and four-step Native MTP across every benchmark on Qwen3.6-27B. Scaling to
+Qwen3.8-Next-120B, lightweight adaptation of an existing DFlash2 checkpoint improves accepted </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>length
+by 5.28%–16.76% over DFlash2 across all nine workloads while surpassing Native MTP on seven of them.
+In summary, our main contributions are threefold:
+• First-token limitations and prefix-shift gains.We identify DFlash&#x27;s first-token accuracy and OOD
+generalization as bottlenecks and show that reusing pretrained MTP can alleviate them. Where MTP
+has a clear first-token advantage, DMTP improves accepted length over DFlash by 10.68%–28.25% on
+Qwen3.6-35B-A3B. We further find that prefix shifting improves accepted length by 5.97%–9.90% over
+hidden-only conditioning, even when MTP and DFlash have similar first-token accuracy.
+• Combining MTP with parallel drafting.We propose DMTP , which pairs native MTP first-token
+initiation with parallel DFlash continuation via a zero-initialized T1 residual. Leaving both backbones
+and the target KV interface intact, DMTP is orthogonal to existing </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rejection sampling, production serving engines and public benchmarks widely usetarget-only
+sampling, which compares draft tokens directly against tokens sampled from the target model (reducing
+to exact matching under greedy decoding) without storing full draft distributions qi. Throughout our
+experiments, we group comparisons by verification protocol so that all methods within each block share
+the exact same verification rule.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let N∈ {0, . . ., K} be the number of draft tokens accepted in a verification round. By the tail-sum
+identity, the expected accepted draft length equals the sum of cumulative acceptance probabilities:
+E[N] =
+K
+∑
+i=1
+Pr(N≥i). (1)
+3
+DFlash +MTP +Hid +T1
+(a) Code
+4.2
+4.4
+4.6
+4.8Accepted length
+4.30
+4.42
+4.46
+4.727Shift +5.97%
+DFlash +MTP +Hid +T1
+(b) Long-horizon
+3.7
+3.9
+4.1
+4.3
+3.77 3.76
+3.83
+4.200Shift +9.54%
+DFlash +MTP +Hid +T1
+(c) MT -Bench Think
+2.8
+3.0
+3.2
+3.4
+2.82
+2.96
+2.99
+3.285Shift +9.90%
+DFlash +MTP +Hid +T1
+(d) MT -Bench Non-think
+2.7
+2.9
+3.1
+3.3
+2.77
+2.89
+2.91
+3.171
+Shift +8.93%
+Figure 3:How the first token, hidden state, and prefix shift improve drafting on Qwen3.7-T urbo.MTP&#x27;s first-token
+acceptance is only 1–2 percentage points higher than DFlash&#x27;s. Even with this small gap, giving DFlash the first
+token T1 as input (Hidden + T1) increases per-verify accepted length by </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While a more accurate first token naturally improves block acceptance, the first-token gap between
+native MTP and DFlash varies across domains and training scales. To test whether cooperative drafting
+remains effective even when first-token accuracy is nearly tied, we run a controlled progressive ablation
+on Qwen3.7-Turbo, where native MTP leads DFlash at T1 by only 1–2 percentage points. Starting from
+standaloneDFlash, we evaluate three cumulative variants:
+• + MTP first: replaces DFlash&#x27;s first token with MTP&#x27;s prediction at inference time, while keeping
+DFlash&#x27;s unshifted parallel predictions forT 2, . . . ,TK.
+• Hidden-only: adds MTP&#x27;s hidden state to DFlash during training and uses MTP&#x27;s proposal as the first
+output token at inference. DFlash itself does not receive the T1 token embedding and continues to
+predict the unshifted block.
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>modest
+gains on three tasks and a slight drop on Long-horizon, since DFlash&#x27;s unconditioned predictions for
+T2, . . ., TK can conflict with the externally sampled T1. Injecting MTP hidden features alone adds a small
+further gain of 0.02–0.07 tokens per round. By contrast, feeding T1 into DFlash and shifting parallel
+prediction to start at T2 adds 0.26–0.37 accepted tokens, a 5.97%–9.90% relative gain overHidden-only. The
+intuition is straightforward: under this shift, DMTP&#x27;s second position T2 occupies what was originally
+DFlash&#x27;s first predicted slot, and every subsequent position Ti (i≥ 2) moves one slot closer to the known
+prefix. During training, this frees DFlash&#x27;s highest-weight early slots from predicting T1 so that T2, . . ., TK
+are learned more thoroughly. During inference, conditioning directly on the concrete T1 turns each Ti
+into an easier(i−1)-step prediction, lifting </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 4 illustrates a complete DMTP decoding round. DMTP splits block drafting into two cooperative
+stages: native MTP proposes the first token T1, and DFlash predicts the remaining tokens T2, . . ., TK
+in a single parallel pass. Crucially, DMTP modifies only the block input sequence fed into DFlash,
+leaving both backbones, DFlash&#x27;s target-context KV injection, and the target model&#x27;s parallel verification
+unchanged. As a result, DMTP is orthogonal to and directly composable with existing MTP and DFlash
+optimizations.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Whereas original DFlash predicts all K tokens at once from the committed anchor A, DMTP places the
+sampled first tokenT 1 directly into the draft input and shifts parallel prediction one step forward:
+DFlash:(A, MASK K)− →T1, . . . ,TK, (2)
+DMTP:(A,T 1, MASKK−1)− →T2, . . . ,TK. (3)
+Here MASK denotes a learnable mask token. Under this layout, T2 becomes DFlash&#x27;s first predicted
+position. In our default seven-token setup (K=7), MTP proposes one token and DFlash proposes six.
+Keeping both A and T1 formsdual anchorsat the start of the parallel block. Although DFlash attends
+to both tokens via bidirectional attention, they play different roles during verification: A is already
+committed from the previous round, whereas T1 is a draft candidate verified alongside T2, . . ., TK by the
+target model. Conditioning on a concrete T1 directly simplifies parallel continuation, allowing every
+mask </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>position to attend to a chosen first token rather than averaging over competing possibilities for T1.
+4.3T 1-Only Residual Fusion
+While the token embedding E(T1) captures the discrete identity of the sampled first token, hmtp carries
+richer predictive context from the MTP module. To combine both signals without disturbing pretrained
+embeddings, we add a residual vector exclusively at theT1 position, leaving A and all MASK embeddings
+untouched.
+Specifically, let E(·) denote the shared token embedding table and RMSNorm(·) denote RMS normal-
+ization (Zhang and Sennrich, 2019). We normalize the detached MTP hidden state, project it through a
+rank-256 bottleneck WupWdown with a zero-initialized up-projection Wup, and add the resulting residual
+solely to theT 1 embedding to form the block inputZ:
+∆=W upWdown RMSNorm
 
-        <ul></ul>
+sg(hmtp)
+
+,W up
+
+init =0, (4)
+Z= [E(A),E(T 1) +∆,E(MASK), . . . </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>,E(MASK)], (5)
+where sg(·) denotes the stop-gradient operator. Restricting ∆ to the T1 slot lets subsequent mask positions
+leverage MTP cues through self-attention without adding input tokens, altering DFlash&#x27;s target-context
+KV projection, or incurring runtime overhead. Zero-initializing Wup starts training cleanly from E(T1),
+while the rank-256 bottleneck constrains early residual gradients (Wdown receives zero initial gradient)
+and avoids abrupt perturbations to pretrained draft representations.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0 2 4 6 8 10 12
+Time per verification cycle (ms)
+DFlash
+DMTP
+DFlash
+DMTP
+Code
+SWE
+8.915
+9.318
++0.403 ms
+9.645
+10.195
++0.550 ms
+Target verify
+T1 head / fusion
+MTP extend
+DFlash forward
+Other cycle work
+Figure 5:Per-round latency breakdown on four GPUs (TP4,
+batch size 8, CUDA Graphs).Single-step MTP initiation adds
+only 0.403 ms (+4.5%) per round on Code and 0.550ms (+5.7%)
+on SWE, while DFlash execution time remains virtually un-
+changed (exact values in Appendix A.2).
+Adding an MTP step before DFlash improves
+real-world serving only if the handoff between
+the two modules adds minimal wall-clock la-
+tency. In our SGLang engine (Zheng et al.,
+2024), we keep the seven-token draft budget
+and standard verification rules, and introduce
+four runtime optimizations to avoid CPU-GPU
+stalls. Specifically, we decouple steady-state T1
+prediction from post-verification MTP state up-
+dates, implement </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DFlash&#x27;s 4,096-token anchor-
+relative window via temporary FlashAttention-
+3 page tables without copying persistent KV
+caches, maintain a dedicated eight-slot MTP
+KV cache with on-device valid-row indexing,
+and fuse T1 LM-head projection, candidate
+writeback, embedding lookup, and residual ad-
+dition into a single CUDA Graph.
+6
+Figure 5 profiles per-round latency on eight identical Code and SWE prompts at batch size 8 (see
+Appendix A for full system details). DFlash graph replay remains nearly identical (0.386 vs. 0.388 ms on
+Code, and 0.442 vs. 0.427 ms on SWE), and whole-round latency increases by only 0.403ms (+4.5%) on
+Code and 0.550 ms (+5.7%) on SWE. This small overhead is split roughly evenly between the single MTP
+decoder layer (0.214–0.283 ms) and T1 vocabulary projection, embedding, and fusion (0.274–0.290 ms).
+Section 6.4 shows how this lightweight initiation translates into </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a training sequence, the frozen target model extracts context features up to anchor A=x a,
+and the frozen MTP module consumes A and its aligned target hidden state to compute hmtp. Under
+teacher forcing, the parallel drafter receives the ground-truth first token xa+1 at the T1 slot along with the
+detached state hmtp, and predicts the remaining tokens in parallel. In our primary seven-token DFlash
+setup (K=7), we optimize position-decayed cross-entropy over the six continuation positions:
+Ltail =−
+7
+∑
+i=2
+αi logq θ,i (xa+i |x ≤a,x a+1), (6)
+where αi are the position-decay weights from DFlash (Chen et al., 2026; Wu et al., 2026), and no draft
+loss is placed on the T1 input slot. During offline SFT, we use the ground-truth token xa+1 as T1, whereas
+inference uses the token proposed by MTP . This is an instance of the off-policy distribution mismatch
+inherent in offline SFT: DFlash </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On specialized downstream domains, a frozen general-purpose MTP head can fall behind a domain-
+tuned parallel drafter on the first token, limiting overall block acceptance. For such settings, we introduce
+7
+a joint SFT recipe that adapts MTP&#x27;s first-token predictor and DFlash2&#x27;s parallel continuation together,
+while keeping the target backbone, shared token embeddings, and LM head frozen.
+Specifically, in our eight-token (K= 8) joint setup, let pi denote the frozen target distribution at block
+position i, and let qi denote the MTP distribution for i= 1 and DFlash2&#x27;s base-head distribution for i≥ 2.
+As a surrogate for improving rejection-sampling acceptance (Li et al., 2026; Samarin et al., 2026), we
+minimize the log distribution-overlap (LogTV) loss:
+ℓLogTV(p,q) =−log
+
+max
+(
+∑
+v
+min(p(v),q(v)), 10 −6
+)!
+. (7)
+When DFlash2 includes a path selector on continuation positions (i≥ 2), we </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supervise it with forward KL
+divergence over the candidate support Si obtained from the top-16 logits of DFlash2&#x27;s base head at each
+position, denoting the renormalized target and selector distributions on Si by ¯pSii and sSii . The selectorscores these candidates using predecessor-token information. At inference, continuation proposals are
+sampled from the resulting conditional selector distribution, rather than directly from the full-vocabulary
+base-head distributionq i used in LogTV . The per-block joint objective is
+L=
+8
+∑
+i=1
+wiℓLogTV(p i,q i) +
+8
+∑
+i=2
+vi KL
+
+¯pSii ∥sSii  , (8)
+with exponentially decayed weights wi ∝exp(−(i− 1)/4) normalized over i∈ {1, . . ., 8} and vi ∝
+exp(−(i− 2)/4) normalized over i∈ {2, . . ., 8} (along with standard padding masks and MoE auxiliary
+losses where applicable). Crucially, we keep hmtp detached (sg(hmtp)) at the residual interface: the i= </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1
+LogTV term supervises MTP , while continuation and selector losses do not backpropagate into MTP . This
+separates the first-token and continuation objectives without assuming that gradient separation alone
+improves accuracy.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Metrics.Throughout all evaluations, we aggregate speculative decoding metrics at the verification-
+round level (per-verify), giving equal weight to every verification step. Let Hj count verification rounds
+that accept exactly j draft tokens. We report the mean accepted length as 1 + ∑j jHj/ ∑j Hj, which
+includes the target model&#x27;s correction or bonus token (differing slightly from emitted tokens per round
+only at sequence termination). Position-wise curves report cumulative acceptance Pr(N≥i) , the fraction
+of verification rounds in which all of the first i draft tokens are accepted, excluding the bonus token.
+Workload names (e.g., Code, Agent, SWE (Jimenez et al., 2024), and Terminal Bench (Merrill et al., 2026))
+denote the prompt and trajectory distributions used to measure decoding efficiency.
+Verification and sampling protocols.Our long-context Qwen3.6-35B-A3B benchmark (Section </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>6.2),
+original-OPB Qwen3.6-27B evaluation (Section 6.3), and four-GPU serving benchmark (Section 6.4) use
+target-only sampling with a draft block size of K= 7 for DFlash, DFlash2, and DMTP . The regenerated-
+OPB Qwen3.6-27B benchmark, Qwen3.8-Next checkpoint adaptation, and joint fine-tuning experiments
+(Sections 6.5.3–6.5.5) use exact rejection sampling. For sequential Native MTP in Table 1, we adopt the
+standard 4/1/5 configuration: four sequential drafting steps with top-1 selection, verifying five tokens
+including the anchor (K= 4 draft tokens). In our serving stack, three-step MTP has drafting latency
+comparable to five-layer DFlash. Since DMTP adds one MTP step before DFlash, four-step MTP provides
+an approximately cost-matched sequential baseline (Appendix A.2) and matches our production setup.
+Model and data settings.We evaluate DMTP across three target models spanning 27B to </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>120B parame-
+ters: Qwen3.6-27B, Qwen3.6-35B-A3B, and Qwen3.8-Next. Table 1 groups all methods by target model
+and training setting so that comparisons are strictly controlled within each block (MT-Bench in Panel (a)
+is a separate long-context rollout set). To ensure fair comparisons, DFlash, DFlash2, and DMTP within
+every block share the exact same target model, parallel draft backbone, training dataset, and training
+budget, whether trained from scratch or fine-tuned from an existing checkpoint. In all cases, Native
+MTP directly uses the pretrained MTP module shipped natively with each target checkpoint, without
+8
+Table 1:Main speculative decoding results across target models and evaluation settings.All entries report per-
+verify accepted length including the correction or bonus token (see Section 6.1 for full details).Boldmarks the best
+result within each block.
+(a) Workload </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>long-context benchmarks
+Drafter Code Math MT-Bench Agent SWE Long-horizon General Reason Search
+Qwen3.6-35B-A3B (from scratch, target-only sampling)
+Native MTP 3.4854 3.6054 3.0320 4.1695 3.2618 3.9074 3.1931 3.5239 3.0843
+DFlash 3.2159 3.4440 2.7852 4.5266 2.8113 3.9424 2.6962 3.2907 2.6909
+DMTP 3.8217 4.0500 3.2445 5.0986 3.6053 4.3635 3.2722 3.8761 3.2916
+Qwen3.6-27B (OPB-regen, thinking, from scratch, rejection sampling)
+Native MTP 3.5697 3.6913 3.1467 4.1280 3.2583 3.7297 3.2227 3.5974 3.1624
+DFlash2 3.9621 4.2909 4.0044 3.8197 2.9273 3.1929 3.3412 4.1282 3.4653
+DMTP 4.6022 4.8871 4.1826 4.6871 3.9427 4.3310 3.7736 4.7106 4.0437
+Qwen3.8-Next (from checkpoint, rejection sampling)
+Native MTP 3.0136 3.0916 2.9210 3.7712 3.7817 3.51062.81582.9740 3.2090
+DFlash2 2.8793 2.9534 2.8380 3.8963 4.0989 3.5280 2.5339 2.7902 2.9158
+DMTP 3.2858 3.3600 2.9879 4.2819 4.4628 4.0195 2.7944 3.2578 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.1454
+(b) Public short-context benchmarks
+Drafter GSM8K MATH500 HumanEval MT-Bench Alpaca
+Qwen3.6-27B (original OPB, non-thinking, from scratch, target-only sampling)
+Native MTP 4.373 4.377 4.698 3.599 3.529
+DFlash 4.318 4.258 6.424 3.209 2.763
+DMTP(D) 5.074 4.968 6.795 3.760 3.358
+DFlash2 4.595 4.536 6.609 3.535 2.990
+DMTP(D2) 5.371 5.233 7.041 4.052 3.643
+Qwen3.6-27B (OPB-regen, thinking, from scratch, rejection sampling)
+Native MTP 3.9737 3.9968 3.6617 3.2994 3.2405
+DFlash2 5.8619 5.7963 5.1567 4.4048 4.2018
+DMTP 5.9383 5.9702 5.3305 4.4654 4.3257
+additional draft pretraining, and stays frozen in both DMTP and the Native MTP baseline except in our
+joint domain fine-tuning study (Section 6.5.5). The two Qwen3.6-27B blocks use distinct setups: original
+OpenPerfectBlend (OPB) (mlabonne, 2024) evaluated without thinking mode, and regenerated OPB (3K
+training sequence limit, three </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first train DFlash and DMTP from scratch for three epochs on the same 32K-context SFT data with
+matched training hyperparameters on Qwen3.6-35B-A3B (Yang et al., 2025). The training set contains
+roughly 250K sequences of up to 32K tokens, drawn mainly from agentic and long-horizon trajectories,
+while MT-Bench (Zheng et al., 2023) serves as an out-of-domain chat testbed. Both methods are evaluated
+on identical prompts at temperature 1.0 under the length limits in Section 6.1. Code, Math, and MT-Bench
+pair short prompts with long reasoning outputs, whereas Agent, SWE, and Long-horizon pair long input
+contexts with shorter action responses.
+As shown in the 35B block of Table 1(a), DMTP improves per-verify accepted length over DFlash by
+10.68%–28.25% across all nine workloads. It also surpasses four-step Native MTP on every task, including
+Agent and Long-horizon where a seven-token </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To evaluate DMTP in a fully reproducible public setting, we train five-layer drafters on the public
+Qwen3.6-27B model using OpenPerfectBlend, a math- and code-heavy SFT corpus. All methods share
+the same training setup: dynamic packing up to 2K tokens, global batch size 128 on eight GPUs in BF16,
+and three epochs, with the target model and native MTP kept frozen. DFlash uses position-decayed
+cross-entropy, while DFlash2 adds block-local mixing, path selection, and an adaptive continuation
+loss. DMTP(D) and DMTP(D2) equip DFlash and DFlash2 with our dual-anchor T1-residual interface
+under the same K= 7 budget. On the original-OPB split, we evaluate 80 prompts per benchmark with
+enable thinking=False(preserving each model&#x27;s own first-turn response on two-turn MT-Bench).
+In the original-OPB block of Table 1(b), DMTP(D) improves accepted length over DFlash by 5.78%–21.55%
+across all five </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B2 B4 B8 B16 B32
+(a) Code
+0
+2k
+4k
+6kThroughput (tok/s)
+6,564
+5,527
+B32 vs. DFlash: +18.8%
+
+B2 B4 B8 B16 B32
+(b) Math
+0
+2k
+4k
+6k
+8k
+ 7,090
+6,054
+B32 vs. DFlash: +17.1%
+
+B2 B4 B8 B16 B32
+(c) Agent
+0
+400
+800
+1.2k
+1,258
+1,017
+B32 vs. DFlash: +23.8%
+DFlash Native MTP (4/1/5) DMTP (Ours)
+Figure 7:End-to-end serving throughput across active-batch limits on four GPUs (Qwen3.6-35B-A3B, TP4).
+Throughput includes request queueing, prompt prefill, drafting, and target verification under target-only sampling
+across B∈ {2, 4, 8, 16, 32}, alongside a Native MTP (4/1/5) reference sweep (full values and setup in Appendix B.7).
+At B32, DMTP improves throughput over DFlash by 18.77% on Code (5,527 to 6,564 tok/s), 17.10% on Math (6,054 to
+7,090 tok/s), and 23.75% on long-context Agent (1,017 to 1,258 tok/s).
+However, since draft training excludes Agent and long-context data, reusing native MTP produces </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Longer accepted prefixes speed up real serving only if the MTP step remains lightweight under batched
+execution. We therefore measure end-to-end throughput on Qwen3.6-35B-A3B across four GPUs (TP4) in
+SGLang (Zheng et al., 2024) under active-batch limits B∈ {2, 4, 8, 16, 32}. All runs use temperature 1.0,
+natural EOS termination, a 28K output limit, and a 262,144-token server context pool, flushing KV caches
+between runs while keeping standard intra-run RadixAttention prefix reuse. At the primary B32 setting,
+DFlash and DMTP run back-to-back on the same node over 64 identical requests per workload.
+As shown in Figure 7, DMTP outperforms both DFlash and the four-step Native MTP (4/1/5) reference
+at every batch limit on Code and Math, and achieves substantial speedups on long-context Agent from
+B8 to B32. At B32, DMTP raises end-to-end throughput over DFlash by 17.10%–23.75% across all </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>full token-hidden fusion reaches a slightly
+higher score when trained from scratch with a single anchor, our lightweightT1 residual enrichesE(T 1)
+with extra MTP hidden information without overwriting the token embedding itself, pairing much more
+consistently with dual-anchor inputs below.
+11
+3.2 3.6 4.0
+(a) Hidden-state interface
+Token-hidden fusion at T1
+MTP hidden residual at T1 (DMTP)
+MTP residual at 6 MASKs
+Candidate cond., no hidden (ref)
+Target-MTP context fusion
+MTP-only context
+Original DFlash
+3.948 (+5.1%)
+3.849 (+2.4%)
+3.832 (+2.0%)
+3.757
+3.695 (-1.7%)
+3.547 (-5.6%)
+3.335
+Single (T1) Dual (A, T1)
+(b) Anchors: T1 residual
+2.6
+3.0
+3.4
+3.8Accepted length
+3.65
+3.81 (+4.3%)
+3.41
+3.52 (+3.4%)
+2.79 2.85 (+2.1%)
+Single (T1) Dual (A, T1)
+(c) Anchors: Fusion
+3.81
+3.63 (-4.8%)
+3.51 3.51 (+0.1%)
+2.83
+3.06 (+7.9%)
+Math Code MT -Bench
+Figure 8:Architectural ablations on hidden-state </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To verify that DMTP also strengthens next-generation parallel drafters under exact rejection sampling, we
+train DFlash2 and dual-anchor DMTP from scratch on Qwen3.6-27B using regenerated OpenPerfectBlend
+sequences up to 3K tokens, keeping the target model and native MTP frozen. Both drafters share identical
+training configurations and data, and are evaluated with thinking mode enabled. Crucially, the training
+data contains no Agent trajectories, providing a clean test of out-of-distribution generalization.
+Both DFlash2 and DMTP are trained for three epochs on the same regenerated OpenPerfectBlend data.
+As shown in the regenerated-27B block of Table 1(a), dual-anchor DMTP outperforms both DFlash2
+(+4.45%–35.64%) and four-step Native MTP (+13.54%–32.92%) on every workload. The largest gains over
+DFlash2 appear on the held-out Agent (+22.71%), SWE (+34.69%), and Long-horizon (+35.64%) </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>suites,
+where standalone Native MTP already beats DFlash2. Because native MTP was pretrained on broad
+corpora alongside the target model, passing T1 and hmtp into DFlash2 gives the parallel drafter a reliable
+starting point even on domains unseen during draft SFT.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DMTP relies on native MTP to propose the first token, whose advantage depends on target pretraining
+coverage and domain alignment. When a domain-specialized parallel drafter already matches or exceeds
+frozen MTP on T1, keeping MTP frozen limits potential gains unless both modules are fine-tuned together.
+Several practical directions follow naturally from our study:
+• Reducing T1 LM-head latency.As shown in Appendix A.2, projecting T1 over the full vocabulary
+accounts for roughly half of DMTP&#x27;s added per-round latency (0.27–0.29ms). Lightweight drafting
+heads, such as low-rank shortlisting with exact rescoring as in EAGLE-4 (EAGLE-4 Team, 2026) or
+draft-side LM-head quantization, could cut this cost further without changing target verification.
+• Adaptive multi-step MTP and unified models.Instead of fixing one MTP step per round, an adaptive
+scheduler could run extra MTP steps when token </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +526,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

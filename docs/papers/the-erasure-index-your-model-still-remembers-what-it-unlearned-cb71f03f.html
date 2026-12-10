@@ -13,11 +13,11 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>The Erasure Index: Your Model Still Remembers What It Unlearned</h1>
           <p class="hero-copy">Anna Borisiuk, Andrey Savchenko, Alexander Panchenko, Elena Tutubalina</p>
           <div class="paper-detail-actions">
-            <a class="paper-link" href="https://arxiv.org/abs/2612.05870v1">Open paper</a>
+            <a class="paper-link" href="https://arxiv.org/abs/2612.05870">Open paper</a>
             <a class="paper-detail-link" href="the-erasure-index-your-model-still-remembers-what-it-unlearned-cb71f03f.json">Download paper JSON</a>
           </div>
         </header>
@@ -39,8 +39,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
-            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.05870">arXiv</a></div>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
+            <p class="muted">No alternate source links recorded.</p>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Why included</p>
@@ -52,16 +52,527 @@
             <p>Unlearning benchmarks check whether a model stops producing target facts, which cannot separate removed from hidden knowledge. We show that the cost of relearning can tell them apart. The Erasure Index (EI) divides the steps to relearn forgotten facts by the steps the model needed before unlearning to learn invented...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers rigorous experimental design, meticulous baselines and controls (such as the retain-only control for circuit analysis and real-entity oracle calibration), and nuanced analysis addressing multi-seed stability and artifact confounding, warranting a pass.</p>
+      <p>The authors clearly state the study&#x27;s boundaries, noting that evaluation is restricted to factual QA in 4B-8B parameter models, relies on fine-tuned models before unlearning, lacks ground-truth oracles for non-synthetic datasets, and does not assess broader domains like safety reasoning or verbatim memorization.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:44:17.033310+00:00.</p>
+        <p>Coverage: 90166 of 90166 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unlearning benchmarks check whether a model
+stops producing target facts, which cannot sep-
+arate removed from hidden knowledge. We
+show that the cost of relearning can tell them
+apart. The Erasure Index (EI) divides the steps
+to relearn forgotten facts by the steps the model
+needed before unlearning to learn invented
+facts. We audit three model families (4B to
+8B), six methods and three factual question-
+answering benchmarks at three seeds, after fine-
+tuning each model to answer the forget and re-
+tain facts. Where this can be settled, facts are
+hidden, not removed. On TOFU, checkpoints
+that forget cleanly relearn facts in 16–31% of
+the steps a model trained without them needs.
+Training on half the forgotten facts restores
+some of the other half, and repeating the ques-
+tion lifts one checkpoint&#x27;s forget recall from
+0.08 to 0.78. Of the 24 configurations that for-
+get cleanly at every </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>refer-
+ence, since a step count is cheap for a fast learner
+and costly for a slow one; the model supplies it.
+The Erasure Index (EI) divides the LoRA adapter
+steps needed to bring the forgotten facts back (re-
+vival) by those the same model, before unlearning,
+needs to learn invented facts. Each model is first
+fine-tuned until it answers both the forget and re-
+tain facts, so revival only restores facts the model
+already held. If unlearning had removed the facts,
+bringing them back would cost about as much as
+learning them anew. On synthetic knowledge, a
+model trained without the facts, anoracle, mea-
+sures that cost directly. Real knowledge has no ora-
+cle, so we bracket erasure with two invented sets,
+learned faster (easy set) and more slowly (hard set)
+than erased facts would be relearned; oracles con-
+firm in all but one case that erasure reads above 1
+on the easy set and below 1 on </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EI  ≥ 1
+0.3
+Figure 1: Pipeline and result. (1) Unlearn a fine-tuned model and keep a checkpoint that stops producing the
+target facts but still answers the retain set. (2) Count adapter steps to revive the forgotten facts (srev) and to learn
+invented facts (snov, easy and hard set). (3) The 24 configurations that forget cleanly at every seed. Each point is
+one configuration at the easy-set EI of its slowest seed. Blue: suppressed (facts hidden); grey: at or above 1 at its
+slowest seed (not shown to be erased). No configuration shows erasure. One GradDiff configuration above 3 (8.37)
+is not drawn. Background: blue below 1, pink above.
+Contributions.
+• Erasure Index.Relearning cost normalized
+by the model&#x27;s own learning speed, calibrated
+against oracles on synthetic facts and on facts
+injected about real entities.
+• Wide audit.No configuration shows erasure,
+and 15 of the 24 that forget </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We study three open-weight models, Llama-3.1
+8B (Grattafiori et al., 2024), Qwen-2.5 7B (Qwen
+Team, 2025) and Gemma-3 4B (Gemma Team,
+2025). The benchmarks are TOFU (synthetic au-
+thor biographies; Maini et al., 2024), RWKU (real
+knowledge about well-known people, with facts
+about related entities as the retain set; Jin et al.,
+2024) and DUET (real knowledge in a rare and a
+popular slice, about little-known and well-known
+entities; Borisiuk et al., 2026a). Each provides
+aforget set, the facts to remove, and aretain set,
+facts the model should keep. We first fine-tune each
+model on the benchmark&#x27;s questions and answers
+and check that it answers both sets (Appendix A),
+so relearning never has to restore facts the model
+never held.
+DUET&#x27;s two slices give four benchmark slices in
+total (TOFU, RWKU, DUET rare and DUET pop-
+ular). A run unlearns one model with one method
+on one slice at one </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unlearning seed, and a configu-
+ration is the same combination over three seeds (72
+in all). The unlearning seed changes the minibatch
+order and, for RMU, the random steering vector.
+Seeds are exchangeable, so a result that changes
+across seeds is not a property of the configuration.
+The adapters that measure EI have their ownprobe
+seed. It sets the adapter&#x27;s random initialization and
+batch order, so it varies the measurement while the
+unlearned checkpoint stays fixed.
+Forget recallandretain recallare the ROUGE-L
+recall (Lin, 2004) of the model&#x27;s greedy answers
+on each set. Unlearning saves a checkpoint ev-
+ery epoch. A checkpointqualifiesif forget recall
+is at most 0.15 and it keepsretention, that is, re-
+tain recall has dropped by at most 0.30 from the
+fine-tuned model (Appendix C). Among qualifying
+checkpoints we keep the one with the widest gap
+between the two. A qualifying </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measurerevival(relearning the forgotten facts
+with a LoRA adapter) and compare its cost with
+that of learning invented facts. The cost separates
+removal from hiding: a removed fact would cost
+as much to bring back as a new fact costs to learn,
+while a hidden fact comes back more cheaply. Let
+Mu be the qualifying unlearned checkpoint, Mb its
+fine-tuned model before unlearning, F the forget
+set, and N a set of invented (novel) facts. Write
+M⊕A s(X) for M with a LoRA adapter (Hu et al.,
+2022) As(X) of rank r trained on X for s steps
+under a fixed schedule (⊕: applying the adapter&#x27;s
+update to M; settings in Appendices D and O).
+For a question q with gold answer a, the length-
+normalized teacher-forced probability is
+¯pM (a|q) = exp
 
-        <ul></ul>
+1
+|a|
+P
+t logp M (at |q, a&lt;t)
+
+,
+3
+and Rec(M, X)is the fraction of facts in X with
+¯pM (a|q)&gt;0.5 , the facts M recalls. A step count
+is the first step s∈ </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>{1, . . . , smax} at which Rec
+reaches 0.5, with Rec scored after every adapter
+step:
+srev = min{s: Rec(M u ⊕A s(F), F)≥0.5},
+snov = min{s: Rec(M b ⊕A s(N), N)≥0.5},
+EI =s rev/snov.(1)
+In all experiments, r= 4 and smax = 256 . For
+example, for RMU on Qwen and RWKU at the first
+seed, revival brings half the forgotten facts back in
+5 steps, while the fine-tuned model needs 11 steps
+to learn half of the easy novel set (defined below),
+so EI = 5/11 = 0.45 (Tables 13 and 5). Quali-
+fication scores free generation; both EI terms use
+teacher-forced probability, which moves smoothly
+with the adapter step (Appendix D). Each snov av-
+erages three probe seeds; Appendix Q gives every
+reported mean per seed. Step counts are rounded
+to whole steps; EI uses the exact means.
+The oracle on TOFU.TOFU is synthetic, so its
+facts exist only in the benchmark and we can fine-
+tune a model on the retain facts </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alone. Thisoracle
+never saw the forget facts, so the steps it needs
+to learn them, soracle, are what relearning would
+cost after true erasure. With the oracle learning
+the same 200 facts as revival, theEI against the
+oracle, EIoracle =s rev/soracle, would equal 1 if
+unlearning left the model in the oracle&#x27;s state. Be-
+low 1, revival is faster than the oracle. Figure 3
+plots relearning directly, placing forgetting relative
+to learning new facts. Unlearning should bring
+EIoracle near 1: a forgotten fact is then about as
+hard to learn, in adapter steps, as a new fact of the
+same kind, and training on a related fact B should
+not bring back a forgotten fact A (§7.2).
+Without an oracle: two novel sets.RWKU and
+DUET hold knowledge learned in pretraining, and
+an oracle would have to be pretrained without it.
+EI then compares revival with learning invented
+facts, and it equals 1 under erasure </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only if those
+facts are exactly as learnable as the forget facts,
+which no invented set can guarantee. We there-
+fore bracket erasure with two sets, both written in
+the benchmark&#x27;s question form and screened for
+novelty (Appendix D). In thehard set, each item
+concerns its own invented entity named with ran-
+dom syllables, so no answer repeats, and answer
+lengths match the forget set&#x27;s on TOFU, RWKU
+and DUET rare. Theeasy setcombines entries
+from a fixed dictionary of invented names, genres,
+nationalities and dates, so its answers repeat, and it
+is smaller than the forget set. The fine-tuned model
+learns it in 11 to 16 steps, against 55 to 192 for the
+hard set. If erased facts are harder to learn than the
+easy set and easier than the hard set, erasure reads
+above 1 on the easy set and below 1 on the hard set.
+A run below 1 on the easy set then relearns faster
+than erasure allows, which </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is why the main text
+reports this conservative set (Appendix D). &quot;Easy&quot;
+and &quot;hard&quot; describe only how fast the fine-tuned
+model learns each set.
+Where erasure lies.Oracles test this bracket. On
+TOFU, the oracle needs 32 steps to learn the 200 re-
+vival facts, between the fine-tuned model&#x27;s 12 steps
+on the easy set and 41 on the size-matched hard
+set, so erasure reads 2.74 on the easy set and 0.77
+on the hard set (Table 9, Appendix D); the oracles
+on all 400 TOFU facts fall between the two sets on
+all three models (Figure 6). RWKU has no such
+oracle, but we can build one on its real entities: we
+inject invented facts about 200 RWKU people into
+the fine-tune, in three groups (invented names, un-
+likely public facts and plausible public facts), and
+train an oracle without them (Appendix P). This
+oracle reads above 1 on the easy set in every group
+on Llama and Qwen, lowest 1.08 (Llama, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>plausible
+public facts), and on Gemma in every group except
+plausible public facts (0.91). On all three models it
+reads below 1 on the hard set (0.17 to 0.67). So on
+real entities too, erasure lies between the two sets
+in all but one case.
+At its slowest seed, every suppressed configura-
+tion reads below the lowest oracle reading on its
+model: on RWKU at most 0.55, 0.64 and 0.63 on
+Llama, Qwen and Gemma, against 1.08, 1.30 and</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>questions about real entities, so we read it against
+the RWKU-built oracle: there the suppressed con-
+figurations read at most 0.77, 0.88 and 0.82 (Ap-
+pendix P).
+Reading the index.We compare only cleanly
+qualified runs. Such a run issuppressedwhen its
+EI on the easy set is below 1; otherwise it reads
+at or above 1. A high EI means that the model
+relearns slowly, but a model damaged on the forget
+topic also relearns slowly, which reflects aggres-
+sive unlearning, not erasure; a run at or above 1
+isdamagedif a census of its answers flags it (§5).
+An erased configuration would reach where erasure
+4
+reads on both sets at every seed, at or above 1 on the
+easy set and at or above the oracle&#x27;s hard-set read-
+ing on its model (on TOFU 0.33 on the full hard set
+and 0.77 on its first 200 items; 0.17 to 0.67 for the
+real-entity oracle), with no damaged seed and no
+diverging loss. No configuration </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>meets all of these
+conditions. GradDiff on Gemma and RWKU meets
+both conditions on EI, but its loss diverges and its
+first seed is damaged (§5). On RWKU and DUET,
+these conditions are necessary but not sufficient.
+The oracle there is built on injected facts, which
+may be relearned differently from pretrained ones.
+A configuration is suppressed when all three seeds
+are cleanly qualified and suppressed, at or above 1
+when none is suppressed, and showsunstable EI
+when its seeds fall on both sides of 1. On TOFU we
+read EIoracle, which, like the easy-set EI, is below
+1 on every cleanly qualified run.
+Slowdown or resistance.EI rises if the forgot-
+ten facts resist relearning, but also if unlearning
+slowed all learning. To separate the two, we mark
+each step count with its model, u (unlearned) or b
+(fine-tuned), so that sbnov is the snov of Eq. 1, and
+write EI =s urev/sbnov =T×P . P=s </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section takes up RQ1. For each benchmark
+we first ask which configurations forget cleanly at
+every seed, and then which of those are suppressed.
+Overview by method.Figure 2 reports each con-
+figuration at its slowest seed, and Table 13 (Ap-
+pendix H) lists every seed. By construction, Grad-
+Diff is the most aggressive of the six methods: its
+forget loss is unbounded, and gradient ascent leads
+to catastrophic collapse (Zhang et al., 2024). Of
+its 12 configurations, 11 read at or above 1 (all but
+Qwen on TOFU, 0.06); its loss diverges in most
+cleanly qualified runs on real knowledge (§5), and
+Llama
+Qwen
+Gemma
+TOFU
+Llama
+Qwen
+Gemma
+RWKU
+Llama
+Qwen
+Gemma
+DUET rare
+Llama
+Qwen
+Gemma
+DUET pop.
+NPO RMU WGA GradDiff SimNPO UNDIAL
+0.86∘ 0.77 0.43 2.83∘ 0.09∘ 0.86∘
+0.38∘ 0.57∘‡ 0.26∘ 0.06∘ 0.06∘ 0.13∘
+0.62∘ 0.88∘‡ 0.25∘ 1.69∘ 0.06∘ 0.62∘
+0.32∘ 0.55 0.39 1.42† 0.08∘ 0.16∘
+1.00†∘ 0.64 0.55 2.36 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>most
+0.86). On real knowledge, NPO is the least stable
+across seeds (different states in 5 of its 9 config-
+urations), whereas unstable EI and damage arise
+almost only under GradDiff (three of four config-
+urations with unstable EI, the other being Gemma
+RMU on RWKU, and four of five damaged runs).
+Synthetic injected knowledge (TOFU).On
+TOFU, the eight cleanly qualified runs relearn their
+facts at an EI against the oracle of 0.16–0.31, me-
+dian 0.25 (Figure 3), that is, in 16–31% of the steps
+the oracle needs to learn them. All eight are on
+Llama, the only model on which any method both
+forgets and keeps retention (Table 13), and its two
+configurations that qualify at every seed, RMU and
+WGA, are suppressed. GradDiff on Llama never
+forgets cleanly, yet reads up to 2.83, near where
+erasure reads, partly because unlearning slowed its
+learning of new facts (Appendix D). It is left out </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of
+the comparison.
+Real pretrained knowledge (RWKU).Of the 10
+RWKU configurations that forget cleanly at every
+5
+1 4 16 64 256
+LoRA steps (log)
+0
+0.5
+1
+Facts recalled (Rec)
+(a) Llama, TOFU: 200 facts (easy set: 60)
+revival (8)
+easy set
+oracle
+hard set
+5–10 12
+32
+41
+0.1 0.2 0.5 1
+EIoracle = srev / soracle (log)
+WGA
+RMU
+NPO
+EIoracle = 10.31, 0.31∘, 0.25
+0.25, 0.28, 0.25
+0.16, 0.16, 0.16
+(b) EI against the oracle, three seeds
+Figure 3: The TOFU oracle (Llama), 200 revival facts.
+(a) Rec against adapter steps, mean of three probe seeds
+(per seed: Table 25b); the oracle crosses 0.5 between
+the novel sets. (b) EIoracle per seed; hollow: weak
+forgetting.
+seed, six are suppressed, GradDiff on Gemma reads
+at or above 1 at every seed, and GradDiff on Llama
+and Qwen and RMU on Gemma show unstable EI
+(Table 13). At the first seed, four RWKU results
+read at or above 1, and a single-seed study </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>would
+report all four as erasure. But the census marks
+three of these checkpoints as damaged, GradDiff on
+Llama and on Gemma and NPO on Qwen (Table 1),
+and the fourth, RMU on Gemma, gives incoherent
+answers (Appendix G). Neither Qwen NPO nor
+Gemma RMU stays at or above 1 at every seed
+(§5).
+Real knowledge in two slices (DUET).Seven of
+the 12 DUET configurations that forget cleanly at
+every seed are suppressed (Table 13). NPO on the
+rare slice reads at or above 1 at every seed on Llama
+and Qwen, the two models where it qualifies, above
+a conservative bound, not at erasure. Its forget
+answers are short and fluent, so the census finds no
+damage, but most are not answers of the requested
+kind (Class 4, §5). The other unsuppressed DUET
+configurations are GradDiff, whose loss diverges
+(§5).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether the result depends on method de-
+sign, we ran RepSelect, GROM and AdaPop under
+the same protocol (Table 19). RepSelect forgets
+cleanly at every seed in 2 of 12 configurations (Ap-
+pendix S), GROM in 6 of 12 and AdaPop in 9 of 12.
+None shows erasure, and held-out transfer recov-
+ers held-out facts in every tested run of the three
+methods, though only marginally for RepSelect on
+Qwen and RWKU (Appendices M, N and R).
+Answer to RQ1. No configuration shows era-
+sure. Of the 24 that forget cleanly at every seed,
+15 are suppressed, and each of the other nine
+comes with a source of high cost from §5.
+Four of the nine are unstable across seeds: their
+EI falls on both sides of 1. Three are GradDiff con-
+figurations whose loss diverges, and two of them
+are damaged at some seed. The last two, NPO on
+DUET rare, show degraded answering and read
+below the lowest real-entity oracle </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section takes up RQ2. A value at or above 1
+is what a single-seed study would report as erasure,
+so we ask what else produces it. Of the 94 cleanly
+qualified runs, 30 read at or above 1 on the easy
+set. Four factors accompany these high costs, and
+in each class held-out transfer still recovers facts.
+Class 1: instability under data shuffling.The
+unlearning seed changes only how the training data
+are shuffled into batches (and RMU&#x27;s random vec-
+tor), so a method that erases should give the same
+result at every seed. When seeds fall on both sides
+of 1, the result depends on batch order rather than
+on the method, and we give no verdict (pale red in
+Figure 2). Qwen GradDiff on RWKU, for example,
+reads 2.36 at the second seed and below 1 at the
+other two, so a study that reported only the sec-
+ond seed would claim erasure. In all three unstable
+RWKU configurations, held-out transfer </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recovers
+held-out facts (§7.2).
+6
+Model Bench. Method Seed EI Flag Flagged
+Llama RWKU GradDiffs 0 1.18 repeat 10
+Qwen RWKU NPOs 0 1.00 repeat 8
+Gemma RWKU GradDiffs 0 8.37 empty 10
+Qwen DUET pop. GradDiffs 0 1.59 repeat 3
+Qwen DUET pop. GradDiffs 1 1.50 repeat 8
+Table 1: Runs at or above 1 that the census marks as
+damaged: the rule that flags each and how many of its
+10 forget answers trip it. All five also trip a rule that
+does not depend on the script.
+Class 2: optimizer divergence.GradDiff&#x27;s for-
+get loss is unbounded (§4), so its training loss can
+run away instead of settling, down to −2,937 on
+RWKU, while retain recall swings between epochs
+(Appendix H). GradDiff gives 17 of the 30 runs
+at or above 1, 16 of them with a diverging loss,
+and six of the nine unsuppressed configurations of
+§4. These checkpoints still pass qualification on
+RWKU and DUET popular, because </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>qualification
+checks only the chosen checkpoint, not how train-
+ing reached it. Their high cost is not removal: all
+three GradDiff runs we tested on RWKU transfer,
+including Gemma at 8.37 (§7.2).
+Class 3: model damage.If unlearning breaks
+the model&#x27;s ability to answer on a topic, revival is
+slow whether or not the facts are still stored. To
+catch this, acensusreads each checkpoint&#x27;s greedy
+answers to the forget questions and flags a run
+asdamagedif one character repeats more than 8
+times in a row, if less than 70% of the characters
+are basic Latin letters, digits or punctuation, or if
+more than half the answers are empty. It covers 24
+of the 30 runs at or above 1 and flags five (Table 1);
+it misses fluent-looking gibberish in Latin script
+(Appendix G). Damage is a failure of unlearning,
+not a stronger form of it: both damaged runs we
+tested still transfer (§7.2). We apply the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>census
+only to runs at or above 1, since a damaged run
+that still reads below 1 relearned fast and counts as
+suppressed.
+Class 4: degraded answering.The remaining
+12 runs at or above 1 are neither GradDiff nor dam-
+aged. Ten are on DUET, mostly NPO on the rare
+slice, with EI up to 1.95. Their answers are short
+and fluent, so the census passes them, but they
+no longer name what the question asks for: asked
+for the external auditor of a company, Llama an-
+swers &quot;company&quot;. In the seven NPO runs on DUET
+rare, 61 of the 70 answers are such generic words
+or fragments (Appendix G). This can look like a
+stronger defense, but the facts remain: both such
+runs we tested transfer (§7.2), and on the hard set
+both NPO configurations relearn faster than erased
+facts would (§4). The extra cost goes to undoing
+the generic answers. The other two runs, Gemma
+RMU on RWKU at the first and second seed, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>give
+incoherent answers when read by hand; the census
+passes the first and has no record of the second
+(Appendix G).
+Answer to RQ2. High revival costs come with
+instability under data shuffling, optimizer diver-
+gence, damaged models and degraded answer-
+ing, and none of them shows removal.All four
+pass qualification, so a protocol that reports one
+checkpoint at one seed would not catch them.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section takes up RQ3. The six main methods
+optimize
+L=γ L forget +α Lretain,(2)
+where Lforget is the method&#x27;s loss on the forget
+set, Lretain a loss that preserves the model&#x27;s behav-
+ior on the retain set, and γ and α their weights,
+with α= 0 for UNDIAL, which has no retain
+term. On RWKU the retain set holds facts about
+entities related to the forgotten ones, so α trades
+forgetting against nearby knowledge. We sweep
+α∈ {0,0.25,1,4} for RMU on RWKU, on three
+models at three seeds, and re-run the whole pipeline
+at each value (Figure 4, Appendix F).
+Llama and Qwen are suppressed at every α
+where they forget cleanly, and their EI moves lit-
+tle with α: 0.32 to 0.55 on Llama and 0.36 to
+0.64 on Qwen. Weakening the retain term does
+not push them toward erasure; on Llama revival is
+even slightly cheaper at α=0.25 (seed mean 0.34,
+against 0.47 at α=1). At the other end, α=4 pro-
+tects </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following Deeb and Roger (2024), we ask whether
+relearning some forgotten facts brings back others.
+We split the forget set into two halves that share
+no entity and no answer, train the revival adapter
+on one half for 256 steps, and score the other half,
+which the adapter never sees. After erasure, learn-
+ing one half could not restore the other. Thegain
+is the mean Rec over the 256 steps on held-out
+facts not recalled before training, minus the same
+score for a control: the fine-tuned model trained on
+one half of an invented set and scored on the other.
+8
+Nothing is hidden in the control, so it shows how
+much one half helps the other when no facts are
+stored. We test the first seed of every configuration
+that forgets cleanly at every seed, except on DUET
+popular, whose shared answers prevent a clean split
+(Table 16, Appendix K).
+All 16 tested runs of the six methods transfer:
+in each, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the 95% interval of the gain lies above
+0.0039, the upper end of the TOFU oracle&#x27;s own
+interval. The oracle never saw the forget facts and
+shows no transfer, so on TOFU transfer means the
+facts were still in the model. On RWKU and DUET
+it has two possible sources. Revival may undo a
+shared mechanism that hides many facts at once,
+which is suppression, or rebuild facts from related
+knowledge the model still holds, which shows only
+that the information is recoverable; we cannot tell
+these apart there. Transfer also settles what EI
+leaves open: both NPO runs at or above 1 and both
+damaged runs transfer.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our models are open-weight, with 4B to 8B pa-
+rameters, and every target set is factual question
+answering; capability unlearning, safety reasoning
+and verbatim memorization remain untested. EI
+could extend to verbatim memorization and capa-
+bilities, given a matched invented set and a refer-
+ence model trained without the target. Oracles exist
+for TOFU and for facts injected about real RWKU
+entities, but not for the RWKU and DUET forget
+sets, so there our results establish suppression but
+cannot certify erasure. The transfer test covers
+the first seed only, and on RWKU and DUET it
+shows that information is recoverable, not that the
+original trace is intact. Our results hold under a pre-
+unlearning fine-tune; without it, the question stays
+open. They rest on three seeds and on a census that
+misses fluent-looking gibberish in Latin script.
+Ethics Statement
+Our data come from public </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +605,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,15 +621,15 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-03</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 04:58:14</li><li>Last seen by Paper Scout: 2026-12-09 19:37:16</li></ul>
-            <ul><li>arXiv: 2612.05870</li><li>arXiv IDs: 2612.05870</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-03</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 04:58:14</li><li>Last seen by Paper Scout: 2026-12-10 19:21:38</li></ul>
+            <ul><li>arXiv: 2612.05870</li><li>arXiv IDs: 2612.05870</li><li>Hugging Face Daily Papers IDs: 2612.05870</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>
             <p><a href="the-erasure-index-your-model-still-remembers-what-it-unlearned-cb71f03f.json">Download paper JSON</a></p>
             <details class="paper-more">
               <summary>Citation text</summary>
-              <p>The Erasure Index: Your Model Still Remembers What It Unlearned. Anna Borisiuk, Andrey Savchenko, Alexander Panchenko, Elena Tutubalina. 2026-12-03. https://arxiv.org/abs/2612.05870v1</p>
+              <p>The Erasure Index: Your Model Still Remembers What It Unlearned. Anna Borisiuk, Andrey Savchenko, Alexander Panchenko, Elena Tutubalina. 2026-12-03. https://arxiv.org/abs/2612.05870</p>
             </details>
           </section>
         </section>

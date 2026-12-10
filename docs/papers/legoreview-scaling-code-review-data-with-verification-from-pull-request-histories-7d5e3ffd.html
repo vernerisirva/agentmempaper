@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>LegoReview: Scaling Code Review Data with Verification from Pull Request Histories</h1>
           <p class="hero-copy">Ruoyu Wang, Jierun Chen, Yuxin Jiang, Chaofan Tao, Shaowei Wang, Sidi Yang, Conghao Xiong, Yiming Du, Tiezheng Yu, Kim-Hui Yap, Lifeng Shang, Xiao-Hui Li, Haoli Bai</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,293 @@
             <p>As coding agents write a growing share of software, automated code review becomes increasingly necessary. Training capable reviewers calls for scaling verifiable tasks and verified trajectories. However, code review produces open-ended, natural-language findings whose correctness cannot be verified simply by running...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study provides clear methodology, exhaustive ablation and validation analyses, extensive manual auditing of data validity, and multi-benchmark empirical corroboration including external coding benchmarks. Potential circularity concerns are mitigated by testing on independently curated benchmarks (Martian, DeepSWE, and SWE-bench Pro) with separate evaluation setups.</p>
+      <p>The authors document the remaining gap in recall compared to frontier models and note the reliance on LLM-based verifiers and semantic matching for trajectory filtering and benchmark evaluation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:01:40.838634+00:00.</p>
+        <p>Coverage: 99577 of 99577 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rejected. Therefore, we introduce
+LegoReview, a pipeline that reconstructs reviewed code snapshots from merged GitHub PRs and uses their discussions
+and revisions to construct verifiable review tasks and verify training trajectories. From 556k merged PRs, we build
+168k review tasks and 60k verified trajectories, spanning eight programming languages and eight finding categories
+such as correctness, maintainability, and design. Fine-tuning Qwen3.5-35B-A3B-Base on just 1k verified trajectories
+raises F1 score from 5.7 to 43.1 on our proposed LegoReview-Bench, and scaling to 60k raises it further to 56.1. Fur-
+ther, the benefits of review training extend to coding tasks like feature implementation and issue resolution: compared
+to coding-only training, joint training with review trajectories raises scores from 26.5 to 31.9 on DeepSWE and from
+62.8 to 70.6 on SWE-bench Pro V2 Hard. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Figure 2). First, we construct defect tasks from
+the first reviewed PR snapshots, with reference findings consolidated from review discussions and checked
+against those snapshots. We also validate approved final snapshots as clean tasks with no unresolved review
+findings. Second, a teacher agent generates review trajectories without access to PR histories or reference
+findings. We retain defect-task trajectories verified against the references and clean-task trajectories whose
+reports accept the change without high-priority findings. This process turns 556k merged PRs into 168k
+review tasks and retains 60k of 154k released teacher trajectories for training. In an audit of 100 PRs, 94.9%
+of supported high-priority reference findings describe technically valid problems.
+To evaluate both defect detection and clean-change recognition, we also introduce LegoReview-Bench,
+comprising 64 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Teacher Rollout
+Inspect Reason Check Report
+Report F1 F2 F3 | ✓ Accept ✗ Reject
+Verification
+Defect Matching Retain if score ≥ 8/10
+Finding 1 Ref 1 supported
+Finding 2 Ref 2 opposed
+Finding 3 Ref 3 uncertain
+Clean Checks Retain if all met
+Accepts
+change
+No P0/P1
+findings
+Extract &amp;
+prioritize
+1
+Trace PR
+evidence
+2
+Deterministic
+check
+3
++ Credit
+− Penalty
+Neutral
+Figure 2:LegoReview data construction pipeline. Task construction filters PRs, reconstructs review snapshots, and
+curates reference findings through prioritization, evidence tracing, and deterministic checks. Clean candidates are
+checked for unresolved findings, post-merge reverts, and linked defect issues. Trajectory generation and verification
+retains teacher trajectories scoring at least 8/10 against references for defect tasks, and those whose reports accept the
+change without P0/P1 findings for clean tasks.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LegoX
+Snapshot construction.For defect tasks, we use the first reviewed snapshot, which shows the change
+as reviewers first encountered it. For clean tasks, we use the approved final PR head. We restore each
+review snapshot by fetching the repository&#x27;s merge-base commit and applying the PR diff at that snapshot
+as uncommitted changes. The general-purpose execution environment provides a shell and basic command-
+line tools, leaving repository-specific dependency and test setup to the agent as needed.
+Reference curation.A curation agent processes each PR history in one session to produce reference
+findings for defect tasks and validate clean candidates.
+We construct one reference finding for each distinct problem raised during review. The curation agent,
+built on GLM-5.3-Flash, reads the PR episode, including review discussions and decisions, revision and
+merge events, and the associated </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Teacher rollout.A teacher, GLM-5.3-Flash in the OpenHands scaffold (Wang et al., 2025), reviews the
+reconstructed repository snapshot with the PR title and description. Historical discussions and reference
+findings are not included in its input. The teacher inspects files, searches the repository, and runs shell
+commands to identify actionable problems introduced by the change, and submits a structured report con-
+taining its findings and a review decision. The resulting review trajectory includes the agent&#x27;s reasoning,
+tool interactions, and final report.
+Trajectory verification.For defect tasks, a GLM-5.3-Flash verifier matches the generated findings against
+the reference findings at the review snapshot, allowing differences in wording or proposed repairs. The
+score credits correct review decisions and recovery of supported high-priority findings, while penalizing the
+inclusion </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ofopposedfindings. Unmatched findings are neither credited nor penalized because PR histories
+do not establish their validity. We retain trajectories with a score of at least 8. For clean tasks, we retain
+trajectories whose reports accept the change without high-priority findings, while allowing low-priority
+feedback.
+4
+LegoX
+Insufficient
+review activity
+321,781
+Insufficient evidence
+62,612
+Benchmark overlap
+3,701
+Invalid trajectory
+13,548
+Failed verification
+95,074
+Merged PRs
+556,054
+Candidate PRs
+234,273
+Review tasks
+167,960
+Review trajectories
+154,412
+Verified trajectories
+59,338
+Figure 3:LegoReview produces 168k review tasks and 60k verified trajectories from 556k merged PRs. The flow
+shows how PRs and trajectories are retained or excluded at each construction and verification stage.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The dataset contains 141k defect tasks and 27k clean tasks. Changes span a median of five files and 143 lines,
+with 90th percentiles of 14 files and 632 lines. These tasks require reviewing changes across files in their
+repository context. The defect tasks contain 558k reference findings covering maintainability, correctness,
+design, documentation, testing, performance, security, and style. High-priority findings (P0/P1) account for
+32.4% of references, and low-priority findings (P2/P3) for 67.6%. Based on PR history, 78.2% are labeled
+supported, 7.4%opposed, and 14.4%uncertain.
+Faithfulness to PR history.The curated references accurately reflect the reviewers&#x27; original findings and
+their subsequent treatment in the PR (Table 1). We audit 100 randomly sampled defect PRs in two passes.
+GPT-5.6-Sol audits each reference against the code and the PR history, and a human reviews every </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>judgment
+and adjudicates the invalid and unresolved ones against the source discussions and revision diffs. Among the
+122 supported high-priority findings in the sample, 99.2% preserve the original claim, 98.4% have a label
+consistent with the PR history, and 98.3% apply to the code version reviewed by the teacher. The references
+thus give the verifier findings grounded in the original reviews.
+Technical validity.Reference labels also reflect whether the reported problems hold in the code. The audit
+judges the technical validity of 367 reference findings from 100 defect PRs. Among decided judgments,
+91.2% of supported findings are valid. Supported high-priority findings reach 94.9%, while 84.9% of all
+reference findings are valid. An audit of 100 opposed findings finds 31% technically valid: 27% are nits and
+4% are defects. The difference between supported and opposed findings shows how </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PR history provides a
+useful signal for verification.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>%
+Opposed 31.0
+Supported 91.2
+Supported high-priority 94.9
+All reference findings 84.9
+Table 2:Trajectory audit. Left: weighted mean per-report coverage (%) of valid supported high-priority findings
+across 100 defect reports, excluding reports without valid references. Low, Medium, and High denote verifier scores
+0–3, 4–7, and 8–10. Right: technical validity of 94 unmatched findings from 34 retained reports.
+Review reports Audited coverage (%)
+Low 5.9
+Medium 61.3
+High 100.0
+Overall 69.1
+Unmatched findings Count
+Valid defects 51
+Valid grounded improvements 39
+Invalid 4
+Total 94
+Reference recovery.High-scoring trajectories recover all the key reference findings in the audit (Table 2).
+We audit 100 randomly sampled defect reports. A capable model, GPT-5.6-Sol, checks the verifier&#x27;s matches
+and the technical validity of the references, and a human adjudicates disputed cases. The audited </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We evaluate reviewers on Martian Code Review Bench (Zverianskii et al., 2026) and
+LegoReview-Bench. Martian contains 50 PRs from five repositories, with 173 human review comments
+as references, and has no clean tasks. However, evaluating a reviewer requires both defect and clean tasks
+across a diverse set of repositories. We therefore further construct LegoReview-Bench, which contains 64
+defect and 11 clean tasks from 46 repositories across eight languages. Its 430 ground-truth (GT) findings are
+curated from GitHub review comments, supplemented by findings from separate reviews of the snapshots
+conducted without access to those comments. These reviews provide an additional source of findings based
+on the code. Each candidate is checked against the code. Retained findings undergo multi-model re-review
+with reproduction attempts, and an expert reviewed all 75 tasks and </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confirmed the clean ones. Benchmark
+repositories are excluded from training. Appendix B provides further details on LegoReview-Bench.
+Training &amp; Evaluation.All student models are fine-tuned from Qwen3.5-35B-A3B-Base using the same
+full-parameter SFT recipe (Appendix D). We evaluate all reviewers in OpenHands (Wang et al., 2025),
+6
+LegoX
+Table 3:Training on our trajectories raises LegoReview-Bench F1 from 5.7 to 56.1 while reaching a frontier-level
+Clean Rate. LegoReview-35B-A3B is trained on 60k verified trajectories. Results (%) pool three repeats. Bold marks
+the best among the open-weight models (∼30B).
+LegoReview-Bench Martian
+Reviewer Precision Recall F1 Clean Rate Precision Recall F1
+Frontier models
+Fable 5.1 61.7 75.9 68.1 90.9 33.4 70.1 45.2
+Opus 5 51.4 81.2 63.0 84.8 28.4 71.1 40.5
+GLM-5.3 64.1 72.6 68.1 90.9 37.3 65.1 47.4
+GLM-5.3-Flash (teacher) 63.9 65.8 64.9 93.9 39.7 63.0 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>48.7
+DeepSeek-V4-Pro 68.1 56.1 61.5 84.8 43.8 63.0 51.7
+DeepSeek-V4-Flash 78.2 49.1 60.4 90.9 51.2 53.8 52.4
+Open-weight models (∼30B)
+Gemma 4-31B-it 62.4 10.3 17.7 78.845.017.2 24.8
+Qwen3.5-35B-A3B 41.4 17.3 24.4 42.4 32.0 27.2 29.4
+Qwen3.5-35B-A3B-Base (base model) 23.5 3.3 5.7 3.0 9.4 1.9 3.2
+LegoReview-35B-A3B (Ours)62.5 50.9 56.1 90.937.251.1 43.1
+using the same prompt and tools as the teacher. Each run has a 512k-token context and a budget of 500
+steps and 180 minutes. We evaluate each model three times on each benchmark. Following the Martian
+procedure (Zverianskii et al., 2026), GPT-5.6-Sol matches generated findings to the benchmark references
+according to whether they describe the same underlying problem.
+Metrics.We compute finding-level precision, recall, and F1 by pooling results across tasks and runs within
+each benchmark. To assess false alarms on clean changes, we also </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Review performance.Training on 60k verified trajectories substantially improves review performance
+(Table 3). On LegoReview-Bench, LegoReview-35B-A3B reaches 56.1 F1, compared with 5.7 for the
+base model and 24.4 for the instruction-tuned model. Clean Rate rises to 90.9%, from 3.0% and 42.4%,
+respectively. The gains extend to Martian, where LegoReview-35B-A3B reaches 43.1 F1, compared with
+3.2 for the base model and 29.4 for the instruction-tuned model. Recall reaches 51.1, nearly double the
+instruction-tuned model&#x27;s 27.2. These results show that trajectories constructed from PR histories can train
+open reviewers to detect defects and recognize clean changes. On LegoReview-Bench, the trained reviewer
+approaches the teacher in precision (62.5 versus 63.9) but trails in recall (50.9 versus 65.8). It recovers an
+average of 3.4 GT findings per defect task, compared with 4.4 for the teacher; </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Precision &amp;Recall (%)
+Figure 4:Review capability continues to improve with verified data through 60k trajectories. F1, precision, and recall
+on LegoReview-Bench across seven training scales.
+Table 4:Joint coding and review training improves Qwen3.6-27B&#x27;s task-resolution rates (%) before and after self-
+review and revision.
+SWE-bench Pro V2 Hard DeepSWE
+Training data Score After revision Score After revision
+Base 45.1 43.1 4.4 8.8
+Review 64.7 66.7 8.8 18.6
+Coding 62.8 64.7 26.5 26.5
+Mix70.6 74.5 31.9 34.5
+Scaling with verified data.Review performance continues to improve as the amount of verified data
+increases (Figure 4). From 1k to 60k trajectories, F1 rises from 43.1 to 56.1, with gains at every evaluated
+scale. The benefit persists at larger scales: increasing the training set from 16k to 60k raises F1 from
+52.9 to 56.1. Recall rises from 35.8 to 50.9, closing roughly half of the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next investigate whether combining review trajectories with coding trajectories can train a single model
+that is better at both generating and reviewing patches. We fine-tune Qwen3.6-27B on 1k coding trajectories
+(Coding), 1k review trajectories (Review), and a mixture of the two (Mix). We evaluate the resulting models
+on DeepSWE and SWE-bench Pro V2 Hard, where each model first generates a patch, then reviews and
+revises its own patch.
+On DeepSWE, mixed training improves both initial implementation and the subsequent self-review and
+revision process (Table 4). The mixed model raises the initial score from 26.5% to 31.9% over the coding-
+only model. After self-review and revision, the mixed-trained model further reaches 34.5%, compared with
+26.5% for the coding-only model. On SWE-bench Pro V2 Hard, mixed training also raises the initial score
+from 62.8% to 70.6% and the post-revision </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>during initial implementation (left) and reported defects per test-passing patch (right).
+Table 5:Task curation and finding-level verification yield more effective training trajectories. LegoReview-Bench
+results (%) at the 8k training scale. Task selection is compared without trajectory selection, and trajectory selection is
+evaluated on curated tasks.
+Selection method Precision Recall F1 Clean Rate
+Task selection
+Random tasks 54.2 38.1 44.8 87.9
+Curated tasks 55.6 40.0 46.5 90.9
+Trajectory selection
+Decision-level 56.3 39.6 46.5 90.9
+Finding-level: Low 54.7 37.8 44.7 90.9
+Finding-level: Medium 55.4 41.9 47.7 90.9
+Finding-level: High57.7 43.6 49.790.9
+test-passing patches, the mixed-trained model has 5.4 reported defects per patch, compared with 7.3 for the
+coding-only model. These results suggest that review trajectories encourage more code checking during
+implementation and lead to </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>downstream review performance. At the 8k
+scale, the High group improves F1 by 3.2 points over both random selection and decision-level verification.
+Compared with decision-level verification, the resulting reviewer recovers more benchmark findings, with
+9
+LegoX
+Table 6:Clean trajectories reduce false alarms while maintaining defect detection. LegoReview-Bench results (%) at
+1k trajectories by clean proportion. Bold marks the best per column.
+Clean data (%) Precision Recall F1 Clean Rate
+0 52.8 34.0 41.3 75.8
+10 51.4 33.8 40.8 87.9
+2054.2 35.8 43.190.9
+40 53.3 35.6 42.793.9
+recall rising from 39.6 to 43.6, while precision also improves and Clean Rate remains at 90.9%. As a review
+can reach the correct overall decision while missing substantive defects, finding-level verification enables
+more precise selection of high-quality training trajectories by distinguishing them according to the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>findings
+they recover.
+Behavioral analysis further shows that reviewers trained on higher-scoring trajectories are better at rec-
+ognizing defects in the code they inspect: recognition rises from 42.0% to 50.5% from Low to High, while
+code access remains comparable (Appendix C.1).
+Clean trajectory mixing.Mixing clean trajectories into training reduces false alarms on clean changes.
+We train on 1k trajectories, replacing 0%, 10%, 20%, or 40% of verified defect trajectories with clean ones
+(Table 6). Without clean trajectories, the reviewer achieves a Clean Rate of 75.8%. With only 10% clean
+trajectories, Clean Rate rises to 87.9% while recall remains nearly unchanged. At 20%, Clean Rate reaches
+90.9% and F1 peaks at 43.1%. Clean examples thus teach the reviewer to recognize clean changes while
+maintaining defect detection. We use 20% clean data by default in our training experiments.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task selection.We select pull requests from repositories represented in SWE-bench Verified and Multilin-
+gual (Jimenez et al., 2024), SWE-bench Pro (Deng et al., 2025), and DeepSWE (Huang et al., 2026), across
+programming languages and development purposes, covering both bug fixes and feature implementations.
+To cover different review challenges, we consider changes that involve API and behavioral contracts, inter-
+actions across functions or components, and state- or timing-dependent behavior. For defect tasks, we select
+an early snapshot associated with review activity. For clean tasks, we use the final snapshot before merging.
+GT construction.We construct the benchmark GT findings from two sources: PR review comments
+and separate code reviews of the selected snapshot. We first examine the PR review comments to identify
+reported problems that are present in the code. We then conduct </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>separate reviews of the snapshot using
+GPT-5.6-Sol and Claude Opus 5 without access to the original comments. These reviews provide additional
+findings for the same change. We compare and consolidate findings that describe the same underlying
+problem, then check each candidate against the bound code for its triggering conditions, consequences, and
+relationship to the change. GPT-6-Astra and Fable 5 further scrutinize the findings through code analysis
+and targeted reproduction. An expert audits both defect and clean tasks across all 75 PRs to strengthen the
+accuracy of the GT findings and clean-task labels.
+16
+LegoX
+Task Composition
+Languages
+Python 29
+Go 16
+TypeScript 8
+JavaScript 6</blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For benchmark evaluation, GPT-5.6-Sol uses the pairwise matching prompt from Martian (Zverianskii et al.,
+2026) to compare generated findings with benchmark references. Each call evaluates one finding–reference
+pair and returns a match decision, reasoning, and confidence.
+The system message is:
+You are a precise code review evaluator. Always respond with valid JSON.
+The user-message template is:
+You are evaluating AI code review tools. Determine if the candidate issue
+matches the golden (expected) comment.
+Golden Comment (the issue we&#x27;re looking for):
+{golden_comment}
+Candidate Issue (from the tool&#x27;s review):
+{candidate}
+Instructions:
+- Determine if the candidate identifies the SAME underlying issue as the
+golden comment
+- Accept semantic matches - different wording is fine if it&#x27;s the same
+problem
+- Focus on whether they point to the same bug, concern, or code issue
+Respond with ONLY a </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +359,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

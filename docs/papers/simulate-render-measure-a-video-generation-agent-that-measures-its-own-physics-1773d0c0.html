@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics</h1>
           <p class="hero-copy">Xin Li, Yuchen Xie, Hao Jiang, Wei Chow, Jia-Wang Bian, Chau Yuen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,423 @@
             <p>Video generators can render a convincing bouncing ball, but its motion rarely follows the prompt. Recent agents simulate the motion first and have a generator render it, but none checks the delivered video against its simulation, and the generator can drift from it. We introduce PhysVideo, an agent that also measure...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study demonstrates high technical rigor, reproducible protocols, pre-registered testing, extensive ablation of test-time scaling, and explicit separation between in-loop tracking metrics and out-of-loop independent corroborations.</p>
+      <p>The framework is restricted to rigid-body kinematics where tracking and known geometry allow accurate parameter fitting. Furthermore, the authors transparently report that the measurer&#x27;s correlation with optical flow slightly exceeded initial registered thresholds, and perspective effects can create calibration shifts in collision events.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:17:04.104248+00:00.</p>
+        <p>Coverage: 199928 of 199928 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NUS
+National University
+of Singapore
+December 2026
+Simulate, Render, Measure: A Video Generation
+Agent That Measures Its Own Physics
+Xin Li1, Yuchen Xie1, Hao Jiang1, Wei Chow2, Jia-Wang Bian1 and Chau Yuen1
+1Nanyang Technological University,2National University of Singapore
+Project page: https://lixin.ai/PhysVideo
+Video generators can render a convincing bouncing ball, but its motion rarely follows the prompt. Recent
+agents simulate the motion first and have a generator render it, but none checks the delivered video
+against its simulation, and the generator can drift from it. We introduce PhysVideo, an agent that also
+measures acceleration, period andrebound ratio in each generated video and reconciles them with
+its own simulation. Where the two disagree, it repairs a wrong program by simulating again, at no
+generator cost, and a drifted render with one more generator call. Every </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>delivered video comes with
+a physics bill that lists the requested, simulated and measured values. To test it, we build PhysSpec,
+600 rigid-body tasks with simulated reference outcomes. On a sealed split of 300 tasks, PhysVideo
+passes 86.3% (55.7% under a verified check), while text-to-video generation reaches 1.6% when a
+vision-language model picks the best of eight samples. The verified check requires a correct program
+and a video whose tracked motion follows the simulation recorded in its bill. With each of five planners,
+PhysVideo passes 11.6 to 17.9 points more single-event tasks under an independent measurer than
+an agent that checks only the simulation. It uses 1.3 to 2.7 generator calls instead of eight. Verifiable
+outcomes also pick better renders than learned judges and train a better open planner than a judge&#x27;s
+filter.
+/timesText-to-video
+✓PhysVideo
+t= 0.00 s 0.50 s 0.94 </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generator can still drift from the simulated motion. We therefore check every generated video
+against the agent&#x27;s own simulation (Fig. 1; Table 1). Following simulation-driven generation [26, 29,
+33], PhysVideo (Fig. 2) writes the event as a scene program and simulates it. A frozen generator
+then renders the video conditioned on the simulation. The generator thus only has to render the
+appearance of the simulated motion. A frozen measurer estimates the requested quantities by tracking
+the objects and fitting their trajectories. The agent compares these estimates with its own simulation,
+which gives a physical reference for every task. Prior checks compare with a fitted motion model or a
+judge&#x27;s impression instead [8]. When the two disagree, the agent separates errors in the program
+from videos that fail to show the simulated motion. It fixes a wrong program by simulating again at
+no </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generator cost. The agent delivers the requested, simulated and measured values with the video
+as itsphysics bill, which can be reproduced with the frozen measurer and simulation.
+To test this approach, we build PhysSpec, 600 rigid-body tasks (falls, throws, bounces, pendulums
+and collisions) with quantitative targets and simulated reference outcomes. On a sealed split of 300
+tasks, PhysVideo passes 86.3% of the tasks (55.7% under the verified check of Section 4.1), while
+text-to-video generation reaches 1.6% when a VLM judge picks the best of eight samples (Section 4.2).
+With each of five planners, PhysVideo passes 11.6 to 17.9 points more single-event tasks under an
+independent measurer than an agent that checks only its simulation, with 1.3 to 2.7 generator calls
+instead of eight (Section 4.3).
+Verifiable outcomes also train the planner. When a 27B policy trains on its own </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The frozen measurer (Fig. 3a) reads physical quantities from the video, using the object names and
+sizes in the task; it never sees the agent&#x27;s program, simulation or reasoning.
+Tracking, scale and cameraGrounding DINO [30] detects each named object in the first frame, and
+SAM 2.1 [40] propagates its mask. Per frame, we keep the mask centroid and the equivalent diameter
+𝑑px = 2
+√︁
+area/𝜋, corrected by a mask bias calibrated on simulator renders. The known diameter is
+the ruler: meters per pixel are the true diameter over the median𝑑px. A varying𝑑px indicates motion
+in depth, so the measurer lowers the confidence.
+Per-event fits and validityA parabola before landing gives the free-fall acceleration. Linear hori-
+zontal and parabolic vertical fits give a projectile&#x27;s apex-to-range ratio and flight time. Segments split
+at ground contacts give the rebound ratio and the time between bounces. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>After every render the agent receives a reconciliation table (Fig. 3b). For each target it lists the
+requested valueˆ𝑞𝑘, the value𝑞sim𝑘 of its own simulation and the value˜𝑞𝑘 measured from the video,
+with confidence, status and gate result. With it, the agent distinguishes two gaps that would be
+conflated in a single score:ˆ𝑞𝑘 versus𝑞sim𝑘 is the program&#x27;s, fixable for free by re-simulating, and𝑞sim𝑘
+versus˜𝑞𝑘 is the rendered video&#x27;s. An unmeasurable entry gives its reason.
+The agent has three actions: simulate a program (free), render it with a seed and the default controls
+(one call, appendix), and finish. Its prompt has a diagnosis rule: edit the program when the simulation
+misses a target or a quantity is unmeasurable, and render it again with a new seed when only the
+video misses (Fig. 2, step 4). The episode stops as soon as a video meets every target within tolerance,
+is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>measurable and passes the gate. If the budget runs out first, the agent delivers its best video, ranked
+by
+𝑠(𝑣)=−max
+𝑘
+𝑒𝑘(˜𝑞𝑘,ˆ𝑞𝑘),(1)
+where𝑒𝑘 is the relative error (for the rebound ratio, the absolute error rescaled to the same tolerance).
+Unmeasurable or gate-failing videos rank last, and ties go to the higher confidence. Note that𝑠 uses
+only the visible targets. Together with the program and seed that produced the video, the final table
+is the video&#x27;sphysics bill(Fig. 3b).</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We also train an open policy, Qwen3.5-27B [38], to write the program. It starts from the task text
+alone and has the agent&#x27;s three actions (Section 3.5). It is first fine-tuned on tool-use episodes of
+6
+Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics
+Table 3 |Main results on PhysSpec(pass %,𝑏= 8; test split except Hard, Unseen; Section 4.1, appendix).
+Indep. and Verified are read outside the agent&#x27;s stopping rule, and Test, Unseen and Hard are pass % under
+our measurer;↑: gain over the planner&#x27;s first row (grey: CI spans 0); –: not applicable (no simulation program
+that we can check) or not reported; Unseen and Hard are always full splits.
+Outside the loop Our measurer
+Method Indep.↑Verified↑Test↑Unseen↑Hard↑Unmeas.↓Calls
+T2V 1.1 – 1.1 0.9 0.0 81.5 1.00
+T2V + VLM judge 0.9 – 1.3 1.6 0.0 77.3 8.00
+T2V + WMReward 1.4 – 1.4 1.3 0.0 80.4 8.00
+T2V + VeriPhy </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[49] 1.1 – 1.1 0.6 0.0 81.9 8.00
+Video onlyControlled render 45.8 47.4 49.4 49.7 3.1 27.1 1.00
+VideoCoCo [25] 1.3 – 0.0 1.7 0.0 78.0 1.00
+PhysAgent [26] + VLM judge 1.3 – 0.0 0.0 0.0 95.0 7.52
+NEWTON [8] 8.8 – 7.0 – 0.0 69.0 2.23
+100-task
+subset
+Qwen3.5-397B + Ours 56.3 54.0 87.0 86.3 65.8 1.0 2.87
+Qwen3.5-397B 49.2 55.0 57.7 56.7 10.5 20.0 7.97
+Checker+ Ours 60.8↑11.6 60.7↑5.7 86.0↑28.3 86.3↑29.6 65.8↑55.3 2.7 2.72
+GPT-6 Astra 65.4 84.0 80.3 77.3 31.6 3.7 8.00
++ Ours 77.1↑11.7 89.0↑5.0 94.3↑14.0 93.0↑15.7 86.8↑55.2 0.0 1.95
+GPT-6.1 Sol 64.6 80.7 79.3 74.7 39.5 3.0 8.00
++ Ours 82.5↑17.9 85.3↑4.6 93.0↑13.7 92.0↑17.3 88.2↑48.7 0.0 1.94
+Opus 5.5 66.7 82.3 81.0 78.7 56.6 3.7 8.00
++ Ours 83.8↑17.1 87.3↑5.0 98.7↑17.7 98.7↑20.0 97.4↑40.8 0.0 1.37
+Gemini 4 Argon 69.6 83.3 81.3 81.7 56.6 6.0 8.00
+Frontier LLMs
++ Ours 82.5↑12.9 91.0↑7.7 99.3↑18.0 100.0↑18.3 96.1↑39.5 0.0 1.32
+frontier agents on </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Differences are paired by task and bootstrapped over tasks. Every
+quoted difference excludes zero except where we write that no difference is detected; Tabs. S20 and
+S21 of the appendix list the 95% intervals. The measurer, prompts, selectors and all thresholds are
+fixed on the calibration and selection splits before the test split is scored. Each method runs once per
+test task; single-sample rows average 16 candidates. Seed-only rendering, the one choice that used
+test-split episodes, preceded the sealed splits (appendix). We also report averifiedpass. It reuses our
+tracks and requires the simulation to meet every target and every tracked object to follow its simulated
+trajectory; it is not a subset of the Test pass (appendix). Our measurer reads the Test, Unseen and
+Hard columns with the tolerance of the agent&#x27;s stopping rule; the verified pass and the independent
+measurer are outside </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that rule. We compare the agent with the simulation-only agent on readings
+outside that rule and name our measurer wherever it reads a difference. The independent measurer
+tracks with CoTracker3 [20] and shares only our detector, ruler and incoming-speed definition. A
+second measurer locates each object in 3D from the camera geometry instead of the ruler (appendix).
+VerifiersA verifier keeps one of𝑏 candidates (Fig. 4b): at random, by our measurement (Eq. (1)),
+with a learned judge, or with the simulation without measuring the video. One judge is a VLM
+(Qwen3.5-397B-A17B [38] or GPT-6.1) that sees the task with its targets and a 16-frame grid of each
+video. The other is GEOPHYS [15], a general physical-plausibility score from frame embeddings;
+WMReward [51] is in the appendix. Each test task has one pool of 16 controlled renders (four
+programs×four seeds). The oracle keeps a passing </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The agent gains where the planner often writes a wrong programOn Hard and on 100 further
+hard tasks, sealed before any run, the agent leads the simulation-only agent under the verified check,
+by 17.1 points on Hard (Fig. 6b). On Hard, it delivers a wrong program for 32.9% of the tasks, against
+9
+Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics
+Table 4 |Five planners, without and with reconciliation(test split; Indep.: pass % under the independent
+measurer). + pick: the best of the eight, scored by our measurer.
+Indep.↑Calls↓
+Planner Sim. + pick PhysVideo Gain Sim. PhysVideo
+Qwen3.5-397B 49.2 59.2 60.8 +11.6 7.97 2.72
+GPT-6 Astra 65.4 72.9 77.1 +11.7 8.00 1.95
+GPT-6.1 Sol 64.6 70.0 82.5 +17.9 8.00 1.94
+Opus 5.5 66.7 75.0 83.8 +17.1 8.00 1.37
+Gemini 4 Argon 69.6 82.9 82.5 +12.9 8.00 1.32
+Pendulum Collision Collision, then projectile Bounce
+T2V
+Ours
+period </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>oracle&#x27;s gain, GPT-6.1 about a quarter.
+When every verifier picks only among measurable videos that pass the gate, measurement selection
+still leads GPT-6.1 by 5.0 points (appendix). Both measurers also prefer the reference program&#x27;s
+video over one that moves about as much (ours 0.976, independent 0.810; 0.5 is chance), and the
+Qwen3.5-397B judge shows no detectable preference (0.514; appendix). Human annotators judged
+whether each of 280 videos meets its request. With peak optical flow controlled, the measurement
+score correlates positively with their judgment (partial rank correlation 0.345); its own correlation
+with that flow exceeds the registered bound (appendix). On the 200 videos with a unanimous human
+verdict, the annotators accept 45 of the 46 that the measurer passes (appendix).</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A video agent should check the video that it delivers, not only the program that it simulates. PhysVideo
+reconciles each generated video with its own simulation. A wrong program is repaired by a free
+re-simulation and a drifted render by one more generator call, so the agent stops at the first render
+that passes. Across five planners, it passes 11.6 to 17.9 points more single-event tasks under the
+independent measurer than the simulation-only agent, with 1.3 to 2.7 generator calls instead of eight.
+Every delivered video carries a physics bill that anyone can check against the video and reproduce
+with the measurer and simulation. Because the measurer both steers and scores the agent, we also
+check, outside the agent&#x27;s stopping rule, that tracked motion follows the simulation. This check shows
+that rewriting and re-simulating pays off on hard tasks, where the planner often writes a </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>7.0]
+Interaction +5.0 [0.9, 9.3]
+Human ratings, 280 videos
+Residual𝜌(measured score, physics|motion) +0.33 [0.21, 0.44]
+|𝜌|(measured score, motion)↓ 0.55 [0.47, 0.62]
+Agreement /𝜅, unanimous annotators (𝑛= 200) 0.645 / 0.343
+Model-judge proxy: residual𝜌(score, rating|motion)
+Measured score +0.39 [0.28, 0.49]
+VLM judge (Qwen3.5-397B) +0.13 [0.001, 0.25]
+WMReward +0.09 [−0.04, 0.23]
+GEOPHYS (reported only) −0.02 [−0.14, 0.11]
+The independent measurer follows each object with CoTracker3 point tracks seeded inside the first-
+frame detection and takes their robust median as the object center; each quantity has a different
+estimator from the main measurer (for example, a robust mean of central-difference accelerations for
+20
+Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics
+Table S4 |What the three measurers share.No measurer reads the hidden reference.
+Ours </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Independent Second
+Detection Grounding DINO = ours OWLv2
+Position SAM 2.1 mask centroid CoTracker3 tracks, robust
+median
+SAM 2.1 mask
+Scale object diameter = ours camera ray on the plane of
+motion
+Quantities per-event fits own estimators = ours
+Incoming speed 12 frames before contact = ours = ours
+Validated on all events single events single, collision→
+projectile
+In the loop yes no no
+free fall instead of a parabola fit). It shares with the main measurer the object detector, the ruler (the
+object diameter given in the task) and the definition of a collision&#x27;s incoming speed: the velocity over
+the 12 frames before the contact, leaving out the 2 frames just before it, where each measurer detects
+the contact frame in the video itself. Neither measurer reads the hidden reference: the task gives
+only the event type, the object names and their diameters, and the simulator computes the </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference
+with the same fitting code and the same definitions (Table S2). It was tuned on ground-truth clips of
+the training domain and validated on 116 fresh held-out clips under the main measurer&#x27;s standard
+(at least 90% of all clips and 85% of each event&#x27;s clips within 5% of the truth): 92.2% of the clips
+are within 5%, every single event passes, and 13 of 20 collision-then-projectile clips do, with its
+pixel scale about 10% too small on that event. Because the collision-then-projectile event is below
+the per-event bar, it re-scores only the 240 single-event test tasks. Of the 204 delivered videos of
+the locked reconciliation agent on these tasks whose bill reports a pass, the independent measurer
+confirms 141 of the 160 videos it can measure (88.1%) and cannot measure 44.
+A second measurer from camera geometryA second measurer places each object in 3D from the
+camera geometry </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instead of the ruler: OWLv2 [35] detections and SAM 2.1 masks give the object&#x27;s
+image position, and each viewing ray is intersected with the plane of motion of the candidate&#x27;s own
+simulation. Its localization and scale are thus independent of our measurer, but it turns the trajectory
+into physical quantities with the same per-event fits; Table S4 lists what the three measurers share.
+It measures all 300 held-out single-event ground-truth clips and all 40 collision-then-projectile clips
+within 5%, and every clip of the larger collision-then-projectile set of Section C, all within 5%. We
+use it where the target is hidden: 50 compound-pendulum tasks give the rod length, the rod and bob
+masses, the ball diameter and the release angle but not the period, so measurement selection can
+only reconcile each video with the candidate&#x27;s own simulation. On a controlled pool of four programs
+with four </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its annotators who answer yes. Five answers of &quot;cannot tell&quot; are left out, which
+21
+Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics
+Table S5 |Human ratings: the registered readout.𝑀: measured score;𝐻: human score;𝐹: peak optical
+flow; intervals from a bootstrap over tasks.
+Registered conditions (280 videos)
+(a) partial𝜌(𝑀,𝐻|𝐹)&gt;00.345 [0.234, 0.450]
+with spline residuals 0.329 [0.215, 0.438]
+without 11 hard-to-see
+videos (269)
+0.340 [0.229, 0.448]
+(b)|𝜌(𝑀,𝐹)|&lt;0.5: exceeded−0.549[−0.620,−0.472]
+Measurer and unanimous annotators (200 videos)
+annotators accept: measurer
+passes / fails
+45 / 70
+annotators reject: measurer
+passes / fails
+1 / 84
+agreement, Cohen&#x27;s𝜅0.645, 0.343
+without the 11 videos (190) 0.642, 0.329
+Between annotators (278 videos)
+agreement, Cohen&#x27;s𝜅0.766, 0.526
+leaves two videos with a single answer. Table S5 gives the readout, whose rules </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>were fixed before
+any answer was read. With peak optical flow controlled, the measured score correlates positively
+with the human score (partial Spearman correlation 0.345), and the interval excludes zero. The
+second registered condition bounds the measured score&#x27;s own correlation with peak flow at 0.5; that
+correlation is−0.549, so the bound is exceeded (seeScore and motionbelow). On the 200 videos
+where all annotators of a video agree, they accept 45 of the 46 videos that the measurer passes. The
+measurer is the stricter of the two: it passes 45 of the 115 videos that the annotators accept. The two
+agree on 129 of the 200 videos (0.645; Cohen&#x27;s𝜅 0.343). Between two annotators,𝜅 is 0.526 on
+the 278 videos with at least two answers; when a video has more, we take the two earliest. Three
+limits apply. Most videos have two annotators. An annotator cannot see a numerical error of 10%.
+The </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>question asks whether a video meets its request, which is closer to what the measurer checks
+than a rating of physical plausibility.
+Motion confoundA score can correlate with the physics rating only because both follow how much
+moves in the clip. We therefore rank the score and the rating, regress each rank on the logarithm of
+the clip&#x27;s peak optical flow with a natural spline of 5 degrees of freedom, and correlate the residuals
+(residual 𝜌, Table S3). The registered analysis covers the VLM judge and WMReward; GEOPHYS
+results are descriptive. On synthetic data without any true correlation, where both quantities depend
+on motion as an inverted U, the spline residuals report a significant correlation in about 5% of the
+runs (at most 8% with the 280 rated clips of our study).
+Score and motionAs registered, the validation also requires that the measured score itself correlate
+with peak </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optical flow by less than 0.5 in absolute value (Spearman, point estimate). On the 280
+videos chosen for rating the correlation is−0.549[−0.620,−0.472] (bootstrap over tasks), and
+−0.541on all 788 scored videos. By the registered rule, selection and training gains are claimed on
+the PhysSpec metric; only human ratings controlled for motion can show physically more plausible
+videos. A post-hoc split by how the videos were made gives−0.112for controlled renders (96 videos),
+−0.157for videos chosen by the verifiers (89) and−0.172for text-to-video samples (95);−0.119,
+−0.151and −0.196on the measurable videos alone;−0.141with ranks normalised within each
+group; and−0.206,−0.082and −0.085on all 788 videos. Most of the pooled correlation thus comes
+from differences between the groups: controlled renders move least (median peak flow 0.43 pixels
+per frame, against 2.34 and 2.05) and are most </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the request; this shows that it depends on the request, not that
+the measurers&#x27; physics is more accurate. The test covers discrimination on these renders: the human
+ratings remain the test of physical plausibility, and no registered readout changes.
+Search budget and the checksA post-hoc analysis asks whether searching harder with our measurer
+finds videos that only our measurer passes (Fig. S2). On each controlled pool of 16 candidates per
+task (four programs, four seeds each), we keep the candidate our measurer ranks best among the first
+𝑘 and re-score it with a check: the independent measurer on the 240 single-event test tasks and the
+second measurer on the 150 two-event tasks of the clean test (Section E). Up to𝑘= 4the candidates
+differ only in the seed; from𝑘= 8they include further programs. From𝑘= 1to 16 the pass rate rises
+by +45.0 [38.8, 51.3] points under our measurer and by </blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+26.3 [19.6, 32.9] under the independent
+measurer, and on the two-event tasks by +48.0 [40.0, 56.0] and +38.7 [30.0, 48.0] under the second
+measurer; the share of our passes that the check confirms changes by−6.5[−13.8, 0.9] and +0.2
+[−9.6, 11.1] points. Neither check is fully separate from ours: the independent measurer shares our
+detector and metric scale, and the second measurer shares our fitting code and tracking model and
+also reads the scene program.
+26
+Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics
+1 2 4 8 16
+0
+20
+40
+60
+80
+100
+seeds + programs
+Candidates searched per task (𝑘)
+Share (%)
+(a) Independent measurer, 240 single-event test tasks
+1 2 4 8 16
+0
+20
+40
+60
+80
+100
+seeds + programs
+Candidates searched per task (𝑘)
+(b) Second measurer, 150 two-event tasks
+Unmeasurable by the check Pass, our measurer (picks the video)
+Pass, check Confirmed: </blockquote></details></li><li><strong>Contribution clarity — page 44</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table S20 gives the 95% interval of the differences that the main text quotes, and Table S21 four
+registered comparisons, of which the main text quotes the second; the third compares the rates
+printed in the main paper&#x27;s Tab. 4. Differences are computed before rounding, except where a row is
+aligned to the main paper&#x27;s printed cells.
+Table S22 breaks the main paper&#x27;s Tab. 3 down by event type and adds a second sealed split. Table S23
+gives the test-split pass rates by event under our measurer and, for the second generator and the real
+photographs, the agent&#x27;s gain over the simulation-only agent. In the main paper&#x27;s Tab. 3, Verified is
+the verified check on the test split. It keeps the consistency gate and requires the program&#x27;s simulation
+to meet every target. Every tracked object must also follow its simulated trajectory in every motion
+phase (median deviation at most 2 px after </blockquote></details></li><li><strong>Contribution clarity — page 44</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>removing one shared offset), and clips that cannot be
+tracked fail. It reuses our measurer&#x27;s tracks, so it is a second reading rather than an independent
+check. Verified does not contain Test: it never fits a quantity from the video, so a video whose
+tracks follow a correct simulation passes it even when a fitted quantity misses its tolerance. For the
+simulation-only runs of the four frontier planners, 26 to 36 of the 300 test tasks pass Verified but
+not Test and 20 to 28 the reverse, so Verified is 1.3 to 3.7 points above Test in those rows. On the
+300 sealed Unseen tasks, our agent with the Qwen3.5-397B planner passes 55.7% under the verified
+check. Indep. is the independent measurer on the 240 single-event tasks. Hard, Unseen and Test
+use our measurer on the 76 hard tasks, the 300 sealed Unseen tasks and the 300 test tasks. Unmeas.
+is the share of tasks with no measurable video (none </blockquote></details></li><li><strong>Contribution clarity — page 45</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics
+Table S20 |Main-text differences, gains over the video-VLM agent and frontier gains in Tab. 3, with
+95% intervals.Points unless noted, paired by task; verified: the check defined in the main paper&#x27;s Sec. 4.1;
+second: the second measurer of Section D, which uses our per-event fits. Holm: a registered, Holm-corrected
+test on the sealed 300-task split (interval unadjusted); grey: interval includes 0.
+Comparison MeasurerΔ95% CI Test
+Sec. 4.4, hard tier (76 tasks): agent minus simulation-only agent
+pass rate verified 17.1 [3.9, 30.3]
+ours 55.3 [43.4, 67.1]
+delivered a wrong program −25.0 [−38.2,−11.8] descriptive
+pass rate, minus that agent with the cap lifted, renders picked by measurement verified−11.8 [−25.0, 0.0] registered
+ours 6.6 [−5.3, 18.4] secondary
+Cap-lifted rows: 76 paired tasks, 10,000 percentile </blockquote></details></li><li><strong>Contribution clarity — page 46</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>registered
+Unseen split (300 tasks) verified−1.0 [−6.7, 4.7] registered
+Registered (main paper&#x27;s Sec. 4.4): agent minus simulation-only agent limited to the agent&#x27;s number of calls, with measurement selection
+test split (300 tasks) verified 2.7 [−3.7, 9.3] registered
+Unseen split (300 tasks) verified 4.7 [0.3, 9.0] registered
+Registered: five planners on 240 single-event test tasks, agent minus simulation-only agent keeping the best of its eight renders,
+scored by our measurer; the two rates print in the main paper&#x27;s Tab. 4
+Qwen3.5-397B independent 1.6 [−5.4, 8.8] registered
+GPT-6 Astra independent 4.2 [−2.9, 10.8] registered
+GPT-6.1 Sol independent 12.5 [6.3, 18.8] registered
+Opus 5.5 independent 8.8 [3.3, 14.6] registered
+Gemini 4 Argon independent−0.4 [−6.7, 5.8] registered
+Registered, not quoted in the main text: human side-by-side comparison on the 91 paired tasks
+both annotators </blockquote></details></li><li><strong>Contribution clarity — pages 47–48</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which both
+agents delivered a video: 100 tasks, stratified by event type; on 9 of them the two agents had delivered
+47
+Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics
+Table S24 |Matched-budget controls(𝑏=8): paired differences in points with task-paired 95% intervals.
+Reconciliation agent minusΔ(pp) 95% CI
+200 program-sensitive collisions, indep. measurer
+measure-and-stop +3.5 [1.0, 6.5]
+sim.-only + measurement selection +6.0 [2.5, 9.5]
+Equal-simulation audit, 200 tasks, second measurer (2.42 vs. 3.61 calls)
+measure-and-stop +8.5 [3.0, 14.0]
+2 4 8
+0
+20
+40
+60
+80
+100
+Generator calls spent per task
+Pass rate (%)
+best of𝑏(measurement) measure and stop, random order
+measure and stop, S1 order Reconciliation agent
+Simulation-only agent Video-VLM agent
+Figure S10 |Stopping early:renders in random or S1 order until measurement passes, and the agents
+(squares), </blockquote></details></li><li><strong>Contribution clarity — page 48</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>against the generator calls they spend.
+the same video, which leaves 91 pairs. Two of our annotators judged all 91 paired tasks a second
+time, with the two videos shown side by side and the left–right order drawn independently for each
+annotator, so that a position habit cannot push both of them the same way on the same task. Each pair
+sat next to a diagram of the reference motion, drawn by re-simulating the task&#x27;s hidden reference and
+showing motion only, with no numbers; the annotators picked the video whose motion matches the
+diagram better, or answered that they saw no difference. On each task we score+1when both pick
+the agent&#x27;s video,−1when both pick the simulation-only agent&#x27;s, and0when they disagree or either
+of them reports no visible difference. The readout was registered before the page existed and was run
+once. Both annotators answered the four hidden quality-control pairs </blockquote></details></li><li><strong>Contribution clarity — page 48</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correctly (4 of 4 each). The
+mean over the 91 tasks is 4.4 points, with a paired bootstrap interval of [0.0, 9.9] whose lower end
+falls exactly on zero, so this comparison does not separate the two agents. The two annotators had
+seen these videos before, judging them one at a time in earlier annotation; this is a second reading by
+raters who know the material, not an independent replication.
+Program-sensitivetasksThe 200 two-ball collisions of the main paper&#x27;s Sec. 4.4 are newly generated
+and deduplicated against all other task sets. The planner writes four programs per candidate, and the
+candidate is kept if, among those that meet the targets in simulation, at least one passes in one of its
+two renders and at least one passes in neither; selection renders use seeds disjoint from the evaluation
+seeds. All arms share the starting program and its first render, and a task whose starting </blockquote></details></li><li><strong>Contribution clarity — page 54</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>new
+clips
+Further hard tasks, second measurer
+(100)
+Fig. S9 Nov 6, 10:03 Nov 6, 10:27 tasks and clips read before
+Equal-budget comparison, test and
+Unseen splits
+Table S21 Nov 4, 23:54 Nov 5, 14:19 splits read before;
+re-rendered clips are new
+Equal-call comparison, test and
+Unseen splits
+Table S21 Nov 4, 23:53 Nov 5, 01:08 splits read before; no new
+renders
+Headline T2V pick (VLM, best of 8) Sec. 4.2 Nov 4, 07:54 Nov 4, 08:09
+Verified check Tab. 3, Sec. 4.1 Nov 4, 07:29 Nov 4, 11:20 defined after the in-loop
+results were read
+T2V + VeriPhy (best of 8) Tab. 3 Nov 4, 22:34 Nov 5, 04:31 entry rule Nov 4, 05:23;
+ranking Nov 4, 16:44; first
+read on 256 tasks
+Measurement pick from a
+simulation-only agent&#x27;s eight
+renders, four planners
+Tab. 4, Table S21 Nov 12, 05:04 Nov 12, 21:08
+Same pick, Qwen3.5-397B planner Tab. 4, Table S21 Oct 21, 02:07 Oct 21, 15:53
+Held-out tasks, start passes≤4 of </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +489,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

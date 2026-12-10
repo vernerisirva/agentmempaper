@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory</h1>
           <p class="hero-copy">Ming Lin, Li Yin, Zehuan Huang, Yuzhen Wang, Yang-Tian Sun, Haoran Feng, Jianyi Zhang, Zhenghao Song, Hongxing Fan, Yan-Pei Cao, Lu Sheng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,525 @@
             <p>Code-driven world models use coding agents and engines to control world evolution, while video models synthesize appearance. However, persistent world state alone does not ensure consistent appearance beyond a streaming renderer&#x27;s recent context. We present MemoRenderer, a generative world renderer with geometry-ali...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work addresses an important challenge in code-driven world models with an engineered, well-motivated architecture and thorough ablation studies. The methodology and experimental design are fully specified and well-substantiated by empirical evidence.</p>
+      <p>The authors clearly acknowledge key limitations, including the reliance on engine-provided 3D geometry and instance tracking, as well as the moderate native generation resolution of 832x480.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:18:49.080601+00:00.</p>
+        <p>Coverage: 76727 of 76727 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Code-driven world models use coding agents and engines
+to control world evolution, while video models synthesize
+appearance. However , persistent world state alone does
+not ensure consistent appearance beyond a streaming ren-
+derer&#x27;s recent context. We present MemoRenderer, a gen-
+erative world renderer with geometry-aligned visual mem-
+ory. Engine-provided normal and instance maps constrain
+scene structure, while world coordinate maps (WCMs) and
+instance-level canonical coordinate maps (CCMs) establish
+surface correspondences across viewpoints and object mo-
+tion. Code-driven retrieval uses these correspondences to
+select historical patches as memory context, achieving bet-
+ter appearance consistency than learnable memory base-
+lines under the same conditioning. To avoid searching an
+ever-growing history, a persistent, instance-based memory
+bank deduplicates historical observations and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>represented
+as for video conditioning so that the model can effec-
+tively use spatial and temporal correspondences?
+2.Given reliable geometry and tracking, are explicit geo-
+metric retrieval or learned memory networks more ef-
+fective at generating consistent appearance?
+To address these issues, we introduceMemoRenderer,
+a generative world renderer that achieves consistent
+geometry-aligned visual memory. For geometric condition-
+ing, we use normal and instance maps to introduce struc-
+tural and instance region controls. Additionally, world coor-
+dinate maps (WCMs) are used to link different observations
+of the same static scenes, and canonical coordinate maps
+of instances (CCMs) are introduced to establish temporal
+correspondences of moving objects. This geometric repre-
+sentation provides a strong positional encoding for video
+diffusion models to learn geometry-aligned consistency.
+For </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory modeling, we build a code-driven retrieval
+baseline. When generating one chunk, the system searches
+for relevant historical patches based on WCMs, CCMs and
+instance maps, and selects them as memory contexts. This
+code-driven baseline is superior to learnable memory ap-
+proaches in maintaining consistent appearance. However,
+it retrieves relevant patches across all histories, resulting in
+a redundant search space. Therefore, we further introduce
+a persistent memory bank anchored to the finite 3D scene
+and organized by instance. After each video chunk, we up-
+date the bank with its key-value tokens, using instance maps
+to associate tokens with instances and CCMs to dedupli-
+cate the pre-observed surface regions. The bank thus grows
+with surface coverage rather than video duration, remaining
+bounded and compact, allowing the model to learn clearer
+associations with historical </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We condition the video model on four engine-rendered ge-
+ometric maps: normal maps, instance maps, world coor-
+dinate maps (WCMs), and instance-level canonical coordi-
+nate maps (CCMs).
+Normal mapsNrecord the world-space surface nor-
+mal at each visible 3D surface point, providing local ge-
+ometric structure. Instance mapsSassign each scene in-
+stance a unique ID and a distinct RGB color, partition-
+ing instance regions within each frame while keeping the
+same color across frames to provide temporal instance guid-
+ance. WCMsP w record the 3D world-space coordinates of
+visible surface points. Since static assets dominate most
+scenes, the same spatial point retains an identical WCM
+pixel value across frames as the camera moves, providing
+a direct mapping for modeling static-scene appearance con-
+sistency. CCMsP o normalize each instance asset into a
+fixed, bounded canonical coordinate </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>system. For a visible
+pixeluof an instance,P o(u)∈R 3 stores the canonical co-
+ordinate of the observed surface point. Because this canon-
+ical space remains invariant regardless of how the asset
+moves, the same surface point on a dynamic object main-
+tains a fixed pixel value across frames, establishing tempo-
+ral correspondences for moving instances (Fig. 2).
+3
+Engine conditions
+Normal
+ Instance
+WCM
+ CCM
+E
+ C
+Noise
+Initial frame
+Autoregressive DiT 4 steps
+Anchor 1 Memory ≤9 Recent 8 Current 3
+Patch
+embed
+Self-attention
+RoPE (Q, K)
+ Text attention
+Text prompt
+FFN
+×L
+D
+Generated video
+3D scene
+Camera trajectory
+Scene geometry
+Retrieved patches
+≤ Bm
+K/V
+Geometry retrieval
+Current History
+WCM or (ID, CCM)
+Clean latent
+Canonical dedup
+Commit
+History framesBounded K/V bank
+I1
+I2
+I3
+I2
+ I2
+|Bj| ≤ Minst Σj|Bj| ≤ Mbank
+I1
+I2
+I3
+Clean K/V
+Selected by correspondences
+Figure 3.Pipeline </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To enable real-time autoregressive rendering, we distill a
+pretrained video diffusion model into a few-step causal
+generator [12, 32, 83, 93–95, 98]. We first perform su-
+pervised fine-tuning (SFT) on the pretrained bidirectional
+model with the four geometric condition maps, then adapt
+it to causal chunk-by-chunk generation via teacher-forcing
+(TF) SFT, and finally distill it with Self Gradient Forcing
+(SGF) [99] for few-step autoregressive generation.
+During distillation, the student performs autoregressive
+rollouts and aligns its output distribution with the geometry-
+conditioned bidirectional teacher via distribution matching
+distillation (DMD) [81, 82], whereL DMD matches the stu-
+dent and teacher distributions using real- and fake-score net-
+works. To further preserve perceptual fidelity, we combine
+LDMD with a perceptual LPIPS [90] lossL LPIPS between
+decoded student frames and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>paired ground-truth RGB:
+Ldistill =L DMD +λ LPIPSLLPIPS.(2)
+Following SGF, each training step first runs a gradient-free
+autoregressive rollout to record the generated trajectory, and
+then reconstructs the supervised prediction on this recorded
+trajectory so that gradients flow through the recomputed
+historical context encoding and current chunk synthesis.
+In vanilla streaming inference [9] without dedicated
+memory context, the renderer attends only to a fixed sliding
+window [18, 78] of1initial sink latent frame and17recent
+latent frames alongside the current3-frame chunk (21latent
+Algorithm 1Code-Driven Memory Retrieval and Update
+Require:GeometryQ i, bankB i, budgetsB m, Minst, Mbank</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1:foreach visible query patchq∈Q i do
+2:L q ← ∅
+3:j←INSTANCEID(q)
+4:ifj∈ B i then
+5:C q ←LOOKUP(B i[j],CCM q)
+▷Check instance, WCM, and projected footprint
+6:L q ←VERIFY(C q, q)
+▷Rank, round-robin select, and deduplicate withinB m
+7:(K m, Vm)←RETRIEVEKV(B i,{L q}, Bm)</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>▷Denoise with anchor , retrieved memory, and recent context
+8:z←GENERATE(Q i,[K a;K m;K r],[V a;V m;V r])</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>▷Extract clean KV and insert by instance and canonical cell
+9:(K, V)←CLEANFORWARD(z)
+10:B i+1 ←INSERT(B i, K, V, Qi)
+▷Retain representative views only when capacity is exceeded
+11:B i+1 ←PRUNE(B i+1, Minst, Mbank)
+frames in total). Because earlier observations fall out of this
+local window as the rollout progresses, this sliding-window
+scheme struggles to maintain visual consistency with previ-
+ously generated history when revisiting earlier regions.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To mitigate long-term appearance drift, we use the same
+geometry-based retrieval rules during distillation and in-
+ference. We retrieve historical clean KV before denois-
+ing each chunk and update an instance-organized mem-
+ory bank after the chunk is generated (Algorithm 1). For
+each visible query patch, instance labels and CCM coor-
+dinates identify historical observations of the same object
+surface, while WCM and projected-footprint checks reject
+mismatches. Within the retrieval budget, we prioritize the
+earliest matches, followed by coverage, density, and view
+alignment, using round-robin selection and uniform filling.
+4
+(a) Memory tasks
+Static appearance Moving-instance identity Multi-view integration State change with persistence
+HistoryCurrent
+4 s
+24 s
+4 s
+12 s
+0 s
+2 s
+0 s
+ 12 s
+24 s
+(b) Memory consistency evaluation
+1Corresponding regions
+ 2Geometric alignment
+ 3Common valid </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>surface
+History (0 s) Current (24.1 s)
+pair
+Aligned patches Current patches
+same surface
+Valid mask Scored region
+valid
+excluded
+Figure 4.CodeMemBenchand memory consistency evaluation.(a)CodeMemBenchincludes comprehensive evaluation on static appear-
+ance persistence, moving-instance identity, multi-view integration, and program-controlled state changes. (b) The benchmark computes
+alignment metrics on geometrically aligned historical and current patches for memory evaluation.
+As shown in Fig. 3, each attention layer combines an-
+chor, retrieved-memory, recent-history, and current-chunk
+KV under a fixed context budget. Historical keys are cached
+before RoPE [60]. When assembling the context, we pre-
+serve their spatial indices and apply RoPE once using com-
+pact temporal indices within a 21-latent-frame span.
+To reduce redundant observations and bound memory
+growth, we organize the bank </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by instance and canonical-
+grid cell. After each chunk is finalized, a clean forward
+pass extracts its KV , which are stored with source indices
+and geometry. When capacity is exceeded, we retain repre-
+sentative views subject to|B i[j]| ≤Minst and Pj |Bi[j]| ≤
+Mbank, prioritizing earliest observations, followed by dis-
+persed recent views and uniform filling. Further details are
+provided in the supplementary material.
+Under the same framework, geometric retrieval bet-
+ter preserves appearance consistency than learned-router
+retrieval, sparse-attention retrieval, and TTT-based fast-
+weight memory (Sec. 4).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training Dataset.We construct a paired rendering cor-
+pus from diverse open-source Unreal Engine and Blender
+environments. It comprises 20,000 81-frame clips spanning
+dozens of scenes, split by source session into 19,000 train-
+ing and 1,000 validation clips. Each clip pairs RGB frames
+with normal maps, instance maps, WCMs, and CCMs at
+832×480and 16 fps, alongside numerical geometry and
+camera metadata for cross-frame surface correspondences.
+Table 1.Quantitative comparison on 81-frame sequences.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DaS [20] 55.3964 0.4970 16.5021 0.5440 18.8653 0.6477
+LongVie 2 [17] 58.3286 0.5441 19.9844 0.6748 20.4677 0.7554
+VideoFrom3D [38] 60.0605 0.5839 12.5876 0.4712 19.5908 0.6298
+C2R [19] 65.8548 0.5703 12.4536 0.4511 19.9913 0.6433
+LTX-2.3 [52] 55.5820 0.4519 22.2527 0.7210 20.2622 0.7390
+AgentGarten [11] 65.9587 0.5621 21.4913 0.6851 20.2258 0.7522
+Streaming CWM [45] 61.2230 0.5029 18.5773 0.5988 19.7875 0.7194
+SolarRenderer [14] 62.3441 0.5403 23.3945 0.7579 20.5057 0.7669
+EdenLive-5B [33] 56.8473 0.4763 19.3588 0.6264 20.1544 0.7458
+EdenLive-14B [33] 63.9326 0.5536 21.1963 0.6712 20.1465 0.7452
+MemoRenderer 66.8629 0.5846 25.4171 0.815120.5092 0.7698
+From the same scene pool, we further extract 4,000 longer
+sequences (161, 241, 321, or 397 frames) under the same
+session split, excluding duplicate revisit events, to expose
+the renderer to history beyond its recent context.
+Training </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation Dataset.We evaluateMemoRendereron 27
+static scenes and 16 code-driven dynamic sequences. Static
+evaluation uses both 81-frame prefixes and full 401-frame
+rollouts, while dynamic evaluation uses 960-frame roll-
+outs. All sequences run at 16 fps and are scored on an
+832×480grid. CodeMemBench organizes memory evalua-
+tion around static appearance persistence, moving-instance
+identity, multi-view integration, and program-controlled
+state changes (Fig. 4). Viewpoint change, observation delay,
+repeated visits, and similar-instance distractors vary across
+cases. We distinguish appearance visible in the initial im-
+age from appearance first generated during rollout. When
+world states change, the evaluation retains historical refer-
+ences for attributes that should persist and accounts for the
+updated state of changed attributes.
+Baselines.We compare against code-driven </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>renderers
+AgentGarten [11], Streaming CWM [45], SolarRen-
+derer [14], and EdenLive-5B/14B [33], together with
+geometry-conditioned methods V ACE [36], DaS [20],
+LongVie 2 [17], VideoFrom3D [38], and LTX-2.3
+(3DREAL) [25, 52]. The short-clip comparison addition-
+ally includes C2R [19]. Each renderer receives its supported
+condition representation exported from the same scene state
+and camera trajectory, with the same initial visual reference
+and text prompt where supported. Controlled comparisons
+of memory mechanisms are presented in Sec. 4.4.
+Metrics.We assess four complementary dimensions.Vi-
+sual qualityuses frame-level MUSIQ [37] and video-level
+DOVER [70].Visual alignmentuses PSNR and SSIM
+against reference RGB.Structural alignmentuses PSNR-
+D [38], which compares predicted depth [77] with en-
+gine depth, and control-aligned DINO patch similarity
+(Ctrl. DINO) [59], which compares </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generated and normal-
+map features at corresponding spatial locations.Memory
+consistencyuses M.MSE, M.PSNR, and M.DINO [53] be-
+tween geometrically corresponding patches in the current
+output and the same rollout&#x27;s generated history. These
+scores use common valid surface regions and correspon-
+dences fixed independently of retrieval. Metrics are av-
+eraged equally across eligible cases. Long-rollout com-
+parisons weight the static and dynamic benchmark means
+equally. Further sampling, coverage, and aggregation de-
+tails are in the supplementary material.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Quantitative Comparison.Table 1 and Tab. 2(A) sum-
+marize the short-clip and long-rollout comparisons. Across
+both settings, MemoRenderer achieves state-of-the-art per-
+formance in visual alignment (PSNR, SSIM), control-
+aligned DINO similarity, and frame-level quality (MUSIQ),
+while also ranking first in DOVER on short clips and re-
+maining competitive on long rollouts. On long rollouts, it
+further leads in depth alignment and across all three history-
+based memory consistency metrics, with the same trend
+holding separately on static and dynamic benchmarks (see
+the supplementary material). Evaluation on the static sub-
+set of surfaces first observed during rollout further confirms
+that this consistency extends beyond the initial conditioning
+frame. Overall, MemoRenderer excels in structural align-
+ment and long-term appearance consistency.
+Qualitative Comparison.Figure 5 illustrates </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Geometric Conditioning.Table 2(B) evaluates normal
+and instance maps with WCMs and CCMs added sepa-
+rately and jointly. All variants retain the same numerical
+geometry for engine-side retrieval; the video model receives
+only the listed condition maps. Initial inputs, seeds, sam-
+pling, and the memory interface are matched within each
+benchmark. Our full four-map configuration achieves the
+best results on eight of the nine reported metrics, includ-
+ing all visual-alignment, structure-alignment, and memory-
+consistency metrics. WCMs describe surfaces in a shared
+world frame, while instance-level CCMs provide an object-
+centric coordinate scale and stable correspondences under
+motion. Together, these geometric cues support structure
+preservation and consistent historical appearance. Separate
+static and dynamic results are reported in the supplementary
+material.
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DaS [20] 50.0763 0.3892 11.5544 0.4285 21.4973 0.4622 0.076807 12.6263 0.3730
+LongVie 2 [17] 60.0026 0.4816 13.4697 0.4801 23.0324 0.6283 0.061780 13.8994 0.5224
+VideoFrom3D [38] 60.83940.546912.3375 0.4788 22.6472 0.5820 0.057683 13.9323 0.5087
+LTX-2.3 (3DREAL) [52] 54.7585 0.4294 14.8994 0.5468 22.6620 0.5869 0.045296 13.9644 0.4792
+AgentGarten [11] 66.6623 0.4911 15.8837 0.5648 23.0618 0.6704 0.021994 18.0980 0.6097
+Streaming CWM [45] 60.9356 0.4390 14.1782 0.4756 22.9055 0.6118 0.035005 15.4675 0.5113
+SolarRenderer [14] 62.3944 0.4583 14.3783 0.5580 23.1427 0.6937 0.051729 13.7985 0.5674
+EdenLive-5B [33] 56.8873 0.4319 15.2433 0.5595 23.1180 0.6537 0.043253 15.0065 0.5536
+EdenLive-14B [33] 64.3274 0.4999 17.4653 0.6072 23.2588 0.6804 0.028916 17.1301 0.5913
+MemoRenderer 67.97040.5363 19.0117 0.6987 23.7272 0.7492 0.009954 22.7539 0.6588
+(B) Geometric conditioning (50% static + 50% </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dynamic)
+Normal + Instance 65.5149 0.5201 16.0203 0.5919 23.3852 0.6944 0.039409 16.4830 0.5991
+Normal + Instance + WCM 64.8969 0.5090 15.9570 0.5899 23.4808 0.6899 0.036736 16.4399 0.5994
+Normal + Instance + CCM 64.81650.538616.0597 0.6033 23.3916 0.6984 0.039976 16.7237 0.6034
+Normal + Instance + WCM + CCM 67.97040.5363 19.0117 0.6987 23.7272 0.7492 0.009954 22.7539 0.6588
+(C) Memory access strategies (50% static + 50% dynamic)
+Without retrieval 66.6989 0.5228 18.3502 0.6825 23.69540.75070.016200 19.9162 0.6337
+Learned router query 66.6857 0.5229 18.6151 0.6923 23.7258 0.7493 0.015651 20.2157 0.6371
+Sparse-attention68.12880.5311 18.4302 0.6812 23.6304 0.7466 0.014793 20.5991 0.6488
+Test-time training [62] 60.7117 0.4730 18.0347 0.6926 23.6576 0.7396 0.013817 20.3528 0.6289
+Retrieval in full history 66.8006 0.5238 18.5993 0.6914 23.6949 0.7501 0.011601 21.3756 0.6497
+Retrieval in </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory bank (Ours)67.9704 0.5363 19.0117 0.6987 23.72720.74920.009954 22.7539 0.6588
+Generated frames
+Door detail
+15.3 s
+15.3 s
+30.6 s
+30.6 s
+Without retrieval
+Learned router
+query
+Sparse-attention
+Test-time
+training
+Retrieval in
+full history
+Retrieval in
+memory bank
+(Ours)
+Figure 6.Qualitative ablation on memory mechanism.Paired
+observations at 15.3 s and 30.6 s show the same moving door.
+Memory Mechanism.Table 2(C) compares six mem-
+ory access strategies under a shared backbone, four-map
+conditioning, and a fixed attention budget. Incorporat-
+ing historical retrieval consistently improves visual align-
+ment and memory consistency over the no-retrieval base-
+line. Among all evaluated methods, our instance-organized
+memory bank (Retrieval in memory bank) achieves the
+strongest overall performance, ranking first in visual align-
+ment (PSNR, SSIM), depth alignment, DOVER, and all
+three </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory consistency metrics. It confirms that explicit
+engine-provided surface correspondences offer a more reli-
+able signal for long-horizon consistency than learned mem-
+ory heuristics. Fig. 6 illustrates how our approach better
+preserves previously generated door appearance under ob-
+ject motion. By filtering redundant history to narrow the
+search scope, our compact memory bank builds clearer his-
+torical associations than exhaustive search (Retrieval in full
+history), achieving stronger visual quality and memory con-
+sistency. Compared with full-history retrieval, M.MSE de-
+creases by14.2%, while M.PSNR increases by1.38dB.
+Alongside these gains, retrieval-only timing at frame 960
+(50 queries per scene across five scenes) shows an ap-
+proximately1.96×speedup over full-history search. Per-
+benchmark results are in the supplementary material.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MemoRendereruses normal and instance maps to constrain
+structure, along with WCMs and CCMs to associate
+surface observations across time. The system organizes a
+persistent, bounded instance-based memory bank, which
+is searched for key-value cache of relevant patches to
+preserve appearance consistency with generated history.
+8
+Experiments across static and dynamic scenes demonstrate
+improved retention of self-generated appearance. Ablations
+favor compact, deduplicated memory over learnable alter-
+natives and full-history retrieval. Currently,MemoRenderer
+operates at a moderate spatial resolution (832×480),
+which can be scaled to higher resolutions with larger
+training budgets. It depends on reliable geometry and
+tracking from the underlying engine, which can be built
+with advanced coding agents like Astra and Fable. Pairing
+these agents withMemoRendererprovides a promising
+approach to </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Supervised stages.We first run bidirectional SFT and
+use its EMA checkpoint (step 19,000) to initialize teacher-
+forcing (TF) SFT, whose EMA checkpoint (step 18,000) in
+turn initializes the SGF generator. Both supervised stages
+use 81-frame, 16-fps clips, cached video and control la-
+tents, text dropout 0.1, EMA decay 0.999, weight decay
+0.01, and gradient clipping at 1.0. AdamW usesβ=
+(0.9,0.999)for bidirectional SFT and(0.9,0.95)for TF.
+TF uses three-latent-frame chunks with clean ground-truth
+history. Table A1 summarizes the stage-local checkpoints,
+global batch sizes, and learning rates.
+SGF distillation.On 81-frame clips, Self Gradient Forc-
+ing [99] uses a gradient-free rollout followed by differ-
+entiable recomputation of historical KV and current pre-
+dictions from detached generated latents. Both score net-
+works start from the bidirectional EMA (step 19,000), with
+the real </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generator update.
+Long-memory adaptation.The generator starts from the
+SGF EMA (step 1,500) and the fake score from its step-
+1,500 weights, both with fresh optimizers. The long-
+memory corpus has 3,800 training and 200 validation se-
+quences. Episodes roll out from the sequence start to a
+revisit query; DMD and LPIPS supervise only the query
+chunk, with replay gradients reaching the retrieved histori-
+cal KV . Optimization follows SGF, except that sampling is
+deterministic. Quantitative evaluation uses the adaptation
+EMA (step 900).
+Distributed training and rollout settings.Training uses
+BF16 FSDP2, FP32 reductions, activation checkpointing,
+constant learning rates, random seed 42, and no gradient
+accumulation, running on 32 GPUs for SFT and 8 GPUs
+for SGF distillation and long-memory adaptation. Both
+adaptation and evaluation use three-latent-frame chunks,
+clean KV , one sink frame, a </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>canonical-grid cell. When either
+capacity is exceeded, entries are pruned to retain representa-
+tive views within|B i[j]| ≤Minst and Pj |Bi[j]| ≤Mbank.
+Retention prioritizes the earliest observations, followed by
+spatially dispersed recent views and uniform filling. The
+sink and eight most recent latent frames are protected from
+bank pruning. Retention uses only past geometry and obser-
+vation order, without RGB similarity or future query infor-
+mation. These storage limits are separate from the 14,040-
+token retrieval budget used for attention.
+13
+Retrieval and attention.Before denoising, current ge-
+ometry identifies candidates from completed historical
+chunks. Rigid assets use historical object transforms; de-
+forming surfaces use bind-pose triangles and barycentric
+coordinates to locate the same material point in historical
+poses. Matching verifies instance identity, canonical </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>padding needed by an
+inference interface is excluded from evaluation.
+Behavior coverage.The four benchmark behaviors are
+complementary rather than disjoint case labels. Static per-
+sistence tests appearance after camera revisits; moving-
+instance identity tests surface binding under object mo-
+tion and similar-instance distractors; multi-view integra-
+tion tests surfaces absent from the initial view; program-
+controlled changes distinguish persistent attributes from le-
+gitimate state changes. A single sequence can exhibit sev-
+eral behaviors. Numerical support and instance/canonical
+correspondence determine which pixels can be paired; un-
+supported effects are not assumed to have valid correspon-
+dences.
+Fixed evaluation sets.All 27 static and 16 code-driven
+cases contribute to standard metrics. The memory subset is
+fixed before comparing outputs: a case needs at least eight
+reliable </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>History-based memory.The reported memory metrics
+compare generated RGB with earlier generated observa-
+tions of the same surface, using frozen geometry-derived
+correspondences rather than ground-truth appearance or the
+renderer&#x27;s retrieval choices. Geometry pairing uses stride-
+five frames. We score native32×32patches with at
+least 90% valid pixels and at most one-pixel reprojection
+roundtrip error. The primary revisit pairs have a reference
+age of at least five seconds and out-of-view evidence span-
+ning at least two seconds. References use the earliest suffi-
+ciently clear observation. A case is eligible if it contains at
+least eight reliable patches across at least two query frames.
+Within each benchmark, lete c be the valid-pixel RGB
+MSE for casec, after warping historical RGB into query
+coordinates and averaging equally over patches within each
+query and then over query frames. RGB </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lies in[0,1], andC
+is the eligible case set. The reported scores are
+M.MSE = 1|C| Xc∈C ec,
+M.PSNR = 1|C| Xc∈C −10 log10max(ec,10 −12). (3)
+M.DINO [53] uses final-layer DINOv2-B/14 patch features
+from native-resolution images, replicate-padded to multi-
+ples of 14. Current and historical features are bilinearly
+sampled at corresponding pixels; cosine similarity is aver-
+aged over the same valid support using the same per-query
+and per-case weighting.
+Structural alignment.PSNR-D [38] uses Depth Any-
+thing V2 Large [77]. Reference depth is float32 camera-axis
+Z in scene units, normalized by a fixed per-case range. Pre-
+dicted depth is scale-shift fitted over each evaluation win-
+dow and clipped to[0,1]before scoring on pixels with valid
+depth support. Ctrl. DINO [59] compares generated RGB
+with the fixed raw-normal reference video using DINOv3
+ViT-L/16 final-layer patch tokens. ImageNet </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>surfaces must be confirmed ab-
+sent at frame zero by scene geometry and clearly observed
+at a later frame. Ambiguous initial visibility is excluded
+from these strata but retained in all-surface evaluation where
+eligible. A case may contribute to both groups, with eligi-
+bility applied separately.
+Scores reuse the original generated videos and frozen
+correspondences, comparing each method with its own ear-
+lier output. Queries are weighted equally within each
+case, and cases are weighted equally across each stratum.
+MemoRenderer leads all three memory metrics in both
+strata. Crucially, on newly observed surfaces, it reaches
+22.09 dB M.PSNR (+5.25 dB over AgentGarten) and re-
+duces M.MSE by 55.5%, confirming that its advantage ex-
+tends beyond the initial anchor to appearance generated dur-
+ing rollout.
+G. Inference Efficiency
+Measurement protocol.Table A7 summarizes the mea-
+sured </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +603,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

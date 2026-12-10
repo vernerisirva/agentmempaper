@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Speculate with Memory: Lossless Acceleration for LLM Agents</h1>
           <p class="hero-copy">Yu Li, Qinyuan Ye, Prafulla Kumar Choubey, Jiaxin Zhang, C E Wu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,282 @@
             <p>Speculative execution accelerates LLM agents by using a smaller, cheaper model to predict and pre-launch the next step while the environment is idle. However, existing speculators are stateless and discard all information between tasks, preventing prediction quality from improving with experience. We equip the specu...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents an exceptionally clear, well-scoped, and rigorous exploration of online memory integration into speculative agent execution. Its theoretical formulations, progressive ablations, statistical validation, and live execution experiments provide strong evidence that supports all primary claims without overreach.</p>
+      <p>The manuscript transparently discusses key limitations including the gap between replay simulations and live interactive deployments, memory interference from naive feature concatenation, and inherent accuracy ceilings caused by dynamic, unpredictable web identifiers like page element indices.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:43:00.202658+00:00.</p>
+        <p>Coverage: 67069 of 67069 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Speculative execution accelerates LLM agents by using a smaller, cheaper model
+to predict and pre-launch the next step while the environment is idle. However, ex-
+isting speculators are stateless and discard all information between tasks, prevent-
+ing prediction quality from improving with experience. We equip the speculator
+with three online memory systems that learn from past agent trajectories: a con-
+trastive transition table tracking action-sequence statistics, an episodic memory
+retrieving contextually similar segments, and a confusion tracker suppressing re-
+curring errors. We evaluate this approach on six benchmarks spanning three spec-
+ulation types: action prediction, observation prediction, and chained prediction.
+Memory-augmented speculation yields a 19–39% relative accuracy improvement
+on action prediction and up to a2.5×increase on observation prediction tasks
+with </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>actor is busy, the speculator predicts the outcome
+and pre-launches the next step along each predicted branch. When the actor&#x27;s real output arrives,
+the system checks whether any speculative branch matches. On a hit, the pre-launched work is al-
+ready complete, so the agent advances immediately instead of issuing a fresh blocking call. On a
+miss, the speculative work is discarded and execution proceeds normally, so the actor&#x27;s trajectory is
+identical to non-speculative execution. Pre-launched work is restricted to side-effect-free operations
+(LLM calls, read-only API queries, page fetches), ensuring that incorrect predictions never produce
+irreversible changes and preserving the lossless guarantee (Section 2.1). Only pre-launchable pre-
+dictions, those whose execution can overlap with and hide latency, translate into wall-clock savings.
+We evaluate seven progressive memory settings on </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>six benchmarks spanning web navigation [Zhou
+et al., Koh et al., 2024], embodied control [Shridhar et al., 2021], planning [Vallati et al., 2015],
+customer service [Yao et al., 2024, Barres et al., 2025], and multi-hop QA [Yang et al., 2018].
+Memory-augmented speculation consistently outperforms the stateless baseline across all six bench-
+marks. The magnitude varies by speculation type: 19–39% relative improvement on action-
+prediction tasks and up to2.5×on observation-prediction tasks with structured action spaces. Fig-
+ure 1 (left) illustrates the mechanism. During environment idle time (API calls, user responses,
+page loads), the speculator predicts the next output and pre-launches it. Memory of past trajectories
+increases the hit rate. Figure 1 (right) shows the estimated latency reduction on ALFWorld over
+120 episodes. Each correct speculation hides the latency of one actor LLM </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>call, and the memory-
+augmented speculator improves from∼28% to over 50% as it accumulates experience, while the
+stateless baseline remains flat. The improvements are model-agnostic and generalize across specu-
+lator models of varying capability and cost, and the optimal memory configuration varies by domain.
+Our contributions are as follows:
+• We augment speculative execution for LLM agents with three complementary memory systems
+that accumulate experience from past trajectories: a contrastive transition table, an episodic mem-
+ory with miss-episode recording, and a confusion tracker.
+• We identify three speculation types based on where latency falls in the agent-environment loop,
+unifying prior work under a single framework.
+• We evaluate seven progressive memory settings across six benchmarks and three speculation
+types, showing consistent improvement over stateless speculation, with </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>depends on the structure of the agent-environment
+loop. We identify three speculation types. Inaction prediction(Type 1), the speculator predicts the
+agent&#x27;s next actionˆat+1 in parallel with the actor. On a hit, the predicted action was already pre-
+launched, saving up toℓ env. The realized saving ismin(ℓ env, ℓLLM −ℓ spec)since the speculator
+must finish within the actor&#x27;sℓ LLM window to pre-launch. Inobservation prediction(Type 2), the
+speculator predicts the environment&#x27;s next observationˆot during environment processing. On a hit,
+the actor&#x27;s next LLM call was already pre-started with the predicted observation, saving up toℓLLM.
+The realized saving ismin(ℓLLM, ℓenv−ℓspec). Therefore, Type 2 is most effective when environment
+feedback is slow relative to the speculator, such as in robot execution, user input delays, or heavy
+API calls. Inchained prediction(Type 3), the speculator </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We equip the speculator with three complementary memory systems that learn from past agent
+trajectories (Figure 2, right): a contrastive transition table, an episodic memory, and a confusion
+tracker.
+Contrastive Transition Table.Agent trajectories contain reusable action patterns [Wang et al.,
+2025, Fang et al., 2025, Wang et al., 2023]. We capture these in a transition tableTin-
+dexed by action-type pairs(a i, aj). For each observed transition in a completed trajectoryτ=
+[(a(1),args (1)), . . . ,(a(n),args (n))]with outcome labely∈ {+,−}, we record:
+∀1≤t &lt; n:n ya(t),a(t+1) += 1,ArgSig(a (t), a(t+1))←ArgSig(a (t), a(t+1))
+∪ {sorted_keys(args(t+1))} (1)
+wheren +ij andn −ij are success and failure counts, and ArgSig accumulates the sorted parameter
+names observed for actiona j when preceded bya i (e.g.,order_id,reason). The table provides
+transition confidence and per-transition success </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rate:
+Confidence(ai →a j) =
+n+ij +n −ijP
+k(n+ik +n −ik) SuccessRate(ai →a j) =
+n+ij
+n+ij +n −ij (2)
+Storing success and failure counts separately provides a contrastive signal. This is motivated by work
+showing that contrasting successful versus failed trajectories yields richer learning signals [Zhao
+et al., 2024, Ouyang et al., 2026], and enables the speculator to prioritize high-confidence, high-
+success-rate continuations. The table is fundamentally unconditional: it capturesP(next_action|
+current_action)but not the dependence on conversational context or specific argument values.
+Episodic Memory.To capture context-dependent patterns that the transition table misses, we store
+full trajectory segments from past episodes in an episodic memoryE[Lewis et al., 2020, Zheng
+et al., 2023, Kagaya et al., 2024, Wang et al., 2025]. Each episodeeis a trajectory segment from a
+completed task:
+e= </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(context,actions,observation,arg_sources,outcome,lesson)(3)
+wherecontextis a natural-language summary of the agent&#x27;s current situation,actionsis the list
+of actions with full arguments,observationis the environment response,arg_sourcesmaps each
+argument value to its provenance by substring matching against prior tool observations,outcome
+indicates task success, andlessonis a takeaway auto-generated from episode metadata via tem-
+plate rules. All episode fields are constructed by rule-based heuristics without auxiliary LLM calls,
+meaning memory updates add zero inference latency. At speculation time, the current context is em-
+bedded using OpenAI&#x27;stext-embedding-3-smallmodel (1536 dimensions) and the top-kmost
+similar episodes are retrieved via cosine similarity, providing the speculator with structured exam-
+ples of similar past situations. The only retrieval-time API call is this </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>embedding query (&lt;50 ms),
+which runs during environment idle time alongside the speculator. We also recordspeculation-miss
+episodes[Ding, 2026, Ouyang et al., 2026] that store the predicted versus actual action, giving the
+speculator explicit examples of its own past errors. Finally, retrieval-time pruning inspired by Evo-
+Memory [Wei et al., 2025] did not improve accuracy and is omitted from our reported results (see
+Appendix A.8).
+Confusion Tracker.The confusion tracker identifies recurring prediction errors [Shinn et al.,
+2023, Zhao et al., 2024]. After each speculation verification, we record the (predicted_action_type,
+actual_action_type) pair. When a specific confusion pattern is observed≥3times, it is surfaced as a
+hard constraint in the speculator&#x27;s prompt, explicitly instructing the speculator to avoid the confused
+action type. Unlike episodic memory, which requires embedding </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval, the confusion tracker is
+a lightweight dictionary of counts that provides immediate feedback as patterns cross the threshold.
+4
+Table 1: Benchmark characteristics grouped by speculation type.
+Type Benchmark Metric Tasks Win Action space Pattern type
+1 WebArena RO action match 812 52.3% Browser actions Page navigationVW A RO action match 910 54.9% Browser actions Visual navigation
+2 ALFWorld Obs. match 134 100% 13 verbs Task-type templatesPDDL Obs. match 60 83.3% Grid commands State transitions
+3 τ 2-bench RO action match 164 74.4%∼30 APIs API call sequencesHotpotQA Action match 300 67.0% 3 ReAct actions Multi-hop QA
+All three memory systems are updated online after each completed task, so subsequent speculations
+benefit from accumulated experience. Speculation itself never affects the actor. The actor sees iden-
+tical context regardless of prediction outcomes. Correct </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate on six benchmarks spanning four agent modalities: customer service, web navigation,
+embodied tasks, and multi-hop question answering (Table 1). The benchmarks are grouped by
+speculation type: two benchmarks per type.
+Benchmarks.Type 1 (action prediction):WebArena [Zhou et al.] tests web navigation across
+shopping, forum, and content management sites using 812 tasks. VisualWebArena (VW A) [Koh
+et al., 2024] extends WebArena with visual grounding on 910 tasks.Type 2 (observation prediction):
+ALFWorld [Shridhar et al., 2021] is a household task benchmark with a discrete 13-verb action
+space over 134valid_unseenepisodes. PDDL planning tasks [Vallati et al., 2015, Ma et al.,
+2024] require agents to navigate grid worlds and solve structured puzzles across 60 tasks.Type 3
+(chained prediction):τ 2-bench [Barres et al., 2025] is a dual-control customer-service benchmark;
+we use both </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the retail and airline domains, totaling 164 tasks. HotpotQA [Yang et al., 2018] is a
+multi-hop question answering benchmark where a ReAct agent [Yao et al., 2023] iteratively searches
+Wikipedia over 300 tasks.
+Evaluation.Each speculation type determines the evaluation metric. For Type 1, we evaluate
+read-only action full match; for Type 2, observation exact match. For Type 3, the speculator predicts
+the environment response and then the agent&#x27;s next action; we use action full match as the primary
+metric since it determines pre-launchability. We reportaggregate accuracy: total correct steps di-
+vided by total steps, pooled across all tasks. Forτ 2-bench, we exclude turn 0 from the denominator
+since the user&#x27;s identity is initially unknown.
+Models.Actor trajectories are collected once and replayed, eliminating actor variance across set-
+tings and isolating API costs to the speculator. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The actor model is GPT-5.4 for ALFWorld, PDDL,
+τ 2-bench, and HotpotQA, and GPT-5-mini for WebArena and VW A. The primary speculator is
+GPT-4.1-mini. We also leverage LLMs for visualization of experimental results.
+Ablation settings.We evaluate seven progressive memory settings, all running in parallel during
+environment idle time withn= 3speculator instances per setting: (1)Stateless: conversation his-
+tory only, no memory; (2)Confusion: adds confusion pattern constraints. To build cumulatively,
+all subsequent settings include this confusion tracking as a base layer: (3)Table: adds transition
+table statistics; (4)Episodic: replaces the table with retrieved past episodes to isolate retrieval ef-
+fects; (5)Table+Episodic: combines table and episodic memory; (6)Episodic+Miss: identical to
+Episodic but adds speculation-miss episodes; (7)Full: all components combined. A </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>best-of-keval-
+uation checks whether any instance predicted correctly. The prediction targets match the speculation
+types: Type 1 predicts actions, Type 2 predicts observations, and Type 3 chains both.
+5
+Table 2: Main results: aggregate accuracy (%) and improvement over Stateless (∆, pp) across all
+six benchmarks (k= 1). Columns are grouped by speculation type. Best value per benchmark
+inbold. Cell shading indicates magnitude of∆. All Stateless→Best improvements are significant
+(p &lt;0.001, McNemar&#x27;s test over all evaluation steps; see Table 7).
+Type 1: Action pred. Type 2: Obs. pred. Type 3: Chained
+WebArena VW A ALFWorld PDDLτ 2-bench HotpotQA
+Acc∆Acc∆Acc∆Acc∆Acc∆Acc∆
+Stateless 19.8 — 12.5 — 16.3 — 17.6 — 12.7 — 20.5 —
+Confusion 21.4 +1.6 15.3 +2.8 16.0 −0.3 19.0 +1.4 13.1 +0.4 21.4 +0.9
+Table 21.9 +2.1 15.8 +3.3 19.5 +3.2 21.1 +3.5 15.2 +2.5 21.1 +0.6
+Episodic 23.4 +3.617.4 +4.923.8 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+7.5 19.0 +1.4 17.0 +4.3 25.0 +4.5
+Table+Episodic 23.5 +3.7 16.6 +4.1 28.1 +11.8 20.0 +2.4 17.6 +4.927.0 +6.5
+Episodic+Miss23.7 +3.916.7 +4.2 38.6 +22.3 33.0 +15.4 16.8 +4.1 26.0 +5.5
+Full 23.5 +3.7 16.2 +3.740.0 +23.7 33.8 +16.2 19.9 +7.2 27.5 +7.0</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 summarizes speculation accuracy across all six benchmarks and seven ablation settings at
+k=1. Memory-augmented speculation improves over the Stateless baseline on every benchmark,
+with the best setting varying by domain and speculation type.
+Type 1: Action prediction (WebArena, VW A).On WebArena, Episodic+Miss achieves 23.7%
+read-only full match accuracy, +3.9 pp absolute over Stateless at 19.8%. The confusion tracker,
+transition table, and episodic memory each contribute, with the Stateless→Confusion step at +1.6 pp
+and Table→Episodic swap at +1.5 pp providing the largest incremental gains. Miss episodes add
+only +0.3 pp, indicating that web navigation errors are less systematic than those on embodied tasks.
+On VW A, Episodic achieves 17.4%, +4.9 pp over Stateless. The confusion tracker alone provides
++2.8 pp, the largest single-step gain. Adding the transition table on top of </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 3 plots cumulative accuracy as tasks accumulate across all six benchmarks, comparing the
+stateless speculator against the best-performing memory setting per benchmark. The accumulation
+effect varies by speculation type. On Type 2 benchmarks, where repetitive action sequences provide
+reusable patterns, accuracy grows steadily with experience. On ALFWorld, memory quickly climbs
+to∼40% and stabilizes, while Stateless stays flat around 16%. On PDDL, memory rises from∼24%
+to 34% in the second half, while Stateless remains below 18%. On Type 1 benchmarks, memory
+maintains a consistent 3–5 pp advantage throughout without a strong upward trend, indicating that
+gains come primarily from the memory content itself rather than continued accumulation. On Type 3
+benchmarks, memory maintains a consistent advantage onτ 2-bench, reaching 19.9% vs. 12.7% for
+Stateless. HotpotQA shows a growing </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 compares three speculator models of varying capability and cost. We omit GPT-5.4-mini
+for WebArena and VW A because its capability is comparable to their actor model, GPT-5-mini.
+The central finding is that memory improvement is model-agnostic. The Stateless-to-best delta is
+consistent across all tested models, ranging from +2–7 pp onτ 2-bench and HotpotQA to +16–27 pp
+7
+Table 3: Speculator model comparison: aggregate accuracy (%) of the best memory setting and
+memory improvement (∆: Stateless→best, pp) across three speculator models. Cost is relative to
+GPT-4.1-mini. WebArena and VW A use GPT-5-mini as actor; GPT-5.4-mini is omitted for these
+benchmarks as it is comparable in capability to the actor.
+WebArena VW A ALFWorld PDDLτ 2-bench HotpotQA
+Acc∆Acc∆Acc∆Acc∆Acc∆Acc∆
+GPT-4.1-mini 23.7 +3.9 17.4 +4.9 40.0 +23.7 33.8 +16.2 19.9 +7.2 27.5 +7.0
+GPT-5.4-mini — — — — 51.3 +18.9 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cost and theoretical savings.The speculator LLM call is one to two orders of magnitude cheaper
+than the actor across all benchmarks.1 For Types 2 and 3, each speculation additionally pre-launches
+an actor call, but on a hit the pre-launched result substitutes for the next step&#x27;s actor call, so the net
+expected additional cost isk·C S + (1−acc)·C act. Table 6 in Appendix A.4 reports the full
+cost-latency breakdown per 100 steps for all six benchmarks.
+Live validation.To validate that replay-measured accuracy translates to real-world savings, we
+run the actor and speculator live on the 300 tasks of HotpotQA and 134 episodes of ALFWorld,
+recording per-step latencies alongside prediction accuracy. On HotpotQA, the GPT-5.4 actor has
+an overall median latency of 4.9 s, whereas the GPT-4.1-mini speculator finishes in 1.7 s, yielding a
+∼3 s head start per hit. The live action hit rate is 40.0% </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across 610 speculated steps, yielding a1.05×
+analytical speedup and saving 892 s over a 19,024 s baseline. On ALFWorld, the actor has an overall
+median latency of 4.5 s and the speculator 2.7 s, with a 44.9% observation hit rate across 1,638
+speculated steps. Because ALFWorld evaluates observation prediction, time savings depend on the
+environment feedback latencyℓ env. As Figure 4(a) shows, the measured savings closely track the
+replay-based prediction across environment delays from 2 s to 20 s, confirming that offline accuracy
+1Pricing: GPT-4.1-mini $0.40/$1.60 per MTok (input/output); GPT-5.4 $2.50/$15.00 per MTok. Source:
+openai.com/api/pricing, May 2026.
+8
+reliably predicts online savings. However, three factors reduce these practical savings below the
+theoretical upper bound of an instant speculator. First, the 2.7 s median latency of the speculator
+itself consumes a portion of the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Speculative and parallel execution for agents.Tool-using LLM agents [Yao et al., 2023, Schick
+et al., 2023, Wang et al., 2024] execute actions sequentially, making latency proportional to the
+number of tool calls. Ye et al. [2025] propose Speculative Actions, predicting the agent&#x27;s next
+tool call during idle time with a stateless speculator. Other approaches target different bottlenecks:
+LLMCompiler [Kim et al., 2024] parallelizes independent calls within a single turn via a task-
+dependency DAG, which is complementary to our cross-turn speculation. SpecReason [Pan et al.,
+2025] and ConfSpec [Liu and He, 2026] apply speculative decoding at the internal reasoning-step
+level, whereas our work operates at the environment-action level. Most closely related is PASTE [Sui
+et al., 2026], which learns DAG-structured tool-calling patterns to guide speculation. Unlike PASTE,
+our approach </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieves contextually similar past trajectories with concrete argument values, learns
+from prediction failures online, and updates all memory dynamically during deployment.
+Memory systems for agents.A growing body of work equips agents with non-parametric memory
+updated from past trajectories. ExpeL [Zhao et al., 2024] extracts insights by contrasting successful
+and failed trajectory pairs, while AWM [Wang et al., 2025] distills reusable action workflows from
+past episodes for retrieval at test time. Other systems store procedural abstractions [Fang et al.,
+2025, Wang et al., 2023], full trajectories as exemplars [Zheng et al., 2023, Kagaya et al., 2024,
+Sarukkai et al., 2025], or reasoning strategies derived from success and failure [Ouyang et al., 2026].
+Retrieval-augmented episodic memory [Lewis et al., 2020, Park et al., 2023, Majumder et al., 2023,
+Zhang et al., 2026] and </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented memory-augmented speculative execution, which equips LLM agent speculators with
+three complementary memory systems to learn from past trajectories. Evaluation across six diverse
+benchmarks shows that structured memory consistently improves accuracy for all speculation types.
+The largest gains occur in observation prediction, where repetitive environment responses provide
+highly reusable patterns. These model-agnostic improvements vary by domain: Type 2 tasks benefit
+from continuous experience accumulation, while Type 1 tasks rely primarily on retrieving specific
+9
+past content. Because speculation runs during environment idle time, these accuracy gains translate
+directly to measured latency reductions without adding wall-clock cost to the actor. However, com-
+bining all memory components is not always optimal, and unpredictable elements like page-specific
+UI indices still </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 reports aggregate accuracy across three task orderings on all six benchmarks. Three primary
+findings emerge from this analysis.
+Stability of the Stateless baseline.The Stateless baseline is remarkably stable, varying by at
+most 1.6 pp across orderings on PDDL and by less than 1 pp on five of the six benchmarks. Since
+the Stateless setting uses no memory, this minor variation reflects only the inherent difference in
+predictability among specific task sequences within the benchmarks.
+Bounded variation in memory settings.Observation-prediction benchmarks (ALFWorld and
+PDDL) show the highest sensitivity to task ordering when memory is enabled. For instance, ALF-
+World Full ranges from 38.0% in the grouped ordering to 42.4% when shuffled, representing a
+4.4 pp spread. The grouped ordering, which clusters similar task types, likely produces less diverse
+episodic memory during the </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 7: Accuracy (%) for the Stateless baseline and best memory configuration with mean±stan-
+dard deviation. For Type 1 and Type 2, columnss 0, s1, s2 represent three parallel speculators from
+the same run. For Type 3, columns represent three independent task orderings. The rightmost col-
+umn showsp-values from McNemar&#x27;s test for the Stateless-to-Memory improvement.
+Benchmark Settings 0 s1 s2 Mean±Stdp
+WebArena Stateless 19.8 19.8 19.9 19.8±0.05Epi+Miss 23.7 23.9 23.9 23.8±0.09&lt;0.001
+VW A Stateless 12.5 12.5 12.8 12.6±0.12Episodic 17.4 17.1 17.3 17.3±0.10&lt;0.001
+ALFWorld Stateless 16.3 16.2 16.2 16.2±0.05Memory 40.0 41.5 41.4 41.0±0.65&lt;0.001
+PDDL Stateless 17.6 16.0 17.1 16.9±0.66Memory 33.8 34.1 33.4 33.8±0.28&lt;0.001
+τ 2-bench Stateless 12.7 11.9 12.3 12.3±0.33Memory 19.9 17.6 17.4 18.3±1.14&lt;0.001
+HotpotQA Stateless 20.5 20.0 19.8 20.1±0.29Memory 27.5 28.8 25.8 27.4±1.23&lt;0.001
+Each </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>experiment utilizes three parallel speculators with identical prompts and temperatures. Table 7
+reports the accuracy for the Stateless baseline and the best-performing memory configuration for
+each benchmark. In Type 1 and Type 2 benchmarks, three parallel speculators from the same ex-
+ecution show standard deviations ranging from 0.04 pp to 0.66 pp. For Type 3 benchmarks, three
+independent task orderings serve as replications to produce standard deviations between 0.29 pp
+and 1.23 pp. McNemar&#x27;s tests conducted over all evaluation steps confirm that the accuracy im-
+provement from the Stateless baseline to the Memory setting is statistically significant across all
+six benchmarks withp &lt;0.001. This test assesses whether the proportion of steps where memory
+succeeds but Stateless fails exceeds the reverse, providing a robust per-step significance assessment.
+Our replay-based evaluation </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our replay-based design evaluates speculation accuracy in isolation. The speculator predicts against
+pre-recorded actor trajectories, ensuring that correct predictions do not actually accelerate the inter-
+action or change the actor&#x27;s context during the evaluation. In a live deployment, however, correct
+speculations would reduce latency and potentially allow the actor to process more turns within a
+fixed time budget. This live feedback loop could be positive if faster interactions lead to more co-
+herent trajectories, but it could also be negative if a changed temporal context invalidates the replay
+assumption. A live deployment study incorporating real API latencies is necessary to measure true
+end-to-end wall-clock savings and validate that the accuracy measured during replay translates to a
+proportional speedup in practice.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +354,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

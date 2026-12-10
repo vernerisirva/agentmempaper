@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>SuperNav-1.5: Structured Spatial Memory For Agentic Navigation Systems</h1>
           <p class="hero-copy">Jiarui Guo, Jinkai Zhang, Yuanhong Yu, Yongchen Zai, Futang Zhu, Ruizhen Hu, Sida Peng, Xiaowei Zhou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,404 @@
             <p>This paper addresses the challenge of scene-level memory design for efficient navigation across sessions and successive object goals. Recent methods commonly represent a scene using scene graphs or image--text records. However, dense scene-graph representations impose substantial reasoning and context overhead on mu...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a well-motivated and technically sound spatial memory architecture for embodied agentic navigation, backed by rigorous benchmark comparisons, comprehensive ablations, and real-world physical verification.</p>
+      <p>The authors explicitly discuss dependence on accurate depth/LiDAR sensing and odometry, noting vulnerability to sensor noise and drift that could distort mapped geometry.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:14:45.376528+00:00.</p>
+        <p>Coverage: 78382 of 78382 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This paper addresses the challenge of scene-level memory
+design for efficient navigation across sessions and succes-
+sive object goals. Recent methods commonly represent a
+scene using scene graphs or image–text records. How-
+ever, dense scene-graph representations impose substan-
+tial reasoning and context overhead on multimodal large
+language models, while image–text records cannot be di-
+rectly converted into executable geometric routes. To ad-
+dress these limitations, we proposeSuperNav-1.5, an agen-
+tic navigation system equipped with a structured spatial
+memory constructed by the agent. The memory consists of
+an area-segmented occupancy map annotated with agent-
+maintained, map-grounded memory nodes. This map guides
+the agent toward unvisited areas and provides executable
+routes to known locations. For multi-session navigation, we
+introduce agent-guided relocalization, whereby the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent
+infers an area prior from current observations and stored
+memory records to constrain geometric matching and lo-
+calize the robot within the stored map. Together, these de-
+signs enable efficient navigation across session and suc-
+cessive object goals. Experiments show that our method
+outperforms baselines on single-object, multi-object, and
+demand-driven navigation benchmarks, with particularly
+strong gains in path efficiency. Multi-session evaluation
+demonstrates that the constructed memory can be reused,
+while deployment on a real quadruped robot further shows
+the system&#x27;s applicability. Project Page:https : / /
+zju3dv.github.io/SuperNav-1.5/</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selec-
+tively constructs and uses. Our key insight is to use a ge-
+ometric map as the spatial backbone while letting the agent
+decide where to retain useful memories. During navigation,
+a real-time two-dimensional simultaneous localization and
+mapping (SLAM) system [10] builds an occupancy map
+partitioned into areas. The agent adaptively creates memory
+nodes at selected map locations, grounding retained scene
+information in a shared spatial reference. This design sim-
+plifies memory access and management, while grounding
+memory nodes in the map enables efficient navigation to
+known areas.
+This structured spatial memory supports both explo-
+ration and navigation to remembered locations. During ini-
+tial exploration, the occupancy map distinguishes explored
+from unexplored areas, guiding the agent toward unvisited
+regions. To reach an unvisited area or revisit a remembered
+location, the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent selects the corresponding destination on
+the map. A map-based geometric tool then plans and ex-
+ecutes the route, avoiding the need for the agent to infer
+step-by-step semantic instructions.
+When reusing memory across navigation sessions, the
+robot must first determine its location within the stored map.
+Ouragent-guided relocalizationcombines agent reasoning
+with geometric relocalization to estimate this location us-
+ing limited geometric observations from the current session.
+Once relocalized, the system reuses stored memory nodes
+and map geometry to navigate to subsequent goals.
+Experiments evaluate SuperNav-1.5 on single-object,
+multi-object, demand-driven, and multi-session navigation.
+On HM3D-OVON [29] val-unseen, our method achieves an
+80.00% success rate at the 1 m evaluation threshold, out-
+performing the reported baselines. On Habitat-GS [24]
+multi-object tasks, it </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>improves success weighted by path
+length (SPL) from SuperNav&#x27;s 0.1388 to 0.2494. In second-
+session navigation from a different spawn position, mem-
+ory reuse raises SPL from 0.4364 to 0.5022 compared with
+the no-memory setting. These results support the value
+of geometry-grounded memory for long-horizon navigation
+and multi-session reuse.
+Our contributions are threefold:
+• A structured spatial memory with agent-selected nodes
+grounded in a persistent two-dimensional occupancy
+map, linking scene recall to navigable locations.
+• An agent-guided relocalization method that locates the
+robot in a stored map using limited geometric observa-
+tions from the current session.
+• A unified agentic navigation system integrating map-
+guided exploration, geometric navigation, and relocaliza-
+tion for long-horizon navigation and multi-session mem-
+ory reuse.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SuperNav-1.5 equips the agentic navigation framework of
+SuperNav [34] with persistent structured spatial memory
+for multi-object and multi-session navigation. Given a
+navigation request and online observations, the agent uses
+this memory to select unexplored areas or recall previ-
+ously visited destinations. The key design is to let the oc-
+cupancy map encode navigable geometry while the agent
+decides which scene information to retain, connecting se-
+mantic decisions to executable geometric goals. As shown
+in Fig. 2, our system separates the memory representation
+(Sec. 3.1), its construction (Sec. 3.2), and its use for navi-
+gation (Sec. 3.3).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The structured spatial memory consists of an underlying
+geometric map and area annotations. The geometric map
+is constructed asynchronously as the robot moves. The
+agent manages memory nodes through tool calls, whereas
+descriptions of unvisited areas are generated automatically
+for regions observed in passing but not yet explored.
+Asynchronous geometric mapping.The occupancy map
+provides a continuously updated geometric foundation in-
+dependent of the agent&#x27;s memory decisions. During navi-
+gation, Cartographer [10] asynchronously integrates depth
+or LiDAR observations with odometry to estimate the robot
+pose and construct an occupancy map. Watershed seg-
+mentation [21] partitions the map into areas, which are
+assigned distinct colors for the agent-facing visualization
+(Fig. 2c). By explicitly encoding spatial relationships, the
+resulting map frees the agent from managing them </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The agent uses spatial memory for navigation through three
+operations. Agent-guided relocalization localizes the robot
+within the stored map, enabling memory reuse across ses-
+sions. Memory lookup retrieves information about remem-
+bered places and objects by name or keyword. Geometric
+navigation then executes an efficient route to the selected
+destination.
+Agent-guided relocalization.Reusing spatial memory
+across sessions requires aligning the robot&#x27;s new local map
+with the stored scene map. At the start of a session, limited
+geometric observations can make global matching ambigu-
+ous when several areas share similar layouts. To reduce this
+ambiguity, the agent compares current observations with
+stored memory descriptions and records to infer its likely
+area in the prior map (Fig. 2b). This semantic area prior is
+then used to constrain geometric matching.
+We crop the prior occupancy </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate SuperNav-1.5 for instance navigation on
+Habitat-GS [24] and HM3D-OVON [29], covering both
+single- and multi-object tasks. We evaluate demand-
+driven navigation on Demand-Bench [2] and separately test
+whether the system can reuse its memory across sessions.
+Following SuperNav, we useGPT-5.6-terra[17] as
+the agent model and the same geometry-based executor.
+We report success rate (SR, %) and success weighted by
+path length (SPL,[0,1]) [1], where higher values indicate
+higher completion rates and more efficient trajectories, re-
+spectively. Further evaluation details, additional EQA re-
+Table 2.Single- and multi-object navigation on the Habitat-
+GS benchmark [24].All methods are evaluated with a 3600 s
+time budget. Our method and SuperNav are evaluated using
+GPT-5.6-terra. Our method achieves the highest SR and
+SPL.
+Single-object (150) Multi-object (150)
+Method </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate instance navigation on HM3D-OVON [29] and
+Habitat-GS [24].
+SuperNav-1.5 performs strongly on the 120 episodes in
+HM3D-OVON val-unseen split (Tab. 1). For a fair compar-
+ison, we group methods by their evaluation budget. Among
+methods evaluated with a 500-step budget, our method
+achieves the highest reported SR and SPL at the 1 m thresh-
+old. For the 3600 s agentic comparison, all methods use
+GPT-5.6-terraas the reasoning model. Our method
+again achieves the highest reported SR and SPL, outper-
+forming SuperNav, which relies on the agent&#x27;s interaction
+history, and HarnessVLN, which maintains event memory
+and a spatiotemporal graph.
+Our method improves more clearly when navigation
+requires retaining information across multiple targets in
+Habitat-GS benchmark. On the 150 single-object tasks in
+Tab. 2, it reaches 79.33% SR and 0.4246 SPL, exceeding
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cat Frame
+I‛m inside area blue-bedroom.
+I‛m not localized now, so I‛ll
+follow the semantic route first.
+query(&quot;cat frame&quot;)
+   -&gt; node: 11
+relocalization(&quot;8&quot;)
+I‛m inside framed-hall.
+Waiting for localization.
+I‛ll continue the semantic
+route.
+relocalization(&quot;3&quot;)
+Relocalized now.
+Navigate to 11.
+navigate_to(&quot;11&quot;);
+Cat frame found.
+Figure 4.Multi-session navigation with memory.The agent infers its location according to current observations. After relocalization,
+the geometric navigation tool moves the robot directly to the remembered place.
+Table 3.Progress through ordered multi-object tasks on
+Habitat-GS [24].SR i denotes the success rate at theith target.
+The number of eligible tasks is shown for each target index.
+Multi-object navigation
+MethodSR 1 ↑SR 2 ↑SR 3 ↑SR 4 ↑SR 5 ↑
+Eligible tasks 150 150 112 75 38
+NaVid [33] 40.00 6.67 2.68 1.33 0.00
+Uni-NaVid [32] 36.67 4.00 1.79 1.33 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.00
+StreamVLN [22] 22.00 3.33 0.89 0.00 0.00
+OmniNav [25] (Action Former) 44.00 11.33 1.79 1.33 0.00
+SuperNav [34] + Learned Executor86.00 63.3352.68 42.67 34.21
+SuperNav [34] + Geo-based Executor 85.33 62.00 48.21 38.67 39.47
+Ours 82.6763.33 59.82 56.00 60.53
+SuperNav on both metrics. On the 150 multi-object tasks,
+the improvement is substantially larger: SR increases from
+34.00% to 52.00%, while SPL rises from 0.1388 to 0.2494.
+The larger multi-object gain is consistent with the intended
+role of persistent spatial memory. Fig. 3 provides a qualita-
+tive example of ordered multi-object navigation.
+The target-wise results in Tab. 3 show where this gain
+emerges. Our method achieves the highest success rates
+on targets three through five. At the fifth target, it reaches
+60.53% SR, compared with 39.47% for SuperNav with the
+geometry-based executor. This trend indicates that the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unlike instance navigation with explicit object goals,
+demand-driven navigation requires the agent to infer all ob-
+jects that satisfy a user need and then navigate to them.
+We evaluate SuperNav-1.5 on Demand-Bench [2] in AI2-
+THOR [12], which contains 70 single-object and 130 multi-
+object episodes, for 200 episodes in total. As shown
+in Tab. 4, SuperNav-1.5 achieves 61.00% SR and 0.3867
+SPL. The SR gain over SuperNav is modest at 1.50 points,
+whereas SPL improves by 0.2066, showing a substantially
+larger gain in navigation efficiency.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next test whether memory acquired in Session 1 im-
+proves navigation in Session 2. In Session 2, the agent in-
+herits the first session&#x27;s memory and searches for the same
+Table 4.Demand-driven navigation on Demand-Bench [2]To-
+tal 70 single-object and 130 multi-object episodes. All methods
+are evaluated with a 3600 s time budget. Our method and Super-
+Nav are evaluated usingGPT-5.6-terra. Our method achieves
+the highest SR and SPL.
+Method SR↑SPL↑
+NaVid [33] 17.00 0.0920
+Uni-NaVid [32] 25.00 0.0943
+StreamVLN [22] 25.50 0.0775
+OmniNav [25] 37.50 0.1213
+SuperNav [34] 59.50 0.1801
+Ours61.00 0.3867
+Table 5.Multi-session performance under unchanged (A) and
+changed (B) spawn positions.Session 2 reuses memory from
+Session 1 if marked &quot;with memory.&quot; Memory improves multi-
+session performance whether the spawn position is unchanged or
+changed between sessions.
+Session Spawn Position </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SR↑SPL↑
+Session 1 A 79.33 0.4246
+Session 2 (with memory) A82.67 0.5195
+Session 2 (no memory) B 78.00 0.4364
+Session 2 (with memory) B82.00 0.5022
+objects. We evaluate both an unchanged spawn position
+(A) and a different spawn position (B). In both settings, the
+agent is not given its initial location and must align its cur-
+rent observations with the stored map before reusing prior
+memory. We use 150 episodes from the Habitat-GS single-
+object split as the test set.
+The changed-spawn comparison provides the clearest
+controlled measure of memory reuse (Tab. 5). At position
+B, enabling memory raises SR from 78.00% to 82.00% and
+SPL from 0.4364 to 0.5022. When both sessions start from
+position A, the second session likewise improves over the
+first, from 79.33% to 82.67% SR and from 0.4246 to 0.5195
+SPL. The SPL gains in both settings show that the agent
+reuses prior scene knowledge to </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct three complementary ablation analyses. Us-
+ing 40 tasks randomly sampled from the Habitat-GS single-
+object split under the changed-spawn multi-session setting,
+we first quantify the contributions of the major system com-
+ponents and assess compatibility across reasoning models
+(Tab. 6). We then compare our structured spatial memory
+with an alternative memory design on all 150 Habitat-GS
+multi-object tasks.
+Main component ablation.For the component ablation,
+we retainGPT-5.6-terraas the reasoning model. We
+first assess whether structured memory nodes must be cou-
+pled with a geometric map. Removing agent-maintaned
+memory nodes while providing the plain occupancy map
+reduces SR by 5 points and SPL by 0.0695, providing di-
+rect evidence that structued semantic information benefits
+multi-session navigation. Removing the annotated occu-
+pancy map and the geometric navigation tool </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for reaching
+stored locations, while retaining the memory-node tools, re-
+Table 6.Multi-session ablation of memory node, occupancy
+mapping, relocalization, and reasoning models.
+Variant SR↑SPL↑
+w/o memory nodes 77.50 0.4634
+w/o occupancy map 70.00 0.3563
+w/o reloc 72.50 0.3622
+w/o agent-guided reloc 77.50 0.4381
+Ours (GPT-5.6-terra [17])82.50 0.5329
+Ours (KIMI-k3-256k [11]) 85.00 0.4091
+Ours (GLM-5.3-flash [8]) 82.50 0.4429
+duces SR from 82.50% to 70.00% and SPL from 0.5329 to
+0.3563, demonstrating the importance of explicit geometry
+for efficient memory reuse.
+We next assess the contribution of agent-guided relocal-
+ization. Thew/o relocvariant disables both geometric and
+agent-guided relocalization, leaving the agent with only the
+static prior map and memory nodes. Its SR and SPL de-
+crease to 72.50% and 0.3622, respectively, indicating that
+geometrically localizing the robot within </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the prior map is
+7
+Table 7.Comparison of memory designs on Habitat-GS multi-
+object navigation.
+Method SR↑SPL↑
+SuperNav [34] 34.00 0.1388
+SuperNav + HarnessVLN [5] 35.33 0.1797
+SuperNav + Ours52.00 0.2494
+necessary for multi-session navigation. Thew/o agent-
+guided relocvariant retains global geometric relocalization
+but removes agent guidance. Its lower SR and SPL show
+that the agent-provided area prior further improves multi-
+session navigation.
+Reasoning model compatibility.To assess compat-
+ibility with different reasoning models, we replace
+GPT-5.6-terrawithKIMI-k3-256k[11] and
+GLM-5.3-flash[8].KIMI-k3-256kachieves
+85.00% SR and 0.4091 SPL, whileGLM-5.3-flash
+achieves 82.50% SR and 0.4429 SPL. These results indicate
+that the navigation system and spatial memory design are
+not tied toGPT-5.6-terrain this setting.
+Comparison with Another Memory Design.To isolate
+the effect of memory </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>design, we compare our structured
+spatial memory with that of HarnessVLN [5], which main-
+tains event memory and a separate spatiotemporal graph.
+We integrate the HarnessVLN memory design into Super-
+Nav to retain the same camera configuration and geometry-
+based executor used by SuperNav-1.5. As shown in Tab. 7,
+the HarnessVLN memory improves both SR and SPL over
+the original SuperNav on multi-object navigation, but its
+gains remain smaller than those achieved by our design.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We propose SuperNav-1.5, an agentic navigation system
+equipped with structured spatial memory for efficient navi-
+gation across sessions and successive object goals. The an-
+notated occupancy map provides a unified interface through
+which the agent accesses spatial memory, while agent-
+maintained memory nodes selectively retain scene knowl-
+edge. Experiments on instance-navigation and demand-
+driven benchmarks, as well as in multi-session settings,
+show that our method achieves higher success rates and
+greater path efficiency.
+Limitations.The occupancy map and corresponding ge-
+ometric navigation tool depend on accurate LiDAR or depth
+observations and odometry estimates. Sensor errors or
+odometry drift may distort the reconstructed geometry. Im-
+proving the long-term stability of this geometry is an im-
+portant direction for future work.
+LLM Usage Statement
+GPT-5.6-solwas used as a </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unless stated otherwise, all navigation experiments use
+GPT-5.6-terrawith high reasoning effort. Alternative-
+model ablations retain high reasoning effort and change
+only the policy model. Each episode is run once in an iso-
+lated session. The agent receives only the public task in-
+struction, RGB observations, and tools enabled for that con-
+dition. Target coordinates, evaluator geometry, approved
+viewpoints, reference paths, and success feedback remain
+hidden from the agent.
+An episode is complete only when the agent issues an
+explicit STOPaction. Failed episodes because of infrastruc-
+ture failures, such as simulator or upstream model provider
+errors, are retried.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>InteriorGS single-object navigation.An episode suc-
+ceeds when the agent issues STOPand its final saved posi-
+tion is at a navmesh-geodesic distance strictly below1.0 m
+from at least one approved viewpoint for the target. Only
+the final position determines success. Encountering the tar-
+get earlier does not count if the agent subsequently moves
+away. We report success rate (SR) and success weighted by
+path length (SPL), where the per-episode SPL is
+SPLi =S i
+Li
+max(Li, Pi) .(2)
+Here,S i is the binary success indicator,L i is the frozen
+shortest-path reference distance, andP i is the accumulated
+length of the saved trajectory through STOP. We compute
+path length directly from consecutive saved poses without
+trajectory interpolation. All methods are evaluated with a
+3600 s time budget.
+InteriorGS ordered multi-object navigation.Targets
+must be completed in the specified order. The </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evalua-
+tor scans the saved trajectory chronologically and com-
+pletes the active target at the first recorded position whose
+navmesh-geodesic distance to an approved target viewpoint
+is strictly below1.0 m. A single position may complete
+multiple consecutive targets when it lies within all corre-
+sponding acceptance regions. Visiting a later target before
+it becomes active does not complete that target. Full-task
+success requires completing every target and then issuing
+STOP. All methods are evaluated with a 3600 s time bud-
+get.
+Besides full-task SR and sequential SPL, we report the
+ordered completion fraction and prefix metricsSR k and
+SPLk. Thek-th prefix cohort includes every episode con-
+taining at leastktargets, rather than only episodes contain-
+ing exactlyktargets.
+Demand-bench.Demand-bench evaluates roles in the se-
+rialized order of the releasedgoal graph. At every </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>saved
+pose, including the initial pose, the evaluator considers only
+the active role and selects its nearest unused admissible
+object. Exact distance ties are resolved by object iden-
+tifier. Distance is measured in the horizontal plane from
+the agent&#x27;s(x, z)position to the nearest point on the ob-
+ject&#x27;s runtime AI2-THOR axis-aligned bounding-box foot-
+print. The active role is completed when this distance is at
+most2.0 m. An object cannot satisfy more than one role,
+although one pose may complete several consecutive roles
+using different objects.
+Acceptance depends only on this geometric rule. Full-
+task success requires completing every role and issuing
+STOP. Path length is accumulated in the horizontal plane,
+and SPL uses the frozen globally optimal route for the com-
+plete task. All methods are evaluated with a 3600 s time
+budget.
+HM3D-OVON.Success is determined by the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +482,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

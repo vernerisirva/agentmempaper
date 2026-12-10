@@ -13,18 +13,18 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Off-Policy Hindsight Distillation</h1>
-          <p class="hero-copy">Sarthak Harne, Yash Pandya, Akshay Nambi</p>
+          <p class="hero-copy">Sarthak Harne, Yash Pandya, Akshay Uttama Nambi</p>
           <div class="paper-detail-actions">
-            <a class="paper-link" href="https://arxiv.org/abs/2612.08251v1">Open paper</a>
+            <a class="paper-link" href="https://arxiv.org/abs/2612.08251">Open paper</a>
             <a class="paper-detail-link" href="off-policy-hindsight-distillation-acac8882.json">Download paper JSON</a>
           </div>
         </header>
         <section class="paper-detail-layout">
           <section class="detail-panel">
             <p class="section-kicker">Authors</p>
-            <p>Sarthak Harne, Yash Pandya, Akshay Nambi</p>
+            <p>Sarthak Harne, Yash Pandya, Akshay Uttama Nambi</p>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Publication/date metadata</p>
@@ -40,7 +40,7 @@
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
             <ul><li>Hugging Face Daily Papers</li><li>OpenAlex</li><li>arXiv</li></ul>
-            <div class="secondary-links"><a href="https://doi.org/10.48550/arxiv.2612.08251">DOI</a><a href="https://arxiv.org/abs/2612.08251">arXiv</a><a href="https://openalex.org/W7247812772">OpenAlex</a></div>
+            <div class="secondary-links"><a href="https://doi.org/10.48550/arxiv.2612.08251">DOI</a><a href="https://openalex.org/W7247812772">OpenAlex</a></div>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Why included</p>
@@ -52,16 +52,411 @@
             <p>Reinforcement learning with outcome rewards, as in GRPO, assigns the same scalar reward to every token in a trajectory, which gives a sparse and increasingly weak learning signal on long, multi-turn agentic tasks. On-policy distillation (OPD) supplies a dense, per-token signal from a teacher&#x27;s log-probabilities. How...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a clear, well-motivated algorithmic contribution that solves a practical efficiency bottleneck in dense reward distillation for RL post-training. Experimental execution, baseline comparisons, compute cost profiling, and ablation analyses are thorough and sound.</p>
+      <p>The authors explicitly acknowledge limitations, including evaluating a single 8B base model family, running one seed per configuration due to compute limits, focusing on binary verifiable task rewards, and requiring additional memory to retain teacher checkpoints.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:45:28.827242+00:00.</p>
+        <p>Coverage: 83247 of 83247 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning with outcome rewards, as in GRPO, assigns the same
+scalar reward to every token in a trajectory, which gives a sparse and increas-
+ingly weak learning signal on long, multi-turn agentic tasks. On-policy distilla-
+tion (OPD) supplies a dense, per-token signal from a teacher&#x27;s log-probabilities.
+However, it requires a teacher trained in a separate run and a second set of stu-
+dent rollouts, roughly doubling training cost. We propose Off-Policy Hindsight
+Distillation (OPHD), which obtains a dense signal within a single GRPO run. A
+teacher trains with GRPO as usual, while the student generates no rollouts of its
+own and instead replays the teacher&#x27;s batches in order, with importance weight-
+ing to correct for the off-policy data. At fixed intervals, the teacher checkpoint is
+frozen as a look-ahead teacher that has already trained on the batches the student
+replays. </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This teacher scores every token with a bounded, normalized advantage
+that can train the student on its own or shape the verifiable task reward without re-
+versing its sign. We extend the method to multiple domains (MOPHD), with one
+online teacher per domain. On Qwen3-8B across instruction following, search
+QA, andτ 2-bench, MOPHD improves mean accuracy by+3.2points (9%rela-
+tive) over GRPO and+2.0points (5%relative) over multi-teacher OPD, at1.15×
+GRPO&#x27;s training time versus1.99×for MOPD. With a single teacher, verifier-
+shaped OPHD improvesτ 2-bench multi-turn tool use by+8.5points (28%rela-
+tive) over GRPO in mixed-domain training at1.19×its cost, and by+5.5points
+(16%relative) in single-domain training at1.24×its cost.OPHD is a drop-in
+replacement for GRPO that requires no pre-trained teacher to get dense re-
+wards.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>non-thinking instruct checkpoints or already-saturated single-turn
+math and QA benchmarks [Hübotter et al., 2026, Zhao et al., 2026, Feng et al., 2024], we evaluate
+strictly in thinking mode on realistic, high-headroom post-training workloads where long reason-
+ing traces expose sparse-reward and PI failures. On Qwen3-8B, we test both single-domain and
+mixed-domain RL across instruction following, multi-turn search QA, and interactive tool calling
+(τ 2-bench), reportingmean@4accuracy against seven baselines alongside full wall-clock timing.
+Verifier-shaped OPHD achieves the highest domain average across all three single-domain runs
+(1.19×to1.24×GRPO step time vs.2.02×to2.10×for OPD), while distillation-only MOPHD
+achieves the highest mixed-domain accuracy (38.9%vs.35.7%GRPO and36.9%MOPD) at1.15×
+step time vs.1.99×for MOPD (Figure 2).
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our main contributions are as follows:
+•OPHD and MOPHD.We introduce a self-distillation method that converts sparse GRPO out-
+comes into dense per-token supervision via buffered look-ahead teacher replay with off-policy
+importance weighting, without requiring a pre-trained teacher, along with a multi-teacher exten-
+sion (MOPHD) using one online teacher per domain and gradient-accumulated student updates.
+•A bounded token score and sign-preserving outcome shaping.We replace unbounded raw log-
+probability differences with a clipped, normalized token score and distinguish using it alone from
+combining it with the GRPO outcome advantage so token credit is reweighted without reversing
+the verifiable outcome sign. With a fixed teacher, the bounded score alone improves over standard
+OPD by+1.4points on instruction following and+1.8points on search QA (with−0.8points on
+tool </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Off-Policy Hindsight Distillation (OPHD) turns a standard GRPO training loop into a source of
+dense per-token supervision without requiring a pre-trained teacher or a second set of rollouts. Start-
+ing from the same initial checkpoint, training proceeds in repeating windows ofLsteps. In each
+window, a teacher policy first runs ahead forLsteps of standard GRPO, generating rollouts, receiv-
+ing verifiable outcome rewards, and updating its weights. At the end of the window, we freeze this
+updated teacher checkpoint and use its log-probabilities to score every token of the trajectories gen-
+erated during the window. A student policy then replays those exact batches in chronological order
+without generating any rollouts of its own, using off-policy importance weighting relative to each
+batch&#x27;s generating teacher and per-token advantages derived from the frozen look-ahead teacher.
+Because </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The rollouts generated by the teacher throughout the window are reused in order of generation to
+compute a per-token distillation scoreD i,t. This rollout reuse is the main source of OPHD&#x27;s time
+and compute efficiency:
+ψi,t := logπ (L)T (y(i)t |h i,t)−logπ bS(y(i)t |h i,t),(2)
+ˆψi,t := clip(ψi,t,−C, C)C ,(3)
+Di,t :=sg[ ˆψi,t].(4)
+Herey (i)t is the sampled token at positiont,h i,t denotes the context containing the input prompt
+and all previously generated tokens, sg[·]is the stop-gradient operator, andCis the clipping hyper-
+parameter. By construction,| ˆψi,t| ≤1, soDi,t ∈[−1,1].
+UsingD i,t, we construct two per-token advantagesA i,t to train the student, corresponding to our
+distillation-only variant OPHD (D) and verifier-plus-distillation variant OPHD (V+D):
+Ashapei,t =D i,t, A vershapei,t =A i +|A i| ·Di,t.(5)
+Scaling the bounded scoreD i,t by|A i|keeps both components on the same </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scale and preserves the
+sign of the verifiable outcome advantageA i: sinceD i,t ∈[−1,1], token-level shaping modulates
+credit within[0,2A i]whenA i &gt;0and[2A i,0]whenA i &lt;0, without reversing the outcome
+direction.
+To correct for replaying off-policy teacher trajectories, the importance ratio is defined relative to the
+generating teacher policyπ bT :
+ρi,t = πbS(y(i)t |h i,t)πbT (y(i)t |h i,t) .(6)
+This advantage and importance ratio are plugged into the standard PPO clipped surrogate objective:
+LOPHD =E[min(ρ i,t ·A i,t,clip(ρ i,t,1−ϵ,1 +ϵ)·A i,t)].(7)
+The student maximizesL OPHD over theLreplayed batches in the window.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>When models are trained on multiple domains, a training batch typically contains a mixture of
+prompts from different domains [Ma et al., 2026]. OPHD can be applied directly in this setting with
+a single teacher trained on mixed batches. To extend OPHD to MOPHD (Figure 3), we instead use
+domain-pure batches containing tasks from only one domain, interleaving them so that each student
+update consists of one batch from each domain.
+6
+In this multi-teacher setting, we initialize one domain teacherπ Td per domaind. Within each train-
+ing window,π Td generates and updates onLdomain-pure batches from domaind, and its frozen
+window-end checkpointπ (L)Td provides distillation scores for that domain. Each student step replaysone batch from every domain, accumulating gradients across domains before taking a parameter
+update. Keeping batches domain-pure ensures consistent sample counts per teacher </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Three main components separate GRPO, OPD, and OPHD in compute and wall-clock time per step:
+• Rollout generation,t gen: time spent generating trajectories.
+• Weight update,t update: time spent computing gradients and updating model weights.
+• Scoring,t score: time spent in a forward pass to compute token log-probabilities (for impor-
+tance ratios or per-token distillation advantages).
+In LLM RL, these followt gen ≫t update &gt; tscore. The per-step costs on a single domain are therefore:
+tGRPO =t gen +t update +t score,(11)
+tOPD = 2t gen + 2t update + 3t score,(12)
+tOPHD =t gen + 2t update + 3t score.(13)
+In OPHD, the three scoring passes correspond to the generating teacher log-probabilitieslogπ bT ,
+the frozen look-ahead teacher log-probabilitieslogπ (L)T , and the student log-probabilitieslogπ bS.
+Because rollout generation dominates total time and is never repeated for the student, we </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rigorous evaluation is especially important for RL and self-distillation methods, where narrow ex-
+perimental setups can produce gains that fail to hold in realistic post-training pipelines. Much of
+the recent literature building on SDPO and OPSD [Hübotter et al., 2026, Zhao et al., 2026] eval-
+uates primarily on instruction-tuned (non-thinking) checkpoints or leaves training and evaluation
+reasoning modes mismatched [Penaloza et al., 2026, Yu et al., 2026, Wang et al., 2026, Xu et al.,
+2026]. Similarly, many studies focus on single-turn mathematics or standalone QA benchmarks that
+modern model families such as Qwen3 have already been heavily post-trained on [Team, 2025], or
+combine self-distillation with GRPO using small distillation weights that make it hard to isolate the
+incremental contribution of dense supervision [Xia et al., 2026, Wang et al., 2026, Lu et al., 2026,
+Yang et al., </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>or separate competing methods.
+•High-headroom practical domains and retention checks.Rather than optimizing on already-
+saturated math or standalone coding benchmarks, we target three practical domains where mean-
+ingful headroom remains: verifiable instruction following, multi-turn tool-based search QA, and
+dual-control agentic tool calling (τ 2-bench), evaluated both individually and in a balanced mixed-
+domain RL mixture. We reserve math, coding, and general QA benchmarks as out-of-domain
+retention checks (Table 7).
+•Controlled baselining and low-variance evaluation.We compare all seven external baselines
+alongside fixed-teacher ablations under the exact same starting checkpoint, difficulty-filtered train-
+ing splits, verifier harnesses, and wall-clock accounting. To reduce sampling noise across long,
+stochastic rollouts, every validation score is reported asmean@4(averaged over 4 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate across three practical reasoning domains: Instruction Following (IF), Tool-based Search
+(Search), and Agentic Tool Call (ATC). These domains span single-turn constraint satisfaction
+through long-horizon, multi-turn tool execution, and test policy improvement rather than parametric
+knowledge memorization. Table 1 summarizes the training and validation splits for each domain.
+Table 1: Training and validation data per domain. Each Search-QA validation set is a seeded random
+sample of at most 128 questions.
+Domain Train dataset #Train Validation dataset #Val
+Instruction Following Nemotron-RL IF 1,720 Nemotron-RL IF (test) 500IFBench 300
+Tool-based Search
+NQ 1,045 NQ 128TriviaQA 128
+HotpotQA 1,882 PopQA 128HotpotQA 128
+2WikiMultiHopQA 128
+MuSiQue 128
+Bamboogle 125
+Agentic Tool Call AReaL-τ 2 999
+AReaL-τ 2 (held-out) 100
+τ 2-bench Airline 50
+τ 2-bench Retail 114
+τ 2-bench Telecom </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate both OPHD student objectives from Eq. 5: distillation only, OPHD (D) (A shapei,t ), and
+verifier plus distillation, OPHD (V+D) (Avershapei,t ). We use a look-ahead window ofL= 8steps for
+single-teacher OPHD; in Mix RL MOPHD, each of the three domain teachers updates on 8 domain-
+pure batches per window, and the student accumulates gradients across one batch per domain for 8
+student updates per window.
+We compare against seven external baselines: GRPO [Shao et al., 2024], OPD [Agarwal et al., 2024],
+MOPD [Ma et al., 2026] (Mix RL only), SDPO [Hübotter et al., 2026], SAF-OPD [Ding et al., 2026],
+RLSD [Yang et al., 2026], and SDAR [Lu et al., 2026], using official code for SDPO and SDAR and
+faithful re-implementations for the rest. To isolate our bounded token scoreD i,t from online replay,
+we also run fixed-teacher ablations (OPD advantage via Eq. 5 and MOPD advantage via Eq. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8) with
+pre-trained GRPO teachers, withoutA i or look-ahead windows. Each run is evaluated once at its
+final validation checkpoint usingmean@4accuracy (4 rollouts per prompt).
+All runs use batch size 32,G= 8rollouts per prompt, and clipping thresholdC= 0.005(clipping
+roughly 20% of tokens to bound advantage outliers without blocking gradients, which flow through
+ρi,t in Eq. 6). We train for 1 epoch on IF and Search, and 2 epochs on ATC (which has fewer
+tasks) and Mix RL (186 steps, validated every 20 steps through step 180). All baselines, teacher
+updates, fixed-teacher ablations, and OPHD (D) student updates use a learning rate of10 −5, while
+OPHD (V+D) and MOPHD (D) use higher student learning rates (2×10 −5 to5×10 −5). Complete
+optimization settings, baseline hyperparameters, and per-setting learning rates appear in Appendix B
+(Tables 10 and 11).</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 and Figure 4 report domain-average accuracy and normalized step time in mixed-domain
+training (full per-dataset accuracies and standard errors appear in Appendix A, Table 9).MOPHD
+(D)achieves the highest overall accuracy at38.9%, outperforming GRPO by+3.2points, OPD by
++3.1points, MOPD by+2.0points, and the base model by+9.6points. Single-teacherOPHD
+(V+D)reaches38.2%overall, also outperforming every external baseline including SAF-OPD
+(37.5%), whileOPHD (D)matches SAF-OPD (37.5%) at roughly half the step time. As Figure 4
+illustrates, MOPHD (D) and OPHD (V+D) dominate the top-left Pareto frontier near GRPO&#x27;s step
+time (1.15×–1.19×), whereas separate-teacher methods cluster near2×.
+Looking across individual domains, the gains on instruction following (IF) and agentic tool calling
+(ATC) stand out. MOPHD (D) leads IF by a wide margin (44.6%vs.40.2%for GRPO), while on
+the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>long-horizon ATC tasks, GRPO (29.9%) and OPD (29.6%) make limited progress whereas both
+OPHD (D) (37.9%) and OPHD (V+D) (38.4%) improve by+8.0to+8.5points over GRPO. By
+contrast, privileged-information self-distillation struggles on long-horizon domains: SDPO drops
+well below GRPO on Search (23.5%vs.37.0%) and ATC (26.1%vs.29.9%), and RLSD falls
+behind GRPO on ATC (27.2%).
+Mix RL Takeaway:MOPHD (D) reaches the highest overall accuracy (38.9%,+3.2pts over GRPO
+and+2.0pts over MOPD) at1.15×GRPO step time (vs.1.99×for MOPD), while single-teacher
+OPHD (V+D) hits38.2%(+8.5pts onτ 2-bench) at1.19×.
+Table 2: Mixed-domain RL: domain-average accuracy (%) and relative step time (nGRPO). Best
+accuracy per column is inbold. Per-dataset results with standard errors appear in Table 9. †Includes
+GRPO teacher training time.
+Accuracy Time
+Method IF Search ATC Avg nGRPO
+Qwen3-8B (Thinking) 34.2 30.0 23.9 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>29.3 –
+Baselines
+GRPO 40.2 37.0 29.9 35.7 1.00×
+OPD† 40.4 37.4 29.6 35.8 2.01×
+MOPD† 39.8 36.2 34.6 36.9 1.99×
+SDPO 39.1 23.5 26.1 29.6 1.21×
+SAF-OPD† 40.037.834.6 37.5 2.09×
+RLSD 41.0 36.7 27.2 35.0 1.07×
+SDAR 38.6 37.2 35.7 37.2 1.15×
+Ours
+OPD advantage† 41.2 36.0 30.0 35.7 2.01×
+MOPD advantage† 40.4 36.1 33.6 36.7 2.01×
+OPHD (D) 38.6 36.0 37.9 37.5 1.15×
+OPHD (V+D) 38.4 37.8 38.4 38.2 1.19×
+MOPHD (D) 44.6 37.0 35.1 38.9 1.15×
+1.0× 1.25× 1.5× 1.75× 2.0× 2.25×
+30
+32
+34
+36
+38
+40</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next evaluate single-domain training on Instruction Following (Table 3), Tool-based Search (Ta-
+ble 4), and Agentic Tool Calling (Table 5); base Qwen3-8B scores in each table come from indepen-
+dentmean@4runs within each domain harness (within sampling standard error of Table 2). Across
+all three domains,OPHD (V+D)achieves the highest average accuracy of any method while running
+in1.19×to1.24×GRPO&#x27;s step time (compared to2.02×to2.10×for OPD and SAF-OPD).
+Figure 6 summarizes the single-domain accuracy-versus-compute frontier across all three domains,
+confirming that OPHD (V+D) consistently dominates the top-left frontier at1.19×–1.24×GRPO
+step time while OPD and SAF-OPD cluster above2×. Unlike SAF-OPD [Ding et al., 2026] (sep-
+arate teacher at&gt;2×cost), RLSD [Yang et al., 2026] (reference answers), and SDAR [Lu et al.,
+2026] (skill libraries and bandit retrieval), OPHD and MOPHD </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OPHD (D)
+SDAR
+GRPO
+SDPO
+RLSD
+SAF-OPD
+OPD
+Time (nGRPO)
+(c) ATCτ 2 (Table 5).
+Figure 6: Single-domain accuracy vs. relative step time (nGRPO) across all three domains (higher
+and further left is better). OPHD (V+D) leads every domain at1.19×–1.24×GRPO time, while
+OPD and SAF-OPD require over2×.
+Single-Domain Takeaway:OPHD (V+D) leads all three domains, beating GRPO by+4.2pts on IF
+(42.4%),+1.6pts on Search (38.5%), and+5.5pts onτ 2-bench (39.8%) at1.19×–1.24×GRPO
+step time (vs.&gt;2×for OPD and SAF-OPD).
+11
+Instruction Following (Table 3).OPHD (V+D) reaches42.4%average accuracy, outperforming
+GRPO (38.2%) by+4.2points, the strongest external baseline SAF-OPD (40.3%) by+2.1points,
+and the base model (34.6%) by+7.8points, at1.19×GRPO step time (vs.2.08×for OPD and SAF-
+OPD). Gains hold both in-domain on Nemotron-IF (48.1%vs.43.3%GRPO) and out-of-distribution
+on IFBench (36.7%vs.33.1%). </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Comparing OPHD (V+D) (42.4%) against OPHD (D) (37.6%)
+shows that anchoring token shaping to the verifiable outcome advantage is particularly valuable for
+strict constraint-following tasks.
+Table 3: Single-domain instruction following:mean@4accuracy (%) and relative step time
+(nGRPO). Best per column inbold. †Includes GRPO teacher training time.
+Accuracy Time
+MethodNemotron-IF IFBench Avg nGRPO
+Qwen3-8B (Thinking) 36.9 32.3 34.6 –
+Baselines
+GRPO 43.3 33.1 38.2 1.00×
+OPD† 43.6 32.7 38.2 2.08×
+SDPO 38.4 32.1 35.3 1.12×
+SAF-OPD† 44.1 36.5 40.3 2.07×
+RLSD 45.0 33.4 39.2 1.08×
+SDAR 45.9 34.4 40.2 1.08×
+Ours
+OPD advantage† 43.9 35.2 39.6 2.09×
+OPHD (D) 42.1 33.0 37.6 1.17×
+OPHD (V+D) 48.1 36.7 42.4 1.19×
+Tool-based Search (Table 4).OPHD (V+D) reaches38.5%(+1.6over GRPO,+3.9over OPD,
++8.6over base) at1.23×step time (vs.2.10×for OPD), and even OPHD (D) (37.6%) beats every
+baseline. Gains are </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strongest on OOD multi-hop QA (PopQA34.6%, 2WikiMultiHopQA37.1%,
+MuSiQue15.0%), whereas OPD (34.6%), RLSD (34.6%), and SDPO (28.7%) trail GRPO.
+Table 4: Single-domain tool-based search:mean@4accuracy (%) and relative step time (nGRPO).
+Best per column inbold. †Includes GRPO teacher training time. §2-epoch run evaluated at step 100
+(≈1epoch).
+Accuracy Time
+MethodNQ Triv Pop Hotp 2Wk MuS Bam Avg nGRPO
+Qwen3-8B (Thinking) 27.0 57.8 22.9 32.0 18.9 9.6 41.4 29.9 –
+Baselines
+GRPO 34.0 62.1 30.9 39.6 31.6 14.1 46.0 36.9 1.00×
+OPD† 33.4 61.6 29.7 31.8 31.2 11.4 42.8 34.6 2.10×
+SDPO 26.2 54.5 22.9 31.4 21.1 9.2 35.8 28.7 0.98×
+SAF-OPD† 34.7 62.6 28.7 33.2 32.0 11.0 46.2 35.5 2.11×
+RLSD 31.5 60.1 30.8 33.4 33.3 11.6 41.2 34.6 1.27×
+SDAR§ 35.162.1 27.8 36.2 35.6 12.5 45.4 36.4 1.17×
+Ours
+OPD advantage† 33.8 62.7 30.340.831.1 13.3 43.0 36.4 2.10×
+OPHD (D) 32.0 63.7 32.8 38.9 35.7 13.3 47.0 37.6 </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.23×
+OPHD (V+D) 32.6 64.1 34.6 39.8 37.1 15.0 46.0 38.5 1.23×
+Agentic Tool Calling (Table 5).Our largest single-domain gain appears on the longest-horizon
+task: OPHD (V+D) reaches39.8%(+5.5over GRPO,+3.7over SAF-OPD,+15.8over base) at
+1.24×step time (vs.2.02×–2.06×for OPD/SAF-OPD), lifting both AReaL-τ 2 (51.5%) andτ 2-
+bench Airline (50.5%), Retail (37.7%), and Telecom (19.5%). OPHD (D) (36.1%,1.20×) matches
+SAF-OPD at much lower cost, while SDPO (26.9%) and RLSD (25.8%) drop sharply below GRPO.
+12
+Table 5: Single-domain agentic tool calling (τ 2):mean@4accuracy (%) and relative step time
+(nGRPO). Best per column inbold. †Includes GRPO teacher training time.
+Accuracy Time
+MethodAReaL-τ 2 Airline Retail Telecom Avg nGRPO
+Qwen3-8B (Thinking) 31.5 30.0 23.2 11.2 24.0 –
+Baselines
+GRPO 45.8 43.0 31.8 16.7 34.3 1.00×
+OPD† 45.5 45.0 34.0 16.4 35.2 2.02×
+SDPO 38.5 24.5 27.6 16.9 26.9 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.02×
+SAF-OPD† 45.5 45.5 34.9 18.4 36.1 2.06×
+RLSD 29.2 31.5 27.9 14.5 25.8 1.10×
+SDAR 38.0 41.037.9 22.4 34.8 1.22×
+Ours
+OPD advantage† 46.2 43.0 32.0 16.4 34.4 2.02×
+OPHD (D) 47.8 41.0 36.0 19.5 36.1 1.20×
+OPHD (V+D) 51.5 50.5 37.7 19.5 39.8 1.24×
+Bounded score isolation.Fixed-teacher OPD advantage isolates our bounded scoreD i,t, improv-
+ing over OPD by+1.4points on IF and+1.8on Search (with−0.8on ATC); adding look-ahead
+replay and verifier shaping in OPHD (V+D) adds a further+2.8,+2.1, and+5.4points at nearly
+half the step time.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prompt-level certainty. Table 6
+reports epistemic marker frequency per 1,000 thinking tokens: across all four settings, we find no
+suppression, with OPHD consistently increasing marker density over GRPO (statistically significant
+on IF at+2.10, Search at+3.72, andτ 2 at+0.82, and positive on Mixed at+0.98, with gains
+varying across marker categories and tasks). Weight-update hindsight thus preserves the exploratory
+deliberation that long-horizon thinking requires.
+Table 6: Epistemic markers per 1k thinking tokens ( ∗MOPHD (D)).Left:GRPO vs. OPHD (D).
+Right:∆with 95% CI.
+Task GRPO OPHD (D) ∆vs. GRPO[95% CI]
+IF 13.47 15.57+2.10[0.90, 3.36]
+Search 24.93 28.65+3.72[2.30, 6.07]
+τ 2 21.18 22.00+0.82[0.56, 1.09]
+Mixed∗ 17.29 18.27+0.98[−0.17, 2.46] −1 0 2 4 6
+IF
+Search
+τ 2
+Mixed∗ Preserved / increased
+∆markers / 1k tokens (95% CI)
+13</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because OPHD and MOPHD train the student on off-policy teacher trajectories, we test whether
+replay causes forgetting outside the training domains by evaluating the final Mix RL checkpoints
+(GRPO, MOPD, MOPHD (D)) against base Qwen3-8B across three unseen domains:General QA
+(300-sample MMLU-Pro [Wang et al., 2024b], GPQA-Diamond [Rein et al., 2023], SciKnowEval
+[Feng et al., 2024]),Math(AIME24 [Mathematical Association of America, 2024], AIME25 [Math-
+ematical Association of America, 2025], OlympiadBench [He et al., 2024], 300-sample DAPO-
+Math-17k [Yu et al., 2025, Open-R1 Team, 2025b]), andCode(MBPP+ [Austin et al., 2021, Liu
+et al., 2023], HumanEval+ [Chen et al., 2021, Liu et al., 2023], CodeElo [Quan et al., 2025], Live-
+CodeBench v6 [Jain et al., 2024], 300-sample Codeforces [Open-R1 Team, 2025a]).
+Table 7 shows that all three Mix RL methods dip comparably on General QA </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(60.3%–61.0%vs.
+62.9%base, with MOPHD (D) leading MMLU-Pro at69.2%), while improving strongly on Math
+and Code despite never training on either: MOPHD (D) leads Math (71.3%vs.63.4%base,68.3%
+AIME25) and gains+8.0points on Code (55.6%), confirming no notable forgetting beyond on-
+policy GRPO or MOPD.
+Table 7: Out-of-domain retention on General QA, Math, and Code.Left:accuracy (%); best Mix
+RL per row inbold.Right:domain-average∆(pts vs. base).
+Mix RL
+Domain Dataset Qwen3-8B GRPO MOPD MOPHD (D)
+General QA
+MMLU-Pro 70.2 67.3 67.569.2
+GPQA-D 59.5 58.158.956.3
+SciKnowEval 59.057.456.0 55.5
+Avg 62.9 61.0 60.8 60.3
+Math
+DAPO 79.186.986.1 86.2
+AIME24 67.5 71.774.2 74.2
+AIME25 53.3 65.8 65.868.3
+Olympiad 53.656.8 56.856.6
+Avg 63.4 70.3 70.7 71.3
+Code
+Codeforces 24.5 34.3 34.535.5
+MBPP+ 59.364.964.6 59.1
+HumanEval+ 80.580.179.9 78.8
+CodeElo 23.8 34.334.9 34.9
+LCBv6 50.0 70.170.469.6
+Avg 47.6 56.9 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To isolate the distillation signal directly without the outcome-reward term, we conduct all ablations
+starting from distillation-only OPHD (D) as the base configuration and summarize the results in
+Table 8 and Figure 7.
+Table 8: Ablation studies on OPHD (D): (a) component ablations on Search (mean accuracy
+across 7 Search-QA datasets), (b) GRPO reward correlation and gradient cosine similarity for the
+Gap/Learning decomposition on Search, and (c) look-ahead window size on IF and Search (Full:
+one window spanning all of training). Best accuracy per column is inbold.
+(a) Component ablations (Search).
+Variant Search
+Qwen3-8B 29.9
+Sign 0.0
+Shuffle 31.2
+OPHD Gap 37.0
+OPHD Learning 34.8
+On-Policy Student 37.1
+OPHD (D) 37.6
+(b) GRPO alignment (Search).
+Variantcorr m cosm
+OPHD (D) 0.707 0.424
+OPHD Gap−0.0060.231
+OPHD Learning 0.830 0.446
+(c) Window size.
+Variant IF Search
+Window 1 37.4 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because OPHD (D) trains purely on bounded token scoresD i,t over replayed teacher rollouts with-
+out explicit outcome rewards, a natural question is whether its gains come from genuine per-token
+credit assignment rather than trajectory replay or undirected regularization. To test this directly, we
+run two controlled perturbations on Search (Table 8a and Figure 7a).Shufflepreserves the exact
+multiset of distillation scores within each trajectory (and thus its sequence-level mean and variance)
+while randomly permuting them across token positions.Signpreserves every token position intact
+but negates the score to−D i,t.
+Reversing the sign causes complete model collapse (0.0%accuracy across all seven Search bench-
+marks), confirming that the direction of the look-ahead probability shift carries a strong, coherent
+learning signal. Shuffling avoids collapse because positive and negative scores </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introducedOff-Policy Hindsight Distillation (OPHD)and its multi-domain extension
+MOPHD, a self-distillation framework that turns sparse GRPO outcome rewards into dense per-
+token supervision without a pre-trained teacher, a value network, or extra student rollouts. Within
+each look-ahead window, an online GRPO teacher trains ahead and freezes its window-end check-
+point to score its own trajectories under the exact same input prefix, while the student replays those
+batches in order with off-policy importance weighting and a clipped, normalized token advantage
+(optionally shaped with the GRPO outcome). Evaluated in thinking mode on Qwen3-8B across in-
+struction following, multi-turn search QA, andτ 2-bench, verifier-shaped OPHD achieves the high-
+est accuracy in every single-domain run and distillation-only MOPHD leads mixed-domain training,
+outperforming GRPO, OPD, MOPD, and </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>self-distillation baselines at1.15×to1.24×GRPO&#x27;s step
+time (compared to roughly2×for OPD and MOPD). Our analyses further confirm that off-policy
+replay avoids out-of-domain forgetting on math, code, and general QA and preserves epistemic
+uncertainty markers during thinking.
+Limitations and future work.Our experiments evaluate a single 8B thinking model with one
+seed per run on binary verifiable tasks, and require holding an online teacher checkpoint alongside
+the student during window updates. In future work, we plan to combine hindsight replay with rubric-
+based or generative reward models and explore adaptive look-ahead windows.
+16</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Instruction Following Tool-based Search Agentic Tool Call (τ 2)
+MethodNemotron-IF IFBench AvgNQ Triv Pop Hotp 2Wk MuS Bam AvgAReaL-τ 2 Airline Retail Telecom Avg Overall
+Qwen3-8B (Thinking) 37.5±1.9 30.9±2.3 34.2±1.5 26.2±3.6 56.6±3.9 22.7±3.3 29.9±3.3 23.4±2.9 9.6±2.1 41.4±3.8 30.0±1.3 32.8±3.9 29.0±4.9 22.1±3.0 11.6±1.9 23.9±1.8 33.2
+Baselines
+GRPO 44.3±1.9 36.1±2.4 40.2±1.5 35.7±3.8 62.3±3.9 31.6±3.9 40.8±3.7 31.2±3.3 13.5±2.6 44.2±4.1 37.0±1.4 39.5±4.1 33.0±5.2 32.2±3.5 14.9±2.4 29.9±2.0 35.7±0.9
+OPD 45.1±2.0 35.7±2.3 40.4±1.5 36.7±3.8 62.5±3.9 29.9±3.742.8±3.730.5±3.2 13.9±2.7 45.8±4.0 37.4±1.4 40.2±3.9 32.5±4.6 27.4±3.3 18.4±2.8 29.6±1.9 35.8±0.9
+MOPD 45.4±2.0 34.2±2.3 39.8±1.5 31.4±3.7 62.7±3.8 30.5±3.7 39.6±3.8 32.4±3.3 14.3±2.7 42.8±3.9 36.2±1.4 43.2±4.0 39.0±5.4 38.4±3.7 17.8±2.6 34.6±2.0 36.9±1.0
+SDPO 42.6±1.9 35.6±2.2 39.1±1.5 28.7±3.7 41.0±4.1 17.2±3.1 18.0±3.0 27.5±3.6 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +477,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +493,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, openalex, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-09 18:11:22</li><li>Last seen by Paper Scout: 2026-12-09 19:36:59</li></ul>
+            <ul><li>Metadata sources: huggingface, openalex, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-09 18:11:22</li><li>Last seen by Paper Scout: 2026-12-10 19:26:22</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2612.08251</li><li>arXiv: 2612.08251</li><li>OpenAlex: W7247812772</li><li>Hugging Face Daily Papers IDs: 2612.08251</li><li>arXiv IDs: 2612.08251</li><li>OpenAlex IDs: W7247812772</li></ul>
           </section>
           <section class="detail-panel">
@@ -106,7 +501,7 @@
             <p><a href="off-policy-hindsight-distillation-acac8882.json">Download paper JSON</a></p>
             <details class="paper-more">
               <summary>Citation text</summary>
-              <p>Off-Policy Hindsight Distillation. Sarthak Harne, Yash Pandya, Akshay Nambi. 2026-12-04. https://arxiv.org/abs/2612.08251v1</p>
+              <p>Off-Policy Hindsight Distillation. Sarthak Harne, Yash Pandya, Akshay Uttama Nambi. 2026-12-04. https://arxiv.org/abs/2612.08251</p>
             </details>
           </section>
         </section>

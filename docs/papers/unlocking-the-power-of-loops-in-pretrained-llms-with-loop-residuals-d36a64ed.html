@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals</h1>
           <p class="hero-copy">Xuanlei Zhao, Hailun Xu, Kai Wang, Yang Luo, Yingxuan Ren, Zirui Zhu, Yuxuan Lou, Kun Xu, Yan Wang, Kanchan Sarkar, Yang You</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,448 @@
             <p>Looped Transformers iterate a shared block of layers to increase computation without adding parameters, offering stronger performance and test-time scaling. However, this power has so far required training from scratch and yielded only modest gains for LLMs. Finetuning existing models into loops is far cheaper, yet...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper demonstrates strong technical rigor with an adequately controlled experimental design, clear ablation studies, competitive baseline reimplementations, and transparent positioning against previous looped transformer approaches.</p>
+      <p>The authors explicitly disclose scope boundaries, noting that experiments focus on mathematical reasoning and code generation benchmarks, leaving general instruction following, RL alignment, and adaptive loop counts for future work.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:18:23.984805+00:00.</p>
+        <p>Coverage: 65728 of 65728 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped Transformers iterate a shared block of lay-
+ers to increase computation without adding param-
+eters, offering stronger performance and test-time
+scaling. However, this power has so far required
+training from scratch and yielded only modest
+gains for LLMs. Finetuning existing models into
+loops is far cheaper, yet also brings only marginal
+gains over SFT. We propose LoopRes, an effec-
+tive, scalable, and simple approach that turns
+loops into significant and consistent gains for pre-
+trained LLMs. Building on Attention Residuals,
+LoopRes lets each looped layer attend directly
+to the outputs of earlier loops. Since these out-
+puts are iterates of the same layers and become
+harder to tell apart, we give each a trainable loop-
+aware key that encodes its structural identity. At-
+tending to all earlier loops also lets layers skip
+intermediate ones, so we restrict each layer to a
+residual </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>window of the latest W loops, forcing
+1National University of Singapore 2Independent Researcher.
+Correspondence to: Xuanlei Zhao &lt;xuanlei.zhao@u.nus.edu&gt;,
+Yang You &lt;yangyou@nus.edu.sg&gt;.
+every loop to build incrementally on recent ones.
+Across 6 pretrained LLMs from 3 model families
+and 9 benchmarks, LoopRes delivers significant
+and consistent gains: at 2× compute, it improves
+Qwen3-1.7B-Base by 29.1% over SFT, more than
+doubling the gain of the state-of-the-art baseline.
+The gains hold on larger models up to 30B and
+across all three families. More importantly, from
+1.7B to 8B, LoopRes scales more steeply than
+SFT as compute grows, reaching a higher ceil-
+ing while needing less compute on long outputs.
+These results establish LoopRes as an effective
+looping approach, delivering both better perfor-
+mance and better test-time scaling.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layers and grow harder to tell
+apart as loops deepen. (ii)Early convergence.The At-
+tnRes weights converge early in finetuning, and because the
+keys come from similar outputs, the model cannot learn to
+tell sources apart before the pattern is set. (iii)Growing
+sources.Each loop adds new sources to the full attention
+window, so layers can shortcut to earlier loops, skipping
+intermediate ones.
+Based on these observations, we propose Loop Residuals
+(LoopRes), an effective, scalable, and simple approach that
+turns loops into significant and consistent gains for pre-
+trained LLMs. LoopRes builds on AttnRes and introduces
+two improvements. (i) It assigns each source a trainable,
+loop-aware key alongside its content key, encoding the struc-
+tural relationship of loops and layers. Because these keys
+are directly optimized, the model can learn to differentiate
+sources before the weights </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>converge. (ii) It restricts each
+layer to a residual window of the latest W loops. This elim-
+inates shortcuts to earlier loops, forces every loop to build
+incrementally on recent ones, and caps the overhead.
+Across 6 pretrained LLMs from 3 model families and 9
+math and code benchmarks, LoopRes delivers significant
+and consistent gains. On Qwen3-1.7B-Base at 2× compute,
+it improves the average score by 29.1% over SFT, more
+than doubling the gain of the SOTA baseline, and its gain
+continues to grow as loops deepen. The gains are consistent:
+LoopRes improves by 10.0% to 37.8% on the larger Qwen3-
+{4B,8B,30B-A3B}-Base, as well as on Qwen3.5 and Llama-
+3.2 from different families. Notably, LoopRes on the 4B
+backbone even surpasses SFT on the 8B one, showing that
+loops can bridge the gap to larger models.
+More importantly, LoopRes achieves better scaling at test
+time: from 1.7B to 8B, its </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ℓ1 ℓ2 ℓ3 ℓ4 ℓ5 ℓ6 ℓ7 ℓ8tokens next token
+loop L times
+prelude core coda
+Figure 4.The looped architecture of Huginn.The layers of an
+LLM are split into a prelude, a core, and a coda. The prelude and
+the coda run once, and the core runsLtimes.
+Looped language models.We adopt the looped architec-
+ture of Huginn (Geiping et al., 2025) as shown in Figure 4
+and build it from a pretrained LLM by splitting its layers
+into three consecutive parts: a prelude, a core, and a coda.
+The prelude runs once on the token embeddings and pro-
+duces p. The core then runs L times, and we call each run a
+loop, indexed by t∈ {1, . . . , L}. The coda runs once on the
+output of loop L to predict the next token, and the model is
+finetuned with the cross-entropy loss on this prediction.
+Attention Residuals.A standard Transformer feeds each
+sub-layer the residual stream. Attention Residuals (At-
+tnRes) (Kimi Team, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building on the analysis above, we propose LoopRes, an
+effective, scalable, and simple approach that turns loops into
+significant and consistent gains for pretrained LLMs. As
+illustrated in Figure 2c, LoopRes keeps the input-dependent
+mechanism of AttnRes and introduces two improvements:
+(i) It assigns each source a loop-aware key alongside its
+content key, which resolves the identity of each iterate. (ii)
+It restricts each layer to a residual window of the latest
+W loops, which bounds the number of sources as the loop
+deepens. Figure 9 provides PyTorch-style pseudo code.
+Loop-aware keys.We assign each source a loop-aware key
+kloops alongside its content key ks = RMSNorm(vs): a
+trainable vector per block per loop, initialized fromN(0,I) .
+Each sub-layer uses the two keys with two queries, and the
+input weights in Equation 1 become
+αs = exp(qloop⊤kloops +q ⊤ks)P
+s′∈S exp(qloop⊤kloops′ +q </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>⊤ks′) ,(3)
+where qloop is the loop-aware query andq the content query,
+both initialized to zero, so that each sub-layer starts from
+uniform weights over its sources.
+While the content key determines how relevant each source
+is to the current token, the loop-aware key brings two bene-
+fits: (i) It encodes the structure of the loop, distinguishing
+the iterates of the same layers by their coordinates. (ii) It
+is optimized directly, so the connection pattern no longer
+adapts only through the hidden states.
+Residual window.LoopRes restricts the residual sources to
+a window of the latest W loops. This brings three benefits:
+(i) It prevents layers from skipping to distant loops, forcing
+each loop to build on the latest loops. (ii) It keeps the soft-
+max from shrinking the weight of the current loop as sources
+accumulate. (iii) It bounds each input to (W+ 1)B+ 1
+sources, thus limiting compute, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and baselines.We use Qwen3-{1.7B, 4B, 8B, 30B-
+A3B}-Base (Yang et al., 2025), Qwen3.5-2B-Base (Qwen
+Team, 2026), and Llama-3.2-1B-Base (Grattafiori et al.,
+2024) as backbones, with Qwen3-1.7B-Base unless other-
+wise stated. We compare LoopRes with SFT, the backbone
+finetuned without looping, and with 8 looped baselines.
+5 of them loop all layers: Ouro (Zhu et al., 2025b), TaH2-
+fixed (You et al., 2026), CloseLoop (Marchenko et al., 2026),
+InfiLoop (Li et al., 2026), and BRT (Marques et al., 2026).
+The other 3 loop the middle half of the layers as LoopRes
+does: Huginn (Geiping et al., 2025), Hyperloop (Zeitoun
+et al., 2026), and WMRE (Zhuang et al., 2026). All base-
+lines are compared at 2× and 4× compute, corresponding to
+L= 2,4 for all-layer baselines and L= 3,7 for half-layer
+ones. LoopRes usesW= 1at both compute budgets.
+Training setup.We finetune on math and code </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>questions
+from AM-Qwen3-Distilled (Tian et al., 2025) and UltraData-
+SFT-2605 (OpenBMB, 2026). Qwen3-1.7B-Base trains on
+replies regenerated by Qwen3-8B, totalling 572K samples
+and 3.1B tokens; all other backbones train on the replies
+generated by Qwen3-235B-A22B. All models share the
+same hyperparameters: 12,000 steps with a learning rate of
+3×10 −5, as detailed in Section A.4.
+Evaluation setup.We report the loss on 1,000 evaluation
+samples and evaluate on seven benchmarks for backbones
+below 4B: MATH500 (Lightman et al., 2024), Olympiad-
+Bench (He et al., 2024), AMC23, AIME25, and AIME26
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>math code
+avg.∆ loss∆
+AIME25 AIME26 AMC23 Olympiad MATH500 HE+ MBPP+
+SFT 14.6 11.7 48.6 40.7 73.4 57.3 56.2 43.2 – 0.312 –
+2×compute
+Huginn 19.6 14.4 54.1 46.5 80.4 64.2 64.0 49.0 13.5%↑ 0.303 2.8%↓
+Ouro 12.5 9.2 47.8 40.4 74.6 59.1 56.6 42.9 0.8%↓ 0.315 1.1%↑
+Hyperloop 18.3 16.7 54.4 47.1 77.6 66.9 60.4 48.8 12.9%↑ 0.303 2.9%↓
+TaH2-fixed 15.8 12.5 50.0 41.3 75.8 62.3 57.0 45.0 4.0%↑ 0.306 1.7%↓
+WMRE 16.2 10.6 51.2 40.7 74.0 60.1 54.1 43.8 1.5%↑ 0.311 0.3%↓
+CloseLoop 16.5 13.3 50.0 44.1 78.8 61.4 56.7 45.8 6.0%↑ 0.309 1.0%↓
+InfiLoop 14.4 10.8 49.4 42.4 73.0 58.4 56.3 43.5 0.7%↑ 0.312 0.0%↑
+BRT 21.7 15.4 53.6 45.0 79.0 66.6 63.2 49.2 13.9%↑ 0.302 3.0%↓
+LoopRes 27.9 19.4 64.7 53.8 84.0 71.8 68.9 55.8 29.1%↑ 0.292 6.3%↓
+4×compute
+Huginn 24.4 18.3 58.8 50.4 80.0 66.2 64.3 51.8 19.8%↑ 0.299 4.1%↓
+Ouro 13.5 11.2 45.6 40.4 75.4 56.9 52.8 42.3 2.2%↓ 0.321 3.1%↑
+Hyperloop 18.5 15.8 54.7 46.7 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>79.6 63.4 63.6 48.9 13.2%↑ 0.303 2.8%↓
+TaH2-fixed 18.8 12.7 52.2 43.1 77.0 64.0 59.8 46.8 8.3%↑ 0.303 2.6%↓
+WMRE 12.7 11.2 49.5 41.9 73.4 60.1 55.2 43.4 0.5%↑ 0.312 0.1%↑
+CloseLoop 18.3 13.8 55.5 44.1 77.0 64.8 58.3 47.4 9.7%↑ 0.307 1.4%↓
+InfiLoop 13.5 10.8 49.8 40.9 76.4 57.9 55.8 43.6 0.9%↑ 0.312 0.0%↑
+BRT 21.2 13.8 54.7 44.7 77.0 64.2 59.4 47.9 10.7%↑ 0.305 2.0%↓
+LoopRes 30.2 24.6 67.5 52.9 84.2 75.3 69.8 57.8 33.7%↑ 0.291 6.8%↓
+Table 2.Training overhead.We report the training step time and
+the peak activation memory of LoopRes on Qwen3-1.7B-Base,
+measured at 16k sequence length.
+variant step time (ms) peak mem. (GiB)
+plain residual 1886.3 – 8.56 –
+LoopRes 1976.6 +4.8% 8.62 +0.7%
+w/o loop-aware key 1968.9 +4.4% 8.62 +0.7%
+w/o fused kernel 2922.3 +54.9% 12.63 +47.5%
+in math, and HumanEval+ and MBPP+ (Liu et al., 2023)
+in code. Since the 4B and larger backbones saturate the
+easier </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmarks, we evaluate them on five harder ones
+instead: AIME25, AIME26, OlympiadBench, and IMO-
+AnswerBench (Luong et al., 2025) in math, and Live-
+CodeBench v6 (Jain et al., 2025) in code. We sample with
+temperature 0.6, top-p 0.95, and top-k 20 up to 32K to-
+kens, and report pass@1 averaged over approximately 500
+samples per benchmark.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Performance results.Table 1 compares LoopRes, SFT,
+and 8 baselines across 7 benchmarks and the loss at 2 ×
+and 4× compute on Qwen3-1.7B-Base. To ensure a fair
+comparison, we reimplement every baseline on the same
+2× compute 4× compute
+0%
++10%
++20%
++30%avg. relative to SFT
++29.1%
++33.7%
+ LoopRes
+SFT
+Huginn
+Ouro
+Hyperloop
+T aH2-fixed
+WMRE
+CloseLoop
+InfiLoop
+BRT
+Figure 5.Gain over SFT as compute doubles.Each line connects
+a design&#x27;s change in the average of the seven math and code scores
+at 2×and 4×compute, on Qwen3-1.7B-Base.
+backbone and finetune it on the same data with the same
+hyperparameters, as detailed in Section A.2.
+Based on the results, we make the following observations:
+(i) LoopRes achieves the best score on every benchmark at
+both compute budgets, more than doubling the gain of the
+strongest baseline at 2 × compute. (ii) The relative gains
+are largest on the hardest </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unlocking the Power of Loops in Pretrained LLMs with Loop Residuals
+Table 3.Generalizing across model fam-
+ilies.We compare backbones by average
+score at 2×compute.
+backbone SFT LoopRes∆
+Llama-3.2-1B 14.3 19.6+5.4
+Qwen3.5-2B 52.1 64.1+12.0
+Table 4.Token efficiency.Average output
+tokens per question and per correct answer
+on Qwen3-1.7B-Base at 2×compute.
+questions SFT LoopRes∆
+all 18,019 15,30215.1%↓
+correct 39,652 25,21136.4%↓
+Table 5.Ablation study.We vary the components
+of LoopRes on Qwen3-1.7B-Base (default in gray).
+variant
+2×compute 4×compute
+avg.∆ avg.∆
+LoopRes 55.8 – 57.8 –
+Huginn + AttnRes 53.9−1.9 55.0−2.8
+Residual window(LoopRes: W= 1)
+W= 2 55.2−0.6 57.5−0.3
+W= 3 – – 57.7−0.1
+Key(LoopRes: loop-aware + content )
+loop-aware only 54.9−0.9 57.5−0.3
+content only 54.9−0.9 55.8−2.0
+10 30 100 300
+decode TFLOPs per response
+40
+45
+50
+55
+60average score
+SFT
+L=5 (3×)
+L=2 (1.5×)
+L=7 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(4×)
+L=11 (6×)
+L=3 (2×)
+L=9 (5×)
+Figure 6.Test-time scaling across
+loop depths.Average score on seven
+benchmarks from 1K to 30K tokens
+on Qwen3-1.7B-Base.
+Table 6.Scaling to larger backbones.We compare LoopRes with
+SFT at 2× compute on AIME25 (A25), AIME26 (A26), Olympiad-
+Bench (Oly), IMO-AnswerBench (IMO), and LiveCodeBench
+v6 (LCB) for larger backbones.
+method A25 A26 Oly IMO LCB avg.∆
+Qwen3-4B-Base
+SFT 35.4 38.3 61.6 20.5 27.4 36.6 –
+LoopRes 47.1 51.0 68.3 29.6 32.9 45.8 +9.2
+Qwen3-8B-Base
+SFT 39.6 46.0 65.5 30.9 32.6 42.9 –
+LoopRes 51.5 62.9 72.3 35.5 35.1 51.5 +8.6
+Qwen3-30B-A3B-Base
+SFT 59.6 66.3 72.9 38.6 38.3 55.1 –
+LoopRes 65.4 72.5 76.4 44.9 44.0 60.6 +5.5
+grows as compute doubles. Most baselines gain little or
+even regress, and the few that continue to improve remain
+well below LoopRes. In contrast, LoopRes converts the
+extra loops into further gains from an already high </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scaling to deeper loops.We train LoopRes with different
+numbers of loops on Qwen3-1.7B-Base and evaluate each
+across thinking budgets. As shown in Figure 6, the score
+improves as loops deepen and gradually saturates beyond
+L= 5 (3× compute). The best trade-off between score and
+compute is atL= 3(2×compute).
+Scaling to larger backbones.We apply LoopRes to
+Qwen3-{4B,8B}-Base and the MoE Qwen3-30B-A3B-Base
+at 2× compute. As shown in Table 6, LoopRes improves
+every benchmark on all three backbones. Figure 1 and Fig-
+ure 11a further show that its score rises with a clearly steeper
+slope than SFT as decode FLOPs grow, especially once rea-
+soning begins to saturate. This advantage is more evident
+on smaller models. Notably, LoopRes on the 4B backbone
+even surpasses SFT on the 8B one in average score.
+Generalizing across model families.We further apply
+LoopRes to Llama-3.2-1B-Base and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We ablate the components of LoopRes on Qwen3-1.7B-Base
+at both compute budgets in Table 5.
+Naive AttnRes.We first apply AttnRes to the core of Hug-
+inn without loop-aware keys or the residual window as in
+Section 2.2. This naive combination performs clearly worse
+than LoopRes at both compute budgets, with the gap widen-
+ing as loops deepen.
+Residual window.We vary the window size W , which
+bounds how many previous loops each layer takes as input.
+A larger window reduces the average score at both compute
+budgets. Thus, we set W= 1 , as it achieves the best score
+at the lowest cost. However, adding this window alone to
+naive AttnRes (i.e., the content-only variant) brings only a
+slight improvement and remains worse than LoopRes.
+Loop-aware keys.We then examine the contribution of
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>What LoopRes learns.We visualize how LoopRes weighs
+its sources, revealing three patterns.
+• Iterative loop updates.In Figure 7a,b, each layer bal-
+ances its input across the prelude, the loop outputs, and
+the partial sum. Within the loop outputs, the first block
+mainly updates its own output from the previous loop,
+with a small share from the other block of that loop. The
+second block on average relies most on the first block
+of the current loop, indicating that LoopRes learns the
+iterative structure of the loop.
+• Dominant loop-aware keys.In Figure 7c, the loop-aware
+key accounts for most of the selection at both compute
+budgets, with the content key taking a smaller share.
+• Adaptive content keys.Despite its smaller share, the
+content key lets each token choose its own depth. In
+Figure 7d, simple tokens such as &quot;But&quot; and &quot;Wait&quot; favor
+shallower outputs, while difficult tokens such as </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this work, we presented LoopRes, an effective, scalable,
+and simple approach that lets each looped layer attend di-
+rectly to the outputs of earlier loops. LoopRes assigns each
+source a trainable loop-aware key that encodes the structural
+relationship of loops and layers, and restricts each layer to
+a residual window of the latest W loops so that every loop
+builds incrementally on recent ones. Across 6 pretrained
+LLMs from 3 model families and 9 math and code bench-
+marks, LoopRes delivered significant and consistent gains,
+more than doubling the improvement of the strongest base-
+line at 2× compute. Its score rose with a steeper slope than
+SFT as compute grew, reaching a higher ceiling and needing
+less compute to match SFT on long outputs. These advan-
+tages benefit both inference and post-training rollouts. We
+hope LoopRes serves as a simple and effective foundation
+for scaling </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLMs along the loop-depth axis.
+Limitations.Our experiments cover math and code bench-
+marks, and the gains on broader tasks such as general in-
+struction following and open-ended generation remain to
+be validated. Additionally, LoopRes has been evaluated
+with supervised finetuning only, and its interaction with
+reinforcement learning has not yet been explored.
+Future work.One key direction is to combine LoopRes
+with reinforcement learning, where the lower cost of match-
+ing SFT on long outputs could reduce the rollout budget.
+Another direction is to explore adaptive loop depth, allowing
+the model to decide how many loops each token or sequence
+needs. Furthermore, our findings suggest that the loop-depth
+scaling curve has not yet saturated on larger backbones, mo-
+tivating further study of looping at greater scale. Finally, our
+analysis reveals that the learned loop dependencies </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We reimplement every baseline on the same backbone and train it with its own objective, the cross-entropy of the
+last loop unless stated otherwise. Since two of them are unnamed, we call them WMRE (Zhuang et al., 2026) and
+CloseLoop (Marchenko et al., 2026) after their titles. The originals of Ouro, InfiLoop, BRT, Huginn, Hyperloop, and WMRE
+pretrain from scratch; we finetune the pretrained backbone throughout. Every token runs all L loops, in training and at
+inference, and the three core-looped designs run the coda once, on the last loop&#x27;s output.
+Ouro (Zhu et al., 2025b).Our implementation loops all layers, each loop reading the previous loop&#x27;s normed output,
+and averages the cross-entropy over all loops. The original weights the loops by a learned exit distribution under an
+entropy-regularized objective; we remove the exit gate and weight the loops uniformly.
+TaH2-fixed (You et al., </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We take the math and code questions of AM-Qwen3-Distilled (Tian et al., 2025) and UltraData-SFT-2605 (OpenBMB,
+2026) and answer each with Qwen3-8B in thinking mode, sampling with temperature 0.6, top-p 0.95, and top-k 20 up to
+16,384 tokens. A judge model Qwen3-235B-A22B checks whether each reply reaches the same final answer as the original
+reply, and we keep only the consistent replies. We further drop malformed replies and every question that shares a run of 13
+words with evaluation benchmarks. Every other backbone trains on the same questions answered by Qwen3-235B-A22B.
+13</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loop_res(values + blocks, loop_keys +self.block_keys[t],
+42self.output_loop_query,self.output_content_query,self.output_norm)
+Figure 9.PyTorch-style pseudo code for LoopRes.Lines in blue mark its two changes to Block AttnRes: (i) loop_res adds a
+loop-aware key to each source. (ii) Each loop takes a residual window of the latest W loops as input, from which older loops are dropped.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We run the benchmarks on the final checkpoint at step 12,000. Replies are generated in thinking mode under the chat
+template, with temperature 0.6, top-p 0.95, and top-k 20 up to 32,768 new tokens. HumanEval+ and MBPP+ run both the
+base and the extended tests of EvalPlus (Liu et al., 2023). We report pass@1 averaged over the samples of each problem,
+and Table 9 lists the number of problems, the samples per problem, and the backbones evaluated on each benchmark.
+For the test-time scaling curves, we truncate the thinking at each budget and force the model to start its reply, so their scores
+differ from those in the tables, which use the full replies.
+Table 9.Evaluation benchmarks.We give the problems, samples per problem, total samples, and evaluated backbones of each
+benchmark. We average pass@1 over the samples of each problem. HE+ denotes HumanEval+, IMO-AB IMO-AnswerBench, and </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 10 reports the validation loss of each design relative to SFT over finetuning.
+LoopRes (ours)
+SFT
+Huginn
+Ouro
+Hyperloop
+T aH2-fixed
+WMRE
+CloseLoop
+InfiLoop
+BRT
+2k 4k 6k 8k 10k 12k
+training step
+−0.020
+−0.016
+−0.012
+−0.008
+−0.004
+0.000
+0.004
+Δ validation loss vs. SFT
+2.1×
+−3.0%
+−6.3%
+(a)Loop of 2×compute.
+2k 4k 6k 8k 10k 12k
+training step
+−0.024
+−0.020
+−0.016
+−0.012
+−0.008
+−0.004
+0.000
+0.004
+Δ validation loss vs. SFT
+1.6×
+−4.1%
+−6.8%
+ (b)Loop of 4×compute.
+Figure 10.Validation loss relative to SFT.We finetune Qwen3-1.7B-Base on code and math with each looped design and subtract the
+loss of the same model finetuned without looping (SFT), each point averaging 1,000 steps. Panels (a) and (b) give every design the
+compute of two and four full passes through the model, respectively. Triangles on the top edge mark values above the plotted range.
+16</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The runs of Table 1 finetune for 12,000 steps, and we also train SFT for 24,000 steps, which matches the training compute
+of LoopRes at 2× per token, and read its final checkpoint at step 24,000. Table 15 reports the per-benchmark scores, and
+Figure 13 the test-time scaling of both SFT models.
+Table 15.SFT at matched training compute.We compare SFT on 1 × and 2× data with LoopRes on Qwen3-1.7B-Base. Every row is
+scored under the decoding of Section A.5 with no thinking budget. SFT at 1× data is read from the final checkpoint at step 12,000 and at
+2× data from the final checkpoint at step 24,000, both at 1× compute, and the LoopRes rows are those of Table 1, trained on 1× data.
+HE+ denotes HumanEval+, and both code benchmarks report the plus tests.avg.averages the seven math and code scores, and∆gives
+the change relative to SFT at 1×data.
+setting
+math code
+avg.∆
+AIME25 AIME26 AMC23 </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Olympiad MATH500 HE+ MBPP+
+SFT, 1×data 14.6 11.7 48.6 40.7 73.4 57.3 56.2 43.2 –
+SFT, 2×data 20.8 15.2 56.9 45.9 80.2 66.6 60.7 49.5 +6.3
+LoopRes, 2×compute 27.9 19.4 64.7 53.8 84.0 71.8 68.9 55.8 +12.6
+LoopRes, 4×compute 30.2 24.6 67.5 52.9 84.2 75.3 69.8 57.8 +14.6</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +514,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

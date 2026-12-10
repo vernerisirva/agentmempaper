@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>DominoPlanner: Making Physical Dynamics Programmable in Video Generation</h1>
           <p class="hero-copy">Jinfa Huang, Yusheng Xie, Yipeng Gao, Junzhe Sun, Tianyi Xiong, Chenxi Liu, Tan Wang, Quanzeng You, Mubarak Shah, Ali Thabet, Jiebo Luo</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,310 @@
             <p>Physically grounded video generation aims to synthesize visually realistic videos that faithfully obey physical laws. While existing approaches offer effective control over appearance and coarse motion, they struggle to model complex physical interactions and their underlying causal dependencies. To address this def...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a clearly motivated, technically rigorous approach to incorporating programmatic physical simulation into generative video modeling. The system architecture, training strategies, and evaluation protocols are documented in full detail, and experimental results show solid improvements across independent established benchmarks.</p>
+      <p>The work documents computational trade-offs, such as inference overheads (roughly 2x wall time relative to direct generation), and notes that execution relies on program verification pipelines that default to caption-only fallbacks when verification fails.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:51:19.999644+00:00.</p>
+        <p>Coverage: 101437 of 101437 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>explicitly computing interactions and coordinating dependent
+events prior to video synthesis. To turn these symbolic plans into reliable generator inputs, we
+introducePhyHarnessto execute each plan and verify it against event specifications. It then routes
+the resulting numerical, structural, and appearance controls into frozen video generators across diverse
+conditioning modes. Training a planner to produce the verifiable plans requires supervision over tool
+execution. Therefore, we curate DominoPlanner-100K, a dataset of verified code tool trajectories
+and routing decisions. With it, we employ supervised finetuning to bootstrap tool composition and
+reinforcement learning to further refine decisions via solver feedback and selective video rollouts.
+Extensive experiments on PhyGenBench, VideoPhy-2, and the VBench-2.0 physics suite demonstrate
+consistent improvements across diverse </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>execution, rendering, and video generation,
+making it prohibitively costly to score every rollout during policy updates. Based on these observations, we
+proposeDominoPlanner, a planner built on a single principle:compute what can be computed and generate
+what must be generated.It decides what to compute, assigns subtasks and tools to a fixed coder, writes a
+checkable specification of expected events, and selects the handoff channel. The execution pipelinePhyHarness
+preserves the planned route, specification, and channels during program repair, verifies computed outputs
+against the specification, and hands numbers to the caption, structure to a reference video, and appearance
+to a photorealistic first frame. Supervised finetuning (PairSFT) trains the planner on paired outcomes,
+labeling a tool path only when it measurably beats direct generation on paired requests of the same </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>family.
+Reinforcement learning (LazyRL) then refines the policy, checking every plan with a fast solver, submitting
+one quarter of the plans for video generation, and using returned video scores in later updates.
+To measure whether each physical link in a chain survives in video, we introduce DominoChainBench, with
+84 tasks in 42 normal and counterfactual pairs across four causal topologies and three causal conditions,
+scoring each causal link with measurement questions. By learning when computation helps and which control
+preserves it, DominoPlanner raises the causal chain score from 0.09 to 0.33 on LTX-2.5 and from 0.02 to 0.30
+on Wan2.1-VACE-1.3B, and gains up to 0.18 on PhyGenBench and 0.23 on VBench-2.0 Physics.
+This paper makes three contributions toward programmable physical dynamics in video generation:
+• We proposeDominoPlanner, a planner trained on DominoPlanner-100K with </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>throat&quot;
+channels: [caption]
+caption: &quot;... At 2.00 s the coffee
+    emerges from the stem tip ...&quot;
+DominoPlanner-100K ℒSFT
+LLM
+planner Qwen3-VL-8B
+init
+πθ
+policy
+πref
+frozen
+sampled plans
+Eager
+every plan
+Lazy
+a few plans
+✓ chosen plan
+✗ rejected plan
+ℒRL
+log ratio to πref
+update πθ
+Figure 3 DominoPlanner decides what to compute, and PhyHarness runs the chosen route to produce controls for frozen video
+generators.Given request x, planner πθ outputs d = (g, r, σ, κ), where routerpicks code tools or the empty route andκ
+selects control channels. PhyHarness dry runs programs with deterministic backend fixes, verifies evidencez against σ,
+repairs failed checks, and falls back to direct generation from the planner caption if repairs fail. The operatorCκ(x, z)
+prepares the caption and visual controls selected by the planner for generatorGω. (I) PairSFT assigns each request
+family the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>language model judgments, PhyHarness
+runs checks in order of cost: a contract check and a deterministic code critic at the code level, a technical
+gate against blank, frozen, or truncated renders at the render level, and physics verification at the end. The
+code critic checks source code before execution. PhyHarness then assesses rendered evidencez against the set
+Qof requirementsqinσ, such as event order and contact before response, scoring the fraction met:
+chk(z;Q) = 1|Q| Xq∈Q 1q(z).(2)
+This solver criterion also supplies the physics reward in LazyRL (Section 3.4), and an unverified number
+never enters a caption. For chain programs, PhyHarness tests exported event onsets against the order, delay,
+and merge rules, and also measures when each subject starts moving in the rendered frames. A GPT-5.6
+critic also scores six frames of each render against the request andσ for subject, </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DominoPlanner-100K pairs requests from sources outside the benchmarks with planner decisions labeled by
+measured path effects (Appendix B.1). Its 11 request families each test one physical process: scene optics,
+optical phenomena, heat and phase change, material and color change, rigid contact, causal chains, fluids and
+deformable media, camera motion, count and layout, human motion, and readouts. For each familyf with
+5
+requests Xf and each of its candidate pathsp = (r, κ), 34 in total, we executep and direct generation on the
+same requests and seeds and estimate the effect of the path on the family (Appendix B.2):
+∆f (p) =E x∈Xf
 
-        <ul></ul>
+Y(v p(x))−Y(v dir(x))
+
+,(3)
+where vp(x)and vdir(x)are the videos of pathp and direct generation forx under a shared seed. The outcome
+score Y (v)averages a Qwen2.5-VL-7B-Instruct video score and the programmatic check of the family, where
+the video score </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>covers the end state, event order, and realism with a penalty for cuts. For each familyf,
+PairSFT selects as its default the candidate path with the largest positive mean gain∆f (p)among paths
+with at least 15 paired requests whose paired 95% interval shows no degradation over direct generation, and
+assigns the empty route when no path qualifies (Appendix B.2). Let each record(x, y, m) ∈ DSFT contain a
+requestx, a serialized targety, and a binary maskmover the planner tokens of targety, indexed byj:
+LSFT(θ) =−E DSFT
+X
+j
+mj logπ θ(yj |x, y&lt;j).(4)
+The mask excludes coder outputs, ensuring the planner learns decomposition, tool composition, and handoff
+selection rather than the programs that the fixed GPT-5.6 coder writes for each tool.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sum:ρnow =w decρdec +w solρsol +w pairρpair.
+Lazy Rendering.For each request, LazyRL submits the greedy plan and one sampled plan (one quarter
+of the eight plans) for rendering through PhyHarness and the frozen generator without stalling updates.
+Qwen2.5-VL-7B-Instruct scores each returned video for end state, event order, realism, and cuts to give the
+lazy reward ρvid. LazyRL forms two separate pair streams per request: eager pairs rank plans byρnow, and
+when both videos return, a separate video pair ranks the two rendered plans byρvid.
+Optimization.LazyRL aligns tool routing with delayed video rewards through a paired preference loss [48]:
+LRL =−E
+
+logς
+
+ℓ(d+)−ℓ(d −),
+ℓ(d) =βlog πθ(d|x)πref (d|x) , (5)
+over chosend+ and rejected d− for one request, with PairSFT asπref, logistic ς, and scaleβ (Appendix B.3).
+At inference, unverified plans fall back to direct generation from the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Asked whether A caused B, judges answer yes almost regardless of the video. We ask judges to report visible
+measurements and let a program decide. Questions generated from the task graph ask when each event
+starts, what caused a motion, whether two objects touch, and whether a forbidden event occurs. GPT-5.6
+and Qwen3.8-27B inspect 8 fps frames with timestamps without seeing the generation prompt, answering
+each question in two phrasings with three samples per phrasing, and a verdict counts only when both judges
+agree. Each task decomposes into causal units judged verified, broken, or unscoreable, with full unit rules
+in Appendix C. A unit is broken when both judges agree that any condition fails, and unscoreable when no
+condition has an agreed failure while at least one condition lacks an agreed answer. A causal edge from A to
+B is verified when B moves clearly, starts after A with a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.25 second tolerance, is attributed to the correct
+cause, has a delay from A reaching B to B starting within the window of its edge type where one applies (up
+to 0.6 seconds for contact and 1.5 seconds for loss of support or a medium), and touches A when it starts. A
+merge unit checks its trigger rule, such as all inputs ork of n, against the arrival times of its inputs, and a
+pause unit requires stillness of at least 0.5 seconds and a resumption no earlier than its condition. A twin
+adds a reach unit, which requires the object to arrive, and forbidden units, which require each forbidden event
+to stay absent, and each passes only when its upstream or gating unit is verified, preventing an empty or
+frozen video from passing either. For a set of videosI with causal unitsUi, the causal chain score (CCS)
+averages the share of verified units within each video and then across all videos:
+CCS </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>= 1|I| Xi∈I 1|Ui| Xν∈Ui 1[νverified],(6)
+7
+where unscoreable units stay in the denominator. Chain depth (Depth) is the consecutive verified prefix
+starting from the first event, expressed as a percentage of the chain length, and strict success (Strict) counts,
+out of 84, the videos with every unit verified and a correct final state. Realism (Real.) averages the 1 to 5
+ratings that GPT-5.6 and Qwen3.8-27B give to still frames at 20%, 50%, and 80% of each video, and a frame
+counts as plastic when both GPT-5.6 and Qwen3.8-27B flag a plastic look.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hard subset, and DominoChainBench
+has 84 tasks in 42 pairs (Section 4). Local rows pair each base generator with its DominoPlanner version
+under the same requests, seeds, clip lengths, and evaluators, thereby isolating the plan&#x27;s gain.
+Evaluation Metrics.PhyGenBench reports physical consistency per domain with an average that weights
+each prompt equally, and VBench-2.0 Physics scores adherence to each prompt&#x27;s physical law. VideoPhy-2
+reports percentage pass rates for semantic adherence (SA) and physical commonsense (PC) at a score of at
+least 4, where Joint requires both on the same video. On DominoChainBench we use the Section 4 measures,
+and ablations add the CCS of the computed reference (Ref.) rendered before generation.
+Implementation Details.Qwen3-VL-8B-Instruct [ 4] initializes the planner, which PairSFT and LazyRL
+train with LoRA [25] of rank 64 andα = 128, GPT-5.6 is the fixed </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>coder, and the released checkpoints
+of LTX-2.5 [21] and Wan2.1-VACE [27] at 1.3B and 14B stay frozen under the settings in Appendix D.1.
+Ablations use LTX-2.5. Each LazyRL step draws eight plans, including one greedy plan, for each of 64 requests
+with β = 0.1. LTX-2.5 renders 1280×704 at 24 fps for the length of each task, 10.0 seconds on 74 tasks of
+DominoChainBench and 5.0 seconds on the other 10, and Wan2.1-VACE renders its native 81 frames at 16 fps.
+References are resampled to the clip length with caption times rescaled, and the edge reference enters LTX-2.5
+through its Layout-To-Render IC-LoRA and Wan2.1-VACE through its Canny control input. Appendix D.1
+lists model sources, checkpoints, evaluation protocols, and baseline settings.
+Baselines.Our baselines pass the prompt directly to the generator, with a first frame drawn by Qwen-Image,
+or after a GPT-5.6 rewrite. Code rendering </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>23.90 3.89
++DominoPlanner 27.63 7.22+3.33
+Table 1 Comparisons on PhyGenBench, VBench-2.0 Physics, VideoPhy-2, and DominoChainBench.Shaded rows pair three
+frozen generators with DominoPlanner on identical requests, and green numbers give gains over each base model, in
+percentage points for VideoPhy-2. All DominoChainBench rows are local runs. Hard is the VideoPhy-2 Joint pass
+rate on its 180 hard requests. Appendix D.1 gives protocols and baseline settings, and Appendix D.2 gives more
+DominoChainBench results. Bold and underline mark the top two results, excluding the gray NEWTON row, which
+runs on LTX-Video-2B, verifies with the VideoPhy-2 judge, and replans up to five times.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Single Stage Physical Phenomena.PhyGenBench and VideoPhy-2 span many phenomena unfolding
+in one stage, testing whether the planner picks the right computation per request. On PhyGenBench,
+DominoPlanner raises the average score of all three backbones over direct generation (Table 1), from 0.44 to
+0.62 on LTX-2.5, from 0.49 to 0.54 on Wan2.1-VACE-1.3B, and from 0.48 to 0.58 on Wan2.1-VACE-14B. The
+gains concentrate on thermal and material phenomena, which the thermal and color solvers compute directly.
+On VideoPhy-2, the joint pass rate rises from 25.76% to 29.49%, from 22.71% to 26.27%, and from 23.90% to
+27.63%, and the hard subset pass rate rises on all three generators, doubling from 4.44% to 8.89% on LTX-2.5.
+VBench-2.0 Physics rises from 0.52 to 0.75, 0.45 to 0.63, and 0.46 to 0.67.
+Multistage Causal Chains.DominoChainBench chains phenomena into ordered stages, testing </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Effect of the Planner.Table 2 varies the planner with the GPT-5.6 coder fixed on DominoChainBench.
+Paired outcome training lifts performance (Appendix B.2): DominoPlanner reaches 0.33 CCS, above phrasing
+labels (0.20), GPT-5.6 (0.20), Claude Haiku 5.5 (0.21), and the base model (0.16). Ref. and CCS separate
+11
+Planner
+Train-
+ed
+Outc.
+labels Ref.↑CCS↑Real.↑
+Claude Haiku 5.5✗ ✗0.23 0.21 4.03
+GPT-5.6✗ ✗0.24 0.20 4.02
+Qwen3-VL✗ ✗0.09 0.16 3.92
+Qwen3-VL✓ ✗0.15 0.20 4.10
+Qwen3-VL ✓ ✓ 0.28 0.33 4.13
+RL
+Eager
+rew.
+Lazy
+share
+GPU
+h/step↓Ref.↑CCS↑Real.↑
+✗ ✗0 0 0.20 0.22 4.13
+✓ ✓0 1.5 0.20 0.24 4.12
+✓ ✗1/4 32 0.16 0.274.15
+✓ ✓1 112 0.250.364.11
+✓ ✓ 1/4 33 0.28 0.33 4.13
+Phys.
+solv.
+Scene
+prog.
+Key-
+frame Ref.↑CCS↑Real.↑
+✗ ✗ ✗0.00 0.11 4.13
+✗ ✓ ✓0.18 0.144.16
+✓ ✗ ✓0.00 0.15 4.15
+✓ ✓ ✗0.10 0.16 4.14
+✓ ✓ ✓ 0.28 0.33 4.13
+Table 2 Planner design.All three Qwen3-VL
+rows use Qwen3-VL-8B-Instruct, </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trained
+variants share the SFT and RL setup, and
+Outc. marks paired outcome labels.
+Table 3 LazyRL design.Each step draws
+eight plans per request, including one
+greedy plan, and submits the lazy share
+for video generation (Appendix B.3).
+Table 4 Effect of code tool groups.
+Row 1 uses no tools, the next
+three each omit one group, and
+the last uses all groups.
+decision from video: GPT-5.6 yields Ref. 0.24 and CCS 0.20 against 0.28 and 0.33 for DominoPlanner.
+Effect of LazyRL.Table 3 trains LazyRL from PairSFT with eight plans per request, including one greedy
+plan (Appendix B.3). Eager verification takes 0.5 seconds against about 475 seconds summed across the five
+rollout stage medians before judging, and eight plans take 4.0 seconds against about 63 minutes for eight such
+rollouts. LazyRL submits the greedy plan and one sampled plan per request for video generation. LazyRL
+raises CCS </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed and vary
+the coder. Over three draws, unchecked execution spans 15% to 85% as GPT coders drift from interfaces,
+retries reach 36% to 87%, and PhyHarness holds all coders at 86% to 90% (Table 17). Verification, not more
+attempts, closes the gap between coders. With every check, the reference CCS of GPT-5.6 and GPT-5.4 rises
+significantly from 0.03 or less to 0.28 and 0.16, while the Claude coders, which already execute most plans
+unchecked, move from 0.19 to 0.20 (Claude Sonnet 5.5) and 0.31 (Claude Haiku 5.5).</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LazyRL refines the PairSFT planner with a paired preference loss (Section 3.4), lifting causal chain score
+from 0.22 to 0.33 at 33 GPU hours per step (Table 3). For each of 64 requests per step, LazyRL draws eight
+plans d1, . . . , d8 from πθ(· |x)with d1 greedy, verifies all eight eagerly, and submitsd1 and one sampled plan
+for rendering, a 1/4 share and a budget of 128 rollouts per step, with the settings in Table 9. Qwen2.5-VL-7B-
+Instruct scores the end state, event order, realism, and cuts of each returned video for the lazy video reward
+ρvid, and the returned video scores enter a later policy update as video pairs.
+Eager Reward, Pairing Rule, and Preference Loss.The eager reward isρnow = wdecρdec + wsolρsol +
+wpairρpair with weights wdec = 1.0, wsol = 0.5, and wpair = 0.5. Here ρdec checks that the decision parses into
+20</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>verified
+Forbidden each forbidden event of a
+twin
+the event is absent and its gating unit is verified
+Pause each paused process the process stays still for at least 0.5s and resumes no earlier than its condition
+Judge Protocol and Validity.Asked directly whether A caused B, judges answer yes almost regardless of
+the video. Under our scoring protocol (Section 4.2), judges instead answer only visible measurement questions
+over frames read at 8fps with burned in timestamps, and a deterministic program turns their answers into
+unit verdicts. GPT-5.6 and Qwen3.8-27B answer each question independently, three times in each of two
+phrasings, seeing only neutral descriptions of objects and events and never the generation prompt. For a
+choice, a judge pools its six answers and needs a strict majority. For a time, it takes the median of each
+phrasing and reports their mean when the two medians lie </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Complementing Table 1 and Section 5.3, Table 14 reports CCS, Depth, Strict, and Realism for physics aware
+and agentic baselines and for the LTX-2.5 controls on DominoChainBench, showing that DominoPlanner pairs
+the causality of code rendering with the visual realism of generation. Table 15 splits LTX-2.5 performance
+22
+Table 11 Models, sources, and settings used by DominoPlanner and its evaluation.The planner is the only trained component.
+Every generator, the coder, and every judge stay frozen, and each generator runs at the listed local settings.
+Role Model Source Settings
+DominoPlanner
+Planner Qwen3-VL-8B-Instruct [4] official open weight release LoRA [25], trained with PairSFT and
+LazyRL
+Coder GPT-5.6 API, fixed for the default
+configuration
+writes the programs of the assigned
+subtasks, coder calls unseeded
+Reference image Qwen-Image official open weights with InstantX
+ControlNet </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Union (Canny)
+drawn from a GPT-5.6 description of
+the static scene, ControlNet at 0.8
+fixed on a five task pilot
+Frozen video generators
+Generator LTX-2.5 (LTX-2 [21]) official Lightricks checkpoint,
+https://huggingface.co/Lightricks/
+LTX-2.5
+local settings: 1280×704, 24 fps
+Generator Wan2.1-VACE-1.3B [27]https://huggingface.co/Wan-AI/
+Wan2.1-V ACE-1.3B
+81 frames at 16 fps
+Generator Wan2.1-VACE-14B [27]https://huggingface.co/Wan-AI/
+Wan2.1-V ACE-14B
+81 frames at 16 fps
+Evaluators
+Causal judges GPT-5.6 and Qwen3.8-27B API and locally served open weightsmeasurement questions on 8 fps
+timestamped frames, two phrasings
+with three samples each, a verdict
+counts only when both judges agree
+VideoPhy-2 [7] official AutoEval official release Joint passes when semantic adherence
+and physical commonsense reach at
+least 4
+PhyGenBench [44] PhyGenEval (GPT-4o-0513
+and open model branch)
+official </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>code, with its model calls
+adapted to our API access
+released script composite: both branch
+scores rounded, summed, and floor
+divided by two per video
+VBench-2.0 [79] native evaluator official release Mechanics, Thermal (native dimension:
+Thermotics), and Material dimensions
+3.5 s
+9.0 s
+3.5 s
+9.0 s
+3.5 s
+9.0 s
+3.5 s
+9.0 s
+&quot;On a pantry demonstration table, a ceramic ball rolls down a wooden ramp and strikes the handle of a hinged flour scoop. The
+flour scoop tips toward a balance pan. White flour pours from the scoop onto the balance pan. The loaded balance pan rotates
+downward and pulls a stopper from a water jar. Clear water flows from the jar into a tall glass vessel. A striped cork rises with
+the water. Twin: But the scoop has a sealed lid, so the white flour, balance pan, clear water, and striped cork stay still.&quot;
+Normal, direct Normal, ours Twin, direct Twin, ours
+Figure 8 A normal </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +376,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation</h1>
           <p class="hero-copy">Shaoteng Liu, Shuai Yang, Wei Huang, Luozhou Wang, Song Han, Yukang Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,522 @@
             <p>Real-time autoregressive video generators stream minutes of video and accept new prompts on the fly, but struggle to keep people, objects, and places consistent over a long interactive story. Agent systems provide such memory for offline multi-shot generation, yet they read the whole script in advance, plan each sho...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study delivers a well-executed engineering and algorithmic solution to long-horizon memory degradation in real-time generative video models. Experimental rigor is reinforced by comprehensive ablations, multi-judge cross-validation, and human perceptual evaluations.</p>
+      <p>The authors clearly delineate constraints, including the requirement for 3–4 additional dedicated GPUs for the agent ranks, the inability to reflect newly introduced within-shot modifications instantaneously without lag, and reliance on base model capabilities for single-shot visual quality.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T20:00:42.696363+00:00.</p>
+        <p>Coverage: 138587 of 138587 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Real-time autoregressive video generators stream minutes
+of video and accept new prompts on the fly, but struggle
+to keep people, objects, and places consistent over a long
+interactive story. Agent systems provide such memory for
+offline multi-shot generation, yet they read the whole script
+in advance, plan each shot before generating it, and regen-
+erate failed shots, which a live stream does not allow. We
+present Agentic LongLive, an asynchronous agentic mem-
+ory for long video generation. A memory agent on separate
+GPUs reads only the prompts revealed so far, never the gen-
+erated video, and keeps a text state and evolving images for
+every person, object, and scene. From this entity memory
+it composes a global image and a per-shot memory image,
+which an auxiliary GPU prefills into the generator&#x27;s atten-
+tion sink before the next shot starts, and writes entity cards
+for the prompts </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that name them, so the video never waits for
+memory and video errors are not written back. A small lan-
+guage model, trained with reinforcement learning and an
+image reward calibrated using downstream video outcomes,
+decides what to remember before the next prompt is known.
+On LongStory-Online, a new benchmark of 25 stories (857
+shots) revealed one shot at a time, Agentic LongLive im-
+proves persistent-state accuracy of LongLive-2.0, its base
+generator, by 26.3 points, protagonist identity by 44.9, and
+revisited-place consistency by 40.4, at about 1% extra gen-
+eration time on H100. The full system streams faster than
+real time on one 8×B200 node with the generator in BF16
+(34.3 FPS), keeps image quality stable over 14-minute sto-
+ries, and improves identity on two MiniMax-H3 generators,
+one of which, LongLive-H3, also runs in real time with it.
+To our knowledge, it is the first </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory:a memory agent runs on its own GPUs
+and commits the memory for shotibefore promptiis re-
+vealed, and an auxiliary GPU prefills it into the generator&#x27;s
+KV cache, so the agent&#x27;s time is hidden behind generation.
+Open-loop entity memory:the agent reads only revealed
+prompts, never the video, so video errors are not written
+back. It keeps a text state and evolving images for every
+person, object, and scene, composes them into a global im-
+ageGand a shot memoryMthat enter the frozen generator
+as attention sinks, and appends text cards of the entities a
+prompt names.Learning what to remember:before the
+next prompt is known, the agent must choose which entities
+to draw. We train a small language model for this with re-
+inforcement learning (RL), using a hindsight reward whose
+image term is calibrated using downstream video outcomes.
+We also build LongStory-Online, 25 stories (857 </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A live session streams promptsp 1, p2, . . ., one per shot. As
+in streaming generation [6, 74],p i is revealed only when
+shotistarts. The generatorFproduces shotifrom the
+prompt, its KV cache, and a memorym i from an agentA:
+vi =F
 
-        <ul></ul>
+pi,KV i, mi
+
+, m i =A
+
+p1:i−1, m1:i−1
+
+.(1)
+Memory for shotiis committed beforep i is revealed (C1)
+and never depends on generated videov &lt;i (open loop).
+Each shot is generated once (C4). The generator never waits
+forAto plan, draw, or prefill (C3). Afterp i arrives, it only
+selects which prefilled memory blocks to use (Sec. 2.3).
+The attention window is fixed, so GPU memory stays con-
+stant for any length (C2). Ifm i is not ready when shoti
+starts, the generator reuses the newest committed memory
+mi−k. We callkthememory lag: how many shots old the
+memory is (k=0whenm i is ready in time).</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ranks and one-way data flow.DiT ranksgenerate video
+(Fig. 2).Auxiliary ranksrun a decoder that streams la-
+tents through the V AE, like the asynchronous decoder of
+LongLive-2.0 [6], and a prefill worker that holds a copy of
+the DiT weights, encodes memory images with the frozen
+V AE, and computes their sink K/V , each on its own GPU.
+Agent rankshost a vision–language model that plans and
+checks, and an image model that draws memory images.
+Data flows one way: from the agent to the prefill worker,
+2
+then to the DiT, and on to the decoder for display. The agent
+never waits for decoding, and memory K/V are ready before
+the shot that uses them (GPUs per role in Sec. 3.1).
+Commit and swap.Memory for shotiis prepared while
+shoti−1is generated, between the reveals ofp i−1 and
+pi (Fig. 2). Version 0 is committed as soon as it is drawn,
+even if it fails its check, so checks do not cause lag </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the current scene and its active
+entities, one per shot.Gthus carries identity and state but
+no place, which is left toMand the prompt. Both are com-
+posed with entity images as references rather than redrawn
+from text, so an object keeps its look across shots. Entity
+images are drawn or edited in the background and checked
+once. The rules for refiningGandMare in App. B.
+Sink injection.GandMare encoded by the frozen V AE
+and prefilled as sink K/V (Fig. 3c). Only theforegroundof
+Genters the sink (Fig. 3b): the agent segments its members
+and drops the backdrop, which MiniMax-H3 would other-
+wise copy into new scenes as a grey studio. LongLive-2.0
+keeps the wholeG(App. C).Gis conditioned on the de-
+scription of its members and stays as the permanent global
+sink. EachMis conditioned on the revealed prompt it was
+drawn from. Shotistarts from window[G,M i−2,M i−1]
+as anew shot: an 8-frame gap </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>later? We train the planner with RL. Only
+an LLM LoRA is trained, and the image, video, V AE, and
+judge models stay frozen (Fig. 4).
+State and action.The policy sees the entity bank as text,
+the four newest prompts, and a slot budget. For each shot
+it writes one JSON object with every text role of the agent:
+entity state updates, drawing prompts, the members ofG
+(≤3) andM(≤4), and the sink captions (fields in App. D).
+Hindsight reward.After each decision, a scorer com-
+pares it with hidden annotations of later shots, which are
+used only for scoring. The reward of a decision is
+r= 0.35r text + 0.3rimg + 0.15rprec + 0.05rret −r pen.(2)
+Thetext termr text asks an LLM judge whether the persistent
+states that the next six shots need, but terse prompts will not
+restate, are remembered correctly, missing, or wrong. The
+termsr prec andr ret reward precise and retained facts, and
+rpen penalizes </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>size, false facts, and length. Recalled facts
+alone do not make better videos (Sec. 3.5): the few image
+slots must also hold the entities that the next shot shows.
+Theimage termr img therefore rendersGandMfrom the
+chosen members with the agent&#x27;s image model, and a VLM
+checks whether each entity of the next shot is recognizable
+and correctly drawn. It rewards each such entity inGorM
+and charges each member ofMabsent from the next shot.
+Calibrating the image term with video outcomes.Gen-
+erating videos in the RL loop is too slow, so we calibrate the
+image term on existing videos. A regression of judged en-
+tity attributes in real videos on memory composition shows
+that an on-screen entity gains about as much state accuracy
+inGas in the latestM, while each absent member ofM
+costs a little. Normalizing these effects gives the weights of
+rimg (App. D). A memory slot is thus valued by what it </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LongLive-2.0 does
+(App. C). The non-real-time systemsStoryMem[83] and
+StoryEngine[60], an offline variant of ours, SkyReels-
+V2 [5], and all baseline adaptations are in App. F.
+Metrics.A VLM judge (Gemini 3.8 Flash), different
+from every model of the real-time agent and of RL train-
+ing, compares four frames of each shot with its annotation:
+State(persistent attributes correct),Identity(the visible pro-
+tagonist matches its description), andLocation(on scene
+changes).Same protagonistcompares each shot whose plan
+shows the protagonist with the method&#x27;s first shot of it (0 if
+the protagonist is missing).Revisitrates whether a return
+shows the same place as the last visit and counts only re-
+turns where both shots are at their planned place [60]. We
+also report VBench imaging quality [29] and the share of
+shots with severe artifacts. Framing, imaging drift [40], and
+ArcFace face identity </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(MIR [60]) are in App. E and H. Re-
+judging agrees on 92–96% of decisions. As the same model
+also wrote the Hard stories, a second judge from another
+family (GPT-5.5) re-judged 14 runs and confirms 87 of
+the 94 significant comparisons, with no sign flip (App. E).
+Automated-metric differences quoted in the text are dif-
+ferences of table entries, significant unless noted (a story-
+clustered bootstrap 95% interval excludes zero).
+Implementation.LongLive-2.0 runs Wan2.2-TI2V-
+5B [58] in BF16 with 4 steps and 10.5 s shots. The
+agent checks images and routes scenes with Qwen3.6-
+35B-A3B [52] and draws with FLUX.2-klein-4B [2],
+each on one H100. In the full system, the RL planner
+(Qwen3-8B [73] with LoRA [24]) writes the memory on
+a third H100. Without RL, the 35B model also plans.
+The full system thus uses six H100s (DiT 1, auxiliary 2,
+agent 3), against two for LongLive-2.0 alone (DiT </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Same backbone.On LongLive-2.0, our system and the
+built-in memory share the generator and the prompts, so the
+comparison isolates memory. The full system improves all
+five consistency columns (Tab. 1). State accuracy rises by
+26.3 points, and revisit consistency from 15.0% to 55.4%.
+Imaging quality also improves and, unlike with the built-in
+memory, does not decay over a story (Fig. 6). The cost is
+about 1% generation time on H100 (Sec. 3.3). Sections 3.4
+and 3.5 separate the contributions of memory images, scene
+routing, entity cards, and the RL planner.
+Other real-time AR models.The four Wan2.1 models
+run a smaller backbone at a lower resolution, so this com-
+parison mixes backbone and memory. Without our memory,
+LongLive-2.0 already leads them in state and location, but
+not in identity, same protagonist, or revisit (e.g. 44.1%vs.
+59.8% identity for Causal-Forcing). With our memory </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it
+leads in all five consistency columns (Tab. 1, top, all sig-
+nificant). Rolling Forcing has the highest imaging quality
+(0.748) but rarely follows a scene change (33.1% location).
+Other backbones.On the MiniMax-H3 generators, our
+memory mainly improves identity: it rises from 61.0% to
+98.0% on RA VEN and from 58.2% to 96.8% on LongLive-
+H3. State, same protagonist, and revisit rise with it, and
+location stays at or above the level without memory. With-
+out memory, severe artifacts are rare (0.5% and 0.9%) be-
+cause each shot starts from noise, so errors cannot carry
+over. Carrying K/V across shots, as LongLive-2.0 does,
+also raises identity (RA VEN61.0%→91.2%), but each
+shot then continues the previous one: location falls to 20–
+26%, errors accumulate along the story (9.4% and 11.6%
+5
+Table 1.Main results on LongStory-Online(online protocol, terse prompts).Imaging: VBench imaging </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>quality.Artifacts: share of shots
+with severe artifacts.Time †: seconds per shot (10–10.5 s of video on Wan, 8 s on H3) with the released codebefore speed optimization, in
+BF16 on H100 (four GPUs per video on H3), including decoding.Full system: RL planner, LLM scene routing, and entity cards.
+Method State Identity Same prot. Location Revisit Imaging Artifacts↓Time † / shot
+Real-time on Wan(25 stories, 857 shots, 3 seeds)
+Causal-Forcing [89] 27.6 59.8 20.8 60.4 11.7 0.715 7.1 17.4
+Self-Forcing [28] 33.1 50.3 12.0 10.6 4.0 0.594 83.4 18.2
+CausVid [77] 23.3 41.2 17.5 33.1 7.4 0.713 19.0 13.4
+Rolling Forcing [40] 30.4 58.3 25.3 33.1 17.70.74813.5 19.3
+LongLive-2.0 [6] (built-in memory) 38.2 44.1 18.1 68.8 15.0 0.667 7.8 15.8
+Ours: full system 64.5 89.0 46.8 98.0 55.4 0.729 6.0 16.0 (+0.9%)
+Few-step AR on MiniMax-H3(25 stories, 857 shots, 2 seeds; LongLive-H3 real time after optimization, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tab. 2)
+RA VEN [43] (independent shots) 36.1 61.0 24.5 84.9 26.5 0.7000.544.1
++ K/V carried across shots 38.7 91.2 47.8 25.9 15.9 0.698 9.4 44.4 (+0.6%)
+Ours: full system 63.3 98.0 70.1 89.1 47.4 0.753 3.0 45.3 (+2.6%)
+LongLive-H3 (independent shots) 35.0 58.2 20.9 85.6 24.8 0.6760.928.1
++ K/V carried across shots 29.7 76.0 29.3 20.3 11.0 0.676 11.6 29.0 (+3.5%)
+Ours: full system 61.1 96.8 62.6 87.5 42.9 0.740 5.0 29.1 (+3.9%)
+severe artifacts), and our full system leads it by 63–67 lo-
+cation points. Memory or entity images given as references
+instead of sinks cause more severe artifacts, and entity ref-
+erences need a prompt rewrite after each prompt (App. C).
+Non-real-time references.On the same Wan2.2-5B
+backbone and keyframe model, our offline variant (the same
+memory with API models and synchronous refinement)
+gains 9.3 state points over StoryEngine but trails it by 15.7
+revisit </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>points (App. F). On LongLive-2.0, our real-time full
+system reaches 93% of StoryEngine&#x27;s state accuracy and
+identity at 1/47 of its time per second of video.
+User study.Thirty-two participants each evaluated ten
+stories, viewing four shots spread over each story, and
+picked the best version on four criteria (App. I). For per-
+sistent state, our full system receives a story-averaged best-
+version vote share of 98.8% against the built-in memory of
+LongLive-2.0, and 97.8% in a three-way choice with the
+independent-shot and carried-K/V versions of LongLive-
+H3 (ties split the vote). Identity and location receive 94
+to 100%. Ours also receives every visual-quality vote on
+LongLive-2.0, whereas on LongLive-H3 these votes split
+between independent shots (55.1%) and ours (43.6%).
+Qualitative results and long horizon.In Fig. 5, only
+our memory carries the presenter&#x27;s stain, black T-shirt, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+shave through the eight-minute tour. Over 14 minutes
+(Fig. 6, state in App. C), our identity and imaging qual-
+ity stay flat, whereas LongLive-2.0 loses identity after two
+minutes and imaging quality throughout.
+Table 2.Speed.FPS: end to end, with decoding and memory
+(playback: 24 FPS).Wait: mean (max) stall per shot boundary.
+Overhead: time added by memory.GPUs: DiT / auxiliary / agent.
+Faster kernelskeep quality (blind pairwise judge, App. B). Other
+configurations, quality, and lag: App. B.
+Method FPS Wait (s) Overhead GPUs
+LongLive-2.0, H100, release inference (BF16)
+LongLive-2.0 16.0 0.00 – 1/1/0
+Synchronous agent 10.0 9.40 (16.6) +60.4% 1/2/3
+Ours (Tab. 1) 15.9 0.00 +0.9% 1/2/3
+LongLive-2.0, 8×B200, BF16
+Release inference 21.7 0.00 – 1/1/0
+Faster kernels 34.1 0.00 – 1/1/0
+Ours, faster kernels 34.3 0.00 −0.7% 1/2/3
+LongLive-H3, 8×B200
+Release inference 10.0 0.00 – 4/0/0
+Faster </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 studies memory design on LongLive-2.0: the rows
+with the 35B planner replay one fixed memory stream and
+change only which memory enters the generator and how,
+and the last group uses the streams of the three RL planners.
+7
+Table 4.Memory plannerson LongStory-Online.Text layer: 857
+decisions judged against hidden annotations.Recall: needed facts
+stated correctly.InM: next-shot entities drawn inM.Retain:
+returning entities still in the entity bank.Video: LongLive-2.0
+with image memory, difference to the deployed 35B planner on
+the same stories and seeds. Gray: not significant. RL rows aver-
+age 3 training seeds (text reward only: 2). More columns: App. D.
+Text layer (%) Video∆
+Planner Recall InMRetain State Ident.
+Qwen3-8B, frozen 57.7 35.4 60.5−1.6−4.9
++ SFT (warm start) 61.1 39.3 28.0−1.1−0.6
+Qwen3.6-35B (deployed) 62.4 40.0 22.2 – –
+RL, text reward only64.319.292.1−4.8−14.1
+RL, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>calibrated, not rendered 60.2 66.6 81.2+2.5+5.0
+RL, video-calibrated 61.8 67.4 80.1 +3.6 +7.0
+Image memory written by the 35B planner adds 8.8 state
+and 18.6 identity points to the built-in memory.
+Shot memory.A static identity image or an updatedG
+alone recovers little of this gain. Most of it comes fromM,
+which shows the current scene and its entities: adding the
+newestMtoGraises state to 45.6 and identity to 57.9, and
+revisit from 18.4% to 41.0%.Gmatters through what the
+planner puts in it: an entity in the RL planner&#x27;sGgains 7.9
+points of state accuracy (App. D).
+Scene changes.Scene routing matters mainly for places:
+always keeping the lastMlowers location from 96.4% to
+65.9%, and a keyword gate, which can dropMat a new
+place but cannot recall an earlier visit, also falls short.
+Images and text.Cards for all members ofGandM,
+used without images, recover persistent attributes but </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>leave
+location and revisit near the built-in memory. Adding im-
+age memory restores these spatial gains, so the two forms
+of memory are complementary. Cards for all members are
+long and dilute place words, so the full system writes cards
+only for the entities that the prompt names. On the RL plan-
+ner&#x27;s stream, they add 13.9 state and 19.3 identity points to
+image memory while location stays level. They are not just
+more text: with the same image memory, they beat a naive
+history of the earlier sentences naming each entity by 5.0
+state points (seed 0, App. C).
+
+We train Qwen3-8B on 56 generated stories and test it on
+LongStory-Online, which other authors and models wrote
+(Tab. 4). Remembering more in text does not give better
+videos. With a text-only reward, the planner recalls the most
+facts and keeps the most returning entities, yet its videos
+have the lowest identity of all planners, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>14.1 points below
+Shared input Generated from 13.2 s, camera moves back
+0 s
+Original
+14.9 s 16.7 s 18.5 s
+2.5–13.2 s
+Ours
+14.9 s 16.7 s 18.5 s
+Figure 7.Robot video model[27]. Both rows see the same input
+(left), whose close-up pushes the scene out of the context window.
+the 35B planner. ItsMcontains only 19.2% of the entities
+that the next shot shows. With the video-calibrated image
+term of Eq. (2), this share rises to 67.4%, and image mem-
+ory gains 3.6 state and 7.0 identity points over the 35B plan-
+ner. SFT on the same stories, the warm start of RL, brings
+the 8B planner level with the 35B planner, so the gain comes
+from RL. Using the calibrated weights without renderingG
+andMduring training keeps most of it (+2.5state,+5.0
+identity). RL also keeps far more returning entities in the
+entity bank (83.9%vs. 7.1% after 8+ absent shots, Fig. D1)
+and draws them once they return, whereas </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ery update in time (Tab. B1). Memory never stalls the video
+(wait 0.00 s). The agent is about 1.6×faster than on H100
+(RL plan 2.3–3 s instead of 3.5 s, one image 0.8 s instead of
+1.7 s). In this live run, version 0 is ready 5.7 s after a prompt
+on average (p95 7.8 s, against 10.54 s). With a stand-in gen-
+erator at the same pace, an agent on H100 GPUs has 34 of
+39 updates ready in time (Tab. B3). A fourth agent GPU is
+an option for longer prompts.
+Speed optimization.Table B1 lists the configurations be-
+hind Tab. 2, measured in one session per GPU type on the
+shots of the timing runs (LongLive-2.0: shots 2–40 of the
+40-shot story, LongLive-H3: the 20 full-system shots of the
+MiniMax-H3 timing runs, after a one-shot warm-up). Its
+release times are within 1% of Tab. 1. Table B2 checks
+quality on the same prompts and seeds with a blind pair-
+wise judge (Gemini 3.8 Flash sees two frames of </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>states are accumulated by code.
+RFT uses 2,865 examples (best of 4 by reward from 3,138
+teacher states). GRPO treats each shot as one decision
+and runs 80 steps with 8 states×8 samples per step, the
+token-level loss of DAPO [80], no KL term, zero-variance
+groups dropped, temperature 0.9, learning rate2×10 −5,
+gradient clipping 0.5, group standard-deviation floor 0.1,
+and one-step off-policy pipelining. Each seed trains on one
+H100 and shares rollout, judge, and image services on two
+8×H100 nodes (about 2–2.5 hours for three seeds in paral-
+lel). The training judge is Qwen3.6-35B-A3B and the test
+judge Gemini 3.8 Flash with the same prompts. They agree
+on 79–83% of items (per-decision correlation 0.66–0.77).
+Reward details.In Eq. (2), the text judge scores each per-
+sistent state that the next six shots need+1if memory holds
+it correctly,0if it is missing, and−1.5if it is wrong. </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The
+image term rendersGandMwith a fixed seed. Each en-
+tity of the next shot that the VLM finds recognizable and
+correctly drawn earns 0.51 if it is inGand 0.49 if it is
+inM(down to half if drawn in a wrong state), and each
+member ofMabsent from the next shot costs 0.11. These
+weights come from a regression of 3,867 judged entity at-
+tributes from real videos on memory composition, with
+story and planner fixed effects: an on-screen entity gains
++9.0points of state accuracy (95% CI[4.7,13.8]) inGand
++8.7 [4.6,12.4]in the latestM, while each absent mem-
+ber ofMcosts−1.9 [−3.7,0.0]. Normalizing these effects
+gives 0.51, 0.49, and 0.11.
+All planner columns.Table D1 adds the columns that
+Tab. 4 omits: contradictions in memory and same protag-
+onist in the video.
+20
+Table D1. Columns that Tab. 4 omits.Contra.: share of needed
+facts that memory contradicts (%).Same: same protagonist in </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one
+that wrote the training stories, on topics disjoint from train-
+ing, development, and hand-written stories. Hidden states
+are accumulated by code from initial attributes and per-shot
+persistent changes. The manifest is frozen with a hash be-
+fore any method is run.
+Judges.The shot judge scores location, framing, content,
+identity, persistent states, and artifacts from four frames (4,
+35, 65, 97% of the shot), and the pairwise judge scores
+same place and same protagonist (1–5, camera changes not
+penalized). The pairwise metrics are described below. Re-
+judging 211 shots agrees on 95.7% (location), 94.8% (fram-
+ing), and 92.3% (state items).
+Second judge.Gemini 3.8 Flash also wrote the Hard
+stories and terse prompts, so we re-judged seed 0 of the
+14 real-time runs (all Wan2.1 models, every LongLive-2.0
+row including the full system, and five MiniMax-H3 runs,
+about 12,000 shots) with </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GPT-5.5 (low reasoning effort),
+with byte-identical judge prompts, frames, and scoring code
+21
+(Tab. E1). These runs use aGthat also shows the cur-
+rent scene instead of the plain-backdropGof Sec. 2.3, so
+their values differ slightly from Tab. 1, but the compari-
+son concerns the agreement of the two judges on the same
+shots. Per item, they agree with Cohen&#x27;sκ0.69–0.80 on
+state, identity, location, and framing, and with Spearmanρ
+0.66–0.73 on the pairwise ratings. Over the 14 runs, their
+columns correlate atr= 0.98–0.99. Of the 94 comparisons
+that were significant at seed 0 under Gemini, 87 keep their
+sign and significance under GPT-5.5 and none flips sign,
+so the gains of the full system and the entity cards do not
+depend on the judge. Severe artifacts are the exception (κ
+0.28), so we draw no conclusion from small artifact differ-
+ences.
+Table E1. Second judge: seed 0, all 25 stories, </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Gemini 3.8 Flash
+→GPT-5.5 on the same shots. SkyReels-V2 (not real time) is
+shown for reference, and the five MiniMax-H3 runs enter only the
+statistics in the text. –: not available.
+Method State Identity Same prot. Location Framing Revisit
+CausVid 23.2→26.0 41.8→32.4 18.5→24.2 35.2→38.8 22.6→24.3 9.3→13.0
+SkyReels-V2 30.8→31.2 49.2→38.6 18.9→24.4 46.7→47.1 31.5→29.0 10.5→12.2
+Self-Forcing 35.3→30.4 54.2→37.9 11.9→23.3 9.2→18.9 9.8→12.3 4.6→9.8
+Rolling Forcing 30.4→30.8 58.1→50.8 24.8→33.6 33.0→31.9 28.1→30.0 16.4→18.0
+Causal-Forcing 28.4→29.0 60.4→49.3 – 58.6→66.4 25.3→20.1 11.6→19.7
+LongLive-2.0 37.8→37.1 46.0→35.6 18.2→24.5 64.4→58.2 57.6→55.0 12.5→14.6
++ our memory (gate) 46.5→45.6 65.1→53.8 24.6→32.7 71.3→68.3 67.3→63.0 17.0→16.4
++ LLM scene routing 47.0→44.6 65.9→56.5 24.2→32.8 94.6→93.4 68.6→63.4 43.6→51.6
++ RL planner (image system) 50.9→49.5 71.1→64.5 28.8→39.3 92.3→92.0 </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>66.3→61.7 44.3→52.9
++ entity cards (full system) 64.1→61.7 89.2→88.6 49.4→– 92.3→90.7 65.2→66.1 55.0→67.6
+Benchmark statistics.Table E2 summarizes LongStory-
+Online. Each shot&#x27;s hidden annotation lists its place,
+planned camera and content, and the expected persistent
+states that the judge checks. The Hard stories also list the
+entities present, their first appearances, and their changes.
+Table E2.LongStory-Online statistics.Places: scene changes
+between consecutive shots (new place, continued place, revisit of
+an earlier place). Returns: an entity seen again after 5+ absent
+shots. Prompt words: fullvs. terse prompts.
+Hand-written LongStory-Hard All
+Stories 9 16 25
+Shots (per story) 211 (14–40) 646 (38–42) 857
+Places per story 7.6 4.9 5.8
+New / continued / revisited 59 / 131 / 12 62 / 440 / 128 121 / 571 / 140
+Entities per story – 13.8 –
+Entities per shot – 2.8 –
+Returns after 5+ absent </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across shots, and it does not penalize a video
+that breaks down (Self-Forcing 0.400). Same protagonist is
+used in the main paper. With our memory, MIR is higher
+on both MiniMax-H3 generators (Tab. E3): by+0.005
+(RA VEN) and+0.049(LongLive-H3) over the 25 stories,
+and by+0.051and+0.070on the nine hand-written sto-
+ries, though none of these differences is significant. Among
+StoryMem, StoryEngine, and our offline variants, the of-
+fline variant on H3 Ref2V A has the highest MIR (0.403
+and 0.455, against 0.385 and 0.423 for StoryEngine). On
+LongLive-2.0, image memory lowers MIR from 0.334 to
+0.191. LongLive-2.0&#x27;s built-in memory carries the previous
+shot&#x27;s K/V and so keeps some faces across adjacent shots,
+which MIR rewards. ArcFace embeddings of small gener-
+ated faces are also noisy (cosine 0.1–0.3 between faces of
+the same shot below 60 px, 0.6–0.8 above 100 px), which
+lowers MIR for </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prompt and
+cannot be prefilled before it arrives (Sec. 3.3). Real time on
+LongLive-H3 needs five B200s for generation. On H100 it
+needs eight, and an H100 agent delivers most updates one
+shot late (Sec. B). The judge compares shots with text de-
+scriptions, which may favor entity cards, but same protago-
+nist, which compares two shots, also rises with cards.
+I. User Study
+Setup.Thirty-two volunteers from our research commu-
+nity took part, recruited by convenience sampling. Each
+judged ten stories of LongStory-Online: five comparisons
+on LongLive-2.0 (its built-in memoryvs. our full system)
+and five on LongLive-H3 (independent shots, K/V carried
+across shots, and our full system), with the videos of Tab. 1
+at seed 0. A comparison shows four shots spread over the
+story (first, one third, two thirds, and last), with the anony-
+mous versions side by side in a rotating order and a </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>short
+note on what happens between the shots (Fig. I1). Method
+names and memory images are not shown. For each of four
+criteria, identity consistency, persistent state, location cor-
+rectness, and visual quality, participants pick the best ver-
+sion, mark a tie, or answer Cannot judge (missing visual
+evidence or playback failure).
+Ethics.Participation was voluntary and anonymous and
+could be stopped at any time. Every response includes
+informed consent, and the form stored no personal data.
+No formal IRB review was conducted, as the study was a
+minimal-risk perceptual evaluation of generated videos.
+Results.We report the share of best-version votes: a ver-
+sion chosen alone receives one vote, tied versions share it,
+Figure I1.Study interface(LongLive-H3 page, first of four rows):
+anonymous versions A/B/C with a synchronized play button and
+a story note. The four criterion questions </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>follow the rows. No
+participant data are shown.
+Cannot judge answers (11 of 1,280) are left out, and shares
+are averaged over the 25 stories. The 95% intervals are per-
+centiles of 4,000 bootstrap draws that resample participants
+and stories independently. On LongLive-2.0, against its
+built-in memory, our full system receives 98.8%[95.7,100]
+of the votes for persistent state, 100% for identity, 93.8%
+for location, and 100% for visual quality. On LongLive-
+H3, in the three-way choice, it receives 97.8%[93.2,100]
+for persistent state, 96.4% for identity, and 94.0% for loca-
+tion, while K/V carried across shots receives at most 1.3%
+on any criterion. Visual quality on LongLive-H3 is split be-
+tween independent shots (55.1%) and ours (43.6%), a dif-
+ference of−11.4points with a 95% interval of[−31.3,9.4],
+and more than half of these answers are ties. It covers four
+shots per story and one </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>seed, with a convenience sample and
+incomplete counterbalancing (21 of 30 layouts), so it com-
+plements rather than calibrates the automated metrics.
+28</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +588,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</h1>
           <p class="hero-copy">Yuxiang Lai, Jike Zhong, Yu-Jhe Li, Lan Wang, Chengzhi Liu, Youbao Tang, Ming Li, Xi Xiao, Xiaofeng Yang, Liang Zhao, Zheda Mai, Ruixi Fan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,410 @@
             <p>Recent vision-language models (VLMs) can act as robot-use agents that understand diverse scenes and control robots through policy code and tools. However, they predict 3D gripper poses poorly even with extended reasoning, struggling with precise manipulation. Vision-language-action (VLA) and world-action (WAM) model...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides an exhaustive, rigorously controlled empirical investigation into an important system engineering challenge in embodied AI. Its scope, transparent baselines, statistical hygiene, and thorough documentation justify passing.</p>
+      <p>The authors document the sensitivity of primitive-only policies to monocular depth noise, the computational and token expenses associated with iterative code evolution, and performance trade-offs in online multi-turn rescue vs. offline execution.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:55:16.982608+00:00.</p>
+        <p>Coverage: 145495 of 145495 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2026-12-08
+Toward Agentic Robotics:
+A Large-Scale Study of Harness Design for
+Robot-Use Agents
+Yuxiang Lai1,2, Jike Zhong3, Yu-Jhe Li1, Lan Wang1, Chengzhi Liu1,6, Youbao Tang1, Ming Li4, Xi Xiao8,
+Wei-Lun Chao9, Konstantinos Psounis3, Xiaofeng Yang2,5, Liang Zhao2, Zheda Mai7† and Ruixi Fan1†
+1Google, 2Emory University,3University of Southern California,4University of Florida,5University of Chicago,
+6University of California, Santa Barbara,7Ohio State University,8University of Alabama at Birmingham,9Boston University
+The Policy-Harness
+Study
+Seven controlled studies,
+one adaptive design guide
+470K+
+robot rollouts
+4,000+
+tested settings
+267
+tasks
+8
+benchmarks
+Compute &amp; cost
+55,000+
+task runs
+28,000+
+H100 GPU-hours
+42B+
+VLM tokens
+$120K+
+VLM API cost
+8 benchmarks · validating takeaway composition
+RoboMME +39.7
+MME-VLA
+89.7→50.0
+LIBERO-PRO +36.8
+π0.5
+95.4→58.6
+ManiSkill3
+no </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>primitives (functions that move the gripper). The interface that connects them is thepolicy
+harness(§3.1): it specifies what context the VLM receives, whether it acts in-loop or writespolicy code(free-form
+Python or symbolic templates), and when it is called. Yet harness design spans thousands of configurations,
+shifting success by tens of points with the same VLM and action policy(§4–5). Moreover, testing even
+one design takes thousands of rollouts at high API and GPU cost, so prior works often commit to a single
+harness [12, 15, 23, 50] or restrict their ablations to a single regime and benchmark [13, 42]. As a result, how
+to build effective harnesses for agentic robots remains unclear.
+To answer this question, we evaluate over 4,000 settings and 470,000 rollouts across eight simulation
+benchmarks (267 tasks), six VLMs, and 15 VLA/WAM checkpoints (Figure 1). Controlled simulation </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>harnesses must adapt to both VLM coding strength and
+VLA/WAM capability rather than following one fixed design. To provide open baselines and practical guidelines
+for researchers stepping into agentic robotics, our contributions are:
+• Large-scale benchmark study and open baselines(§3), evaluating over 4,000 configurations across eight
+benchmarks under one protocol, releasing our evaluation suite, policy code, and 470,000+ rollout logs.
+• Seven empirical takeaways as a design guideline(§4–5; Table 1), specifying perception grounding, code
+structure, VLA-vs.-primitive routing, code evolution, and test-time VLM scheduling.
+• X-Harness, a reference recipe(§6) showing that these guidelines compose without weight updates to lift
+base policies under domain shifts, on memory tasks, and in precise manipulation.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and an optional
+task note specifying conventions (e.g., which side
+counts as &quot;right&quot;).
+Tools.Policy code acts by calling three tool types.
+Perceptiontoolsdetect,segment,andtrackobjects
+and return depth. Motion primitives open or close
+the gripper and move it to a target pose (position
+and rotation) along a planned path. The VLA also
+serves as a tool, taking a language sub-goal (&quot;pick
+up the red cube&quot;) and a step limit.
+Policy code.By default, the VLM writes policy
+code on training tasks and reuses it in all test
+episodes. The code is free-form Python or fills
+a fixed template such as behavior trees or PDDL.
+It is closed-loop if it reads live images and robot
+state, and open-loop if it runs a fixed sequence.
+OptionalguardscalltheVLMwhenitstallsorfails,
+returning corrective actions or replacing it in a takeover.
+Pre-test evolution.Before testing, code evolves on training episodes (ten by </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We evaluate eight benchmarks spanning 267 tasks (Figure 1; Table 3): RoboMME [9] (memory),
+LIBERO [24], ManiSkill3 [39] (primitives only), RoboTwin 2.0 [5], RoboCasa365 [28], RoboDojo [4], Sim-
+plerEnv [21], and VLABench [48]. All 40 LIBERO tasks are tested under standard and four LIBERO-PRO [51]
+shifts (object, language,position,task);LIBERO(-PRO)pools the latter two with standard LIBERO.
+Models.Three frozen cloud VLMs, from weaker to stronger, cover most studies:Flash(Gemini 3.8 Flash),
+Sonnet(Claude Sonnet 5.5), andOpus(Claude Opus 5.5). For cross-family coverage we add Gemini 4 Argon,
+GPT-6 Astra (§5.2, §6), and Gemini 3.5 Flash-Lite, supplemented by two quantized local Qwen3.6 models
+for zero-API edge validation (§6.2; Appendix D). We also evaluate 15 frozen base policies (&quot;VLAs&quot; below;
+Table 4): six𝜋0.5 fine-tunes, three MME-VLA variants [9], 𝜋0 [3], RLDX-1[18], </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents
+and tracks come from Grounding DINO [25], SAM 2 [33], and CoTracker3 [17], with robot-link depth masked
+out. On seven benchmarks, the VLA takes RGB while 3D tools read camera depth (with Depth Anything V2 [46]
+filling depth holes on RoboCasa365 in our scaling runs). RoboDojo isPure-RGB(no depth sensor): single-VLM
+studies use 2D detections only, whereas our scaling runs (§5.3, §6) estimate metric depth from RGB via Depth
+Anything V2 and known robot-and-table geometry (Appendix B).
+Protocol.Eachcell(setting) pairs one task with one VLM, VLA, and harness design across at least 20 test
+episodes, spanning over 470,000 rollouts in total (489,380 logged across 4,025 cells; Table 5, Figure 11).
+We report test success (%) and point changes;VLA aloneruns the VLA on the same episodes with only the
+instruction. Key </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comparisons use a two-level paired bootstrap with Holm correction (𝛼= 0.05; denoted
+significant). Evolution, candidate selection, and rescue tuning use only training seeds (1000+; LIBERO states
+30–39; RoboDojo≥ 100) before blind evaluation on held-out test seeds (0–19; LIBERO 10–29; RoboDojo 0).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Question:Can VLMs control the gripper directly, or should they delegate low-level motion to VLAs?
+0 20 40 60 80 100
+Success (%)
+Raw gripper
+poses
+Key poses +
+motion planner
+Sub-goals → VLA
++ 2D target point
+on image
++34.6
+13.1
+17.3
+34.0
+51.9
+Flash Opus(low) Opus(high)0
+20
+40
+60
+80
+100Success (%)
+Flash Sonnet Opus0
+20
+40
+60
+80
+100
+Flash Sonnet Opus0
+20
+40
+60
+80
+100
+VLA alone
+28.4
+(a) Sub-goals beat poses (b) The stronger Opus does
+not close the gap
+(c) Poses fail again on
+two-arm tasks
+(d) Under scene shifts, calling the
+VLA helps Flash, not Opus
+Key poses Marked sub-goals Gripper poses VLA tool Primitives only + VLA tool
+Figure 3| Study 1 / Takeaway 1: Direct VLM pose predictions fail; VLMs should delegate via VLA sub-goals or query
+3D tools in code. (a)On RoboMME (Flash), language sub-goals beat gripper or key poses, and marking a 2D target
+point lifts the VLA past its standalone </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>coordinates, camera
+depth sharply outperforms monocular Depth Anything V2 across five benchmarks, whereas VLA-calling code
+stays far more resilient by absorbing small geometric offsets through RGB control (Figure 4d; Table 11). When
+no depth sensor is available, as on Pure-RGB RoboDojo, calibrating monocular depth against known robot and
+table geometry recovers metric 3D tools (Appendix B).
+Takeaway 2 (Figure 4):Many apparent control failures stem frommissing context or perception, not
+VLM reasoning. Give VLMs full video history, task notes, and vision-tool outputsbeforecoding—run-time
+detectors alone add little. Moreover,VLA calls buffer depth noise, whereas primitives-only code needs
+accurate depth.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>closed-loop code runs at native control rate, whereas in-episode VLM
+calls stall the robot. (a)Test success vs. VLM-wait-adjusted step rate (gray band: simulator rate; ovals: group means
++ and spreads). In-episode VLM calls pull step rates far below native control rates, whereas evolvedOffline policy code
+(gold) runs at full speed with high success.(b)Closed-loop code checking live feedback far beats open-loop fixed plans on
+RoboMME (Flash).(c)Before evolution, a correctiveguardaids weaker coders.(d)Multi-turn per-episode refinement
+beats a single draft (bold: significant; gray: not run; 95% CIs).
+Takeaway 3 (Figure 5):Routine action feedback belongs inclosed-loop policy code, not in step-by-step
+VLM reasoning that stalls the robot. Such policy code checks live feedback to issue next actions immediately,
+calling VLMs only when a guard detects failures.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Python gives Sonnet and Opus higher accuracy and flexibility under task shifts (Figure 6a–c).
+Strong coders naturally structure free-form Python into compact closed-loop state machines without rigid
+template constraints (Appendix F.4; an evolved program example appears in Figure 17).
+Takeaway 4 (Figure 6):Policy-code form shouldmatch VLM capabilityrather than fixing one format:
+structured templates guide weaker coders, whereas free-form Python lets stronger VLMs express flexible
+perception and control logic without rigid constraints.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Conversely,
+harnesses bring large gains wherever tasks require what the base policy lacks—explicit memory on RoboMME,
+spatial or goal generalization via 3D primitives on LIBERO-PRO shifts, and multi-stage reasoning on VLABench—
+with weaker VLAs and stronger VLMs yielding the steepest gains (Figure 7b,c; Table 20).
+Takeaway 5 (Figure 7):Effective harnesses act ascapability-aware routers, not fixed wrappers. On
+trained skills, evolved code delegates directly to the VLA to keep peak accuracy. On memory, reasoning, or
+shifted tasks, it guides the VLA with sub-goals and logic, or switches to 3D primitives.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Takeaway 6: A few rounds of pre-test evolution, guarded by a regression check, lift weak and
+strong VLMs alike. (a)Offline test success across rounds (0: initial code; faint: 21 runs; bold: benchmark means) rises
+steeply by round 4 and plateaus by round 8.(b)Weaker coders (Flash, Sonnet) gain more by round 8, narrowing the
+gap to Opus.(c)Dropping the regression check hurts test success on RoboDojo (top, GPT-6 Astra); training-only selection
+generalizes to blind RoboCasa365 tests (middle, Opus); and evolution stays strong without simulator diagnostics (bottom).
+(d)One-shot evolution improves nearly all settings (bold: significant).
+Takeaway 6 (Figure 8):Initial policy code misses physical edge cases even for frontier VLMs.Evolving
+code from trial feedbackover a few rounds substantially lifts weak and strong models alike. Revisions
+require regression checks, and evolving a shared tool </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents
+dropped mid-episode across four benchmarks. It likewise preserves its advantage under RoboTwin 2.0 clutter,
+lighting, and height shifts, while a lightweight Semi-online guard resolves remaining stalls (Appendix G).
+Takeaway 7 (Figure 9):Semi-online execution—running evolved code autonomously and calling the VLM
+only on failure signals—best balances speed and success. Offline code handles routine retries at native
+speed, while multi-turn rescue adds adaptive recovery without Full-online&#x27;s latency or one-shot overwrites.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1| Summary of the seven studies as a conditional design guide.Effect: alternative→ our choice in success (%) or
+wait-adjusted step rate (Hz); T4: template gain, Flash/Sonnet/Opus; T6: rounds 0/4/8; T7: Offline→ rescue.∗Significant.
+Full numerical tables in Appendix F.
+Observed problem Tested alternatives Conditional harness choice Measured effect Fig.
+Starting from VLMs(§4)
+T1VLM poses fail on the robot Poses; unmarked sub-goals Sub-goals; 3D-target code if depth is accurate17.3→51.9(Flash) 3a
+T2VLMs misread the scene Two frames; estimated depth Full video, task note, tool outputs first, RGB-D30.3→51.9; depth+16.4 ∗ 4
+T3VLM calls stall the robot In-loop calls; per-episode code Closed-loop policy code, no in-loop VLM call0.5–10→16.7–25Hz 5a
+T4Weak VLMs&#x27; code often fails Five symbolic templates Templates for weak VLMs; free-form for strong+7.6/−5.9/−3.06
+Starting from </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VLAs(§5)
+T5VLAs fail on shifted tasks VLA alone; harness always Delegate to strong VLAs; add logic on shifts23.6→97.5(Opus) 7a
+T6Initial policy code often fails No evolution; ungated With training episodes: 4–8 gated rounds50.3→88.9→91.7 ∗ 8a–c
+T7Residual failures after evolution Offline; takeovers; Full-online Semi-online: multi-turn rescue only on triggers65.6→77.3(pool) 9
+Table 2| The takeaways compose: one reference recipe on eight benchmarks.Test success (%) of VLAs alone and in
+X-Harness.Official: leaderboard;Rerun: same VLA, our protocol. Top: Offline code after eight evolution rounds;Gain:
+Opus minusRerun(unrounded). Bottom: tiers of §5.3;pool: added tools, one training-selected candidate per task;Gain:
+best tier minusOfficial. Bold: best.
+Single-VLM reference recipe across all eight benchmarks (267 tasks)VLA alone X-Harness (Offline), policy code by
+Benchmark (tasks) What it </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tests VLAOfficial Rerun Flash Sonnet OpusGain
+RoboMME (16) memory MME-VLA † 44.5 50.0 64.7 77.889.7+39.7
+LIBERO-PRO (40×4 shifts) four shifts, pooled𝜋 0.5 – 58.6 82.2 89.395.4+36.8
+LIBERO, standard (40) in-distribution𝜋 0.5 – 97.2 96.697.596.1−1.1
+RoboTwin 2.0 (50) two arms𝜋 0.5 70.7 76.6 75.9 83.488.6+12.0
+RoboCasa365, fixed base (37) kitchen tasks𝜋 0.5 16.9‡ 29.1 31.1 33.437.6+8.5RoboCasa365, mobile base (13) kitchen, mobile base𝜋 0.5 6.2 8.8 20.028.8+22.7
+RoboDojo (42) five skill axes𝜋 0.5 6.9 9.6 17.1 18.828.1+18.5
+RoboDojo (42) five skill axes DM0.5 19.3 19.6 21.1 21.631.1+11.4
+VLABench (49) language, common sense𝜋 0.5 – 25.5 36.3 52.168.3+42.8
+SimplerEnv (6) two robot types𝜋 0 – 57.5 83.393.382.5 +25.0
+ManiSkill3 (14) contact skills none § – – 69.6 81.889.3–
+Scaling with stronger base policies and a three-VLM pool (Opus, GPT-6 Astra, Argon)Offline Semi-online </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LIBERO-PRO
+(states 40–49)
+RoboDojo
+(new layouts)
+RoboCasa365
+(seeds ≥ 2000)
+0
+25
+50
+75
+100Unseen-seed success (%)
+49.6
+97.1
++47.5*
+29.5
+57.8 58.9
++29.4*
+64.2 65.8
+72.6
++8.4*
+VLA alone
+Offline
+Semi-online
+Forced
+35B
+Gated
+35B
+Gated
+27B
+Local
+35B
+Offline
+(0 calls)
+Cloud
+rescue
+0
+25
+50
+75
+100RoboCasa365 success (%)
+15.8
+38.3 41.7
+57.3
+65.6
+75.8
+12-task slice (Qwen3.6) All 50 tasks (edge vs. cloud)
++22.5*
++8.3*
++18.5*
+RoboMME
+(14 tasks)
+RoboCasa365
+(8 tasks)
+0
+25
+50
+75
+100Test success (%)
+51.5
+81.2
++29.7
++5.4
+In-loop sub-goals
+Compiled Offline
+Flash
+Sonnet
+Opus
+11.4 calls 0 calls
+27.7
+33.1
+6.0 calls 0 calls
+(a) Frozen harnesses generalize to
+unseen seeds
+(b) Local Qwen3.6 gating &amp;
+zero-API deployment
+(c) Compiled Offline beats
+in-loop sub-goals
+Figure 10| Generalization to unseen seeds, zero-API local edge models, and in-loop sub-goal baselines. (a)Frozen
+X-Harness policies reproduce large, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>statistically significant gains on brand-new unseen seeds and layouts (Table 34;∗95%
+paired bootstrap CI strictly above zero).(b)Zero-API quantized local Qwen3.6 deployment on RoboCasa365 (Table 32):
+selective gating lifts local 35B over forced step-1 takeover (left), while compiled Offline policy code beats local 35B online
+rescue at zero hosting overhead across all 50 tasks (right).(c)Compiled Offline code outperforms multi-call in-loop sub-goal
+planners across three VLMs on RoboMME and RoboCasa365 (bars: mean; dots: per VLM).
+Unseen test seeds and visual shifts.Evaluated frozen across 2,080 newly sampled unseen episodes per arm
+on LIBERO-PRO, Pure-RGB RoboDojo, and RoboCasa365, X-Harness sustains significant gains over the base VLA
+without seed leakage (Figure 10a; Table 34). Deployed unchanged under appearance and environmental shifts,
+frozen Offline code matches or exceeds𝜋0 across </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scores of the base VLAs.
+•§I: example VLM-written policy code.
+•§J: supplementary physical validation on a bimanual YAM robot.
+B. Protocol Details
+Cells and episodes.Each cell is one task under one configuration, tested on at least 20 episodes. Most studies
+test 20, with seeds 0–19: initial states 10–29 on LIBERO and LIBERO-PRO, and layouts 0–19 on RoboDojo.
+Training and test episodes are kept apart.Policy-code evolution runs ontraining episodes: by default 10
+per task, seeds 1000–1009 (initial states 30–39 on LIBERO(-PRO); the non-testval split on RoboMME).
+RoboCasa365&#x27;s tier and pool studies (§F.7) use 40, seeds 1000–1039. RoboDojo uses its own training layouts,
+seeds≥ 100(test: official seed 0, layouts 0–19): 5 for the top rows of Table 2 and 20 in the tier and gate
+studies. Code is frozen before any test episode.
+Success checks and frozen models.Each episode is judged by the </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmark&#x27;s own success check. No model
+is trained or fine-tuned. All VLMs, VLAs, and perception models keep fixed weights or API versions for the
+whole study.
+Episode completion.Episodes interrupted by transient runtime faults are rerun; any incomplete episode is
+counted as a failure.
+Paired design.Within a study, all arms (compared designs) share seeds. Differences are paired by task and
+episode.
+Perception at test time.On all eight benchmarks, the harness reads no simulator object pose and no simulator
+object segmentation at test time. Boxes and eroded object masks come from Grounding DINO and SAM 2 on
+RGB images (§D). Standard kinematic self-masking zeroes depth on the robot&#x27;s own links (matching a real
+robot&#x27;s kinematic self-filter) and carries no object information. Where depth is given, policy code computes 3D
+positions from the masks, the depth image, and camera calibration.
+Two </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with three additions: (i) reusable
+cross-taskskill cards(concise helper functions and lessons distilled from training episodes of other tasks in the
+same benchmark); (ii) aVLA-alone wrapperevaluated on training episodes so evolution initializes from the base
+VLA whenever the first draft scores lower; and (iii) a compact demonstration contact summary on RoboDojo
+tasks with demos. When candidates tie in training successes, the selection gate prefers higher training task
+progress, and RoboDojo&#x27;s planner searches nearby grasp poses when a requested pose is unreachable.
+Statistics.Differences between compared arms are paired by task and episode, with 95% confidence intervals
+estimated via a two-level paired bootstrap (resampling tasks or candidates, then episodes, 10,000 times).
+For multi-arm hypothesis families (such as the template study in Figure 6, the perception and </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>One evolution round.In each round, the VLM receives a text summary of prior rounds, the current policy
+code and per-episode training outcomes, up to three failure reports (action logs and outcomes), and its own
+working notes (≤3,000 characters). Except on RoboDojo, training failure reports optionally include simulator
+diagnostics (ground-truth object poses/motions, detection matching, and an oracle-mask rerun), used strictly
+during evolution and never at test time; §G confirms strong gains even without them. Each proposed revision is
+evaluated on training episodes and accepted by the selection gate only if it strictly increases training successes
+while regressing on at most two previously solved episodes (ties break by training task progress in the later
+24</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>require∼8 VLM calls, 350k–440k tokens, and 1.1–1.5 GPU-hours per task.
+Gate rules.On ManiSkill3 and RoboTwin (Figure 8a), our simple default selection gate achieves 75.4% and
+81.7% at round 8, consistently outperforming stricter zero-regression (72.0% / 72.1%), Bayesian (68.0% /
+78.1%), and merge-free (75.0% / 78.8%) alternatives.
+Panels.Panel (a) plots 21 benchmark–VLM evolution curves from round-0 initial code (Table 23); extending
+evolution to rounds 16 and 32 across 143 cells confirms that gains plateau after round 8 (76.4%, 77.6%, and
+77.1%). Panel (b) compares round 0→8 gains per VLM across three benchmarks, and panel (d) evaluates one-
+shot evolution from a single training episode. Panel (c) isolates three protocol mechanisms: gated acceptance
+beats ungated edits by+5.8points on RoboDojo DM0.5 (GPT-6 Astra); training-only candidate selection lifts
+blind RoboCasa365 tests </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents
+Table 34| Frozen X-Harness policy code reproduces large, statistically confirmed gains on brand-new unseen test
+seeds and layouts (Figure 10a).Paired evaluation against VLA alone on identical unseen episodes (2,080 fresh episodes
+per arm) with 95% two-level paired bootstrap CIs. Runtime rescue calls on RoboCasa365 and RoboDojo are served by
+Gemini 4 Argon and Claude Opus 5.5 (which also serves GPT-6 Astra-authored candidates).
+Benchmark (fresh split) Metric Arm Alone X-HarnessΔpp [95% CI]
+LIBERO-PRO (𝜋0.5, states 40–49) 24 cells (240 eps) Offline (Opus) 49.697.1+47.5[+36.3,+58.8]
+RoboDojo (WALL-OSS-1.0-lite, 20 new layouts) 42 tasks, 5-axis macro Offline 29.5 57.8+28.3[+17.2,+40.1]
+42 tasks, 5-axis macro Semi-online (all tasks) 29.558.9+29.4[+17.4,+42.0]
+42 tasks, 5-axis macro Semi-online (selective) </blockquote></details></li><li><strong>Contribution clarity — page 34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Leaderboard References
+Table36|WhereverTable2reportsbothscores,ourRerunmeets
+or exceeds the official leaderboard score.Official leaderboard
+and Rerun VLA-alone success (%; –: not rerun). Top: standard
+interface used in Table 2 and Figure 7. Bottom: expanded full-body
+RoboCasa365 interface (all 50 tasks, 1,000 episodes per VLA) used
+in Figure 8c.
+Rerun
+Benchmark VLA Official All Fixed / mobile Board date
+RoboMME MME-VLA 44.5 50.0 2026-10-30
+RoboTwin 2.0𝜋 0.5 70.7 76.6 2026-10-30
+RoboCasa365𝜋 0.5 16.9 23.1 29.1 / 6.2 2026-11-01
+RoboCasa365 RLDX-1 36.0 31.8 36.2 / 19.2 2026-11-01
+RoboCasa365 XR-1 57.4 51.1 54.2 / 42.3 2026-11-01
+RoboDojo𝜋 0.5 6.9 9.6 2026-11-03
+RoboDojo DM0.5 19.3 19.6 2026-11-03
+RoboDojo WALL-OSS-1.0-lite 35.0 – 2026-11-11
+RoboCasa365, expanded full-body interface (all 50 tasks)
+RoboCasa365𝜋 0.5 16.9 26.7 32.7 / 9.6 2026-11-01
+RoboCasa365 RLDX-1 36.0 35.0 40.1 / 20.4 </blockquote></details></li><li><strong>Contribution clarity — page 34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2026-11-01
+RoboCasa365 XR-1 57.4 56.2 59.7 / 46.2 2026-11-01
+Table 36 compares each base VLA&#x27;s published
+leaderboard score (Official) with our evalua-
+tion under our protocol (Rerun). Across every
+row of Table 2 where both are reported, our Re-
+run meets or exceeds the Official score, ensur-
+ing all X-Harness gains are measured against
+a strong baseline. On RoboDojo, policies are
+evolved on dedicated training layouts (seeds
+≥ 100) and evaluated frozen on the 20 public
+test layouts (seed 0), with official leaderboard
+scores shown as reference.
+Notes to Table 2.On RoboMME, Official and
+Rerun evaluate the strongest memory MME-
+VLA checkpoint (row 1 of Table 4), while the
+harness calls the target-marked sub-goal vari-
+ant(row3). OnRoboTwin2.0,Officialusesthe
+clean leaderboard reference, and on Awomo-
+0.5I andWALL-OSS-1.0-liteweload theofficial
+weights and report matching official </blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>validate this pipeline on a bimanual YAM robot
+equipped with three uncalibrated RGB cameras and 14-DoF joint encoders—requiring no depth sensor, camera
+calibration, or inverse kinematics—paired with frozen task-adapted𝜋0.5 servers driven solely by language
+sub-goals across two memory- and state-dependent tasks:Two-Bin Object Memory(70 training / 30 held-out
+test episodes) andLED-Counted Bean Scooping(89 training / 44 held-out test episodes).
+Evolved Offline policy code (Gemini 4 Argon, 0 test-time VLM calls,&lt;1ms decision latency) generalizes
+cleanly across spatial, photometric, wording, and timing perturbations as well as live hardware deployment
+(Figure 18; full metrics in Table 37). Across both lightweight CPU RGB and Grounding DINO + SAM 2 modes,
+it achieves100.0%clean accuracy,99 .3%–100.0%perturbed accuracy with0 .0%wrong-bin openings, and
+100.0%safe refusal with zero VLA calls </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +476,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +492,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: openalex, arxiv, huggingface</li><li>Latest revision / source update: 2026-11-25</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-11-26 13:31:06</li><li>Last seen by Paper Scout: 2026-12-09 19:34:00</li></ul>
+            <ul><li>Metadata sources: openalex, arxiv, huggingface</li><li>Latest revision / source update: 2026-11-25</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-11-26 13:31:06</li><li>Last seen by Paper Scout: 2026-12-10 19:21:51</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2611.34778</li><li>arXiv: 2611.34778</li><li>OpenAlex: W7240070793</li><li>OpenAlex IDs: W7240070793</li><li>arXiv IDs: 2611.34778</li><li>Hugging Face Daily Papers IDs: 2611.34778</li></ul>
           </section>
           <section class="detail-panel">

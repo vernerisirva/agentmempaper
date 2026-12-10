@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>When Does Temporal Grounding Help Video Reasoning?</h1>
           <p class="hero-copy">Yan Shu, Thomas De Min, Moreno D&#x27;Incà, Massimiliano Mancini, Paolo Rota</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,387 @@
             <p>Temporally Grounded Reasoning (TGR) models first predict the video spans that support their answer, and then answer the question. Whether the answer actually depends on these spans is still unclear, and existing benchmarks were not designed to measure this dependence, which we call grounding reliance. We study this...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study addresses an important conceptual flaw in grounded reasoning evaluation with rigorous causal intervention metrics, sound multi-model verification controls, and extensive ablations.</p>
+      <p>The authors clearly acknowledge constraints, including testing primarily models in the 7-9B parameter range, limiting multi-turn evaluation to Video-o3-style agentic setups, and capping the certified EviCe training data at 20k samples due to computational overhead.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:40:52.245139+00:00.</p>
+        <p>Coverage: 112109 of 112109 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MHUG
+ PREPRINT
+When Does Temporal Grounding Help Video Reasoning?
+Y an Shu, Thomas De Min∗, Moreno D&#x27;Incà∗, Massimiliano Mancini, Paolo Rota
+University of Trento
+∗Equal contribution
+Temporally Grounded Reasoning (TGR) models first predict the video spans that support
+their answer, and then answer the question. Whether the answer actually depends on
+these spans is still unclear, and existing benchmarks were not designed to measure this
+dependence, which we call grounding reliance. We study this by introducing ReliaNeedle, a
+controlled needle-in-a-haystack benchmark whose answers require the visual evidence inside
+the annotated span. To measure reliance without ground-truth span annotations, we introduce
+ReGAP, which compares the confidence change after deleting the predicted span with that
+after deleting equally long random segments, and validate it on ReliaNeedle. Despite strong
+results </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on standard metrics, most TGR models rely on their predicted spans less than their
+pretrained backbones do. We trace this weakness to training data and recipes. For the
+data, we introduce RelyGen to annotate VideoQA pairs with correctly located, necessary
+evidence spans; training on just 20k such samples more than doubles ReGAP. Our training
+analysis shows that supervised initialization is needed to couple answering with localization.
+Subsequent reinforcement learning with a grounding-only reward improves both reliance and
+accuracy, whereas rewarding answers erodes reliance. Finally, better temporal grounding
+improves accuracy only for high-reliance models, showing that temporal grounding helps
+video reasoning only when the answer relies on it.
+DATE
+November 30, 2026
+CONTACT
+yan.shu@unitn.it,paolo.rota@unitn.it</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>where the evidence lies and that the answer depends on it, yet existing benchmarks do not
+provide this, as deleting their annotated spans barely changes performance (Figure 2). Standard metrics such
+as accuracy gated by IoU [3, 88] also fail to establish reliance, since a correct answer paired with a correct
+span does not imply that the model used that span.
+We fill this gap by delving deep into the dependence between reliance and grounding in video reasoning. To
+overcome the limits of existing benchmarks, we introduce the Reliance Gap (ReGAP), a metric that measures
+the decrease in the model&#x27;s confidence in its answer when its predicted span is deleted, relative to deleting
+a randomly selected segment of equal length. ReGAP does not require ground-truth annotations and can
+therefore be applied regardless of their availability or quality. Furthermore, to validate reliance in a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>controlled
+setting, we construct ReliaNeedle, a needle-style benchmark in which evidence clips are inserted into long,
+unrelated videos and paired with questions that can only be answered from the inserted clips. Surprisingly,
+when diagnosing TGR models [13, 19, 36, 45, 57, 58, 63, 79, 90, 94] on ReliaNeedle with ReGAP, we find
+that, while they achieve higher accuracy, most of themrely even lesson their predicted spans than their
+backbone.
+We studied this issue on two axes: the training data and the training method. In TGR training data (i.e.,
+video question–answer pairs annotated with evidence spans), these spans are often misplaced or unnecessary
+for answering, teaching models to predict a span without using it. To address this, we introduce RelyGen,
+an automatic pipeline that annotates VideoQA pairs [98] with temporal evidence spans. Training on these
+annotations teaches models to </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rely on their predicted spans. Its core component,evidence certification, keeps
+a sample only if its span is both sufficient and necessary for the answer. Running RelyGen on public VideoQA
+data yields EviCe, a20k-sample evidence-certified training set. We show that post-training two existing TGR
+models on EviCe improves ReGAP on ReliaNeedle by more than 2×, whereas training on 20k uncertified
+samples lowers it. Examining the training method on this curated data, we further show that SFT followed
+by GRPO [70] rewarded solely for temporal grounding improves both reliance and accuracy, whereas skipping
+SFT leaves reliance low.
+Finally, we test whether better localization leads to better answers, by adding grounding data during training
+and replacing predicted spans with the known evidence at inference. In both cases, low-reliance models
+gain little accuracy, while models with stronger </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the other50% is dominated by visual leakage. Because models can
+answer correctly without ever seeing the annotated span, existing benchmarks cannot test whether grounded
+reasoning actually uses localized evidence. Eliminating both confounders requires a benchmark where the
+evidence is strictly confined to a known span and indispensable for answering. A needle-in-a-haystack design
+meets both requirements by construction. However, such existing benchmarks [28, 101, 102] either insert
+synthetic needles or insert real clips that the question locates by describing their content or giving their
+timestamp, and do not check for leakage or language priors. None captures the real-event reasoning of TGR
+models.
+To address the issues of previous benchmarks,we build ReliaNeedle. We insert a real action clip (the
+needle) into an unrelated video and write a multiple-choice question that can be </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answered only from the
+needle. Human annotators then check each sample, confirming that the question is well posed and answerable
+only from the needle, and that the needle shares no content with the haystack. ReliaNeedle comprises 725
+videos, each with one question and the annotated needle spans (details in Appendix D). The ReliaNeedle
+group in Figure 2 confirms this design, as removing the needle reduces Qwen2.5-VL-7B&#x27;s accuracy to below
+30%, near chance (25%), compared to90%on existing benchmarks.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To measure reliance, we cannot simply use accuracy and span overlap: even a correct answer paired with a
+well-grounded span does not establish that the model used that span. Intuitively, however, a model that
+trulyrelieson its predicted temporal grounding span to answer a question should become less confident
+when that span is removed from the video. Based on this principle, we propose Reliance Gap (ReGAP), an
+annotation-free metric that quantifies reliance by intervening on the model&#x27;s own predicted span.
+Formally, given a videov and a questionq with answer optionsA ={a1,···,a n}, the model outputs a
+predicted span ˆs⊆v and an answer ˆa∈A 1. Let p(v) = Pr(ˆa|v,q,A )be the model&#x27;s probability for ˆa,
+renormalized overA, when shown the videov with questionq. We delete the predicted span and, as a control,
+K random contiguous blocksrk of the same length of the predicted span from the rest </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of the video. Each
+1We discuss open-ended answers in Appendix A.
+4
+block is deleted separately, while keepingˆa,q, andAfixed. We then compute:
+c= logit
+(
+Ek[p(v\r k)]
+)
+−logit
+(
+p(v\ˆs)
+)
+,(1)
+where Ek averages over theK blocks, logit(p) = log p1−p. Here,v\r k denotes v with blockrk removed, and
+v\ˆs denotes v with the predicted span removed. A positivec means deleting inside the predicted span costs
+the model more than deleting an equal amount elsewhere, that is, the predicted span carries evidence the
+answer depends on.
+Since models differ in how confident they are, we normalize by each model&#x27;s confidence and define ReGAP as:
+ReGAP = E[c]τ , τ=E [ ⏐⏐ logit(p(v))⏐⏐ ],(2)
+where expectations run over the evaluation items, andτis computed separately for each model.
+ReGAP is unbounded, and its sign shows whether the predicted span matters more than random frames.
+Intuitively, ReGAP= 0means </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ReGAP
+Model Acc. R@0.3 (%) All Hit Miss
+General-purpose
+Qwen2.5-VL-7B [2] 57.2 46.0 0.598 0.945 0.302
+Qwen3-VL-4B† [1] 57.4 55.5 0.711 1.026 0.320
+TGR, single-turn
+VisionCoach [36] 65.8 62.3 0.468 0.763−0.019
+VideoChat-R1.5 [90] 61.7 47.1 0.438 0.863 0.060
+VideoChat-R1 [45] 52.6 46.8 0.375 0.709 0.081
+Open-o3-Video [58] 66.8 42.9 0.271 0.764−0.100
+Video-Thinker [79] 54.1 17.5−0.011 0.384−0.095
+TGR, multi-turn
+Video-o3 [94] 67.3 64.7 0.611 0.700 0.448
+LOVE-R1 [19] 58.5 67.1 0.493 0.628 0.218
+Conan [63] 60.0 19.6 0.240 0.489 0.180
+VideoZoomer [13] 64.3 7.7 0.195 0.693 0.153
+Open-o3-Video-v2† [57] 65.5 77.4 0.597 0.651 0.413
+Table 1Diagnosis on ReliaNeedle. R@0.3 (%)is
+the percentage of predicted spans that overlap the ground-
+truth evidence with IoU≥ 0.3. ReGAP is reported
+across all evaluation items (All) and separately on items
+where the predicted span hits (IoU≥ 0.3,Hit) or </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>misses
+(IoU&lt; 0.3,Miss) the evidence. † marks Qwen3-VL-4B
+and the TGR model built on it; all other TGR models
+are built on Qwen2.5-VL-7B.
+A valid reliance metric should score high when a pre-
+dicted span captures the frames a model uses to answer,
+and low when it does not. We test this on ReliaNee-
+dle, where all evidence required to answer is confined
+to the ground-truth needle of lengthL by construc-
+tion. Holding Qwen2.5-VL-7B&#x27;s full-video answer fixed,
+we replace its predicted spanˆswith controlled spans
+shifted or scaled around the needle to set how much
+of the evidence is deleted, and track ReGAP.
+Position.Shifting the span by kL keeps its length
+fixed while moving it away from the needle, testing
+whether ReGAP tracks where the used frames lie rather
+than deletion length alone. In Figure 3a, ReGAP
+peaks above1at the needle (k = 0), drops as overlap
+decreases, and turns negative </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>once the span covers only
+unrelated background (|k|≥1).
+Width.Scaling the span byρ around the needle center
+keeps it on the evidence while varying its width, testing
+whether ReGAP can be inflated by spans that are too
+narrow or too wide. In Figure 3b, ReGAP peaks at
+ρ = 1, where the span matches the needle. Narrower
+spans (ρ&lt; 1) delete part of the needle and leave the
+rest for the model to use, whereas wider spans (ρ &gt; 1) add unrelated frames without removing further
+evidence. The random deletions, which match the span length, grow with it and remove more context,
+narrowing the gap between the two. Together, these results show that, without access to ground-truth
+annotations, ReGAP rewards spans that tightly isolate the frames a model uses.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>span only → answer B
+span removed → answer ≠ B
+The Tukuturi statue remains upright because it
+was constructed from a different material than
+other statues.
+Keye-VL-2.0-30B
+183.5 –192.5 s
+TimeLens-2
+183.0 –192.0 s
+IoU 0.89 &gt; 0.7   → intersection
+candidate span 183.5 – 192.0 s
+IoU ≤ 0.7 →  discard
+missingabundant no gain too few
+Q
+ A
+Figure 4Evidence certification and RelyGen.(a) A sample is kept only if two judges answer correctly from its
+span alone and fail when the span is deleted. (b) Certifying TGR training data improves ReGAP (Table 2), but the
+2k certified samples are too few to improve localization and accuracy, while VideoQA data is abundant but lacks
+evidence spans. (c) RelyGen turns VideoQA pairs without span annotations into candidate spans and certifies them
+with the same tests to build EviCe.
+(Table 1). Nine are built on Qwen2.5-VL-7B and one on Qwen3-VL-4B, and each is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compared with its own
+backbone. For this experiment we use ReliaNeedle, where the known evidence location allows us to split each
+model&#x27;s reliance by whether its predicted span hits the evidence. Each model runs with its own prompt and
+inference procedure (Appendix G). From Table 1, we draw three takeaways:
+TGR models gain more in answer accuracy than in temporal grounding. Most TGR models
+achieve higher accuracy than the backbone, but only some increase the fraction of predicted spans that hit
+the ground-truth evidence (IoU≥0.3,R@0.3), and a few hit it far less often.
+Better grounding does not come with higher reliance.Even TGR models that ground the evidence
+better than their backbone rely less on their predicted spans overall (All). The only exception is Video-o3,
+which slightly surpasses the backbone in ReGAP.
+Where does lower reliance come from?ReGAP does not require ground-truths </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>but in this analysis we
+use the grounding annotations of ReliaNeedle, and split ReGAP intoHit(IoU≥ 0.3) andMiss( IoU&lt; 0.3)
+subsets. OnMissitems, where the predicted span misses the evidence, single-turn TGR models barely rely
+on it (ReGAP≤ 0.081), whereas the backbone partly does (0.302), showing that their wrong spans no longer
+reflect where the answer comes from; multi-turn models, which re-watch the predicted span, retain more
+reliance, although only Video-o3 and Open-o3-Video-v2 exceed their backbones. OnHititems, every TGR
+model achieves a lower ReGAP than its backbone, meaning that even when TGR models localize the right
+segment, they rely on it less to answer.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 3.4 shows that TGR models have lower reliance than their backbone. We first investigate whether
+the low reliance of TGR models stems from their training data.
+Low reliance originates from TGR training data.We consider the TGR models of Section 3.4, and
+apply the deletion experiment of Section 3.1 to their training data, namely NExT-GQA [88], CG-Bench [3],
+Video-Thinker-10K [79], and Seeker-173K [94]. As in Section 3.1, deleting the annotated spans leaves accuracy
+high (81.9–90.8%) and comparable to random deletion (full results in Appendix C). Thus, training on samples
+with noisy annotations rewards predicting the annotated span while allowing the answer to come from other
+frames or from the question alone, teaching the model to predict a span without actually relying on it.
+Can TGR training data be cleaned?To clean such data, we aim to retain samples whose visual </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evidence
+issufficientandnecessaryto answer, and build a two stage certification method (Figure 4a). First,sufficiency
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ReliaNeedle Video-Oasis
+Model Size Acc. R@0.3 ReGAP Acc. ReGAP
+Qwen2.5-VL-7B [2] – 57.2 46.0 0.60 29.8 0.09
+(a) Fine-tuning the backbone
++ ReXTime [5] 10k 57.0 54.9 0.45 28.2 0.07
++ Video-Thinker [79] 10k 58.3 58.3 0.40 30.0 0.06
++ RelyGen w/o cert. 20k 57.9 60.0 0.42 30.5 0.07
++ RelyGen (EviCe) 10k 59.0 65.2 0.85 31.6 0.34
++ RelyGen (EviCe) 20k59.4 68.1 1.07 34.2 0.41
+(b) Post-training of TGR models
+VideoChat-R1.5 [90] – 61.7 47.1 0.44 29.0 0.08
++ RelyGen w/o cert. 20k 55.1 60.3 0.38 28.5 0.04
++ RelyGen (EviCe) 20k62.6 68.9 0.99 30.6 0.30
+LOVE-R1 [19] – 58.5 67.1 0.49 30.8 0.36
++ RelyGen w/o cert. 20k 55.3 72.5 0.32 29.6 0.28
++ RelyGen (EviCe) 20k62.1 74.9 1.20 32.6 0.52
+Table 3Effect of the training data.(a) Fine-tuning on ReXTime, Video-Thinker, RelyGen w/o certification, and
+EviCe in the single-turn format. (b) Existing TGR models further trained in their own formats. Bold marks the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>best
+result per model.
+is tested by showing a multimodal judge only the annotated span and checking that it answers correctly,
+filtering out spans that lack visual evidence. Second, we imposenecessityby deleting the annotated span
+from the full video and requiring the judge to answerincorrectly, thereby filtering out samples whose answer
+leaks from surrounding frames or can be solved from the question alone. These two steps retain only samples
+in which the answer is contained in the annotated span and cannot be determined without it. We call this
+procedureevidence certification. To mitigate biases, we require agreement between two multimodal judges,
+neither of which is among the models we train or evaluate (Appendix F.3).
+Model Size Acc. R@0.3 ReGAP
+Qwen2.5-VL-7B [2] – 57.2 46.0 0.60
++ TGR-Mix 20k 58.2 61.3 0.44
++ TGR-Mix, random 2k 57.0 46.6 0.48
++ TGR-Mix, certified 2k 57.2 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>46.80.75
+Table 2Certifying TGR training data.Fine-
+tuning on TGR-Mix, on the2k samples of TGR-Mix
+that pass evidence certification, or on a random2k
+subset of TGR-Mix.
+Clean TGR data improves reliance.We apply ev-
+idence certification toTGR-Mix, a20k-sample mixture
+of the training sets audited above (e.g., NExT-GQA and
+CG-Bench). Only2k of these samples, about10%, pass.
+We then fine-tune Qwen2.5-VL-7B on the full TGR-Mix,
+on the2k certified samples, and on2k samples drawn at
+random from TGR-Mix, which tells us whether a change
+in reliance is simply due to training on less data. Ta-
+ble 2 shows that training on the full TGR-Mix improves
+grounding (R@0.3) on ReliaNeedle but lowers ReGAP
+from0 .60to0 .44, which is the same pattern we observed in §3.4. The random2k subset lowers ReGAP as
+well (to0.48), and only the certified subset raises it, to0.75. Because a random subset of the same size </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We now scale up certified data. Certification keeps only10%of existing TGR training data, which is enough
+to raise ReGAP but too little to improve grounding and accuracy (Table 2), so we need data from another
+source. VideoQA data (e.g., LLaVA-Video-178K [98]) is abundant but has no grounding annotations. We
+therefore build an automatic annotation pipeline, RelyGen (Figure 4c). First, an LLM removes the questions
+that can be answered without visual input,i.e., text-only (➊). For the remaining questions, we look for
+the clips that contain the evidence. An LLM rewrites each question and answer pair into a description of
+the target visual event, which we call thegrounding query(➋). We then caption each video in short clips
+and retrieve the clips whose captions match the grounding query (➌). Two different off-the-shelf models
+ground the query within each retrieved clip, and we keep a </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first evaluate whether EviCe can improve reliance and downstream performance. Then, we test whether
+EviCe can improve the performance of existing TGR models.
+EviCe improves reliance and downstream performance.We compare fine-tuning on a random10k-
+sample subset of EviCe with fine-tuning on10k samples from ReXTime [5] and Video-Thinker [79]. Table 3a
+shows that training on ReXTime and Video-Thinker improves temporal grounding (e.g.,+8.9%R@0.3
+for ReXTime) but degrades ReGAP, lowering it below the backbone&#x27;s performance for both ReliaNeedle
+and Video-Oasis (e.g.,−0.20for Video-Thinker in ReliaNeedle). Training on EviCe improves grounding,
+accuracy, and reliance on both benchmarks, more than tripling ReGAP on Video-Oasis (0.34vs0 .09) and
+outperforming training on ReXTime and Video-Thinker in all metrics (e.g.,+6.9%R@0.3 on ReliaNeedle
+over Video-Thinker). These results confirm that </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>certification reach only0.42and0 .07ReGAP, close to these two datasets and well below EviCe-10k.
+EviCe improves existing TGR models.We post-train two existing TGR models, VideoChat-R1.5 [90]
+and LOVE-R1 [19], following their own formats, on20k EviCe samples (Table 3b). On both models, EviCe
+more than doubles ReGAP on ReliaNeedle, and improves it on Video-Oasis (e.g.,+0.22on VideoChat-R1.5).
+Moreover, both temporal grounding and accuracy are improved. Conversely, post-training on the same20k
+RelyGen samples without certification raises R@0.3 but lowers both ReGAP and accuracy on both models
+(e.g., ReGAP drops from0.49to0 .32on LOVE-R1), reproducing the trend of TGR training data. These
+results show that existing TGR models can benefit from better reliance, improving both their temporal
+grounding and accuracy, further validating EviCe and RelyGen.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SFT SFT+GRPO
+0.0
+0.5
+1.0ReGAP
+GRPO w/o
+cold-start
 
-        <ul></ul>
+SFT SFT+GRPO
+Backbone
+(Hit)
+Backbone
+(Miss)
+GRPO w/o cold-start SFT + GRPO RIoU Rans Hit Miss
+(a) (b) (c)
+Figure 5Effect of the training recipe.(a) Accuracy and ReGAP on Video-Oasis for single-turn and multi-turn
+models, where labels on GRPO variants denote the reward function. (b) Training dynamics on Video-Oasis for
+single-turnSFT + GRPOunder RIoU or Rans. (c) ReGAP on ReliaNeedle when the predicted span hits (IoU≥ 0.3)
+or misses the evidence across recipes for single-turn (left) and multi-turn (right) models (GRPO w/o cold-startuses
+Rans;SFT + GRPOusesR IoU).
+Initialization.GRPO w/o cold-startwith Rans raises accuracy on Video-Oasis, and adding an IoU term
+(Rans+IoU or RIoU) gives a higher ReGAP thanRans alone. Yet its ReGAP remains far below that ofSFT
+(Figure 5a). Without SFT to couple answering with grounding, RL treats the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predicted span as a detached
+output, either reinforcing existing answer shortcuts or optimizing grounding in isolation. Splitting ReGAP
+intoHit( IoU≥ 0.3) andMiss( IoU&lt; 0.3) subsets of ReliaNeedle (Figure 5c) confirms this. OnHititems,
+models trained solely withGRPOrely on their spans no more than the backbone does. Instead,SFTon
+EviCe increases reliance on grounded evidence: both single- and multi-turn models rely more on bothHit
+andMissspans than the backbone, suggesting their answers follow the predicted spans.
+Reward design.We run GRPO from the same cold-start SFT checkpoint with Rans and with RIoU
+(Figure 5b). Accuracy improves by a similar amount in both cases, but ReGAP decreases throughout training
+with Rans and increases withRIoU. We believe this happens because an answer reward (Rans or Rans+IoU) is
+also given to rollouts that answer correctly with a span that misses the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evidence, so the model learns that it
+can answer without using its span. We therefore recommendSFT + GRPOwithRIoU for training TGR
+models that rely on their spans. The multi-turn model behaves in the same way. Its ReGAP is higher with
+RIoU than withRans, and withRIoU it is close to that of the single-turn model.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TGR models are built on the idea that grounding the evidence leads to better answers. We expect this effect
+to be strongest when answers rely on the predicted span and weaker when the model can answer from other
+frames or the question alone. With models trained on EviCe (Section 4.3), which rely on their spans, we
+can test whether better grounding leads to better answers. We do so at training time, by adding temporal
+grounding data and checking whether QA accuracy rises, and at inference time, by correcting the predicted
+span and checking whether wrong answers are fixed.
+Scaling temporal grounding data during training.We first test whether adding pure temporal
+grounding data to GRPO improves QA accuracy. Unlike the VideoQA samples of EviCe, these samples only
+require localizing a described event, and they come from a curated external dataset that RelyGen never
+processes. We use </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SFT +
+GRPO
+GRPO w/o
+cold-start
+Video-
+Thinker
+0
+20
+40
+60
+80
++22.6
++5.6
++1.6
+Accuracy (%)
+
+SFT +
+GRPO
+GRPO w/o
+cold-start
+Video-o3
++21.4
++10.7 +3.4
+predicted span random span evidence span
+(a) (b) (c) (d)
+Figure 6Grounding helps only when the answer relies on it.(a, b) Scaling grounding data in training.
+Accuracy and ReGAP on Video-Oasis as temporal grounding data is added to single-turn GRPO withRIoU, forSFT
++ GRPOandGRPO w/o cold-start. (c, d) Correcting localization at inference on ReliaNeedle. Accuracy on items
+where the predicted spans of all three models in a panel miss the evidence (IoU&lt; 0.3;128single-turn items in (c) and
+103multi-turn items in (d)), with the predicted span kept or replaced by a random span of the same length or by the
+ground-truth evidence span. Results are averaged over three runs.
+from0.15to0.11.
+Correcting temporal grounding at inference.We now test whether </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>question from only the segment a model claims, or from a random segment
+of the same length, and the difference in its accuracy measures how informative the predicted span is. Across
+nine systems (the backbone, seven of the TGR models in Section 3.4, and a model fine-tuned on certified
+data), this ranking agrees with that of ReGAP (Spearmanρ = 0.917, permutationp = 0.0004). Since the
+judge only sees where each predicted span points, this agreement rules out that the ranking is an artifact of
+deletion.
+Rank
+Model ReGAP Rating #Ratings ReGAP Human
+SFT on EviCe 0.653 3.43 49 1 1
+Qwen3-VL-8B 0.235 3.05 55 2 3
+VideoChat-R1 0.135 3.06 49 3 2
+VideoChat-R1.5 0.063 2.62 45 4 4
+Qwen2.5-VL-7B 0.053 2.53 45 5 5
+Video-Thinker 0.025 2.49 47 6 6
+Table 6ReGAP and human ratings on Video-
+Oasis.ReGAP is computed on the rated questions
+of each model, and Rating is the mean human rating
+from 1 to 5. SFT on </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EviCe fine-tunes Qwen3-VL-8B.
+Models are sorted by ReGAP.
+Human study.We also compare ReGAP with human
+judgments on Video-Oasis for six models. Raters see a
+question, the video, the model&#x27;s answer, and the spans the
+model predicts. Without grading the answer, they find
+thepartofthevideothatshowswhattheanswerdescribes
+and rate from 1 to 5 how well the predicted spans, taken
+together, match that part. The items come from 94
+randomly sampled videos, and the interface hides which
+model produced each answer. Raters rated 290 items,
+45–55 per model. Table 6 compares the mean rating of
+each model with its ReGAP on the rated questions. The
+two rankings agree closely (Spearmanρ = 0.943, Kendall
+τ = 0.867, exact two-sidedp = 0.017for both) and order
+14 of the 15 model pairs the same way. The only inversion is between Qwen3-VL-8B and VideoChat-R1,
+whose mean ratings differ by 0.01. Fine-tuning </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +465,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

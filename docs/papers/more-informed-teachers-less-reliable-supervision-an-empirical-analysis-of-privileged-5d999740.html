@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation</h1>
           <p class="hero-copy">Shaoping Huang, Chenhui Hu, Zhuoran Jin, Jiachun Li, Chenhao Yuan, Tianyi Men, Shizhu He, Jun Zhao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,526 @@
             <p>On-policy distillation (OPD) trains a student by asking a teacher to score the student&#x27;s own generated response. Privileged OPD additionally gives the teacher gold answers or supporting evidence, with the natural expectation that more information yields better supervision. Unlike supervised fine-tuning, however, OPD...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents a strong, highly controlled, and insightful empirical study identifying a counterintuitive failure mode in privileged on-policy distillation. The experiments are methodically sound, backed by multiple seeds, bootstrap confidence intervals, and comprehensive diagnostic analyses across several benchmarks and models.</p>
+      <p>The manuscript explicitly addresses its scope, discussing limitations regarding output space formatting, dependence on heuristic short-answer extraction, and potential generalizability constraints across diverse model scales and longer generation formats.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v4.</p>
+        <p>Assessed: 2026-12-10T19:58:57.782080+00:00.</p>
+        <p>Coverage: 80281 of 80281 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-policy distillation (OPD) trains a student
+by asking a teacher to score the student&#x27;s own
+generated response. Privileged OPD addition-
+ally gives the teacher gold answers or sup-
+porting evidence, with the natural expectation
+that more information yields better supervision.
+Unlike supervised fine-tuning, however, OPD
+updates the student&#x27;s sampled tokens rather
+than the teacher&#x27;s answer. We uncover a coun-
+terintuitive phenomenon:a more informed
+teacher can produce less useful OPD super-
+vision. Across three complete development
+sets and three seeds,adding gold evidence
+does not reliably improve OPD; on Hot-
+potQA, it reduces F1 by 2.05 under otherwise
+matched conditions. We explain this reversal
+throughreachability,projection, andcompati-
+bility. The more informed teacher selects cor-
+rect responses more often yet canassign incom-
+patible credit to their answer tokens. Match-
+ing the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>F1 (%)
+69.33 67.28
+−2.05 F1
+HotpotQA
+↓  all 3 seeds
+51.30 51.43
++0.13 F1
+≈  tie
+2Wiki
+no reliable change
+38.44 35.72
+−2.72 F1
+MuSiQue
+↓  all 3 seeds
+Bars show means; white dots show individual seeds.
+The evidence-privileged teacher lowers F1 on two datasets and yields no
+meaningful gain on the third.
+More teacher information ≠  more useful supervision
+Figure 1: More teacher information does not reliably im-
+prove OPD supervision. (a) Two teachers score the same
+response differently. (b) Evidence privilege changes F1
+by −2.05, +0.13, and −2.72 on HotpotQA, 2Wiki, and
+MuSiQue (three-seed means).
+2024; Ko et al., 2024). Recent work improves
+this process through better objectives and token
+selection (Zhang et al., 2026a; Pan et al., 2026;
+Li et al., 2026a; Zhu et al., 2026; Wang et al.,
+2026; Li et al., 2026b); privileged distillation gives
+teachers training-only answers, rationales, or </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Contrary to
+expectation (Figure 1), gold evidence changes
+mean F1 by −2.05 on HotpotQA, −2.72 on
+MuSiQue, and only +0.13 on 2Wiki. Answer-only
+OPD also wins all three complete HotpotQA
+development runs (Table 1). Thus,gold evidence
+makes the teacher more informed, but does not
+reliably make OPD supervision more effective.
+A conditional-distribution shift explains why
+two teachers prefer different tokens, but not why
+the more informed teacher produces a weaker stu-
+dent. The distinction becomes clear when com-
+pared with supervised fine-tuning (SFT). SFT max-
+imizes the likelihood of a known answer, whereas
+OPD assigns signed teacher weights throughout a
+sampled free-form response. Such a response may
+contain the correct answer together with an explana-
+tion, evidence restatement, or alternative wording.
+The teacher can therefore recognize the response
+as correct while assigning </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unfavorable weight to
+the tokens that express its answer.Where is useful
+supervision lost between teacher judgment and
+the student update?
+We analyze three requirements:reachability,
+the rollout contains a usable answer;projection,
+that answer is recovered as the task-relevant candi-
+date; andcompatibility, the token weights support
+that candidate. These requirements are sequen-
+tial: OPD cannot train an answer that was not gen-
+erated, cannot target one that was not recovered,
+and cannot improve one that receives an oppos-
+ing update. Matched traces expose the final fail-
+ure: the evidence-and-answer teacher selects cor-
+rect responses more often than random (60.4% vs.
+56.1%), yet 57.6% of its selected correct answer
+spans receive negative net weight. Better judgment
+therefore does not guarantee compatible supervi-
+sion.
+We connect this compatibility failure to SFT by
+controlling the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scored sequence. When SFT and
+OPD score the same normalized gold answer, their
+layer-wise gradient-coherence gap contracts by
+93.8–99.3% across four datasets (Figure 5). Short-
+ening a rollout to the same token count explains
+much of this scalar contraction, but its update di-
+rection remains poorly aligned with SFT; shared
+answer content is required for directional align-
+ment. Thus SFT directly trains the answer, whereas
+OPD must first satisfy reachability, projection, and
+compatibility on a sampled response.
+Finally, three interventions test this account. Re-
+ward rescaling does not remove the teacher order-
+ing; projection is strongly dataset dependent; and
+compatibility-aware token selection beats a rate-
+matched random gate on three of four full evalu-
+ation sets. Privileged information is useful only
+when it reaches the sequence and token updates
+that define the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task.
+Contributions.Our analysis proceeds from phe-
+nomenon to mechanism and intervention:(i)
+matched three-seed evaluations on three complete
+development sets establish that richer teacher infor-
+mation does not reliably improve OPD;(ii)reach-
+ability, projection, compatibility, and matched-
+sequence analysis connect this failure to the SFT–
+OPD gap across four datasets; and(iii)targeted
+controls distinguish reward magnitude, sequence
+projection, and answer-aware token selection as
+separate bottlenecks.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reliably Improve OPD
+We first test the assumption that additional privi-
+leged information necessarily produces better on-
+Table 1: HotpotQA teacher-privilege comparison. Panel
+(a) uses seed 42; panel (b) reports matched three-seed
+means and standard deviations. Blue superscripts denote
+Answer only minus Evidence + answer.
+(a) Privilege sweep: diagnostic set, seed 42
+Teacher input F1 EM
+None 44.87 30.20
+Gold evidence + answer 61.33 47.20
+Visible evidence + answer 50.26 37.20
+Answer only62.82 49.80
+(b) Principal comparison across three seeds
+Evaluation Metric Evidence + answer Answer only
+Diagnostic F1 61.26±0.37 63.18↑1.92±0.28
+EM 47.47±0.52 50.07↑2.60±0.25
+Full dev. F1 67.28±0.29 69.33↑2.05±0.33
+EM 53.13±0.57 55.25↑2.12±0.66
+policy supervision. The comparison holds the stu-
+dent and its retrieved context constant, so any differ-
+ence comes from how the teacher scores the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same
+student-generated sequences.
+Evaluation protocol.We evaluate HotpotQA,
+2WikiMultiHopQA, MuSiQue, and QASC (Yang
+et al., 2018; Ho et al., 2020; Trivedi et al., 2022;
+Khot et al., 2020). The answer generator is Qwen3-
+14B with LoRA adaptation (Yang et al., 2025; Hu
+et al., 2022). Unless noted otherwise, it samples at
+temperature 1.0, top-p= 0.95 , top-k= 20 , with at
+most 32 new tokens. We report normalized F1 and
+exact match (EM). Experiments use either the full
+evaluation set or a diagnostic set, as labeled. Re-
+peated baseline names in separate ablation blocks
+denote independently trained runs; each interven-
+tion is compared only with the baseline from the
+same block. Prompts and optimization details are
+given in Appendix A.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>OPD Performance
+Setup.We first vary teacher privilege on the Hot-
+potQA diagnostic set, then repeat the principal
+evidence-and-answer versus answer-only compari-
+son across three seeds on both the diagnostic and
+full development sets (Table 1). Every comparison
+keeps the student model, retrieved documents, train-
+ing pool, and update budget unchanged; retrieval
+quality therefore cannot explain the difference.
+Results.Performance is not monotonic in priv-
+ileged information. After applying the same
+format-robust answer parser to every condition,
+answer-only reaches 63.18±0.28% F1 and gold-
+evidence-plus-answer reaches 61.26±0.37% on
+the diagnostic set. The full-development com-
+parison is not a single-run artifact: answer-only
+reaches 69.33±0.33% versus 67.28±0.29% for
+the evidence-and-answer teacher, and wins in every
+seed. The effect is therefore smaller on the full set
+but remains </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Correct-Response Selection
+We next ask whether the evidence-and-answer
+teacher can recognize a better student answer. For
+each HotpotQA prompt, we sample two student
+rollouts and compare selection by the evidence-
+and-answer teacher with seeded random selection.
+Both conditions see the same candidates and make
+the same number of updates. Across 782 exactly
+matched saved traces, the teacher selects a correct
+extracted answer in 60.36% of cases, compared
+with 56.14% for random selection; the 4.22-point
+difference has a bootstrap 95% confidence inter-
+val of [1.79,6.65] . The privileged teacher therefore
+contains useful information about which completed
+answer is better.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement
+Better selection does not imply a useful OPD up-
+date. We rescore the teacher-selected traces with
+the final student checkpoint and decompose the
+signed OPD weights into answer and non-answer
+tokens. Among the 472 teacher-selected traces with
+an exactly correct answer, 57.63% assign negative
+net weight to the answer span and 78.18% assign
+negative net weight to the complete rollout. More-
+over, 89.42% of all negative weight lies outside the
+answer span.The teacher more often chooses a
+correct response, while ordinary OPD still sup-
+presses most of those responses; the surround-
+ing explanation contributes most of the penalty.
+This analysis is a final-checkpoint rescore of real
+training traces, not a reconstruction of every histor-
+ical update.
+Correct-response selection and positive token su-
+pervision are therefore distinct. Appendix Figure 8
+and Tables 5– 10 provide the </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>locally lowers the correct-answer loss,
+whereas an opposing gradient raises it. Gradient
+alignment (GA) reports the normalized agreement:
+GA = cos(∇LOPD,∇L SFT).
+Positive and negative GA indicate locally aligned
+and opposing update directions, respectively. We
+HotpotQA 2Wiki MuSiQue QASC
+0
+20
+40
+60
+T oken-gradient coherence gap (points)
+52.0
+49.1
+35.9
+58.0
+14.5
+24.6
+13.5
+31.7
+1.4 2.0 2.2 0.4
+a  Remaining coherence gap
+Full rollout ASA projection Matched answer
+0 12 24 36
+Transformer layer
+90
+95
+100
+Original coherence gap removed (%)
+b  Coherence-gap closure across depth
+HotpotQA 2Wiki MuSiQue QASC
+Layer averages over 37 transformer layers; HotpotQA n=7,405, 2Wiki n=12,576, MuSiQue n=2,417, QASC n=926.
+Figure 5: Matching the training sequence connects OPD to SFT.(a)Coherence gaps from answer supervision for a
+free-form rollout, its projected answer, and a shared gold </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sequences, answer
+projection reduces the gap to SFT by45.4–72.1%.
+All objectives score the same answer sequence.
+We then make all three objectives score the same
+normalized gold-answer sequence while retaining
+their respective token weights. The SFT versus full-
+evidence gap falls from35.9–58.0 coherence points
+to 0.4–2.2, a reduction of 93.8–99.3% (Figure 5,
+bottom). The contraction occurs in at least 36 of 37
+layers on every dataset; Appendix Figure 9 reports
+the complete per-layer curves.
+Interpretation.SFT defines the reference direc-
+tion for the desired answer update; it is not treated
+as an objective that OPD must imitate. Coher-
+ence alone is sensitive to sequence length: ex-
+act length-matched rollout spans close 55.4–82.4%
+of the scalar gap on multi-token answers. How-
+ever, their best mean layer-wise directional co-
+sine with SFT is only0.315/0.046/−0.038/0.088
+on </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unreliable Supervision
+On a matched HotpotQA control block, standard-
+izing token weights improves full-evidence OPD
+from 33.28% to 38.93% F1, but answer-only OPD
+also improves from 49.91% to 53.99%. The 15.06-
+Table 2: Three matched interventions locate where privileged OPD loses useful supervision.(a)Reward rescaling
+is evaluated on the complete HotpotQA and 2Wiki development sets.(b)At equal candidate and update counts,
+answer-aware selection beats random selection on three datasets; displayed deltas use unrounded scores.(c)
+Projection-only changes the scored sequence, while ASA-OPD adds answer-aware token selection (F1 / EM, %).
+Each panel is an independent training block; comparisons are valid within, not across, panels. Bold marks the
+strongest nonbaseline intervention in each retrieval column of panel (c).
+(a) Reward rescaling on HotpotQA (F1 / EM, %)
+Transform Answer Full evid. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Visible evid.
+Raw 49.91 / 31.09 33.28 / 8.01 37.32 / 12.99
+Centered 48.31 / 29.05 34.66 / 9.57 36.87 / 12.44
+Standardized53.99 / 36.27 38.93 / 15.12 39.42 / 15.76
+2Wiki (BM25): full-evidence OPD (F1 / EM, %)
+Transform F1 / EM
+Raw 46.49 / 40.93
+Centered 47.87 / 41.94
+Standardized48.00 / 41.98
+(b) Rate-matched token selection (F1, %)
+Rate-matched random
+Answer-aware gate
+Dataset
+HotpotQA 48.68 62.89
++14.21
+2Wiki
+33.41
+48.03
++14.62
+MuSiQue
+26.11
+33.48
++7.37
+QASC
+72.45
+70.79
+−1.65
+0 20 40 60 80
+Full-evaluation F1 (%)
+(c) Answer-space construction and anchoring
+Training signal HotpotQA 2Wiki MuSiQue QASC
+Qwen BM25 Qwen BM25 Qwen BM25 Qwen BM25
+Full-evidence OPD 66.02/52.61 57.86/45.43 52.88/45.90 46.49/40.93 28.88/17.17 14.09/6.66 20.90/18.03 8.80/6.91
+Projection only 53.74/38.81 45.41/32.45 39.12/29.04 35.06/27.00 28.71/17.54 14.20/6.87 66.58/63.07 61.85/57.56
+Reference answer only </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Output Mismatch Dominates
+We separate sequence construction from token com-
+patibility with two nested interventions.Projection-
+onlytrains a valid short answer extracted from the
+student rollout, without reference-answer fallback
+or the answer-only-teacher gate.ASA-OPDcon-
+structs an answer-space candidate and then retains
+only tokens supported by both teachers. Let g(ˆy)
+extract a short answer from a student rollout. ASA&#x27;s
+training candidate is
+u=
+(
+norm(g(ˆy)), g(ˆy)is valid,
+norm(a),otherwise,
+where normalization lowercases text, removes
+punctuation and articles, and collapses whitespace.
+Extraction does not compare the candidate with a.
+The fallback path supplies a training-time candi-
+date only when extraction fails; no gold answer or
+extractor is used at evaluation.
+The rollout that produces u is sampled on-policy,
+but projection changes the scored sequence and
+its token </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prefixes. ASA is therefore anon-policy-
+derived projected distillationobjective, rather than
+an unbiased estimator of the original sampled-
+token objective. When extraction fails, the ref-
+erence fallback is explicitly a supervised training
+path.
+Let hut = (x, u&lt;t) denote the shared retrieved
+context and answer prefix. The evidence-and-
+answer and answer-only teachers score the same
+answer-space tokenu t:
+Auevid(t) = logπ T (ut |h ut , zevid)−logπ S(ut |h ut ).
+Auans(t) = logπ T (ut |h ut , zans)−logπ S(ut |h ut ).
+The answer-only teacher acts as an anchor rather
+than replacing the evidence-and-answer teacher.
+ASA retains an evidence-conditioned reward only
+when both teachers support the same answer token:
+mt =1{A uevid(t)&gt;0∧A uans(t)&gt;0}.
+LASA =−
+X
+t
+sg(mtAuevid(t)) logπ S(ut |x, u&lt;t).
+Both teachers rescore student-derived candidates
+under the projected prefix. Controls isolate </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>projec-
+tion, reference-answer coverage, each teacher, and
+a keep-rate-matched random gate. ASA uses the
+normalized reference answer only when extraction
+fails during training; evaluation uses neither the
+extractor nor the gold answer (Appendix E).
+Increasing rollout coverage.Sections 4.1–4.1
+show that longer rollouts expose more correct and
+extractable answers. Extending training rollouts
+from 32 to 128 tokens raises valid extraction from
+71.4% to 82.6%, but changes Extract-only F1 only
+from 58.8% to 59.3% and reduces ASA-OPD from
+65.8% to 63.1% (Appendix Figure 11c). Coverage
+is therefore necessary but not sufficient.
+Effect of answer-space projection.The effect of
+projection is non-monotonic across datasets. Pro-
+jection improves QASC by 45.68 F1 points but
+reduces HotpotQA and 2Wiki by 12.28 and 13.76
+points (Table 2c). Projection is beneficial when the
+free-form rollout maps poorly </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Beyond Update Count
+We next keep the projected candidates and number
+of nonzero token updates constant, changing only
+which tokens are retained. ASA exceeds the rate-
+matched random gate by 14.21, 14.62, and 7.37
+F1 points on HotpotQA, 2Wiki, and MuSiQue, re-
+spectively, but trails it by 1.65 points on QASC
+(Table 2b). Thus, answer-aware token selection
+adds value on three datasets; QASC is dominated
+by the projection step, where an additional seman-
+tic gate removes beneficial token updates from the
+already compact answer.
+Intervention conclusion.Projection and
+compatibility-aware selection address different
+bottlenecks; neither is uniformly beneficial across
+output spaces. Privileged information helps only
+when it reaches thetask-relevant answer and
+token updates.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This study opens several directions for future work.
+The reachability– projection–compatibility frame-
+work can be extended to long-form generation,
+open-corpus retrieval, and multilingual settings.
+Learned answer projections and adaptive compat-
+ibility estimators may further generalize the inter-
+ventions, while broader model and retrieval fami-
+lies can clarify how these supervision requirements
+scale.
+Ethical Considerations
+The experiments use publicly available question-
+answering benchmarks and released pretrained
+models; no new human-subject or private personal
+data are collected. Released examples may mention
+public entities from the source benchmarks, but
+author and infrastructure identifiers are removed.
+Research and downstream use should follow the
+applicable dataset and model licenses, document
+computational resources, and evaluate factuality
+and fairness for the intended </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unless otherwise specified, OPD, SFT, and
+reranker–answer-generator comparisons use a 5k-
+example training pool and 200 update steps. With
+four-way data parallel training, per-device batch
+size 1, and gradient accumulation 1, a 200-step
+run consumes 800 sampled training instances from
+the shuffled pool. The pool size controls sample
+diversity rather than the number of optimization
+steps.
+The answer generator is Qwen3-14B with LoRA
+adaptation. LoRA uses rank 8 and alpha 16, target-
+ing the attention and MLP projection matrices. The
+learning rate is 5·10 −6 and the maximum prompt
+length is 1024 tokens. External-teacher OPD uses
+Qwen3-32B only for scoring; the student remains
+Qwen3-14B. Training uses NVIDIA A800 80GB
+and RTX 3090 24GB GPUs; all compared condi-
+tions within an experimental block use the same
+hardware class and parallel configuration. From
+completed runs with preserved </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Same-model self-distillation could exaggerate the
+failure if the model&#x27;s own evidence-conditioned dis-
+tribution is unusually misaligned. We therefore use
+a frozen Qwen3-32B teacher to score Qwen3-14B
+student rollouts. In the representative HotpotQA
+run in Table 1, answer-only OPD reaches 60.9%
+F1 and full-evidence OPD reaches 58.7%, while
+direct answer supervision under the same retrieval
+state reaches 74.8%. Sensitivity results in Table 9
+reverse the ordering in several configurations, so
+this control supports the gap to direct supervision
+rather than a universal ranking between the two
+teachers.
+The prompt controls separate teacher accuracy
+from distillation usefulness. For example, the
+XML evidence-and-answer teacher reaches 93.1%
+frozen-teacher F1, yet its student reaches only
+40.9% F1 after OPD. A teacher that answers cor-
+rectly is not necessarily a good token-level teacher.
+The </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate independently trained Llama-3.2-3B
+checkpoints on each complete development set. Ta-
+ble 3 reports paired bootstrap intervals over evalua-
+tion examples. Because each checkpoint uses one
+training seed, these intervals quantify evaluation-
+set uncertainty rather than training variance.
+Table 3: Cross-family evaluation on complete develop-
+ment sets (F1, %). ∆ is full-evidence minus answer-only
+OPD with a paired 95% bootstrap CI. Bold marks the
+strongest objective.
+DatasetnAnswer Full evid.∆[95% CI] SFT
+HotpotQA 7,405 64.32 64.37 +0.05 [−0.17, 0.27]66.28
+2Wiki 12,576 34.61 35.24 +0.63 [0.28, 0.97]47.09
+MuSiQue 2,417 34.65 28.77 −5.88 [−6.95, −4.83]38.00
+Full evidence is indistinguishable from answer-
+only supervision on HotpotQA, slightly better on
+2Wiki, and substantially worse on MuSiQue. The
+exact teacher ordering therefore changes across
+datasets, while SFT remains </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 evaluates the teacher&#x27;s own quality. The
+XML answer-format teacher achieves 93.1% F1 on
+its own frozen output, yet student OPD trained from
+it reaches only 40.9% F1. This makes poor teacher
+answer accuracy or raw output format insufficient
+explanations. No prompt-level control we tested
+makes evidence privilege a dependable signal for
+the answer generator.
+Table 4: HotpotQA prompt controls on the diagnos-
+tic set. Teacher F1 is measured before training; stu-
+dent F1/EM is measured after OPD. Accurate evidence-
+conditioned teachers can still provide weak token-level
+supervision.
+Prompt control Teach. F1 (%) Stud. F1 (%) Stud. EM (%)
+Random distractors 55.2 33.7 4.2
+Duplicated docs 52.6 30.9 0.8
+Highlighted support 51.4 50.3 29.0
+Ordered evidence 60.3 49.7 27.4
+XML evidence answer93.140.9 15.2
+The full filtering analysis includes teacher-top-</blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evidence-induced gap
+Figure 10: Layer-wise answer-token representation divergence under a matched answer sequence. Lower panels
+show the evidence-minus-answer gap.
+Table 6: Controls separating sequence length, content, and update direction.(a)Equal-length rollout spans are
+compared with shared-answer scoring; n excludes one-token answers.(b)Equal-norm updates are evaluated on all
+472 correct teacher-selected HotpotQA traces. Negative∆NLL indicates improvement.
+(a) Length-matched gradient control
+DatasetnGap closed: LM / shared Cosine: LM / shared Shared–LM∆[95% CI]
+HotpotQA 455 59.5–81.0 / 96.5 0.315 /0.7890.474 [0.421, 0.527]
+2Wiki 430 55.7–72.0 / 94.6 0.046 /0.4690.423 [0.349, 0.491]
+MuSiQue 501 55.4–57.0 / 93.1 −0.038 /0.7690.808 [0.755, 0.858]
+QASC 419 66.4–82.4 / 99.0 0.088 /0.6600.572 [0.497, 0.643]
+(b) All-trace one-step answer-loss effect
+OPD update∆answer NLL [95% CI] Cosine </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training improves over the
+same off-the-shelf reranker on all three full evalua-
+tion sets (Table 7), with larger gains on 2Wiki and
+MuSiQue, where a required support is more often
+initially excluded.
+Answer gains concentrate where reranking re-
+covers a missing support and are small when recall
+is unchanged. Evidence must pass through sam-
+pling, projection, and token weighting in answer
+generation, but directly identifies the training target
+in reranking.
+E Intervention and Objective Controls
+E.1 Extraction, Token Support, and Objective
+Controls
+The extractor maps a free-form rollout to a normal-
+ized short-answer candidate. Across the four full
+evaluation sets, ASA-OPD improves over Extract-
+only after this projection (Figure 11). Longer roll-
+outs make the gold answer easier to reach and re-
+cover, but do not improve the resulting HotpotQA
+model. Better answer coverage is therefore </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +592,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

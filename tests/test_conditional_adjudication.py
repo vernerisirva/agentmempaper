@@ -408,6 +408,8 @@ class ResumptionIntegrity(unittest.TestCase):
             final, models = self.resume(self.deferred())
         self.assertEqual(len(models.payloads), 1)
         self.assertEqual(final.execution['outcome'], 'protocol_failure')
+        self.assertEqual((final.execution['adjudication']['status'],
+                          final.execution['adjudication']['disagreement']), ('failed', None))
         self.assertEqual(final.quality_status, 'uncertain')
         self.assertTrue(is_technical_attempt(final))
         self.assertEqual(_role_usage(roundtrip(final))['openrouter_calls'], 1)

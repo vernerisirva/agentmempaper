@@ -486,6 +486,7 @@ def resume_adjudication(deferred, http=None):
             'canonical_id': deferred.canonical_id, 'error_type': type(exc).__name__}))
         receipt.update(outcome='protocol_failure', error_type=type(exc).__name__)
         receipt.pop('adjudicator', None)
+        receipt['adjudication'].update(status='failed', disagreement=None)
         text = 'Scientific response or integrity validation failed; technical review pending.'
         base.update(quality_status='uncertain', evidence=[], positive_signals=[], concerns=[])
         return replace(deferred, **base, confidence='low', quality_rationale=text, concise_summary=text,

@@ -629,7 +629,10 @@ edited in storage can reach the blind adjudicator. A row that fails these checks
 refused before any paid call and the paper returns to an ordinary fresh assessment. Only
 a deferral that made no adjudication request is a budget deferral; one that followed a
 paid attempt is technical and counts against the bounded retry budget. Each resumption
-is a model-consuming attempt counted against that day's limits.
+is a model-consuming attempt counted against that day's limits. Because the rebuilt
+request must match byte for byte, a deploy that changes the assessment prompt turns
+pending deferrals into fresh assessments (one free Gemini call each) rather than
+resuming them under a prompt the primary never saw.
 Assessments written under `dual-promotion-v4` and earlier keep their original meaning;
 a v4 pass and a v5 pass meet the same standard.
 

@@ -45,6 +45,8 @@ AUDIT_RATE_PERCENT = 10
 #: A valid primary pass whose adjudication could not run yet. Not a scientific decision.
 DEFERRED_OUTCOME = 'adjudication_deferred'
 DEFERRED_KINDS = ('budget', 'technical')
+DEFERRED_PLAN_KEYS = frozenset({'policy', 'mode', 'audit_sample', 'status', 'disagreement',
+                                'deferred_kind', 'deferred_reason', 'request_coverage_json'})
 # Gate versions that must carry per-role provider provenance, and those that must
 # carry the evaluation-independence dimension. Neither may be back-dated onto an
 # older receipt, so a historical row cannot borrow a later contract's guarantees.
@@ -749,12 +751,25 @@ def validate_deferred_receipt(assessment) -> None:
         raise ValueError('stored evaluation-independence values violate their contract')
     mode = _validate_plan(receipt, context, p, matches)
     plan = receipt['adjudication']
-    if (mode == 'not_required' or plan.get('status') != 'deferred'
-            or plan.get('deferred_kind') not in DEFERRED_KINDS
-            or not isinstance(plan.get('request_coverage'), dict) or 'adjudicator' in receipt):
+    if (set(plan) != DEFERRED_PLAN_KEYS or mode == 'not_required' or plan.get('status') != 'deferred'
+            or plan.get('deferred_kind') not in DEFERRED_KINDS or plan.get('disagreement') is not None
+            or not isinstance(plan.get('deferred_reason'), str)
+            or not isinstance(plan.get('request_coverage_json'), str)
+            or not isinstance(json.loads(plan['request_coverage_json']), dict) or 'adjudicator' in receipt):
         raise ValueError('deferred adjudication plan is incomplete')
+    # Everything the completed receipt will be held to that the adjudication cannot
+    # change is checked now, before any paid call, so a row that could never complete
+    # is refused instead of being paid for and then discarded.
+    if (receipt.get('total_request_limit') != 3
+            or receipt.get('attempt_limit_per_role') != {'primary': 1, 'adjudicator': 2}
+            or assessment.assessor_model != receipt['primary_model']
+            or assessment.assessor_type not in {'llm', 'hybrid'}
+            or assessment.assessment_scope not in {'partial_full_text', 'full_text'}):
+        raise ValueError('deferred adjudication cannot complete under its receipt contract')
     calls = receipt['calls']
-    call = calls[0] if calls else {}
+    if not isinstance(calls, list) or not calls or not all(isinstance(c, dict) for c in calls):
+        raise ValueError('deferred adjudication lacks a completed primary call')
+    call = calls[0]
     if (call.get('kind') != 'primary' or call.get('status') != 'success' or call.get('attempt') != 1
             or call.get('finish_reason') != 'stop' or call.get('model') != receipt['primary_model']
             or call.get('provider') != MODEL_PROVIDERS[call['model']]
@@ -768,8 +783,13 @@ def validate_deferred_receipt(assessment) -> None:
             or response_binding(call, receipt['run_id']) != call['response_binding_sha256']
             or attempt_binding(call, receipt['run_id']) != call.get('attempt_binding_sha256')):
         raise ValueError('primary response or request binding mismatch')
-    if any(c.get('kind') != 'adjudicator' or c.get('model') != receipt['adjudicator_model'] for c in calls[1:]):
-        raise ValueError('a deferred receipt may hold only adjudicator attempts after the primary')
+    if (len(calls) > 3 or any(c.get('kind') != 'adjudicator' or c.get('model') != receipt['adjudicator_model']
+                              or c.get('status') not in {'failed', 'contract_failure'} for c in calls[1:])):
+        raise ValueError('a deferred receipt may hold only failed adjudicator attempts after the primary')
+    # Only an adjudication that never reached a request is a budget deferral; one that
+    # was paid for and then failed is technical and counts against the retry budget.
+    if plan['deferred_kind'] == 'budget' and len(calls) != 1:
+        raise ValueError('a budget deferral cannot follow a paid adjudication attempt')
 
 
 def source_block(block) -> dict:

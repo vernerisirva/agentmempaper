@@ -623,9 +623,13 @@ provider fails, or its answer breaks the output contract twice), the validated p
 judgment and the manuscript context are kept as an **adjudication deferred** row. A
 later run resumes it with one DeepSeek call: the manuscript is not fetched and Gemini is
 not asked again. The deferred receipt is revalidated from its raw responses and
-bindings first; if it no longer validates, the paper returns to an ordinary fresh
-assessment. A deferral caused by a failure counts against the bounded retry budget, and
-each resumption is a model-consuming attempt counted against that day's limits.
+bindings first, and the adjudicator's request is rebuilt from the stored manuscript
+context and coverage only if it reproduces the primary's bound request hash, so nothing
+edited in storage can reach the blind adjudicator. A row that fails these checks is
+refused before any paid call and the paper returns to an ordinary fresh assessment. Only
+a deferral that made no adjudication request is a budget deferral; one that followed a
+paid attempt is technical and counts against the bounded retry budget. Each resumption
+is a model-consuming attempt counted against that day's limits.
 Assessments written under `dual-promotion-v4` and earlier keep their original meaning;
 a v4 pass and a v5 pass meet the same standard.
 

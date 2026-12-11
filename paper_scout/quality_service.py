@@ -179,11 +179,12 @@ def _resume_deferred(config, store, candidate, deferred, curation_path, stats):
         return None
     try:
         resumed = resume_adjudication(deferred)
-    except (ValueError, KeyError, TypeError) as exc:
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
         LOGGER.warning("Deferred adjudication cannot resume: %s",
                        json.dumps({"canonical_id": deferred.canonical_id, "error_type": type(exc).__name__}))
+        text = "The stored first assessment could not be verified for resumption; a fresh assessment is pending."
         resumed = replace(deferred, assessed_at=datetime.now(UTC).isoformat(), evidence=[], positive_signals=[],
-                          concerns=[], quality_status="uncertain",
+                          concerns=[], quality_status="uncertain", quality_rationale=text, concise_summary=text,
                           execution={"outcome": "integrity_failure", "calls": [], "run_id": uuid.uuid4().hex,
                                      "resumption_failed": type(exc).__name__,
                                      "receipt_version": deferred.execution.get("receipt_version")})

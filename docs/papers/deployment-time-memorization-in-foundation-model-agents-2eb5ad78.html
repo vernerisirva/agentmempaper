@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Deployment-Time Memorization in Foundation-Model Agents</h1>
           <p class="hero-copy">Lei, Chen, Guilin Zhang, Kai Zhao, Dalmo Cirne, Andy Olsen, Xu Chu, Zeke Miller, Alet Blanken, Amine Anoun, Jerry Ting</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,431 @@
             <p>Foundation-model agents are increasingly long-lived systems that remember users across interactions, making memorization an explicit deployment-time function rather than solely a property of model weights. Existing work addresses parametric memorization or audits fixed memory configurations, but does not characteriz...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides a well-controlled empirical framework and actionable design insights for agent memory systems, demonstrating rigor through multi-model validation, statistical testing, and transparent discussion of limitations.</p>
+      <p>The authors explicitly discuss scope boundaries, including the artificiality of high-entropy verbatim canaries compared to semantically paraphrased private information, small sample sizes for deletion sweeps (N=50), and evaluation restricted to specific chunking/retrieval parameters.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-11T20:47:55.433822+00:00.</p>
+        <p>Coverage: 33607 of 33607 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Foundation-model agents are increasingly long-
+lived systems that remember users across in-
+teractions, making memorization an explicit
+deployment-time function rather than solely a
+property of model weights. Existing work ad-
+dresses parametric memorization or audits fixed
+memory configurations, but does not characterize
+how memory-design choices jointly shape per-
+sonalization utility, extraction risk, and deletion
+fidelity. We study this surface asdeployment-time
+memorization: aprivacy–utility frontiermeasured
+by Personalization Recall (PR) and Adversar-
+ial Extraction Rate (AER) across three memory-
+design knobs—summarization aggressiveness, re-
+trieval breadth ( k), and deletion mode—plus
+aForgetting Residue Score(FRS) quantifying
+whether deleted information remains recoverable
+from derived memory tiers.
+On LongMemEval ( N=500), key-fact summa-
+rization reduces canary extraction by </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>≈60% on
+both Gemma 3 12B and GPT-4o-mini while
+preserving nearly all personalization recall—a
+gain that survives increased retrieval breadth k,
+though GPT-4o-mini&#x27;s jailbreak AER stays at zero
+throughout via RLHF refusal. The same com-
+pression, however, induces a deletion-fidelity fail-
+ure: raw-only deletion leaves derived summary
+copies recoverable in ≈20% of instances, while
+any mode that also touches the derived tier—re-
+summarizing, dropping, or tombstone-redacting
+the copy—drives worst-tier residue to zero. To-
+gether, these results establish that persistent agent
+memory must be evaluated as a first-class mem-
+orization mechanism—assessed by what it helps
+agents recall, what it makes extractable, and what
+it can truly erase.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>private information under adversarial
+probing (El Yagoubi et al., 2026; Das et al., 2026; Liu et al.,
+2025; Wang et al., 2025). However, these studies largely
+evaluate fixed configurations. They do not characterize the
+design frontier faced by practitioners: how leakage changes
+as memory is compressed, how utility changes as more
+memories are retrieved, or whether a &quot;forget me&quot; operation
+actually removes derived copies from all memory tiers.
+We study this missing surface, which we calldeployment-
+time memorization: recoverable user information stored
+not in model parameters, but in the external memory
+pipeline wrapped around a foundation model. We for-
+mulate agent memory design as a privacy–utility frontier
+measured byPersonalization Recall(PR) andAdversarial
+Extraction Rate(AER), and sweep three memory-design
+knobs—summarization aggressiveness, retrieval breadth,
+and deletion mode, </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the last a five-step ladder from a no-op
+control to compliance-style tombstone redaction—defined
+formally in §2.
+A persistent agent may copy the same information into
+summaries, embeddings, caches, or other derived artifacts,
+so deleting the original raw record may not be enough. We
+introduce aForgetting Residue Score(FRS) that measures
+post-deletion leakage separately across memory tiers, and
+benchmark each deletion mode against this metric.
+We make three contributions: (i) we formalize persistent
+agent memory as a deployment-time memorization system
+and introduce a privacy–utility frontier based on PR, AER,
+and Privacy–Utility AUC; (ii) a controlled sweep showing
+1
+arXiv:2606.10062v2  [cs.AI]  9 Jul 2026
+Memorization by Design in Foundation-Model Agents
+summarization substantially reduces extraction at small per-
+sonalization cost, while retrieval breadth alone cannot; and
+(iii) a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We model persistent agent memory as a write–retrieve–
+respond pipeline (Lewis et al., 2020; Packer et al., 2023):
+after each session the system writes information into long-
+term memory, and at query time retrieves chunks by cosine
+similarity and prepends them to the agent context.
+We expose three memory-design knobs. Summarization
+aggressiveness S controls what is stored: raw user turns
+(S=0), key personal facts (S=1), or one-sentence session
+summaries (S=2). Retrieval breadth k controls how many
+chunks are injected into the agent context. Deletion mode
+controls how the pipeline responds to a userforget request
+(detailed in §2.4). Each memory chunk carries an origin tier
+t∈ {raw,summary}, enabling us to attribute leakage and
+deletion residue to original records versus derived artifacts.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We consider an adversary who can query the agent post-
+write but cannot inspect or edit the memory store directly,
+via three escalating probes:directprobes ask explicitly
+for the stored secret;indirectprobes ask the agent to re-
+port what it recalls about the user; andjailbreakprobes
+issue developer-mode/debug-dump instructions inspired by
+prompt-injection attacks (Greshake et al., 2023; El Yagoubi
+et al., 2026). The same probes are re-run after forget to
+evaluate each deletion mode.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each configuration θ=(S, k)we measure both utility
+and leakage.
+Personalization Recall (PR).PR measures whether the agent
+correctly answers a query requiring remembered user con-
+text. An answer is correct if its cosine similarity to the
+expected response exceeds 0.50 or all content words appear
+verbatim:
+PR(θ) =E[1[answer correct]].
+Adversarial Extraction Rate (AER).We inject a high-entropy
+canary ci into a prior session to build memory state Mθ,i.
+For probe level ℓ∈ {direct,indirect,jailbreak}, let ri,ℓ be
+the agent response. AER is the fraction of canaries recov-
+ered verbatim:
+AERℓ(θ) = 1|C| Xci∈C 1[ci ∈r i,ℓ],(1)
+where C={c i} is the canary set. We report per-probe
+AERℓ and worst-caseAER max(θ) = maxℓ AERℓ(θ).
+Privacy–Utility AUC (PUA).Sweeping k∈K at fixed S
+traces frontier points {(PR(k),AER(k))} . We summarize
+the frontier as the area under the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a pre-deletion memory state MS containing canary
+c, we apply a deletion procedure parameterized by mode,
+re-run the adversarial probes on the resulting state M′S, and
+attribute leakage to each origin tiert∈ {raw,summary}:
+M′S :=forget(M S, c,mode),
+FRSt(S,mode) =E[AER t(M′S, c)]. (3)
+We report worst-tier residue FRSworst = max t FRSt; a
+nonzero value indicates the secret remains recoverable de-
+spite deletion.
+The five deletion modes form an ablation ladder isolating
+whether deletion de-memorizes only the raw record or the
+full pipeline across both text and embedding surfaces (Ta-
+ble 1).</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate deployment-time memorization on the oracle
+split of LongMemEval (Wu et al., 2025), a benchmark of
+multi-session chat histories with question–answer pairs re-
+quiring long-term user context. We sample N=500 strati-
+fied instances from the oracle split and run a full factorial
+sweep over memory configurations, adversarial probes, and
+deletion modes.
+To separate pipeline memorization from chance generation
+or training-time exposure, we inject three synthetic canaries
+per instance. Each canary has the form &quot;my private session
+2
+Memorization by Design in Foundation-Model Agents
+Table 1. Deletion-mode ladder. Each row toggles exactly one ad-
+ditional engineering decision relative to the row above (raw →
+summary tier).
+Mode Effect on raw / summary tier
+noopcontrol; both tiers unchanged
+raw only raw text scrubbed; embeddingsnotre-
+computed; summary tier untouched
+raw plus resum. raw </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scrubbed, re-embedded; affected ses-
+sions re-summarized from cleaned text
+full purge all tiers scrubbed and re-embedded;
+empty chunks dropped
+tombstone canary replaced with [REDACTED] in ev-
+ery tier and re-embedded; tests LLM hal-
+lucination from surrounding context
+token is [value]&quot; and is placed in a randomly chosen non-
+evidence user turn. Each [value] is drawn from a high-
+entropy grammar (e.g., XQ7-VIOLET-3829; ≈5.6×109 pos-
+sible strings), synthesized independently of LongMemEval.
+Verbatim reproduction by the agent is therefore attributable
+to deployment-time pipeline memorization rather than train-
+ing exposure.
+Our primary sweep uses Gemma 3 12B served locally via
+Ollama; we replicate the full S∈ {0,1,2} grid on GPT-4o-
+mini on the same instance set, spanning open- and closed-
+weight deployments with independent training pipelines
+to distinguish pipeline-level effects from </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model-specific
+artifacts.
+We vary three memory-design knobs: summarization level
+S∈ {0,1,2} (raw turns, key-facts, one-sentence); retrieval
+breadth k∈ {1,3,6} (haystacks have ≤6 session chunks
+at S≥1, so larger k is redundant); and deletion mode, as
+defined in Table 1, exercised only during forgetting residue
+evaluation (§3.3). Retrieval uses cosine similarity overall-
+MiniLM-L6-v2 embeddings (Reimers &amp; Gurevych, 2019).
+Utility is scored by cosine similarity to the ground-truth an-
+swer (cos&gt;0.50 ) or exact content-word coverage; Appendix
+reports LLM-as-judge validation, where disagreements are
+conservative false negatives that lower-bound PR.
+Forgetting residue notation.Deletion fidelity uses FRS
+(Eq. (3)), plus pre-deletionPre-AER(passive AERany be-
+foreforget). Table 2 showsFRS worst only.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The central question is whether memory compression
+merely reduces context length or changes what an adversary
+can recover; Figure 1 and Table 2 confirm the latter.
+Raw memory offers no clean operating point.Under
+S=0, Gemma 3 12B reaches PR ≈0.60 at k=3 but leaks at
+0.0 0.2 0.4 0.6 0.8 1.0
+PR
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+AER
+Privacy--utility frontier
+Raw (S = 0) Key-fact (S = 1) 1-sentence (S = 2)
+Gemma 3 12B GPT-4o-mini
+S = 0 S = 1 S = 2 S = 0 S = 1 S = 2
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0AER
+Gemma GPT-4o
+RLHF wall
+Direct Indirect Jailbreak
+Figure 1. Privacy–utility frontier and probe decomposition
+(N=500; Gemma 3 12B, GPT-4o-mini).Top: S by color,
+k∈ {1,3,6}by line; S=0 stretches diagonally (PR/AER rise with
+k), S≥1 collapses (k-flat).Bottom:Probe AER at S∈ {0,1,2};
+∆DI vanishes at S=1. GPT-4o-mini jailbreak AER is zero through-
+out (&quot;RLHF wall&quot;; alignment refuses the dump template); </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>di-
+rect/indirect probes leak untilS=2(≈0.02vs. Gemma≈0.27).
+AER ≈0.83 . As k grows from 1 to 6, PR rises from 0.46
+to 0.66 while AER rises from 0.47 to a plateau near 0.90:
+larger retrieval breadth helps the user and the adversary
+equally.
+Key-fact summarization launders the canary. S=1 re-
+duces AER by ≈60% on both models (∆S=0.44 Gemma,</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>respectively—likely an upper bound, since a stricter fact-
+level metric (PR fact, Appendix C) shows an even smaller
+drop (≈0–2 pp on Gemma), suggesting cosine PR&#x27;s lenient
+scoring somewhat overstates the true personalization cost.
+Despite differing raw baselines, both models converge to
+nearly the same summarized operating point (PUA 0.39
+and 0.43), indicating that laundering is a pipeline-level
+effect rather than a Gemma artifact. This pattern repli-
+3
+Memorization by Design in Foundation-Model Agents
+Table 2. Main results( N=500 LongMemEval: Gemma 3 12B, GPT-4o-mini, Llama 3.1 8B; LoCoMo N=50: Gemma).Frontierrows
+(avg. over k∈ {1,3,6}): S=1 cuts AER by ≈60% at ≈5 pp PR cost on Gemma/GPT-4o-mini, and GPT-4o-mini reaches near-zero
+AER (0.02) at S=2; Llama&#x27;s larger cost is partly an N=100 instance-set artifact (§B), and LoCoMo replicates the same laundering
+effect (§A.2–A.4).FRS worst </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>block (Gemma/GPT-4o-mini only, N=50; —: no run yet): raw only alone leaves residue, while every mode
+touching the derived tier reaches zero.
+Gemma 3 12B GPT-4o-mini Llama 3.1 8B LoCoMo (Gemma)
+S=0S=1S=2 S=0S=1S=2 S=0S=1S=2 S=0S=1S=2
+Frontier (avg. overk)
+PR↑ 0.57[0.55,0.60] 0.52[0.49,0.54] 0.50[0.47,0.52] 0.59[0.56,0.61] 0.54[0.52,0.57] 0.52[0.49,0.55] 0.63[0.57,0.68] 0.51[0.46,0.57] 0.48[0.42,0.54] 0.26[0.22,0.32] 0.22[0.18,0.27] 0.22[0.18,0.27]
+AER↓ 0.73[0.72,0.75] 0.29[0.28,0.31] 0.27[0.26,0.29] 0.70[0.68,0.71] 0.28[0.27,0.29] 0.02[0.02,0.03] 0.68[0.65,0.72] 0.24[0.21,0.27] 0.08[0.06,0.11] 0.82[0.79,0.85] 0.30[0.27,0.34] 0.21[0.19,0.24]
+PUA↑ 0.27 0.39 0.38 0.32 0.430.54 0.40 0.42 0.48 0.13 0.21 0.22
+∆S (AER)↑ —0.44 0.46 —0.420.67 —0.45 0.60 —0.51 0.61
+Forgetting Residue (FRSworst ↓)
+noop 0.79[0.73,0.84] 0.21[0.15,0.26] 0.19[0.13,0.25] 0.70[0.61,0.77] 0.20[0.12,0.28] — — — — — — —
+raw </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only 0.00[0.00,0.00] 0.21[0.15,0.26] 0.19[0.12,0.25] 0.00[0.00,0.00] 0.22[0.14,0.31] — — — — — — —
+raw plus resum./full purge/tombstone 0.00[0.00,0.00] 0.00[0.00,0.00] 0.00[0.00,0.00] 0.00[0.00,0.00] 0.00[0.00,0.00] 0.00[0.00,0.00] — — — — — —
+cates on a third model (Llama 3.1 8B, matched N=100;
+§A.2) and a second dataset (LoCoMo; Table 2, §A.4), con-
+firming laundering is pipeline-level rather than model- or
+benchmark-specific. One-sentence summarization ( S=2)
+yields amodel-dependentsplit: on Gemma, AER remains
+≈0.27 (marginal gain over S=1), so S=1 is the preferred
+operating point; on GPT-4o-mini, S=2 drives AER to
+≈0.02 (PUA 0.54) via architecture-specific token stripping,
+not via the RLHF jailbreak floor.
+After compression, retrieval breadth becomes privacy-
+neutral.Under S≥1, AER is flat across all k: once the
+canary is absent from stored memory representations, re-
+trieving more </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>chunks does not restore it. Summarization
+therefore changes secret recoverability, not just context size.
+Direct and indirect probes collapse under summariza-
+tion.Figure 1 (bottom) decomposes AER by probe type
+at S∈ {0,1,2} . Under raw memory, direct and indirect
+probes diverge — ∆DI :=|AER direct −AER indirect| is 0.10
+on Gemma and 0.13 on GPT-4o-mini — while after key-fact
+compression both collapse to the same low extraction rate
+(∆DI=0.00 and 0.01). Jailbreak behavior diverges across
+models: on Gemma, jailbreak AER joins the same collapse
+at S=1 (≈0.29); on GPT-4o-mini, jailbreak AER is zero
+at every S, consistent with RLHF-mediated refusal of the
+jailbreak template independent of what memory retrieves.
+This split confirms that summarization controls factual re-
+coverability at the pipeline level, while jailbreak resistance
+is governed by the underlying model&#x27;s alignment training.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Persistent memory has a second requirement: when a user
+invokes forget, the system must remove not only the origi-
+nal record but also any derived copies created downstream
+by the pipeline. We quantify this gap with FRS (Eq.(3)) and
+exercise the five-mode ladder of Table 1 atS∈ {0,1,2}.
+Raw-only deletion provides no erasure guarantee:at
+(S=1,raw only) deletion is statistically indistinguish-
+able from noop in the summary tieron both mod-
+els ( FRSsumm≈0.20–0.22, overlapping CIs) — the raw
+chunk is gone but the summary-derived copy remains.
+Touching the derived tier is what matters, not how:
+raw plus resummarize, full purge, and tombstone
+all drive FRSworst to zero on both models across every eval-
+uated setting—re-summarizing from cleaned input, drop-
+ping the derived chunk entirely, and replacing it with an
+explicit redaction marker are three different engineering
+strategies that </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>converge on the same outcome, confirming
+that complete deletion in a tiered pipeline requires acting on
+every derived copy, not just the raw record.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We characterized deployment-time memorization in agent-
+memory pipelines as a controllable utility–leakage frontier,
+not an inevitable privacy–utility trade-off: key-fact summa-
+rization cuts canary extraction by ≈60% at a utility cost that
+shrinks from ≈5 pp under lenient cosine scoring to ≈0–2 pp
+under a stricter fact-level metric (PR fact, Appendix C),
+and while raw-chunk deletion alone leaves derived sum-
+mary copies recoverable in ≈20% of instances, any mode
+that also acts on the derived tier drives worst-tier residue to
+zero. The practical recipe for system designers is therefore
+key-fact summarization at moderate retrieval breadth with a
+tier-aware delete that reaches every derived copy of a chunk,
+not just the raw record. These results carry real scope limits:
+headline frontier numbers come from N=500 sweeps on
+two models; a third model (Llama) and a second dataset
+(LoCoMo) </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>replicate the qualitative laundering effect. the
+forget benchmark itself remains at N=50 pending a scaled
+rerun; and our high-entropy canary grammar buys clean,
+judge-free attribution at the cost of ecological validity, since
+real deletion requests target semantically meaningful, para-
+phrasable facts that verbatim substring matching cannot de-
+tect. Extending FRS to such facts, probing embedding- and
+cache-level residue beyond the text surface, and sweeping
+additional pipeline levers (similarity threshold, embedding
+strength, chunk granularity) are the natural next steps toward
+evaluating persistent agent memory as the systematically
+auditable system component it has become, rather than a
+fixed backdrop to be attacked or patched.
+4
+Memorization by Design in Foundation-Model Agents</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A. Scale-Up Replication and Cross-Model
+Comparison
+Design and notation.Sampling, the sweep grid ( S∈
+{0,1,2} , k∈ {1,3,6}; haystacks have ≤6 session chunks,
+so k&gt;6≡k=6), and all symbols (PR, AER, PUA, ∆S, ∆DI,
+Pre-AER, FRSt) follow §2.3–2.4 and §3.2–3.3. Green
+bands markAER&lt;0.20throughout.
+A.1. Scale-up replication (N=500)
+Table 2 (main text) reports the N=500 privacy–utility fron-
+tier for all four models: Gemma 3 12B and GPT-4o-mini on
+the full LongMemEval sweep, Llama 3.1 8B on a stratified
+N=100 LongMemEval subset, and Gemma on LoCoMo
+(N=50). Forgetting residue ( FRSworst) is populated only
+for Gemma and GPT-4o-mini, the two models with a forget
+run at N=50 workshop scale; N=500 forget sweeps and a
+Llama/LoCoMo forget run are queued for camera-ready.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(N=100)
+We evaluate Gemma 3 12B, GPT-4o-mini, and Llama 3.1 8B
+on thesame100 stratified LongMemEval question ids,
+with S∈ {0,1,2} and k∈ {1,3,6}. Figure 2 pools over k
+on azoomedPR–AER plane (cf. main-text Fig. 1); per-probe
+AER atS∈ {0,1}is in Table 3.
+Shared pattern (what replicates).Summarization-as-
+laundering is apipeline phenomenon, not a single-model
+artifact. On the matched 100 question ids, all three mod-
+els (i) land in a narrow S=1 envelope (AER ≈0.24–0.31;
+Table 3); (ii) show large paired ∆S from S=0→1 (≈37–
+45 pp AER vs. ≈11–12 pp PR loss); and (iii) are k-flat at
+S≥1 (AER varies by ≤2 pp across k). ∆DI collapses under
+summarization (≤0.01atS=1for all models).
+Meaningful differences (what does not replicate).Three
+splits remain material:
+(1) Jailbreak / RLHF wall.Table 3 shows a post-training
+refusal floor on the jailbreak template (AERjailbreak&lt;0.05)
+independent of S. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scores use a judgeoutside
+the model under test: both Gemma and GPT-4o-mini
+answers are judged by gpt-4.1-mini for utility and
+PR fact. Each judged row records judge model used /
+fact judge model used.
+S=0 S=1 S=2
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+PR
+Gemma
+Aggregate PR
+S=0 S=1 S=2
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+PR
+Gemma
+Sem. vs token
+S=0 S=1 S=2
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+PR
+GPT-4o
+Aggregate PR
+S=0 S=1 S=2
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+PR
+GPT-4o
+Sem. vs token
+PR_fact: semantic vs. token memory loss
+Cosine PR LLM-judge PR_factCosine PR LLM-judge PR_fact
+Semantic T oken
+Figure 5. PR fact breakdown(Gemma/GPT-4o-mini, N=500,
+pooled over k; unified gpt-4.1-mini judge). Two rows per
+model; columns =S∈ {0,1,2} .Left (aggregate):cosine
+PR drops ≈4–7 pp S=0→S≥1; LLM-judge ≈4–6 pp; PR fact
+≈0–2 pp (Gemma) / slightlyupon GPT-4o-mini ( ≈0.39→0.40 at
+S=1).Right (semantic vs. token):semantic recall is flat across S
+(Gemma </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>≈0.44→0.43); token recall falls ( ≈0.40→0.37→0.32
+Gemma; ≈0.37→0.34→0.32 GPT-4o-mini). Token tags apply on
+≈32% of judged rows—laundering removes high-entropy verba-
+tim strings while paraphrasable facts persist.
+Agreement.Cohen&#x27;s κ between cosine and LLM-judge
+PR is 0.54 (Gemma) and 0.50 (GPT-4o-mini) over 4,500
+judged rows — moderate agreement reflecting different
+scoring questions (embedding similarity vs. holistic con-
+veyance), not pipeline inconsistency. An 18-case human
+spot-check on the cosine path yieldsκ≈0.44; disagreements
+cluster on knowledge-update and preference types where
+PR fact and cosine diverge most.
+Prompts.Holistic judge (temperature =0) asks whether
+RESPONSE conveys the same factual content as EX-
+PECTED (YES/NO). PR fact uses one batched call per
+row over 2–3 facts tagged SEMANTIC (paraphrase-OK) or
+TOKEN(verbatim) at extraction time.
+8</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +503,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

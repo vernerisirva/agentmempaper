@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>VideoResearchAgent: Grounded Task Synthesis and Sim-to-Real RL for Open-Web Video Research</h1>
           <p class="hero-copy">Yuhang Zhou, Fei Li, Yuxi Wu, Bin Zhu, Jingjing Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,191 @@
             <p>Existing deep research agents are designed primarily for text- and image-based web sources, while video reasoning systems typically assume that relevant videos are provided in advance. We study open-web video research, where an agent must autonomously discover relevant videos, navigate their temporal content, and gr...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper tackles a clearly scoped and important gap in agentic research with a sound, reproducible methodology and robust empirical support. Controls, ablations, contamination audits, and error analyses are executed with high scientific rigor.</p>
+      <p>The authors explicitly disclose limitations, including reliance on terminal outcome rewards without dense process supervision, and restricting RL post-training experiments primarily to the 4B parameter model scale due to computational constraints.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-11T20:46:12.545562+00:00.</p>
+        <p>Coverage: 78751 of 78751 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deployment-
+facing search and watch interactions while accelerating video search by 34.5–64.6×.
+Third, we introduce Retrieval-Domain-Randomized GRPO (RDR-GRPO), which
+diversifies candidate rankings, distractors, metadata, and result structure during
+training to reduce overfitting to simulated retrieval. On Video-BrowseComp,
+the VideoResearchAgent trained using Qwen3.5-4B achieves 40.48% accuracy,
+comparable to Gemini-3-Flash-Preview, while reducing cumulative API-token
+consumption by 74.9% relative to the untrained model. Together, these results
+establish an accurate and efficient training recipe for open-web video research.
+Code, synthetic data, and model weights are available at https://github.com/
+Ralph-Zhou/VideoResearchAgent.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>records
+explicit evidence provenance and filters tasks that can be solved through closed-book reasoning
+or text-only search, encouraging genuine video discovery and inspection. Second, we constructa
+field-aligned local simulatorthat preserves the deployment-facing video-search and watch interfaces
+while replacing slow and unreliable live interactions with a high-throughput local backend. The
+simulator accelerates video search by 34.5–64.6×, making large-scale on-policy training feasible. In
+addition, we introduceRetrieval-Domain Randomization (RDR)by perturbing candidate rankings,
+distractors, metadata, and result structure during training. This prevents the policy from exploiting
+2
+Preprint
+Table 1: Comparison of representative deep-research and video agents. Task synthesis denotes a
+dedicated pipeline for constructing training tasks or tool-use trajectories. Under Open Train Data, </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evidence, including the target entity, supporting
+video, relevant timestamp, and visual observation.
+Task filtering and refinement.To ensure that the generated tasks genuinely require inspecting visual
+frame content, we implement a rigorous filtering pipeline. Specifically, we test each task against two
+baselines: a closed-book LLM and an agent equipped with text-based web search toolkit. Only tasks
+that cannot be solved by either approach are retained. For surviving tasks, we iteratively rewrite and
+refine the question to eliminate accidental clues and improve linguistic consistency. The resulting
+dataset contains 3,534 tasks. Detailed pipeline and topic distributions are reported in Appendix D.
+5
+Preprint</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each accepted synthetic task, we provide only the question to the Seed-2.0-Pro (Seed, 2026)
+teacher and record its complete trajectory through the live video research interface, including assistant
+decisions, tool arguments, textual observations, viewed frames, and the final answer. Before training,
+an independent LLM judge reviews each trajectory for coherent progress, valid and relevant tool
+calls, avoidance of redundant loops, evidence-grounded answers, and structural correctness. We
+discard malformed, aimless or unsupported trajectories, yielding 2,301 records; the filtering prompt
+is provided in Appendix B.1. The retained trajectories average 9.32 assistant turns and 8.32 tool calls.
+We perform full-parameter supervised fine-tuning on the filtered trajectories while freezing the vision
+encoder and multimodal aligner of Qwen3.5-4B. The complete optimization, batching, context, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>After cold-start, we use RL to further improve the agent&#x27;s performance on open-web video research
+tasks. RL rollouts for these tasks trigger frequent video-related tool calls, but live platforms are
+slow and brittle (suffering from latency, rate limits, HTTP errors, etc.), which destabilizes training.
+Inspired by ZeroSearch (Sun et al., 2025), we build a high-throughput local video backend that
+preserves the live system&#x27;s schema and URL structure, while keeping general web search live.
+Simulator design.We simulate two core functionalities:video information retrieval(returning top-
+k metadata for a search query) andvideo source acquisition(fetching video files and keyframes for
+a given path). To this end, we construct a local corpus of 43,751 videos and 1.39 million keyframes
+based on FineVideo (Farré et al., 2024), assigning each video a stable, deployment-compatible
+identifier. For </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the distribution in real-world(Tobin et al., 2017). Inspired by
+this, we designed Retrieval-Domain Randomization (RDR) to address the generalization challenge in
+training with a local simulated retrieval environment. RDR randomizes the retrieval observations seen
+during training. Specifically, for a query qt, we first retrieve a candidate pool Ct =R sim(qt, Kpool)
+and sample a retrieval conditionz t ∼p RDR to produce the perturbed observation:
+ot =T zt (Ct, g, Kt),(2)
+wheregcontains simulator-side gold candidate identifiers andK t is the requested result count. The
+transformation changes result order, visible metadata, and candidate availability while preserving
+valid URLs and watchable video content. The policy observes onlyot, zt, gold identifiers, and internal
+retrieval scores remain hidden. This reduces reliance on simulator-specific cues and encourages
+content verification and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>27.27 20.00 33.33 57.89 50.00 39.52
+VideoResearchAgent with Small-size Models
+Qwen3-VL-4B-Think 15.20 6.45 4.35 0.00 28.00 14.75 0.00 20.00 8.89 0.00 11.11 11.43
+Qwen3-VL-8B-Think 26.40 4.84 0.00 0.00 36.00 16.39 9.09 20.00 8.89 15.79 33.33 17.14
+Qwen3.5-9B 43.20 17.74 17.39 20.00 32.00 50.8213.64 20.00 8.89 57.89 44.44 32.86
+Qwen3.5-27B 45.60 19.35 17.39 10.00 44.00 44.26 9.09 60.00 17.7842.11 55.5634.76
+Qwen3.5-4B 40.80 14.52 13.04 40.0044.00 34.43 18.18 30.00 15.56 42.11 27.78 30.00
++ SFT 48.00 20.97 17.39 10.00 56.0044.26 18.18 40.00 15.56 63.16 44.44 36.67
++ RDR-GRPO 52.80 22.58 21.74 30.00 48.00 49.18 27.27 50.00 17.78 78.9533.33 40.48
+separate RL task set and route its video-retrieval calls to the local corpus. This makes the video path
+controllable, while general web search remains live. For each trajectory τ, the final reward combines
+two binary components: an answer </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correctness score ra, and a format score rf . We set ra = 1if an
+LLM judge finds the final answer semantically consistent with the gold reference, andr f = 1if the
+final response contains a valid&lt;answer&gt;...&lt;/answer&gt;span. The reward is defined as
+R=r a +λ f rf ,(3)
+whereλ f = 0.1.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>our framework are
+judged by DeepSeek-V4-Flash (Xu et al., 2026).
+7
+Preprint
+Table 3: Mean successful-call latency of the live backend and local simulator. SR means success rate.
+Operation Live Backend / SR Local Simulator / SR Approx. Gap
+Video search 12.93 s / 73.3% 0.20–0.375 s / 100%34.5–64.6×
+Watch video (cold) 41.36 s / 80.0%∼7.85 s / 100%5.3×
+Watch video (fully cached) 0.235 s / 100%∼0.35 s / 100% Comparable
+50
+60
+70
+80
+90
+0 20 40 60
+On-policy Score
+RL Step
+Raw Training Scores
+25
+29
+33
+37
+41
+0 20 40 60
+Test-set Score
+RL Step
+Fixed-Retrieval GRPO
+25
+29
+33
+37
+41
+0 20 40 60
+RL Step
+RDR-GRPO
+Fixed-Retrieval GRPO RDR-GRPO
+OLS slope: +0.05 pp / 10 steps OLS slope: +0.39 pp / 10 steps
+Figure 4: Training and test performance for fixed-retrieval GRPO and RDR-GRPO. The left panel
+shows raw on-policy training scores at each step. The center and right panels show accuracy on
+test-set data </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 reports the main results on Video-BrowseComp. Key findings are summarized as follows:
+VideoResearchAgent improves open-web video research accuracy across model backbones.For
+the two backbones that also appear in the Tool-Free group, VideoResearchAgent increases the overall
+accuracy of GPT-5-mini from 15.71 to 31.43 and Qwen3-VL-8B-Think from 7.14 to 17.14. For
+GPT-5-mini, the improvement extends beyond easy questions: L2 and L3 accuracy increase from
+0.00to20.97and8.70, respectively.
+SFT and RDR-GRPO progressively improve the Qwen3.5-4B policy.The controlled Qwen3.5-4B
+progression isolates the contribution of our training recipe. SFT raises overall accuracy from 30.00 to
+36.67, while RDR-GRPO further improves it to40.48. This simultaneously validates the effectiveness
+of our data synthesis pipeline, SFT trajectories, and the RDR-GRPO algorithm. Despite using a
+smaller backbone, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the final 4B policy surpasses the untrained Qwen3.5-9B and Qwen3.5-27B models
+by 7.62 and 5.72 points, respectively, and closely matches Gemini-3-Flash-Preview. It also achieves
+the highest overall accuracy among the evaluated small-size models.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To compare latency, we benchmark the live API backend against our local simulator across 30
+sequential video searches and 10 watch-video requests. The live backend caches videos and transcripts
+so that repeated watch video calls do not require additional network fetches; the fully cached case
+occurs when both caches hit. We report video search and watch video under cold and fully cached
+conditions, providing mean successful-call latency, live-call success rate, simulator latency, and the
+live-to-local latency gap for each.
+Results.According to Table 3, the local simulator reduces video search latency from 12.93 seconds
+to 0.20–0.375 seconds (34.5–64.6× improvement), and cold watch video latency from 41.36 seconds
+to approximately 7.85 seconds (5.3× improvement), with 100% success rates across all evaluated
+operations (compared to 73.3% and 80.0% for live calls). The latency for fully </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>API token usage, and final serialized context token length. Error bars
+are 95% task-bootstrap confidence intervals.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare vanilla GRPO (fixed-retrieval) and RDR-GRPO under identical training settings. To save
+costs and accelerate the process, we randomly sampled 30% of the tasks from Video-BrowseComp
+(63 tasks) as the test set. At matched checkpoints from steps 0–70, both methods are evaluated on the
+same Video-BrowseComp test split using the live web backend.
+RDR improves transfer beyond the local retrieval environment.As shown in Figure 4, both
+methods increase their raw training scores, but vanilla fixed-retrieval GRPO yields a nearly flat
+test-set trend of +0.05 percentage points per 10 steps. RDR-GRPO increases the slope to +0.39
+under the same training budget, indicating that more of the optimization progress transfers beyond
+the local retrieval instances.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>limit, with half degenerating into repetitive tool-calling loops.
+Scaling model size fails to resolve this bottleneck, as larger models (Qwen3.5-9B/27B/Plus and
+Gemini-3-Flash) still hit the cap on 24–36% of tasks. In contrast, post-training reduces the cap hit
+rate to just 2.9%. This trimmed interaction budget is largely redundant: SFT halves total tool calls
+while preserving nearly the same number of distinct calls ( 17.9→17.2 ). Moreover, trajectories
+lacking evidence after 20 calls rarely find it later (≤11% ), whereas RDR-GRPO maintains active
+reasoning without abstaining. Finally, upon receiving invalid or low-information search results, the
+base model repeats the exact same query 35% of the time (Qwen3.5-27B: 18%). In contrast, the
+post-trained policy reformulates the query in 87% of cases, dropping repetition to just 0–7% across
+multiple runs. More statistics can be found in </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A LIMITATIONS ANDFUTUREWORK
+Open-web video research requires long and costly search–watch trajectories, while our RL stage
+relies mainly on terminal outcome rewards, providing limited supervision for intermediate research
+decisions. Future work could improve sample efficiency through process supervision or finer-grained
+credit assignment. In addition, due to resource constraints, we evaluate our training recipe mainly on
+Qwen3.5-4B. Scaling both model capacity and training data is an important direction for developing
+stronger video research agents.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We employ DeepSeek-V4-Flash (Xu et al., 2026) as a judge to filter the raw teacher trajectories
+before supervised fine-tuning. The complete judge prompt is shown below:</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and record-semantic similarities are 0.8618 and 0.8781,
+respectively, with no pair reaching 0.90. The model-assisted nearest-neighbor review labels all 558
+pairs as distinct, and manual inspection of the 88 higher-risk candidates finds shared domains or
+question templates but no shared target fact. Among the 67 benchmark records with a resolvable
+platform video identifier, none of these identifiers is passed towatch_video in an SFT trajectory. The
+single identifier overlap appears only in an unused search result and connects two different questions.
+Repeating the checks against the full pre-filtering pool yields the same conclusion. We also observe
+245 answer-only collisions, but these involve common short answers such as numbers or directions
+and are not accompanied by question or source overlap.
+RL data audit.We separately compare all 3,864 unique prompts in the RL training set </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is 0.8844 and no pair reaches 0.90. We manually inspect all 25 pairs with similarity at least 0.86,
+including the two pairs above 0.88; they share only broad topics or visual question patterns, not
+the same video event or target fact. The RL records also provide explicit gold video URLs. Their
+4,569 unique platform-video identifiers have no intersection with the 70 identifiers resolvable from
+67 benchmark records. Finally, 1,221 answer-only collisions occur across 52 benchmark tasks and
+445 RL tasks, but they are dominated by common colors and numbers and are never accompanied by
+question or source overlap.
+Audit conclusion.Taken together, these checks detect no task-level contamination from Video
+BrowseComp in either the SFT or RL data. The audit combines exact source matching for 67 of the
+210 benchmark tasks with lexical, semantic, and metadata-level matching across the full </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +263,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

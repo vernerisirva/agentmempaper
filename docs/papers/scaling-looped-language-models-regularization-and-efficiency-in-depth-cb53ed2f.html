@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Scaling Looped Language Models: Regularization and Efficiency in Depth</h1>
           <p class="hero-copy">Boyi Zeng, Jianyu Wei, Bo Yang, Zekang Li, Shijie Cao, Zhouhan Lin, Fuli Luo</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,670 @@
             <p>Looped language models execute a block of layers more than once with shared weights, which adds computational depth without adding parameters. Controlled studies have so far stopped at tens of billions of parameters. We scale looping to a 700B-parameter mixture-of-experts (MoE) language model built on the HySparse2...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This study conducts rigorous, large-scale controlled experimentation on recurrent/looped transformer architectures up to 700B parameters. The findings provide clear mechanistic insight into weight sharing as structural regularization under data repetition.</p>
+      <p>The work notes that in from-scratch training where weights start randomly initialized, untied model loops slightly outperform expert-tied loops. Additionally, the largest 700B runs focus on SFT of agentic trajectories rather than full pretraining from scratch.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-11T20:51:15.716863+00:00.</p>
+        <p>Coverage: 55758 of 55758 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped language models execute a block of layers more than once with shared weights, which
+adds computational depth without adding parameters. Controlled studies have so far stopped at
+tens of billions of parameters. Wescale looping to a 700B-parameter mixture-of-experts (MoE)
+language modelbuilt on theHySparse2architecture: we add a second pass over a 22-layer block
+of its self-decoder, fine-tune on agentic trajectories, and compare three loops with the unlooped
+model and depth upcycling, which gives the second pass its own copy of the block. The best of
+the three, theexpert-tied loop, shares only the experts between its two passes; we call HySparse2
+with this loopMiMiMo. At this scale, looping isparameter-efficient: this loop adds 0.74% to
+the parameter count, yet ends with the lowest validation and held-out losses of all models and
+matches depth upcycling, which adds 38%, on three </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agentic benchmarks. It isself-regularizing:
+on trajectories seen up to eight times, the looped model ends with ahighertraining loss than the
+unlooped model but an 11%lowervalidation loss, a gain that grows with repetition; under heavier
+training of a smaller model, where depth without shared weights overfits, the loop overtakes
+depth upcycling. And it istoken-efficient: the looped model&#x27;s pass rates are 8.5 to 20.9 points
+higher than the unlooped model&#x27;s with 11% to 36% fewer generated tokens per rollout.
+Added parameters
+Validation gain
+Held-out gain
++0%
++38%
++0.74%
+0.062
+0.070
+0.072
+0.046
+0.053
+0.057
+(a) Parameter-efficient
+Equal FLOPs: best loop, on par with upcycling
+0 20 40
+Pass rate (%)
+DeepSWE
+AutomationBench
+Internal
+37.2
+45.1
+44.0
+40.5
+44.8
+44.3
+48.2
+47.2
+49.7
+27 40 54 67 87
+Training tokens (B)
+−0.10
+−0.05
+0.00
+0.05
+Loss, loop − vanilla
+Training loss  +0.014
+Validation loss  </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>−0.072
+vanilla
+(b) Self-regularizing
+Fits less, generalizes better
+0 20 40
+Pass rate (%)
+DeepSWE
+AutomationBench
+Internal
+23.0
+44.0
+35.8
+44.3
+40.5
+49.7
+(c) Token-efficient
+Higher pass rates, fewer tokens
+0 50 100%
+T okens per rollout
+−32%
+−11%
+−36%
+Model loop Depth upcycling Expert-tied loop Vanilla
+Figure 1 Looping in a 700B-parameter model is parameter-efficient, self-regularizing, and token-efficient.
+Supervised fine-tuning (SFT) of an MoE model on agentic trajectories seen up to eight times, for 87B tokens.(a)Three
+ways to add a second pass over a 22-layer block, at equal FLOPs: the model loop shares every weight between the two
+passes, depth upcycling nothing, and the expert-tied loop (the loop of MiMiMo) only the experts. Added parameters,
+loss gains over the unlooped (vanilla) model on unseen trajectories from the training sources (validation) and from
+other sources (held-out), </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>et al., 2026), and compare three loops under controlled
+conditions; to our knowledge, this is the first controlled study of looping at this scale. Each loop
+adds a second pass over a 22-layer block of the pretrained model&#x27;s self-decoder, and all models
+are fine-tuned on the same long-horizon agentic trajectories (Figure 1). The loops differ in the
+order of execution and in what the two passes share (Figure 2b). We compare them with the
+unlooped model and with depth upcycling, which adds the same second pass but gives it weights
+of its own, and we repeat the comparison under heavier training of a smaller model, in continued
+pretraining and from scratch.
+How a loop is built matters (Section 3): looping over the whole block generalizes better than
+repeating each layer in place, and in the 700B model the loop that works best shares only the
+experts between its two passes. We call it </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>theexpert-tied loop; below, &quot;the loop&quot; refers to it. The
+resulting architecture,MiMiMo, combines HySparse2 attention, a loop over the self-decoder, and
+experts tied between the two passes (Figure 2a). We find that looping pays off at this scale, on
+three counts:
+• Parameter-efficient(Section3).Theloopadds0.74%totheparametercount. Depthupcycling
+adds 38% for the same second pass at the same compute; after fine-tuning, the loop has
+the lowest validation and held-out losses of all models and matches upcycling on all three
+benchmarks, with one-fiftieth of the added parameters (Figures 1a and 5).
+• Self-regularizing (Section 4).A loop regularizes by its structure alone. High-quality data are
+scarce and are therefore trained on repeatedly; on trajectories seen up to eight times, the loop
+ends with ahighertraining loss than the unlooped (vanilla) model, yet its validation loss is
+0.072 </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(11%)lower, and the gain grows with repetition (Figures 1b and 6). What regularizes
+is the sharing, not the depth: under the heavier training of a smaller model, depth without
+shared weights overfits, and the loop overtakes depth upcycling (Figures 7 and 8).
+• Token-efficient (Section 5).With the loop, the model does more with fewer tokens. It solves
+44.0% of DeepSWE rollouts against 23.0% for the vanilla model and is ahead on two further
+benchmarks, with 11% to 36% fewer generated tokens per rollout (Figures 1c and 9).</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Base model.We study an MoE language model with about 700B parameters (about 24B active
+per token) and 47 layers, numbered 0–46, built on the HySparse2 architecture (Wei et al., 2026).
+The first half, layers 0–23, is the self-decoder of a YOCO-style design (Sun et al., 2024), with
+sliding-window attention everywhere except at two global layers, 11 and 23. The second half, the
+cross-decoder, computes no keys and values from its own hidden states: its global layers build
+2
+(a)The MiMiMo architecture
+Embeddings
+0–1Sliding window×2
+2–10Sliding window×9
+11Global
+12–22Sliding window×11
+23Global
+24–28Sparse×5
+29Global
+30–34Sparse×5
+35Global
+36–40Sparse×5
+41Global
+42–46Sparse×5
+pass 2
+shared experts
+Self-decoder Cross-decoder
+KV bridging KV reuse
+(b)What is repeated and what is shared
+Vanilla47 layer executions</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>L0–L1 L24–L46L2 L3 L23 L2 L3 L23
+pass 1 pass 2: reads the output of pass 1
+Expert-tied loop (MiMiMo)69 layer executions, +0.74% parameters
 
-        <ul></ul>
+L0–L1 L24–L46L2 L3 L23 L2 L3 L23
+Depth upcycling69 layer executions, +38% parameters
+
+L0–L1 L24–L46L2 L3 L23 L2 L3 L23
+attention, router, norms
+experts (98% of parameters)
+the same weights (tied)
+a separate copy (not tied)
+Figure 2 The MiMiMo architecture and the models we compare. (a)MiMiMo has the attention layout
+of HySparse2 and executes layers 2–23 of its self-decoder twice: the arrow sends the output of layer 23
+back to layer 2, and the two passes share the experts. Without the arrow this is the vanilla model. The
+cross-decoder reads the second pass through KV bridging (blue) and KV reuse (green).(b)The layers of
+each model in their order of execution. A color is a set of weights: a cell that is orange again is the same
+weights executed again, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and purple is a second copy with weights of its own. The layer loop repeats each
+layer in place. The model loop, the expert-tied loop, and upcycling repeat the block as a whole, and their
+two passes share every weight, only the experts, and nothing, respectively. The expert-tied loop, framed, is
+the loop of MiMiMo and &quot;the loop&quot; of the text.
+theirs from the inputs of layers 11 and 23 (KV bridging), and its sparse layers reuse those of the
+global layer below them (KV reuse; Figure 2a). In an MoE layer a router sends each token to 8 of
+384experts, which hold 98% of the parameters of the layers we loop over.
+Three loops.Each loop starts from the pretrained model and executes layers 2–23 twice, 69
+layers per token instead of 47. The loops differ in the order of execution and in what the two
+passes share (Figure 2b). Thelayer loop(Gao et al., 2026) applies each layer of the block twice </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in
+place, with the same weights, theSequenceorder of Takase and Kiyono (2023). Themodel loop
+is the standard looped transformer: it executes the block twice as a whole, the second pass reads
+the output of the first, and the two passes share every weight. Neither adds parameters. The
+expert-tied loopexecutes the block in the order of the model loop, but its two passes share only
+the experts. Each pass has its own copy of everything else in a layer, such as attention, the router,
+and normalization; both copies start from the pretrained layer, and the extra copy adds 0.74% to
+the parameter count. The expert-tied loop gives the best results in the 700B model (Section 3),
+so we report the main results for it. MiMiMo is the HySparse2 model with this loop (Figure 2a;
+Figure A.1 shows it unrolled).
+Models we compare with.Two models start from the same pretrained checkpoint as the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loops.
+Thevanillamodel has no second pass.Depth upcycling(upcyclingbelow) applies upcycling (Ko-
+matsuzaki et al., 2023) to depth: it copies layers 2–23 and trains the two copies separately, as
+in depthwise stacking (Du et al., 2024) and depth up-scaling (Kim et al., 2024). It executes 69
+3
+layers per token in the order of the loop, but its two passes share no layer weights, and it has 38%
+more parameters. We compare all models at equal training tokens.
+Fine-tuning on agentic trajectories.All models are trained by supervised fine-tuning (SFT) on
+long-horizon agentic trajectories (about 84K tokens on average) from 158 sources in software
+engineering, design, general assistance, computer use, and research. Such data are scarce, and
+the data recipe trains each source between one and eight times. All models see the same samples
+in the same order with the same hyperparameters. Training runs </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for 87B tokens, and we evaluate
+checkpoints at 27B, 40B, 54B, 67B, and 87B tokens; from 50B tokens on, 92% of the samples in a
+batch are repeated ones. The layer loop was stopped early; its last checkpoint is at 67B tokens.
+Evaluation.We run three agentic benchmarks: DeepSWE (Huang et al., 2026), 113 repository-
+level software-engineering tasks; AutomationBench (Shepard and Salimans, 2026), 600 business-
+workflow tasks; and an internal feature-request benchmark of 200 tasks in 167 repositories. A
+rollout is one attempt at a task; besides the pass rate we report the mean number of tokens that
+the model generates per rollout, reasoning included, and the mean number of model requests.
+We also measure the loss on trajectories that no model is trained on. Thevalidationset has 8555
+unseen trajectories from the training sources, grouped by how often the recipe trains their source
+(once, 2–3, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4–6, or 8 times). Theheld-outset has 5047 trajectories from 36 sources outside the
+training mixture. Losses are next-token cross-entropies (natural logarithm) averaged over all
+supervised tokens of a set. Appendices A and B give details, and Appendix E the full results.
+Continued pretraining and pretraining from scratch.Two further runs train a smaller model more
+heavily, on repeated text: a 12-layer model of the same family (24B parameters) is trained on
+162B tokens of web and code text, 85% of them from a high-quality subset that is read about
+seven times. Thecontinued-pretraining runstarts from the model&#x27;s pretrained checkpoint, the
+from-scratch runfrom random initialization. The second pass covers layers 1–6, and the loops are
+defined as in the SFT run. The continued-pretraining run also trains upcycling. The from-scratch
+run, with no trained block to copy, trains instead an18-layer </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>How a loop is built matters. Looping over the whole block generalizes better than repeating
+each layer in place. In a pretrained model, sharing only the experts gives better results
+than sharing every weight. With one-fiftieth of the added parameters of upcycling, which
+shares nothing, the expert-tied loop ends with the lowest validation and held-out losses of
+all models and matches upcycling on the benchmarks(Figures 3, 4, and 5).
+Repeat the whole block, not each layer.The layer loop and the model loop execute the same
+layers the same number of times, with the same weights and compute; they differ only in the order
+of execution. At its last checkpoint, at 67B tokens, the layer loop is 0.027 below the vanilla model
+in validation loss, half of the model loop&#x27;s gain of 0.053, and behind it on all three benchmarks,
+with 22.7% against 38.9% on DeepSWE (Figure 3, Table E.1). The model loop </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is also ahead of
+the layer loop in validation and held-out loss at all six checkpoints of both runs of the 12-layer
+model (Figure 4, Tables E.2 and E.3).
+4
+27 40 54 67 87
+Training tokens (B)
+0.54
+0.56
+0.58
+0.60
+0.62
+0.64
+Validation loss
+(a) Validation loss
+27 40 54 67 87
+Training tokens (B)
+1.70
+1.71
+1.72
+1.73
+1.74
+1.75
+Held-out loss
+(b) Held-out loss
+27 40 54 67 87
+Training tokens (B)
+0
+10
+20
+30
+40
+50
+DeepSWE pass rate (%)
+(c) DeepSWE pass rate
+Vanilla Expert-tied loop Model loop Layer loop
+Figure 3 In the SFT run the expert-tied loop generalizes best of the three loops, and the layer loop
+worst.The layer loop was stopped after its checkpoint at 67B tokens.(a)Validation loss.(b)Held-out loss.
+(c)Pass rate on DeepSWE.
+27 81 162
+Training tokens (B)
+−0.06
+−0.04
+−0.02
+0.00
+Validation loss − vanilla
+vanilla
+2× 4× 6×
+(a) Sources of the repeated data
+27 81 162
+Training tokens </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(B)
+−0.04
+−0.03
+−0.02
+−0.01
+0.00
+Validation loss − vanilla
+vanilla
+2× 4× 6×
+(b) Other sources
+27 81 162
+Training tokens (B)
+−0.20
+−0.15
+−0.10
+−0.05
+0.00
+Held-out loss − vanilla
+vanilla
+2× 4× 6×
+(c) Held-out data
+Expert-tied loop Model loop Layer loop
+Figure 4 In continued pretraining the three loops rank as in the SFT run.Losses are differences from
+the vanilla model; top labels mark 2, 4, and 6 completed readings of the repeated data.(a, b)Validation
+loss on the sources of the repeated data and on the other sources.(c)Held-out loss.
+In a pretrained model, share only the experts.In the SFT run the expert-tied loop&#x27;s validation and
+held-out losses are lower than the model loop&#x27;s at every checkpoint (Figure 3a, b), and it ends
+ahead on all three benchmarks, on DeepSWE by 6.8 points (44.0% against 37.2%; Figure 3c).
+In the continued-pretraining run its validation and held-out losses are </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>likewise below the model
+loop&#x27;s at all six checkpoints (Figure 4). From scratch, where the per-pass weights of the expert-tied
+loop start from independent random initializations rather than from the same pretrained layer,
+the model loop ends ahead instead, by 0.016 in validation loss on the sources of the repeated
+data (Table E.3).
+With one-fiftieth of the added parameters, the loop has the lowest losses and matches upcycling on
+the benchmarks.Upcycling adds the same second pass, at the same compute, but shares nothing:
+it gives the second pass its own experts as well and adds 271B parameters (38%), against 5.3B
+5
+27 40 54 67 87
+Training tokens (B)
+0.54
+0.56
+0.58
+0.60
+0.62
+0.64
+Validation loss
+0.643
+0.573
+0.571
+(a) Validation loss
+27 40 54 67 87
+Training tokens (B)
+1.70
+1.71
+1.72
+1.73
+1.74
+1.75
+1.76
+Held-out loss
+1.756
+1.702
+1.699
+(b) Held-out loss
+DeepSWE </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Automation
+Bench
+Internal
+0
+10
+20
+30
+40
+50
+Pass rate (%)
+23.0
+35.8
+40.5
+45.1 44.8 47.244.0 44.3
+49.7
+(c) Pass rates after 87B tokens
+Vanilla Upcycling Expert-tied loop
+Figure 5 In the SFT run the loop ends with lower losses than upcycling and matches it on the
+benchmarks, with one-fiftieth of the added parameters. (a)Validation loss.(b)Held-out loss.(c)Pass
+rates after 87B tokens.
+(0.74%) for the loop and none for the model loop (Figure 1a). From 40B tokens on, the loop
+has the lowest validation loss and the lowest held-out loss of all models. After 87B tokens its
+validation loss is 0.571, against 0.573 for upcycling, 0.582 for the model loop, and 0.643 for
+the vanilla model; its held-out loss is 1.699, against 1.702, 1.710, and 1.756. No benchmark
+separates the loop from upcycling: 44.0% against 45.1% on DeepSWE, 44.3% against 44.8% on
+AutomationBench, and 49.7% against 47.2% on the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>internal benchmark. The second copy of the
+experts buys upcycling a closer fit to the training data, by 0.017 in training loss, but no gain on
+unseen data.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Higher training loss, lower validation loss.After 87B tokens the loop&#x27;s training loss is 0.014 higher
+than the vanilla model&#x27;s, yet its validation loss is 0.072 (11%) lower and its held-out loss 0.057
+(3.2%) lower (Figures 1b and 6c). From its minimum at 27B tokens, the vanilla model&#x27;s validation
+loss rises by 0.082, and the loop&#x27;s by only 0.042 (Figure 5a).
+Both effects grow with repetition.While many samples are still new, the loop&#x27;s training loss is
+the lower one; as repeated samples take over the batches, it crosses above the vanilla model&#x27;s at
+6
+1× 2–3× 4–6× 8×
+Sources, by times trained
+−0.10
+−0.05
+0.00
+0.05
+Loss, loop − vanilla
++0.029
+−0.089
+worse than vanilla
+better than vanilla
+(a) Seen and unseen samples
+Seen samples
+Unseen samples
+27 40 54 67 87
+Training tokens (B)
+0.00
+0.02
+0.04
+0.06
+0.08
+0.10
+Validation gain vs. vanilla
+1×
+2–3×
+4–6×
+8×
+2× 3× 4× 5×
+(b) Validation gain, by </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>times trained
+27 40 54 67 87
+Training tokens (B)
+1.69
+1.70
+1.71
+1.72
+1.73
+1.74
+1.75
+1.76
+Held-out loss
+0.043
+0.057
+Vanilla
+Expert-tied loop
+2× 3× 4× 5×
+(c) Held-out loss
+Figure 6 In the SFT run the loop fits the training data less closely but generalizes better, the more
+so as the data repeat. (a)Loss of the loop minus that of the vanilla model after 87B tokens, on seen
+(trained) and unseen (validation) samples, by how many times their source is trained.(b)Validation gain
+of the loop over the vanilla model, on sources grouped by how many times they are trained.(c)Held-out
+loss; the numbers give the gap after 27B and after 87B tokens. In (b) and (c), top labels mark where the
+samples being drawn have been seen 2, 3, 4, and 5 times on average.
+about 46B tokens (Figure 1b). In a separate SFT run in which no sample repeats, the model loop&#x27;s
+training loss stays below the vanilla model&#x27;s to </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the end (Appendix D). The validation gain grows
+with repetition as well: between 27B and 87B tokens it grows from 0.036 to 0.105 on sources
+trained eight times, and only from 0.023 to 0.030 on sources trained once (Figure 6b). A direct
+comparison on seen and unseen samples shows both effects at once (Figure 6a): on the sources
+trained eight times, the loop&#x27;s loss is 0.029higherthan the vanilla model&#x27;s on seen samples and
+0.089 lower on unseen ones.
+In the SFT run the expert-tied loop generalizes best of the three loops.After 87B tokens its held-out
+loss is 0.057 below the vanilla model&#x27;s, against 0.046 for the model loop (Figure 3b), and its
+validation loss on sources trained eight times is 0.105 below, against 0.090. The other two loops
+regularize as well: each ends with a higher training loss than the vanilla model and a lower
+validation loss (Table E.1).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Does a loop regularize through its added depth, or through the weights that its two passes share?
+A model of the same depth without shared weights separates the two: upcycling, or, from scratch,
+the 18-layer model. In the SFT run upcycling still generalizes nearly as well as the loop (Section 3).
+Under the heavier training of the 12-layer model, depth without shared weights overfits, while
+the loop keeps its gain.
+In continued pretraining the loop leaves upcycling behind.Upcycling fits the training data more
+and more closely: with every reading of the repeated data its training loss falls further below the
+loop&#x27;s, to 0.092 below at the end (Figure 7a). Its validation loss on the sources of the repeated
+data tracks the loop&#x27;s for the first three readings, then climbs and ends 0.020 above the vanilla
+model&#x27;s, while the loop&#x27;s ends 0.060 below (Figure 7b).
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>27 81 162
+Training tokens (B)
+−0.12
+−0.10
+−0.08
+−0.06
+−0.04
+−0.02
+0.00
+Training loss − vanilla
+vanilla
+2× 4× 6×
+−0.024
+−0.116
+(a) Training loss
+27 81 162
+Training tokens (B)
+−0.06
+−0.04
+−0.02
+0.00
+0.02
+Validation loss − vanilla
+(sources of repeated data)
+vanilla
+worse than vanilla
+better than vanilla
+2× 4× 6×
+−0.060
++0.020
+(b) Validation loss
+0 27 81 162
+Training tokens (B)
+0
+20
+40
+60
+80
+100
+Distance between the two
+copies of the experts (%)
+79%
+5%
+Continued
+pretraining
+SFT run
+(c) Upcycling: the copies drift apart
+Expert-tied loop Upcycling
+Figure 7 In continued pretraining the loop leaves upcycling behind. (a, b)The continued-pretraining
+run, as differences from the vanilla model; top labels mark 2, 4, and 6 completed readings of the repeated
+data.(a)Training loss (51-step centered mean).(b)Validation loss on the sources of the repeated data.
+(c)Distance between the two copies of the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>experts in upcycling, relative to their norm: the copies start
+identical, stay close in the SFT run, and drift apart in the continued-pretraining run. The loop has a single
+copy.
+From scratch, the same depth without shared weights overfits.The 18-layer model reaches by far
+the lowest training loss, 0.729 against 0.851 for the loop (Figure 8a). But its validation loss on
+the sources of the repeated data ends 0.106 above the vanilla model&#x27;s, while the three loops end
+0.020–0.053 below (Figure 8b).
+27 81 162
+Training tokens (B)
+−0.150
+−0.125
+−0.100
+−0.075
+−0.050
+−0.025
+0.000
+Training loss − vanilla
+vanilla
+2× 4× 6×
+−0.154
+loops
+(a) Training loss
+27 81 162
+Training tokens (B)
+−0.075
+−0.050
+−0.025
+0.000
+0.025
+0.050
+0.075
+0.100
+0.125
+Validation loss − vanilla
+(sources of repeated data)
+vanilla
+worse than vanilla
+better than vanilla
+2× 4× 6×
+−0.037
+−0.053
+−0.020
++0.106
+(b) Validation loss
+SFT </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Continued
+pretraining
+From
+scratch
+−0.10
+−0.05
+0.00
+0.05
+0.10
+Validation loss − vanilla
+−0.072 −0.070
+−0.060
++0.020
+−0.037
++0.106
+vanilla
+(c) All three runs, at the end
+Expert-tied loop Model loop Layer loop 18-layer model Upcycling
+Figure 8 From scratch, the same depth without shared weights overfits, and the loops keep their
+gain. (a, b)The from-scratch run, as differences from the vanilla model; top labels mark 2, 4, and 6
+completed readings of the repeated data.(a)Training loss (51-step centered mean).(b)Validation loss on
+the sources of the repeated data.(c)Validation loss at the end of each run relative to the vanilla model (for
+the 12-layer runs, on the sources of the repeated data), for the loop and for the model of the same depth
+without shared weights: upcycling in SFT and continued pretraining, the 18-layer model from scratch.
+Overfitting tracks how far apart the weights of </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With the loop, the 700B model does more with fewer tokens: it passes more tasks on all
+three benchmarks while generating 11% to 36% fewer tokens per rollout(Figures 1c and 9;
+Table E.1 has all pass rates).
+0 50 100%
+Relative to vanilla
+DeepSWE
+AutomationBench
+Internal
+122K
+83K  (−32%)
+8.8K
+7.8K  (−11%)
+77K
+49K  (−36%)
+(a) Generated tokens per rollout
+0 50 100%
+Relative to vanilla
+DeepSWE
+AutomationBench
+Internal
+185
+123  (−33%)
+18.5
+17.9  (−3%)
+103
+66  (−35%)
+(b) Model requests per rollout
+0 50 100%
+Relative to vanilla
+DeepSWE
+AutomationBench
+Internal
+104K
+70K  (−32%)
+8.0K
+6.8K  (−14%)
+54K
+34K  (−38%)
+(c) T okens on tasks solved by both
+Vanilla Expert-tied loop
+Figure 9 The loop&#x27;s rollouts are shorter, also on the tasks that both models solve.The vanilla model
+and the loop after 87B tokens; bars are relative to the vanilla model.(a)Tokens generated per rollout.
+(b)Model requests per </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rollout.(c)Tokens generated per passing rollout on the tasks that both models
+solve.
+Moretaskssolved, inshorterrollouts.After87Btokenstheloopsolves44.0%ofDeepSWErollouts
+against23.0%forthevanillamodel, 44.3%against35.8%onAutomationBench, and49.7%against
+40.5% on the internal benchmark (Figure 1c). It does so in shorter rollouts: it generates 83K
+tokens per rollout against 122K on DeepSWE, 7.8K against 8.8K on AutomationBench, and 49K
+against 77K on the internal benchmark, 32%, 11%, and 36% fewer (Figure 9a).
+Fewer requests per rollout.On the two coding benchmarks the loop ends a rollout in about a
+third fewer model requests: 123 per rollout against 185 on DeepSWE, and 66 against 103 on the
+internal benchmark, each about as long as the vanilla model&#x27;s (Figure 9b).
+The same tasks, solved with fewer tokens.On the tasks that both models solve, a passing rollout
+of the loop generates 70K </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cross-decoder, compute no keys and values from
+their own hidden states: the three global layers among them, 29, 35, and 41, build theirs from
+the inputs of layers 11 and 23, and each group of five sparse layers reuses the keys, values, and
+selected tokens of the global layer below it. The SFT runs start from a pretraining checkpoint at
+256K context.
+The expert-tied loop.The second pass over layers 2–23 takes the output of the first pass as its
+input. The two passes share the routed experts of each layer. Each pass has its own copy of
+everything else in the layer: attention, the router, the expert that every token uses, the projections
+into and out of the latent space of the experts, normalization, and residual-mixing parameters.
+Both copies start from the pretrained layer, and the extra copy adds 5.26B parameters (0.74%;
+Figure A.1b). Each pass computes its own keys and values, and the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B Data and Evaluation
+Data.The SFT data come from 158 sources covering software engineering, web and visual design
+and other content creation, general-assistant and computer-use tasks, and research. A sample
+averages about 84K tokens, about a third of which are supervised (reasoning, tool calls, and final
+responses). The data recipe assigns each source between one and eight epochs, and each source
+contributes a fixed subset of about a fifth of its samples. The mean number of times the samples
+being drawn have been seen, the current draw included, reaches 2, 3, 4, and 5 after 24B, 46B,
+62B, and 82B tokens.
+Validation and held-out sets.The validation set is built from the samples of each training source
+that the run never draws, about 80% of each source, after removing any sample that shares its
+user query or a long tool output with a trained sample. Its 8555 trajectories cover 157 of the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>512K-token
+context and sampled with the server defaults. DeepSWE (Huang et al., 2026) has 113 repository-
+level software-engineering tasks graded by hidden tests; we run three rollouts per task with a
+four-hour limit. AutomationBench (Shepard and Salimans, 2026) asks an agent to carry out
+multi-application business workflows through REST APIs; we use its public 600-task set with one
+rollout per task and at most 50 steps. The internal benchmark has 200 feature requests in 167
+repositories, graded by hidden tests, with three rollouts per task and a three-hour limit. We run
+the two public benchmarks with our own agent harness. Tokens per rollout are all tokens that the
+model generates over the requests of a rollout, reasoning included, averaged over all rollouts of a
+benchmark. For Figure 9c, a model solves a task if at least one of its rollouts passes; on the tasks
+that both models solve </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E Full Results
+Training tokens27B 40B 54B 67B 87B 27B 40B 54B 67B 87B
+Training loss DeepSWE (%)
+Vanilla 0.494 0.444 0.407 0.368 0.333 4.7 12.7 17.1 18.9 23.0
+Upcycling 0.482 0.436 0.402 0.365 0.330 19.2 33.9 42.8 41.3 45.1
+Expert-tied loop 0.485 0.442 0.412 0.379 0.347 21.8 30.4 35.1 41.0 44.0
+Model loop 0.492 0.447 0.416 0.382 0.350 19.5 33.0 33.6 38.9 37.2
+Layer loop 0.493 0.447 0.414 0.377 – 7.7 22.1 23.0 22.7 –
+Validation loss AutomationBench (%)
+Vanilla 0.562 0.574 0.586 0.614 0.643 – – – 36.5 35.8
+Upcycling 0.528 0.530 0.539 0.552 0.573 – – 39.8 42.7 44.8
+Expert-tied loop 0.529 0.529 0.535 0.551 0.571 – – 40.5 42.7 44.3
+Model loop 0.537 0.537 0.542 0.560 0.582 – – 40.7 40.3 40.5
+Layer loop 0.552 0.559 0.569 0.587 – – – – 38.0 –
+Held-out loss Internal benchmark (%)
+Vanilla 1.753 1.750 1.754 1.755 1.756 – – – 40.2 40.5
+Upcycling 1.710 1.702 1.702 1.702 1.702 – – 48.0 47.8 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.349 1.437
+Expert-tied loop 1.137 1.056 0.989 0.921 0.849 0.772 1.159 1.154 1.184 1.214 1.277 1.357
+Model loop 1.143 1.061 0.995 0.928 0.856 0.780 1.164 1.156 1.195 1.220 1.281 1.363
+Layer loop 1.149 1.068 1.001 0.932 0.858 0.781 1.169 1.171 1.207 1.252 1.317 1.382
+Validation loss, other sources Held-out loss
+Vanilla 1.458 1.461 1.465 1.469 1.469 1.476 2.151 2.169 2.236 2.264 2.278 2.290
+Upcycling 1.432 1.427 1.427 1.437 1.440 1.440 2.055 2.051 2.099 2.148 2.167 2.145
+Expert-tied loop 1.436 1.430 1.432 1.430 1.433 1.437 2.071 2.068 2.112 2.108 2.132 2.114
+Model loop 1.440 1.434 1.439 1.437 1.439 1.445 2.096 2.073 2.134 2.136 2.163 2.152
+Layer loop 1.445 1.443 1.448 1.452 1.455 1.455 2.106 2.110 2.159 2.190 2.209 2.188
+Table E.2 The continued-pretraining run over training; in parentheses, how many times the repeated
+data have been read. Training loss is the mean over the 101 steps </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +736,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +752,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-08</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-09 18:12:24</li><li>Last seen by Paper Scout: 2026-12-10 19:22:59</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-08</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-09 18:12:24</li><li>Last seen by Paper Scout: 2026-12-11 20:37:19</li></ul>
             <ul><li>arXiv: 2612.13385</li><li>arXiv IDs: 2612.13385</li><li>Hugging Face Daily Papers IDs: 2612.13385</li></ul>
           </section>
           <section class="detail-panel">

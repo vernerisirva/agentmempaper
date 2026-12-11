@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Agent Memory: Characterization and System Implications of Stateful Long-Horizon Workloads</h1>
           <p class="hero-copy">Yasmine Omri, Ziyu Gan, Zachary Broveak, Robin Geens, Zexue He, Alex Pentland, Marian Verhelst, Tsachy Weissman, Thierry Tambe</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,811 @@
             <p>LLM agents are increasingly deployed on long-horizon tasks requiring sustained reasoning over extended interaction histories. Realizing this at scale requires agents to persistently store, retrieve, and update their own memory across sessions. A rich ecosystem of agent memory systems has emerged spanning flat retrie...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript offers rigorous, reproducible systems-level analysis of an important domain that previously lacked hardware and lifecycle profiling, with comprehensive experimental controls and open-source artifacts.</p>
+      <p>The work explicitly details limitations regarding multi-node distributed coordination, multi-agent shared consistency, and multimodal memory representations as areas beyond the single-node characterization scope.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-11T20:50:39.147951+00:00.</p>
+        <p>Coverage: 73965 of 73965 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents are increasingly deployed on long-horizon
+tasks requiring sustained reasoning over extended interaction
+histories. Realizing this at scale requires agents to persis-
+tently store, retrieve, and update their own memory across
+sessions. A rich ecosystem of agent memory systems has
+emerged spanning flat retrieval, LLM-mediated extraction,
+consolidating fact stores, and agentic control flows. Yet, their
+system-level behavior remains uncharacterized. We present
+the first systems characterization of agent memory. First, we
+introduce a system-oriented taxonomy classifying agent mem-
+ory systems along four axes. Second, we build a phase-aware
+profiling harness attributing cost to construction, retrieval,
+and generation. Third, we characterize ten representative
+systems across two benchmark suites, uncovering how design
+choices shift cost across the write and read paths. Finally,
+we </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>derive 10 system recommendations covering construction
+scheduling, capability floors, amortization via query volume,
+freshness-latency tradeoffs, and fleet-scale management.
+.Correspondence to:yomri@stanford.edu,ziyu.gan@outlook.com</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fraction of the claimed window [5]. External
+memory systems resolve these constraints by persisting
+state externally and retrieving only a query-relevant subset,
+bounding per-query prefill and enabling stateful execution
+for long-horizon agents.
+The last year has seen a surge of agent memory
+systems capable of ingesting, encoding, and persisting an
+interaction stream into a queryable state. Their designs
+differ dramatically in construction mechanism, database
+structure, retrieval flow, and update policy [1–3, 16, 26,
+29]. Existing benchmarks evaluate these systems purely on
+downstream accuracy [6, 14, 27, 28], leaving their system-
+level behavior uncharacterized. Yet, these design choices
+drastically and asymmetrically redistribute cost: a system
+that compresses history into atomic facts slashes query-
+time prompt length but pays orders-of-magnitude more
+in construction-time LLM </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prefill; a graph-based memory
+improves relational retrieval while multiplying embedding
+traffic and storage footprint. These costs are invisible to
+accuracy metrics, yet critically dominate at deployment
+scale. In this paper, we present the first systems study of
+agent memory algorithms, spanning the full design space.
+Our study is organized around three research questions:
+1) What are the key tradeoffs among emerging
+paradigms for constructing and using memory
+in long-horizon agent workloads?
+2) What computational costs and system opportuni-
+ties do these workloads expose, and what demands
+do they place on deployment infrastructure?
+3) How do specific algorithmic design choices con-
+cerning the construction mechanism, storage or-
+ganization, retrieval policy, and update strategy
+shape observable system characteristics such as
+utilization, bandwidth, latency, and scalability?
+Our </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>analysis reveals that agent memory workloads
+impose system needs beyond traditional LLM serving,
+making the following four contributions:
+• A system-oriented taxonomyclassifying ten agent
+memory systems along four axes (construction, storage,
+retrieval, and mutability) with predicted cost signatures
+per paradigm.
+• A phase-aware profiling harness (open-sourced)
+tracking tokens, model calls, GPU utilization, and
+latency across construction, retrieval, and generation.
+• A comprehensive systems characterizationspan-
+ning construction cost shape, capability thresholds,
+amortization structure, freshness scheduling, footprint
+growth, and retrieval tail behavior.
+• Ten system recommendationsfor agent memory
+serving infrastructure, scheduling, and system selec-
+tion.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>paradigms with
+their construction pipeline, agent database, retrieval pipeline, and mutability. In the retrieval columns, &quot;LLM&quot; indicates an
+LLM call before final answer generation.
+Paradigm Agent Memory System Construction Pipeline Agent DB Retrieval Pipeline Mutability
+Agent Ctrl. LLM Embed Struct. Store LLM Flow
+I: Long-context memory long_context✗ ✗ ✗ ✗raw context✗passthrough append
+II: Flat RAG memory BM25✗ ✗ ✗ ✗inverted index✗lexical top-kappendembedRAG✗ ✗✓✗dense store✗dense top-kappend
+III.a: Structure-aug. RAG
+append-only
+GraphRAG✗✓ ✓ ✓graph store optional graph expand append
+HippoRAG v2✗✓ ✓ ✓multi-view graph optional PPR rerank append
+III.b: Structure-aug. RAG
+consolidating
+Mem0✗✓ ✓ ✓dense store✗fact top-kconsolidate
+SimpleMem✗✓ ✓ ✓hybrid store✓iterative hybrid consolidate
+IV: Agentic control flow
+A-Mem✓ ✓ ✓ ✓graph store✗graph-structured map-reduce mutate
+Letta✓ </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MemoryAgentBench.We use MemoryAgentBench
+(MAB) as our primary benchmark [6]. MAB converts long-
+context tasks into incremental multi-turn streams and
+evaluates four memory competencies: accurate retrieval,
+test-time learning, long-range understanding, and selective
+forgetting. Table 2 summarizes the task families. Each
+sample is fed incrementally in 4096-token chunks. We
+use the full suite to study quality trends, but center our
+systems characterization on LongMemEval_S_*, the most
+widely adopted long-term conversational memory setting
+in MAB. This workload contains five samples, each with
+approximately 360 K tokens of history and 60 queries
+(300 total), cleanly separating construction over a long
+interaction history from repeated query-time retrieval and
+generation.
+Because agent memory systems expose many imple-
+mentation degrees of freedom, a perfectly apples-to-apples
+comparison is </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate two construction regimes. In theremote-
+constructionregime, construction uses OpenAI-hosted
+models (GPT-4o-mini or GPT-4.1-mini for LLM calls,
+text-embedding-3-small for embeddings), matching most
+systems&#x27; original release configurations. In thelocal-
+constructionregime, all models are served locally on one
+NVIDIA H100 80 GB HBM3 GPU via vLLM [9], enabling
+measurement of hardware utilization, energy, and phase-
+level bottlenecks. Each system runs in an isolated SLURM
+job, with one GPU and six Intel Xeon Platinum 8480C
+cores. The LLM ladder comprises Qwen3-32B, Qwen3-
+14B, Qwen3-8B, and Qwen3-1.7B; the embedding model
+is Qwen3-Embedding-0.6B. Qwen3-32B and Qwen3-14B
+use FP8 weight quantization to fit within a single 80 GB
+serving stack with sufficient KV-cache headroom for long-
+prefill execution [15, 24]. Smaller models use BF16. The
+LLM server is allocated 75% of GPU memory </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We build a phase-aware profiling harness (open-sourced)
+that attributes cost to three logical phases: memory con-
+struction, retrieval, and generation. The harness records API
+telemetry and hardware telemetry on the same monotonic
+timeline, enabling per-phase attribution of token volume,
+call structure, latency, utilization, and energy.
+API telemetry.We instrument every chat-completion
+and embedding request (whether remote or local through
+vLLM) issued by an agent memory system, recording call
+type, source label, start/end time, latency, prompt tokens,
+completion tokens, embedding input tokens, and number
+of embedded sequences. Calls are tagged with the active
+phase and the chunk, window, turn, or query index that
+triggered them.
+Long Context
+BM25
+embedRAGGraphRAGHippoRAG_v2
+Mem0
+SimpleMem
+MIRIX Letta A-Mem
+0
+20
+40
+60
+80
+100LLM-Judge Accuracy (%)
+Question Answering Serving Latency / </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Query
+(LongMemEval_S_*)
+0
+10
+20
+30
+40
+Mean QA Wallclock / Query (s)Remote Runs
+Embed = text-embedding-3-small
+Local Runs
+Embed = Qwen3-Embedding-0.6B
+GPT-4.1-mini GPT-4o-mini Qwen3-32B Qwen3-14B
+Remote QA serving latency Local QA serving latency
+Figure 2:Long-context prompting vs. external agent
+memory.Per-query serving latency (retrieval + generation,
+excluding construction) on LongMemEval_S_*. Remote con-
+struction via OpenAI API, local construction via vLLM.
+Hardware telemetry.A polling monitor runs a sepa-
+rate thread outside the measured workflow, sampling GPU
+counters via NVML and DCGM-class GPM counters without
+injecting kernels, recording device power, GPU utilization,
+VRAM footprint, SM activity, tensor-core activity, and HBM
+bandwidth. Samples are aligned with phase markers, and
+phase energy is computed by integrating device power over
+each interval. Together, the API and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To quantify the benefits of long-horizon agent memory
+systems over full-history baselines, we measure the task
+accuracy and execution times of running LongMemEval_S_*
+for a multitude of agent memory systems. Fig. 2 plots per-
+query serving latency against accuracy, where each system
+ingests 5 samples of ∼360 K tokens of history each (300 total
+queries). Construction cost is excluded here and addressed
+in Sec. 4.2. Most agent memory systems serve queries in
+a fraction of long-context wall time while matching or
+exceeding its accuracy: Mem0 achieves &lt;0.1 s per query
+versus ∼38 s for long-context (GPT-4.1-mini, OpenAI API,
+averaged over 300 queries). The taxonomy predicts this
+spread directly. Paradigm I pays full-history prefill at every
+query. Paradigm II eliminates the LLM from construc-
+tion and performs deterministic top- k retrieval, yielding
+the lowest per-query cost at the price of </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>100 101 102 103 104
+Construction Wallclock (s, Log)
+BM25
+embedRAG
+GraphRAG
+HippoRAG_v2
+Mem0
+SimpleMem
+MIRIX
+Letta
+A-Mem
+(a) Memory Construction
+(Up To ~13.3h For Letta)
+0.001 0.01 0.1 1 10
+Retrieval / Query (s)
+(b) QA Retrieval
 
-        <ul></ul>
+0 2 4
+Generation / Query (s)
+(c) QA Generation
+
+Construction QA Retrieval / Query QA Generation / Query
+Figure 3:Phase cost breakdown.Paradigm III and IV
+agent memory systems shift the majority of end-to-end
+energy into construction, which is invisible to the user at
+query time.
+TABLE 3:End-to-end cost summary on LongMemEval
+(Qwen3-32B,n= 300queries).Construct + 300 QA.
+Agent memory system Acc. Wall Calls Total kJ J/correct
+BM25 47.0 16.3m 300 582 4,128
+GraphRAG 46.0 1.83h 3,215 2,082 15,084
+HippoRAG v2 44.3 44.2m 2,743 1,339 10,079
+A-Mem 42.7 11.76h 19,230 14,864 116,116
+embedRAG 39.8 14.4m 610 495 4,144
+SimpleMem 36.0 3.92h 4,447 5,481 50,749
+Mem0 32.0 4.02h </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4,538 4,878 50,813
+Letta 27.7 14.36h 18,394 15,429 185,873
+MIRIX 20.0 6.03h 7,655 8,678 144,629
+The per-query latency advantage in Fig. 2 is conditional
+on memory having already been constructed. Construction
+has two cost components that behave differently under
+scheduling. Energy is invariant: whatever LLM and embed-
+ding calls construction makes are paid regardless of when
+they run. Latency, by contrast, is schedulable. Whether it
+can be hidden behind asynchronous or background writes
+depends on the agent memory system&#x27;s consistency model,
+a question we address in Sec. 4.6. This section quantifies
+the energy component, which is the unhideable cost the
+0 10 20 30 40 50 60 70
+Raw GPU Energy / Correct Answer  (kJ)
+BM25
+embedRAG
+HippoRAG_v2
+GraphRAG
+SimpleMem
+Mem0
+A-Mem
+MIRIX
+Letta
+4.1 kJ
+4.1 kJ
+10.1 kJ
+15.1 kJ
+50.7 kJ
+50.8 kJ
+150 200
+
+116.1 kJ
+144.6 kJ
+185.9 kJ
+Construction QA </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Retrieval + Generation)
+Energy per Correct Answer: Construction + QA  (n_queries = 300)
+Figure 4:Energy per correct answer.Normalizing total
+energy by correct answers jointly prices construction and
+serving against task quality. The spread across agent
+memory systems exceeds 45×.
+operator pays to deploy each agent memory system. All
+experiments presented in this section were measured over
+five samples of LongMemEval_S_*, totaling 1.8 M tokens of
+history and 300 queries, and run using local vLLM serving
+(LLM=Qwen3-32B; Embed=Qwen3-Embedding-0.6B).
+Fig. 3 shows construction wall time, as well as the
+resulting time spent on retrieval and QA. Paradigm II agent
+memory systems (BM25, embedRAG) complete construc-
+tion in under a minute through deterministic indexing.
+Paradigm III and IV systems invoke LLMs repeatedly
+to extract facts, triples, summaries, or memory updates,
+pushing wall time </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from hours (e.g., Mem0 ∼4.0h) to over
+half a day (Letta ∼13.3h). The energy consequences follow
+directly. Table 3 shows that end-to-end energy span is
+over 26.5 ×, from BM25 at 582 kJ to Letta at 15,429 kJ.
+Isolating construction on one LongMemEval sample widens
+the gap further. Construction costs 32 J for BM25&#x27;s lexical
+index, 99 kJ for HippoRAG v2&#x27;s graph build, and 1,050 kJ
+for Mem0&#x27;s sequential fact-extraction calls, a four-order-of-
+magnitude spread in which constructing Mem0&#x27;s memory
+for one sample costs 9 × BM25&#x27;s entire run on that sample,
+construction and all 60 queries included.
+Fig. 4 normalizes total energy by correct answers, jointly
+pricing construction and serving against task quality. This is
+inspired by the Intelligence per Watt metric proposed in [20].
+BM25 establishes a floor of 4,128 J per correct answer. A-
+Mem and Letta reach 116 kJ and 186 kJ, a 28–45 × </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ding and Prefill-dominated Workload
+(a.i) Construction Phase (b) QA Phase (Per Query)
+LLM Calls Embed Calls # Embed Sequences (right axis)
+BM25
+embedRAGGraphRAGHippoRAG_v2
+Mem0
+SimpleMem
+MIRIXLettaA-Mem
+10 1
+100
+101
+102
+103
+104
+Calls (Log)
+0 00
+10 1
+100
+101
+102
+103
+104
+  # Embed Sequences (Log)
+449
+6.3k
+23k
+3.0k
+6.0k3.2k6.9k
+1.1k
+BM25
+embedRAGGraphRAGHippoRAG_v2
+Mem0
+SimpleMem
+MIRIX LettaA-Mem
+0
+2
+4
+6
+8
+10Calls / Query
+0 0
+(a.ii) Construction Paradigm Batching creates Bimodal GPU traffic
+T ensor (HMMA) % DRAM BW % Power (W)
+0 50 100 150 200 250
+Wall time (s)
+0
+20
+40
+60
+80
+100
+120Utilization (%)
+HippoRAG_v2
+Triple
+Extraction
+Batched
+Embeddings
+100
+200
+300
+400
+500
+600
+700
+800
+900
+Power (W)
+0 50 100 150 200 250
+Wall time (s)
+0
+20
+40
+60
+80
+100
+120Utilization (%)
+Mem0
+1 : 1 call-to-sequence ratio:
+embed one fact at a time
+100
+200
+300
+400
+500
+600
+700
+Power (W)
+100102104106108
+Decode Tokens </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prioritization on the embedding path. Because
+III.b and IV construction underutilizes the device single-tenant,
+Qwen3-1.7BQwen3-8BQwen3-14BQwen3-32BGPT-4o-mini
+Construction LLM (Weakest  Strongest)
+0
+10
+20
+30
+40
+50
+60LLM-Judge Accuracy (%)
+LongMemEval Accuracy vs.
+Construction LLM
+Fail  Embedding model and
+    QA LLM fixed
+GraphRAG
+HippoRAG_v2
+Mem0
+SimpleMem
+MIRIX
+A-Mem
+Figure 6:Construction-LLM sensitivity.QA LLM is fixed
+to GPT-4o-mini. Embed is fixed to text-embedding-3-small.
+Construction LLM is swept for LLM-dependent systems.
+operators can co-schedule multiple construction tenants on
+shared backends to recover idle capacity near-linearly. III.a
+construction already saturates sustained serving capacity with
+a single tenant and degrades under contention.
+Recommendation 4: Construction pipelines should exploit
+reuse across overlapping inputs. Windowed and chunked
+memory systems can </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the Agent Memory System
+Sec. 4.2 showed that construction energy often domi-
+nates the agent lifecycle. A natural cost lever for an operator
+is to use a smaller, cheaper LLM for construction than for
+QA. Fig. 6 shows that this lever is available for most systems,
+but its safe range is set by the construction algorithm&#x27;s
+output contracts.
+For systems without hard output contracts (Mem0,
+SimpleMem, A-Mem), accuracy degrades smoothly as the
+construction LLM shrinks, permitting continuous accuracy-
+cost tradeoffs down to small models. GraphRAG is notably
+robust, maintaining ∼47–48% accuracy across the full
+ladder from Qwen3-1.7B to GPT-4o-mini, because its entity-
+relation extraction degrades gracefully rather than failing
+structurally. Systems with strict output contracts exhibit a
+harder floor. MIRIX fails entirely at Qwen3-1.7B, because its
+pipeline relies on multiple sub-agent tool </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fig. 7 plots construction wall time, per-query latency,
+and accuracy, each macro-averaged over all MemoryAgent-
+Bench datasets. BM25 completes construction in under
+a second and reaches the highest accuracy in the suite
+at 55.8%, but its query time ( ∼7.4 s) is behind Mem0, A-
+Mem, and GraphRAG. The structure-augmented and agentic
+systems pay substantially more construction cost without
+overtaking BM25 on accuracy: HippoRAG v2 reaches 47.4%
+at ∼277 s of construction, GraphRAG 47.0% at ∼2,850 s, and
+A-Mem 42.1% at ∼17,666 s, the most expensive build in the
+suite. The cost axes also trade against each other. Mem0
+attains the lowest per-query latency ( ∼2.2 s) by distilling
+history into atomic facts, but pays ∼4,108 s of construction
+to do so and reaches only 26.8% accuracy. SimpleMem is the
+slowest at query time (∼18.4 s), because its retrieval pipeline
+adds intent planning, multi-view </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval, and iterative
+reflection rounds on top of its compressed entries. No single
+system is therefore best on all three axes: each occupies a
+distinct point on the construction–serve–accuracy frontier.
+BM25&#x27;s strong aggregate showing should not be read
+as a universal result. The macro-average in Fig. 7a is
+computed over all datasets in MemoryAgentBench, many
+of which are recall-heavy and reward the exact-match
+retrieval that lexical indexing handles well. BM25 has well-
+documented weaknesses on queries requiring paraphrase
+matching, multi-hop reasoning, or temporal inference, the
+task families that motivate Paradigm III and IV designs.
+Fig. 7b shows this: the aggregate hides sharp per-category
+variation, and on the harder categories the gap between
+BM25 and the structure-augmented systems narrows or
+reverses.
+Insight 5: No agent memory system is optimal across con-
+struction cost, </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per-query latency, and accuracy. Agent memory
+100 101 102 103 104
+Build Latency (s, Log)
+100
+101
+102
+Serve Latency / Query (s, Log)
+Build  ×  Serve  ×  Accuracy
+BM25
+55.8%
+embedRAG
+50.3%
+HippoRAG_v2
+47.4%
+GraphRAG
+47.0%
+A-Mem
+42.1%
+SimpleMem
+36.2% MIRIX
+31.7%
+Mem0
+26.8%
+Letta
+25.9%
+Cost Pareto
+0 50 100 150 200 250 300
+Score sum (raw)
+BM25
+embedRAG
+GraphRAG
+HippoRAG_v2
+Mem0
+SimpleMem
+MIRIX
+Letta
+A-Mem
+Accurate Retrieval
+48
+44
+47
+48
+40
+36
+26
+29
+44
+75
+73
+69
+70
+29
+44
+37
+26
+63
+73
+50
+52
+58
+27
+19
+34
+25
+50
+53
+40
+49
+51
+35
+42
+46
+41
+49
+249
+207
+217
+226
+130
+141
+143
+121
+207
+0 20 40 60 80 100
+Score sum (raw)
+Test-Time Learning
+77
+73
+67
+67
+37
+55
+41
+35
+58
+14
+14
+14
+9
+15
+9
+11
+12
+91
+87
+72
+80
+46
+70
+50
+46
+69
+0 20 40 60 80 100
+Score sum (raw)
+Long-Range Understanding
+30
+29
+18
+20
+10
+11
+19
+68
+63
+72
+56
+35
+21
+49
+30
+66
+98
+93
+90
+76
+45
+23
+60
+31
+86
+0 20 40 60
+Score sum (raw)
+Conflict </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Freshness-Latency Tradeoff
+The preceding sections characterized agent memory
+in the batch-construct-then-query regime. When sessions
+instead arrive continuously and later queries depend on
+memory from earlier ones, the serving system faces a
+scheduling decision batch evaluation hides.
+We characterize this regime using the physics split of
+MemoryArena [4]: 20 multi-session tasks, each a sequence
+of interdependent subtasks where a later subtask depends
+on results established by earlier ones. Each subtask is one
+session, a retrieve-act-write cycle. We capture per-session
+timing traces and replay them under a controlled 5-second
+inter-session arrival schedule, emulating synchronous and
+asynchronous scheduling. All runs use Qwen3-32B-FP8
+with Qwen3-Embedding-0.6B. We definestalenessas the
+number of prior sessions not yet persisted to the memory
+store at query time; a system isfreshwhen </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Across Agent Memory Systems
+Agent memory is per-user, unbounded, and accumulates
+continuously, so per-user costs compound across users and
+over deployment lifetime. Fig. 9 tracks construction time,
+LLM token cost, retrieval latency, and on-disk footprint as
+0 100 200 300 400
+BM25
+embedRAG
+GraphRAG
+HippoRAG_v2
+Mem0
+SimpleMem
+MIRIX
+Letta
+A-Mem
+Long Context
+700 800
+(a) Synchronous
+Memory Construction
+Wall Time (Seconds)
+0 100 200 300 400
+max stale: 2
+max stale: 2
+max stale: 1
+max stale: 2
+max stale: 1
+max stale: 1
+(b) Asynchronous,
+5s Inter-Session Gap
+Wall Time (Seconds)
+10 4
+ 10 3
+ 10 2
+ 10 1
+ 100 101 102 103
+Construct() Wall Time
+(Seconds, Log)
+BM25
+embedRAG
+GraphRAG
+HippoRAG_v2
+Mem0
+SimpleMem
+MIRIX
+Letta
+A-Mem
+Long Context
+(c) Per-Call Construct()
+Wall Time
+Retrieve T ask Construct Inter-Session Gap Retrieve Sees Stale State
+Figure 8:Construction scheduling and per-session write latency </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Retrieval
+Latency
+BM25
+embedRAG
+GraphRAG
+HippoRAG_v2
+Mem0
+SimpleMem
+MIRIX
+A-Mem
+Letta
+Figure 9:Scaling with input length.Construction time,
+LLM token cost, retrieval latency, and on-disk footprint as
+a single user&#x27;s history scales from 64 K to about 1 M tokens
+(local serving, Qwen3-32B, Qwen3-Embedding-0.6B).
+we scale one user&#x27;s history from about 64 K to 1 M tokens,
+using LongMemEval&#x27;s arbitrary context generation [28].
+On-disk footprint (panel c) grows roughly proportionally
+to content volume for most systems, with a ∼9× spread at</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sec. 4.6 treated per-session construction and retrieval
+time as inputs to the scheduling decision. This section
+explains what sets them. On identical hardware and a
+0 1 2 3 4 5 6
+Seconds per Query
+BM25
+embedRAG
+GraphRAG
+HippoRAG_v2
+Mem0
+SimpleMem
+MIRIX
+Letta
+A-Mem
+2.41 : 3.20
+1.96 : 2.78
+0.22 : 1.42
+3.56 : 5.03
+0.10 : 0.57
+1.23 : 2.15
+1.20 : 1.92
+10 15 20 25 30
+
+22.58 : 24.68
+9.17 : 12.76
+Pre-First-T oken Wait (Effective TTFT) Post-First-T oken Streaming
+User Wait Per Query
+TTFT (s)  :  Total (s)
+Figure 10:Effective time-to-first-token.Pre-answer la-
+tency spans two orders of magnitude on identical hardware.
+The dominant variable is retrieval pipeline depth, not LLM
+serving speed.
+fixed corpus, effective time-to-first-token spans two orders
+of magnitude across systems (Fig. 10, ∼0.10 s for Mem0
+to ∼22.6 s for SimpleMem), and per-session construction
+time spans five (Fig. 8c). With the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm-bounded systems
+can be provisioned from worst-case latency measured on
+representative inputs. LLM-bounded systems require external
+iteration caps and timeouts, since profiling samples the LLM&#x27;s
+behavior on tested inputs but does not bound it on others.
+BM25
+embedRAGGraphRAGHippoRAG_v2
+Mem0
+SimpleMem
+MIRIX Letta A-Mem
+100
+101
+Latency (s, Log)
+1.3× 1.3× 5.9×
+1.6×
+2.4×
+1.2×
+2.3×
+3.9×
+1.6×
+QA Query Tail Latency  (p50  p95)
+ p50 p95
+Figure 11:QA tail latency by agent memory system.
+Fixed-depth pipelines (Paradigm II) have p95/p50 near 1.3 ×.
+Systems with more complex store structures or query-
+adaptive pipelines display wider tails at QA time.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This paper presents the first systems characterization
+of agent memory workloads. Across ten agent memory
+systems spanning four paradigms, we find that the dominant
+cost in agent memory is not query-time serving but con-
+struction, and that construction is structurally embedding
+and prefill-dominated, and in direct tension with latency-
+sensitive QA traffic when co-located on the same serving
+stack. The taxonomy introduced in Sec. 2.2 predicts this
+behavior: a system&#x27;s paradigm determines construction cost
+shape, embedding traffic pattern, capability sensitivity to
+construction-model choice, and retrieval tail width, making
+it a systematic lens for deployment decisions beyond the rep-
+resentative agent memory systems evaluated here. Several
+open challenges extend beyond our current scope. Multi-
+node and multi-agent deployments introduce consistency
+and coordination requirements across </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distributed memory
+stores that single-node characterization cannot capture.
+Multimodal memory, persisting and retrieving images, audio,
+and structured observations alongside text, is an emerging
+and less mature frontier that we expect will amplify the
+construction cost, storage footprint, and retrieval complexity
+challenges identified here. The taxonomy and profiling
+methodology developed in this work provide a foundation
+for characterizing these richer settings as they mature.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The artifact contains a profiling framework for agent
+memory systems. It includes the ten systems characterized
+in the paper behind a common interface. The framework
+separates each run into construction and query phases,
+and each query into retrieval and generation. Per-call LLM
+and embedding telemetry is recorded alongside NVML and
+GPM counters, enabling phase-level attribution. The artifact
+reproduces Figures 2–11 and Table 3, covering latency,
+accuracy, wall time, energy, token composition, embedding
+traffic, hardware utilization, and storage footprint. Each
+experiment runs from a single launcher command, using
+either a ∼6-hour 1-GPU sampling setting or the full pub-
+lished workload. All measurements were taken on NVIDIA
+H100 80 GB HBM3 GPUs.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the Python dependencies. Two backends require additional
+dependencies: GraphRAG downloads spaCy and NLTK
+models on first use, while MIRIX requires PostgreSQL with
+pgvector on PATH; see REPRODUCE.md. An OpenAI API key
+is required for remote-model experiments and LLM-judge
+scorers.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A sampling run covers a small fraction of the workload,
+so absolute numbers will differ from the published ones,
+but trends should hold. Results should be compared against
+the corresponding paper figures. Each result below names
+the paper section it supports.
+• §4.1 Serving latency (Fig. 2):Memory systems
+answer in a fraction of long-context wall time at
+comparable accuracy, and per-query latency spans
+two orders of magnitude across systems. The sampled
+setting spans over an order of magnitude across four
+backends, with Mem0 fastest and agentic backends
+slowest. The long-context baseline and full two-order
+spread appear in the full setting.
+• §4.2 Construction dominates the lifecycle (Figs. 3–
+4, Table 3):For most LLM-mediated systems, construc-
+tion energy exceeds total query-phase energy. The
+sampled setting shows this for the consolidating and
+agentic backends, while the append-only </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +883,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

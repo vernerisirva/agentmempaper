@@ -744,7 +744,8 @@ class OperationalBounds(unittest.TestCase):
     def test_the_cost_ceiling_was_not_raised_for_the_fourth_track(self):
         from paper_scout.operational_preflight import (
             DEFAULT_OPENROUTER_RUN_CEILING_USD, ESTIMATED_OPENROUTER_USD_PER_PAPER, RunBudget)
-        self.assertEqual(DEFAULT_OPENROUTER_RUN_CEILING_USD, 1.00)
+        # The approved shared daily ceiling; no track can raise it.
+        self.assertEqual(DEFAULT_OPENROUTER_RUN_CEILING_USD, 1.50)
         budget = RunBudget()
         for index in range(4):
             budget.reserve(f"track{index}")
@@ -1078,7 +1079,7 @@ class WorkflowIntegration(unittest.TestCase):
             # Deliberately NOT asserting quota <= 1: the field is inert in the scheduled
             # pipeline, and forcing it to 1 would change what a manual run does.
         budget_track, budget_run = MAX_PAPERS_PER_TRACK, MAX_PAPERS_PER_RUN
-        self.assertEqual((budget_track, budget_run), (100, 100))
+        self.assertEqual((budget_track, budget_run), (150, 150))
 
     def test_the_committed_ceiling_matches_the_code(self):
         from paper_scout.operational_preflight import DEFAULT_OPENROUTER_RUN_CEILING_USD

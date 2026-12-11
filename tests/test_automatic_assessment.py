@@ -114,12 +114,15 @@ class AutomaticSelection(unittest.TestCase):
         self.assertEqual(set(first_tracks), {"a", "b", "c", "d"})
 
     def test_bounded_nominations_report_the_full_backlog_and_do_not_duplicate(self):
-        selected, summaries = self.select({"t": [paper(str(i), "2026-09-01") for i in range(250)]})
-        self.assertEqual(len(selected), 200)
-        self.assertEqual(len({c.canonical_id for c in selected}), 200)
-        self.assertEqual(sum(c.queue == "backlog" for c in selected), 200)
-        self.assertEqual(summaries["t"].eligible, 250)
-        self.assertEqual(summaries["t"].backlog_eligible, 250)
+        from paper_scout.operational_preflight import MAX_ACQUISITION_WALK
+        self.assertEqual(MAX_ACQUISITION_WALK, 300)
+        backlog = MAX_ACQUISITION_WALK + 50
+        selected, summaries = self.select({"t": [paper(str(i), "2026-09-01") for i in range(backlog)]})
+        self.assertEqual(len(selected), MAX_ACQUISITION_WALK)
+        self.assertEqual(len({c.canonical_id for c in selected}), MAX_ACQUISITION_WALK)
+        self.assertEqual(sum(c.queue == "backlog" for c in selected), MAX_ACQUISITION_WALK)
+        self.assertEqual(summaries["t"].eligible, backlog)
+        self.assertEqual(summaries["t"].backlog_eligible, backlog)
 
     def test_missing_and_future_discovery_dates_cannot_jump_the_queue(self):
         selected, _ = self.select({"t": [paper("missing", None), paper("bad", "unknown"),

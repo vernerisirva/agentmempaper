@@ -35,9 +35,9 @@ on:
         type: boolean
         default: false
       max_attempts:
-        description: "Maximum model-consuming papers in this run (1–100, within remaining UTC allowance)"
+        description: "Maximum model-consuming papers in this run (1–150, within remaining UTC allowance)"
         type: number
-        default: 100
+        default: 150
       assessment_paper_ids:
         description: "Exact reviewed paper IDs separated by whitespace, or automatic for the regular queue"
         type: string
@@ -216,7 +216,7 @@ jobs:
         if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && steps.preflight.outputs.ok == 'true' }}
         env:
           PAPER_SCOUT_ASSESSMENT_IDS: ${{ github.event_name == 'schedule' && 'automatic' || inputs.assessment_paper_ids }}
-          MAX_ATTEMPTS: ${{ github.event_name == 'schedule' && '100' || inputs.max_attempts }}
+          MAX_ATTEMPTS: ${{ github.event_name == 'schedule' && '150' || inputs.max_attempts }}
         run: python -m paper_scout.daily_budget --plan "$RUNNER_TEMP/assessment-plan.json"
 
       - name: Reserve daily assessment budget in private state
@@ -242,10 +242,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          MAX_ATTEMPTS: ${{ github.event_name == 'schedule' && '100' || inputs.max_attempts }}
+          MAX_ATTEMPTS: ${{ github.event_name == 'schedule' && '150' || inputs.max_attempts }}
           PAPER_SCOUT_DAILY_RESERVATION: ${{ steps.reserve-budget.outputs.owner }}
           PAPER_SCOUT_ASSESSMENT_IDS: ${{ github.event_name == 'schedule' && 'automatic' || inputs.assessment_paper_ids }}
-          PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "1.00"
+          PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "1.50"
         run: |
           set -o pipefail
           metrics="reports/paper_scout/operational-metrics-$(date -u +%F)-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"

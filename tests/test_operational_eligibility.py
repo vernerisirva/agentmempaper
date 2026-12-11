@@ -367,7 +367,12 @@ class ProviderFailureKeepsPapersEligible(unittest.TestCase):
                 return super().post_json(url, payload, headers)
 
         result = self.assess(FailingSecond())
-        self.assertEqual(result.execution["outcome"], "transport_failure")
+        # The valid primary pass is kept; the failed adjudication is deferred, counts
+        # against the bounded retry budget, and resumes without a second primary.
+        self.assertEqual(result.execution["outcome"], "adjudication_deferred")
+        self.assertEqual(result.execution["adjudication"]["deferred_kind"], "technical")
+        self.assertTrue(is_technical_attempt(result))
+        self.assertFalse(is_completed_scientific_assessment(result))
 
     def test_protocol_failure_is_retry_eligible_under_the_bounded_policy(self):
         # A primary that answers outside the response contract. The gate exhausts its
@@ -403,14 +408,14 @@ class RunBudgetBounds(unittest.TestCase):
         ceilings = re.findall(r'PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "([0-9.]+)"', text)
         self.assertEqual([float(c) for c in ceilings], [DEFAULT_OPENROUTER_RUN_CEILING_USD])
         # The owner approved these production limits on 2026-12-11. Raising either needs a new decision.
-        self.assertEqual(MAX_PAPERS_PER_DAY, 150)
-        self.assertEqual(DEFAULT_OPENROUTER_RUN_CEILING_USD, 1.50)
+        self.assertEqual(MAX_PAPERS_PER_DAY, 300)
+        self.assertEqual(DEFAULT_OPENROUTER_RUN_CEILING_USD, 3.00)
 
     def test_default_limits_allow_backlog_and_recent_papers(self):
         budget = RunBudget()
-        self.assertEqual(budget.max_per_track, 150)
-        self.assertEqual(budget.max_per_run, 150)
-        self.assertEqual(budget.openrouter_ceiling_usd, 1.50)
+        self.assertEqual(budget.max_per_track, 300)
+        self.assertEqual(budget.max_per_run, 300)
+        self.assertEqual(budget.openrouter_ceiling_usd, 3.00)
 
     def test_four_bounded_assessments_stay_under_the_unchanged_cost_ceiling(self):
         """The fourth track did not need a higher ceiling, and this is the arithmetic.
@@ -459,6 +464,11 @@ class RunBudgetBounds(unittest.TestCase):
         budget = RunBudget(max_per_track=1000, max_per_run=1000)
         attempts = 0
         while budget.may_assess("agent_memory")[0] and attempts < 1000:
+            try:
+                # As in the walk: the per-paper estimate is reserved before each paper.
+                budget.reserve("agent_memory")
+            except CostCeilingExceeded:
+                break
             budget.record("agent_memory", openrouter_usd=0.05)
             attempts += 1
         self.assertLessEqual(attempts, round(CEILING / 0.05))
@@ -575,7 +585,7 @@ class OperationalSelection(unittest.TestCase):
 
     def test_idle_engram_capacity_is_available_to_other_tracks(self):
         from paper_scout.operational_run import MAX_PAPERS_PER_RUN as run_cap
-        self.assertEqual(MAX_PAPERS_PER_TRACK, 150)
+        self.assertEqual(MAX_PAPERS_PER_TRACK, 300)
         self.assertEqual(run_cap, MAX_PAPERS_PER_RUN)
         budget = RunBudget()
         budget.record("agent_memory", openrouter_usd=0.0)
@@ -833,7 +843,7 @@ class AcquisitionWalk(unittest.TestCase):
         self.assertEqual(len(track["nominated"]), 2)
         self.assertEqual(track["skipped_before_model"][0]["canonical_id"], "p1")
         self.assertEqual(record["assessment"]["skipped_before_model"], 1)
-        self.assertEqual(record["version"], "operational-run-v3")
+        self.assertEqual(record["version"], "operational-run-v4")
 
     def test_a_ceiling_stop_also_accounts_for_every_remaining_nomination(self):
         from paper_scout.operational_preflight import RunBudget
@@ -976,9 +986,9 @@ class AcquisitionWalk(unittest.TestCase):
 class WalkNomination(unittest.TestCase):
     def test_nomination_is_capped_by_the_walk_limit_not_the_assessment_bound(self):
         from paper_scout.operational_preflight import MAX_ACQUISITION_WALK, MAX_PAPERS_PER_TRACK
-        self.assertEqual(MAX_PAPERS_PER_TRACK, 150)
+        self.assertEqual(MAX_PAPERS_PER_TRACK, 300)
         self.assertGreater(MAX_ACQUISITION_WALK, MAX_PAPERS_PER_TRACK)
-        self.assertLessEqual(MAX_ACQUISITION_WALK, 300)
+        self.assertLessEqual(MAX_ACQUISITION_WALK, 600)
 
     def test_a_zero_assessment_bound_nominates_nothing(self):
         from paper_scout.operational_run import select_operational_candidates

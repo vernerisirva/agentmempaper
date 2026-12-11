@@ -46,8 +46,8 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         self.assertIsNone(daily_budget.reserve_day(self.path, self.day))
 
     def test_raised_limits_extend_the_same_utc_day_without_resetting_its_ledger(self):
-        # A day that already used the earlier 100-attempt, $0.648 allowance keeps both
-        # counters. A rerun may use only the remainder of the 150-attempt, $1.50 day.
+        # A day that already used 100 attempts and $0.648 under an earlier limit keeps both
+        # counters. A rerun may use only the remainder of the current daily allowance.
         owner = daily_budget.reserve_day(self.path, self.day)
         daily_budget.start_day(self.path, self.day, owner)
         daily_budget.settle_day(self.path, self.day, owner, 0, .648, self.day, 100)

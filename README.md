@@ -609,8 +609,9 @@ carries the manuscript and its identifiers, never Gemini's verdict or rationale.
 Gemini returns a valid uncertain verdict, promotion is already impossible, so the paid
 DeepSeek call is normally skipped and the result is recorded as a **primary-only**
 assessment. A reproducible 10% sample of those uncertain verdicts is still adjudicated
-as an audit: the draw is a SHA-256 of the sample version, canonical id and manuscript
-hash, so it cannot depend on the verdict and anyone can recompute it. Each run record
+as an audit: the draw is the first 32 bits of the SHA-256 of the sample version,
+canonical id and manuscript hash, modulo 100, so it cannot depend on the verdict and
+anyone can recompute it. Each run record
 reports audit disagreements (DeepSeek passing what Gemini did not) for the run and
 cumulatively, which estimates how often Gemini withholds papers DeepSeek would promote.
 A manuscript that carries text addressed to AI reviewers cannot be promoted, so it

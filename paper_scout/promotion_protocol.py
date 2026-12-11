@@ -25,17 +25,34 @@ PROMOTION_ASSESSMENT_VERSIONS = ('quality-promotion-v1', ASSESSMENT_VERSION)
 # reviewers cannot pass. Under v3 the adjudicator vetoed 3% of primary passes; on
 # planted-defect probes the blind adjudicator raised manuscript-specific blockers that
 # the anchored one passed over.
+# v5 keeps v4's promotion standard, request contracts and blind adjudication, and makes
+# the paid adjudication conditional: it runs when the primary passes, and for a
+# reproducible 10% audit sample of the primary's valid uncertain judgments. A primary
+# uncertain verdict already rules promotion out, so the remaining 90% are recorded as
+# primary-only assessments. A v4 pass and a v5 pass mean the same thing: both models
+# independently passed the manuscript.
 # Every version stays readable: old rows keep their original meaning and contract.
-GATE_VERSION = 'dual-promotion-v4'
+GATE_VERSION = 'dual-promotion-v5'
 DUAL_PROMOTION_GATE_VERSIONS = ('dual-promotion-v1', 'dual-promotion-v2', 'dual-promotion-v3',
-                                GATE_VERSION)
+                                'dual-promotion-v4', GATE_VERSION)
+# Gates whose passes meet the current promotion standard (blind dual adjudication).
+BLIND_PROMOTION_GATE_VERSIONS = ('dual-promotion-v4', GATE_VERSION)
+# Gates that record an adjudication plan and may omit the adjudicator.
+CONDITIONAL_GATE_VERSIONS = (GATE_VERSION,)
+ADJUDICATION_POLICY = 'conditional-adjudication-v1'
+AUDIT_SAMPLE_VERSION = 'uncertain-audit-sha256-v1'
+AUDIT_RATE_PERCENT = 10
+#: A valid primary pass whose adjudication could not run yet. Not a scientific decision.
+DEFERRED_OUTCOME = 'adjudication_deferred'
+DEFERRED_KINDS = ('budget', 'technical')
 # Gate versions that must carry per-role provider provenance, and those that must
 # carry the evaluation-independence dimension. Neither may be back-dated onto an
 # older receipt, so a historical row cannot borrow a later contract's guarantees.
-PROVIDER_PROVENANCE_GATE_VERSIONS = ('dual-promotion-v2', 'dual-promotion-v3', GATE_VERSION)
-INDEPENDENCE_GATE_VERSIONS = ('dual-promotion-v3', GATE_VERSION)
+PROVIDER_PROVENANCE_GATE_VERSIONS = ('dual-promotion-v2', 'dual-promotion-v3', 'dual-promotion-v4',
+                                     GATE_VERSION)
+INDEPENDENCE_GATE_VERSIONS = ('dual-promotion-v3', 'dual-promotion-v4', GATE_VERSION)
 # Gate versions whose receipt must carry the reviewer-directed-instruction scan.
-INJECTION_SCAN_GATE_VERSIONS = (GATE_VERSION,)
+INJECTION_SCAN_GATE_VERSIONS = ('dual-promotion-v4', GATE_VERSION)
 INDEPENDENCE_CONTRACT = 'evaluation-independence-v1'
 INJECTION_SCAN_VERSION = 'reviewer-directed-v1'
 # Each admission gate wrote exactly one response schema, so the assessment version a
@@ -44,6 +61,7 @@ INJECTION_SCAN_VERSION = 'reviewer-directed-v1'
 GATE_ASSESSMENT_VERSIONS = {'dual-promotion-v1': 'quality-promotion-v1',
                             'dual-promotion-v2': 'quality-promotion-v1',
                             'dual-promotion-v3': ASSESSMENT_VERSION,
+                            'dual-promotion-v4': ASSESSMENT_VERSION,
                             GATE_VERSION: ASSESSMENT_VERSION}
 MODEL_PAIR_VERSION = 'model-pair-v1'
 RECEIPT_VERSION = 'canonical-response-v1'
@@ -470,6 +488,37 @@ def injection_concern(matches: list[str]) -> list[str]:
             'it is withheld from automated promotion.']
 
 
+def audit_sample(canonical_id: str, source_content_hash: str) -> dict:
+    """Whether a primary uncertain judgment is audited, reproducible from the manuscript.
+
+    The draw is the first 32 bits (8 hex digits) of the SHA-256 of
+    '<sample version>|<canonical id>|<manuscript hash>', modulo 100; the judgment is
+    audited when that value is below the rate. It cannot depend on the verdict, the run,
+    the order of the walk or the clock, and anyone can recompute it from a stored receipt.
+    """
+    value = int(digest(f'{AUDIT_SAMPLE_VERSION}|{canonical_id}|{source_content_hash}')[:8], 16) % 100
+    return {'version': AUDIT_SAMPLE_VERSION, 'rate_percent': AUDIT_RATE_PERCENT,
+            'value': value, 'audited': value < AUDIT_RATE_PERCENT}
+
+
+def adjudication_mode(primary: dict, matches: list[str], sample: dict) -> str:
+    """required for a primary pass, audit for a sampled uncertain, otherwise not_required.
+
+    A manuscript that carries reviewer-directed text cannot be promoted whatever the
+    adjudicator says, so it is neither adjudicated nor audited: an audit there could only
+    record a disagreement the scan already decided.
+    """
+    if matches:
+        return 'not_required'
+    if primary['decision'] == 'pass':
+        return 'required'
+    return 'audit' if sample['audited'] else 'not_required'
+
+
+def disagreement(primary: dict, adjudicator: dict) -> bool:
+    return (primary['decision'] == 'pass') != (adjudicator['promotion_decision'] == 'pass')
+
+
 def agreement(primary: dict, adjudicator: dict) -> bool:
     return (primary['decision'] == 'pass' and adjudicator['promotion_decision'] == 'pass'
             and bool(primary['evidence_ids']) and bool(adjudicator['evidence_ids'])
@@ -499,7 +548,10 @@ def validate_receipt(assessment) -> None:
     if (identity.get('verified') is not True or identity.get('source_content_hash') != context.source_hash
             or identity.get('source_url') != assessment.full_text_url or not assessment.full_text_url):
         raise ValueError('missing acquisition provenance')
-    p, a = receipt['primary'], receipt['adjudicator']
+    conditional = assessment.quality_gate_version in CONDITIONAL_GATE_VERSIONS
+    p = receipt['primary']
+    # Only a conditional gate may omit the adjudicator, and only where its plan says so.
+    a = receipt.get('adjudicator') if conditional else receipt['adjudicator']
     validate_pair(receipt['primary_model'], receipt['adjudicator_model'])
     # Model-pair provenance is required from the version that introduced it and
     # must never be back-dated onto a receipt written under the older gate.
@@ -528,7 +580,8 @@ def validate_receipt(assessment) -> None:
     elif contract is not None or any(INDEPENDENCE_FIELD in value for value in (p, a)):
         raise ValueError('legacy promotion receipt cannot carry evaluation independence')
     validate_response(p, 'primary', context, independence=independence)
-    validate_response(a, 'adjudicator', context, independence=independence)
+    if a is not None:
+        validate_response(a, 'adjudicator', context, independence=independence)
     # The scan is recomputed from the stored context, so a receipt cannot claim a clean
     # manuscript, and an older receipt cannot borrow a scan it was never run under.
     scanned = assessment.quality_gate_version in INJECTION_SCAN_GATE_VERSIONS
@@ -538,7 +591,20 @@ def validate_receipt(assessment) -> None:
             raise ValueError('missing or inconsistent reviewer-directed instruction scan')
     elif 'injection_scan' in receipt:
         raise ValueError('legacy promotion receipt cannot carry an instruction scan')
-    expected_status = 'pass' if agreement(p, a) and not matches else 'uncertain'
+    if conditional:
+        mode = _validate_plan(receipt, context, p, matches)
+        plan = receipt['adjudication']
+        if set(plan) != {'policy', 'mode', 'audit_sample', 'status', 'disagreement'}:
+            raise ValueError('completed adjudication plan has unexpected fields')
+        if mode == 'not_required':
+            if a is not None or plan['status'] != 'not_required' or plan['disagreement'] is not None:
+                raise ValueError('a primary-only assessment cannot carry an adjudication')
+        elif (a is None or plan['status'] != 'completed'
+              or plan['disagreement'] is not disagreement(p, a)):
+            raise ValueError('a required or audit adjudication is missing or misrecorded')
+    elif 'adjudication' in receipt:
+        raise ValueError('legacy promotion receipt cannot carry an adjudication plan')
+    expected_status = 'pass' if a is not None and agreement(p, a) and not matches else 'uncertain'
     if assessment.quality_status != expected_status or receipt['outcome'] != 'success':
         raise ValueError('persisted decision differs from independent scientific agreement')
     calls = receipt['calls']
@@ -546,7 +612,7 @@ def validate_receipt(assessment) -> None:
     if policy is None:  # Historical two-call receipts retain their exact contract.
         if len(calls) != 2 or any('attempt' in c or 'attempt_binding_sha256' in c for c in calls):
             raise ValueError('legacy promotion requires two completed calls')
-    elif (policy not in RETRY_POLICIES or len(calls) not in (2, 3)
+    elif (policy not in RETRY_POLICIES or len(calls) not in ((1,) if a is None else (2, 3))
           or receipt.get('total_request_limit') != 3
           or receipt.get('attempt_limit_per_role') != {'primary': 1, 'adjudicator': 2}):
         raise ValueError('invalid bounded adjudication retry policy')
@@ -554,10 +620,10 @@ def validate_receipt(assessment) -> None:
     # receipt. Rows written before it are reread under their own contract and keep
     # their stored decision; nothing historical is reinterpreted, repaired or rewritten.
     consistency = policy == RETRY_POLICY
-    if consistency and adjudicator_consistency_error(a) is not None:
+    if consistency and a is not None and adjudicator_consistency_error(a) is not None:
         raise ValueError('an adjudicated pass cannot carry blocking reasons')
     if independence and any(evaluation_independence_error(value, role) is not None
-                            for role, value in (('primary', p), ('adjudicator', a))):
+                            for role, value in (('primary', p), ('adjudicator', a)) if value is not None):
         raise ValueError('stored evaluation-independence values violate their contract')
     for index, call in enumerate(calls):
         role = 'primary' if index == 0 else 'adjudicator'
@@ -607,7 +673,7 @@ def validate_receipt(assessment) -> None:
             or assessment.quality_rationale != p['quality_rationale']
             or assessment.concise_summary != p['quality_rationale']
             or assessment.quality_uncertainty != p['limitations']
-            or assessment.concerns != a['blocking_reasons'] + injection_concern(matches)):
+            or assessment.concerns != (a['blocking_reasons'] if a else []) + injection_concern(matches)):
         raise ValueError('persisted scientific text differs from model response')
     blocks = {b.evidence_id: b for b in context.blocks}
     for evidence in assessment.evidence:
@@ -620,8 +686,90 @@ def validate_receipt(assessment) -> None:
             if expected is None or block != source_block(expected):
                 raise ValueError('persisted canonical snippet mismatch')
     actual_ids = {i for e in assessment.evidence for i in e.evidence_ids}
-    if actual_ids != set(p['evidence_ids']) | set(a['evidence_ids']):
+    if actual_ids != set(p['evidence_ids']) | set(a['evidence_ids'] if a else ()):
         raise ValueError('persisted evidence IDs differ from scientific citations')
+
+
+def _validate_plan(receipt: dict, context: EvidenceContext, primary: dict, matches: list[str]) -> str:
+    """Recompute the conditional plan from the stored primary and manuscript.
+
+    The audit draw and the mode are both reproducible, so a receipt can neither skip a
+    required adjudication nor claim an audit the sample did not select.
+    """
+    plan = receipt.get('adjudication')
+    if not isinstance(plan, dict) or plan.get('policy') != ADJUDICATION_POLICY:
+        raise ValueError('missing or unknown adjudication policy')
+    sample = audit_sample(context.canonical_id, context.source_hash)
+    if plan.get('audit_sample') != sample:
+        raise ValueError('audit sample differs from its reproducible draw')
+    mode = adjudication_mode(primary, matches, sample)
+    if plan.get('mode') != mode:
+        raise ValueError('adjudication mode differs from the primary judgment and sample')
+    return mode
+
+
+def validate_deferred_receipt(assessment) -> None:
+    """Check a deferred adjudication before resuming it, without trusting the row.
+
+    Resumption reuses the stored manuscript context and primary judgment instead of
+    fetching and assessing the manuscript again, so both are revalidated from their raw
+    content and bindings first, under the same contracts as a completed receipt.
+    """
+    receipt = assessment.execution
+    if (assessment.quality_gate_version not in CONDITIONAL_GATE_VERSIONS
+            or receipt.get('outcome') != DEFERRED_OUTCOME
+            or assessment.assessment_version != GATE_ASSESSMENT_VERSIONS[assessment.quality_gate_version]
+            or assessment.quality_status != 'uncertain'
+            or receipt.get('receipt_version') != RECEIPT_VERSION
+            or receipt.get('retry_policy') != RETRY_POLICY
+            or not re.fullmatch(r'[a-f0-9]{32}', receipt.get('run_id', ''))):
+        raise ValueError('not a resumable deferred adjudication')
+    context = context_from_dict(receipt['context'])
+    validate_context(context)
+    if (context.canonical_id != assessment.canonical_id or context.source_hash != assessment.source_content_hash
+            or context.version != 'block-evidence-v2'
+            or assessment.coverage.get('evidence_context_id') != context.context_id):
+        raise ValueError('persisted manuscript/context identity mismatch')
+    identity = receipt['manuscript_identity']
+    if (identity.get('verified') is not True or identity.get('source_content_hash') != context.source_hash
+            or identity.get('source_url') != assessment.full_text_url or not assessment.full_text_url):
+        raise ValueError('missing acquisition provenance')
+    validate_pair(receipt['primary_model'], receipt['adjudicator_model'])
+    if (receipt.get('model_pair') != model_pair_provenance(receipt['primary_model'], receipt['adjudicator_model'])
+            or any(receipt.get(role + '_provider') != MODEL_PROVIDERS[receipt[role + '_model']]
+                   for role in ('primary', 'adjudicator'))
+            or receipt.get('independence_contract') != INDEPENDENCE_CONTRACT):
+        raise ValueError('missing or inconsistent scientific model-pair provenance')
+    matches = reviewer_directed_text(context.text)
+    if receipt.get('injection_scan') != {'version': INJECTION_SCAN_VERSION, 'matches': matches}:
+        raise ValueError('missing or inconsistent reviewer-directed instruction scan')
+    p = receipt['primary']
+    validate_response(p, 'primary', context)
+    if evaluation_independence_error(p, 'primary') is not None:
+        raise ValueError('stored evaluation-independence values violate their contract')
+    mode = _validate_plan(receipt, context, p, matches)
+    plan = receipt['adjudication']
+    if (mode == 'not_required' or plan.get('status') != 'deferred'
+            or plan.get('deferred_kind') not in DEFERRED_KINDS
+            or not isinstance(plan.get('request_coverage'), dict) or 'adjudicator' in receipt):
+        raise ValueError('deferred adjudication plan is incomplete')
+    calls = receipt['calls']
+    call = calls[0] if calls else {}
+    if (call.get('kind') != 'primary' or call.get('status') != 'success' or call.get('attempt') != 1
+            or call.get('finish_reason') != 'stop' or call.get('model') != receipt['primary_model']
+            or call.get('provider') != MODEL_PROVIDERS[call['model']]
+            or call.get('context_id') != context.context_id or call.get('contract_error') is not None):
+        raise ValueError('deferred adjudication lacks a completed primary call')
+    parsed = parse_response(call['raw_content'], 'primary', context)
+    if (digest(call['raw_content']) != call['content_sha256']
+            or digest(canonical_json(parsed)) != call['canonical_response_sha256']
+            or canonical_json(parsed) != canonical_json(p)
+            or not re.fullmatch(r'[a-f0-9]{64}', call['request_sha256'])
+            or response_binding(call, receipt['run_id']) != call['response_binding_sha256']
+            or attempt_binding(call, receipt['run_id']) != call.get('attempt_binding_sha256')):
+        raise ValueError('primary response or request binding mismatch')
+    if any(c.get('kind') != 'adjudicator' or c.get('model') != receipt['adjudicator_model'] for c in calls[1:]):
+        raise ValueError('a deferred receipt may hold only adjudicator attempts after the primary')
 
 
 def source_block(block) -> dict:

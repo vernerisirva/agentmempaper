@@ -6,10 +6,12 @@ import hashlib
 import json
 import logging
 from pathlib import Path
+import uuid
 
 from paper_scout.config import QualityConfig
 from paper_scout.promotion_protocol import (
-    ASSESSMENT_VERSION, DUAL_PROMOTION_GATE_VERSIONS, GATE_VERSION, identity_from_document)
+    ASSESSMENT_VERSION, CONDITIONAL_GATE_VERSIONS, DEFERRED_OUTCOME, DUAL_PROMOTION_GATE_VERSIONS,
+    GATE_VERSION, identity_from_document)
 from paper_scout.curation import QualityCuration, quality_curation_for_paper
 from paper_scout.full_text import FullTextDocument, fetch_and_extract_pdf, locate_full_text_urls, select_assessment_text
 from paper_scout.models import ClassificationResult, PaperCandidate
@@ -70,6 +72,11 @@ def assess_and_store_candidate(
         if stats:
             stats.reused_receipt = True
         return _finalize_assessment(config, store, candidate, existing, curation_path, stats, cache_hit=True)
+    if (existing and not force and manual_assessment is None and not no_llm
+            and config.mode not in {"off", "deterministic"}
+            and existing.quality_gate_version in CONDITIONAL_GATE_VERSIONS
+            and existing.execution.get("outcome") == DEFERRED_OUTCOME):
+        return _resume_deferred(config, store, candidate, existing, curation_path, stats)
     if manual_assessment is not None:
         from paper_scout.quality_llm import validate_manual_quality_review
         validate_manual_quality_review(manual_assessment)
@@ -152,6 +159,37 @@ def assess_and_store_candidate(
         stats,
         cache_hit=bool(document and document.cache_hit),
     )
+
+
+def _resume_deferred(config, store, candidate, deferred, curation_path, stats):
+    """Finish a deferred adjudication from its stored primary judgment.
+
+    Nothing is fetched and the primary is not asked again. A deferred receipt that no
+    longer validates, or whose pinned models changed, is recorded as an integrity failure
+    with no model call, so the paper returns to an ordinary fresh assessment under the
+    bounded retry budget instead of resuming from evidence that cannot be trusted.
+    """
+    from paper_scout.promotion_gate import resume_adjudication
+    preflight = credential_preflight()
+    if not preflight.ok:
+        LOGGER.warning("Deferred adjudication skipped without persisting a row: %s",
+                       json.dumps({"canonical_id": deferred.canonical_id, "reason": preflight.reason}))
+        if stats:
+            stats.credential_skipped.append(f"{deferred.canonical_id}: {preflight.reason}")
+        return None
+    try:
+        resumed = resume_adjudication(deferred)
+    except (ValueError, KeyError, TypeError) as exc:
+        LOGGER.warning("Deferred adjudication cannot resume: %s",
+                       json.dumps({"canonical_id": deferred.canonical_id, "error_type": type(exc).__name__}))
+        resumed = replace(deferred, assessed_at=datetime.now(UTC).isoformat(), evidence=[], positive_signals=[],
+                          concerns=[], quality_status="uncertain",
+                          execution={"outcome": "integrity_failure", "calls": [], "run_id": uuid.uuid4().hex,
+                                     "resumption_failed": type(exc).__name__,
+                                     "receipt_version": deferred.execution.get("receipt_version")})
+    if resumed is None:
+        return None
+    return _finalize_assessment(config, store, candidate, resumed, curation_path, stats, cache_hit=False)
 
 
 def _finalize_assessment(

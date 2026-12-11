@@ -112,8 +112,12 @@ class PromotionTests(unittest.TestCase):
         token = active_run_budget.set(RunBudget(prior_daily_spend_usd=DEFAULT_OPENROUTER_RUN_CEILING_USD - .04))
         try:
             result, models = self.run_gate()
-            self.assertEqual(models.payloads, [])
+            # The primary runs on the Gemini allocation; the paid adjudication is not sent,
+            # and the valid primary pass is kept for a later adjudication.
+            self.assertEqual([p['model'] for p in models.payloads], [PRIMARY_MODEL])
             self.assertEqual(result.execution["budget_stop"], "openrouter_projection_exceeds_ceiling")
+            self.assertEqual(result.execution["outcome"], "adjudication_deferred")
+            self.assertEqual(result.execution["adjudication"]["deferred_kind"], "budget")
         finally:
             active_run_budget.reset(token)
 
@@ -131,8 +135,9 @@ class PromotionTests(unittest.TestCase):
             key = store.upsert_paper(c, ClassificationResult(95, decision, 'Synthetic topical match'))
             # Use real canonical IDs, regenerating context rather than relabeling evidence.
             c, _, text, seed = fixture(key)
+            adjudicated = result.execution.get('adjudicator') or {'promotion_decision': 'uncertain'}
             result2, _ = self.run_gate(Models(result.execution['primary']['decision'],
-                                            result.execution['adjudicator']['promotion_decision']), text, seed)
+                                            adjudicated['promotion_decision']), text, seed)
             row = store.save_quality_assessment(result2)
             if suppressed:
                 store.set_quality_suppression(key, row, 'explicit suppression')
@@ -144,7 +149,9 @@ class PromotionTests(unittest.TestCase):
             result, models = self.run_gate(Models(p,a))
             self.assertEqual(result.quality_status == 'pass', expected)
             self.assertEqual(result.execution['outcome'], 'success')
-            self.assertEqual(len(models.payloads), 2)
+            # A primary uncertain is adjudicated only when the audit sample draws it.
+            audited = result.execution['adjudication']['audit_sample']['audited']
+            self.assertEqual(len(models.payloads), 2 if p == 'pass' or audited else 1)
             paper = self.library(result)
             from paper_scout.feed import verified_promotion
             from paper_scout.site import _quality_to_json
@@ -166,6 +173,13 @@ class PromotionTests(unittest.TestCase):
                     # A misquoted identity is rejected and adjudicated afresh, never accepted.
                     self.assertEqual(result.execution['calls'][1]['contract_error'], 'identity')
                     self.assertEqual(result.execution['outcome'], 'success')
+                    continue
+                if role == 1:
+                    # The valid primary pass is kept and its adjudication deferred; the
+                    # invented citation is never accepted as a judgment.
+                    self.assertEqual(result.quality_status, 'uncertain')
+                    self.assertEqual(result.execution['outcome'], 'adjudication_deferred')
+                    self.assertFalse(result.full_text_assessed)
                     continue
                 self.assertEqual(result.quality_status, 'uncertain')
                 self.assertEqual(result.execution['outcome'], 'protocol_failure')

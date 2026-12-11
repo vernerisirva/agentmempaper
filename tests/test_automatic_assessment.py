@@ -115,7 +115,7 @@ class AutomaticSelection(unittest.TestCase):
 
     def test_bounded_nominations_report_the_full_backlog_and_do_not_duplicate(self):
         from paper_scout.operational_preflight import MAX_ACQUISITION_WALK
-        self.assertEqual(MAX_ACQUISITION_WALK, 300)
+        self.assertEqual(MAX_ACQUISITION_WALK, 600)
         backlog = MAX_ACQUISITION_WALK + 50
         selected, summaries = self.select({"t": [paper(str(i), "2026-09-01") for i in range(backlog)]})
         self.assertEqual(len(selected), MAX_ACQUISITION_WALK)

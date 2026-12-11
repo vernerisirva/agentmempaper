@@ -128,7 +128,9 @@ class RetryTests(unittest.TestCase):
         for second in (25, 26):
             models = RetryModels(counts=(26, second)); result = self.run_gate(models)
             self.assertEqual(len(models.payloads), 3)
-            self.assertEqual(result.execution['outcome'], 'protocol_failure')
+            # A valid primary pass is kept and its adjudication deferred; never promoted.
+            self.assertEqual(result.execution['outcome'], 'adjudication_deferred')
+            self.assertEqual(result.execution['adjudication']['deferred_kind'], 'technical')
             self.assertEqual(result.quality_status, 'uncertain')
             self.assertFalse(result.full_text_assessed)
             self.assertEqual(result.evidence, [])
@@ -143,11 +145,11 @@ class RetryTests(unittest.TestCase):
             models = RetryModels(mutate=lambda v, i: v.update({key: value}) if i == 2 else None)
             result = self.run_gate(models)
             self.assertEqual(len(models.payloads), 3)
-            self.assertEqual(result.execution['outcome'], 'protocol_failure')
+            self.assertEqual(result.execution['outcome'], 'adjudication_deferred')
             self.assertEqual(result.quality_status, 'uncertain')
         models = RetryModels(mutate=lambda v, i: v.update(evidence_ids=v['evidence_ids'] * 2)
                              if i == 2 else None)
-        self.assertEqual(self.run_gate(models).execution['outcome'], 'protocol_failure')
+        self.assertEqual(self.run_gate(models).execution['outcome'], 'adjudication_deferred')
         self.assertEqual(len(models.payloads), 3)
         models = RetryModels(counts=(3, 3), mutate=lambda v, i:
                              v.update(evidence_ids=v['evidence_ids'] * 2) if i == 1 else None)
@@ -157,7 +159,7 @@ class RetryTests(unittest.TestCase):
     def test_invented_evidence_is_not_retryable_but_a_misquoted_identity_is(self):
         # An invented evidence ID is a judgment citing nothing; it fails closed. A
         # misquoted manuscript identifier is a copying slip, so it earns the one retry.
-        for key, value, outcome, calls in [('evidence_ids', ['invented'], 'protocol_failure', 2),
+        for key, value, outcome, calls in [('evidence_ids', ['invented'], 'adjudication_deferred', 2),
                                            ('canonical_id', 'foreign', 'success', 3)]:
             models = RetryModels(counts=(3,), mutate=lambda v, i: v.update({key: value}) if i == 1 else None)
             self.assertEqual(self.run_gate(models).execution['outcome'], outcome)

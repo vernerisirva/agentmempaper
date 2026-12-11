@@ -299,8 +299,8 @@ class ProviderContractTest(unittest.TestCase):
         from paper_scout.operational_preflight import (
             DEFAULT_OPENROUTER_RUN_CEILING_USD, MAX_PAPERS_PER_RUN, MAX_PAPERS_PER_TRACK)
         self.assertEqual(MAX_PAPERS_PER_TRACK, MAX_PAPERS_PER_RUN)
-        self.assertEqual(MAX_PAPERS_PER_RUN, 150)
-        self.assertEqual(DEFAULT_OPENROUTER_RUN_CEILING_USD, 1.50)
+        self.assertEqual(MAX_PAPERS_PER_RUN, 300)
+        self.assertEqual(DEFAULT_OPENROUTER_RUN_CEILING_USD, 3.00)
 
         # Discovery must not be able to enter the scientific gate: it neither receives a
         # scientific credential nor runs the assessment queue.
@@ -315,7 +315,7 @@ class ProviderContractTest(unittest.TestCase):
         # carries the per-run cost ceiling.
         assess = by_name["Bounded scientific assessment"]
         self.assertIn("env.RUN_ASSESSMENT == 'true'", assess["if"])
-        self.assertEqual(assess["env"]["PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD"], "1.50")
+        self.assertEqual(assess["env"]["PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD"], "3.00")
         preflight = by_name["Scientific credential preflight"]
         self.assertLess(steps.index(preflight), steps.index(assess))
 

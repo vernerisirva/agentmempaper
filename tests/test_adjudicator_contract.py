@@ -144,7 +144,9 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(len(models.payloads), 3)
         self.assertEqual([c['status'] for c in result.execution['calls']],
                          ['success', 'contract_failure', 'contract_failure'])
-        self.assertEqual(result.execution['outcome'], 'protocol_failure')
+        # The valid primary is kept for a later blind adjudication; nothing is promoted.
+        self.assertEqual(result.execution['outcome'], 'adjudication_deferred')
+        self.assertEqual(result.execution['adjudication']['deferred_kind'], 'technical')
         self.assertEqual(result.quality_status, 'uncertain')
         self.assertNotIn('adjudicator', result.execution)
         self.assertEqual(result.concerns, [])
@@ -213,7 +215,9 @@ class ContractTests(unittest.TestCase):
         _, _, text, seed = fixture(key)
         models = Models(adjudicator='uncertain',
                         change=lambda v, r: v.update(blocking_reasons=[SENTINEL]) if r else None)
-        with patch.dict('os.environ', ENV, clear=True):
+        # Batch 4 predates conditional adjudication: the row is a v4 (unconditional) receipt.
+        with patch.dict('os.environ', ENV, clear=True), \
+                patch('paper_scout.promotion_gate.GATE_VERSION', 'dual-promotion-v4'):
             result = assess_promotion(fixture(key)[0], text, seed, 'llm', http=models)
         self.assertEqual(result.concerns, [SENTINEL])
         stored = result.to_dict()

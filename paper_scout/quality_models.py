@@ -137,7 +137,7 @@ class QualityAssessment:
             and (self.assessor_model or "").startswith("manual-review:")
         )
         return (self.assessment_scope in {"partial_full_text", "full_text"} and semantic_assessor
-                and self.execution.get("outcome") not in {"transport_failure", "protocol_failure", "manuscript_unavailable", "text_coverage_failure", "integrity_failure", "not_assessed"})
+                and self.execution.get("outcome") not in {"transport_failure", "protocol_failure", "manuscript_unavailable", "text_coverage_failure", "integrity_failure", "not_assessed", "adjudication_deferred"})
 
     def __post_init__(self) -> None:
         if self.publication_status not in {"peer_reviewed", "preprint", "repository_only", "unknown"}:

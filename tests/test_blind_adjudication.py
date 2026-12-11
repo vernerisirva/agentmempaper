@@ -154,7 +154,8 @@ class ReviewerDirectedScanTests(unittest.TestCase):
 class EarlierGateTests(unittest.TestCase):
     def v3(self, status='pass'):
         """A dual-promotion-v3 row: the same pair and schema, adjudicated anchored, unscanned."""
-        result = run(PairModels('pass', status))
+        with patch('paper_scout.promotion_gate.GATE_VERSION', 'dual-promotion-v4'):
+            result = run(PairModels('pass', status))
         execution = deepcopy(result.execution)
         execution.pop('injection_scan')
         return replace(result, quality_gate_version='dual-promotion-v3', execution=execution)

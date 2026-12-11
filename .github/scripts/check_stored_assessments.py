@@ -24,9 +24,9 @@ from urllib.parse import quote
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from paper_scout.promotion_protocol import (  # noqa: E402
-    DUAL_PROMOTION_GATE_VERSIONS, GATE_ASSESSMENT_VERSIONS, INDEPENDENCE_FIELD,
-    INDEPENDENCE_GATE_VERSIONS, PROMOTION_ASSESSMENT_VERSIONS,
-    evaluation_independence_error, validate_receipt,
+    CONDITIONAL_GATE_VERSIONS, DEFERRED_OUTCOME, DUAL_PROMOTION_GATE_VERSIONS, GATE_ASSESSMENT_VERSIONS,
+    INDEPENDENCE_FIELD, INDEPENDENCE_GATE_VERSIONS, PROMOTION_ASSESSMENT_VERSIONS,
+    evaluation_independence_error, validate_deferred_receipt, validate_receipt,
 )
 from paper_scout.quality_models import QualityAssessment  # noqa: E402
 
@@ -103,7 +103,10 @@ def diagnosis(value: dict) -> str | None:
     # is required from every role, and its declared values must hold together. This is
     # the same enum-only predicate the gate applies, and it reads no prose here either.
     if gate in INDEPENDENCE_GATE_VERSIONS and execution.get('outcome') == 'success':
-        missing = [role for role in roles if role not in carried]
+        # A conditional gate may complete on the primary alone.
+        required = ('primary',) if (gate in CONDITIONAL_GATE_VERSIONS
+                                    and 'adjudicator' not in execution) else roles
+        missing = [role for role in required if role not in carried]
         if missing:
             return f'{", ".join(missing)} missing evaluation independence'
         if execution.get('independence_contract') is None:
@@ -137,6 +140,11 @@ def check(path: Path, versions: Counter, failures: list, counted: list) -> int:
             if (assessment.quality_gate_version in DUAL_PROMOTION_GATE_VERSIONS
                     and assessment.execution.get('outcome') == 'success'):
                 validate_receipt(assessment)
+            elif (assessment.quality_gate_version in CONDITIONAL_GATE_VERSIONS
+                    and assessment.execution.get('outcome') == DEFERRED_OUTCOME):
+                # A deferred adjudication resumes from its stored primary, so it is
+                # checked as strictly as a completed receipt.
+                validate_deferred_receipt(assessment)
         except Exception as exc:  # noqa: BLE001 - report every bad row, never raise.
             named = None
             try:

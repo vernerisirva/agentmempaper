@@ -1,4 +1,5 @@
-"""Two scientific roles with one bounded adjudicator contract retry; fail closed."""
+"""Two scientific roles, a conditional blind adjudication with one bounded contract retry; fail closed."""
+import copy
 from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 import json
@@ -16,6 +17,8 @@ from paper_scout.promotion_protocol import (
     response_binding, MAX_EVIDENCE_IDS, MODEL_PROVIDERS, PROVIDERS, RETRY_POLICY,
     ResponseContractError, attempt_binding, model_pair_provenance, schema, source_block,
     validate_context, validate_pair, INJECTION_SCAN_GATE_VERSIONS, INJECTION_SCAN_VERSION, injection_concern, reviewer_directed_text,
+    ADJUDICATION_POLICY, CONDITIONAL_GATE_VERSIONS, DEFERRED_OUTCOME, adjudication_mode, audit_sample, context_from_dict, disagreement,
+    validate_deferred_receipt,
 )
 from paper_scout.quality_models import QualityEvidence
 from paper_scout.manuscript_coverage import validate_assessment_coverage
@@ -228,6 +231,100 @@ def call_model(role, settings, context, payload, client, calls, run_id):
     return value
 
 
+def _stop_for_http(exc):
+    budget = active_run_budget.get()
+    if budget is not None:
+        if exc.status_code in {402, 429}:
+            budget._stop("provider_rate_limited")
+        elif exc.status_code in {401, 403} or exc.status_code is None or exc.status_code >= 500:
+            budget._stop("scientific_provider_unavailable")
+
+
+def _adjudicate(settings, context, coverage, client, receipt):
+    """One blind adjudication with its single bounded contract retry.
+
+    Fresh original inputs only: never the primary's verdict, never sliced IDs, never the
+    rejected output fed back.
+    """
+    for attempt in range(2):
+        payload = request_payload('adjudicator', settings, context, coverage, retry=bool(attempt))
+        try:
+            return call_model('adjudicator', settings, context, payload, client,
+                              receipt['calls'], receipt['run_id'])
+        except ResponseContractError:
+            if attempt == 1:
+                raise
+
+
+def _try_adjudicate(settings, context, coverage, client, receipt, canonical_id):
+    """Run the adjudication, or return why it must be deferred instead of failing.
+
+    The primary judgment is already valid and bound, so an adjudication that cannot run
+    now keeps it rather than discarding it and paying for the primary again later.
+    """
+    before = len(receipt['calls'])
+    try:
+        return _adjudicate(settings, context, coverage, client, receipt), None
+    except CostCeilingExceeded as exc:
+        receipt['budget_stop'] = str(exc)
+        # A ceiling reached before any adjudication request costs nothing and is not a
+        # failure. Reached at the retry, after a billed attempt, it is technical and
+        # counts against the bounded retry budget like any other failed adjudication.
+        return None, ('budget' if len(receipt['calls']) == before else 'technical', str(exc))
+    except HttpRequestError as exc:
+        _stop_for_http(exc)
+        return None, ('technical', 'adjudicator_transport_failure')
+    except Exception as exc:  # noqa: BLE001 - never a scientific verdict; bounded by the retry budget.
+        receipt['error_type'] = type(exc).__name__
+        LOGGER.warning('Adjudication deferred after a protocol failure: %s', json.dumps({
+            'canonical_id': canonical_id, 'error_type': type(exc).__name__,
+            'call_count': len(receipt['calls'])}))
+        return None, ('technical', 'adjudicator_protocol_failure')
+
+
+def _decided(record, base, receipt, context, primary, adjudicator, matches):
+    """The completed assessment: a pass needs both blind judgments and a clean scan."""
+    passed = adjudicator is not None and agreement(primary, adjudicator) and not matches
+    receipt.update(outcome='success', provenance_status='pass')
+    plan = receipt.get('adjudication')
+    if plan is not None:
+        plan.update(status='completed' if adjudicator is not None else 'not_required',
+                    disagreement=disagreement(primary, adjudicator) if adjudicator is not None else None)
+    ids = set(primary['evidence_ids']) | (set(adjudicator['evidence_ids']) if adjudicator else set())
+    blocks = [b for b in context.blocks if b.evidence_id in ids]
+    base['evidence'] = [QualityEvidence(
+        dimension='contribution_clarity', signal_type='positive' if passed else 'concern',
+        paraphrase='Canonical source cited in the scientific promotion review.',
+        explanation='Source integrity verified; scientific judgments are recorded separately.',
+        section=b.spans[0].section, page=b.pages[0] if b.pages else None,
+        excerpt=b.text, evidence_ids=[b.evidence_id], context_id=context.context_id,
+        pages=b.pages, source_blocks=[source_block(b)]) for b in blocks]
+    base['quality_status'] = 'pass' if passed else 'uncertain'
+    base['concerns'] = (adjudicator['blocking_reasons'] if adjudicator else []) + injection_concern(matches)
+    return replace(record, **base, confidence='high' if passed else 'low',
+                   concise_summary=primary['quality_rationale'],
+                   quality_rationale=primary['quality_rationale'],
+                   quality_uncertainty=primary['limitations'])
+
+
+DEFERRED_REASON = ('The first scientific assessment is complete; the independent second '
+                   'assessment is pending, so no promotion decision exists yet.')
+
+
+def _deferred(record, base, receipt, coverage, why):
+    kind, reason = why
+    receipt['outcome'] = DEFERRED_OUTCOME
+    # The coverage is kept as the exact JSON text the primary request carried, so a
+    # resumption can rebuild that request and verify it against the bound request hash.
+    receipt['adjudication'].update(status='deferred', deferred_kind=kind, deferred_reason=reason,
+                                   disagreement=None,
+                                   request_coverage_json=json.dumps(coverage, ensure_ascii=False))
+    base.update(quality_status='uncertain', evidence=[], positive_signals=[], concerns=[])
+    return replace(record, **base, confidence='low', quality_rationale=DEFERRED_REASON,
+                   concise_summary=DEFERRED_REASON,
+                   quality_uncertainty='No promotion without an independent second assessment.')
+
+
 def assess_promotion(candidate, selected, seed, mode, http=None):
     receipt = {'outcome': 'not_assessed', 'calls': [], 'run_id': uuid.uuid4().hex,
                'receipt_version': RECEIPT_VERSION,
@@ -287,59 +384,44 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
         client = http or HttpClient(timeout_seconds=180, retries=1)
         if type(getattr(client, 'retries', None)) is int and client.retries != 1:
             raise ValueError('promotion client cannot retry calls')
+        conditional = GATE_VERSION in CONDITIONAL_GATE_VERSIONS
         budget = active_run_budget.get()
-        if budget is not None and adjudicator_settings.provider == 'openrouter':
-            # Even an empty primary decision must fit before paying for the
-            # primary. The complete adjudication and each retry are checked again.
+        if not conditional and budget is not None and adjudicator_settings.provider == 'openrouter':
+            # Unconditional gates always pay for the adjudication, so it must fit
+            # before the primary is requested.
             preview = request_payload('adjudicator', adjudicator_settings, context, selected.coverage)
             budget.check_openrouter_request([], preview)
+        # Under the conditional gate the primary is covered by the Gemini allocation, and
+        # whether the paid adjudication fits is decided at its own dispatch, after the
+        # primary has decided whether one is needed; a pass that cannot be adjudicated
+        # yet is deferred, not lost.
         primary_payload = request_payload('primary', primary_settings, context, selected.coverage)
         primary = call_model('primary', primary_settings, context, primary_payload, client,
                              receipt['calls'], receipt['run_id'])
         receipt['primary'] = primary
-        # Both judgments are retained even when primary is uncertain; never up to 13 verifiers.
-        for attempt in range(2):
-            # Fresh original inputs only. Never slice IDs or feed the rejected output back.
-            adjudicator_payload = request_payload('adjudicator', adjudicator_settings, context,
-                                                  selected.coverage, retry=bool(attempt))
-            try:
-                adjudicator = call_model('adjudicator', adjudicator_settings, context, adjudicator_payload,
-                                         client, receipt['calls'], receipt['run_id'])
-                break
-            except ResponseContractError:
-                if attempt == 1:
-                    raise
-        receipt['adjudicator'] = adjudicator
+        adjudicator = None
+        if conditional:
+            sample = audit_sample(seed.canonical_id, context.source_hash)
+            plan_mode = adjudication_mode(primary, matches, sample)
+            receipt['adjudication'] = {'policy': ADJUDICATION_POLICY, 'mode': plan_mode, 'audit_sample': sample}
+            if plan_mode != 'not_required':
+                adjudicator, why = _try_adjudicate(adjudicator_settings, context, selected.coverage, client,
+                                                   receipt, seed.canonical_id)
+                if adjudicator is None:
+                    return _deferred(seed, base, receipt, selected.coverage, why)
+        else:
+            adjudicator = _adjudicate(adjudicator_settings, context, selected.coverage, client, receipt)
+        if adjudicator is not None:
+            receipt['adjudicator'] = adjudicator
         validate_context(context, selected)
         # Both models read the same extracted text, so the scan, not the models, decides
         # whether reviewer-directed instructions block promotion.
-        passed = agreement(primary, adjudicator) and not matches
-        receipt.update(outcome='success', provenance_status='pass')
-        ids = set(primary['evidence_ids']) | set(adjudicator['evidence_ids'])
-        blocks = [b for b in context.blocks if b.evidence_id in ids]
-        base['evidence'] = [QualityEvidence(
-            dimension='contribution_clarity', signal_type='positive' if passed else 'concern',
-            paraphrase='Canonical source cited in the scientific promotion review.',
-            explanation='Source integrity verified; scientific judgments are recorded separately.',
-            section=b.spans[0].section, page=b.pages[0] if b.pages else None,
-            excerpt=b.text, evidence_ids=[b.evidence_id], context_id=context.context_id,
-            pages=b.pages, source_blocks=[source_block(b)]) for b in blocks]
-        base['quality_status'] = 'pass' if passed else 'uncertain'
-        base['concerns'] = adjudicator['blocking_reasons'] + injection_concern(matches)
-        return replace(seed, **base, confidence='high' if passed else 'low',
-                       concise_summary=primary['quality_rationale'],
-                       quality_rationale=primary['quality_rationale'],
-                       quality_uncertainty=primary['limitations'])
+        return _decided(seed, base, receipt, context, primary, adjudicator, matches)
     except CostCeilingExceeded as exc:
         receipt["budget_stop"] = str(exc)
         return pending('not_assessed', 'Daily spending allowance unavailable before the next request.')
     except HttpRequestError as exc:
-        budget = active_run_budget.get()
-        if budget is not None:
-            if exc.status_code in {402, 429}:
-                budget._stop("provider_rate_limited")
-            elif exc.status_code in {401, 403} or exc.status_code is None or exc.status_code >= 500:
-                budget._stop("scientific_provider_unavailable")
+        _stop_for_http(exc)
         return pending('transport_failure', 'A scientific model call failed; technical review pending.')
     except Exception as exc:
         # No output repair, scientific negative verdict or exposure of provider response/key.
@@ -348,3 +430,64 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
             'canonical_id': seed.canonical_id, 'error_type': type(exc).__name__,
             'call_count': len(receipt['calls'])}))
         return pending('protocol_failure', 'Scientific response or integrity validation failed; technical review pending.')
+
+
+def resume_adjudication(deferred, http=None):
+    """Complete a deferred adjudication from the stored, revalidated primary judgment.
+
+    No manuscript is fetched and no primary is requested again. The adjudicator reads the
+    stored manuscript context alone, exactly as it would have in the original run, and
+    the assessment keeps its original run id, so its primary bindings still verify.
+    Earlier failed adjudication attempts move to ``deferred_attempts``: they were billed
+    and counted by the run that made them, and the completed receipt keeps the ordinary
+    call sequence of one primary and at most two adjudication attempts.
+    """
+    validate_deferred_receipt(deferred)
+    settings = settings_from_env()
+    if settings is None:
+        return None
+    primary_settings, adjudicator_settings = settings
+    receipt = copy.deepcopy(deferred.execution)
+    if (receipt['primary_model'], receipt['adjudicator_model']) != (primary_settings.model, adjudicator_settings.model):
+        raise ValueError('pinned scientific models changed since the primary judgment')
+    plan = receipt['adjudication']
+    coverage = json.loads(plan.pop('request_coverage_json'))
+    context = context_from_dict(receipt['context'])
+    validate_context(context)
+    # The coverage the adjudicator will read must be exactly what the primary read: the
+    # rebuilt primary request has to reproduce the request hash bound into the receipt.
+    rebuilt = request_payload('primary', primary_settings, context, coverage)
+    if digest(json.dumps(rebuilt, ensure_ascii=False, sort_keys=True)) != receipt['calls'][0]['request_sha256']:
+        raise ValueError('deferred request coverage differs from the primary request')
+    previous = {'deferred_at': deferred.assessed_at, 'kind': plan.pop('deferred_kind'),
+                'reason': plan.pop('deferred_reason'), 'calls': receipt['calls'][1:]}
+    for key in ('budget_stop', 'error_type'):
+        if key in receipt:
+            previous[key] = receipt.pop(key)
+    receipt['calls'] = receipt['calls'][:1]
+    receipt.setdefault('deferred_attempts', []).append(previous)
+    receipt['resumption'] = {'resumed_at': datetime.now(UTC).isoformat(),
+                             'prior_calls': 1, 'resumptions': len(receipt['deferred_attempts'])}
+    receipt['outcome'] = 'not_assessed'
+    matches = receipt['injection_scan']['matches']
+    base = {'assessed_at': datetime.now(UTC).isoformat(), 'execution': receipt}
+    client = http or HttpClient(timeout_seconds=180, retries=1)
+    if type(getattr(client, 'retries', None)) is int and client.retries != 1:
+        raise ValueError('promotion client cannot retry calls')
+    adjudicator, why = _try_adjudicate(adjudicator_settings, context, coverage, client, receipt,
+                                       deferred.canonical_id)
+    if adjudicator is None:
+        return _deferred(deferred, base, receipt, coverage, why)
+    receipt['adjudicator'] = adjudicator
+    try:
+        return _decided(deferred, base, receipt, context, receipt['primary'], adjudicator, matches)
+    except Exception as exc:  # noqa: BLE001 - keep the billed calls; never a scientific verdict.
+        LOGGER.warning('Resumed adjudication failed validation: %s', json.dumps({
+            'canonical_id': deferred.canonical_id, 'error_type': type(exc).__name__}))
+        receipt.update(outcome='protocol_failure', error_type=type(exc).__name__)
+        receipt.pop('adjudicator', None)
+        receipt['adjudication'].update(status='failed', disagreement=None)
+        text = 'Scientific response or integrity validation failed; technical review pending.'
+        base.update(quality_status='uncertain', evidence=[], positive_signals=[], concerns=[])
+        return replace(deferred, **base, confidence='low', quality_rationale=text, concise_summary=text,
+                       quality_uncertainty='No promotion without a validated independent second assessment.')

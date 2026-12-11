@@ -201,13 +201,18 @@ class PromotionOutcomeTests(unittest.TestCase):
             with self.subTest(failing=failing):
                 models = PairModels(fail=failing)
                 result = run_gate(models)
-                self.assertEqual(result.execution['outcome'], 'transport_failure')
+                # After a valid primary pass, a failed adjudication is deferred (technical).
+                self.assertEqual(result.execution['outcome'],
+                                 'transport_failure' if failing == 'primary' else 'adjudication_deferred')
                 self.assertEqual(result.quality_status, 'uncertain')
                 self.assertEqual(result.evidence, [])
                 # Infrastructure trouble is never a scientific rejection.
                 self.assertNotEqual(result.quality_status, 'insufficient')
                 self.assertNotEqual(result.execution['outcome'], 'success')
-                self.assertIn('technical', result.quality_rationale.lower())
+                if failing == 'primary':
+                    self.assertIn('technical', result.quality_rationale.lower())
+                else:
+                    self.assertEqual(result.execution['adjudication']['deferred_kind'], 'technical')
                 self.assertEqual(len(models.calls), 1 if failing == 'primary' else 2)
 
     def test_each_role_receives_only_its_own_provider_credential(self):

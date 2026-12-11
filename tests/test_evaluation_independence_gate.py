@@ -34,7 +34,12 @@ class GateOutcomeTests(unittest.TestCase):
         self.assertEqual(result.execution['outcome'], 'success')
         self.assertEqual(result.quality_status, 'uncertain')
         self.assertEqual(result.execution['primary'][INDEPENDENCE_FIELD]['concern'], 'major')
-        self.assertEqual(result.execution['adjudicator'][INDEPENDENCE_FIELD]['concern'], 'major')
+        # A primary uncertain is adjudicated only when the audit sample draws it.
+        adjudicator = result.execution.get('adjudicator')
+        if adjudicator is None:
+            self.assertEqual(result.execution['adjudication']['mode'], 'not_required')
+        else:
+            self.assertEqual(adjudicator[INDEPENDENCE_FIELD]['concern'], 'major')
 
     def test_contradicting_independent_evidence_is_withheld(self):
         self.assertEqual(self.outcome(CONTRADICTED, 'uncertain', 'uncertain').quality_status, 'uncertain')

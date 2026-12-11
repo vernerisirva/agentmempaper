@@ -34,6 +34,9 @@ from paper_scout.runtime_snapshot import (
 )
 from paper_scout.state import PaperStore
 from test_promotion_gate import ENV, Models, fixture
+from paper_scout.operational_preflight import DEFAULT_OPENROUTER_RUN_CEILING_USD
+
+CEILING = DEFAULT_OPENROUTER_RUN_CEILING_USD
 
 
 def insert_assessment(path, canonical_id, payload):
@@ -397,13 +400,17 @@ class RunBudgetBounds(unittest.TestCase):
         scheduled = re.findall(r"MAX_ATTEMPTS: \$\{\{ github.event_name == 'schedule' && '(\d+)'", text)
         self.assertEqual(scheduled, [str(MAX_PAPERS_PER_DAY)] * 2)
         self.assertIn(f"default: {MAX_PAPERS_PER_DAY}", text)
-        self.assertEqual(MAX_PAPERS_PER_DAY, 100)
+        ceilings = re.findall(r'PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD: "([0-9.]+)"', text)
+        self.assertEqual([float(c) for c in ceilings], [DEFAULT_OPENROUTER_RUN_CEILING_USD])
+        # The owner approved these production limits on 2026-12-11. Raising either needs a new decision.
+        self.assertEqual(MAX_PAPERS_PER_DAY, 150)
+        self.assertEqual(DEFAULT_OPENROUTER_RUN_CEILING_USD, 1.50)
 
     def test_default_limits_allow_backlog_and_recent_papers(self):
         budget = RunBudget()
-        self.assertEqual(budget.max_per_track, 100)
-        self.assertEqual(budget.max_per_run, 100)
-        self.assertEqual(budget.openrouter_ceiling_usd, 1.0)
+        self.assertEqual(budget.max_per_track, 150)
+        self.assertEqual(budget.max_per_run, 150)
+        self.assertEqual(budget.openrouter_ceiling_usd, 1.50)
 
     def test_four_bounded_assessments_stay_under_the_unchanged_cost_ceiling(self):
         """The fourth track did not need a higher ceiling, and this is the arithmetic.
@@ -439,23 +446,23 @@ class RunBudgetBounds(unittest.TestCase):
     def test_projection_past_the_ceiling_stops_the_run(self):
         budget = RunBudget()
         with self.assertRaises(CostCeilingExceeded):
-            budget.reserve("agent_memory", 1.01)
+            budget.reserve("agent_memory", CEILING + .01)
         self.assertEqual(budget.stopped_reason, "openrouter_projection_exceeds_ceiling")
 
     def test_spend_reaching_the_ceiling_stops_further_papers(self):
         budget = RunBudget(max_per_track=5)
-        budget.record("agent_memory", openrouter_usd=1.0)
+        budget.record("agent_memory", openrouter_usd=CEILING)
         self.assertFalse(budget.may_assess("agent_memory")[0])
         self.assertEqual(budget.stopped_reason, "openrouter_ceiling_reached")
 
     def test_retry_cost_cannot_loop_unbounded(self):
-        budget = RunBudget(max_per_track=100, max_per_run=100)
+        budget = RunBudget(max_per_track=1000, max_per_run=1000)
         attempts = 0
         while budget.may_assess("agent_memory")[0] and attempts < 1000:
             budget.record("agent_memory", openrouter_usd=0.05)
             attempts += 1
-        self.assertLessEqual(attempts, 20)
-        self.assertLessEqual(budget.openrouter_spend_usd, 1.0000001)
+        self.assertLessEqual(attempts, round(CEILING / 0.05))
+        self.assertLessEqual(budget.openrouter_spend_usd, CEILING + 1e-7)
 
     def test_gemini_cost_is_recorded_as_tokens_and_never_as_money(self):
         budget = RunBudget()
@@ -470,7 +477,10 @@ class RunBudgetBounds(unittest.TestCase):
             RunBudget.from_env({"PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD": "free"})
         with self.assertRaises(ValueError):
             RunBudget.from_env({"PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD": "-1"})
-        self.assertEqual(RunBudget.from_env({}).openrouter_ceiling_usd, 1.0)
+        self.assertEqual(RunBudget.from_env({}).openrouter_ceiling_usd, CEILING)
+        # An environment value can only tighten the code ceiling, never raise it.
+        self.assertEqual(RunBudget.from_env({"PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD": "5"}).openrouter_ceiling_usd, CEILING)
+        self.assertEqual(RunBudget.from_env({"PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD": "0.5"}).openrouter_ceiling_usd, 0.5)
 
 
 class CostAttribution(unittest.TestCase):
@@ -565,7 +575,7 @@ class OperationalSelection(unittest.TestCase):
 
     def test_idle_engram_capacity_is_available_to_other_tracks(self):
         from paper_scout.operational_run import MAX_PAPERS_PER_RUN as run_cap
-        self.assertEqual(MAX_PAPERS_PER_TRACK, 100)
+        self.assertEqual(MAX_PAPERS_PER_TRACK, 150)
         self.assertEqual(run_cap, MAX_PAPERS_PER_RUN)
         budget = RunBudget()
         budget.record("agent_memory", openrouter_usd=0.0)
@@ -795,7 +805,7 @@ class AcquisitionWalk(unittest.TestCase):
         self.assertIn(budget.may_assess("engram")[1], RUN_LEVEL_STOP_REASONS)
         # Run-level: the cost ceiling.
         spent = RunBudget(max_per_track=9, max_per_run=9)
-        spent.record("agent_memory", openrouter_usd=1.0)
+        spent.record("agent_memory", openrouter_usd=CEILING)
         self.assertIn(spent.may_assess("agent_memory")[1], RUN_LEVEL_STOP_REASONS)
         # No reason may be unclassified, or the walk cannot tell the two cases apart.
         self.assertEqual(RUN_LEVEL_STOP_REASONS & TRACK_LEVEL_STOP_REASONS, frozenset())
@@ -828,7 +838,7 @@ class AcquisitionWalk(unittest.TestCase):
     def test_a_ceiling_stop_also_accounts_for_every_remaining_nomination(self):
         from paper_scout.operational_preflight import RunBudget
         budget = RunBudget(max_per_track=1, max_per_run=9)
-        budget.openrouter_spend_usd = 0.98  # one estimate away from the ceiling
+        budget.openrouter_spend_usd = CEILING - .02  # one estimate away from the ceiling
         nominees = [self.nominee("t1", 1, "x1"), self.nominee("t2", 1, "x2"),
                     self.nominee("t3", 1, "x3")]
         results = {c: self.fake_assessment("success", gemini=1, openrouter=1, cost=0.01)
@@ -912,7 +922,7 @@ class AcquisitionWalk(unittest.TestCase):
         # the walk would treat a ceiling breach as one track finishing.
         budget = RunBudget()
         with self.assertRaises(CostCeilingExceeded):
-            budget.reserve("agent_memory", 1.01)
+            budget.reserve("agent_memory", CEILING + .01)
         self.assertIn(budget.stopped_reason, RUN_LEVEL_STOP_REASONS)
         self.assertIn(budget.may_assess("agent_memory")[1], RUN_LEVEL_STOP_REASONS)
 
@@ -942,7 +952,7 @@ class AcquisitionWalk(unittest.TestCase):
                    | set(RUN_LEVEL_STOP_REASONS) | set(TRACK_LEVEL_STOP_REASONS)
                    | set(TECHNICAL_OUTCOMES))
         budget = RunBudget(max_per_track=1, max_per_run=9)
-        budget.openrouter_spend_usd = 0.98
+        budget.openrouter_spend_usd = CEILING - .02
         nominees = [self.nominee("t1", 1, "x1"), self.nominee("t2", 1, "x2")]
         results = {c: self.fake_assessment("success", gemini=1, openrouter=1, cost=0.01)
                    for c in ("x1", "x2")}
@@ -966,9 +976,9 @@ class AcquisitionWalk(unittest.TestCase):
 class WalkNomination(unittest.TestCase):
     def test_nomination_is_capped_by_the_walk_limit_not_the_assessment_bound(self):
         from paper_scout.operational_preflight import MAX_ACQUISITION_WALK, MAX_PAPERS_PER_TRACK
-        self.assertEqual(MAX_PAPERS_PER_TRACK, 100)
+        self.assertEqual(MAX_PAPERS_PER_TRACK, 150)
         self.assertGreater(MAX_ACQUISITION_WALK, MAX_PAPERS_PER_TRACK)
-        self.assertLessEqual(MAX_ACQUISITION_WALK, 200)
+        self.assertLessEqual(MAX_ACQUISITION_WALK, 300)
 
     def test_a_zero_assessment_bound_nominates_nothing(self):
         from paper_scout.operational_run import select_operational_candidates

@@ -107,8 +107,9 @@ class PromotionTests(unittest.TestCase):
             active_run_budget.reset(token)
 
     def test_unaffordable_adjudication_skips_both_providers(self):
-        from paper_scout.operational_preflight import RunBudget, active_run_budget
-        token = active_run_budget.set(RunBudget(prior_daily_spend_usd=.96))
+        from paper_scout.operational_preflight import (
+            DEFAULT_OPENROUTER_RUN_CEILING_USD, RunBudget, active_run_budget)
+        token = active_run_budget.set(RunBudget(prior_daily_spend_usd=DEFAULT_OPENROUTER_RUN_CEILING_USD - .04))
         try:
             result, models = self.run_gate()
             self.assertEqual(models.payloads, [])

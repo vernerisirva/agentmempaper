@@ -34,9 +34,10 @@ PREFLIGHT_VERSION = "credential-preflight-v1"
 BUDGET_VERSION = "operational-budget-v4"
 
 #: One shared pool. The optional CLI track limit can only tighten this bound. Raised from 50
-#: to 100 on 2026-12-09: 50 left about half of each day's eligible papers unassessed. The
-#: $1.00 OpenRouter ceiling is unchanged and stops a run first if it is reached.
-MAX_PAPERS_PER_DAY = 100
+#: to 100 on 2026-12-09, and to 150 on 2026-12-11 together with the OpenRouter ceiling
+#: below: on 2026-12-10, 100 attempts cost $0.648 and the eligible backlog still grew.
+#: Each change was the owner's decision; neither limit may be raised without it.
+MAX_PAPERS_PER_DAY = 150
 MAX_PAPERS_PER_RUN = MAX_PAPERS_PER_DAY
 MAX_PAPERS_PER_TRACK = MAX_PAPERS_PER_RUN
 
@@ -44,8 +45,9 @@ MAX_PAPERS_PER_TRACK = MAX_PAPERS_PER_RUN
 #: existing cooldown and retry limit, so an unavailable paper cannot block the queue.
 MAX_ACQUISITION_WALK = 2 * MAX_PAPERS_PER_DAY
 
-#: Per-run ceiling on *known* OpenRouter spend, in USD. A maximum, not a target.
-DEFAULT_OPENROUTER_RUN_CEILING_USD = 1.00
+#: Per-UTC-day ceiling on *known* OpenRouter spend, in USD, shared by every rerun. A maximum,
+#: not a target. $1.00 until 2026-12-11, then $1.50 with the 150-attempt limit.
+DEFAULT_OPENROUTER_RUN_CEILING_USD = 1.50
 OPENROUTER_CEILING_ENV = "PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD"
 
 #: Expected OpenRouter cost of one paper's adjudication, reserved *before* the calls are

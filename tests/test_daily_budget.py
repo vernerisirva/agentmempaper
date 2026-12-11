@@ -11,7 +11,9 @@ import unittest
 from unittest.mock import patch
 
 from paper_scout import daily_budget
-from paper_scout.operational_preflight import CostCeilingExceeded, RunBudget
+from paper_scout.operational_preflight import (
+    CostCeilingExceeded, DEFAULT_OPENROUTER_RUN_CEILING_USD as CEILING, MAX_PAPERS_PER_DAY, RunBudget,
+)
 from paper_scout.runtime_snapshot import STATE_PATHS, pack_snapshot, restore_snapshot
 from paper_scout.state import PaperStore
 
@@ -32,7 +34,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         self.assertEqual(daily_budget.start_day(self.path, self.day, owner), 0)
         with self.assertRaises(ValueError):
             daily_budget.start_day(self.path, self.day, owner)
-        daily_budget.settle_day(self.path, self.day, owner, 0, .93, self.day)
+        daily_budget.settle_day(self.path, self.day, owner, 0, CEILING - .07, self.day)
         next_owner = daily_budget.reserve_day(self.path, self.day)
         prior = daily_budget.start_day(self.path, self.day, next_owner)
         budget = RunBudget(prior_daily_spend_usd=prior)
@@ -42,6 +44,34 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
             budget.reserve("deep_research")
         daily_budget.settle_day(self.path, self.day, next_owner, prior, .04, self.day)
         self.assertIsNone(daily_budget.reserve_day(self.path, self.day))
+
+    def test_raised_limits_extend_the_same_utc_day_without_resetting_its_ledger(self):
+        # A day that already used the earlier 100-attempt, $0.648 allowance keeps both
+        # counters. A rerun may use only the remainder of the 150-attempt, $1.50 day.
+        owner = daily_budget.reserve_day(self.path, self.day)
+        daily_budget.start_day(self.path, self.day, owner)
+        daily_budget.settle_day(self.path, self.day, owner, 0, .648, self.day, 100)
+        owner = daily_budget.reserve_day(self.path, self.day)
+        self.assertIsNotNone(owner)
+        prior = daily_budget.start_day(self.path, self.day, owner)
+        self.assertAlmostEqual(prior, .648)
+        budget = RunBudget(prior_daily_spend_usd=prior,
+                           prior_daily_attempts=daily_budget.attempts_used(self.path, self.day))
+        while budget.may_assess("agent_memory")[0]:
+            budget.reserve("agent_memory")
+            budget.record("agent_memory", gemini_calls=1, openrouter_usd=.0065)
+        self.assertEqual(budget.total_assessed, MAX_PAPERS_PER_DAY - 100)
+        self.assertEqual(budget.may_assess("deep_research")[1], "daily_paper_limit_reached")
+        daily_budget.settle_day(self.path, self.day, owner, prior, budget.openrouter_spend_usd,
+                                self.day, budget.total_assessed)
+        self.assertEqual(daily_budget.attempts_used(self.path, self.day), MAX_PAPERS_PER_DAY)
+        self.assertIsNone(daily_budget.reserve_day(self.path, self.day))
+        # The next UTC day starts from zero, and a day near the spending ceiling cannot be claimed.
+        tomorrow = self.day + timedelta(days=1)
+        owner = daily_budget.reserve_day(self.path, tomorrow)
+        daily_budget.start_day(self.path, tomorrow, owner)
+        daily_budget.settle_day(self.path, tomorrow, owner, 0, CEILING - .04, tomorrow, 3)
+        self.assertIsNone(daily_budget.reserve_day(self.path, tomorrow))
 
     def test_crash_after_checkpoint_cannot_reopen_the_allowance(self):
         for name in STATE_PATHS:
@@ -66,7 +96,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         day = self.day + timedelta(days=1)
         owner = daily_budget.reserve_day(self.path, day)
         daily_budget.start_day(self.path, day, owner)
-        daily_budget.settle_day(self.path, day, owner, 0, .11, day, 99)
+        daily_budget.settle_day(self.path, day, owner, 0, .11, day, MAX_PAPERS_PER_DAY - 1)
         owner = daily_budget.reserve_day(self.path, day)
         prior = daily_budget.start_day(self.path, day, owner)
         budget = RunBudget(prior_daily_attempts=daily_budget.attempts_used(self.path, day))
@@ -116,7 +146,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         yesterday = daily_budget.utc_day() - timedelta(days=1)
         with self.assertRaisesRegex(CostCeilingExceeded, "expired"):
             RunBudget(reservation_day=yesterday).reserve("engram")
-        self.assertEqual(RunBudget.from_env({"PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD": "5"}).openrouter_ceiling_usd, 1.0)
+        self.assertEqual(RunBudget.from_env({"PAPER_SCOUT_OPENROUTER_RUN_CEILING_USD": "5"}).openrouter_ceiling_usd, CEILING)
         for value in (None, -1, True, "unknown", float("nan"), .24):
             response = io.BytesIO(json.dumps({"data": {"usage_daily": value, "limit": .30,
                 "limit_remaining": .06, "limit_reset": "daily"}}).encode())
@@ -182,7 +212,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         self.assertFalse(retry_state("paper", [receipt] * 3).eligible)
 
     def test_retry_cannot_spend_a_previous_calls_reservation_again(self):
-        budget = RunBudget(prior_daily_spend_usd=.95)
+        budget = RunBudget(prior_daily_spend_usd=CEILING - .05)
         payload = {"provider": {"max_price": {"prompt": 1.65, "completion": 4.95, "request": 0}},
                    "max_tokens": 4096, "messages": []}
         budget.check_openrouter_request([], payload)
@@ -195,7 +225,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         from unittest.mock import Mock
         from paper_scout.operational_preflight import active_run_budget
         from paper_scout.promotion_gate import call_model
-        budget = RunBudget(prior_daily_spend_usd=.95)
+        budget = RunBudget(prior_daily_spend_usd=CEILING - .05)
         payload = {"model": "deepseek/deepseek-v4-pro-0813",
                    "provider": {"max_price": {"prompt": 1.65, "completion": 4.95, "request": 0}},
                    "max_tokens": 4096, "messages": [{"role": "user", "content": "x" * 25000}]}
@@ -207,7 +237,8 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
             http.post_json.assert_not_called()
             self.assertEqual(calls, [])
             self.assertTrue(budget.may_assess("agent_memory")[0])
-            payload["messages"][0]["content"] *= 30
+            # Large enough that its upper bound exceeds the whole daily ceiling.
+            payload["messages"][0]["content"] *= int(CEILING / (25000 * 1.65e-6)) + 2
             with self.assertRaisesRegex(CostCeilingExceeded, "request_price_exceeds_daily_ceiling"):
                 budget.check_openrouter_request([], payload)
             payload["messages"][0]["content"] = "short"
@@ -219,7 +250,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
         from paper_scout.operational_preflight import active_run_budget
         from paper_scout.promotion_gate import request_payload
         from paper_scout.promotion_protocol import ADJUDICATOR_MODEL
-        budget = RunBudget(prior_daily_spend_usd=.85579858)
+        budget = RunBudget(prior_daily_spend_usd=CEILING - .14420142)
         token = active_run_budget.set(budget)
         try:
             settings = SimpleNamespace(provider="openrouter", model=ADJUDICATOR_MODEL)
@@ -228,7 +259,7 @@ class DailyAssessmentBudgetTests(unittest.TestCase):
             self.assertEqual(payload["provider"]["max_price"], {"prompt": .26, "completion": .80, "request": 0})
             self.assertEqual(payload["model"], ADJUDICATOR_MODEL)
             budget.check_openrouter_request([], payload)
-            budget.prior_daily_spend_usd = .96
+            budget.prior_daily_spend_usd = CEILING - .04
             with self.assertRaises(CostCeilingExceeded):
                 budget.check_openrouter_request([], payload)
         finally:

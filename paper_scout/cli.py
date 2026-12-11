@@ -512,6 +512,12 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
         metrics.tracks = {track: summary.to_dict() for track, summary in summaries.items()}
         metrics.budget = budget.to_dict()
         record = metrics.to_dict()
+        from paper_scout.operational_run import audit_history
+        try:
+            record["adjudication"]["cumulative_audit"] = audit_history(
+                [cfg.sqlite_path for cfg in configs.values()])
+        except Exception as exc:  # noqa: BLE001 - a monitoring summary never fails the run record.
+            record["adjudication"]["cumulative_audit"] = {"error": type(exc).__name__}
         if args.metrics:
             args.metrics.parent.mkdir(parents=True, exist_ok=True)
             args.metrics.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -767,12 +773,18 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
         metrics.unattributed_calls += usage["unattributed_calls"]
         if usage["unknown_cost_calls"] or usage["unattributed_calls"]:
             budget.stop_for_unknown_cost()
+        _tally_adjudication(assessment, metrics)
         if outcome == "success":
             metrics.papers_successfully_assessed += 1
             if assessment.quality_status == "pass":
                 metrics.promoted += 1
             else:
                 metrics.non_promoted += 1
+        elif outcome == "adjudication_deferred":
+            metrics.adjudications_deferred += 1
+            if ((assessment.execution or {}).get("adjudication") or {}).get("deferred_kind") != "budget":
+                metrics.technical_failures += 1
+                metrics.retry_eligible_failures += 1
         else:
             metrics.technical_failures += 1
             if outcome in TECHNICAL_OUTCOMES:
@@ -781,6 +793,35 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
                 metrics.unavailable_manuscripts += 1
             if outcome == "text_coverage_failure":
                 metrics.coverage_failures += 1
+
+
+def _tally_adjudication(assessment, metrics) -> None:
+    """Count what the conditional protocol did with one model-consuming attempt."""
+    execution = assessment.execution or {}
+    plan = execution.get("adjudication")
+    resumed = "resumption" in execution
+    primary = execution.get("primary")
+    if isinstance(primary, dict) and not resumed:
+        metrics.primary_assessments += 1
+        if primary.get("decision") == "pass":
+            metrics.primary_passes += 1
+        else:
+            metrics.primary_uncertain += 1
+    if resumed and execution.get("outcome") == "success":
+        metrics.adjudications_resumed += 1
+    if not isinstance(plan, dict):
+        return
+    mode, completed = plan.get("mode"), isinstance(execution.get("adjudicator"), dict)
+    if execution.get("outcome") == "success" and mode == "not_required":
+        metrics.primary_only_assessments += 1
+    if completed and execution.get("outcome") == "success":
+        metrics.dual_model_assessments += 1
+        if mode == "audit":
+            metrics.audit_adjudications += 1
+            metrics.audit_disagreements += bool(plan.get("disagreement"))
+        else:
+            metrics.required_adjudications += 1
+            metrics.adjudicator_vetoes += bool(plan.get("disagreement"))
 
 
 def _role_usage(assessment) -> dict:
@@ -800,7 +841,12 @@ def _role_usage(assessment) -> dict:
     usage = {"openrouter_usd": 0.0, "openrouter_calls": 0, "openrouter_input": 0,
              "openrouter_output": 0, "gemini_calls": 0, "gemini_input": 0,
              "gemini_output": 0, "unknown_cost_calls": 0, "unattributed_calls": 0}
-    for call in (assessment.execution or {}).get("calls", []) or []:
+    execution = assessment.execution or {}
+    calls = execution.get("calls", []) or []
+    # A resumed adjudication carries the primary call of the run that made it. That run
+    # already counted and billed it, so only this execution's calls are counted here.
+    prior = (execution.get("resumption") or {}).get("prior_calls", 0)
+    for call in calls[prior if type(prior) is int and prior > 0 else 0:]:
         counts = call.get("usage") or {}
         prompt = int(counts.get("prompt_tokens") or 0)
         completion = int(counts.get("completion_tokens") or 0)

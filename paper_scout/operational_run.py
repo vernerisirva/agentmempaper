@@ -50,7 +50,8 @@ from paper_scout.operational_preflight import (
 )
 
 #: v3 records the backlog/recent selection policy and complete eligible queue counts.
-OPERATIONAL_RUN_VERSION = "operational-run-v3"
+#: v4 adds the conditional-adjudication counts and the estimated adjudication saving.
+OPERATIONAL_RUN_VERSION = "operational-run-v4"
 SELECTION_POLICY_VERSION = "research-scope-backlog-and-trending-v5"
 BACKLOG_AFTER_DAYS = 7
 ELIGIBLE_RELEVANCE = "relevant"
@@ -349,6 +350,59 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     return selected, summaries
 
 
+def audit_history(paths) -> dict:
+    """Every stored audit of a primary uncertain judgment, across runs and tracks.
+
+    An audit disagreement is the adjudicator passing a manuscript the primary did not.
+    Its rate over the reproducible sample estimates how often the primary withholds
+    papers the adjudicator would promote, which no single run is large enough to show.
+    Rows are counted from their stored plans; the receipts themselves are checked by
+    the stored-assessment check, not here.
+    """
+    from paper_scout.promotion_protocol import CONDITIONAL_GATE_VERSIONS
+    totals = {"primary_uncertain_completed": 0, "audit_selected": 0, "audits_completed": 0,
+              "audit_disagreements": 0, "required_adjudications": 0, "adjudicator_vetoes": 0}
+    seen: set[tuple[str, str]] = set()
+    for path in paths:
+        if not Path(path).exists():
+            continue
+        with closing(sqlite3.connect(path)) as db:
+            if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table'"
+                              " AND name='paper_quality_assessments'").fetchone():
+                continue
+            for canonical_id, raw in db.execute("SELECT canonical_id, payload_json FROM paper_quality_assessments"):
+                try:
+                    payload = json.loads(raw)
+                except (TypeError, ValueError):
+                    continue
+                execution = payload.get("execution") or {}
+                plan = execution.get("adjudication")
+                if (payload.get("quality_gate_version") not in CONDITIONAL_GATE_VERSIONS
+                        or execution.get("outcome") != "success" or not isinstance(plan, dict)):
+                    continue
+                key = (str(canonical_id), str(execution.get("run_id")))
+                if key in seen:
+                    continue
+                seen.add(key)
+                if plan.get("mode") == "required":
+                    totals["required_adjudications"] += 1
+                    totals["adjudicator_vetoes"] += bool(plan.get("disagreement"))
+                    continue
+                if (execution.get("primary") or {}).get("decision") != "uncertain":
+                    continue
+                totals["primary_uncertain_completed"] += 1
+                totals["audit_selected"] += bool((plan.get("audit_sample") or {}).get("audited"))
+                if plan.get("mode") == "audit":
+                    totals["audits_completed"] += 1
+                    totals["audit_disagreements"] += bool(plan.get("disagreement"))
+    totals["audit_disagreement_rate"] = _rate(totals["audit_disagreements"], totals["audits_completed"])
+    return totals
+
+
+def _rate(part: int, whole: int) -> float | None:
+    return round(part / whole, 4) if whole else None
+
+
 @dataclass
 class OperationalMetrics:
     """Everything one scheduled run should report, in one serializable record."""
@@ -384,9 +438,51 @@ class OperationalMetrics:
     deepseek_cost_usd: float = 0.0
     unknown_cost_calls: int = 0
     unattributed_calls: int = 0
+    #: Conditional adjudication (dual-promotion-v5). A primary assessment is a valid
+    #: Gemini judgment made in this run; a resumed adjudication reuses an earlier one.
+    primary_assessments: int = 0
+    primary_passes: int = 0
+    primary_uncertain: int = 0
+    primary_only_assessments: int = 0
+    dual_model_assessments: int = 0
+    required_adjudications: int = 0
+    audit_adjudications: int = 0
+    audit_disagreements: int = 0
+    adjudicator_vetoes: int = 0
+    adjudications_deferred: int = 0
+    adjudications_resumed: int = 0
     preflight: dict = field(default_factory=dict)
     budget: dict = field(default_factory=dict)
     tracks: dict = field(default_factory=dict)
+
+    def adjudication_summary(self) -> dict:
+        """What conditional adjudication did, and what it saved against always adjudicating.
+
+        The saving is an estimate: every primary-only assessment would have needed one
+        adjudication, priced at this run's mean cost per completed adjudication. It is
+        None when this run completed no priced adjudication to take a mean from.
+        """
+        adjudicated = self.dual_model_assessments
+        mean = self.deepseek_cost_usd / adjudicated if adjudicated and self.deepseek_cost_usd else None
+        return {
+            "policy": "conditional-adjudication-v1",
+            "primary_assessments": self.primary_assessments,
+            "primary_passes": self.primary_passes,
+            "primary_uncertain": self.primary_uncertain,
+            "primary_pass_rate": _rate(self.primary_passes, self.primary_assessments),
+            "primary_only_assessments": self.primary_only_assessments,
+            "dual_model_assessments": self.dual_model_assessments,
+            "required_adjudications": self.required_adjudications,
+            "audit_adjudications": self.audit_adjudications,
+            "audit_disagreements": self.audit_disagreements,
+            "audit_disagreement_rate": _rate(self.audit_disagreements, self.audit_adjudications),
+            "adjudicator_vetoes": self.adjudicator_vetoes,
+            "adjudications_deferred": self.adjudications_deferred,
+            "adjudications_resumed": self.adjudications_resumed,
+            "mean_adjudication_cost_usd": round(mean, 8) if mean is not None else None,
+            "estimated_unconditional_extra_usd": (round(mean * self.primary_only_assessments, 8)
+                                                  if mean is not None else None),
+        }
 
     def to_dict(self) -> dict:
         return {
@@ -425,6 +521,7 @@ class OperationalMetrics:
                 # before the walk began. See OperationalMetrics.credential_skipped.
                 "credential_skipped_without_row_tracks": self.credential_skipped,
             },
+            "adjudication": self.adjudication_summary(),
             "cost": {
                 "gemini_calls": self.gemini_calls,
                 "gemini_input_tokens": self.gemini_input_tokens,

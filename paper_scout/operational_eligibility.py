@@ -58,6 +58,13 @@ TECHNICAL_OUTCOMES = frozenset({
 #: execution receipt existed, which are judged on assessor type and scope alone.
 SCIENTIFIC_OUTCOMES = frozenset({"success", "scientific"})
 
+#: A valid primary pass, or a sampled primary uncertain, whose blind adjudication has not
+#: run yet. It is neither a decision nor, by itself, a failure: it resumes from the stored
+#: primary judgment without fetching or assessing the manuscript again. A deferral caused
+#: by a failed adjudication counts against the bounded retry budget; one caused only by
+#: the spending allowance does not, as with any allowance stop before dispatch.
+DEFERRED_ADJUDICATION = "adjudication_deferred"
+
 #: A deterministic row is a rules-only placeholder, never a scientific judgment.
 SCIENTIFIC_ASSESSOR_TYPES = frozenset({"llm", "hybrid", "manual_override"})
 SCIENTIFIC_SCOPES = frozenset({"full_text", "partial_full_text"})
@@ -131,6 +138,9 @@ def is_technical_attempt(row: Any) -> bool:
     tried, so it consumes no part of the retry budget.
     """
     outcome = outcome_of(row)
+    if outcome == DEFERRED_ADJUDICATION:
+        plan = (_payload(row).get("execution") or {}).get("adjudication") or {}
+        return plan.get("deferred_kind") != "budget"
     if outcome == "not_assessed":
         execution = _payload(row).get("execution") or {}
         temporary = execution.get("budget_stop") in {
@@ -214,7 +224,20 @@ def retry_state(canonical_id: str, rows: Iterable[Any], *, now: datetime | None 
         return state(False, "retry_budget_exhausted")
     if last_at is not None and now - last_at < timedelta(hours=RETRY_COOLDOWN_HOURS):
         return state(False, "retry_cooldown")
+    if latest_outcome(rows) == DEFERRED_ADJUDICATION:
+        return state(True, "adjudication_deferred")
     return state(True, "never_assessed" if attempts == 0 else "retry_eligible")
+
+
+def latest_outcome(rows: Iterable[Any]) -> str | None:
+    """The outcome of the most recent row, by assessed_at and then supplied order."""
+    best, best_at = None, None
+    for row in rows:
+        stamp = _parse_time(_payload(row).get("assessed_at"))
+        later = stamp >= best_at if stamp is not None and best_at is not None else best_at is None
+        if best is None or later:
+            best, best_at = row, stamp if stamp is not None else best_at
+    return outcome_of(best) if best is not None else None
 
 
 def excludes_from_eligibility(rows: Iterable[Any], policy: str = OPERATIONAL_EXCLUSION_POLICY) -> bool:

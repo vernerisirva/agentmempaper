@@ -289,6 +289,15 @@ class PaperStore:
         from paper_scout.promotion_protocol import DUAL_PROMOTION_GATE_VERSIONS
         if assessment.quality_gate_version in DUAL_PROMOTION_GATE_VERSIONS:
             storage_model += "#" + assessment.execution["run_id"]
+            from paper_scout.promotion_protocol import CONDITIONAL_GATE_VERSIONS, DEFERRED_OUTCOME
+            if assessment.quality_gate_version in CONDITIONAL_GATE_VERSIONS:
+                # A deferred adjudication and its resumption share the run id that binds
+                # the primary judgment, so each stage is stored as its own row.
+                stage = len(assessment.execution.get("deferred_attempts") or [])
+                if assessment.execution.get("outcome") == DEFERRED_OUTCOME:
+                    storage_model += f".deferred{stage}"
+                elif stage:
+                    storage_model += f".resumed{stage}"
         payload = json.dumps(assessment.to_dict(), sort_keys=True)
         with self._connect() as db:
             db.execute(

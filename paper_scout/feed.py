@@ -18,7 +18,7 @@ from paper_scout.config import ACTIVE_TRACKS, TRACK_SITES, load_config
 from paper_scout.operational_eligibility import TECHNICAL_OUTCOMES
 from paper_scout.operational_run import select_operational_candidates, ResearchScreenUnavailable
 from paper_scout.site import _datetime_value
-from paper_scout.promotion_protocol import ASSESSMENT_VERSION, GATE_VERSION
+from paper_scout.promotion_protocol import ASSESSMENT_VERSION, BLIND_PROMOTION_GATE_VERSIONS, GATE_VERSION
 from paper_scout.research import settings
 from paper_scout.trending import trending_scores
 from paper_scout.leaderboard import leaderboard, load_evidence
@@ -70,7 +70,7 @@ def promotion_outcome(quality):
 def verified_promotion(quality):
     return (quality.get("verified_promotion") is True
             and quality.get("status") == "pass"
-            and quality.get("gate_version") == GATE_VERSION
+            and quality.get("gate_version") in BLIND_PROMOTION_GATE_VERSIONS
             and quality.get("assessment_version") == ASSESSMENT_VERSION
             and quality.get("assessor_type") in {"llm", "hybrid"}
             and quality.get("assessment_scope") in {"full_text", "partial_full_text"}

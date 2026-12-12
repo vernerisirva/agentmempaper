@@ -473,13 +473,15 @@ class RunRecord(unittest.TestCase):
                    gate(RoleModels('uncertain', 'pass'), quiet), gate(RoleModels('uncertain', 'pass'), audited)]
         for result in results:
             _tally_adjudication(result, metrics)
+        # Three completed adjudications at $.001 each. Work on other, incomplete
+        # papers must not inflate the estimated value of the skipped call.
         metrics.deepseek_cost_usd = .03
         summary = metrics.adjudication_summary()
         self.assertEqual((summary['primary_assessments'], summary['primary_passes']), (4, 2))
         self.assertEqual((summary['primary_only_assessments'], summary['dual_model_assessments']), (1, 3))
         self.assertEqual((summary['required_adjudications'], summary['adjudicator_vetoes']), (2, 1))
         self.assertEqual((summary['audit_adjudications'], summary['audit_disagreements']), (1, 1))
-        self.assertAlmostEqual(summary['estimated_unconditional_extra_usd'], .01)
+        self.assertAlmostEqual(summary['estimated_unconditional_extra_usd'], .001)
 
     def test_cumulative_audit_history_reads_stored_plans(self):
         from paper_scout.operational_run import audit_history

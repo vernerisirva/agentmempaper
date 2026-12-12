@@ -85,6 +85,15 @@ class StoredAssessmentCheckTests(unittest.TestCase):
         self.assertIn('skipped (absent)', output)
         self.assertIn('0 stored assessments', output)
 
+    def test_receipt_must_belong_to_its_database_key_before_reservation(self):
+        import sqlite3
+        path = self.store(self.assessments())
+        with sqlite3.connect(path) as db:
+            db.execute("UPDATE paper_quality_assessments SET canonical_id='wrong' WHERE id=1")
+        code, output = self.run_check(path)
+        self.assertEqual(code, 1)
+        self.assertIn("assessment belongs to a different paper", output)
+
     def test_a_promotion_version_pass_on_a_legacy_gate_is_reported_not_raised(self):
         """The invariant the widened load guard enforces, surfaced as a plain report."""
         row = dict(self.rows()[0], quality_gate_version='scientific-gate-v1')

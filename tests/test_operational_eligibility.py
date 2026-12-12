@@ -843,7 +843,7 @@ class AcquisitionWalk(unittest.TestCase):
         self.assertEqual(len(track["nominated"]), 2)
         self.assertEqual(track["skipped_before_model"][0]["canonical_id"], "p1")
         self.assertEqual(record["assessment"]["skipped_before_model"], 1)
-        self.assertEqual(record["version"], "operational-run-v4")
+        self.assertEqual(record["version"], "operational-run-v5")
 
     def test_a_ceiling_stop_also_accounts_for_every_remaining_nomination(self):
         from paper_scout.operational_preflight import RunBudget

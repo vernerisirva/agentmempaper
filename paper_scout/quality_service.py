@@ -76,6 +76,8 @@ def assess_and_store_candidate(
             and config.mode not in {"off", "deterministic"}
             and existing.quality_gate_version in CONDITIONAL_GATE_VERSIONS
             and existing.execution.get("outcome") == DEFERRED_OUTCOME):
+        if existing.canonical_id != canonical_id:
+            raise ValueError("deferred receipt belongs to a different paper")
         return _resume_deferred(config, store, candidate, existing, curation_path, stats)
     if manual_assessment is not None:
         from paper_scout.quality_llm import validate_manual_quality_review
@@ -190,6 +192,11 @@ def _resume_deferred(config, store, candidate, deferred, curation_path, stats):
                                      "receipt_version": deferred.execution.get("receipt_version")})
     if resumed is None:
         return None
+    if (resumed.execution.get("outcome") == DEFERRED_OUTCOME
+            and resumed.execution["adjudication"]["deferred_kind"] == "budget"):
+        # No request was dispatched. Leave the validated primary in place instead
+        # of appending the same full manuscript on every allowance-only stop.
+        return resumed
     return _finalize_assessment(config, store, candidate, resumed, curation_path, stats, cache_hit=False)
 
 

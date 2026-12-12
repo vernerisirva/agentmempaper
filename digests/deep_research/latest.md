@@ -6,7 +6,7 @@ Latest daily digest: [2026-12-12](2026-12-12.md).
 
 ## Run Summary
 
-- **Run ID:** 167
+- **Run ID:** 168
 - **Candidates fetched:** 131
 - **New unique papers:** 118
 - **Relevant:** 10
@@ -20,7 +20,7 @@ Latest daily digest: [2026-12-12](2026-12-12.md).
 - openalex: incomplete discovery window for 'autonomous research agent'; single-page record limit reached.
 - openalex: incomplete discovery window for 'AI scientist'; single-page record limit reached.
 - openalex: incomplete discovery window for 'automated literature review'; single-page record limit reached.
-- semantic_scholar: incomplete discovery window for 'deep research agent'; single-page record limit reached.
+- semantic_scholar failed for 'deep research agent': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
 - semantic_scholar: incomplete discovery window for 'autonomous research agent'; single-page record limit reached.
 - semantic_scholar failed for 'AI scientist': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
 - semantic_scholar: incomplete discovery window for 'automated literature review'; single-page record limit reached.

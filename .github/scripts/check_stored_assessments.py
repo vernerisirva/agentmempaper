@@ -31,7 +31,7 @@ from paper_scout.promotion_protocol import (  # noqa: E402
 from paper_scout.quality_models import QualityAssessment  # noqa: E402
 
 DEFAULT_DATABASES = ('data/paper_scout.sqlite3', 'data/deep_research/paper_scout.sqlite3',
-                     'data/engram/paper_scout.sqlite3')
+                     'data/engram/paper_scout.sqlite3', 'data/computer_vision/paper_scout.sqlite3')
 # A broken history should report its shape, not reproduce itself in the terminal. The
 # count is always exact; only the listing is bounded, so nothing is silently dropped.
 MAX_REPORTED_FAILURES = 50
@@ -53,7 +53,7 @@ def payloads(path: Path):
         return
     try:
         cursor = connection.execute(
-            'SELECT id, payload_json FROM paper_quality_assessments ORDER BY id')
+            'SELECT id, payload_json, canonical_id FROM paper_quality_assessments ORDER BY id')
         while True:
             try:
                 row = cursor.fetchone()
@@ -71,6 +71,9 @@ def payloads(path: Path):
             # an object is reported like any other unreadable row rather than handed on.
             if not isinstance(payload, dict):
                 yield f'{path}: row {row[0]}: unreadable payload (not an object)'
+                continue
+            if payload.get("canonical_id") != row[2]:
+                yield f'{path}: row {row[0]}: assessment belongs to a different paper'
                 continue
             yield payload
     except sqlite3.Error as exc:

@@ -581,6 +581,7 @@ def _operational_assess(args: argparse.Namespace, parser: argparse.ArgumentParse
             if available is not None:
                 budget.openrouter_ceiling_usd = min(budget.openrouter_ceiling_usd, observed + available)
             budget.usage_probe = daily_budget.provider_daily_budget
+            budget.tight_route_probe = daily_budget.tight_route_available
         token = active_run_budget.set(budget)
         try:
             _assess_selected(selected, configs, budget, metrics, summaries)
@@ -744,9 +745,12 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
             # Gate both counters on the same condition. Incrementing technical_failures
             # unconditionally would count an unrecognised outcome as a failure and
             # double-report it alongside the specific counters below.
-            if outcome in TECHNICAL_OUTCOMES:
+            if outcome == "adjudication_deferred":
+                metrics.adjudications_deferred += 1
+            if outcome in TECHNICAL_OUTCOMES or (outcome == "adjudication_deferred"
+                    and assessment.execution["adjudication"]["deferred_kind"] == "technical"):
                 metrics.technical_failures += 1
-                metrics.retry_eligible_failures += 1
+                _tally_retry(candidate, metrics)
             if outcome == "manuscript_unavailable":
                 metrics.unavailable_manuscripts += 1
             if outcome == "text_coverage_failure":
@@ -771,6 +775,7 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
         metrics.gemini_output_tokens += usage["gemini_output"]
         metrics.unknown_cost_calls += usage["unknown_cost_calls"]
         metrics.unattributed_calls += usage["unattributed_calls"]
+        metrics.route_rejections += usage["route_rejections"]
         if usage["unknown_cost_calls"] or usage["unattributed_calls"]:
             budget.stop_for_unknown_cost()
         _tally_adjudication(assessment, metrics)
@@ -784,15 +789,23 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
             metrics.adjudications_deferred += 1
             if ((assessment.execution or {}).get("adjudication") or {}).get("deferred_kind") != "budget":
                 metrics.technical_failures += 1
-                metrics.retry_eligible_failures += 1
+                _tally_retry(candidate, metrics)
         else:
             metrics.technical_failures += 1
             if outcome in TECHNICAL_OUTCOMES:
-                metrics.retry_eligible_failures += 1
+                _tally_retry(candidate, metrics)
             if outcome == "manuscript_unavailable":
                 metrics.unavailable_manuscripts += 1
             if outcome == "text_coverage_failure":
                 metrics.coverage_failures += 1
+
+
+def _tally_retry(candidate, metrics):
+    from paper_scout.operational_eligibility import MAX_OPERATIONAL_ATTEMPTS
+    if candidate.retry.attempts + 1 >= MAX_OPERATIONAL_ATTEMPTS:
+        metrics.retries_exhausted += 1
+    else:
+        metrics.retry_eligible_failures += 1
 
 
 def _tally_adjudication(assessment, metrics) -> None:
@@ -816,6 +829,10 @@ def _tally_adjudication(assessment, metrics) -> None:
         metrics.primary_only_assessments += 1
     if completed and execution.get("outcome") == "success":
         metrics.dual_model_assessments += 1
+        usage = _role_usage(assessment)
+        if not usage["unknown_cost_calls"] and not usage["unattributed_calls"]:
+            metrics.priced_adjudications += 1
+            metrics.completed_adjudication_cost_usd += usage["openrouter_usd"]
         if mode == "audit":
             metrics.audit_adjudications += 1
             metrics.audit_disagreements += bool(plan.get("disagreement"))
@@ -840,13 +857,14 @@ def _role_usage(assessment) -> dict:
 
     usage = {"openrouter_usd": 0.0, "openrouter_calls": 0, "openrouter_input": 0,
              "openrouter_output": 0, "gemini_calls": 0, "gemini_input": 0,
-             "gemini_output": 0, "unknown_cost_calls": 0, "unattributed_calls": 0}
+             "gemini_output": 0, "unknown_cost_calls": 0, "unattributed_calls": 0, "route_rejections": 0}
     execution = assessment.execution or {}
     calls = execution.get("calls", []) or []
     # A resumed adjudication carries the primary call of the run that made it. That run
     # already counted and billed it, so only this execution's calls are counted here.
-    prior = (execution.get("resumption") or {}).get("prior_calls", 0)
-    for call in calls[prior if type(prior) is int and prior > 0 else 0:]:
+    # Never let a stored count hide a paid call. Only the original primary is carried.
+    prior = bool(execution.get("resumption") and calls and calls[0].get("kind") == "primary")
+    for call in calls[int(prior):]:
         counts = call.get("usage") or {}
         prompt = int(counts.get("prompt_tokens") or 0)
         completion = int(counts.get("completion_tokens") or 0)
@@ -861,14 +879,11 @@ def _role_usage(assessment) -> dict:
             # under a priced one.
             usage["unattributed_calls"] += 1
         usage["openrouter_calls"] += 1
+        usage["route_rejections"] += call.get("error_kind") == "no_endpoints"
         usage["openrouter_input"] += prompt
         usage["openrouter_output"] += completion
         price = counts.get("cost", counts.get("cost_usd"))
-        try:
-            price = float(price)
-        except (ValueError, TypeError):
-            price = float("nan")
-        if not math.isfinite(price) or price < 0:
+        if type(price) not in (int, float) or not math.isfinite(price) or price < 0:
             usage["unknown_cost_calls"] += 1
         else:
             usage["openrouter_usd"] += price

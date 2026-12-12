@@ -6,6 +6,7 @@ import math
 import os
 from pathlib import Path
 import sqlite3
+import sys
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
@@ -16,7 +17,7 @@ def utc_day():
     return datetime.now(UTC).date()
 
 
-def reserve_day(path, day, candidates=None):
+def reserve_day(path, day, candidates=None, *, reasons=None):
     """Claim the day's remaining allowance before any provider request is made."""
     with closing(sqlite3.connect(path)) as db, db:
         db.execute("BEGIN IMMEDIATE")
@@ -34,8 +35,11 @@ def reserve_day(path, day, candidates=None):
         # An interrupted assessment might have crossed midnight. Hold its
         # remaining allowance through the following day as well.
         prior = (day - timedelta(days=1)).isoformat()
-        if db.execute("""SELECT 1 FROM operational_daily_budget
-                         WHERE day >= ? AND owner IS NOT NULL""", (prior,)).fetchone():
+        held = db.execute("""SELECT day FROM operational_daily_budget
+                             WHERE day >= ? AND owner IS NOT NULL""", (prior,)).fetchone()
+        if held:
+            if reasons is not None:
+                reasons.append("previous_day_reservation_held" if held[0] == prior else "daily_reservation_held")
             return None
         owner = uuid4().hex
         claimed = db.execute("""UPDATE operational_daily_budget SET owner=?, started=0, candidates=?
@@ -43,6 +47,10 @@ def reserve_day(path, day, candidates=None):
                              (owner, json.dumps(sorted(candidates)) if candidates is not None else None,
                               day.isoformat(), MAX_PAPERS_PER_DAY, round(DEFAULT_OPENROUTER_RUN_CEILING_USD
                                                             - ESTIMATED_OPENROUTER_USD_PER_PAPER, 8)))
+        if not claimed.rowcount and reasons is not None:
+            attempts, = db.execute("SELECT attempts FROM operational_daily_budget WHERE day=?", (day.isoformat(),)).fetchone()
+            reasons.append("unknown_daily_attempts" if attempts is None else
+                           "daily_paper_limit_reached" if attempts >= MAX_PAPERS_PER_DAY else "openrouter_ceiling_reached")
         return owner if claimed.rowcount else None
 
 
@@ -142,6 +150,23 @@ def provider_daily_budget():
     return usage, min((remaining for _, remaining in limits), default=None)
 
 
+def tight_route_available(model, prices):
+    """Negative preflight for a constrained offer. The provider still enforces the caps."""
+    try:
+        with urlopen(f"https://openrouter.ai/api/v1/models/{model}/endpoints", timeout=10) as response:
+            endpoints = json.load(response)["data"]["endpoints"]
+        if not isinstance(endpoints, list):
+            return None
+        for endpoint in endpoints:
+            pricing = endpoint["pricing"]
+            # The catalogue uses dollars/token, routing uses dollars/million.
+            if all(0 <= float(pricing[k]) <= prices[k] / 1_000_000 for k in ("prompt", "completion")):
+                return True
+        return False
+    except (OSError, KeyError, TypeError, ValueError):
+        return None
+
+
 def plan_workflow_batch():
     from paper_scout.config import ACTIVE_TRACKS, TRACK_SITES, load_config
     from paper_scout.operational_run import ResearchScreenUnavailable, select_operational_candidates
@@ -156,9 +181,7 @@ def plan_workflow_batch():
             reviewed_ids=None if scope == "automatic" else frozenset(scope.split()), screen_automatic=True,
             walk_limit=min(MAX_PAPERS_PER_DAY, max(0, int(os.getenv("MAX_ATTEMPTS", str(MAX_PAPERS_PER_DAY))))) * 2)
     except ResearchScreenUnavailable:
-        import sys
-        print("::warning::Automatic assessment scope unavailable.", file=sys.stderr)
-        selected = []
+        return {"day": day.isoformat(), "aliases": [], "reason": "research_screen_unavailable"}
     return {"day": day.isoformat(), "aliases": sorted({alias for c in selected for alias in c.identities})}
 
 
@@ -175,7 +198,15 @@ if __name__ == "__main__":
     else:
         plan = json.loads(args.claim.read_text())
         day = utc_day()
-        owner = None
-        if plan["day"] == day.isoformat() and plan["aliases"]:
-            owner = reserve_day(load_config(track_id="agent_memory").sqlite_path, day, plan["aliases"])
+        owner, reasons = None, []
+        if plan["day"] != day.isoformat():
+            reasons.append("plan_day_expired")
+        elif not plan["aliases"]:
+            reasons.append(plan.get("reason", "no_eligible_batch"))
+        else:
+            owner = reserve_day(load_config(track_id="agent_memory").sqlite_path, day, plan["aliases"], reasons=reasons)
+        if reasons:
+            # stdout is reserved for the owner. Never include it or candidate IDs in reports.
+            args.claim.with_name("assessment-skip.json").write_text(json.dumps({"reason": reasons[0]}))
+            print(f"::warning::Scientific assessment skipped ({reasons[0]})", file=sys.stderr)
         print(owner or "")

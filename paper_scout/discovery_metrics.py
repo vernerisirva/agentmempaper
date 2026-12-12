@@ -67,8 +67,50 @@ def read_json(path):
         return None
 
 
+def assessment_health(assessment, *, requested, skip=None, failed=False):
+    """Distinguish normal exhaustion from an operational failure, even with no metrics."""
+    if not requested:
+        return "not_requested", "discovery_only"
+    if failed:
+        return "degraded", "assessment_step_failed"
+    if not assessment:
+        return "skipped", skip or "assessment_metrics_missing"
+    cost = assessment["cost"]
+    if cost["unknown_cost_calls"] or cost["unattributed_calls"]:
+        return "degraded", "unknown_model_cost"
+    reason = assessment["budget"]["stopped_reason"]
+    if reason and reason not in {"daily_paper_limit_reached", "run_paper_limit_reached",
+                                 "openrouter_ceiling_reached", "openrouter_projection_exceeds_ceiling"}:
+        return "degraded", reason
+    if not assessment["assessment"]["papers_successfully_assessed"]:
+        return "skipped", reason or "no_completed_assessments"
+    if cost.get("route_rejections_before_inference"):
+        return "degraded", "route_rejection"
+    return "completed", reason or "walk_finished"
+
+
+def write_health(tmp):
+    assessment = read_json(tmp / "discovery-assessment.json")
+    skip = read_json(tmp / "assessment-skip.json") or {}
+    reason = "credential_preflight_failed" if os.environ.get("PREFLIGHT_OK") == "false" else skip.get("reason")
+    status, reason = assessment_health(assessment, requested=os.environ.get("RUN_ASSESSMENT") == "true",
+                                       skip=reason, failed=os.environ.get("ASSESS_OUTCOME") == "failure")
+    issue = (status in {"degraded", "skipped"} and reason not in {
+        "no_eligible_batch", "daily_paper_limit_reached", "run_paper_limit_reached",
+        "openrouter_ceiling_reached", "openrouter_projection_exceeds_ceiling"})
+    message = f"Scientific assessment **{status}** ({reason})"
+    (tmp / "assessment-health.json").write_text(json.dumps({"status": status, "reason": reason}))
+    print(("::warning::" if issue else "::notice::") + message)
+    with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+        print("### " + message, file=summary)
+    with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+        print("issue=" + str(issue).lower(), file=output)
+
+
 def main(phase):
     tmp = Path(os.environ["RUNNER_TEMP"])
+    if phase == "health":
+        return write_health(tmp)
     if phase in ("before","discovered"):
         (tmp/f"discovery-{phase}.json").write_text(json.dumps(snapshot()))
         return
@@ -77,6 +119,7 @@ def main(phase):
     attention = read_json(Path("research-attention.log"))
     assessment = read_json(tmp/"discovery-assessment.json")
     report = {"run_id":os.environ["GITHUB_RUN_ID"], "attempt":os.environ["GITHUB_RUN_ATTEMPT"],
+              "assessment_health": read_json(tmp / "assessment-health.json"),
               "workflow":os.environ["GITHUB_WORKFLOW"], "as_of_utc":datetime.now(UTC).isoformat(),
               "attempted_assessments": assessment["assessment"]["papers_attempted"] if assessment else 0,
               "completed_assessments": assessment["assessment"]["papers_successfully_assessed"] if assessment else 0,

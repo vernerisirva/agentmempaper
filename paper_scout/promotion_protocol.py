@@ -707,7 +707,34 @@ def _validate_plan(receipt: dict, context: EvidenceContext, primary: dict, match
     mode = adjudication_mode(primary, matches, sample)
     if plan.get('mode') != mode:
         raise ValueError('adjudication mode differs from the primary judgment and sample')
+    if 'resumption' in receipt or 'deferred_attempts' in receipt:
+        history = receipt.get('deferred_attempts')
+        resume = receipt.get('resumption')
+        if (mode == 'not_required' or not isinstance(history, list) or not history
+                or not isinstance(resume, dict) or type(resume.get('prior_calls')) is not int
+                or resume['prior_calls'] != 1 or resume.get('resumptions') != len(history)):
+            raise ValueError('invalid resumption history or carried call count')
+        for stage in history:
+            _validate_deferred_calls(receipt, stage['kind'], stage['calls'])
     return mode
+
+
+def _validate_deferred_calls(receipt, kind, attempts):
+    """A deferral can only archive failed adjudications, never a paid success."""
+    if (kind not in DEFERRED_KINDS or not isinstance(attempts, list) or len(attempts) > 2
+            or (kind == 'budget' and attempts)):
+        raise ValueError('invalid deferred call count')
+    for index, call in enumerate(attempts, 1):
+        if (call.get('kind') != 'adjudicator' or call.get('model') != receipt['adjudicator_model']
+                or call.get('provider') != receipt['adjudicator_provider']
+                or call.get('context_id') != receipt['context']['context_id']
+                or call.get('attempt') != index or call.get('status') not in {'failed', 'contract_failure'}
+                or (index < len(attempts) and call['status'] != 'contract_failure')):
+            raise ValueError('invalid deferred adjudication attempt')
+        if call['status'] == 'contract_failure' and (
+                digest(call['raw_content']) != call['content_sha256']
+                or attempt_binding(call, receipt['run_id']) != call.get('attempt_binding_sha256')):
+            raise ValueError('invalid deferred contract failure binding')
 
 
 def validate_deferred_receipt(assessment) -> None:
@@ -783,13 +810,7 @@ def validate_deferred_receipt(assessment) -> None:
             or response_binding(call, receipt['run_id']) != call['response_binding_sha256']
             or attempt_binding(call, receipt['run_id']) != call.get('attempt_binding_sha256')):
         raise ValueError('primary response or request binding mismatch')
-    if (len(calls) > 3 or any(c.get('kind') != 'adjudicator' or c.get('model') != receipt['adjudicator_model']
-                              or c.get('status') not in {'failed', 'contract_failure'} for c in calls[1:])):
-        raise ValueError('a deferred receipt may hold only failed adjudicator attempts after the primary')
-    # Only an adjudication that never reached a request is a budget deferral; one that
-    # was paid for and then failed is technical and counts against the retry budget.
-    if plan['deferred_kind'] == 'budget' and len(calls) != 1:
-        raise ValueError('a budget deferral cannot follow a paid adjudication attempt')
+    _validate_deferred_calls(receipt, plan['deferred_kind'], calls[1:])
 
 
 def source_block(block) -> dict:

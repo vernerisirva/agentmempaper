@@ -51,8 +51,9 @@ from paper_scout.operational_preflight import (
 
 #: v3 records the backlog/recent selection policy and complete eligible queue counts.
 #: v4 adds the conditional-adjudication counts and the estimated adjudication saving.
-OPERATIONAL_RUN_VERSION = "operational-run-v4"
-SELECTION_POLICY_VERSION = "research-scope-backlog-and-trending-v5"
+#: v5 separates spend on completed reviews and distinguishes exhausted retries.
+OPERATIONAL_RUN_VERSION = "operational-run-v5"
+SELECTION_POLICY_VERSION = "research-scope-backlog-and-trending-v6"
 BACKLOG_AFTER_DAYS = 7
 ELIGIBLE_RELEVANCE = "relevant"
 PRIORITY_TOPICS = {"Agentic AI", "Agentic memory", "Self-improving AI", "Reinforcement learning", "LLM training and reasoning"}
@@ -192,11 +193,16 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
     sources = assessment_sources or {track: Path(config.sqlite_path)
                                      for track, config in configs.items()}
     from paper_scout.daily_budget import assessment_claims
-    blocked, claimed = assessment_claims(sources["agent_memory"], os.getenv("PAPER_SCOUT_DAILY_RESERVATION")) if "agent_memory" in sources else (set(), None)
+    blocked, claimed = assessment_claims(sources["agent_memory"], os.getenv("PAPER_SCOUT_DAILY_RESERVATION"),
+                                         now.date()) if "agent_memory" in sources else (set(), None)
     stored: dict[str, list[dict]] = {}
-    for path in sources.values():
+    pending = set()
+    for source, path in sources.items():
         for canonical_id, payloads in _stored_assessments(Path(path)).items():
             stored.setdefault(canonical_id, []).extend(payloads)
+            latest = max(enumerate(payloads), key=lambda item: (item[1].get("assessed_at") or "", item[0]))[1]
+            if (latest.get("execution") or {}).get("outcome") == "adjudication_deferred":
+                pending.add((source, canonical_id))
     # Discovery can merge an arXiv record into its DOI or OpenAlex alias. Keep the
     # original receipts intact, but match their identifiers to the current paper.
     # Stable row indexes prevent one receipt matching several aliases from counting as
@@ -236,7 +242,8 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
 
     def priority(candidate):
         # Within a ten-point relevance band prefer fresh provider attention.
-        return (not PRIORITY_TOPICS.intersection(candidate.topics), -int(candidate.relevance // 10),
+        return (candidate.retry.reason != "adjudication_deferred",
+                not PRIORITY_TOPICS.intersection(candidate.topics), -int(candidate.relevance // 10),
                 -candidate.trend, -candidate.relevance, candidate.rank)
 
     def first_seen(paper) -> date:
@@ -271,15 +278,19 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
             if state.completed:
                 summary.already_assessed += 1
                 continue
+            if state.reason == "adjudication_deferred" and key not in pending:
+                # The receipt is bound to the owning track and canonical key.
+                # An alias in a second store would start a fresh Gemini request.
+                continue
+            if not state.eligible:
+                summary.retry_blocked += 1
+                continue
             if blocked.intersection(aliases):
                 if publication is not None:
                     publication[key]["retry"] = "interrupted_batch"
                 summary.retry_blocked += 1
                 continue
             if claimed is not None and not claimed.intersection(aliases):
-                continue
-            if not state.eligible:
-                summary.retry_blocked += 1
                 continue
             seen = first_seen(paper)
             summary.eligible += 1
@@ -310,9 +321,11 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
             candidate = OperationalCandidate(paper.canonical_id, track, rank, paper.title, state,
                                              identities=aliases, relevance=relevance, topics=topics)
             eligible.append((seen, candidate))
-        backlog = sorted((item for item in eligible if item[0] <= cutoff),
+        # Give pending second reviews a turn in the priority lane. A long deferred
+        # manuscript at the tail could otherwise always encounter a depleted budget.
+        backlog = sorted((item for item in eligible if item[0] <= cutoff and item[1].retry.reason != "adjudication_deferred"),
                          key=lambda item: (item[0], item[1].rank, item[1].canonical_id))
-        recent = [c for seen, c in eligible if seen > cutoff]
+        recent = [c for seen, c in eligible if seen > cutoff or c.retry.reason == "adjudication_deferred"]
         path = Path(configs[track].sqlite_path)
         trends = {}
         if path.exists() and eligible:
@@ -421,6 +434,7 @@ class OperationalMetrics:
     non_promoted: int = 0
     technical_failures: int = 0
     retry_eligible_failures: int = 0
+    retries_exhausted: int = 0
     unavailable_manuscripts: int = 0
     coverage_failures: int = 0
     #: Tracks whose walk hit an unusable scientific path -- a disabled quality mode or a
@@ -437,6 +451,9 @@ class OperationalMetrics:
     deepseek_output_tokens: int = 0
     deepseek_cost_usd: float = 0.0
     unknown_cost_calls: int = 0
+    route_rejections: int = 0
+    priced_adjudications: int = 0
+    completed_adjudication_cost_usd: float = 0.0
     unattributed_calls: int = 0
     #: Conditional adjudication (dual-promotion-v5). A primary assessment is a valid
     #: Gemini judgment made in this run; a resumed adjudication reuses an earlier one.
@@ -462,8 +479,8 @@ class OperationalMetrics:
         adjudication, priced at this run's mean cost per completed adjudication. It is
         None when this run completed no priced adjudication to take a mean from.
         """
-        adjudicated = self.dual_model_assessments
-        mean = self.deepseek_cost_usd / adjudicated if adjudicated and self.deepseek_cost_usd else None
+        mean = (self.completed_adjudication_cost_usd / self.priced_adjudications
+                if self.priced_adjudications else None)
         return {
             "policy": "conditional-adjudication-v1",
             "primary_assessments": self.primary_assessments,
@@ -479,6 +496,8 @@ class OperationalMetrics:
             "adjudicator_vetoes": self.adjudicator_vetoes,
             "adjudications_deferred": self.adjudications_deferred,
             "adjudications_resumed": self.adjudications_resumed,
+            "priced_adjudications": self.priced_adjudications,
+            "completed_adjudication_spend_usd": round(self.completed_adjudication_cost_usd, 8),
             "mean_adjudication_cost_usd": round(mean, 8) if mean is not None else None,
             "estimated_unconditional_extra_usd": (round(mean * self.primary_only_assessments, 8)
                                                   if mean is not None else None),
@@ -515,6 +534,7 @@ class OperationalMetrics:
                 "non_promoted": self.non_promoted,
                 "technical_failures": self.technical_failures,
                 "retry_eligible_failures": self.retry_eligible_failures,
+                "retries_exhausted": self.retries_exhausted,
                 "unavailable_manuscripts": self.unavailable_manuscripts,
                 "coverage_failures": self.coverage_failures,
                 # Tracks, not papers; zero when the run-level preflight stopped the run
@@ -534,6 +554,7 @@ class OperationalMetrics:
                 # Calls the provider did not price, and calls whose provider could not be
                 # attributed. Both mean the money figure above is a lower bound.
                 "unknown_cost_calls": self.unknown_cost_calls,
+                "route_rejections_before_inference": self.route_rejections,
                 "unattributed_calls": self.unattributed_calls,
             },
             "preflight": self.preflight,

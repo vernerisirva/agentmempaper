@@ -11,7 +11,7 @@ name: Paper Scout
 #   INDEPENDENT_REVIEW                  PASS_WITH_NOTES, 0 unresolved blockers
 #   FIRST_OPERATIONAL_SMOKE             PASS   run 35461618434, 2 assessed, 2 promoted
 #
-# Fifty shared model-consuming attempts per UTC day, subject to the remaining UTC daily
+# 300 shared model-consuming attempts per UTC day, subject to the remaining UTC daily
 # OpenRouter allowance. Both private state writers share one repository-wide lock.
 on:
   schedule:
@@ -230,8 +230,6 @@ jobs:
           if [ -n "$owner" ]; then
             python .github/scripts/prepare_paper_scout_state.py data/paper_scout.sqlite3 data/deep_research/paper_scout.sqlite3 data/engram/paper_scout.sqlite3 data/computer_vision/paper_scout.sqlite3
             python .github/scripts/paper_scout_state.py persist
-          else
-            echo "::notice::No eligible batch or daily allowance available."
           fi
           echo "owner=$owner" >> "$GITHUB_OUTPUT"
 
@@ -249,11 +247,13 @@ jobs:
         run: |
           set -o pipefail
           metrics="reports/paper_scout/operational-metrics-$(date -u +%F)-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          result=0
           python -m paper_scout operational-assess \
             --max-per-run "$MAX_ATTEMPTS" \
             --metrics "$metrics" \
-            | tee operational-assess.log
+            | tee operational-assess.log || result=$?
           cp "$metrics" "$RUNNER_TEMP/discovery-assessment.json"
+          exit "$result"
 
       # Save scientific receipts and the ledger before independent site generation or Git I/O.
       - name: Prepare consistent Paper Scout state snapshot
@@ -272,6 +272,15 @@ jobs:
         run: |
           python .github/scripts/paper_scout_state.py persist \
             --report "${RUNNER_TEMP}/state-persist.json"
+
+      - name: Report scientific assessment health
+        id: health
+        if: ${{ !inputs.deploy_only }}
+        continue-on-error: true
+        env:
+          PREFLIGHT_OK: ${{ steps.preflight.outputs.ok }}
+          ASSESS_OUTCOME: ${{ steps.assess.outcome }}
+        run: python -m paper_scout.discovery_metrics health
 
       - name: Build public site
         if: ${{ !inputs.deploy_only }}
@@ -391,3 +400,11 @@ jobs:
             echo '```'
             echo "Pages deployment: ${{ steps.deployment.outcome || 'not attempted' }}"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # Signal the partial failure only after discovery, private receipts and Pages
+      # have been saved. A successful publication cannot mask a stopped assessment.
+      - name: Check scientific assessment health
+        if: ${{ !inputs.deploy_only && env.RUN_ASSESSMENT == 'true' && (steps.health.outcome == 'failure' || steps.health.outputs.issue == 'true') }}
+        run: |
+          echo "::error::Scientific assessment degraded or unexpectedly skipped. See the assessment health summary before retrying."
+          exit 1

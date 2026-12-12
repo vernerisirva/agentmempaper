@@ -85,6 +85,8 @@ STATUS = {
     "discovered": "Discovered",
     "inconclusive": "Assessment inconclusive",
     "unavailable": "Assessment unavailable",
+    "held": "Assessment claim held",
+    "historical": "Earlier assessment standard",
     "insufficient": "Scientifically insufficient",
 }
 
@@ -99,11 +101,13 @@ def assessment_status(quality, states):
         if quality["status"] in {"insufficient", "uncertain"}:
             return ("insufficient" if quality["status"] == "insufficient" else "inconclusive"), ""
     if any(s.get("queued") for s in states):
+        if any(s.get("retry") == "adjudication_deferred" for s in states):
+            return "queued", "Awaiting second AI review"
         retrying = any(s.get("retry") == "retry_eligible" for s in states)
         return "queued", "Eligible for a technical retry" if retrying else ""
     reasons = {s.get("retry") for s in states}
     if "interrupted_batch" in reasons:
-        return "unavailable", "Interrupted batch awaiting receipt reconciliation"
+        return "held", "Awaiting reservation reconciliation or expiry"
     if "retry_budget_exhausted" in reasons:
         return "unavailable", "Automatic retries exhausted"
     if "retry_cooldown" in reasons:
@@ -111,7 +115,7 @@ def assessment_status(quality, states):
     if outcome in TECHNICAL_OUTCOMES or any(s.get("outcome") in TECHNICAL_OUTCOMES for s in states):
         return "unavailable", "Technical assessment incomplete"
     if quality.get("status") == "pass" and quality.get("assessed_at"):
-        return "unavailable", "Historical review lacks a current promotion receipt"
+        return "historical", "Historical review lacks a current promotion receipt"
     return "discovered", ""
 
 
@@ -308,6 +312,7 @@ def build_feed(root, state_path, as_of=None, *, allow_partial=False):
         summary = {"as_of_utc": today.isoformat(), "papers": len(entries),
                    "categories": {t:sum(t in r["topics"] for r in entries) for t in settings()["topics"]},
                    "statuses": {s:sum(r["status_key"] == s for r in entries) for s in STATUS},
+                   "assessment_details": dict(Counter(r["reason"] for r in entries if r["reason"])),
                    "trending": sum(r["trending_view"] for r in entries),
                    "trending_outside_categories": sum(r["trending_view"] and not r["topics"] for r in entries)}
         (root / "data/feed-summary.json").write_text(json.dumps(summary, indent=2) + "\n")

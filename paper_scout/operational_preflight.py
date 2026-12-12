@@ -139,7 +139,8 @@ def credential_preflight(primary_model: str | None = None,
 #: Reasons from RunBudget.may_assess that end the whole run rather than one track.
 #: Defined beside may_assess so a caller classifying a refusal cannot drift from the
 #: strings it actually returns; the walk imports this rather than repeating the literals.
-RUN_LEVEL_STOP_REASONS = frozenset({"daily_paper_limit_reached", "provider_rate_limited", "scientific_provider_unavailable", "run_paper_limit_reached", "daily_reservation_expired", "openrouter_ceiling_reached",
+RUN_LEVEL_STOP_REASONS = frozenset({"provider_configuration_error", "provider_route_unavailable",
+                                    "daily_paper_limit_reached", "provider_rate_limited", "scientific_provider_unavailable", "run_paper_limit_reached", "daily_reservation_expired", "openrouter_ceiling_reached",
                                     "openrouter_projection_exceeds_ceiling", "unknown_model_cost",
                                     "provider_daily_usage_unavailable"})
 #: Reasons that end only the track they were raised for.
@@ -179,6 +180,8 @@ class RunBudget:
     #: Re-reads the shared key's provider-reported UTC usage before each paper, so spend
     #: by other clients during a long walk still counts against the daily ceiling.
     usage_probe: Any = field(default=None, repr=False, compare=False)
+    tight_route_probe: Any = field(default=None, repr=False, compare=False)
+    tight_route_status: str | None = None
 
     @classmethod
     def from_env(cls, environ: dict | None = None) -> "RunBudget":
@@ -279,6 +282,21 @@ class RunBudget:
             # A shorter paper may still fit. Keep the shared walk open.
             raise CostCeilingExceeded("request_price_exceeds_remaining_budget")
 
+    def check_tight_route(self, model, prices, *, retry):
+        # One catalogue read per walk for the pinned DeepSeek offer. An unavailable
+        # contract retry is paper-local. At the end of the allowance, avoid starting
+        # a long series of new primaries whose adjudications cannot be dispatched.
+        if self.tight_route_probe is None:
+            return
+        if self.tight_route_status is None:
+            result = self.tight_route_probe(model, prices)
+            self.tight_route_status = {True: "listed", False: "no_affordable_route", None: "catalogue_unavailable"}[result]
+        if self.tight_route_status != "listed":
+            if not retry:
+                self._stop("openrouter_projection_exceeds_ceiling")
+            raise CostCeilingExceeded(self.tight_route_status)
+        self.check_dispatch_day()
+
     def refresh_provider_usage(self) -> None:
         """Count other clients' spend on a shared key that appeared since the run began.
 
@@ -351,6 +369,7 @@ class RunBudget:
             "reservation_day_utc": self.reservation_day.isoformat() if self.reservation_day else None,
             "prior_daily_spend_usd": round(self.prior_daily_spend_usd, 8),
             "openrouter_calls": self.openrouter_calls,
+            "tight_route_status": self.tight_route_status,
             "gemini_calls": self.gemini_calls,
             "gemini_input_tokens": self.gemini_input_tokens,
             "gemini_output_tokens": self.gemini_output_tokens,

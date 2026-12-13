@@ -820,6 +820,8 @@ def _tally_adjudication(assessment, metrics) -> None:
             metrics.primary_passes += 1
         else:
             metrics.primary_uncertain += 1
+    if resumed and _role_usage(assessment)["openrouter_calls"]:
+        metrics.adjudication_resumption_attempts += 1
     if resumed and execution.get("outcome") == "success":
         metrics.adjudications_resumed += 1
     if not isinstance(plan, dict):

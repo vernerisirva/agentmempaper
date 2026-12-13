@@ -297,6 +297,10 @@ jobs:
         continue-on-error: true
         run: python -m paper_scout.discovery_metrics report
 
+      - name: Restore complete downloads for a deployment from Git
+        if: ${{ inputs.deploy_only }}
+        run: python -m paper_scout.export_index pages
+
       - name: Validate generated schemas, links, and runtime exclusion
         run: python .github/scripts/check_paper_scout_site.py
 
@@ -340,6 +344,7 @@ jobs:
         id: commit-scout-updates
         if: ${{ success() && !inputs.deploy_only }}
         run: |
+          python -m paper_scout.export_index git
           python .github/scripts/check_generated_file_sizes.py digests docs reports/paper_scout
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -360,6 +365,10 @@ jobs:
               git pull --rebase --no-edit origin "${GITHUB_REF_NAME}"
             done
           fi
+
+      - name: Restore complete downloads after staging the Git index
+        if: ${{ success() && !inputs.deploy_only }}
+        run: python -m paper_scout.export_index pages
 
       - name: Configure GitHub Pages
         if: success()

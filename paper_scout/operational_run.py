@@ -467,6 +467,7 @@ class OperationalMetrics:
     audit_disagreements: int = 0
     adjudicator_vetoes: int = 0
     adjudications_deferred: int = 0
+    adjudication_resumption_attempts: int = 0
     adjudications_resumed: int = 0
     preflight: dict = field(default_factory=dict)
     budget: dict = field(default_factory=dict)
@@ -495,6 +496,7 @@ class OperationalMetrics:
             "audit_disagreement_rate": _rate(self.audit_disagreements, self.audit_adjudications),
             "adjudicator_vetoes": self.adjudicator_vetoes,
             "adjudications_deferred": self.adjudications_deferred,
+            "adjudication_resumption_attempts": self.adjudication_resumption_attempts,
             "adjudications_resumed": self.adjudications_resumed,
             "priced_adjudications": self.priced_adjudications,
             "completed_adjudication_spend_usd": round(self.completed_adjudication_cost_usd, 8),

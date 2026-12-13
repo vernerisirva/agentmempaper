@@ -224,6 +224,7 @@ class DeferredAdjudication(unittest.TestCase):
         for row in (result, again, final):
             _tally_adjudication(row, metrics)
         self.assertEqual((metrics.primary_assessments, metrics.adjudications_resumed), (1, 1))
+        self.assertEqual(metrics.adjudication_resumption_attempts, 1)  # zero-call deferral excluded
         self.assertEqual(metrics.dual_model_assessments, 1)
         with tempfile.TemporaryDirectory() as tmp:
             store = PaperStore(Path(tmp) / 'state.sqlite3')
@@ -403,11 +404,16 @@ class ResumptionIntegrity(unittest.TestCase):
             self.assertNotIn('second assessment is pending', final.quality_rationale)
 
     def test_a_resumed_answer_that_fails_validation_keeps_its_billed_calls(self):
-        from paper_scout.cli import _role_usage
+        from paper_scout.cli import _role_usage, _tally_adjudication
+        from paper_scout.operational_run import OperationalMetrics
         with patch('paper_scout.promotion_gate._decided', side_effect=ValueError('late')):
             final, models = self.resume(self.deferred())
         self.assertEqual(len(models.payloads), 1)
         self.assertEqual(final.execution['outcome'], 'protocol_failure')
+        metrics = OperationalMetrics()
+        _tally_adjudication(final, metrics)
+        self.assertEqual(metrics.adjudication_summary()['adjudication_resumption_attempts'], 1)
+        self.assertEqual(metrics.adjudications_resumed, 0)
         self.assertEqual((final.execution['adjudication']['status'],
                           final.execution['adjudication']['disagreement']), ('failed', None))
         self.assertEqual(final.quality_status, 'uncertain')

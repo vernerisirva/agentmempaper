@@ -170,6 +170,7 @@ jobs:
         id: commit-backfill-updates
         if: success()
         run: |
+          python -m paper_scout.export_index git
           python .github/scripts/check_generated_file_sizes.py digests docs reports/paper_scout
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -190,6 +191,9 @@ jobs:
               git pull --rebase --no-edit origin "${GITHUB_REF_NAME}"
             done
           fi
+
+      - name: Restore complete downloads after staging the Git index
+        run: python -m paper_scout.export_index pages
 
       - name: Upload public recovery site
         uses: actions/upload-pages-artifact@v3

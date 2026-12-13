@@ -34,6 +34,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import time
+from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
@@ -268,6 +270,80 @@ def _track_label(state_path: str) -> str:
     return TRACK_FOR_STATE_PATH.get(state_path) or state_path.replace("/", "_").replace(".", "_")
 
 
+def _upload_verified(repo, tag, token, archive, check, name, restored):
+    """Retry only the immutable archive. Publish its generation after verification.
+
+    GitHub can leave an unreadable starter asset on HTTP 408. A unique staging
+    name keeps that placeholder out of restoration and out of the next try.
+    Renaming to the final name is exclusive even when two writers race.
+    """
+    expected = _sha256(archive)
+    for attempt in range(3):
+        if attempt:
+            time.sleep(2 ** attempt)
+        pending = f"pending-{uuid4().hex}-{name}"
+        staged = archive.with_name(pending)
+        archive.replace(staged)
+        try:
+            upload = _run(["gh", "release", "upload", tag, str(staged), "--repo", repo],
+                          token, check=False)
+        finally:
+            staged.replace(archive)
+        if upload.returncode == 0:
+            break
+        if attempt == 2 or not re.search(r"HTTP (408|429|5[0-9]{2})|timed? out|timeout|connection reset",
+                                        upload.stderr, re.I):
+            raise StateError(f"private state upload of {name} failed; nothing was replaced: "
+                             f"{upload.stderr.strip()[:400]}")
+        print(f"::warning::Transient private upload failure. Retrying the same snapshot ({attempt + 2}/3).")
+
+    # A failed read is not proof of a failed write. Keep an unverified upload
+    # private and outside the numbered namespace if all reads fail.
+    for attempt in range(3):
+        shutil.rmtree(check, ignore_errors=True)
+        check.mkdir(parents=True)
+        result = _run(["gh", "release", "download", tag, "--repo", repo, "--pattern", pending,
+                       "--dir", str(check)], token, check=False)
+        if result.returncode == 0 and (check / pending).is_file() and _sha256(check / pending) == expected:
+            break
+        if attempt < 2:
+            time.sleep(2 ** (attempt + 1))
+    else:
+        raise StateError(f"private upload {pending} failed verification; no generation published")
+
+    view = _run(["gh", "release", "view", tag, "--repo", repo, "--json", "assets"], token, check=False)
+    if view.returncode:
+        raise StateError("cannot confirm private release before publishing the verified snapshot")
+    entries = json.loads(view.stdout)["assets"]
+    current = latest_snapshot(a["name"] for a in entries)
+    if (current[0] if current else None) != restored:
+        raise StateError("private state advanced during upload; refusing to publish a stale snapshot")
+    matches = [a for a in entries if a["name"] == pending and a["state"] == "uploaded"]
+    if len(matches) != 1:
+        raise StateError("cannot uniquely identify verified private upload")
+    asset_id = matches[0]["apiUrl"].rsplit("/", 1)[-1]
+    if not asset_id.isdigit():
+        raise StateError("invalid private asset ID")
+    # Only this job's verified temporary asset can be renamed, never the existing snapshot.
+    endpoint = f"repos/{repo}/releases/assets/{asset_id}"
+    for attempt in range(3):
+        renamed = _run(["gh", "api", "--method", "PATCH", endpoint, "-f", f"name={name}"],
+                       token, check=False)
+        # A lost response can conceal a successful rename. Confirm by immutable asset ID.
+        if renamed.returncode:
+            renamed = _run(["gh", "api", endpoint], token, check=False)
+        if not renamed.returncode:
+            metadata = json.loads(renamed.stdout)
+            if (str(metadata["id"]) == asset_id and metadata["name"] == name
+                    and metadata["state"] == "uploaded"):
+                return
+            if metadata["name"] != pending:
+                break
+        if attempt < 2:
+            time.sleep(2 ** (attempt + 1))
+    raise StateError(f"could not confirm publication of {name}; check private asset {asset_id}")
+
+
 def persist(tag: str, report_path: Path | None) -> int:
     repo, token = _destination()
     assert_private(repo, token)
@@ -318,48 +394,10 @@ def persist(tag: str, report_path: Path | None) -> int:
     generation = (restored or 0) + 1
     name = generation_asset(generation)
     check = temp / "paper-scout-state-check"
-    # gh names a release asset after the uploaded file's basename; "file#text" only sets
-    # the display label. The file itself must carry the generation name, or the asset is
-    # stored under the outgoing name, the read-back below finds nothing, and every later
-    # upload collides with the stranded asset.
-    outgoing = temp / "paper-scout-state-outgoing"
-    shutil.rmtree(outgoing, ignore_errors=True)
-    outgoing.mkdir(parents=True)
-    staged = outgoing / name
-    archive.replace(staged)
-    archive = staged
     try:
-        expected = _sha256(archive)
-        # No --clobber: the previous generation stays intact if this upload fails, and an
-        # upload racing another writer for the same generation fails rather than replacing it.
-        upload = _run(["gh", "release", "upload", tag, str(archive), "--repo", repo],
-                      token, check=False)
-        if upload.returncode != 0:
-            # A concurrent run may have uploaded this generation first; then its
-            # snapshot, not this job's restored one, is current. Either way nothing
-            # of this job's was published, and the run must be retried from a restore.
-            raise StateError(f"private state upload of {name} failed; nothing was replaced "
-                             f"(an existing asset means a concurrent run advanced the state): "
-                             f"{upload.stderr.strip()[:400]}")
-        shutil.rmtree(check, ignore_errors=True)
-        check.mkdir(parents=True)
-        download = _run(["gh", "release", "download", tag, "--repo", repo, "--pattern", name,
-                         "--dir", str(check)], token, check=False)
-        if download.returncode != 0 or not (check / name).exists() or _sha256(check / name) != expected:
-            if download.returncode != 0:
-                reason = f"download failed: {download.stderr.strip()[:400]}"
-            elif not (check / name).exists():
-                reason = f"no asset named {name} was served"
-            else:
-                reason = "checksum mismatch"
-            # Withdraw the unverifiable upload so the previous generation stays current.
-            _run(["gh", "release", "delete-asset", tag, name, "--repo", repo, "--yes"], token, check=False)
-            raise StateError(f"uploaded state generation {generation} did not read back intact "
-                             f"({reason}); generation {restored} remains current")
+        _upload_verified(repo, tag, token, archive, check, name, restored)
     finally:
-        # Local archives are plaintext copies of the databases; do not leave them behind.
         archive.unlink(missing_ok=True)
-        shutil.rmtree(outgoing, ignore_errors=True)
         shutil.rmtree(check, ignore_errors=True)
     _write_marker(generation)
     for old in sorted(assets or []):

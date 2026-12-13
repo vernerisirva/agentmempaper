@@ -47,6 +47,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements-dev.txt
 
       - name: Restore private Paper Scout state
+        id: restore-state
         env:
           # Scoped to this step only. A fine-grained PAT in a workflow- or job-level env
           # block is handed to every step, including third-party actions, which is a far
@@ -57,6 +58,10 @@ jobs:
           python .github/scripts/paper_scout_state.py restore \
             ${{ inputs.allow_state_initialize && '--allow-initialize' || '' }} \
             --report "${RUNNER_TEMP}/state-restore.json"
+
+      - name: Reconcile interrupted December 13 upload
+        if: ${{ steps.restore-state.outputs.state_restore_generation == '13' }}
+        run: python .github/scripts/reconcile_49053480136.py "${RUNNER_TEMP}/state-restore.json"
 
       - name: Validate discovery plan
         run: |

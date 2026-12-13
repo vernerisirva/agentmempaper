@@ -106,6 +106,8 @@ def assessment_status(quality, states):
         retrying = any(s.get("retry") == "retry_eligible" for s in states)
         return "queued", "Eligible for a technical retry" if retrying else ""
     reasons = {s.get("retry") for s in states}
+    if "missing_paid_receipt" in reasons:
+        return "held", "Paid review receipt missing, awaiting reconciliation"
     if "interrupted_batch" in reasons:
         return "held", "Awaiting reservation reconciliation or expiry"
     if "retry_budget_exhausted" in reasons:

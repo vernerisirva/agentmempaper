@@ -691,6 +691,15 @@ docs/style.css
 digests/latest.md
 ```
 
+The site builder and GitHub Pages provide complete `data/papers.json` downloads.
+For active tracks at or above 64 MiB, the Git copy stores large assessment
+`coverage` and `evidence` fields once in the public card at `detail_json`.
+The index marks those rows with `scholarly_quality.detail_quality_sha256`.
+Run `python -m paper_scout.export_index pages` from the repository root to
+reconstruct the complete arrays locally. This verifies the card identity and
+original assessment contents and needs no private state or API credentials.
+Run `python -m paper_scout.export_index git` to return to the compact form.
+
 `python3 -m paper_scout build-site --track deep_research` generates the same static dashboard shape under:
 
 ```text

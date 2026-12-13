@@ -6,7 +6,7 @@ Latest daily digest: [2026-12-13](2026-12-13.md).
 
 ## Run Summary
 
-- **Run ID:** 170
+- **Run ID:** 172
 - **Candidates fetched:** 128
 - **New unique papers:** 116
 - **Relevant:** 9
@@ -20,19 +20,9 @@ Latest daily digest: [2026-12-13](2026-12-13.md).
 - openalex: incomplete discovery window for 'autonomous research agent'; single-page record limit reached.
 - openalex: incomplete discovery window for 'AI scientist'; single-page record limit reached.
 - openalex: incomplete discovery window for 'automated literature review'; single-page record limit reached.
-- semantic_scholar failed for 'deep research agent': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- semantic_scholar: incomplete discovery window for 'deep research agent'; single-page record limit reached.
 - semantic_scholar: incomplete discovery window for 'autonomous research agent'; single-page record limit reached.
-- semantic_scholar: incomplete discovery window for 'AI scientist'; single-page record limit reached.
-- semantic_scholar: incomplete discovery window for 'automated literature review'; single-page record limit reached.
+- semantic_scholar failed for 'AI scientist': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- semantic_scholar failed for 'automated literature review': Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
 
-## Maybe Relevant
-
-### [Agentic RAG: A Local-First Hybrid Retrieval and Source-Grounded Study Workspace](https://doi.org/10.22214/ijraset.2026.86204)
-
-- **Authors:** Gangadhara G H, Akash Channappa Doddamani, Ganesh Naik K B, Deva Hari Krishna, M Ajay Kumar
-- **Date:** 2026-12-31
-- **Source:** openalex
-- **Relevance:** maybe (45/100)
-- **Reason:** Review candidate: research-adjacent system, but the agentic research workflow evidence is limited.
-- **Tags:** citation-grounding
-- **Abstract summary:** Cloud-hosted AI study notebooks simplify document synthesis but require uploading private files to vendor infrastructure under opaque indexing pipelines, whereas naive local Retrieval-Augmented Generation (RAG) prototypes suffer from exact-identifier lookup misses, tokenizer truncation, citation hallucinations, bloc...
+No new relevant or maybe-relevant papers found.

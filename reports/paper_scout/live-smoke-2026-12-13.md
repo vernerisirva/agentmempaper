@@ -2,11 +2,11 @@
 
 - **CI mode:** True
 - **Sources attempted:** 3
-- **Sources succeeded:** 2
-- **Sources failed:** 1
-- **Raw records:** 550
-- **Candidates fetched:** 509
-- **Unique papers:** 480
+- **Sources succeeded:** 3
+- **Sources failed:** 0
+- **Raw records:** 625
+- **Candidates fetched:** 513
+- **Unique papers:** 482
 - **State initialized:** True
 - **Idempotency passed:** True
 
@@ -38,18 +38,22 @@
 
 ### semantic_scholar
 
-- Status: Failed
-- Queries attempted: 2
-- Raw records: 25
-- Converted candidates: 0
-- Error: HTTP/API error: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- Status: Success
+- Queries attempted: 4
+- Raw records: 100
+- Converted candidates: 4
+- Sample title: Mixed-Initiative Hierarchical Robot Control with Procedural Memory
+- Sample source ID: 9e47ceab555f4fa95d4e8a9eebc81abe3f1a0588
+- Sample URL: https://www.semanticscholar.org/paper/9e47ceab555f4fa95d4e8a9eebc81abe3f1a0588
+- Sample published date: 2026-12-05
+- Abstract: yes
 
 
 ## Decisions
 
 - relevant: 14
-- maybe: 67
-- irrelevant: 399
+- maybe: 68
+- irrelevant: 400
 
 ## Top Relevant Or Maybe Papers
 
@@ -66,7 +70,7 @@
 
 ## Source Failures
 
-- semantic_scholar (HTTP/API error) for `procedural memory language model`: Semantic Scholar returned HTTP 429 despite an API key, likely because query volume was high. The run continued with other sources.
+- None
 
 ## Deduplication Examples
 
@@ -86,6 +90,8 @@
 - arxiv:2612.16239: arxiv:2612.16239, arxiv:2612.16239
 - arxiv:2612.16090: arxiv:2612.16090, arxiv:2612.16090
 - arxiv:2612.15943: arxiv:2612.15943, arxiv:2612.15943
+- arxiv:2612.08595: arxiv:2612.08595, semantic_scholar:9e47ceab555f4fa95d4e8a9eebc81abe3f1a0588
+- arxiv:2612.03187: arxiv:2612.03187, semantic_scholar:bcceef34232bfc2d5602def73a64691eb9aef4cd
 - arxiv:2612.15352: arxiv:2612.15352, arxiv:2612.15352
 - arxiv:2612.15347: arxiv:2612.15347, arxiv:2612.15347
 - arxiv:2612.17333: arxiv:2612.17333, arxiv:2612.17333

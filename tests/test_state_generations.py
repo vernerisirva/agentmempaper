@@ -29,25 +29,46 @@ class FakeRelease:
         self.assets = dict(assets or {})
         self.fail_upload, self.corrupt_download = fail_upload, corrupt_download
         self.calls = []
+        self.pending = {}
+        self.timeouts = 0
+        self.race = False
+        self.bytes_sent = []
 
     def __call__(self, args, token, check=True):
         self.calls.append(args)
         if args[:3] == ["gh", "repo", "view"]:
             return Result(stdout='{"isPrivate": true, "visibility": "PRIVATE"}')
+        if args[:2] == ["gh", "api"]:
+            self.assert_patch(args)
+            source = self.pending[1]
+            name = args[-1].removeprefix("name=")
+            if name in self.assets:
+                raise AssertionError("existing generation cannot be replaced")
+            self.assets[name] = self.assets.pop(source)
+            return Result(stdout=json.dumps({"id": 1, "name": name, "state": "uploaded"}))
         verb = args[2]
         if verb == "view":
-            return Result(stdout=json.dumps({"assets": [{"name": n} for n in self.assets]}))
+            return Result(stdout=json.dumps({"assets": [{"name": n, "state": "uploaded",
+                            "apiUrl": "https://api.github.com/repos/owner/state/releases/assets/1"}
+                            for n in self.assets]}))
         if verb == "upload":
             # Real gh semantics: the asset is named after the file's basename, and any
             # "#text" suffix only sets its display label. An earlier fake read "#name" as
             # the asset name, which hid the 9 December 2026 production failure.
             source = args[4].split("#", 1)[0]
             name = Path(source).name
+            self.bytes_sent.append(Path(source).read_bytes())
+            if self.timeouts:
+                self.timeouts -= 1
+                return Result(1, stderr="HTTP 408: Upload body timed out due to inactivity")
             if "--clobber" in args:
                 raise AssertionError("the transport must never clobber a snapshot")
             if self.fail_upload or name in self.assets:
                 return Result(1, stderr="HTTP 422: asset already exists" if name in self.assets else "network")
             self.assets[name] = Path(source).read_bytes()
+            self.pending[1] = name
+            if self.race:
+                self.assets["paper-scout-state-g00000005.tar.gz"] = b"other writer"
             return Result()
         if verb == "download":
             name = args[args.index("--pattern") + 1]
@@ -60,6 +81,10 @@ class FakeRelease:
             self.assets.pop(args[4], None)
             return Result()
         raise AssertionError(f"unexpected gh call {args}")
+
+    def assert_patch(self, args):
+        if args[2:6] != ["--method", "PATCH", "repos/owner/state/releases/assets/1", "-f"]:
+            raise AssertionError("unexpected private asset operation")
 
 
 class StateGenerations(unittest.TestCase):
@@ -82,7 +107,7 @@ class StateGenerations(unittest.TestCase):
 
     def persist(self, release):
         pack, restore = self.snapshot_stubs()
-        with patch.object(self.module, "_run", side_effect=release), pack, restore:
+        with patch.object(self.module, "_run", side_effect=release), patch.object(self.module.time, "sleep"), pack, restore:
             return self.module.persist("tag", report_path=None)
 
     def restore(self, release, allow=False):
@@ -133,13 +158,45 @@ class StateGenerations(unittest.TestCase):
         self.assertEqual(self.marker(), 4)
         self.assertFalse(list(self.tmp.glob("*.tar.gz")))
 
-    def test_an_upload_that_does_not_read_back_intact_is_withdrawn(self):
+    def test_an_upload_that_does_not_read_back_intact_is_never_published(self):
         release = FakeRelease({"paper-scout-state-g00000004.tar.gz": b"four"})
         self.restore(release)
         release.corrupt_download = True
         with self.assertRaises(self.module.StateError):
             self.persist(release)
-        self.assertEqual(set(release.assets), {"paper-scout-state-g00000004.tar.gz"})
+        self.assertEqual(self.module.latest_snapshot(release.assets)[0], 4)
+        self.assertFalse(any(c[1] == "api" for c in release.calls))
+
+    def test_timeout_retries_identical_bytes_under_a_fresh_non_generation_name(self):
+        release = FakeRelease({"paper-scout-state-g00000004.tar.gz": b"four"})
+        self.restore(release)
+        release.timeouts = 1
+        self.persist(release)
+        self.assertEqual(release.bytes_sent, [b"snapshot-bytes"] * 2)
+        names = [Path(c[4]).name for c in release.calls if c[2] == "upload"]
+        self.assertEqual(len(set(names)), 2)
+        self.assertIsNone(self.module.latest_snapshot(names))
+        self.assertEqual(release.assets["paper-scout-state-g00000005.tar.gz"], b"snapshot-bytes")
+        self.assertEqual(self.marker(), 5)
+
+    def test_repeated_timeout_keeps_the_previous_generation(self):
+        release = FakeRelease({"paper-scout-state-g00000004.tar.gz": b"four"})
+        self.restore(release)
+        release.timeouts = 5
+        with self.assertRaises(self.module.StateError):
+            self.persist(release)
+        self.assertEqual(len(release.bytes_sent), 3)
+        self.assertEqual(self.marker(), 4)
+        self.assertEqual(release.assets, {"paper-scout-state-g00000004.tar.gz": b"four"})
+
+    def test_writer_advancing_during_upload_wins(self):
+        release = FakeRelease({"paper-scout-state-g00000004.tar.gz": b"four"})
+        self.restore(release)
+        release.race = True
+        with self.assertRaisesRegex(self.module.StateError, "advanced during upload"):
+            self.persist(release)
+        self.assertEqual(release.assets["paper-scout-state-g00000005.tar.gz"], b"other writer")
+        self.assertEqual(self.marker(), 4)
 
     def test_two_persists_in_one_job_advance_one_generation_each_and_prune_old_ones(self):
         release = FakeRelease({f"paper-scout-state-g{g:08d}.tar.gz": b"old" for g in range(1, 7)})
@@ -177,7 +234,7 @@ class StateGenerations(unittest.TestCase):
         sequence = iter([Result(stdout='{"isPrivate": true}'), missing, Result()])
 
         def first_run(args, token, check=True):
-            if args[2] in ("view", "create") or args[:3] == ["gh", "repo", "view"]:
+            if not release.assets and args[2] in ("view", "create"):
                 return next(sequence)
             return release(args, token, check)
         self.persist(first_run)

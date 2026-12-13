@@ -101,6 +101,10 @@ jobs:
             ${{ inputs.allow_state_initialize && '--allow-initialize' || '' }} \
             --report "${RUNNER_TEMP}/state-restore.json"
 
+      - name: Reconcile interrupted December 13 upload
+        if: ${{ steps.restore-state.outputs.state_restore_generation == '13' }}
+        run: python .github/scripts/reconcile_49053480136.py "${RUNNER_TEMP}/state-restore.json"
+
       - name: Verify restored state integrity
         if: ${{ !inputs.deploy_only }}
         run: python .github/scripts/check_stored_assessments.py

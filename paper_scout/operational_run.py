@@ -192,7 +192,8 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
 
     sources = assessment_sources or {track: Path(config.sqlite_path)
                                      for track, config in configs.items()}
-    from paper_scout.daily_budget import assessment_claims
+    from paper_scout.daily_budget import assessment_claims, missing_receipt_aliases
+    gaps = missing_receipt_aliases(sources["agent_memory"]) if "agent_memory" in sources else set()
     blocked, claimed = assessment_claims(sources["agent_memory"], os.getenv("PAPER_SCOUT_DAILY_RESERVATION"),
                                          now.date()) if "agent_memory" in sources else (set(), None)
     stored: dict[str, list[dict]] = {}
@@ -283,6 +284,11 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                 # An alias in a second store would start a fresh Gemini request.
                 continue
             if not state.eligible:
+                summary.retry_blocked += 1
+                continue
+            if gaps.intersection(aliases):
+                if publication is not None:
+                    publication[key]["retry"] = "missing_paid_receipt"
                 summary.retry_blocked += 1
                 continue
             if blocked.intersection(aliases):

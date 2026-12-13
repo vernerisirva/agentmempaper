@@ -80,6 +80,17 @@ def assessment_claims(path, owner, today=None):
     return blocked, own
 
 
+def missing_receipt_aliases(path):
+    """Prevent a duplicate paid call when the final private receipt was lost."""
+    if not Path(path).exists():
+        return set()
+    with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        if not db.execute("PRAGMA table_info(operational_receipt_gaps)").fetchone():
+            return set()
+        return {key for raw, in db.execute("SELECT aliases FROM operational_receipt_gaps")
+                for key in json.loads(raw)}
+
+
 def reservation_day(path, owner):
     """The UTC day an existing reservation was claimed for.
 

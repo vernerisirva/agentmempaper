@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Thinking Fast, Anywhere: One System-1 for the Decision Points of Any Agent Workflow</h1>
           <p class="hero-copy">Rui Li, Liyang He, Zheng Zhang, Zhenya Huang, Qi Liu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,492 @@
             <p>Autonomous LLM agents incur substantial cost and latency by invoking a large model (System-2) at every step, even when many intermediate actions choose among a small set of known candidates. Existing dual-system agents offload such decisions to a lightweight System-1 model, but rely on workflow-specific hooks author...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper provides a well-motivated and executed solution to dual-system agent efficiency, supported by sound experimental controls, zero-shot transfer verification across models and domains, and detailed ablations confirming the necessity of executed training contexts and calibration.</p>
+      <p>The authors clearly acknowledge that achieving maximum cost reduction under AnyS1warm requires ~50 development episodes per workflow, and overall efficiency relies on compiling skills into explicit programs rather than executing completely unstructured repositories.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:51:38.617302+00:00.</p>
+        <p>Coverage: 66985 of 66985 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Autonomous LLM agents incur substantial cost
+and latency by invoking a large model (System-
+2) at every step, even when many intermediate
+actions choose among a small set of known
+candidates. Existing dual-system agents of-
+fload such decisions to a lightweight System-1
+model, but rely on workflow-specific hooks au-
+thored per environment. We present AnyS1,
+a framework that turns human-authored pro-
+cedural skills—whose instructions naturally
+specify where choices arise and which options
+apply—into a shared, domain-general source
+of decision points. Offline, AnyS1 mines
+grounded enumerable decisions across over
+1,000 public skills, gathers execution-grounded
+trajectory states inside isolated containers to
+construct Any-DP, and trains a single calibrated
+4B pointer System-1 with label smoothing. At
+run time, compiled workflows resolve routine
+decisions in one forward pass and fall back </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to
+System-2 when confidence falls below a cali-
+brated threshold. Across three unseen bench-
+marks and distinct System-2 model families,
+AnyS1 preserves task reliability while cutting
+episode cost by 75–91% and model-call time
+by 63–92% relative to an uncompiled System-2
+agent, and maintains performance under zero-
+shot threshold transfer.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&quot;Can you look over our landing page and tell me what feels off?&quot; any agent
+UI work type? inspect page contrast ok? write critique
+System-1
+review (high conf.)
+accept
+code System-1
+low conf. → defer
+System-2
+System-2
+one general System-1 for every skill, no per-workflow engineering
+Figure 1: Prior dual-system agents versus AnyS1.
+(a) Each prior agent adapts System-1 to one fixed work-
+flow: engineers hand-pick its decision points and train
+a System-1 specialized to them. (b) AnyS1 mines deci-
+sion points from public skills once, offline, and trains
+one general System-1; any agent that selects a skill then
+executes it as a dual-system workflow.
+thesized tasks in isolated containers to build Any-
+DP —17,865 typed decision points and 25,986
+teacher-consensus execution states—training one
+4B System-1 pointer model with label smoothing
+for cross-workflow calibration. At run time, com-
+piled </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>workflows run deterministic steps as code,
+keep open generation on System-2, and score enu-
+merable decisions with System-1 in one forward
+pass: a confidence gate adopts millisecond System-
+1 choices above a threshold (calibrated on unla-
+beled development runs in AnyS1 warm or trans-
+ferred zero-shot in AnyS1cold) and defers uncertain
+cases to System-2.
+We evaluate AnyS1 end-to-end on three un-
+seen agent benchmarks—SOPBench, ALFWorld,
+and WebShop—across two distinct System-2 back-
+bones (DeepSeek-V4.1-Flash and GPT-6 Sol). Rel-
+ative to an uncompiled System-2 agent that reads
+skills directly, AnyS1warm resolves most enumer-
+able decisions in a single millisecond-scale pass, re-
+ducing episode cost by 75–91% and cutting critical-
+path model time by 63–92% across both System-2
+backbones without sacrificing task success. With
+zero target-workflow runs, directly transferring a
+single </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>global threshold (AnyS1 cold) likewise pre-
+serves task reliability across all three unseen bench-
+marks, confirming that one skill-trained System-
+1 generalizes across domains and System-2 fami-
+lies without retraining. Controlled analyses further
+show that training on authentic container-executed
+states outperforms LLM-fabricated states by +18.8
+points on held-out observations, while calibration
+and confidence gating prevent cascading search
+failures and capture nearly the full savings ceiling
+set by each workflow&#x27;s enumerable-step share.
+Our main contributions are summarized as fol-
+lows: (1)Skill-mined paradigm and dataset:we
+generalize dual-system agents from manually hard-
+coded workflow hooks to decision points mined au-
+tomatically from procedural skills, releasing Any-
+DP across 1,072 public skills; (2)Calibrated dual-
+system framework:we propose AnyS1, pairing
+one </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with
+σ(p)≥2 that are answerable from state alone,
+yielding grounded templates(q, O, d).
+Synthesizing executable tasks from skills.Ex-
+tracted templates (q, O, d)specify what to judge,
+yet training System-1 also requires states s that
+reflect genuine runtime contexts: asking an LLM
+to fabricate states directly yields clean prose sum-
+maries that fail to generalize to fragmented tool
+outputs along real trajectories. To automatically
+elicit authentic deep-branch states across diverse
+skills, for each skill (split beforehand at the repos-
+itory level into training and held-out sets to pre-
+vent leakage) an LLM synthesizes self-contained
+multi-stage tasks complete with input files, a ref-
+erence solution, and a hidden verifier, paired with
+two cross-category distractor skills that require the
+agent to both select the right skill and advance
+across dependent stages; a task is retained </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only
+if, inside a network-isolated container, the verifier
+rejects the initial files and accepts the reference
+solution.
+Trajectory execution and state labeling.To cap-
+ture authentic interaction contexts, we use an Open-
+Hands agent (Wang et al., 2025) to execute each
+verified task in the isolated container, after which
+an LLM locator aligns the trajectory to the skill&#x27;s
+decision points and extracts verbatim the preced-
+ing observations (task instructions, user messages,
+and raw tool outputs) at the step where each de-
+cision arises. Because the executing agent&#x27;s own
+actions may be suboptimal and single-pass LLM
+teachers exhibit option-order bias, we query two
+independent teacher passes per extracted states (re-
+versing option order in the second pass) and retain
+4
+Public skills 1,072
+Skill categories 16
+Decision points (D / E / G, %) 17,865 (21.3 / 64.5 / 14.2)
+Skills with≥1 E node </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Runtime Deferral
+Model architecture and calibrated objective.
+We build System-1 by attaching an option-
+interaction pointer head to Qwen3.5-4B-Base
+(Qwen Team, 2026) and training it on Any-DP.
+Given a runtime instance x= (s, q, O, d)with
+O={o 1, . . . , on}, we serialize x using structural
+delimiters into a single input sequence:
+˜x=
 
-        <ul></ul>
+⟨s⟩, s;⟨q⟩, q;
+⟨opt⟩, oi:d(o i),⟨/opt⟩
+n
+i=1;⟨dec⟩
+
+. (2)
+From one forward pass over ˜x, this head passes the
+⟨dec⟩ hidden state and the n⟨/opt⟩ hidden states
+through a position-free bidirectional self-attention
+layer so candidate options contextualize one an-
+other, then matches each option against ⟨dec⟩ to
+output pf (o|x) via softmax (Appendix B). Be-
+cause runtime deferral relies on pf (o|x) to re-
+flect true correctness likelihood on unseen skills,
+whereas hard-label cross-entropy drives overconfi-
+dent predictions (Guo et al., 2017), we build </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cali-
+bration directly into training via label smoothing
+(Müller et al., 2019):
+L=
+X
+(x,y)∈D
+CE
+
+pf (· |x),(1−ϵ)e y +ϵ uO
+
+,(3)
+where ey is the one-hot label, uO is uniform over
+O, andϵ= 0.1.
+Confidence-gated deferral.To prevent System-
+1 errors on unfamiliar states from derailing down-
+stream execution, the runtime gate delegates an E
+decision to System-1 only when its maximum prob-
+ability c(x) = maxo∈O pf (o|x) clears a threshold
+τ:
+g(x) =I
+
+c(x)≥τ
+
+,(4)
+where τ is the smallest threshold achieving at
+least 95% agreement on calibration decisions with
+c(x)≥τ . To support both brand-new work-
+flows and workflows already in deployment, we
+determine τ under two regimes (fixed before any
+test run; Appendix C): (1)Cold-start transfer
+(AnyS1cold): to operate with zero target-task ex-
+ecutions, AnyS1cold fits a single global τ on 153
+examples from held-out development skills and
+applies </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it unchanged to every benchmark; (2)Un-
+labeled development calibration (AnyS1warm): to
+adapt τ to an active workflow without human an-
+notation, AnyS1 warm executes 50 disjoint devel-
+opment episodes with System-2 while recording
+System-1&#x27;s scores alongside (Zhu et al., 2026), fit-
+tingτagainst System-2&#x27;s decisions.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.To test cross-domain generaliza-
+tion without retraining, we evaluate on three unseen
+agent benchmarks spanning policy-constrained dia-
+logue, partially observable embodied search, and
+noisy web navigation, with zero skill overlap with
+5
+Any-DP (Appendices A and B): (1)SOPBench(Li
+et al., 2026c) evaluates multi-turn customer-service
+dialogues under strict procedural and database con-
+straints across 268 held-out tasks, compiled deter-
+ministically from machine-readable SOPs; (2)ALF-
+World(Shridhar et al., 2021) tests multi-room ob-
+ject search and manipulation across 134 unseen
+text-based household tasks, compiled from SkillRL
+skill banks (Xia et al., 2026) into six task-family
+programs; and (3)WebShop(Yao et al., 2022) eval-
+uates goal-directed shopping over a 1.18M-product
+web catalog across 500 user instructions (search
+formulation, attribute/price checks, and option </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>se-
+lection within 15 steps), compiled from SkillRL
+skills into seven category programs.
+Models and configurations.We pair a single
+4B System-1 trained exclusively on Any-DP with
+DeepSeek-V4.1-Flash as the primary System-2 and
+GPT-6 Sol as a cross-family System-2 (decoding
+settings in Appendix B). We compare three base-
+lines—(i) an uncompiledSystem-2 agent with skills
+reading raw skill documents directly (the SOP-
+Bench reference agent; ReAct with SkillRL skills
+on ALFWorld and WebShop); (ii)Compiled work-
+flow (All-S2), where System-2 executes every E
+and G node; and (iii) commercialJev as System-
+1(jev-1.14.0; TypeSafe AI, 2026)—against two
+AnyS1 variants:AnyS1 warm, whose scalar threshold
+τ is calibrated on 50 unlabeled development runs
+per benchmark (§3.3), and cold-startAnyS1 cold,
+which transfers a single threshold ( τ= 0.918 )
+with zero target-workflow runs. When </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>switching
+System-2 to GPT-6 Sol, System-1 and AnyS1cold
+remain completely unchanged while AnyS1 warm
+refits only τ on 50 unlabeled Sol development
+episodes; component ablations such as removing
+the gate (All-S1) are analyzed in §4.3.
+Metrics and protocol.For task effectiveness, we
+reportPass(%) on SOPBench (tasks satisfying
+all final dialogue and database constraints),Suc-
+cess Rate (SR)(%) on ALFWorld, and both con-
+tinuousScore(0–100) and binary exact-matchSR
+(%) on WebShop. For efficiency, following Zhu
+et al. (2026), we report per-episode cost savings
+relative to the uncompiled System-2 agent with
+skills under the same System-2 (Sav. %; pricing
+System-2 and commercial Jev at official API list
+rates—$0.042/1M input tokens and $0 output for
+Jev—and our open-weight 4B System-1 by self-
+hosted L4 GPU serving throughput at $0.0045 per
+1K single-pass decisions) alongside mean </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>critical-
+path model-call time per episode (Time (s)). All
+thresholds were pre-registered before test runs, and
+each configuration shares an exact System-2 re-
+quest cache with All-S2 so runs diverge strictly
+where System-1 answers.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill compilation and calibrated delegation pro-
+vide complementary efficiency gains.Table 2
+separates two orthogonal levers behind end-to-end
+efficiency. First, compiling unstructured skills into
+explicit D/E/G workflows (All-S2) removes me-
+chanical tool orchestration from LLM turns and ar-
+rests prompt accumulation across dialogue history,
+preventing step-skipping, lifting macro-average ef-
+fectiveness by nearly 18 points, and saving 76–86%
+of the uncompiled agent&#x27;s episode cost (81% on
+average). Second, offloading routine E decisions
+to single-pass System-1 under AnyS1 warm raises
+the average saving to 89% (86–91% across bench-
+marks) and cuts critical-path model time by 70–
+92% relative to the uncompiled agent (vs. 51–87%
+for All-S2), while matching All-S2 reliability on av-
+erage (+0.5 avg. pt). In fact, single-pass local scor-
+ing suppresses verbose System-2 over-deliberation
+on </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>straightforward binary relevance checks, im-
+proving WebShop score over All-S2 (68.1 vs. 66.9).
+Compared against commercial Jev, self-hosted 4B
+AnyS1 saves more of the uncompiled agent&#x27;s cost
+(89% vs. 84% on average) at lower per-episode
+latency by avoiding remote API round-trips. Even
+without target-workflow runs, cold-start AnyS1cold
+stays level with All-S2 (+0.1 avg. pt) while saving
+87% of the uncompiled agent&#x27;s cost on average.
+A single System-1 generalizes across System-
+2 model families without retraining.Replac-
+ing DeepSeek-V4.1-Flash with GPT-6 Sol repro-
+duces the same two-tier pattern with the unchanged
+System-1 weights (Table 2, bottom): compilation
+alone saves 71% of single-system Sol&#x27;s cost on av-
+erage (56–86%) at +16.8 avg. pt, and AnyS1warm
+raises the saving to 82% (75–91%) while cutting
+model time by 63–84% (vs. 40–74% for All-S2).
+Cold-start AnyS1cold saves 81% </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>within 0.8 avg. pt
+of All-S2 without any Sol trajectories. Because
+Sol has higher token pricing than Flash, fixed 4B
+inference accounts for an even smaller fraction of
+episode cost, underscoring that Any-DP captures
+workflow-intrinsic decision semantics rather than
+teacher-specific priors.
+6
+SOPBench ALFWorld WebShop Avg.
+Configuration Pass Sav. % Time (s) SR Sav. % Time (s) Score SR Sav. % Time (s)∆pt Sav. %
+System-2: DeepSeek-V4.1-Flash
+System-2 agent with skills 55.2 – 51.4 82.8 – 163 54.9 34.4 – 146−17.8 –
+Compiled workflow (All-S2) 83.2 86 25.096.381 21.3 66.9 38.0 76 29.0 0.0 81
+Jev as System-1 † 84.0 87 23.996.384 20.5 67.1 38.6 83 17.3 +0.3 84
+AnyS1warm 84.3 91 15.695.588 12.9 68.1 38.886 17.1+0.5 89
+AnyS1cold 83.2 87 21.2 95.5 85 15.7 67.9 38.089 12.7+0.1 87
+System-2: GPT-6 Sol
+System-2 agent with skills 61.2 – 207.6 88.8 – 413.5 48.5 33.6 – 317.3−16.8 –
+Compiled workflow </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(All-S2) 82.1 86 12496.356 19370.6 41.872 81.4 0.0 71
+AnyS1warm 82.5 91 75.895.575 10170.4 40.0 80 49.4−0.282
+AnyS1cold 82.588 107 94.0 69 134 70.1 40.486 33.3−0.8 81
+Table 2: End-to-end online evaluation on three unseen compiled benchmarks. Pass (%), ALFWorld SR (%), and
+WebShop Score / binary SR (%) measure task effectiveness; Sav. % reports episode cost savings relative to each
+block&#x27;s uncompiled System-2 agent with skills (–: reference); Time (s) reports mean critical-path model-call seconds
+per episode; and Avg. reports the macro-mean primary-metric difference from All-S2 (∆ pt across Pass, ALFWorld
+SR, and Score) and the mean Sav. %. †Transferredτ(TypeSafe AI, 2026). Bold: block best.
+(a) Runtime deferral gateSOP(Cost)ALF(Cost)WS(Cost)
+AnyS1warm 84.3(0.09×)95.5(0.12×)68.1(0.14×)
+AnyS1cold 83.2 (0.13×)95.5(0.15×) 67.9 (0.11×)
+All-S184.3(0.09×) 40.3 (0.04×) 66.3 (0.02×)
+(b) Training </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state sourceDev SOP E ALF E
+Any-DP83.8 93.5 68.9
+LLM-written synthetic 65.0 91.7 63.6
+(c) Calibration objectiveMean Acc. Mean ECE↓Mean Agr.
+Label smoothing82.4 0.094 97.7
+Hard-label CE 82.3 0.146 92.4
+CE + Brier 81.9 0.148 93.7
+Table 3: Component ablations: (a) online effectiveness
+and cost relative to the uncompiled System-2 agent with
+skills (in parentheses) across deferral configurations on
+DeepSeek-V4.1-Flash; (b) three-seed decision accuracy
+(%) across training state sources on the held-out con-
+tainer development set (Dev, 185 states) and benchmark
+dev splits (Table 4); and (c) single-seed offline accuracy,
+expected calibration error (ECE), and gated agreement
+(%), averaged over Dev, SOP E, and ALF E.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To isolate the role of each component, Table 3 eval-
+uates ablations along three dimensions: (a) runtime
+deferral gating, (b) training state source, and (c) cal-
+ibration objective (detailed setups in Appendix B).
+Confidence gating prevents cascading search
+failures in long horizons.Comparing our cal-
+ibrated gates (AnyS1warm and AnyS1cold) against
+ungatedAll-S1—which delegates every E decision
+to System-1 unconditionally—shows that short-
+horizon routing workflows remain intact with-
+out gating, whereas long-horizon ALFWorld ex-
+ploration collapses ( 96.3%→40.3% ). Both
+AnyS1warm and AnyS1cold intercept uncertain open-
+ended exploration states via calibrated ranking
+rather than lower delegation volume—equal-rate
+random delegation multiplies System-2 disagree-
+ments more than fourfold (Appendix C).
+Container-executed states bridge the obser-
+vation gap left by synthetic </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>summaries.We
+compare Any-DP againstLLM-written synthetic
+(S1-syn), which trains the same 4B architecture
+on LLM-drafted state summaries conditioned on
+mined decision points without container execution.
+Training on Any-DP&#x27;s executed container states
+outperforms S1-syn across every split—most no-
+tably by +18.8 points on the held-out container
+development set (Dev) and +5.3 points on ALF-
+World E—plausibly because idealized synthetic
+summaries mismatch terse, truncated terminal out-
+puts.
+Label smoothing prevents out-of-domain con-
+fidence saturation.Replacing Eq. 3 with un-
+smoothedhard-label cross-entropyorCE + Brier
+on the same Any-DP training set yields nearly un-
+changed raw accuracy yet degrades out-of-domain
+calibration (Table 3c). Because unsmoothed log-
+its saturate near probability 1.0 even on unfamil-
+iar states, the dev-fitted threshold inflates toward
+τ= 0.998 and degrades </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Decisions?
+Confidence ranking, not delegation volume,
+keeps delegated decisions correct.Scoring All-
+S2 test E decisions and sweeping τ yields per-
+benchmark operating curves (Figure 4). At every
+coverage below 100%, System-1&#x27;s high-confidence
+picks match System-2 far better than random sub-
+sets of equal size, cutting AURC by2–6× (Table 5).
+At AnyS1warm&#x27;s online threshold, ALFWorld dele-
+gates 50% at 92.4% agreement vs. 68.2% random
+(3.8 vs. 16.0 disagreements per 100), WebShop del-
+egates 41% at 84.3% vs. 69.8%, and SOPBench
+delegates 98% (91% overall agreement).
+A few development episodes place each work-
+flow on its own operating point.Because curves
+differ across workflows, one threshold cannot serve
+0 .5 1
+60
+70
+80
+90
+100
+SOPBench
+Agreement with System-2 (%)
+Confidence gate Random (same rate)
+AnyS1warm AnyS1cold
+0 .5 1
+ALFWorld
+Share of E decisions delegated
+0 .5 1
+WebShop
+Figure </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4: Operating curves on All-S2 test E decisions
+(DeepSeek-V4.1-Flash) vs. equal-rate random delega-
+tion (dashed); markers mark online thresholds.
+all domains: AnyS1cold&#x27;s transferred τ is conserva-
+tive on SOPBench (40% delegated at 100% agree-
+ment) yet over-delegates on WebShop (55% at
+80.0%). Target-workflow calibration avoids both
+using only 20 development episodes (matching full-
+fit delegation within 1 point on all benchmarks),
+whereas 5 episodes span 19–75% on WebShop
+(10th–90th percentile).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While AnyS1 cold transfers with zero target-
+workflow executions, achieving the largest cost
+reductions under AnyS1warm uses about 50 devel-
+opment episodes per workflow in which System-2
+answers every E node, and large episode-level cost
+savings rely on compiling procedural skills into ex-
+plicit programs; adapting deferral thresholds online
+from deferred System-2 calls and automatically
+compiling open-ended repository skills are natural
+next steps.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(i)procedural
+structure and licensing, retaining multi-step En-
+glish procedural documents released under per-
+missive open-source SPDX licenses while exclud-
+ing bulk aggregator repositories; (ii)diversity and
+deduplication, applying MinHash near-duplicate
+removal and capping at most three skills per reposi-
+tory so no single codebase dominates; (iii)split iso-
+lation and benchmark decontamination, partition-
+ing repositories into disjoint training and held-out
+sets beforehand and excluding any skill that refer-
+ences downstream evaluation or public container-
+ized agent benchmarks (SOPBench, ALFWorld,
+WebShop, SkillRL, or τ-bench); and (iv)sandbox
+executability, verifying that each skill can run end-
+to-end inside an offline Linux container without
+external accounts or live human input. Stratified
+sampling across 16 functional categories yields the
+1,072 public training skills in </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ALF-
+World, and 1.77 s on WebShop) and commercial
+Jev latencies (0.65 s on ALFWorld, 0.67 s on Web-
+Shop) are measured from online API request logs;
+episode critical-path model times in Figure 3b sum
+logged System-2 calls and every System-1 scor-
+ing pass (including passes that defer to System-2)
+along each trajectory.
+Ablation experimental setups.Each block of
+Table 3 varies one factor under fixed pipeline
+settings: (a)Runtime deferral gatecompares
+AnyS1warm (τ calibrated on 50 unlabeled develop-
+ment runs targeting ≥95% System-2 agreement),
+AnyS1cold (fixed τ= 0.918 transferred from the
+153-state calibration split), andAll-S1( τ= 0 ) on
+DeepSeek-V4.1-Flash using shared All-S2 request
+caches. (b)Training state sourcecompares Any-
+DP againstLLM-written synthetic(S1-syn, three
+seeds), trained under the identical Qwen3.5-4B-
+Base architecture and hyperparameters on 84,481
+LLM-authored </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sets (Dev,
+SOPBench E,ALFWorld E, and itssearchsub-
+set) against zero-shot typed decision models (Kev-
+4B, AgentDecision-4B, commercial Jev), zero-
+shot Qwen3.5-4B/27B, and S1-syn. On held-
+outDev, System-1 (83.8%) outperforms S1-syn
+(65.0%) and commercial Jev (78.4%), while the
+option-interaction head improves over a standard
+pointer head (82.7%) by +1.1 points; onALF-
+World search, the stronger 4B models (Qwen3.5-
+4B, AgentDecision-4B, and both Any-DP heads)
+plateau at 38–44% due to missing room priors.
+Calibration objective analysis.OnDev, our 4B
+System-1 achieves lower negative log-likelihood
+(NLL) than commercial Jev and AgentDecision-4B
+(0.52 vs. 0.58 and 0.69) at 0.07 expected calibration
+error (ECE). Replacing label smoothing (ϵ= 0.1 )
+with hard-label cross-entropy (ϵ= 0 ) or CE + Brier
+leaves offline accuracy nearly unchanged (within
+0.5 points; Table 3c) while pushing </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +558,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

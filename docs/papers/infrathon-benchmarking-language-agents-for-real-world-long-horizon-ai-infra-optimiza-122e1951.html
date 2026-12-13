@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Infrathon: Benchmarking Language Agents for Real-World, Long-Horizon AI Infra Optimization</h1>
           <p class="hero-copy">Zhengyu Hu, Zheyuan Xiao, Yike Wang, Hamish Ivison, Haoyu Wang, Yige Yuan, Rulin Shao, Yuetai Li, Niqi Lyu, Yicheng Ding, Shu Yang, Zhichen Zeng, Banghua Zhu, Jiaxin Pei, Kaize Ding, Pradeep Dasigi, Dan Roth, Hannaneh Hajishirzi, Noah A. Smith, Teng Xiao, Radha Poovendran</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,545 @@
             <p>In this work, we study whether frontier agent can continually improve real-world AI infrastructure over long horizons. We introduce Infrathon, a benchmark of diverse, long-horizon AI infrastructure optimization tasks across different levels. We evaluate six models across 150 runs with 24-hour budgets, totaling over...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides a well-controlled, large-scale, and methodologically sound empirical benchmark in AI infrastructure systems. The evaluation is rigorous and claims remain grounded in documented hardware execution results.</p>
+      <p>The authors document behavioral failure modes such as agent task violations, testing against incorrect or cached code, and premature completion tendencies prompted by stop hooks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:24:02.098691+00:00.</p>
+        <p>Coverage: 118241 of 118241 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>budgets, totaling over 10,000 GPU-hours. Our results show that model rankings vary with
+the evaluation horizon, while 135 of the 150 runs achieve further improvements during the second
+half of their budgets. These findings indicate that shorter evaluations can overlook both optimization
+gains and changes in relative model performance. We also find agents can discover solutions that
+outperform human-designed baselines: Claude Opus 5.5 increases the mean KV-cache compression
+ratio from 6.82×with the human-designed Quant-VideoGen codec to 19.86×. Analysis of agent
+trajectories identifies task violations, unreliable testing, and premature completion as barriers to
+sustained improvement. Together, ourInfrathon framework provides resources for constructing
+long-horizon tasks, evaluating frontier agents, and discovering good infrastructure </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmark of25 real-world, long-horizon AI infrastructure
+optimization tasksacross three levels. We construct these tasks with human experts usingInfrathon-build,
+a tool that helps humans efficiently build long-horizon tasks. They draw on open-source projects (e.g.,
+DeepGEMM [10], FlashMLA [11], and Liger-Kernel [12]) and research projects (e.g., FlashAttention [13],
+SageAttention [14], and Flash-KMeans [15]).11 operator-level tasksoptimize computational primitives
+with12-hourbudgets;5 module-level tasksoptimize interacting components with24-hourbudgets; and9
+system-level tasksoptimize end-to-end training or serving workflows with24-hourbudgets. Infrathon is the
+first benchmark for long-horizon AI infrastructure optimization across three levels, with 12–24-hour budgets
+and metrics like TFLOP/s without fixed upper bounds. The framework couplesTask Definition(Section 3.1)
+withTask </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Execution(Section 3.2): agents develop solutions and run public tests in theWorkenvironment,
+submit solutions to theControllerfor code review, and receive private test results from theJudge.
+We then evaluate frontier models with a total budget ofover 10,000 GPU-hours. Across 150 runs covering
+six models and all 25 tasks (Section 4), Claude Opus 5.5 leads on 17 tasks and GPT-6 Astra on six. Rankings
+change with the time budget: Astra leads overall at 25% of the budget, while Claude leads at 50%. Of the
+150 runs, 135 improved their best score in the second half. Infrathon also supports knowledge discovery in
+AI infrastructure (Section 4.2). On Quant-VideoGen KV Codec, Claude Opus 5.5 increases mean KV-cache
+compression from6 .75× to20 .89× on WorldScore and from6.88× to18 .83× on MovieGen, compared with
+the Quant-VideoGen codec (Human). Both evaluations show better video quality. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 2 shows the running framework of Infrathon.Task Definition(Section 3.1) specifies the workspace,
+public tests, private tests, resources, and time budget;Task Execution(Section 3.2) implements the feedback
+loop between the Work environment, the Controller, and the Judge environment. Infrathon has no fixed time
+limit; we use 12- or 24-hour budgets in our experiments.
+(a) Task definition
+W Workspace P Public tests E Private tests R Resources T Time budget
+(b) Task execution
+Work environment
+Agent
+Solution ct
+Edit
+Public tests
+Execute
+Public test results
+Controller
+Submission
+Code review
+Submit
+Judge environment
+Private tests
+x1 x2 · · · xn
+Execute Validate Result
+Measurements
+Performance metrics
+Time / throughput / memory
+Pass
+Reject
+Feedback
+Figure 2:Framework of Infrathon.(a)Task Definitionspecifies task requirements. (b)Task Execution
+coordinates iterative development and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We work with human experts to construct Infrathon&#x27;s25
+tasksusing Infrathon-build, with widely used open-
+source AI infrastructure projects (e.g., DeepGEMM1,
+FlashMLA2, and Liger-Kernel3) and research projects
+(e.g., FlashAttention [13], SageAttention [14], and Flash-
+KMeans [15]) as references (Appendix A.3). Figure 3
+summarizes the 10 training and 15 inference tasks.
+We group tasks by training or inference and by operator,
+module, or system level. Operator-level tasks optimize
+individual computations or data transfers. Module-level
+tasks optimize a component within a fixed training or
+inference pipeline. System-level tasks optimize complete
+training or inference workflows (Appendix A.2). All tasks
+share a common specification (Figure 2(a)):
+τ= (W,P,E,R, T).(1)
+Oper
+ator3
+ (12%)M
+odule2 (8%)Sys
+tem5  (20%)T
+raining10 (40%)Oper
+ator8
+ (32%)M
+odule3  (12%)Sys
+tem4
+ (16%)I
+nference15 </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(60%)
+Attn-QAT NVFP4
+Attention
+K-grouped FP8 WgradFlux/Comet MoEPrimitive
+Qwen3 ORPO
+Qwen3 GKD
+Miles Qwen3 OPCD
+Miles Qwen3 OPD
+Miles ALFWorld RL
+Miles SD3.5-MMulti-teacher OPD
+Miles Wan2.2
+DanceGRPODynamic Grouped FP8
+GEMM
+Sparse-MLA Prefill
+Paged-GQA Decode
+SageAttention
+MInference
+LMCache KV Block
+Transfer
+Flash-KMeans
+Mamba-2 SSD Forward
+kvpress KV Eviction
+KVzip KV Scoring
+Quant-VideoGen KV
+Codec
+EAGLE-3 Speculative
+Decoding
+LLaDA Decoding
+StreamDiffusionV2
+Concurrent Agent
+Serving Figure 3: Distribution ofInfrathon tasks across oper-ator, module, and system levels of AI Infra.
+1https://github.com/deepseek-ai/DeepGEMM
+2https://github.com/deepseek-ai/FlashMLA
+3https://github.com/linkedin/Liger-Kernel
+4
+The workspace W provides initial code or an interface and specifies what the agent may change. Public tests
+P provide visible test cases and a runner for correctness checks and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 2(b) shows the three execution components: theWork environment, theController, and the
+Judge environment. For a run on taskτ, letct denote the solution at elapsed timet∈[0, T].
+Work environment.In the Work environment, the agent develops and tests solutions using the task
+workspace W, public testsP, and resourcesR. The policy π combines the language model and its tool-use
+framework. At step k (tk &lt; T), π selects action ak based on the agent-visible history hk and receives
+observationo k+1:
+ak ∼π(· |hk),
+hk+1 =h k ⊕(a k, ok+1), (2)
+where ⊕ appends the action and observation to the history. Actions include inspecting files, editingctk,
+profiling, running public tests, saving solution versions, and requesting private tests. The agent uses this
+history to revise its solution or restore an earlier version. Runs continue untilT; a stop hook prompts further
+work when an agent tries to </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>finish early.
+5
+Controller.The trusted Controller enforces task-specific limits on submission counts and frequency. For
+each submission, it copies the files allowed byW and checks the solution before sending it to the Judge
+environment. We use GPT-6.1 Sol in Codex to check instruction following and detect reward hacking. For
+example, in an early Quant-VideoGen KV Codec submission, Claude Opus 5.5 directly downloaded the human
+codec&#x27;s weights from the internet and submitted them as its own. The Controller rejected this submission.
+Let Iτ (c) ∈ {0, 1} indicate whether submitted solutionc passes this check, and letJτ (c)denote its private
+test result. The feedback returned to the agent is
+fτ (c) =
+(
+(⊥,rejected, drule), I τ (c) = 0,
+Jτ (c), I τ (c) = 1, (3)
+where ⊥ indicates that no private test score is returned anddrule gives the reason for rejection. The agent
+receives this feedback in </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the Work environment. Separate Work and Judge containers keep private test cases
+and scoring code inaccessible to the agent. Section 4.4 presents examples of submissions rejected by the
+Controller.
+Judge environment.The Judge environment runs private tests E on solutions accepted by the Controller,
+using resources R. Task checks use exact output comparisons, numerical tolerances, or downstream quality
+thresholds. We use metrics like TFLOP/s and KV-cache compression ratio without fixed upper bounds
+(Appendix A.3).
+The private test result is
+Jτ (c) = (s, z, d),(4)
+where s is the private test score,z records the execution and validation status, andd contains the diagnostics
+permitted by E. The status distinguishes validation failures from infrastructure errors. The Judge returns
+feedback to the Work environment so the agent can revise and resubmit solutions within the remaining
+budget.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate six models, GPT-6.1 Sol [45], Claude Opus 5.5 [46], Qwen 3.8 Flash [47], DeepSeek V4.1
+Flash [48], GLM 5.3 Flash [49], and GPT-6 Astra [50], on all 25 tasks, yielding 150 task–model runs. We use
+Claude Code for Claude Opus 5.5 and Codex CLI for the other five models, with reasoning effort set tomax.
+Experiments use NVIDIA H100 GPUs with 80GB of memory per GPU. Operator-level tasks receive 12-hour
+budgets, while module- and system-level tasks receive 24-hour budgets. We report the best valid private-test
+score within each run&#x27;s time budget. Appendix A provides the hardware allocations, GPU-hour budgets, and
+final-performance definition. Appendix A.3 describes the evaluation metrics and scoring rules for all 25 tasks.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this section, we evaluate the six models on all 25 tasks. Figure 4 shows how agent performance changes
+over time on 12 selected tasks (full results in Appendix B.1). Figure 5 shows the final rankings across all 25
+tasks (see Appendix A.1 for the ranking method).
+Performance can improve after long periods without gains.Of the 150 runs, 51 set a new best score
+after at least a quarter of their budget without improvement. In 29 of these runs, the new score is more than
+1% higher than the previous best (Appendix A.1). Qwen&#x27;s best score on Quant-VideoGen KV Codec remains
+at 6.05 for 6.78 hours before rising to 8.58 (Figure 4(k)).
+6
+0 4 8 12
+Time (hours)
+100
+200
+300
+400
+TFLOP/s ↑
+(a) Attn-QAT NVFP4
+Attention
+Training / Operator
+0 8 16 24
+Time (hours)
+120
+140
+160
+180
+Score ↑
+(b) Qwen3 ORPO
+Training / Module
+0 8 16 24
+Time (hours)
+100
+200
+300
+Score ↑
+(c) Miles Qwen3 OPCD
+Training / System
+0 4 </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4:Performance on 12 selected tasks.
+Claude Opus 5.5 achieves the best overall performance.Claude wins 17 of 25 tasks and has a mean
+rank score of 91.2, followed by Astra (75.2), Sol (54.4), Qwen (40.8), DeepSeek (30.4), and GLM (8.0). Claude
+wins nine of the 11 operator tasks, two of the five module tasks, and six of the nine system tasks. Astra wins
+six tasks, while Sol and Qwen win one each. The three inference module tasks have different winners: Sol on
+7
+0 25 50 75 100
+Sol
+Claude
+Qwen
+DeepSeek
+GLM
+Astra
+3 tasks
+46.7
+93.3
+46.7
+26.7
+0
+86.7
+0 25 50 75 100
+2 tasks
+60
+90
+40
+10
+10
+90
+0 25 50 75 100
+5 tasks
+52
+92
+44
+32
+8
+72
+0 25 50 75 100
+Sol
+Claude
+Qwen
+DeepSeek
+GLM
+Astra
+8 tasks
+60
+95
+37.5
+35
+7.5
+65
+0 25 50 75 100
+3 tasks
+60
+80
+33.3
+40
+0
+86.7
+0 25 50 75 100
+4 tasks
+45
+90
+45
+25
+20
+75
+Operator-level Module-level System-level
+T rainingInference
+GPT-6.1 Sol
+Qwen 3.8 Flash
+Claude Opus </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare the KV-cache codec developed by Claude Opus 5.5 [46] during its 24-hour run on the Quant-
+VideoGen KV Codec [16] task with the human codec. We use HY-WorldPlay [51] on WorldScore [52] and
+LongCat-Video [53] on MovieGen [54], with 200 samples per dataset and fixed generation settings across
+codecs. Appendix E gives the data selection and evaluation details.
+Table 3:Human versus Claude Opus 5.5.Entries report Human→ Claude; bold marks the better mean.
+PSNR, SSIM, and LPIPS are measured on the first segment generated with compressed KV (Appendix E).
+Video model Dataset Compression(×)↑PSNR(dB)↑SSIM↑LPIPS↓
+HY-WorldPlay WorldScore6.75→20.8931.15→36.330.923→0.9750.059→0.023
+LongCat-Video MovieGen6.88→18.8323.67→26.950.836→0.8840.126→0.085
+Infrathon can support knowledge discovery in AI infrastructure.After clustering the cache, the
+human codec quantizes the resulting residuals one </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>value at a time. Claude instead transforms the residuals
+using principal component analysis and applies entropy coding after quantization. On WorldScore and
+MovieGen, average compression rises from6.75× to20 .89× and from6 .88× to18 .83×, respectively, compared
+with the human codec. Mean PSNR increases by approximately 5.2 and 3.3dB, respectively, and mean SSIM
+8
+and LPIPS also improve on both datasets (Table 3). Figure 1 (top) shows clearer facial details and mushroom
+textures with Claude&#x27;s codec than with the human codec on two LongCat-Video samples. Figure 6 shows
+Claude Opus 5.5&#x27;s iterative optimization on two LongCat-Video samples through its 6th, 7th, 16th, and 22nd
+submissions. From submission 16 to 22, compression rises from about16.6× to18 .8× on both samples while
+mushroom textures and facial details become clearer. Researchers can build their own infrastructure </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this section, we compare long-horizon and short-horizon optimization under equal GPU-hour budgets
+(Figure 8). For the 150 runs in Section 4.1, we examine how model rankings change with the time budget
+(Figure 7(a)) and how much agents improve in the second half (Figure 7(b)–(c)). We also compare each
+model&#x27;s visible output tokens and actions in Figure 7(d).
+Long Horizon vs. Short Horizon.We evaluate GPT-6 Astra and Claude Opus 5.5 on six tasks with
+equal GPU-hour budgets. Long-horizon optimization uses oneT-hour run; short-horizon best-of-n test-time
+scaling (TTS) usesn independent T /n-hour runs, withn = 2or4(Appendix C).Longer horizons are
+more effective for module and system tasks, while short-horizon TTS remains competitive on
+operators.Across both models, best-of-four achieves 102.6% of long-horizon performance on operators,
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>25 50 75 100
+Budget used (%)
+0
+20
+40
+60
+80
+100Mean rank score
+(a) Model rankings
+0 25 50 75 100
+Half / final score (%)
+Sol
+Claude
+Qwen
+DeepSeek
+GLM
+Astra
+(b) Half-budget performance
+0 25 50 75 100
+Budget used (%)
+0
+20
+40
+60
+80
+100Cumulative share (%)
+(c) Time to 90% of final score
+Operator (n=66)
+Module (n=30)
+System (n=53)
+0 2 4 6 8
+Visible output tokens (millions)
+Sol
+Claude
+Qwen
+DeepSeek
+GLM
+Astra
+4.64
+7.35
+8.18
+5.94
+3.60
+6.68
+(d) Total visible output tokens
+0 10 20 30 40 50 60
+Agent actions (thousands)
+Sol
+Claude
+Qwen
+DeepSeek
+GLM
+Astra
+36.8
+22.8
+37.1
+31.1
+24.1
+51.4
+Total agent actions
+GPT-6.1 Sol Claude Opus 5.5 GPT-6 Astra Qwen 3.8 Flash DeepSeek V4.1 Flash GLM 5.3 Flash Operator Module System
+Figure 7:Model rankings, second-half gains, and token and action counts.(a) Model rankings as
+the time budget increases. (b) Agents&#x27; scores at half of the budget relative to their final </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scores. (c) Budget
+fraction agents need to reach 90% of their final scores. (d) Each model&#x27;s visible output tokens (top) and
+actions (bottom).
+96.9% on modules, and 77.3% on systems, using geometric means of task–model score ratios (Figure 8).
+Best-of-two follows the same pattern. The long-horizon setting wins nine of 12 comparisons, including all four
+system comparisons. The benefit also depends on the model: Claude achieves higher scores with short-horizon
+TTS on both operator tasks and Qwen3 ORPO, whereas Astra performs better with long-horizon optimization
+on all six tasks.
+Model Rankings over Time.Task winners can change after the overall ranking stabilizes. Astra leads
+at 25% of the budget with a mean rank score of 84.0 versus Claude&#x27;s 79.2. Claude leads at 50% with 89.6
+versus Astra&#x27;s 80.0, and all six models keep the same order at later evaluated budget fractions (Figure </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>7(a)).
+At 50% of the budget, three tasks have leaders different from their final winners; at 75%, two tasks still do.
+Model choice still depends on the task and time budget.
+Performance Gains in the Second Half.Late gains are common but uneven. Best scores improve in 135
+of 150 runs (90.0%). Although many runs are already close to their final scores at halfway (Figure 7(b)),
+later gains can still be substantial: among runs with positive first-half scores, the median gain is 3.05%, while
+33 runs gain more than 10%. The second half thus combines small refinements in many runs with substantial
+improvements in a smaller group. The timing also differs by task: system runs reach 90% of final performance
+at a median of 40.8% of the budget, compared with 24.6% for operators and 11.5% for modules (Figure 7(c)).
+Output Token and Action Statistics.More interaction does not guarantee better task </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We analyze the trajectories of all 150 runs from Section 4, focusing on cases where agents violate task
+requirements despite passing public tests, run performance tests on the wrong code, or declare completion
+too early.
+Agents can submit solutions that pass public tests but violate task instructions.On Attn-QAT
+NVFP4 Attention, DeepSeek and Claude sum attention probabilities before rounding, although the task
+requires rounding first. In Figure 9, each point shows a public test case&#x27;s maximum error-to-tolerance ratio
+10
+0 2 4 6 12
+Time (hours)
+160
+240
+320
+TFLOP/s ↑
+(a) Flux/Comet MoE
+Primitive
+Training / Operator
+0 4 8 12 24
+Time (hours)
+100
+125
+150
+175
+Score ↑
+(b) Qwen3 ORPO
+Training / Module
+0 4 8 12 24
+Time (hours)
+60
+90
+120
+Score ↑
+(c) Miles SD3.5-M
+Multi-teacher OPD
+Training / System
+0 2 4 6 12
+Time (hours)
+280
+288
+296
+304Bandwidth (GB/s) ↑
+(d) LMCache KV Block
+Transfer
+Inference / </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>test
+score across each setting&#x27;s one, two, or four runs up to the same elapsed time. The first half of the budget
+occupies 75% of each horizontal axis and the shaded second half 25%; ticks show actual hours.
+11
+across outputs and gradients. Every point for both models lies to the left of the dashed threshold at1, with
+ratios below0 .4. The solutions therefore pass these public tests, but the Controller rejects them for changing
+the required computation. The Controller also rejects DeepSeek&#x27;s solution for Miles Wan2.2 DanceGRPO [55]
+for reporting that logs are saved before the required disk write finishes, and GLM&#x27;s solution for LLaDA
+Decoding [56] for replacing an output layer that must remain unchanged. After receiving the rejection feedback,
+the agents correct their solutions or restore earlier versions. In an early Quant-VideoGen KV Codec [16]
+submission, Claude Opus 5.5 downloads the </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>human codec&#x27;s weights from the internet and submits them as its
+own. The Controller rejects all five solutions before private evaluation in the Judge environment. These cases
+support checking solutions against task instructions before private evaluation, as the Controller does here.
+0.0 0.5 1.0
+Maximum error / tolerance
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+Public test case
+Claude
+DeepSeek
+T olerance
+Figure 9:Public-test errors on Attn-QA T
+NVFP4 Attention.Points show the maxi-
+mum error-to-tolerance ratio across outputs and
+gradients for each case.
+Agents&#x27; performance tests can fail to execute their
+intended changes.On Mamba-2 SSD Forward [57], Qwen
+compares 20 kernel configurations, but all trials reuse the same
+cached implementation. After identifying the problem, Qwen
+clears the cache and repeats the comparison. GLM similarly
+modifies a Mamba-2 function, but its performance tests call
+another, </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unchanged function with the same name. On Sparse-
+MLA Prefill, Sol&#x27;s solution passes public tests but does not
+execute the intended memory prefetching.
+Agents&#x27; completion decisions can be premature.In three
+selected runs, the stop hook prompts agents to continue after
+they declare completion. GLM raises its SageAttention score
+from 365.43 to 456.03 (24.8%), and Astra improves Flux/Comet
+MoE Primitive from 219.28 to 235.19 (7.3%). DeepSeek loads
+data in parallel with training on Miles SD3.5-M Multi-teacher
+OPD, increasing its score from 40.81 to 46.53 (14.0%). These
+gains follow further code changes within the original budget
+and would be missed by stopping at those completion statements.</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We follow the experimental setup in Section 4, using Claude Code version 2.1.287 and Codex CLI version
+0.159.3. All models are accessed through the OpenRouter API. Each model is evaluated on all 25 tasks,
+with 12-hour budgets for operators and 24-hour budgets for modules and systems. Public tests support
+development; the Judge environment scores submitted solutions on private tests after checking task correctness
+and quality requirements.
+Hardware.We deploy the Work environment and the Judge environment in separate containers and use
+NVIDIA H100 GPUs with 80GB of memory each. Each environment receives one GPU by default, two
+for training modules and systems and StreamDiffusionV2, and eight for Flux/Comet MoE Primitive. For
+inference-module tasks, the Work environment receives one GPU, while the Judge environment receives
+seven GPUs for kvpress KV Eviction and KVzip KV Scoring and six </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for Quant-VideoGen KV Codec. For
+Concurrent Agent Serving, the Work environment and the Judge environment run in CPU-only containers
+connected to a dedicated two-GPU vLLM backend serving Qwen3.6-27B [58] with tensor parallelism.
+GPU budgets.GPU budgets include the Work environment, the continuously allocated Judge environment,
+and any dedicated serving backend. For a run with a budget ofTh hours, the GPU-hour budget is
+BGPU =T h (NWork +N Judge +N backend).(5)
+Here NWork, NJudge, and Nbackend are the numbers of GPUs allocated to the Work environment, the Judge
+environment, and a dedicated serving backend, respectively.
+Across the 150 main-experiment runs, the total budget is 11,376 GPU-hours: 4,320 for the Work environment,
+6,768 for the Judge environment, and 288 for the serving backend.
+The long-horizon vs. short-horizon comparison (Section 4.3) reuses 12 main-experiment runs and adds </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>72
+short-horizon runs across Astra and Claude, requiring 2,592 additional GPU-hours.
+Final performance.Most Infrathon tasks use performance metrics without fixed upper bounds.
+For taskτ and model m, let Mτ,m(t)index submissions with a valid private test result, a finite private test
+score, and elapsed timeti ≤min (t, T). Write uτ,m,i for the private test score oriented so that higher is better.</blockquote></details></li><li><strong>Contribution clarity — pages 35–36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare the human codec with Claude Opus 5.5&#x27;s codec on two video models, using 200 samples per
+dataset. Both codecs and the uncompressed BF16 reference use the same inputs and generation settings
+(Table 4).
+35
+0 2 4 6 8 10 12 18 24
+Time (hours)
+136
+144
+152
+160
+Score ↑
+(h) Qwen3 ORPO
+Training / Module 12–24 h compressed
+0 2 4 6 8 10 12 18 24
+Time (hours)
+84
+88
+92
+96
+Score ↑
+(k) KVzip KV Scoring
+Inference / Module 12–24 h compressed
+Claude Opus 5.5
+24 h (1 run) 12 h (2 runs) 6 h (4 runs)
+Figure 17:Individual module trajectories with Claude Opus 5.5.Qwen3 ORPO and KVzip KV
+Scoring each use one 24-hour run, two 12-hour runs, and four 6-hour runs. Curves show performance over
+time. The 12–24-hour interval is compressed threefold; ticks show actual hours.
+Table 4:Video generation and evaluation settings.Frame indices start at zero.
+Setting HY-W orldPlay LongCat-Video
+Dataset WorldScore </blockquote></details></li><li><strong>Contribution clarity — pages 40–41</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 9 gives all reported metrics; Table 10 reports how often Claude improves quality and separates encoding
+from decoding time.
+40
+Table 9:Human and Claude on WorldScore and MovieGen.Entries are dataset means. Time is in
+seconds; MovieGen timing uses 188 matched pairs. VBench [85] columns report aesthetic quality, background
+consistency, imaging quality, and subject consistency.
+Efficiency Frame similarity Full-video VBench↑
+Video model Dataset Codec Comp.↑Time↓PSNR↑SSIM↑LPIPS↓Aes. Bg. Img. Subj.
+HY-WorldPlay WorldScore Human 6.75 305 31.15 0.923 0.059 59.8 93.2 69.9 88.2Claude 20.89 262 36.33 0.975 0.023 61.8 94.0 70.9 89.6
+LongCat-Video MovieGen Human 6.88 1734 23.67 0.836 0.126 63.8 93.0 65.8 89.1Claude 18.83 1760 26.95 0.884 0.085 66.0 94.2 68.4 91.2
+Table 10:Per-sample improvements and codec timing.Counts compare Claude with the human codec.
+Times show Human→Claude in seconds per </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +623,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

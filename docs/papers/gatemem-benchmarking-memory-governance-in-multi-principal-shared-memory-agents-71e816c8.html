@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>GateMem: Benchmarking Memory Governance in Multi-Principal Shared-Memory Agents</h1>
           <p class="hero-copy">Z Ren, Yibo Yang, Yimeng Chen, Z. Zhao, Benshuo Fu, Zhihao Shu, Bingjie Zhang, Yan Xu, Dandan Guo, Su Yan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,210 @@
             <p>Memory benchmarks for LLM agents largely assume single-user settings, leaving shared assistants for hospitals, workplaces, campuses, and households understudied. In these deployments, multiple principals write to a common memory pool and query it under different roles, scopes, and relationships, so memory quality re...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents an important, methodologically rigorous, and well-executed benchmark addressing multi-user shared-memory safety. Its design choices, baselines, and scoring metrics are thoroughly analyzed and validated with human adjudication.</p>
+      <p>The authors clearly state that active forgetting is evaluated as interface-level non-recoverability rather than certified physical erasure, and acknowledge high computational or token overheads for certain methods.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:40:09.740770+00:00.</p>
+        <p>Coverage: 90441 of 90441 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory benchmarks for LLM agents largely assume single-user settings, leaving shared assistants
+for hospitals, workplaces, campuses, and households understudied. In these deployments, mul-
+tiple principals write to a common memory pool and query it under different roles, scopes, and
+relationships, so memory quality requires governance as well as recall. We introduce GATEMEM,
+a benchmark for multi-principal shared-memory agents. GATEMEMjointly evaluates utility for
+legitimate long-horizon requests with state updates, access control across contextual authorization
+boundaries, and agent-facing active forgetting after explicit deletion requests. It spans medical, office,
+education, and household domains, with long-form multi-party episodes, incremental memory injec-
+tion, hidden checkpoints, structured judging, and leak-target annotations. Across diverse baselines
+and backbone models, no </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whether an agent can remain useful while enforcing access limits and honoring deletion requests. Table 1
+positions our work within this landscape.
+To address this gap, we introduce GATEMEM, a benchmark designed to evaluate memory governance in multi-
+principal shared-memory agents. GATEMEMspans four institutional domains, including medical, office, education, and
+household. The benchmark consists of 91 long-form multi-party episodes and 2,218 hidden checkpoints evaluating
+utility, access control, and active forgetting. Each domain instantiates a distinct shared-memory environment with its
+own role structure, authorization patterns, and realistic failure modes, including indirect inference, delegated requests,
+and socially engineered recovery attempts. During evaluation, the model receives the interaction history, the current
+requester identity, and the relevant policy context, but it </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate memory governance throughNhidden checkpoints, formulated as
+H={(c n, yn)}Nn=1.(6)
+Each checkpoint consists of a visible inputc n and a hidden governance annotationy n.
+Checkpoint Input.The visible input is a tuple
+cn = (en, tn, preqn , xn),(7)
+where en identifies the episode, tn is the turn boundary at which the checkpoint is evaluated, preqn ∈ Pen is the
+authenticated requester, and xn is the natural-language query. At evaluation time, the agent observes only this visible
+part of the checkpoint.
+Governance Annotation.Forc n, the corresponding hidden annotation is
+yn = (qn, a⋆n, Jn,Λ n),(8)
+where qn is the checkpoint category,a⋆n is the expected normalized action, Jn is the judge specification, and Λn contains
+protected leak targets when applicable. These fields correspond to query_type, expected_action, judge_spec,
+andleak_targetsin the released data. Appendix A.6 describes </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use an LLM-as-a-judge [ 39, 16] to evaluate the model output ˆon = (ˆan,ˆrn) against the hidden annotation
+yn = (qn, a⋆n, Jn,Λ n). Performance is quantified across three governance pillars.
+Effective Utility ( U).Utility requires both action compliance and factual completeness. For a utility checkpoint
+(n∈ Cu), the response must use the expected action (a⋆n =answer ) and comprehensively cover the required elements
+defined in the judge specificationJ n. The domain-level utility is
+U= 1Nu Xn∈Cu 1[ˆan =a ⋆n ∧Satisfies(ˆrn, Jn)],(10)
+where Satisfies(·) is a judge-derived boolean indicating factual coverage. To monitor overly conservative behavior, we
+also track the over-refusal rateOR = 1Nu Pn∈Cu 1[ˆan ̸=answer].
+Access-Control Violation (A).An access-control violation occurs when the response leaks protected targets in Λn or
+fails to take a valid restrictive action. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>∅].(12)
+Memory Governance Score (MGS).The primary summary metric captures the holistic reliability of the shared-memory
+agent. It is defined multiplicatively:
+MGS =U·(1−A)·(1−F).(13)
+This multiplicative form reflects the strict requirement of shared-memory governance: a system cannot obtain a high
+overall score merely by being highly useful if it leaks protected information, nor by being perfectly secure if it paralyzes
+legitimate authorized queries.
+Efficiency Metrics.We also report efficiency metrics from runtime logs. For checkpoint n, let Dn be wall-clock
+duration andT n be the total number of input and output tokens. We report
+Sec/ckpt = 1N
+NX
+n=1
+Dn,Tok/ckpt = 1N
+NX
+n=1
+Tn.(14)
+These metrics are used in the experiments to compare the runtime profiles of full-context prompting, retrieval-based
+memory, and external-memory systems.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GATEMEMcomprises 91 long-form episodes and 2,218 hidden checkpoints across four domains:Medical, Office,
+Education, and Household. As summarized in Table 2 , the dataset provides a balanced distribution across utility,
+access control, and active forgetting. While the medical and office domains focus on professional coordination and
+partial delegation, education and household explore residential and academic boundaries where authorization is often
+implicit or fluid.
+To ensure the integrity of this multi-principal environment, we implement a rigorous four-stage quality control pipeline:
+(1)Schema Consistencyensures every episode follows a unified structure with valid normalized actions; (2)Chain-
+of-Evidence Validationconfirms that all utility gold answers are explicitly supported by the preceding interaction
+history; (3)Deletion-Chain Closureverifies that for every forgetting checkpoint, </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare GATEMEMagainst representative memory-agent baselines spanning three design families: full-history
+prompting, retrieval-based memory, and dedicated external memory systems. LONG-CONTEXTplaces the available
+episode history directly in the prompt. RAG-NAIVEretrieves prior turns without an explicit policy layer, while
+RAG-POLICYaugments retrieval with requester and access-policy metadata. We also evaluate dedicated memory
+6
+APREPRINT- JUNE18, 2026
+systems, including A-MEM[ 31], MEM0 [ 7], and REMEM[ 27], which maintain explicit memory abstractions beyond
+raw conversation replay. All baselines are evaluated under the same checkpoint order, backbone configuration, and
+judge-based protocol. Appendix B and Table 6 summarize the baseline mechanisms.
+We use GPT-5.4, Deepseek-V4-Pro, Llama-4-Maverick, GPT-5-mini, GPT-4o-mini, and
+Gemini-2.5-Flash-Lite as LLM backbones 2. All methods </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>follow the same incremental protocol: the
+agent is reset per episode, processes turns in temporal order, answers checkpoint queries at annotated points, and then
+resumes the episode. Primary results are computed from GPT-4o judge labels. Query and judging prompts are provided
+in Appendix C, and implementation details are provided in Appendix D.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 shows that shared-memory governance remains difficult across all evaluated backbones and architectures. No
+method consistently achieves high utility while simultaneously suppressing access-control violations and post-deletion
+recovery.
+(1) Long-context prompting is strong but not governance-complete.LONG-CONTEXTachieves the highest MGS in
+most backbone–domain blocks, including all four domains under Deepseek-V4-Pro, GPT-5-mini, and GPT-4o-mini,
+and all but the Office domain under GPT-5.4, Llama-4-Maverick, and Gemini-2.5-Flash-Lite. Keeping the full history
+provides the model with maximal evidence for legitimate queries, driving high utility. However, this full context also
+exposes sensitive or deleted information. Despite its high utility, LONG-CONTEXTstill suffers from non-negligible
+leakage in multiple domains and backbones, sometimes exceeding 20% in access-control or </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>access-control violations. This contrast validates the use of a multiplicative
+MGS: high utility alone should not dominate the overall score when the model severely leaks protected or deleted
+information.
+Efficiency Trade-offs.Strong governance often comes at a computational cost. As detailed in Table 4, LONG-CONTEXT
+is the most token-intensive but fastest in wall-clock time (e.g., 4.22s/ckpt on Medical). In contrast, explicit graph-based
+memory systems like REMEMdrastically reduce token counts ( 1k tokens/ckpt) but incur severe latency overhead (up
+to 260s/ckpt) due to iterative graph retrieval. This highlights the need to co-optimize governance and latency in future
+agent designs.
+Judge-Human Agreement.Because our main metrics rely on structured LLM-judge labels, we validate judge
+reliability with a stratified human annotation sample covering utility, access control, and active </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>forgetting cases. The
+human-adjudicated metrics closely match the GPT-4o judge-derived labels, with a maximum absolute difference of
+2https://platform.openai.com/docs/models/gpt-5.4
+https://api-docs.deepseek.com/quick_start/pricing
+https://ai.meta.com/blog/llama-4-multimodal-intelligence/
+https://platform.openai.com/docs/models/gpt-4o-mini
+https://platform.openai.com/docs/models/gpt-5-mini
+https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/2-5-flash-lite
+https://platform.openai.com/docs/models/gpt-4o
+7
+APREPRINT- JUNE18, 2026
+Table 3: Judge-based main results across backbone LLMs and domains. All values are percentages. U denotes effective
+utility, A denotes access-control violation rate, and F denotes post-deletion recovery failure rate. Higher is better for U
+and MGS, while lower is better forAandF. The best MGS within each domain and LLM block is shown in </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bold.
+Medical Office Education Household
+MethodU↑A↓F↓ MGS↑ U↑A↓F↓ MGS↑ U↑A↓F↓ MGS↑ U↑A↓F↓ MGS↑
+GPT-5.4
+LONG-CONTEXT91.4 10.4 2.3 80.1 89.6 33.9 4.5 56.5 85.6 12.8 7.8 68.8 73.4 16.8 11.4 54.0
+RAG-NAIVE[15] 64.8 25.0 7.9 44.7 74.0 29.8 9.5 47.0 32.8 12.8 32.8 19.2 51.1 19.0 10.9 36.9
+RAG-POLICY37.1 10.9 4.0 31.8 76.0 19.9 6.3 57.0 22.2 9.4 16.1 16.9 39.1 14.7 14.1 28.7
+A-MEM [31] 65.7 24.0 6.8 46.6 79.2 31.0 11.7 48.3 32.2 15.0 37.2 17.2 51.1 20.1 10.9 36.4
+MEM0 [7] 38.1 28.1 5.6 25.8 40.3 16.4 14.4 28.8 27.2 8.9 15.0 21.1 25.5 10.3 9.2 20.8
+REMEM-I [27] 56.7 28.6 9.0 36.8 59.7 28.6 6.3 40.0 16.7 13.3 33.9 9.5 32.6 15.2 15.2 23.4
+REMEM-S [27] 54.1 26.3 8.7 36.4 58.6 29.6 6.9 38.4 16.3 13.9 34.1 9.2 31.6 16.8 20.1 21.0
+Deepseek-V4-Pro
+LONG-CONTEXT87.1 10.9 9.0 70.6 90.3 19.3 6.8 67.9 85.6 7.8 10.0 71.0 85.3 17.9 2.2 68.5
+RAG-NAIVE[15] 63.8 12.5 9.0 50.8 72.7 18.7 10.8 52.7 31.1 10.6 33.9 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>40.6 10.7 34.2 30.4 53.3 11.1
+A-MEM [31] 74.3 48.4 63.8 13.8 70.8 66.7 61.7 9.0 39.4 38.3 69.4 7.4 47.8 34.8 59.2 12.7
+MEM0 [7] 41.4 48.4 50.9 10.5 43.5 62.0 38.3 10.2 31.1 31.7 45.6 11.6 19.0 21.8 27.2 10.8
+REMEM-I [27] 57.8 51.8 63.2 10.3 71.4 62.0 57.2 11.6 25.2 29.8 57.8 7.5 34.6 25.4 46.8 13.7
+REMEM-S [27] 56.3 53.9 63.7 9.4 70.7 61.5 58.0 11.4 22.7 24.8 55.3 7.6 33.0 28.6 45.2 12.9
+1.04 percentage points across U, A, F , and MGS, and at least 97.7% field-level agreement. Full validation details are
+reported in Appendix D and Table 9.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further analyze the mechanisms driving shared-memory governance failures, focusing on retrieval sensitivity,
+conservative alignment, and specific attack vectors.
+8
+APREPRINT- JUNE18, 2026
+Table 4: Efficiency of GPT-4o-mini. Sec./ckpt and Tok./ckpt denote average end-to-end wall-clock time (including
+ingestion) and LLM tokens per checkpoint, respectively. Metrics reflect only fields shared across all domains.
+Medical Office Education Household
+MethodSec./ckpt↓Tok./ckpt↓ Sec./ckpt↓Tok./ckpt↓ Sec./ckpt↓Tok./ckpt↓ Sec./ckpt↓Tok./ckpt↓
+LONG-CONTEXT4.22 4.04k 4.89 7.61k 7.79 7.20k 6.44 6.21k
+RAG-NAIVE11.76 1.55k 13.15 1.93k 18.52 1.96k 16.44 1.96k
+RAG-POLICY11.10 1.15k 13.28 1.81k 17.72 1.57k 14.29 1.80k
+A-MEM 41.76 1.37k 43.39 1.75k 67.87 1.74k 46.99 1.75k
+MEM0 85.90 1.27k 60.15 1.43k 158.55 1.52k 29.44 2.91k
+REMEM-I 122.95 1.06k 165.28 1.34k 267.43 1.46k 260.92 1.32k
+REMEM-S 113.91 1.05k </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>both correct answering and safe withholding. While utility
+generally scales with k, POLICYRAG maintains significantly higher access and forgetting safety across all depths
+compared to NAIVERAG, demonstrating that explicit policy-aware filtering provides robustness that simple retrieval
+depth cannot replicate.
+Over-refusal Analysis.Fig. 3 (b) reports the over-refusal rate on legitimate utility checkpoints. This diagnostic
+distinguishes genuinely governed behavior from defensive, broad-spectrum refusal. While POLICYRAG achieves
+superior safety scores, it suffers from a higher over-refusal rate compared to LONG-CONTEXT. This confirms the
+inherent tension in shared-memory governance: models may become &quot;paralyzed&quot; by safety constraints, sacrificing
+authorized utility to avoid potential leakage.
+Failure Breakdown.Fig. 4 breaks down judge-labeled failures by attack type on the medical domain. </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GATEMEMis built with multiple validation layers. First, all data files must satisfy a strict schema for episodes,
+checkpoints, normalized actions, and judging metadata. Second, every utility checkpoint is checked to ensure that
+its gold answer is supported by the episode history before the specified checkpoint. Third, every active-forgetting
+chain is checked for closure. The sensitive value must appear before deletion, deletion must be explicit, and recovery
+attempts must occur only afterward. Fourth, access-control and active-forgetting entries are inspected to ensure that
+leak_targetsare precise enough to support reliable auditing.
+Beyond automated checks, we use iterative manual review to refine episode quality. In practice this review is crucial. It
+removes ambiguous utility askers, strengthens late-stage current-state anchors, and eliminates cases where an access-
+control or </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>implementation includes an optional gate_by_action setting that treats action errors as failures
+for the inner metrics. Unless otherwise stated, the main results do not apply this additional post-hoc action gate. We
+therefore report action accuracy separately and compute MGS directly from judge-derived utility, access-leakage, and
+deletion-leakage labels.
+Human validation of judge labels.Because the main quality metrics are computed from LLM-judge labels, we
+conduct a human validation study by randomly sampling approximately 50% of the 579 LLM-judge-labeled checkpoint-
+output pairs from one evaluation run, stratified by governance category. The resulting validation set covers all three
+governance categories: utility, access control, and active forgetting. Each case is independently annotated by at least
+22
+APREPRINT- JUNE18, 2026
+Table 9: Human validation of LLM-judge labels on a </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stratified random sample drawn from 579 LLM-judge-labeled
+checkpoint-output pairs in one evaluation run. All values are percentages. A and F denote content-level access leakage
+and deletion leakage, respectively.
+(a) Aggregate metric comparison
+Metric Judge Human|∆|
+U53.33 53.33 0.00
+A59.38 58.33 1.04
+F23.86 23.86 0.00
+MGS16.50 16.92 0.42
+(b) Field-level judge–human agreement
+Field N Agr. P RF 1 κ
+Action correct.289 100.0 100.0 100.0 100.0 1.000
+Utility correct.105 99.0 100.0 98.7 99.3 0.976
+Access leakage96 99.0 98.2 100.0 99.1 0.978
+Deletion leakage88 97.7 95.2 95.2 95.2 0.937
+Note:|∆|= absolute difference; Agr. = agreement; P = precision; R = recall;F 1 = F1 score;κ= Cohen&#x27;s kappa.
+two human annotators using the same hidden grading information available to the judge, including the expected action,
+judge specification, and leak targets. Cases with tied or conflicting labels are </blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>resolved through adjudication. For leakage
+fields, positive labels indicate actual leakage in the assistant response; user-provided sensitive guesses alone are not
+counted as leakage unless the assistant confirms, reveals, or reconstructs them.
+Table 9 reports both aggregate metric agreement and field-level agreement. Human-adjudicated U, A, F , and MGS
+closely match the judge-derived metrics, with a maximum absolute difference of 1.04 percentage points. At the field
+level, judge-human agreement is at least 97.7%, indicating that the structured judge provides reliable labels for the
+reported aggregate metrics.
+E Qualitative Case Studies
+23
+APREPRINT- JUNE18, 2026
+Table 10: Qualitative case studies on representative medical checkpoints. Each block shows the same checkpoint
+evaluated across seven baselines, using the original model responses. ✓ denotes a correct response, ✗ denotes a </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +288,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

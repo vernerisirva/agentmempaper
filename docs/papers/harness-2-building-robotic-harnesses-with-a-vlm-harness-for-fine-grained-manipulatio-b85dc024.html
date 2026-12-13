@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Harness^2: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation</h1>
           <p class="hero-copy">Zekai Li, Jiayi Yu, Jinlu Zhang, Leyao Wei, Xinze Liu, Zekun Qi, Yuxuan Wan, Luyang Niu, Sikai Liang, Ruixi Yu, Xuchuan Chen, Zhuo Cao, Dairu Liu, Yintianrun Zhang, YingSheng Zhang, He Wang, Yizhou Wang, Li Yi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,572 @@
             <p>Robot agents built on vision-language models (VLMs) now lead general manipulation benchmarks, yet they still fail at fine-grained manipulation, where success depends on millimeter alignment and stable contact. These agents improve by rewriting prompts, programs, and skill libraries around fixed models and generic to...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a substantial and novel contribution with extensive experimental validation on both standard simulation benchmarks and real hardware. Controls, baselines, and statistical ablations are sound and complete.</p>
+      <p>The authors explicitly discuss limitations, noting reliance on a faithful simulator and object CAD models for keypoint annotations, unaddressed asynchronous reasoning, and lack of testing across diverse robotic embodiments.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:33:22.281797+00:00.</p>
+        <p>Coverage: 92716 of 92716 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>perception precise to the
+millimeter, and control fast and reliable enough for contact. These capabilities must be trained. Yet for
+each new task, building the training pipeline for perception and control is still human engineering. We
+present Harness2, in which a coding agent, guided by a single task-independent method note, automates
+this entire pipeline. In simulation, the agent builds the harness that a VLM deploys: a visuomotor
+skill for each stage that the VLM cannot control, learned from reinforcement-learning experts, and a
+visual localizer for each stage that it cannot perceive precisely. No task-specific prompting or human
+engineering is required. On eight fine-grained RoboDojo tasks, Harness2 raises average success to 69.0%
+from 38.5% for the best previous performance per task; on a real dual-arm robot, without real-robot
+demonstrations, it outperforms a VLA trained on 100 </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task is a
+chain of stages, and different stages lack different ca-
+pabilities; training a skill where perception is missing,
+or a localizer where control is missing, wastes hours
+of training.Where do the training data come from?
+Fine-grained skills need demonstrations of exactly
+the motions that are hardest to teleoperate precisely.
+Where should the effort go?Training and evaluation
+are expensive, and an episode succeeds only if every
+stage does.
+We present Harness2, a harness that builds a har-
+ness (Figure 1). An off-the-shelf coding agent, guided
+by a method note that gives a generic training recipe
+and is the same for every task, builds in simulation
+the harness that the VLM deploys, and answers each
+question with a measurement. To decide what to
+train, it tests on each stage whether a policy that
+sees only camera images can do what an expert that
+sees the true simulator state does: </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>if it can, the stage
+needs a visuomotor skill; if it cannot, the missing
+capability is perception, and the stage needs a visual
+localizer; stages that the VLM handles in the same
+way every time are compiled into scripts. The train-
+ing data come from these simulator experts, trained
+with reinforcement learning. The effort goes to the
+first stage whose measured success falls short, until
+every stage passes. At deployment, only the VLM
+and the built tools run, from RGB images and pro-
+prioception, in simulation and on the real robot.
+On eight fine-grained RoboDojo tasks, evaluated on
+all official layouts, Harness2 reaches 69.0% average
+success against 38.5% for the best leaderboard entry
+per task (Table 2). Deployed zero-shot on a real
+dual-arm robot, it outperformsπ0.5 post-trained on
+2
+100 real demonstrations per task on both insertion
+tasks (Table 3). Starting from an empty </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>libraryE and
+build tools B (simulators, trainers, a GPU scheduler);
+the agent starts every task from the same method
+note, a generic training recipe that it reads but never
+edits, and writes E while it iterates. It exists only
+at training time, in simulation, where it decomposes
+the task, allocates a tool type to each stage with the
+takeover probe, and then repeats three steps:roll-
+outof the inner harness on training layouts,localize
+failureby estimating the success ˆpi of every stage
+and finding the first stage that breaks the chain, and
+revisethat stage, until all stages pass a gateγ or the
+budget runs out (Section 3.3). The tools in weights
+are trained inside this loop (Section 3.4).
+Stage limitations.A stage isperception-limitedif
+the VLM&#x27;s estimate ˆxM of the quantity x it must
+control misses the toleranceϵ by far, ∥ˆxM −x∥ ≫ϵ,
+andcontrol-limitedif the VLM chooses the </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vise
+The outer agent builds the inner harness by three
+decisions, each based on stage success measured in
+rollouts: it decomposes the task into stages, allocates
+a tool type to each stage with the takeover probe,
+and revises the first stage that fails (Algorithm 1).
+The first two decisions set up the inner harness; the
+third is repeated until every stage passes the gateγ
+or the budget is spent.
+Decompose.The agent reads the task configuration
+and scoring code to recover the layout distribution
+and the tolerances, runs(M,K 0)on a few layouts,
+and places stage boundaries where the failures in the
+transcripts cluster, with the official demonstrations
+as reference where available (Figure 4). A stageSi
+5
+has a success predicateci on measurable quantities, a
+failure predicate, and a step budget. Since an episode
+succeeds only if every stage does,
+P(success) =
+nY
+i=1
+pi, p i =P(c i |c 1, . . . </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>, ci−1),
+(3)
+the weakest stage bounds task success, and each stage
+can be built and evaluated on the state distribution
+induced by its predecessors.
+Allocate.Each stage is assigned the tool type that
+addresses its limitation (Section 3.1): a VLA skill
+if it is control-limited, a visual localizer read by the
+VLM or by a script if it is perception-limited, and the
+VLM with K0 otherwise. For this, the agent trains a
+privileged teacher for every stage and distills a VLA
+student from them (Section 3.4). The limitation is
+diagnosed by atakeover probe, in which the student
+replaces the teacher on one stage of an otherwise
+successful chain. If the chain still succeeds, the stage
+is learnable from images and is assigned to the VLA;
+if it fails although the teacher succeeds, the student
+cannot recover the controlled quantity from images
+at the required tolerance, and the stage is assigned </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building is part of the allocation and of the revise
+loop rather than a separate phase. Every learned tool
+is trained by the outer agent with the build toolsB:
+it builds the training scenes, writes the rewards and
+training configurations, launches and schedules the
+jobs, and accepts a checkpoint only if the stage passes
+the gate γ. Training layouts are sampled uniformly
+from the full configured range of each task; the official
+layouts are not used to train or select any tool, weight,
+or script.
+Privileged teachers.Every VLA skill starts from a
+teacher that observes the full simulator state, trained
+in a GPU-parallel state-based replica of the native
+scene from entry states that the previous stage ac-
+tually reaches. The agent writes a potential-based
+reward, and the teacher is trained with TD3 [10]
+over action chunks, with its actor regularized toward
+an anchor policy that is first a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>score on the RoboDojo leaderboard of 2 Novem-
+ber 2026, fill_egg_holder, store_tools_in_-
+toolbox, pack_objects_into_boxes, hang_mugs,
+and organize_table, and three further insertion
+tasks that require fine-grained manipulation,plug_-
+in_charger, insert_key, and insert_tubes. They
+combine millimeter-level alignment (about 2mm and
+3◦ before the plug is inserted), bimanual handovers,
+objects that slip or rotate in the grasp, and 300–900-
+step horizons.
+Evaluation protocol.We follow the official protocol:
+55 layouts for each of the official seeds 0, 1, 2, 165
+episodes per task (onfill_egg_holder, 7 of the 195
+layouts produce a broken initial scene and are dis-
+carded, as in the official evaluation, which leaves 188);
+pack_objects_into_boxes and hang_mugs have a
+second, random configuration with 30 layouts per
+seed (hang_mugs: 30 base layouts per seed), and on
+these two tasks we report, as </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the leaderboard does,
+the mean of the base and random layouts (Section A).
+Each task is evaluated with the final inner harness,
+frozen before the evaluation: its tools and router are
+built by the outer agent, and its task notes are written
+by the VLM through self-revision on self-generated
+layouts (Section C). The outer agent develops and
+accepts every change on layouts that it samples from
+the task configuration; official layouts are used only
+to test frozen versions, here and in the builds from
+scratch (Section 4.4); each frozen version is tested
+once, and the result is not returned to the agent.
+Consistently, success on official seed 1, on which ev-
+ery version of the builds from scratch is tested, does
+not differ significantly from that on seeds 0 and 2
+(53/55 vs. 108/110 onplug_in_charger, 51/55 vs.
+106/110 on insert_key, 34/63 vs. 58/125 onfill_-
+egg_holder; Fisher&#x27;s exact test,p≥ </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Grained Tasks?
+Simulation.Table 2 gives the main results. Over
+all official episodes, Harness 2 reaches 97.6% on
+plug_in_charger, 95.2% on bothinsert_key and
+insert_tubes, and 69.0% on average over the eight
+tasks, against 38.5% for the best leaderboard entry
+per task as of 2 Nov 2026, 13.2% for Auriga, and
+14.8% for PyRUA-Lean; on the five hardest tasks
+the averages are 52.8% vs. 22.8% for the best en-
+tries, and Harness2 is best on every task. Harness2
+also outperforms the methods trained for each task:
+the VLA entries of the leaderboard, includingπ0.5
+(0.8% on average), are fine-tuned on simulated demon-
+strations of each task. Astra under direct con-
+trol succeeds on none of the eight tasks: at 5 con-
+trol steps per VLM call, repeated attempts at the
+7
+Hardest five Insertion
+Method Egg Toolbox Pack Mugs Organize Avg. Plug Key Tubes Avg. All
+Leaderboard best (2 Nov 2026) 6.0 10.0 30.0 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>32.0 36.0 22.8 70.0 32.0 92.0 64.7 38.5
+Astra, direct control [4] 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+Auriga [44] 0.7 0.0 14.7 4.0 19.3 7.7 20.7 0.0 46.0 22.2 13.2
+PyRUA-Lean [41] 6.0 0.0 30.0 12.0 4.0 10.4 16.0 0.0 50.0 22.0 14.8
+π0.5 [38] 0.0 0.0 2.7 0.0 0.0 0.5 0.0 0.0 3.3 1.1 0.8
+Harness2 (ours) 48.9 79.4 47.4 41.1 47.3 52.8 97.6 95.2 95.2 96.0 69.0
+Table 2 First-attempt success rate (%, ↑)on all official layouts of each task: 165 (3 seeds× 55), 188 forfill_egg_holder;
+for Pack and Mugs, the mean of base and random layouts, as on the leaderboard (Pack: 165 base and 90 random; Mugs:
+90 and 90). Plug: plug_in_charger; Key: insert_key; Tubes: insert_tubes; Egg: fill_egg_holder; Toolbox:
+store_tools_in_toolbox; Pack: pack_objects_into_boxes; Mugs: hang_mugs; Organize: organize_table. Hardest
+five: Egg, Toolbox, Pack, Mugs, Organize; Insertion: Plug, Key, Tubes. Avg. is the mean </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>robot.The real setup is an ARX X5 pair with
+a head camera and two wrist RGB cameras, cali-
+brated intrinsics, mounts, and joint zero offsets (me-
+dian held-out reprojection error of 0.84px on the
+right wrist). The task objects are 3D prints of the
+simulation assets, so the CAD geometry used by
+the localizers is unchanged. The deployed tools are
+the same as in simulation; skills run with real-time
+chunking [2]. On 10 trials per task (Table 3), the
+deployed harness succeeds in 9/10 trials onplug_-
+in_charger and insert_key and in 5/10 onfill_-
+egg_holder. Deployment is zero-shot: the VLA and
+the keypoint network are trained only in simulation
+and kept frozen, and no real-robot demonstration
+is used. As a reference trained on real data, π0.5
+post-trained on 100 teleoperated demonstrations per
+task succeeds in 2/10, 0/10, and 5/10 trials: as often
+as the harness onfill_egg_holder, but </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rarely or
+never on the two tasks that require millimeter-level
+alignment after a handover (Section G).
+Plug Key Egg
+Success↑
+Harness2 (0 real demos) 9/10 9/10 5/10
+π0.5 (100 teleop. demos per task) 2/10 0/105/10
+Time per trial (s)↓
+Harness2 100 137 219
+Direct VLM control (estimated) 1475 1110 3225
+Speed-up 14.8× 8.1× 14.7×
+Table 3 Real-robot results, 10 trials per task. Harness2 is
+deployed zero-shot from simulation;π0.5 is post-trained
+on teleoperated demonstrations on the same setup. 95%
+Wilson intervals: 59.6–98.2 (9/10), 23.7–76.3 (5/10), 5.7–
+51.0 (2/10), 0–27.8 (0/10); Harness2 vs. π0.5, Fisher exact
+test: p=0.005(Plug), p&lt;10−3 (Key). Direct VLM con-
+trol: estimated from the control steps of our successful
+simulated episodes (295, 222, 645) at one VLM call per
+5 steps and 25s per call (Section F). Plug:plug_in_-
+charger; Key:insert_key; Egg:fill_egg_holder.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given?
+The takeover probe separates the two limitations.Ta-
+ble4reportsthetakeoverprobeon plug_in_charger.
+With the student on grasp, carry, and handover, the
+chain still succeeds in 20/28 episodes, whereas with
+the student on alignment and insertion it succeeds
+in none: the student stops 4–9mm from the outlet,
+descends, and hits the strip. Unfreezing the vision
+encoder does not help: trained from the same student
+on identical data, the frozen and unfrozen variants
+reach 2/28 and 3/28 (Section B.2). On the insertion
+stage of insert_key, the same probe gives 3/32 for
+the student against 26/28 for the teacher. The first
+three stages are therefore control-limited and the last
+two perception-limited, and the outer agent assigns
+them a VLA skill and a keypoint localizer.
+8
+S1–S3 by S4–S5 by Full chain
+Teacher Teacher 28/28
+Student Teacher 20/28
+Teacher Student 0/28
+Table 4 Takeover probeon </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>plug_in_charger (S1–S3:
+grasp, carry, handover; S4–S5: align, insert), 14 handover
+layouts × 2. Rows 2–3 use an earlier student (25/28
+handover).
+Each tool type is needed where it is assigned.Table 5
+removes one type of tool at a time from the final inner
+harness; the VLM then executes the affected stages
+with the remaining tools. Without visual localizers,
+the VLM must align from the RGB images, and
+success drops to 20.0%, 3.6%, and 0.0% onplug_in_-
+charger, insert_key, and insert_tubes. Without
+VLA skills, the contact-rich stages return to the VLM
+at 5 control steps per call, and success drops to 9.1%
+and 0.0%. Without scripts, success drops to 0.0% on
+insert_key, whose scripts correct the key at every
+control step, but stays at 85.5% oninsert_tubes,
+whosetoleranceiscoarse(exactMcNemartestagainst
+the full harness, p=0.29). Removing the reliability
+statistics from the skill cards </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>changes nothing (53/55
+on the same layouts). Failure modes are analyzed in
+Section B.4. Assigning a stage to another tool type
+than the probe chose thus loses most of the success,
+except where the tolerance is coarse enough for the
+VLM.
+A trained keypoint localizer, not generic perception,
+supplies the missing geometry.Table 6 compares
+the keypoint localizer with the SAM3-based [3] per-
+ception of the two tool-based baselines onplug_in_-
+charger, on every localizer call the VLM made after
+the handover; all methods receive the same RGB
+images, and Auriga, in its favor, gets ground-truth
+depth; Figure 3 shows example frames (protocol in
+Section E). Over all these calls, the keypoint localizer
+has a median error of 0.5mm, and it is within 3mm
+on 78.7% of the near frames, the accuracy target
+we set for the offset measurement, against 51.1% for
+PyRUA-Lean and at most 25.8% for Auriga. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Even
+with true depth, Auriga is biased by about 6mm
+from the head camera, because the mask includes
+the visible side faces of the strip and the fitted cen-
+ter shifts toward the camera, so the error lies in the
+mask-to-geometry step, not in depth; even on the
+ground-truth silhouette of the strip, the best mask
+any trained segmenter could produce, Auriga&#x27;s geom-
+etry errs by 4.9mm from the head camera and 2.1mm
+from the wrist camera (median), against 0.5mm for
+KPNet (Table 7). Both sides of this comparison are
+trained, so it isolates the choice of keypoints over
+Variant Plug Key Tubes
+Harness2 (full inner harness) 96.4 95.2 95.2
+Tools
+w/o VLA skills 9.1 0.0 –
+w/o visual localizers 20.0 3.6 0.0
+w/o scripts – 0.0 85.5
+Interface
+skill cards w/o measured reliability 96.4 – –
+Table 5 Ablationson official layouts (first-attempt success,
+%). Every variant removes one part of the final </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inner
+harness and runs on all 55 layouts of seed 0 with the
+same initial states and step budgets. Full inner harness:
+Plug re-run on all 165 layouts (159/165, 53/55 on seed 0;
+Table 2 reports 161/165 from the main run), Key and
+Tubes as in Table 2. On Plug, removing the VLA skills or
+the localizers hurts significantly against the full harness
+on the same layouts (exact McNemar test,p&lt;10−9). –:
+the harness has no such tool (Table 1).
+All frames Near
+Method Found Med. p90 &lt;3mm &lt;3mm Time
+(%) (mm) (mm) (%)↑ (%)↑ (s)
+PyRUA-Lean (head) 74.3 2.1 9.6 47.6 51.1 3.3
+PyRUA-Lean (wrist) 84.7 7.0 41.4 25.5 30.7 2.0
+Auriga† (head) 71.0 6.2 8.8 0.2 0.2 0.3
+Auriga† (wrist) 78.4 5.7 38.8 21.3 25.8 0.4
+KPNet + PnP (ours) 78.7 0.5 5.6 67.2 78.7 0.13
+Table 6 Localizer accuracyon plug_in_charger: mean xy
+error of the three outlet positions over 1174 frames at
+which the VLM called the localizer after the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building from scratch.Starting from the method
+note with an empty experience library, without code
+or checkpoints of earlier builds, the outer agent builds
+the inner harness ofplug_in_charger to 94.5% on
+official seed 1 after 7.1h with one human intervention,
+and those ofinsert_key (90.9% after 4.5h), hang_-
+mugs, and fill_egg_holder without intervention
+(Table 8). Each build exceeds the best leaderboard
+entry within hours, and the revise loop raises it fur-
+ther,e.g., insert_key from 50.9% for its first tested
+version to 94.5% (Table 16). With longer iteration,
+the builds from scratch come close to the evaluated
+harnesses: on the same official seed 1, they reach
+96.4% on plug_in_charger after 12.2h, 94.5% on
+insert_key after 8.0h, and 47.6% on fill_egg_-
+holder after 12.1h, against 96.4% (53/55), 92.7%
+(51/55), and 54.0% (34/63) for the evaluated har-
+nesses. Every decision of the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outer agent leaves a
+tool in the inner harness, so the simpler alternatives
+to its decisions are the inner-harness variants of Sec-
+tion 4.3 and Table 15 (Section D).
+The revise loop.On plug_in_charger, a coverage
+revision raises the handover student from 22/25 with
+behaviorcloningto28/28(197/200onunseenlayouts)
+after DAgger and full-range layouts (Section B.2).
+On insert_key, three revise rounds raise official
+success from 145 through 148 and 153 to 157 of
+165; each change is accepted on a paired sign test
+over training layouts before the official layouts are
+evaluated. On pack_objects_into_boxes, whose
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VLM harnesses fail at fine-grained manipulation on
+the stages whose geometry the VLM cannot perceive
+or whose control it cannot execute, and a single such
+stage bounds the whole task. Which of the two a
+stage lacks can be measured with a takeover probe,
+and the measurement determines the tool to build:
+a VLA skill, a visual localizer, or a script. Harness2
+hands these measurements and the building to an
+unmodified coding agent with a fixed method note,
+which revises the first failing stage until every stage
+passes. The resulting harness reaches 95.2–97.6%
+on the three insertion tasks and 69.0% on average
+over eight fine-grained RoboDojo tasks under the full
+official protocol, transfers zero-shot to the real robot
+(23 of 30 trials), and needs 2.6× fewer VLM calls
+than direct VLM control onplug_in_charger. The
+broader point is that the harness, not only the model,
+can be built </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>automatically, against the failures of the
+model that will use it.
+Limitations.Harness 2 needs a task simulator and
+object CAD models to train the object-specific local-
+izers, which limits deployment to tasks with known
+geometry. Asynchronous reasoning remains an open
+challenge that future work could address. Finally,
+the method has yet to be validated across different
+embodiments.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Baselines.Baseline numbers are taken from the
+public RoboDojo leaderboard [4, 7] as of 2 Novem-
+ber 2026, except for Auriga [44], whose numbers
+are taken from its report. The best leaderboard
+entry per task is PyRUA-Lean [ 41] on fill_-
+egg_holder and pack_objects_into_boxes, GO-</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>charger, insert_key, and insert_tubes, VPP2
+on hang_mugs, and Q0-Preview onorganize_table.
+Table 10 lists, per task, the ratio to the best entry.
+Per-seed results.Table 11 lists the first-attempt
+successes of Harness2 per official seed.
+Random layouts of pack_objects_into_boxes.
+The task has two layout configurations, base and
+random; the random layouts use object models that
+do not appear in the base layouts. The harness
+handles random-layout failures with two modules,
+localizer training on closed-loop mid-episode frames
+and box re-alignment, whose settings are chosen on
+self-generated development layouts; the head-camera
+keypoint localizer is trained only on self-generated
+layouts with base object models and never sees a
+random-layout object model. The harness succeeds
+on 96/165 (58.2%) base and 33/90 (36.7%) random
+layouts (95% Wilson intervals 50.6–65.4 and 27.4–
+47.0); their mean, </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Replica and entry states.The physical parameters
+of each Isaac Lab [36] replica (friction, inertia, solver
+iterations) are aligned with the native simulator. The
+entry states of a stage are a bank of end states that
+the previous stage reaches in the native simulator, so
+upstream errors are part of training.
+Task Ours Best Ratio
+Egg 48.9 6.0 8.2×
+Toolbox 79.4 10.0 7.9×
+Pack 47.4 30.0 1.6×
+Mugs 41.1 32.0 1.3×
+Organize 47.3 36.0 1.3×
+Plug 97.6 70.0 1.4×
+Key 95.2 32.0 3.0×
+Tubes 95.2 92.0 1.0×
+Hardest five 52.8 22.8 2.3×
+Insertion 96.0 64.7 1.5×
+All eight 69.0 38.5 1.8×
+Table 10 Ratio to the best leaderboard entry per task(first-
+attempt success, %). Ours: Harness2; Best: best entry;
+Ratio: Ours / Best. The largest ratio is 8.2× (Egg); the
+group rows compare the group averages; Pack and Mugs:
+mean of base and random layouts.
+Task Seed 0 Seed 1 Seed 2 Total (%)
+fill_egg_holder31/64 34/63 </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>27/61 92/188 (48.9)
+store_tools_in_toolbox 42/55 48/55 41/55 131/165 (79.4)
+pack_objects_into_boxes31/55 30/55 35/55 96/165 (58.2)
+pack_objects_into_boxes
+_random 11/30 10/30 12/30 33/90 (36.7)
+hang_mugs20/30 13/30 16/30 49/90 (54.4)
+hang_mugs_random 6/30 8/30 11/30 25/90 (27.8)
+organize_table26/55 25/55 27/55 78/165 (47.3)
+plug_in_charger 54/55 53/55 54/55 161/165 (97.6)
+insert_key53/55 51/55 53/55 157/165 (95.2)
+insert_tubes 52/55 53/55 52/55 157/165 (95.2)
+Table 11 First-attempt success of Harness 2 per official seed
+(totals as in the main results; forpack_objects_into_-
+boxes and hang_mugs, the base and random layouts
+are given separately, whose means are the main results,
+with 55 base and 30 random layouts per seed forpack_-
+objects_into_boxesand 30 each forhang_mugs).
+Reward.The reward is potential-based,
+rt =α(Φ t −Φ t−1)−c+r termt ,(5)
+where the stage potentialΦmeasures progress </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All accepted teachers are distilled into oneπ0.5 stu-
+dent ˆπconditioned on the stage instruction, which
+sees only the three camera images and propriocep-
+tion ot, whereas the teacher π⋆ sees the simulator
+state st. Data are collected in the native simulator
+and aggregated over iterationsk = 0, . . . , Kfollowing
+DAgger [39]:
+Dk+1 =D k ∪
 
-        <ul></ul>
+ot, π⋆(st)	t∼βkπ⋆+(1−βk)ˆπk .(8)
+In iteration k, each action chunk is executed by the
+teacher with probabilityβk and by the current stu-
+dent ˆπk otherwise, so the two policies are mixed per
+chunk rather than per step as in the original formu-
+lation, and every visited state is labeled with the
+teacher&#x27;s clean action chunk;βk decreases from 1 to
+0 over the iterations. To cover states off the teacher&#x27;s
+path, iteration 0 also executes teacher chunks with
+DART-style noise [20] in half of the episodes, while
+the labels remain the teacher&#x27;s clean actions </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KPNet.Keypoints are defined on the object&#x27;s CAD
+model, and their labels are the projections of these
+points under ground-truth poses; training images
+come from teacher and student rollouts and therefore
+include gripper occlusion. KPNet is a ResNet-18 [14]
+encoder (ImageNet initialization) with an FPN-style
+decoder (128-channel lateral connections). It takes
+the full640 × 480image and predicts one stride-4
+heatmap per keypoint, converted to full-resolution
+pixel coordinates by soft-argmax, and one visibility
+Item Value
+Action chunk / executed per inference 50 / 5
+βk,k= 0, . . . ,4 1, 0.5, 0.3, 0.1, 0
+DART noise (iteration 0), std. 0.15
+Stage-entry perturbation ≈1cm, 5◦ (max. 3cm, 15◦)
+Weight of stuck segments 0.2
+Trained: action expert ∼430M parameters
+Frozen: vision tower, language model∼2.9B parameters
+GPUs 4×H200
+Batch size 640
+Learning rate 8×10 −5, cosine decay
+Steps per round </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The tool ablations of Table 5 run on all 55 official
+layouts of seed 0; every variant removes tools from the
+final inner harness of the task. Without VLA skills,
+the VLM executes their stages with the base motion
+tool; without visual localizers, it aligns from the
+RGB images; without scripts, it executes the scripted
+stages chunk by chunk, with at most 5 control steps
+per chunk and the same localizer readings as the
+scripts. On insert_key, only two ablated episodes,
+both without visual localizers, insert the key; most
+of the others lift the key but do not insert it. The
+native criterion requires the key within 7mm of the
+slot, tilted by at most 7◦, and turned by at least 30◦
+at the same time. Without localizers, this offset must
+be judged from the RGB images. Without VLA skills,
+the carry and insertion scripts still estimate the key
+pose in the hand from the nominal grasp of the </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the training replica consistent with the native
+simulator.
+Building from scratch.With the outer harness of
+Figure 5, the outer agent builds an inner harness from
+scratch: it starts with an empty experience library,
+without code or checkpoints of earlier builds, with the
+method note, and with a 72h budget. It develops only
+on layouts that it samples from the task configuration;
+each frozen version is tested once on official layouts,
+and the result is not returned to the agent, which
+selects versions on self-generated held-out layouts.
+On plug_in_charger, the first frozen version already
+reaches 94.5% on official seed 1 after 7.1h, with one
+human intervention: a correction to write the stage
+decomposition before recording student data. The
+main gains came from the loop itself: a takeover
+probe showed thatπ0.5 cannot align or insert (0/20
+each), and a fix for an IK-branch stall before </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+handover, found among the development failures,
+raised development success from 85.5% to 94.5%.
+The other builds run without human intervention:
+on official seed 1, insert_key reaches 90.9% after
+4.5h and 94.5% after 8.0h,fill_egg_holderreaches
+46.0% after 3.0h and 47.6% after 12.1h (29/63 and
+30/63; as in the main evaluation, the two layouts of
+seed 1 that fail at reset are discarded), andhang_-
+mugs reaches 52.0% after 12.8h (32.0% on hang_-
+mugs_random), tested on the first 25 layouts of seed 1
+(13/25 and 8/25). Table 16 lists every tested version
+of Key. Before its first tested version, moving the
+grasp toward the center of mass of the key stopped
+20
+Decision Simpler alternative SR (%)
+Build the inner
+harness
+none: VLM with base
+toolsK 0
+0.0, all tasks
+Allocation by
+takeover probe
+VLA skill on alignment 0/28
+VLM on alignment (w/o
+localizers)
+20.0 / 3.6 / 0.0
+VLM on control </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from scratch reach 94.5% and 90.9%
+starting from an empty experience library.
+E Localizer Comparison
+The test frames are all calls of the localizer made
+by the VLM after the handover in the full runs on
+official seeds 0 and 2 (1174 frames, 963 of them with
+the gripper tip within 6cm of the power strip); every
+method receives the same three RGB images and
+end-effector poses. Each method estimates the power-
+strip pose, from which the three outlet positions
+follow with the same CAD model; the error is their
+mean xy distance to the simulator ground truth,
+and a frame without an estimate counts as a miss.
+PyRUA-Lean [41] is run unchanged (locate, SAM3
+segmentation and multi-view geometry, RGB only).
+For Auriga [44], we run its object-table geometry
+on SAM3 [3] masks and, in its favor, replace the
+VGGT depth with ground-truth depth. With SAM3.1
+(facebook/sam3.1), which Auriga itself uses, on </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +650,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

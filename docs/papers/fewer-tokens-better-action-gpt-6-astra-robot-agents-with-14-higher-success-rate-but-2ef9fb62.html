@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Fewer Tokens, Better Action: GPT-6 Astra Robot Agents with 14% Higher Success Rate but 65% Fewer Tokens</h1>
           <p class="hero-copy">Ruiyang Si, Jianxin Bi, Shunyu Yang, Rui Ni, Wenbo Huang, Qiang Wang, Shulong Jiang, Duomin Wang, Xiuyu Li, Haiwen Feng, Zhen Dong, Daquan Zhou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,236 @@
             <p>Vision language model (VLM) agents can control robots through visual feedback and action primitives, but repeated model invocations and redundant observations incur substantial token overhead. We introduce PyRUA-Lean, an interactive code-execution framework that couples feedback-driven primitive composition with sel...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript offers a rigorous, well-controlled comparative study with extensive quantitative evidence, clear ablations across multiple environments, and an honest account of failure modes and token-accounting nuances.</p>
+      <p>The authors document key limitations, including evaluation strictly within simulation environments, single-run execution per paired instance for the primary comparison, and specific contact-rich tasks where visual perception and lack of tactile feedback lead to failures.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:36:48.709679+00:00.</p>
+        <p>Coverage: 100926 of 100926 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Vision-language model (VLM) agents can control robots through visual feedback and action primitives,
+but repeated LLM calls and redundant observations incur substantial token overhead. We introduce
+PyRUA-Lean, an interactive code-execution framework in which the agent composes robot primitives,
+including vision-language-action (VLA) policies, into Python cells that check and retry locally and
+return only the images and state they request. Across 700 simulated task instances from LIBERO-
+PRO, RoboTwin 2.0, and RoboCasa365, it raises success from 63.1% to 71.7% over tool calling with
+the same GPT-6 Astra planner and primitives, using 49% fewer LLM calls and 65% fewer input
+tokens on jointly solved instances. On RoboDojo, without any VLA policy or privileged information,
+it reaches 51.6% average success rate (Score 58.2), 19.4 points above the top entry of the public
+leaderboard. Based on </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interactive code-execution interface
+for feedback-driven primitive composition and selective observation. The agent generates Python programs
+that compose robot primitives, check intermediate outcomes, and condition subsequent actions on execution
+feedback. Intermediate results remain available in a persistent program state, while only explicitly printed
+outputs and requested camera images are returned to the LLM. This allows the agent to handle intermediate
+execution steps without additional LLM calls and to control which observations enter its context.
+This report studies the interface from three sides (Figure 1).First, we compare it with tool calling under
+controlled conditions. PyRUA-Lean builds on RPent&#x27;s robot stacks and primitive implementations [48], and
+we compare it with RPent&#x27;s tool-calling agent under the same GPT-6 Astra planner, frozen VLA policies,
+evaluation task </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cells itself, using GRPO [35]
+with task success as the only reward, and call the resulting planner PyRUA-Lean Coder v0.1-4B.
+Our contributions can be summarized as:
+• PyRUA-Lean, a token-efficient code interface for robot agents.The agent composes robot primitives, VLA
+policies included, into Python cells that check outcomes, keep state, and return only the observations they
+request. With the same planner and primitives as tool calling, it raises success from 63.1% to 71.7% and,
+on jointly solved instances, uses 49% fewer LLM calls and 65% fewer input tokens (Section 3).
+• State-of-the-art results on RoboDojo.With GPT-6 Astra as the planner, no learned policy acting on
+the robot, and no privileged information, PyRUA-Lean reaches 51.6% average success rate (Score 58.2),
+19.4 points above the top entry of the public leaderboard and 2.3 times the same LLM controlling the
+end-effector </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our central question is whether an LLM agent can compose robot primitives to improve task completion
+while reducing token overhead through programmatic execution and selective feedback. We hold the planner,
+the primitives, and the task instances fixed, and evaluate PyRUA-Lean against a tool-calling baseline through
+three hypotheses (H):
+•H1:PyRUA-Lean achieves higher task success than tool calling under equal LLM-call budgets.
+•H2:PyRUA-Lean requires fewer LLM calls and input tokens to solve tasks.
+•H3:PyRUA-Lean retains its token efficiency when VLA policies or operating guides are absent.
+5
+Table 2Main results. Success rate on all task instances; LLM calls, input tokens and dollars at list prices per
+solved episode, on the task instances both agents solved (means).Tool: tool calling (RPent);Code: PyRUA-Lean
+(ours). Shaded: code&#x27;s gain, in points (∆) or how many times fewer (×).Allpools </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the four benchmark groups, where
+LIBERO-PRO&#x27;s long episodes dominate the token factor. RC365: RoboCasa365.
+All task instances Per solved episode, on the task instances both agents solved
+Success rate (%) LLM calls Tokens Cost ($)
+Benchmark Tool Code∆ Tool Code× Tool Code× Tool Code×
+LIBERO-PRO 83.0 94.0 +11.0 21.4 8.4 2.5× 1.23M 273k 4.5× 2.49 0.79 3.1×
+RoboTwin 2.0 60.0 69.2 +9.2 12.2 8.9 1.4× 415k 245k 1.7× 1.00 0.66 1.5×
+RC365 atomic 78.9 86.7 +7.8 10.4 5.6 1.8× 261k 171k 1.5× 0.62 0.54 1.2×
+RC365 composite 34.4 39.4 +5.0 28.4 14.9 1.9× 1.22M 603k 2.0× 2.01 1.25 1.6×
+All 63.1 71.7 +8.6 17.0 8.7 2.0× 788k 276k 2.9× 1.63 0.74 2.2×
+100k 1M 10M
+0
+25
+50
+75
+100
+Success rate (%)
+LIBERO-PRO
+564k 3.18M
+5.6×
+100k 1M 10M
+RoboTwin 2.0
+618k 2.46M
+4.0×
+100k 1M 10M
+RC365 atomic
+619k 1.32M
+2.1×
+100k 1M 10M
+RC365 composite
+1.98M 5.71M
+2.9×
+Token budget per episode (log scale)
+Tool calling (RPent) </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Code (PyRUA-Lean, ours) budget at which each reaches tool calling&#x27;s final success rate
+Figure 3Success rate if every episode were stopped once its token consumption reached the budget on the horizontal
+axis. Dashed lines mark the budget at which each agent first reaches tool calling&#x27;s final success rate, with its value on
+the axis; the large number is their ratio. RC365: RoboCasa365.
+Benchmarks.We evaluate 40 tasks from LIBERO-PRO&#x27;s four perturbed suites [19, 50], 50 dual-arm tasks
+from RoboTwin 2.0 [7], and 50 tasks from RoboCasa365&#x27;s Target50 set [24]. Each task is evaluated at five
+environment seeds, with one episode per agent for each task–seed pair, yielding 700 paired task instances and
+1,400 episodes. More implementation details can be found in Appendix F.
+Agents.Both agents use GPT-6 Astra [27] at high reasoning effort through the Codex CLI, with the same
+robot stacks, primitive </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task success improves across all benchmark groups.Table 2 and Figure 1(a–c) show that PyRUA-Lean
+increases overall success from 63.1% to 71.7%, an improvement of 8.6 percentage points, or approximately
+14% relative. The gains are 11.0 points on LIBERO-PRO, 9.2 on RoboTwin 2.0, 7.8 on RoboCasa365 atomic
+tasks, and 5.0 on composite tasks. PyRUA-Lean alone solves 96 instances, whereas tool calling alone solves 36.
+These results support Hypothesis 1 within the evaluated setting: PyRUA-Lean completes more tasks under
+the same LLM-call budget. Figure 4 illustrates a recovery example in which PyRUA-Lean uses geometric
+6
+call 32: gives up
+Tool calling
+call 24: fits a plane
+Code, ours wrist
+call 33: solved
+Code, ours 24 python(code) the lid&#x27;s normal
+_,singular,vectors=np.linalg.svd(points[best]-center,full_matrices=False)
+normal=vectors[-1]
+33 python(code) the base, not the gripper, over the </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Thus,
+Hypothesis 2 is supported primarily by reducing the
+number of LLM calls, rather than uniformly making
+each prompt smaller.
+Execution traces illustrate how programmatic com-
+position enables this reduction. A cell can execute
+dependent motions, check their outcomes, and retry
+a primitive before returning control to the LLM. In
+the bowl-placement example, the agent also computes
+placement geometry directly from observations. These
+behaviors address the central research question by mov-
+ing intermediate coordination and computation into
+the execution runtime. The token decomposition is an
+accounting analysis, however, and does not independently isolate the causal contribution of each interface
+feature.
+On-demand images alone do not reproduce the gains.On LIBERO-PRO, we additionally modify the
+7
+Table 3Ablations: the VLA policy, the operating guides or both removed frombothagents, on </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Token savings persist without VLA policies or guides.We remove VLA policies, operating guides, or both
+from each agent on the same task instances (Appendix G); RoboCasa365 has no guides, so only VLA policies
+are ablated. Across these settings, PyRUA-Lean maintains higher overall success and lower input-token usage
+on jointly solved instances (Table 3), supporting Hypothesis 3. Without VLA policies, it achieves 68.8%
+success on RoboTwin 2.0 versus 42.8% for tool calling, with traces showing classical primitives composed into
+approach, gripper control, and state checks.
+Guidance has interface-dependent effects.On RoboTwin 2.0 without VLA policies, removing guides increases
+tool-calling success from 42.8% to 60.4%, suggesting that guidance is not uniformly beneficial. Jointly solved
+subsets also vary across settings, so their token costs do not isolate component effects on a fixed task </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Improved budget use explains some, but not all, additional successes.Of the 96 instances solved only by
+PyRUA-Lean, the baseline exhausts its LLM-call budget in 52 and ends unsuccessfully before exhausting it
+in 44. The former cases are consistent with programmatic composition enabling more execution within the
+budget. The latter include examples of geometric reasoning and scripted recovery, but also cases where a
+VLA succeeds in one run and fails in the other. The success difference therefore cannot be attributed entirely
+to better recovery logic.
+Efficiency gains depend on task structure and failures.Gains are smallest on RoboCasa365 atomic tasks,
+where a VLA policy often completes most of the task and the initial prompt accounts for much of the input.
+PyRUA-Lean&#x27;s larger API description can offset part of the benefit from fewer LLM calls. Including failed
+episodes, tool calling uses </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RoboDojo&#x27;s simulation track has 42 tabletop tasks for a dual-arm ARX-X5 station, grouped into five capability
+dimensions: Generalization (12 tasks), Precision (8), Long-Horizon (8), Memory (6), and Open (8). A task is
+evaluated on 50 public layouts per evaluation seed, and each seed has its own set of layouts; a Generalization
+task runs 25 episodes in its standard scene and 25 with randomized room and table appearance. One evaluation
+seed is therefore 2,100 episodes. The benchmark reports the success rate (SR), the percentage of episodes
+that meet the task&#x27;s full-success criterion, and the Score, the mean process reward times 100, which gives
+partial credit for completed stages. As on the leaderboard, a task&#x27;s values are averaged within its dimension,
+and the Average is the unweighted mean of the five dimension values.
+We follow this protocol with RoboDojo&#x27;s evaluation code </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(scripts/robodojo.sh eval, commit cb2a37d, with the
+XPolicyLab release it pins [43]). Our agent is packaged as an XPolicyLab policy, like any policy the benchmark
+evaluates: RoboDojo&#x27;s evaluation client runs the simulation, sends observations, executes the returned actions,
+and judges success, and it ends an episode as soon as the success check passes or the task&#x27;s step limit is
+reached. An observation is three RGB images, from a head camera and from a camera on each wrist, and the
+joint and end-effector state of the two arms. We compare with the entries of the public leaderboard as of
+October 9, 2026. We evaluate on one evaluation seed (seed 0), 2,100 episodes; the configuration with depth of
+Section 4.4 was evaluated on three.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PyRUA-Lean is above every entry of the board.Over 2,100 episodes (one evaluation seed), the agent reaches
+an Average SR of 51.6% and a Score of 58.2 (Table 5); pooled over all episodes, it solves 1,061 of 2,100 (50.5%).
+The highest-ranked entry of the board, VPP2, has 32.3% and 39.3; PhysicalRSI, the strongest agent entry,
+has 31.4% and 36.3. PyRUA-Lean has the highest success rate on all five dimensions (Table 5), and on 22 of
+the 42 tasks it is above every entry of the board (Appendix K).
+Same LLM, another interface.Against GPT-6 Astra controlling the end-effector directly, the Average SR rises
+from 22.5% to 51.6%, by a factor of 2.3 (Figure 6). The largest differences are where direct control is weakest:
+Precision goes from 4.0% to 37.3% and Long-Horizon from 8.3% to 48.0%. PyRUA-Lean is higher on 34 of
+the 42 tasks and lower on 2. The two systems share the LLM and the RGB </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>51.62 50.65 / 45.83 47.02 / 37.25 63.26 / 48.00 63.00 / 63.00 67.09 / 64.00</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>63.00/63.00 67.09/64.00
+RGB and depth 2,100 58.59/52.42 49.71/43.83 49.92/41.00 63.02/49.00 64.00/64.00 66.29/64.25
+Three evaluation seeds
+RGB and depth, mean 6,300 58.81/52.91 51.11/45.44 49.78/41.08 64.73/51.75 64.02/64.00 64.39/62.25
+standard deviation over the seeds 0.15/0.35 1.10/1.23 0.57/0.51 1.39/2.15 0.02/0.00 2.16/2.16
+the notes on measuring with the wrist cameras are dropped, and nothing else changes (Appendix I).
+Depth helps: on the seed that both configurations ran, it raises the Average SR from 51.6% to 52.4% and the
+Score from 58.2 to 58.6, most on Precision (37.3% to 41.0%; Table 7). Over three evaluation seeds (6,300
+episodes), the configuration with depth reaches an Average SR of 52.9% and a Score of 58.8. The seeds, which
+have different layouts, give 52.4%, 53.2% and 53.1%, a standard deviation of 0.35 points: one seed is a close
+estimate of the success rate, and the </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model.We start from Qwen3.5-4B [30], an open-weight vision-language model with 4B parameters that
+reasons before it answers.
+Episodes and reward.A training episode is the interaction of Section 3: the prompt with the API reference,
+the operating guides and the task card (instruction, initial robot state, first camera images), followed by
+alternating LLM calls (the model reasons, then callspython) and tool results (text, and the images the code
+requested). The reward is 1 if the benchmark&#x27;s success check passes and 0 otherwise, with no shaping and no
+penalty for LLM calls or simulator steps. To keep rollouts short, a training episode is limited to 24 code cells
+and 25 minutes, against 40 cells and 90 minutes when the same benchmark is evaluated, and an LLM call to
+12
+Table 8Success rate (%) of Qwen3.5-4B before and after training (PyRUA-Lean Coder v0.1-4B), and of Qwen3.5-27B,
+on the 700 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task instances of Section 3, one episode per instance. Training used 45 LIBERO-PRO instances only.Last
+row:GPT-6 Astra with PyRUA-Lean from Table 2, with its LIBERO-PRO result split in the same way, run in a
+different agent loop (Section 5.2), for reference. Bold: the highest value of a column among the first three rows. RC365:
+RoboCasa365.
+Trained on Not seen in training
+Planner LIBERO-PRO45 instances LIBERO-PROother tasks (155) RoboTwin 2.0(250) RC365atomic (90) RC365composite (160) All unseen(655) All(700)
+Qwen3.5-4B 37.8 13.5 14.0 52.2 12.5 18.8 20.0
+Qwen3.5-27B 64.4 38.120.8 65.6 13.1 29.2 31.4
+PyRUA-Lean Coder v0.1-4B 71.1 37.4 52.4 76.7 19.4 44.1 45.9
+GPT-6 Astra (Section 3) 100.0 92.3 69.2 86.7 39.4 69.8 71.7
+4,096 new tokens.
+Training instances.We train on 45 LIBERO-PRO task instances: three tasks from each of the goal, spatial,
+and object suites at five seeds. The other 31 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LIBERO-PRO tasks, among them the whole long-horizon suite,
+and all of RoboTwin 2.0 and RoboCasa365 are never used.
+Algorithm.We use group relative policy optimization (GRPO) [35], a reinforcement-learning algorithm. In
+each iteration, 16 instances are drawn and the current model plays each of them 8 times, 128 episodes in
+all. An episode&#x27;s advantage is its reward normalized within its group of 8, and the clipped policy-gradient
+loss (clip range 0.2 below and 0.28 above, as in [46]) is applied to every token the model generated in the
+episode, reasoning and code alike. An iteration makes two optimizer steps of 64 episodes each, with Adam
+at a constant learning rate of10−6 and without a KL or an entropy term. The model is fine-tuned in full,
+without adapters, starting from the base weights: there is no supervised stage and no demonstration data. A
+group that loses an episode to an </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GRPO on 45 instances lifts the 4B model on every benchmark.On the training instances, Qwen3.5-4B goes
+from 37.8% to 71.1% (Table 8). On LIBERO-PRO tasks it was not trained on, it goes from 13.5% to 37.4%;
+on RoboTwin 2.0 from 14.0% to 52.4%; on RoboCasa365 atomic tasks from 52.2% to 76.7%; and on composite
+tasks from 12.5% to 19.4%. Over all instances not seen in training, the success rate rises from 18.8% to 44.1%
+13
+Table 9How episodes run and end, on the instances not seen in training (means, except code cells per LLM call,
+a median).Code cellscounts the cells a model wrote, including those refused once its budget was spent.Images
+requestedleaves out the two or three pictures of the task card, which every episode starts with.Gave up: the model
+ended the episode itself without success;Cell budget,Wall clock,Context overflow: the episode was stopped at that
+limit without success. Every </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The interface comparison.The comparison of Section 3 is limited to GPT-6 Astra, RPent&#x27;s robot stacks
+and primitive libraries, and simulation, with one run per agent per task instance. Generalization to other
+planners and primitive configurations, variability across repeated runs, and physical-robot performance remain
+untested. The comparison evaluates the complete interfaces without fully isolating the effects of primitive
+composition, persistent state, and selective feedback.
+RoboDojo.The RoboDojo agent is a system around a frontier LLM behind an API, with a segmentation
+model, where most leaderboard entries are single pretrained policies, and we have not measured how much of
+its margin over direct control comes from the perception primitive and how much from programs. Its failures
+concentrate on tasks that involve contact it gets no feedback on, or tight fits, and we have not analyzed </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>them
+episode by episode. We left VLA policies out of the agent because of their run-to-run variance (Section 4.2).
+An episode costs dollars and minutes, which is why we evaluated only two configurations, with and without
+depth, and have not measured what a VLA policy would add as a further primitive.
+PyRUA-Lean Coder.PyRUA-Lean Coder v0.1-4B is a first version: one model size and one training run, on
+45 instances of one benchmark and with success as the only reward. What the model demonstrably learned is
+to use the interface step by step, and it remains far below the frontier model on the same tasks. We evaluated
+it with the primitives and VLA policies of Section 3 only; whether it can drive the VLA-free primitives of
+Section 4 is untested.
+Future work will address these limitations, measure execution latency and recovery on physical robots, examine
+how primitive granularity and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +302,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +318,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-10-01</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-10-04 11:16:36</li><li>Last seen by Paper Scout: 2026-12-12 20:18:57</li></ul>
+            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-10-01</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-10-04 11:16:36</li><li>Last seen by Paper Scout: 2026-12-13 01:38:18</li></ul>
             <ul><li>arXiv: 2610.01939</li><li>arXiv IDs: 2610.01939</li></ul>
           </section>
           <section class="detail-panel">

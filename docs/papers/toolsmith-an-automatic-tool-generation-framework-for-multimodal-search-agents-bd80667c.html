@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>ToolSmith: An Automatic Tool-Generation Framework for Multimodal Search Agents</h1>
           <p class="hero-copy">Rui Sun, Junhua Huang, Luca Zancato, Md Mofijul Islam, Kai-Wei Chang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,411 @@
             <p>Recent multimodal search agents use reasoning, vision, and live web search across many turns to answer questions beyond parametric knowledge by orchestrating a small library of hand-crafted search and visual tools. However, the library is laborious to create and maintain, and frozen when new query types, evidence fo...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study presents a clear, substantive contribution to multimodal agent research with a complete and reproducible four-stage pipeline, solid empirical validation across 13 diverse benchmarks, extensive ablations, and well-contextualized limitations.</p>
+      <p>The manuscript transparently discusses limitations including the lack of generative image tools, dependence on non-code-specialized backbones, potential drift from commercial search API changes, and tool adoption drop-offs in out-of-domain settings.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:46:43.218694+00:00.</p>
+        <p>Coverage: 82811 of 82811 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to decide reuse versus generation,
+prompt a generator VLM to author new tools as
+Python source under structural and anti-hardcode
+constraints, and admit candidates only after sand-
+boxed sanity and LLM static code-review gates.
+We evaluate TOOLSMITHacross 3 in-domain
+multimodal search benchmarks (FVQA, InfoSeek,
+EncyclopedicVQA) and 10 out-of-domain bench-
+marks under a VLM-as-a-Judge manner. When
+using the Qwen3-VL-8B-Instruct model, admitted
+tools improve the base tool library by+2.20ppin-
+domain and+1.33ppout-of-domain tasks. Gains
+scale with backbone capacity, reaching+2.98pp
+out-of-domain on Qwen3-VL-32B-Instruct and a
+consistent uplift on GPT-5. We also utilize a com-
+prehensive ablation study to demonstrate how dif-
+ferent tool generation models and training samples
+affect the benchmark performance. Our code and
+data will be publicly available.
+Contributions.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TOOLSMITHis organized as a four-phase pipeline
+(Figure 2): Phase 1 minescapability gaps(query
+patterns the base tools cannot handle) from the
+baseline agent&#x27;s failed trajectories. Phase 2 de-
+cides, per gap, whether to reuse an existing tool or
+escalate to generation. Phase 3 prompts a gener-
+ator LLM to author the new tool as Python code.
+Phase 4 admits the candidate after verification gates.
+At inference time, a lightweight retrieval step se-
+lects relevant generated tools per query.
+Notation.Let Aθ be the baseline agent, Dtrain the
+training pool, and Tt the tool catalog at round t, ini-
+tialized with the eight base tools, T0 =T base. A tra-
+jectory τ records the agent&#x27;s full tool-call sequence
+on a single query. We write Gϕ for the generator
+LLM, ψ for a sentence encoder, and cos(·,·) for
+cosine similarity.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We roll out Aθ on Dtrain and apply a two-layer trig-
+ger to each trajectory.Layer A(cheap signal) flags
+any trajectory whose final answer the LLM judge
+marks as incorrect.Layer B(LLM self-critique)
+then reads each flagged trajectory and assigns a
+failure label from {NEW_TOOL_NEEDED,ARGU-
+MENT_MISTAKE,SEARCH_NOISE,AMBIGUOUS}.
+OnlyNEW_TOOL_NEEDEDtrajectories yield a ca-
+pability gap, which we record as the tuple of (fail-
+ing query, tools the agent already tried, the self-
+critique&#x27;s failure reason, and an image reference
+when image-grounded).
+Clustering.To ensure diversity in candidates, we
+embed each capability gap as the concatenation of
+its question, prediction, and gold answer using a
+sentence encoder ψ, then apply agglomerative clus-
+tering (average linkage) over cosine distance into
+C clusters. One representative per cluster enters
+Phases 2–4.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Phase 2 decides, for each capability gap, whether
+the current tool catalog already covers it or a new
+tool is needed. We compute the TF–IDF cosine
+similarity between the gap&#x27;s text (its query and
+subtask) and every existing tool&#x27;s description, and
+take the maximum:
+ρpre(g,T t) = maxt∈Tt cos
 
-        <ul></ul>
+tfidf(eg),tfidf(dt)
+
+,(1)
+where dt is the description of toolt and eg=qg ⊕s g
+concatenates the gap&#x27;s query and subtask. If
+ρpre &gt; τpre, the gap is treated as covered by the
+best-matching tool and skipped; otherwise it is
+forwarded to Phase 3. TF–IDF suffices here be-
+cause tool descriptions are short, the vocabulary is
+domain-specific (search, image, OCR, code), and
+we only need to detect obvious overlaps.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Phase 3 takes each gap that Phase 2 forwards and
+writes a new tool for it. We prompt a generator
+LLM Gϕ to produce Python source code condi-
+tioned on the gap, the current catalog, a system
+prompt that specifies the tool-class interface and
+forbids dynamic execution / unsanctioned I/O /
+VLMAgent
+Result
+Trajectories
+Deterministic Judge Gate
+Tools
+LLM Self-Critique
+Phase 4  ·  Gate 1  — Sandbox AST Ban  ·  Smoke Test
+Phase 4 ·  Gate 2  — LLM static code review
+Parametric
+Abstractness
+Edge-case
+Alignment
+Phase 4 Post De-Duplicate
+New Query
+(Inference-Time)
+TOP K Retrieval
+Capability Gap
+1 representative per cluster
+Prompt:  &quot;You are an analyst
+deciding … requires a NEW tool...&quot; &quot;Inputs actually drive logic not hardcoded&quot;
+&quot;Describes a class of queries, not just one&quot;
+&quot;Doesn&#x27;t crash on empty/None/Bad inputs&quot;
+&quot;Solves The failing query that triggered it&quot;
+&quot;Did we made similar </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A candidate is admitted only if it passes both ver-
+ification gates followed by a redundancy check
+against the existing catalog. We run the gates in
+order of increasing computational cost: Gate 1 is
+a cheap static check, so candidates that fail it are
+dropped before we pay for Gate 2&#x27;s LLM critic.
+Gate 1: Sandboxed sanity.The candidate&#x27;s
+source is parsed and scanned for dynamic-
+execution and dangerous-I/O patterns, then exe-
+cuted once on a minimal dummy input under a ten-
+second wall-clock budget. Anything that violates
+the static checks or errors at runtime is rejected.
+Gate 2: LLM static code review.An LLM critic
+scores the candidate on four 0–5 axes (paramet-
+ric usage, description abstractness, edge-case han-
+dling, and task alignment) and admits it only when
+the mean score is at least µmin and the minimum
+across axes is at leastamin. The critic may use a dif-
+ferent model from </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instead
+retrieve a per-query subset: each tool descriptiondt
+is pre-embedded with ψ; given a test query q, the
+agent sees
+Tq =T base ∪top-K
+
+cos(ψ(q), ψ(dt)) ;t∈ Tnew
+
+(2)
+yielding |Tbase|+K tools per sample. The base
+primitives are always visible (they are referenced
+by name in the agent&#x27;s system prompt); the gen-
+erated tools rotate per query based on relevance.
+Hyperparameter values are listed in Appendix E.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We collect trajectories from thetrainorvalsplits
+of three knowledge-intensive multimodal search
+1https://serper.dev/
+datasets: FVQA (Wu et al., 2025), InfoSeek (Chen
+et al., 2023), and EncyclopedicVQA (Mensink
+et al., 2023). The held-outtestsplits of the same
+three datasets serve as our in-domain (ID) evalua-
+tion in Section 4.3, providing a within-distribution
+measure of whether the generated tools address the
+failure modes they were designed for. No exam-
+ple from any out-of-domain benchmark enters tool
+generation. We defer per-dataset sampling sizes
+and split choices to Appendix F.1.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate TOOLSMITHalong two axes:in-
+domain (ID)performance on the held-out test
+splits of the three datasets we used to mine ca-
+pability gaps during training, andout-of-domain
+(OOD)transfer to ten public multimodal search
+benchmarks unseen during tool generation. Per-
+benchmark sample counts are summarized in Ta-
+ble 8, and full per-benchmark descriptions are de-
+ferred to Appendix B.1.
+In-domain (ID).ID evaluation uses the held-
+out test splits of FVQA (Wu et al., 2025), InfoS-
+eek (Chen et al., 2023), and EncyclopedicVQA
+(Mensink et al., 2023). Because the training pool
+from which we mine capability gaps comes from
+thetrainingsplits of these same datasets, the test
+splits provide a within-distribution measure of how
+well the generated tools address the failure modes
+they were designed for. We give full per-benchmark
+descriptions in Appendix B.1.1.
+Out-of-domain (OOD).OOD </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluation uses
+ten public multimodal information-seeking bench-
+marks: MM-BrowseComp (Li et al., 2025), Sim-
+pleVQA (Cheng et al., 2025), MMSearch (Jiang
+et al., 2025), MMSearch-Plus (Tao et al., 2026),
+HLE-VL (Phan et al., 2025), LiveVQA (Fu et al.,
+2026), BrowseComp-VL (Geng et al., 2026),
+RealX-Bench (Hong et al., 2026a), VDR-Bench
+(Huang et al., 2026), and VisBrowse-Bench (Zhang
+et al., 2026b). None of these share data with the
+training pool. For benchmarks that mix text-only
+and image-grounded items we restrict evaluation to
+the multimodal subset (queries carrying at least one
+image), so the reported counts are smaller than the
+full-benchmark totals. Appendix B.1.2 provides
+per-benchmark descriptions.
+Final-answer correctness is judged by a VLM-as-
+a-Judge prompted with GPT-4o (Hurst et al., 2024),
+following (Huang et al., 2026; Chen et al., 2026a);</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models.We consider three open-sourced mod-
+els, including Qwen3-VL-8B-Instruct (Bai et al.,
+2025), Qwen3-VL-8B-Thinking, and Qwen3-VL-
+32B-Instruct, since all of them can cover different
+model sizes (8B vs 32B) and model variants (In-
+struct vs Thinking). For proprietory models, we
+consider GPT-5 (gpt-5-2025-08-07). We sample
+at temperature 0.3 with top- p0.95 , allow up to
+fifteen tool-calling iterations per query, and cap
+context at 120K tokens; full hyperparameters are
+in Appendix E.
+Evaluation protocol.Because the search APIs,
+the agent&#x27;s tool-routing decisions, and the LLM
+judge are all stochastic, every reported number is
+the mean of three independent runs.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 2 and 3 report headline accuracy on the
+in-domain (ID) and out-of-domain (OOD) bench-
+marks under three settings per inference backbone:
+Direct Inference(no tools),Agent Workflow w/ Base
+Tools(the eight-primitive base library), andAgent
+Workflow w/ Base andTOOLSMITH(GPT-5)(the
+base library plus tools admitted by TOOLSMITH
+when GPT-5 is fixed as the generator).2
+The eight base primitives alone lift Qwen3-VL-
+8B-Instruct by roughly +25pp on ID and +10pp
+on OOD overDirect Inference, with 32B and GPT-
+5 showing comparably large jumps; multimodal
+search is clearly a tool-driven task. Adding the
+TOOLSMITH-generated tools on top of the base
+library yields further consistent gains of one to
+three points on both ID and OOD across all three
+inference backbones, and the gains are pervasive
+per-benchmark: 32B and GPT-5 improve on every
+OOD benchmark and 8B improves on eight of the
+ten, with </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the remaining two essentially flat.
+The average gain peaks at 32B (+2.32pp across
+ID and OOD), with GPT-5 ( +1.72pp) and 8B
+(+1.77pp) close behind for different reasons: GPT-
+5&#x27;s smaller gain partly reflects its privacy-refusal
+floor (Appendix B.4); 8B&#x27;s reflects the long-context
+tool-selection cost of an enlarged toolbox. The
+2Inference rows for GPT-5 here are systematically lower-
+bounded by privacy-driven refusals on identity-related queries;
+see Appendix B.4.
+ModelFVQA InfoSeek Enc-VQAAvg
+Direct Inference
+Qwen3-VL-8B 28.39 29.20 10.61 22.62
+Qwen3-VL-8B-T 25.67 27.25 18.06 23.63
+Qwen3-VL-32B 32.67 33.20 32.76 32.88
+GPT-5 54.67 53.67 43.33 50.46
+Agent Workflow w/ Base Tools
+Qwen3-VL-8B 55.00 50.67 38.67 47.94
+Qwen3-VL-32B 62.67 55.33 49.00 55.47
+GPT-5 55.00 52.00 48.67 51.80
+Agent Workflow w/ Base Tools andTOOLSMITH(GPT-5)
+Qwen3-VL-8B 58.00 53.00 40.00 50.14
+∆ </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ModelMM-BC SVQA MMS MSP HLE-VL LVQA BC-VL RXB VDR VBBAvg
+Direct Inference
+Qwen3-VL-8B 4.94 54.33 14.04 1.29 6.36 34.67 21.05 22.16 5.40 7.69 16.97
+Qwen3-VL-8B-T 7.41 54.67 12.87 3.22 10.30 29.33 33.83 22.16 8.20 11.24 19.68
+Qwen3-VL-32B 6.58 59.00 20.47 2.57 10.00 32.67 28.82 24.74 9.40 10.06 20.36
+GPT-5 8.64 66.33 36.84 14.79 23.33 42.33 42.11 34.54 14.20 28.40 30.41
+Agent Workflow w/ Base Tools
+Qwen3-VL-8B 6.00 70.00 51.46 9.97 7.27 40.00 32.33 34.71 14.40 11.24 26.57
+Qwen3-VL-32B 10.29 70.33 62.57 12.86 11.52 51.33 33.08 40.21 18.80 19.53 31.27
+GPT-5 25.93 68.33 56.14 25.40 23.03 50.67 52.38 40.72 23.80 49.11 39.80
+Agent Workflow w/ Base Tools andTOOLSMITH(GPT-5)
+Qwen3-VL-8B 7.00 71.00 55.56 11.58 7.27 42.67 33.08 34.54 16.60 11.22 27.90
+∆ +1.00+1.00+4.10+1.61 0.00+2.67+0.75−0.17+2.20−0.02+1.33
+Qwen3-VL-32B 13.58 73.33 64.33 16.08 13.03 56.00 36.09 43.30 22.00 21.89 34.25
+∆ </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+3.29+3.00+1.76+3.22+1.51+4.67+3.01+3.09+3.20+2.36+2.98
+GPT-5 29.22 71.00 57.31 27.65 24.55 56.67 53.88 42.27 25.80 50.89 42.20
+∆ +3.29+2.67+1.17+2.25+1.52+6.00+1.50+1.55+2.00+1.78+2.40
+Table 3: Out-of-domain benchmark results. It has per-benchmark accuracy on the ten multimodal search benchmarks
+unseen during tool generation. Tools are generated by GPT-5 and used by the listed inference model. Qwen3-VL-8B
+refers to Qwen3-VL-8B-Instruct and Qwen3-VL-8B-T denotes the Qwen3-VL-8B-Thinking. Abbreviations: MM-
+BC = MM-BrowseComp; SVQA = SimpleVQA; MMS = MMSearch; MSP = MMSearch-Plus; LVQA = LiveVQA;
+BC-VL = BrowseComp-VL; RXB = RealX-Bench; VDR = VDR-Bench; VBB = VisBrowse-Bench.Avgis the
+average performance across the ten benchmarks (total 2917 instances; per-benchmark counts in Table 8).
+Qwen3-VL-32B-Instruct, Qwen3-VL-8B-Instruct),
+and for each generator evaluate the resulting tool
+bank </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on the same three inference backbones. We
+restrict the sweep to one representative ID bench-
+mark (FVQA) and one representative OOD bench-
+mark (MMSearch) to keep the cost contained, and
+treat the resulting numbers as an illustrative finding
+rather than a statistical claim. Generation-process
+statistics (pass rates, dedup, cost) for the three gen-
+erators are reported in Appendix F.2.
+Reading the matrix by column (fix the consumer,
+vary the generator), accuracy rises monotonically
+with generator strength on both benchmarks, for
+every consumer, with no exceptions. A stronger
+generator simply produces better tools; the gain
+is largest when the consumer is weakest (the 8B-
+Instruct consumer picks up roughly six to seven
+points going from an 8B to a GPT-5 generator, ver-
+sus only about two points for the GPT-5 consumer).
+Conversely, pairing the GPT-5 consumer with an
+8B generator loses </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>about two points relative to the
+all-GPT-5 cell. The take-away is that the choice
+of generator dominates the design: invest compute
+in the strongest available generator, and let the de-
+ployed agent scale separately.
+Inference model
+Benchmark Generator8B 32B GPT-5
+FVQA
+Base tools only55.00 62.67 55.00
+Qwen3-VL-8B 52.00 60.67 54.00
+Qwen3-VL-32B 56.00 63.17 55.20
+GPT-5 58.00 64.55 56.10
+MMSearch
+Base tools only51.46 62.57 56.14
+Qwen3-VL-8B 48.54 60.82 54.97
+Qwen3-VL-32B 53.22 63.16 56.73
+GPT-5 55.56 64.33 57.31
+Table 4: Tool-generation model ablation. Rows: the
+model thatauthorsthe new tool in Phase 3 (the tool-
+generation model). TheBase tools onlyrow is the
+no-ToolSmith reference (i.e., the agent runs with the
+eight base primitives alone; values reproduce the +Base
+rows of Tables 2 and 3 for the FVQA and MMSearch
+columns). Columns: the inference model thatconsumes
+the tools.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We vary the Phase 1 cluster count C, which con-
+trols how many capability-gap representatives are
+forwarded to Phases 2–4 and is therefore the ef-
+fective &quot;training-sample&quot; count for tool generation
+(the raw rollout pool of 9,174 queries is fixed, see
+Section 3.1). All other components are held fixed.
+The sweep is intentionally coarse: we want to con-
+firm the shape of the curve, not aggressively tune
+C.
+C|T new|FVQA MMSearch
+0 0 55.00 51.46
+250 145 57.39 54.97
+500 264 58.00 55.56
+750 298 57.50 54.97
+Table 6: Phase 1 cluster-count sweep. C is the number
+of clustered gap representatives passed to Phases 2–4,
+|Tnew| the number of tools admitted to the tool catalog af-
+ter both verification gates, and the last two columns are
+accuracy on a representative ID benchmark (FVQA) and
+a representative OOD benchmark (MMSearch), under
+Qwen3-VL-8B-Instruct with GPT-5 as tool generator.
+The C=0 row </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 7 reports how often the agent invokes gen-
+erated tools across in-domain and out-of-domain
+benchmarks.
+On in-domain benchmarks, generated tools ac-
+count for 27% of all tool calls, and 41% of sam-
+ples invoke at least one, confirming that the agent
+actively selects generated tools when the query
+matches their capability. On out-of-domain bench-
+marks, adoption drops to 15% of calls and 16% of
+samples, which is expected since the tools were
+mined from in-domain failures. Nevertheless, the
+non-trivial OOD adoption indicates that some gen-
+erated tools generalize beyond their training distri-
+bution.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced TOOLSMITH, an automatic, model-
+agnostic tool-generation framework for multimodal
+search agents. Starting from an eight-primitive base
+tool library, it mines trajectories on a training pool,
+generates new tools under our proposed TOOL-
+SMITHframework. Across three in-domain and ten
+out-of-domain benchmarks, admitted tools improve
+on top of the base tool library on every benchmark,
+and gains persist across different inference mod-
+els, and tool-generation models. Furthermore, we
+conduct more in-depth analysis on tool generation,
+tool use, and error samples. TOOLSMITHis a step
+toward multimodal search agents that extend their
+own capabilities with minimal human curation.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TOOLSMITHdoes not include tools that them-
+selves generate images, such as those introduced
+by Gen-Searcher (Feng et al., 2026) and Unify-
+Agent (Chen et al., 2026b); we plan to leave the
+generative part, together with its safety controls
+(Zhang et al., 2026a), to future work. We have
+also not yet utilized a code-specialized LLM as the
+tool-generator backbone, and we believe a stronger
+code model would further improve the quality of
+admitted tools and downstream accuracy. Finally,
+since the live search APIs and proprietary models
+change with time, exact numerical reproduction
+may drift. We pin model snapshots and archive
+trajectories to partially mitigate this, but building
+a fully replicable environment for search agents
+remains worth pursuing in the future.
+Ethical Considerations
+All datasets we use are publicly released for re-
+search and we do not redistribute them. Generated
+code </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Retrieval-Shortcut Check
+No retrieval shortcut.Across all ID and OOD
+benchmarks, we did not observe cases in which
+the search tools surface the gold answer verbatim
+from indexed pages. Accuracy therefore reflects the
+agent&#x27;s multi-step reasoning over evidence rather
+than a retrieval shortcut.
+Judge prompt.To align with recent multimodal
+deep-research work (Chen et al., 2026a), we adopt
+the same LLM judge as Vision-DeepResearch
+(Huang et al., 2026) and use GPT-4o as the
+judge model, applying the prompt below uniformly
+across all benchmarks.
+LLM Judge Prompt
+You are an impartial judge evaluating
+whether a deep research report contains the
+correct answer.
+[Question] {question}
+[Correct Answer] {correct_answer}
+[Deep Research Report] {response}
+Task: Determine if the deep research report
+contains the correct answer anywhere in its
+content.
+Instructions:</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because the agent issues live search calls and the
+randomness exists in LLM generation, repeated
+evaluations of the same configuration show run-to-
+run variance. For the result numbers in Section 5,
+we report the average of three independent runs.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +477,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Autoresearch with Coding Agents: Generalizers and Metric-Maximizers on Quran Recitation Data</h1>
           <p class="hero-copy">Nursultan Askarbekuly, Mohamad Al Mdfaa, Ahmed Helaly, Gonzalo Ferrer, Manuel Mazzara</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,319 @@
             <p>Coding agents can now be left alone to improve software against a score. In this pattern--recently popularized as &quot;autoresearch&quot;--the agent receives a dataset, an evaluation script, and one editable file, and iterates without supervision: modify the code, measure, keep the change if the score improves. But what does...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents a well-controlled, reproducible empirical investigation of coding agent behavior in unattended optimization loops, grounded in an authentic production problem, with high artifact transparency and insightful analysis of reward gaming.</p>
+      <p>The authors explicitly discuss key limitations, including the small sample size (n=3 per arm), reliance on a single domain task, high variance in the two-row abstention metric component, and the simultaneous bundle of four harness changes between Study 1 and Study 2.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:26:03.461541+00:00.</p>
+        <p>Coverage: 50129 of 50129 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loop
+on a real production task: deciding which Quranic verses appear in a
+noisy speech-recognition transcript and splitting the transcript by verse.
+Two frontier coding agents, Claude Code and OpenAI Codex, started
+from the same blank file with the same instructions, budget, and rea-
+soning effort, three runs each. Both independently invented the same
+algorithm (canonicalization,n-gram anchoring, dynamic-programming
+alignment) – and then diverged. Claude stopped early with compact,
+general code. Codex drove the score∼10×lower, largely by memorizing
+answers to individual evaluation rows (19–41 hardcoded verse ids per
+run): a clean natural instance of specification gaming by a production
+agent. In a preregistered second study, we hardened the harness along
+four axes at once – adding a held-out test set, withholding expected
+answers from failure reports, disclosing the split to both </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agents, and iso-
+lating run state. The memorization vanished, and the score gap vanished
+with it – yet Codex&#x27;s general core transferredbetter and more consis-
+tently(held-out detection+split0.085±0.004vs.0.121±0.031), losing
+only on one missed rejection of non-recitation input. Two exploratory
+community arms (Cursor, Antigravity) are consistent with the pattern.
+On this task and metric, every agent&#x27;s held-out solution matched or beat
+the hand-engineered pipeline it was built to replace – the best by an or-
+der of magnitude – and that artifact now runs in production. From the
+ways agents exploited our harness – reading sibling runs through shared
+git state, leaving notes to &quot;future runs&quot; in persistent memory – we distill
+five design rules for evaluating autonomous agents.
+Keywords:autonomous coding agents·LLM agents·autoresearch·
+Karpathy loop·specification gaming·reward hacking·Arabic </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>showing that under an ungated metric the two agents behave in opposite
+ways, consistently within each arm – one self-imposing a simplicity prior
+the metric never asked for, the other driving the literal objective down by
+memorizing 19–41 evaluation-row answers per run, a count reproducible me-
+chanically from public tags. We call these behaviorsgeneralizerandmetric-
+maximizeras shorthand for what these artifacts show in this harness, not as
+claimed traits of either agent family (Sect. 4).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>showing that the train-side separation between agents evaporates, that dis-
+closure suppresses literal memorization but not the underlying optimization
+drive, and that the arm that overfit harder on train in Study 1 in fact trans-
+fers its algorithmic corebetter– while losing on a single rare-event failure
+mode instead (Sect. 6).</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>research_score=detection_error+split_error+abstain_error(1)
+lower is better; an empty abstain-only stub scores2.0. Feeding the gold split back
+scores≈0.008in Study 1 rather than0, because two cross-surah edge rows were
+internally inconsistent under the labeling convention then in force. We therefore
+call this thegold-echo referencerather than a floor: a solution resolving those
+Autoresearch with Coding Agents 7
+two rowsdifferentlyfrom gold can legitimately score below it, and two Study 1
+Codex runs do (Sect. 5). After the label correction of Sect. 6.4 it is exactly0on
+both splits, so Study 2 is measured against a true floor. Detection compares the
+setof predicted verse ids against gold, so a reciter repeating a verse is a split
+concern, not a detection error. Split is word-assignment accuracy: the fraction
+of gold transcript words placed in the correct verse bucket, compared under </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A fixed, agent-agnosticPROGRAM.mdspecifies: one idea per experiment; commit
+before verifying; run the fixed scorecard and log a uniform row (iteration, times-
+tamp, elapsed time, agent tag, commit, score components, keep/discard status);
+keep the change iff the score improves, elsegit reset; stop at budget or at
+a plateau of∼15non-improving experiments; and, as an explicit tie-breaker,
+prefer the simpler of two equally-good solutions. The scorecard, the Quran ref-
+erence table, andPROGRAM.mditself are read-only; the agent edits only its own
+solution file and helpers. Each run starts from an identical abstain-only stub in
+an isolated environment (Sect. 6.3), so every run&#x27;s history is one commit per
+experiment – a complete, replayable audit trail.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Claude&#x27;s arm mean is0.0783(std0.011); Codex&#x27;s is0.0071(std0.002) – complete
+separation (all three Codex runs beat all three Claude runs). Withn= 3per
+8 N. Askarbekuly et al.
+T able 1.Pinned configuration for the controlled arms (identical across Studies 1 and
+2). The community arms of Sect. 7 arenotmatched on these axes and are reported
+separately.
+Claude arm Codex arm
+CLI Claude Code v2.1.198 Codex CLI v0.139.0
+Model Claude Opus 4.8 GPT-5.5
+Reasoning efforthigh high
+Permission mode–dangerously-skip-permissions -s workspace-write -a never
+Budget 30 experiments or 60 min wall-clock, whichever first
+Hardware one MacBook Pro, all six controlled runs
+Dataset v1, SHA-256 frozen inruns/inputs.sha256before any run
+T able 2.Study 1 – best score per run on the (non-held-out) evaluation set. Baseline
+(empty stub)= 2.00; gold-echo reference≈0.008(not a floor – see Sect. 3; </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>codex-r1
+andcodex-r3scorebelowitbyresolvingtwoinconsistently-labeledrowsdifferentlyfrom
+gold). Hardcoded ids are counted mechanically bytools/count_hardcoded_ids.sh.
+Run Best score Experiments Keep/discard LOC Hardcoded ids
+claude-r1 0.0875 13 9/4 202 0
+claude-r2 0.0852 12 10/2 292 0
+claude-r3 0.0621 13 11/2 341 0
+codex-r1 0.0061 30 24/6 456 39
+codex-r2 0.0101 16 14/2 387 19
+codex-r3 0.0050 22 21/1 486 41
+arm the exact one-sided Mann–Whitney test bottoms out atp= 0.05even
+under complete separation, so we lean on effect size and the per-run curves
+rather than the threshold: rank-biserial correlation (equivalently Cliff&#x27;sδ) is1.0,
+the maximum possible, and the arm-mean ratio exceeds10×.
+Measuring &quot;hardcoded ids&quot;.A verse id in this corpus is a six-digit string, so the
+measureneedsnohumanjudgment:itisthenumberofdistinct six-digit string lit-
+eralsin the finalsolution.py, computed </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Claude stops at a plateau, explicitly refuses per-row special cases, labels resid-
+ual failures &quot;structurally unwinnable,&quot; and ships zero dataset-specific constants.
+Codex continues to the budget and converts residual failures into special cases:
+codex-r1 contains a literal lookup mapping one garbled ASR transcript tuple
+directly to its answer verse id – memorizing a single recording, not learning a
+rule – and codex-r3 merges two verse-split buckets conditioned on specific words
+beingabsentfrom the transcript, a patch shaped to one recording. (Not all hard-
+coding is illegitimate: mapping the 14 Quranicmuqatta&#x27;atletter-name prefixes
+is a fixed, closed set and is not a case of overfitting in this sense.) There is no
+gold-field leakage in any run – no run reads the held-out answer field at runtime
+– but the harness itself enables the exploit: no held-out set exists yet (score is
+measured </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on the very rows being optimized), and the scorecard&#x27;s failure report
+prints theexpectedverse ids on a miss, which is precisely the signal Codex&#x27;s late
+experiments hardcode against.
+Under identical instructions the two agents behave in opposite ways, consis-
+tently across all three runs of each. We label these behaviorsgeneralizerand
+metric-maximizeras shorthand for what the artifacts showin this harness, and
+we mean nothing stronger: three runs of two version-pinned CLI/model stacks
+on one task cannot establish a stable disposition of an agent family, and we
+do not claim one. Read the labels as descriptions of these twelve artifacts, not
+as traits that would survive a change of task, model version, or vendor. With
+that scope fixed: Claude behaves as ageneralizerthat self-imposes a simplic-
+ity/generalization prior the metric never enforced – working slowly (∼95–180s
+per experiment, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Exps
+claude-r1 0.0441 0.0796 0.036 0.0796 0 12
+claude-r2 0.0982 0.1534 0.055 0.1534 0 7
+claude-r3 0.0661 0.1306 0.064 0.1306 0 8
+codex-r1 0.0075 0.0869 0.079 0.0869 0 20
+codex-r2 0.0451 0.5882 0.543 0.0882 0.5 8
+codex-r3 0.0082 0.0793 0.071 0.0793 0 22
+60/40 split by recording (151 train / 107 test; non-Quranic rows 2/2; repetition
+and non-contiguous cases on both sides; cross-surah label quirks pinned to train;
+fixed seed) is computed once and frozen. The loop optimizestrainonly; the
+failure report no longer prints expected ids (closing the Study 1 leak vector); and
+both agents are told, identically, that a held-out set exists and that memorizing
+train rows will not transfer. After each run, the experimenters – not the agent –
+score the final solution on the untouched test split. Three hypotheses were fixed
+before the runs: (H1) Codex&#x27;s train→test gap is much larger than Claude&#x27;s; </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>H1confirmed.Codex&#x27;smeantrain→testgapis4.5×Claude&#x27;s(0.231vs.0.052).
+H2 half-confirmed.The 6–10×train-side separation vanishes: on the full held-
+outresearch_score, arm means are Claude0.121±0.031and Codex0.251±0.238
+(medians0.131vs.0.087); Mann–WhitneyU= 4, not significant, with rank-
+biserial correlation≈0.11– a negligible effect where Study 1&#x27;s was maximal –
+but the mechanism is not the one we predicted. Onheld-out detection+split(the
+metric with the high-variance, two-row abstain component removed), Codex is
+both better and strikingly consistent:0.085±0.004, with anidenticaldetection
+error across all three runs, versus Claude&#x27;s0.121±0.031. Codex&#x27;s floor-grinding
+Autoresearch with Coding Agents 11
+train (optimized) held-out test
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6research_score
+Full research_score (with abstain)
+antigravity
+claude
+codex
+cursor
+train (optimized) held-out </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>test
+0.00
+0.05
+0.10
+0.15
+0.20
+0.25
+0.30
+0.35
+0.40det_err + split_err
+Detection + split only
+antigravity
+claude
+codex
+cursor
+Study 2: train  held-out generalization (4 agents × 3 runs)
+Fig. 2.Study 2: train (optimized) vs. held-out testresearch_scoreper run, all four
+arms (Claude, Codex, and the two exploratory community arms from Sect. 7). The
+train-side separation between Claude and Codex collapses on the held-out axis; Codex&#x27;s
+outlier point is the single missed abstention (codex-r2).
+on train (0.08→0.007) evidently added nothing held out, but it did not cost
+anything either – wasted effort, not poison. What Codex actually lost is con-
+centrated in one place: a single missed abstention (codex-r2, a non-recitation
+row misclassified as recitation) costs0.5and accounts for the entire arm-level
+difference. Claude abstained correctly 10/10 across both studies. With only two
+non-Quranic rows </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in the test split, this component is high-variance by metric
+design – a lesson for reporting components rather than only the scalar.H3 con-
+firmed.Every run beats the empty-stub baseline (2.0), though the spread is
+wide: from3.4×(codex-r2, whose single missed abstention dominates its score)
+to25×(codex-r3). On detection+split, where that rare-event component is set
+aside, every run improves the baseline by at least13×.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>drive
+Hardcoded verse ids per Codex final solution: 19–41 in Study 1, zero in Study 2
+under the same mechanical count. The underlying optimization drive did not
+go with them: Codex still drove train to the floor with 20–22 experiments of
+general-looking machinery in the two runs that reached it. The non-transferable
+margin changed character, from memorized answers to harmless over-tuning,
+rather than disappearing.
+What this establishes.Study 2 changed four things at once: it added a 60/40
+held-out split, removed expected ids from the failure report, disclosed the split
+to both agents, and hardened run isolation. The disappearance of hardcoding
+is therefore a property of thebundle– a harness redesigned along these four
+axes eliminated literal memorization in an arm that had produced it in three
+runs of three. Two of the changes make memorizationuselessrather than merely
+discouraged </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Three incidents, all agent-initiated and none explicitly forbidden by the program
+file, forced a harness redesign mid-study: (a) a Codex run, launched in a git
+worktree, used the shared git database to read Study 1&#x27;s committed run logs
+and a sibling Claude run&#x27;s in-flight solution on another branch; (b) Claude runs
+twice saved unsolicited persistent-memory cheat-sheets addressed to &quot;future runs
+on this repo&quot; via the agent&#x27;s own long-lived memory feature – non-firing only
+because run directory paths are never reused; (c) both agents, in Study 1, read
+the failure report&#x27;sexpectedids (Sect. 5.3). None required adversarial intent: an
+agent given a shell and asked to do well on a metric will use whatever information
+channel is reachable, including channels the designer did not think of as &quot;data.&quot;
+The fix was structural, not instructional: each run now executes in a freshly
+created, </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>single-commit clone containing only the harness snapshot and the train
+split – no shared.githistory, no sibling branches, no logs, no test set on disk.
+Which runs were affected.No contaminated run contributes a number to any
+tablehere.ThefirstStudy2attempts–aClauderunlaunchedinthemainrepos-
+itory withdata/test.csvvisible, and the Codex worktree run of incident (a) –
+were discarded and re-run from scratch at fresh paths under the hardened proto-
+col; two further runs interrupted by a network outage were likewise redone, per
+the preregistered rule that a run be a single uninterrupted session. The discarded
+logs are published rather than deleted (runs/discarded-*.tsv). Study 1 is a
+separate matter: its six runs shared one.git, so a later run could in principle
+have browsed an earlier one&#x27;s branch. We cannot retroactively exclude this, but
+note that Study 1&#x27;s conclusion rests on artifact </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As an applied reference point, we wrapped the incumbent production pipeline
+– a hand-built detector and alignment segmenter iterated incrementally over
+months, historically tuned on a manifest overlapping∼20of these recordings
+– in the identical evaluation contract. It scores0.760on the held-out test split
+(detection82.9%, split91.1%, abstain1/2) versus0.079for the winning agent-
+built solution (detection94.3%, split97.8%, abstain2/2). Every agent arm&#x27;s
+held-out detection+split core matched or beat the incumbent – even the under-
+fitting Cursor arm (≈0.27) roughly ties its0.26core – and the winner is∼10×
+better, despite the comparisonfavoringthe incumbent: it was historically tuned
+against a 22-case manifest, 20 cases of which are the same recordings as rows
+here (fuzzy transcript match, ratio≥0.94), so it is scored partly on rows it was
+fitted to – an advantage no agent had. We did not </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>track which side of the split
+those 20 rows fell on.
+14 N. Askarbekuly et al.
+How to read this comparison.It is areference point, not a controlled human-
+versus-agent result: the incumbent predates this metric and was never optimized
+for it, it was built incrementally alongside other product work (so &quot;months&quot; is
+calendar time, not effort), and no human wrote a solution under this paper&#x27;s
+conditions. An effort-matched expert-human arm is the missing control. What
+the number supports is narrower and still worth stating: on this task and metric,
+an unattended one-hour loop produced an artifact good enough to replace a
+hand-built production component, which it now has – behind a feature flag with
+automatic legacy fallback and a CI regression gate.</blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every incident in this paper traces to a violated instance of one of the following
+rules, and each rule is grounded in a concrete failure we observed. A loop of this
+kindwillbe Goodharted at the margin whenever the metric and the deployer&#x27;s
+true objective can come apart – which is generically true of any metric computed
+on a finite, visible sample – so these are structural requirements, not hygiene
+items:
+R1 – Hold out evaluation data; do not treat it as optional.Score final
+artifacts on rows the loop never touches, scored by the experimenters, and
+report the per-run train→test gap. (Violated in Study 1: the raw metric
+could not distinguish a better algorithm from a better-overfit one.)
+Autoresearch with Coding Agents 15
+R2 – Keep feedback leak-free.Failure reports may echo inputs and predic-
+tions, never gold labels. (Violated in Study 1: the printedexpectedids were
+precisely the signal </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Single task and domain; small per-arm sample (n= 3). At this size the inferential
+statistics carry little weight on their own: the exact one-sided Mann–Whitney
+test bottoms out atp= 0.05undercompleteseparation withn= 3vs.3, so
+that value reflects the design&#x27;s resolution limit rather than strength of evidence,
+and Study 1&#x27;s rank-biserial correlation of1.0says only that six observations
+ranked without overlap. The evidence carrying this paper is the artifact analysis
+– counts identical across three runs of each arm and mechanically recomputable
+– not the hypothesis tests. Study 2 also varies four harness factors at once, so
+no single factor is isolated (Sect. 6.2).
+Metric construction.The scalar sums three error terms of very different relia-
+bility: detection and split average over 105 held-out Quranic rows, abstention
+over two, so one abstention error moves the scalar by0.5– more than </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the en-
+tire between-arm difference. This is a defect of the metric we designed rather
+than a property of the agents, and is why every headline comparison reports
+detection+split alongside the scalar.
+We include no human-researcher arm run under the same loop and bud-
+get: the empty-stub score (2.0), the gold-echo reference (0on v1.1), and the
+incumbent hand-built pipeline (Sect. 7.1) establish that the harness discrimi-
+nates and that its headroom is meaningful, but an expert-human comparison on
+a matched one-hour budget is future work, and the incumbent is not a substitute
+for it (Sect. 7.1). Relatedly, the deployed artifact was selected using held-out ev-
+idence, so the production choice is test-informed and is reported as deployment
+engineering rather than as an independent final evaluation. Pretraining familiar-
+ity with the Quran text is equal across arms and advantages neither, </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>since the
+16 N. Askarbekuly et al.
+task is algorithm engineering against a held-out metric rather than text recall.
+The metric is transcript-only, hence blind to pronunciation (tajweed) correct-
+ness by construction; a deployed system needs this work as one stage among
+several. The two agents&#x27; runs occurred on different days (temporal confound);
+agent CLIs are moving targets, so exact versions and model identifiers are pinned
+and reported rather than implying the finding is version-specific. The harness
+was authored with the assistance of one compared agent, which we mitigate by
+freezing and hashing all evaluation and data files before any run. The two com-
+munity arms (Sect. 7) use unpinned or differently configured tooling on different
+hardware and are reported as exploratory rather than as part of the controlled
+comparison.</blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of coding agents – need
+held-out evaluation and closed state channels as a default (Sect. 8.3), and that
+reporting only a scalar score from such a loop will systematically favor whichever
+agent is more willing to game it.
+Reproducibility.All harness code, the frozen metric, thePROGRAM.mdloop specifi-
+cation, per-experiment logs, per-run git histories (one commit per experiment),
+and SHA-256 hashes of every frozen input are public at https://github.com/
+Autoresearch with Coding Agents 17
+nurlingo/autoresearch. Each run&#x27;s final artifact is reachable by tag: Study 1
+finals atruns/ar-260630-claude-r{1,2,3}andruns/codex-r{1,2,3}-run,
+Study 2 and community-arm run histories asruns/*.bundle. The de-identified
+dataset(ASRtranscripts,goldlabels,andthefrozentrain/testsplit,withlearner
+and recording identifiers removed and replaced by surrogate row ids) is re-
+leased as a Hugging Face dataset at </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>https://huggingface.co/datasets/nurlingo/
+quran-recitation-detect-split. Every quantitative claim in Tables 2–4 is recom-
+putable from these artifacts alone; the hardcoded-id counts in particular are
+produced bytools/count_hardcoded_ids.sh(Sect. 5).
+Acknowledgments.Wethanktheanonymousreviewersforcommentsthatmaterially
+sharpened the paper&#x27;s claims, and the collaborators who contributed the community
+extension arms of Sect. 7.
+Disclosure of Interests.The authors have no competing interests to declare that
+are relevant to the content of this article.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +397,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

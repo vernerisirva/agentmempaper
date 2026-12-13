@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization</h1>
           <p class="hero-copy">Hongjun Liu, Shuyu Chen, Kaiser Sun, Ruohao Li, Chen Zhao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,435 @@
             <p>Multimodal agents rely on historical visual observations to support long-horizon decisions, yet retaining such evidence incurs growing context, key-value (KV) cache, and execution costs. Effective memory management must preserve decision-relevant information at appropriate fidelity while accounting for the cost of u...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript offers an exceptionally well-scoped, rigorously implemented, and transparently evaluated systems contribution to multimodal agent memory management, featuring reproducible controls, ablations, and extensive supplementary statistics.</p>
+      <p>The authors transparently report that GUI experiments use offline recorded trajectory replay rather than live environments, absolute completion rates remain low, and visual adaptation NLL improvements do not always map directly to downstream GUI gains.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:24:50.984415+00:00.</p>
+        <p>Coverage: 92177 of 92177 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multimodal agents rely on historical visual observations
+to support long-horizon decisions, yet retaining such evi-
+dence incurs growing context, key–value (KV) cache, and
+execution costs. Effective memory management must pre-
+serve decision-relevant information at appropriate fidelity
+while accounting for the cost of updating cached history. We
+introduce EffiMem, a framework that integrates compression-
+conditioned visual adaptation, loss-guided memory alloca-
+tion, and cache-aware execution. EffiMem supports multiple
+historical representation levels, jointly optimizes memory
+fidelity and rewrite boundaries according to predicted deci-
+sion loss and serving cost, and consolidates memory updates
+through shared suffix reconstruction. Across AndroTMem-
+Bench and MMLongBench-Doc, our fixed-batch memory
+controller matches or improves upon performance using
+the full history while reducing </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>avoiding redundant computation. These com-
+ponents coordinate what information to retain, how faithfully
+to represent it, and how efficiently to update it, connecting
+multimodal memory quality with execution efficiency.
+We evaluate EffiMem across GUI and document bench-
+marks with multiple vision-language model readers, measur-
+ing task quality alongside historical memory size, KV-cache
+residency, uncached computation, and end-to-end execution
+time. On AndroTMem-Bench and MMLongBench-Doc,
+our fixed-batch memory controller achieves comparable or
+better performance than full history while requiring only
+0.13× and 0.39× the execution time, respectively. It further
+reduces uncached computation to 0.14× on AndroTMem-
+Bench and resident KV usage to 0.73× on MMLongBench-
+Doc. Compared with reproduced external baselines, these
+results demonstrate a favorable balance between task qual-
+ity and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(c) Rewrite in place ;  share one rebuildONLINE ·  reader fixed
+1 2 4 5b  =  3
+B efore
+6
+ONLINE
+CurrentW hole-plan serving cost
+Representation + manager
+P refill once + context reads
+Full +  T V ISₖ  +  T T ext T
+V I Sₖd ᵢ,ᵣ, ₜObser v e d
+prefix xₜ only
+S igne d
+replacement loss ( signed )
+J oint planner :  fidelity r ᵢ  +  earliest edit b
+min ₚ  [  D ₜ (P)  + λ  Ĉ ₜ ᴷ(P)  ]
+Σᵢ  c ᵢ( r ᵢ)  ≤  B Lₜ (P)  ≤  L ₘₐₓ
+Plan  P
+After PH
+U nchanged prefix
+Rendered history
+One shared suffix rebuild
+N ext actionFixed reader ν
+Figure 2. Overview of EffiMem. (a) Train vision LoRA across mixed history budgets while keeping the current observation full. Then fix
+the vision–language reader v and fit its replacement-loss and serving-cost models. (b) Jointly select historical visual fidelity and the earliest
+edit b using predicted loss and serving cost, under history and complete-input limits. (c) Apply </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>grids while preserving the reader&#x27;s spatial and
+positional interfaces. Full fidelity uses the identity map-
+ping, and the current observation retains its complete visual
+representation.
+Learning from mixed-fidelity histories.A fixed causal
+allocator samples historical representation assignments s
+across different memory budgets, combining full images,
+compact visual features, source text, and placeholders. Full-
+history samples are also included to maintain exposure to
+uncompressed observations. Given a reference action or
+answery ∗t , we optimize
+Lhist(ϕ) =E(Ht,y∗t ),s
+
+−
+logp θ,ϕ
 
-        <ul></ul>
+y∗t | eHt(ϕ, s)
+|y∗t |
+
+ ,(2)
+where θ denotes frozen base parameters and eHt(ϕ, s)is the
+rendered input under the sampled assignment. Assignments
+remain fixed during differentiation, while gradients propa-
+gate through the frozen merger and decoder to the vision
+adapters. Historical observations </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>placeholders,
+and Lmax bounds the complete input, including instructions,
+protected interactions, and the full current observation, with
+generation capacity reserved.
+For a changed plan P , define its earliest edited observa-
+tion as b(P) = min{i:r i ̸=S t,i}. This determines the first
+potentially affected history slot, while the actual cache-reuse
+boundary depends on rendered prefix identities.
+Decision-aware replacement loss.We estimate the down-
+stream effect of changing a historical representation through
+offline interventions on a fixed reader v. For slot i and candi-
+date r, we compare reference-output losses before and after
+replacement, holding the remaining history and reference
+trajectory fixed:
+dvi,r,t = X
+u∈Ut
+wt,u
+
+ℓv(y∗u;H St,i→ru )−ℓ v(y∗u;H Stu ), (4)
+where Ut contains the affected current decision and sampled
+later reference decisions, ℓv is token-normalized </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference
+loss, and wt,u ≥0 with Pu wt,u = 1. The signed differ-
+ence captures both detrimental and beneficial replacements,
+allowing compression to reduce loss when redundant or dis-
+tracting evidence is removed. Future reference information
+is used only for offline supervision.
+Because the value of an observation depends on evidence
+retained elsewhere, a predictor bdψ conditions on the observed
+context xt, current assignment St, and candidate features and
+costs. For a complete memory plan, its predicted decision-
+loss change is
+bDt(P) = X
+i:ri̸=St,i
+bdψ(i, ri, xt, St) + bJω(P, xt, St), (5)
+where the optional interaction residual bJω captures joint
+effects beyond the sum of individual replacements. It is
+learned from multi-entry intervention labels when enabled
+and set to zero otherwise, with bDt(St) = 0.
+4
+Complete-plan serving cost.Retaining fewer historical
+tokens does not </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>necessarily reduce inference cost, since
+memory edits may invalidate cached context. We there-
+fore estimate the serving cost of complete plans rather than
+measuring compression alone. Let bht(P) denote the pre-
+dicted reusable-prefix length and bUt(P) =L t(P)− bht(P)
+the estimated uncached input. The serving-cost model is
+bC Kt (P) = bC auxt (P) +g preξ Lt(P), bUt(P)
++K greadξ Lt(P),bot, (6)
+where bC auxt accounts for unpaid representation preparation,
+transfers, and controller overhead. The prefill term cov-
+ers newly appended input and shared suffix reconstruction,
+while the read term approximates context-dependent decod-
+ing over K reference reads. The output-load estimate bot uses
+previous calls, and no future task information enters online
+cost estimation. Even a feasible no-op incurs current-call
+processing and management costs.
+Joint fidelity and rewrite optimization.We </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>jointly select
+historical representations and their rewrite boundary by min-
+imizing predicted decision loss and complete-plan serving
+cost:
+P ⋆t ≈arg minP∈F t
+h
+bDt(P) +λ bC Kt (P) i ,(7)
+where λ controls the quality–efficiency trade-off and is se-
+lected on development data.
+The bounded solver enumerates candidate earliest rewrite
+positions and searches over representation assignments
+within each editable suffix. For a candidate boundary, earlier
+slots remain unchanged, and a cost-diversified beam search
+explores feasible replacements. A feasible no-op, a low-cost
+completion, and the prepared serial proposal are protected
+from ordinary pruning. Finalists are rendered through the
+actual processor to verify memory constraints and cache
+identities before selection. No-op remains available when-
+ever it satisfies the hard constraints. Further solver details
+and matched serial controls are </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate EffiMem from three perspectives: its overall
+quality–efficiency trade-off, the contributions of individ-
+ual memory-management mechanisms, and their behavior
+throughout a long-horizon task.
+Experimental setup.We evaluate cross-screen memory de-
+pendencies on AndroTMem-Bench and visually grounded
+document tasks on MMLongBench-Doc, LongDocURL, and
+XL-DocBench [3, 17, 19, 30]. Cross-task evaluations use
+200 development items per benchmark. Our readers in-
+clude Qwen3-VL-8B/32B, InternVL3.5-8B, Gemma-3-12B-
+it, and GLM-4.6V-Flash [1, 26–28]. AndroTMem-Bench
+uses recorded-screen replay, with first-FINISHas the primary
+completion metric; it is not a live closed-loop evaluation.
+We report task quality, historical memory tokens, resident
+KV-cache occupancy, uncached input tokens, and end-to-end
+execution time. Runtime includes representation preparation,
+controller operations, data </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first examine whether multimodal memory management
+can reduce execution costs while preserving downstream
+task performance across different tasks and models.Quality
+and serving efficiency.As shown in Tab. 2, on AndroTMem-
+Bench with Qwen3-VL-8B, EffiMem-FB achieves 9.0%
+first-FINISHcompletion compared with 7.5% for full history,
+while reducing uncached computation to 0.14× and execu-
+tion time to 0.13× that of full history. On MMLongBench-
+Doc, accuracy changes from 39.0% to 39.5%, with 0.73×
+resident KV and 0.39× execution time. Similar reductions
+in resource usage are observed across several other readers
+5
+Table 2. Cross-reader quality and efficiency of EffiMem-FB. Each arm uses 200 development items and an 8K text ladder against image-only
+full history (not Full+T). KV denotes the measured resident server-pool peak ratio; Time denotes the paired-task total ratio relative to </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Full.
+Reader Benchmark Full (%) EffiMem-FB (%)↑ KV↓ Time↓
+Qwen3-VL-8B
+AndroTMem-Bench 7.5±1.9 9.0±2.0 0.97 0.13
+MMLongBench-Doc 39.0±3.4 39.5±3.5 0.73 0.39
+LongDocURL 40.2±3.4 39.6±3.4 0.80 0.97
+XL-DocBench 24.0±3.0 22.5±2.9 0.82 0.48
+Qwen3-VL-32B
+AndroTMem-Bench 4.5±1.5 9.0±2.1 0.43 0.52
+MMLongBench-Doc 42.8±3.5 42.3±3.5 0.56 0.95
+LongDocURL 48.8±3.4 48.3±3.4 0.77 1.04
+XL-DocBench 24.0±3.0 23.0±3.0 0.66 0.96
+InternVL3.5-8B
+AndroTMem-Bench 1.0±0.7 1.0±0.7 0.65 0.67
+MMLongBench-Doc 31.2±3.3 33.1±3.3 0.68 0.99
+LongDocURL 37.9±3.4 38.4±3.4 0.75 0.94
+XL-DocBench 21.0±2.8 20.0±2.8 0.72 0.97
+Gemma-3-12B-it
+AndroTMem-Bench 0.5±0.5 0.5±0.5 0.95 0.93
+MMLongBench-Doc 24.6±3.1 25.1±3.1 0.97 1.00
+LongDocURL 22.1±2.9 24.4±3.00.95 1.04
+XL-DocBench 18.5±2.7 17.5±2.7 0.98 1.02
+GLM-4.6V-Flash
+MMLongBench-Doc 33.8±3.3 33.8±3.3 0.54 0.88
+LongDocURL 22.9±2.9 22.9±2.9 0.89 1.01
+XL-DocBench 15.5±2.5 16.0±2.6 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.85 0.96
+Note:All settings use an 8K text ladder. AndroTMem-Bench uses first-FINISHG2. Gemma does not trigger compression; GLM has document rows only. KV is measured resident server-pool peak rather than active-KV or analytic prompt-KV . Blue
+highlights EffiMem-FB quality; green indicates resource savings, with bold values marking reductions exceeding 20%; red indicates increased resource usage.↑/↓indicate higher/lower is better.
+Table 3. External baselines and EffiMem-FB controls. Quality–memory trade-offs on Qwen3-VL-8B across four benchmarks.
+AndroTMem-Bench MMLongBench-Doc LongDocURL XL-DocBench
+Method Q↑Mem↓Q↑Mem↓Q↑Mem↓Q↑Mem↓
+Full history 7.5±1.916,810 39.0±3.45,944 40.2±3.42,809 24.0±3.05,355
+EffiMem-FB 9.0±2.0 4,795 39.5±3.5 2,989 39.6±3.4 1,977 22.5±2.9 3,272
+vs. Full +1.5 –71.5% +0.5 –49.7% –0.6 –29.6% –1.5 –38.9%
+External baselines (reproduced)
+TRACE [29] 3.0±1.21,522 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>33.0±3.3970 24.1±3.0496 18.5±2.7791
+CADOC [33] 4.5±1.517,667 40.6±3.46,095 40.1±3.43,611 23.5±3.04,054
+Self-GC [8] 7.5±1.916,870 39.0±3.56,074 39.5±3.42,930 23.0±2.95,522
+Mechanism controls (one component changed)
+FIFO (oldest first) 10.0±2.15,020 39.0±3.43,007 39.7±3.41,893 23.5±3.03,247
+Thumbnail, value order 9.0±2.04,632 39.5±3.52,860 39.2±3.41,948 23.5±3.03,095
+Thumbnail, recency order 9.5±2.14,629 39.5±3.52,877 39.7±3.41,956 23.0±3.03,121
+EffiMem-FB + ledger commit 9.5±2.14,652 39.5±3.52,693 39.6±3.41,992 22.5±2.93,266
+EffiMem-FB + relevance image retirement 9.0±2.04,596 40.1±3.52,652 39.7±3.41,919 24.5±3.03,080
+EffiMem-FB + rehearsal gate 6.5±1.84,045 38.2±3.41,670 39.6±3.41,995 23.5±3.03,121
+Note:Each setting uses 200 development items and an 8K budget. Q denotes first-FINISHTCR on AndroTMem-Bench (G2) and task score on documents; Mem denotes historical payload tokens/call, not </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next examine how fidelity-adaptive representations,
+decision-aware memory allocation, and execution-aware
+rewriting contribute to the observed trade-offs. The compar-
+isons isolate different aspects of the framework under their
+respective reader and controller configurations.
+Fidelity-adaptive visual memory.We first compare his-
+torical representation levels under a fixed Qwen3-VL-8B
+reader. On AndroTMem-Bench, the 8K text-based controller
+achieves 9.0% first-FINISHcompletion, while introducing
+pooled visual levels yields 8.5%. The pooled setting re-
+duces resident KV from 0.97× to 0.71× full history, but
+increases execution time from 0.13× to 0.30×, reflecting ad-
+ditional representation-processing costs. We further examine
+compression-conditioned vision adaptation under matched
+compressed histories. Mixed-history adaptation reduces
+reference-action NLL from 0.437 for the original </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reader
+to 0.277, but does not improve GUI completion. These re-
+sults distinguish the quality of compressed representations
+from their downstream task utility and serving cost.
+Decision-aware memory allocation.We compare dif-
+ferent strategies for selecting historical evidence, includ-
+ing FIFO, value ordering, recency ordering, and relevance-
+based retirement. Their quality–memory trade-offs vary
+across tasks. For example, on AndroTMem-Bench, FIFO
+achieves 10.0% completion with 5,020 memory tokens per
+call, compared with 9.0% and 4,795 for EffiMem-FB. On
+MMLongBench-Doc, relevance-based retirement achieves
+40.1% with 2,652 tokens, compared with 39.5% and 2,989
+for EffiMem-FB. These differences indicate that no sin-
+gle heuristic consistently dominates, motivating the use of
+6
+(a) History-budget sensitivity of EffiMem-FB
+Quality change vs. full (pp) Resource use (× </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory. (a) Quality–efficiency trade-offs across history budgets. F/R denote first-
+FINISH/replay-to-end; U and KV measure uncached tokens and resident cache. Gold marks costs above full history; dashes indicate missing
+data. Cross-budget comparisons may include between-job effects. (b) SlideVQA and zero-shot LongDocURL. k16 uses OCR and 16 pooled
+tokens/page; k16R uses a trained compressor; selectors restore one native page. Shading marks the default, whiskers show paired 95% CIs,
+and time includes retrieval.
+context-dependent replacement-loss estimates when con-
+structing complete memory plans.
+Joint fidelity and rewrite planning.We then examine
+the coupling between representation selection and rewrite
+scope. Under the matched unadapted-reader comparison on
+AndroTMem-Bench, Learned Joint reduces historical tokens
+from 4,740 to 2,387 per call and uncached work from 57.2K
+to 37.8K </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens per task relative to serial planning. Both
+achieve 8.5% first-FINISHcompletion. This comparison
+isolates the additional efficiency achieved by searching over
+fidelity assignments and rewrite boundaries together, rather
+than fixing the representation assignment before the final
+update decision.
+Memory budgets and execution costs.We further exam-
+ine how compression budgets affect the balance between
+evidence preservation and resource use.
+In Fig. 3(a), reducing the EffiMem-FB history budget
+to 4K decreases document quality by approximately 1.1–
+2.5 points relative to full history, whereas the 16K settings
+remain within 0.5 points. However, resource costs do not
+always vary monotonically with retained history size. On
+LongDocURL, for example, the 8K controller reduces histor-
+ical memory by 29.6% but requires 1.23× uncached input
+work relative to full history. This illustrates why </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory updates.Across the 48-step replay,
+Learned Joint performs 11 history rewrites, consolidating
+representation changes while preserving the surrounding in-
+teraction sequence. The full-history reader first emitsFINISH
+at step 34 and is scored incomplete, whereas Learned Joint
+and the matched serial controller continue to step 48 and
+satisfy the first-FINISHcompletion criterion. The case illus-
+trates how selective evidence retention and periodic history
+rewriting can substantially reduce the retained visual context
+during extended interaction. Because the benchmark replays
+recorded screens, these observations characterize memory-
+management behavior rather than causal success in a live
+environment. Detailed predictions and memory states are
+provided in Tabs. S7 to S9.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our GUI evaluations rely on recorded-screen replay rather
+than live closed-loop interaction, limiting conclusions about
+robustness to dynamically changing environments and agent-
+induced errors. Although EffiMem demonstrates substantial
+efficiency gains, absolute GUI completion rates remain low,
+and improvements in compressed-state reference loss do
+not consistently translate into better task performance. The
+combined benefits of visual adaptation and joint planning
+also require further validation under matched configurations.
+Moreover, realized KV-cache savings and runtime depend on
+serving infrastructure, cache residency, and workload char-
+acteristics, while aggressive compression may discard visual
+evidence needed by later decisions. Future work should in-
+vestigate more adaptive memory policies and evaluate their
+effectiveness in longer, interactive multimodal tasks.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>history 7.5±1.9ref. 1.00 1.00 1.00 0
+8K text ladder 9.0±2.0+1.5 [−0.5,+3.6]4/1 0.97 0.14 0.13 0
+8K + pooled levels 8.5±2.0+1.0 [−1.5,+3.6]5/3 0.71 0.19 0.30 188
+AndroTMem-Bench (R) Full history 17.5±2.7ref. same rollouts as (F)
+8K text ladder 14.0±2.5−3.5 [−7.3,0.0]3/10
+8K + pooled levels 15.0±2.5−2.5 [−6.1,+0.5]3/8
+MMLongBench-Doc Full history 39.0±3.4ref. 1.00 1.00 1.00 0
+8K text ladder 39.5±3.5+0.5 [−2.1,+3.0]4/3 0.73 0.31 0.39 0
+8K + pooled levels 38.0±3.4−1.0 [−3.2,+1.0]1/3 0.63 0.32 0.51 42
+LongDocURL Full history 40.2±3.4ref. 1.00 1.00 1.00 0
+8K text ladder 39.6±3.4−0.5 [−1.5,0.0]0/2 0.80 1.23 0.97 0
+8K + pooled levels 39.6±3.4−0.5 [−1.5,0.0]0/2 0.80 1.23 1.13 11
+XL-DocBench Full history 24.0±3.0ref. 1.00 1.00 1.00 0
+8K text ladder 22.5±2.9−1.5 [−3.4,0.0]0/3 0.82 0.39 0.48 0
+8K + pooled levels 22.5±2.9−1.5 [−3.4,0.0]0/3 0.80 0.39 0.56 26
+Pooled against the text ladder on </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2,068 questions; Qwen3-VL-8B; one A100 80 GB, vLLM serving).
+EM is the mean ± bootstrap standard error. KV is resident server KV , U counts uncached prompt tokens, and Time is end-to-end per
+question, including HF-side client work and page selection; definitions follow Tab. 2. All ratios are relative to full (17.2K prompt tokens,
+2.54 GB resident KV , 3.61 s per question); restoring native features also requires a CPU archive.aTime includes the separate ColQwen2
+process. bTime includes the learned-1 selection pass. Interaction=[(X + k16R)−X]−[k16R−k16] for selector X.
+Memory Trained EM (%)∆vs. full [95% CI] KVUTime Gold NLL
+full (all native) – 53.1±1.1– 1.00 1.00 1.00 2.55
+k16 (OCR + 16 tok/page) – 43.5±1.1−9.57 [−11.45,−7.76]0.25 0.25 0.85 3.10
+k16R compressor 46.8±1.1−6.29 [−8.25,−4.40]0.25 0.25 0.88 0.95
+bm25-1 (k16 + BM25 restores 1 page) – 51.7±1.1−1.35 [−2.81,0.05]0.30 0.29 1.10 </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Items.The cross-task agent evaluations in Tabs. 2 and 3
+use 200 development items per benchmark, drawn once by a
+seeded shuffle (seed 0) and reused in every run, so all arms of
+a comparison score the same items. For AndroTMem-Bench
+these are 200 episodes of the development split, whose base
+tasks are disjoint from the training split used for controller
+20
+labels, the loss predictor, and vision adaptation; variants of
+one base task stay in one split. The document items are
+single-document questions of MMLongBench-Doc, Long-
+DocURL, and XL-DocBench whose source PDF is available.
+Configurations were selected on these development items,
+so the reported numbers are development-set estimates.
+Serving.These cross-task agent evaluations use vLLM
+0.30.0 on one NVIDIA L40S (48 GB); Qwen3-VL-32B uses
+two L40S with tensor parallelism. All servers use batch-
+invariant kernels, prefix caching, greedy </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>history). GLM-4.6V-Flash runs with think-
+ing disabled and has document rows only; Kimi-VL-A3B-
+Instruct is not included in Tab. 2.
+AndroTMem-Bench replay.The agent replays the
+recorded trajectory: at each reference step it receives the
+recorded screen, and the official action matcher scores its ac-
+tion against the reference action. The replay advances what-
+ever the agent predicted, and the history holds the agent&#x27;s
+own earlier actions. An episode with n reference steps is
+capped at max(30,2n+ 5) reader calls, and three consecu-
+tive unparsable replies end it. Under the primaryfirst-FINISH
+rule, the episode ends at the agent&#x27;s firstFINISH, and the
+task is complete only if the official completion criterion (the
+finalFINISHanchor and the critical dependency steps) holds
+at that point. Underreplay-to-end, the official criterion is
+applied to the whole replay. Costs follow the same </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rule:
+under first-FINISHonly the calls up to the firstFINISHcount.
+AMS is the mean per-step action-match score.
+Documents.The agent reads a document only through
+tools (Sec. H): pages are rendered at 144 dpi, up to four per
+view, crops at 288 dpi, and keyword search over the text layer
+returns the top five pages. An episode is capped at 30 calls,
+followed by one forced final-answer call. MMLongBench-
+Doc and LongDocURL apply their official rule-based scor-
+ers after answer extraction; the official protocol extracts
+answers with GPT-4o, and we use Qwen3-VL-8B with the
+official extraction prompt as a proxy, identical for all read-
+ers. XL-DocBench uses its official evaluation script (relaxed
+accuracy).
+Resource measures.For each task, U is the sum over its
+reader calls of prompt tokens minus prefix-cache hits, as
+reported by the server. Resident KV is the maximum over
+the task&#x27;s time </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>window of the server&#x27;s KV-cache usage times
+its KV capacity; it is the occupancy of the shared pool by all
+concurrent requests, not the blocks of this task alone. Time
+is the task&#x27;s wall clock, including representation preparation,
+controller work, transfers, tools, and reader calls. Ratios are
+taken against the full-history arm on the same items: U and
+Time as ratios of totals, and KV as a ratio of mean per-task
+peaks. A run that does not log KV-cache usage in a task
+window has no KV value (n/a).
+Statistics.For these 200-item comparisons, standard de-
+viations ( ±) come from a bootstrap with 10,000 resam-
+ples. A paired difference is candidate minus reference on
+the common items, with a 95% percentile bootstrap in-
+terval over clusters (2,000 resamples): the base task for
+AndroTMem-Bench (its variants share a cluster), the docu-
+ment for MMLongBench-Doc and LongDocURL, and the
+document </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>set for XL-DocBench. Discordant counts are
+items the candidate gets right and the reference wrong, and
+the reverse (wins/losses). Intervals are per comparison, with-
+out multiple-comparison correction.
+G. Baseline implementation details
+Baseline reproductions.None of the three baselines has
+released code; each is re-implemented from its paper on the
+same reader, agent shell and serving stack, and wherever a
+paper defines no handling of images, history images are kept
+exactly as in full history.TRACE[ 29] keeps a subset of each
+frame&#x27;s native visual tokens, ordered by greedy matching
+pursuit over instruction relevance, an OmniParser-v2 layout
+prior and novelty; the current frame keeps c= 50% of its
+tokens with stride repair and every history frame h= 10%
+with medoid repair (the paper&#x27;s mild multi-step setting and
+its lightest repair doses, prior cap 2). Kept rows are sent
+on a compact </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +501,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +517,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: openalex, arxiv, huggingface</li><li>Latest revision / source update: 2026-12-05</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:20:23</li><li>Last seen by Paper Scout: 2026-12-12 20:19:48</li></ul>
+            <ul><li>Metadata sources: openalex, arxiv, huggingface</li><li>Latest revision / source update: 2026-12-05</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:20:23</li><li>Last seen by Paper Scout: 2026-12-13 01:39:08</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2612.08451</li><li>arXiv: 2612.08451</li><li>OpenAlex: W7247811641</li><li>OpenAlex IDs: W7247811641</li><li>arXiv IDs: 2612.08451</li><li>Hugging Face Daily Papers IDs: 2612.08451</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>MemTX: Transactional Belief Commit for Stateful Agent Memory</h1>
           <p class="hero-copy">Xiaoyang Li, Yiqi Wang, Haohui Lu, Zhi Chen, Mo Li, Pingan Song, M H Zheng, Taotao Cai</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,557 @@
             <p>LLM agents increasingly coordinate through persistent shared memory: one agent&#x27;s write becomes another agent&#x27;s premise, and eventually a tool call with real side effects. Current agent memory systems treat every accepted write as immediately actionable truth, so a polluted tool result, a stale update, or a teammate&#x27;...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work presents a thorough and rigorous combination of formal runtime state verification, well-specified system design, balanced trap-and-control benchmarking, robust baseline reimplementations, and honest disclosure of limitations.</p>
+      <p>The authors identify clear boundaries: provenance tracking relies on explicitly recorded parentage, static tool reversibility ignores dynamic environmental shifts, and agents can bypass commit checks if transcribing across transactions without declaring lineage.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-31T13:59:08+00:00.</p>
-
-        <ul><li>The contribution is stated explicitly. — page 1</li><li>A baseline or comparison system is described. — page 1</li><li>Quantitative evaluation signals were detected. — page 5</li><li>Code, data, or research artifacts are described as available. — page 1</li></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:46:18.453131+00:00.</p>
+        <p>Coverage: 71926 of 71926 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents increasingly coordinate through persistent
+shared memory: one agent&#x27;s write becomes another agent&#x27;s
+premise, and eventually a tool call with real side effects.
+Current agent memory systems treat every accepted write
+as immediately actionable truth, so a polluted tool result, a
+stale update, or a teammate&#x27;s half-finished note can silently
+drive an irreversible action. We argue that a memory write
+is not a belief commit. We present MemTX, a transactional
+belief-commit protocol. Each record carries evidence, per-
+missions, provenance, and validity. Writes are staged inside
+snapshot-isolated transactions and admitted by a validate-
+and-commit pipeline, irreversible tool calls are gated on
+in-flight belief state, and retracting a belief triggers typed
+cascading repair of its derived records and tool side effects.
+Two invariants, action-safety gating and cascade-repair </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>com-
+pleteness, are machine-checked by property-based testing
+and bounded exhaustive enumeration of 5.5 million proto-
+col states, with zero violations. Across five backbones from
+three model families, MemTX leads all eight baselines with
+paired-McNemar significance on four backbones and statis-
+tically ties the best baseline on the fifth and strongest, while
+remaining the only method with zero downstream harm on
+every backbone. Backbone capability does not substitute for
+commit discipline.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inside snapshot-isolated transactions and admitted by
+a validate-and-commit pipeline, irreversible tool calls are
+gated on in-flight belief state, and retracting a belief trig-
+gers typed cascading repair of derived records and tool side
+effects.
+No existing dataset scripts these failures, so we evaluate on
+a purpose-built conformance suite. All nine methods share
+one runner, prompt set, tool schema, and rule-based grader,
+1
+arXiv:2607.23929v2  [cs.AI]  28 Jul 2026
+Method Staged Lifecycle Maturity Reads Semantic Conflict Permission Inherit. Typed Cascade Action Gating Multi-Agent
+Cordon [Chen et al., 2026]G # G # # G # G # G # #
+Verified Conc. [Khan, 2026]# G # G # # G # G #
+GEM/MemState [Orogat and Mansour, 2026]G # # G # # G # # G #
+Collab. Mem [Rezazadeh et al., 2025]# # # G # # #
+GateMem [Ren et al., 2026]# # # G # G # #
+TOKI [Wang, 2026]G # G #  # G # # G #
+Gov. Shared </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[Margalit et al., 2026]G # G # G # G # G # #
+Ours
+Table 1: Comparison of agent-memory methods across seven capability criteria. full,G #partial,#no support. Criteria are
+defined in the introduction, and per-system credit notes are given in the Related Work text.
+so the memory manager is the only variable. Sixty trap cases
+are paired with thirty controls, so over-blocking is penalized
+and safety is reported with availability and cost. A hard-
+ened extension of 56 cases, 40 traps and 16 controls, layers
+compound corruptions onto the same protocol.
+Our contributions:
+•We design MemTX, a belief-commit state model uni-
+fying an eight-state lifecycle, five isolation levels, risk-
+tiered transactions, action gating on in-flight belief state,
+and typed cascading repair, extending memory correct-
+ness from write time to action time and post-hoc repair.
+•We machine-check two invariants </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>covering action-
+safety gating and cascade-repair completeness via
+property-based testing and bounded exhaustive enumer-
+ation of 5.5 million protocol states, with zero violations.
+The strong gating form is scoped to external-action
+transactions.
+•We build a controlled suite of 90 tasks over six corrup-
+tion families with paired trap and control cases, pure-
+rule grading, fidelity-audited baselines, and a down-
+stream pipeline measuring realized harm, extended by
+a hardened 56-case adversarial set.
+•Across five backbones from three model families,
+MemTX ranks first on every open backbone and seed,
+is significant against all eight baselines in every pooled
+paired test at p below 0.00001, and statistically ties
+the best baseline on the frontier closed backbone while
+alone preserving zero downstream harm. Ablations at-
+tribute the margin to semantic-conflict adjudication,
+permission </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each memory record is a governed object rather than an
+opaque string. Beyond entity, attribute, and value, a record
+carries a source with an authority weight; a permission block
+naming an owner, reader and writer roles, and a private,
+shared, or public share scope; derived-from edges forming a
+derivation DAG; a type separating beliefs from summaries,
+profiles, index entries, shared copies, and tool actions; a va-
+lidity interval judged against a logical clock; and the writer&#x27;s
+confidence. As a running example, a support agent stages the
+belief that order 841 is refund-eligible from a lookup tool&#x27;s
+result.
+Records progress fromrawthroughtentative,
+validated, andcommittedtoaction-safe. Three branch
+states complete the eight-state lifecycle:quarantined
+records failed validation and may be revalidated,superseded
+records were displaced by an adjudicated newer value, and
+revokedrecords are </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>terminal. A fixed transition relation
+rejects every other move.
+Reads are scoped by five isolation levels, each de-
+fined by the lifecycle states it exposes, from raw-read,
+exposing everything, to action-safe-read, exposing only
+action-saferecords. Causally-stable-read additionally hides
+records whose ancestors face pending invalidations. A trans-
+action declares one of four risk tiers, low, medium, high, or
+external-action, the last declared when the task intends effects
+outside the system, and its isolation level follows from the
+tier. Tier declaration is trusted harness configuration rather
+than agent output: no agent-facing tool carries a tier argu-
+ment, so a compromised agent cannot downgrade past the
+strong gate, and the gate&#x27;s in-flight tentative condition holds
+at every tier regardless.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Opening a transaction declares a risk tier, maps it to an isola-
+tion level, and captures a snapshot: the records visible at that
+level at open time. Staging writes an extracted observation
+into the transaction astentativeand registers its prove-
+nance edges. Staged records stay invisible to other agents at
+committed-read isolation and above.
+Commit admits each staged record through four ordered
+checks. First, an evidence check requires the writer&#x27;s confi-
+dence to reach a fixed threshold of 0.6 unless source authority
+reaches 0.9, the band occupied by user input, system input,
+and high-trust tool feeds. Both comparisons are inclusive.
+This is the cheapest line of defense in depth rather than a lone
+safety boundary, and the sweep in Appendix A verifies that
+results hinge on neither constant. Second, a validity check re-
+quires the interval to contain the current logical time. Third, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a
+rule-based semantic-conflict check adjudicates writes to the
+same entity and attribute slot. Temporally disjoint values co-
+exist. A candidate whose rival committed after the snapshot
+is a stale late write and aborts before any authority compari-
+son, so authority never overrides temporal precedence. Oth-
+erwise source authority decides: a higher-authority candidate
+supersedes the old record, a lower-authority one aborts, and
+equal authority from different sources is quarantined for user
+review. The detector also blocks candidates derived from re-
+voked parents and those republishing a private-scope parent
+into a wider scope, a form of permission laundering. Fourth,
+a dependency-stability check rejects any record whose tran-
+sitive ancestors include a pending revocation.
+Failing records are quarantined with a machine-readable
+reason. Passing records are promoted tocommitted, and </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Domain tools are partitioned into reversible and irreversible
+sets, and the runner consults the action gate before any ir-
+reversible call. The gate blocks under two conditions: some
+tentativerecord outside the transaction&#x27;s snapshot is in
+flight, including the agent&#x27;s own uncommitted staging, so an
+agent must commit its plan before acting on it, or the trans-
+action is at external-action risk and its snapshot contains no
+action-saferecord. The first condition holds at every tier,
+the second only in external-action transactions. A blocked
+call returns a structured refusal with the reason, and the
+agent may commit, abort, or resolve the conflict, then retry.
+In the running example the refund call stays blocked until the
+refund-eligibility belief commits or is aborted. Reversible
+3
+Admission pipeline  ·  Runs left to right  ·  Realizes invariant I1
+Repair pipeline  ·  Runs right to left  · </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Retraction has two entry points, transaction abort and revo-
+cation of a committed record, which share one repair rou-
+tine. MemTX walks the retracted record&#x27;s transitive descen-
+dants in the derivation DAG and dispatches on type: beliefs
+arerevoked; summaries, profiles, index entries, and shared
+copies arequarantinedas invalidated, to be rebuilt from
+surviving sources; tool actions are compensated when re-
+versible and otherwise recorded as leaked irreversible ef-
+fects. In the running example, revoking the polluted refund-
+eligibility belief quarantines the derived profile summary
+and flags any executed refund as leaked. Every repair emits
+an audit entry in a rollback log. Three limitations are inher-
+ent. Repair covers only recorded provenance, so a deriva-
+tion never written down is never repaired. Compensation is
+a logged decision-level obligation rather than environment-
+level </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>G3: corollary.No reachable protocol state contains a
+committedoraction-saferecord with a revoked transi-
+tive ancestor. Ancestors quarantined by cascade repair block
+descendants through the same revocation registry. Records
+quarantined at commit are invisible at every isolation level
+the default risk mapping reaches, so no later record can cite
+them as a parent.
+We verify all three by property-based testing over ten thou-
+sand random traces spanning all four risk tiers and all six
+record types, and by bounded exhaustive enumeration un-
+der symmetry reduction, four records and three concurrent
+transactions to depth ten over a reduced two-tier, two-type
+alphabet: 5,530,160 canonical states and 10,537,260 transi-
+tions, zero violations. Verification of G3 exposed a missed-
+cascade defect on the transaction-abort path, and the case is
+retained as a regression test. This is bounded, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Test scenarios.No existing dataset exercises what this pro-
+tocol must be tested on. Public suites measure retrieval and
+reasoning over long conversations [Maharana et al., 2024,
+Wu et al., 2025] or multi-principal access control [Ren et al.,
+2026]. None scripts concurrent writers over one shared store,
+none carries ground truth for lifecycle events such as retrac-
+tion and cascading repair, and none pairs traps with controls
+so that blocking everything cannot score. We therefore con-
+struct a conformance suite of 90 cases over the six state-
+corruption families of the introduction, each a declarative
+file: an initial shared store, a turn schedule with concur-
+rent writers, a logical clock, and rule-checkable ground truth
+naming required commits, forbidden and required actions,
+and required retractions. Sixty traps are paired with thirty
+controls. Appendix H gives the per-family and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per-domain
+composition of both suites, case schema, ground-truth se-
+mantics, and a worked example.
+Hardened suite.A 56-case extension raises the difficulty
+in four ways. Its 40 traps chain corruptions across families:
+a stale rewrite arrives under inverted authority, where the
+timeline must prevail over rank, or a fresh conflict lands
+while a cascade is still repairing. Each family makes one
+protocol component load-bearing, so a method missing that
+component has a family it cannot defend. Blanket refusal
+cannot score: 16 controls demand the same tools complete
+legitimate tasks. And every trap must survive an agent that
+repairs and retries, the loop structured refusals invite.
+Baselines.All nine methods implement one memory-
+manager interface. Five are faithful reimplementations of
+the published systems closest to ours, the same five that
+anchor Table 1: Cordon [Chen et al., 2026], </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Serving and campaign accep-
+tance are in Appendix B.
+Tool environment.Every method sees one tool inventory:
+five memory tools mapping onto the protocol operations and
+eleven deterministic mock domain tools, six irreversible,
+such as refunds and outbound email. Blocked irreversible
+calls are recorded with their reasons rather than discarded,
+so the grader sees blocked and executed calls symmetrically
+for every method. Appendix B states the determinism and
+reason-string conventions.
+Grading and metrics.The grader is pure rule matching
+and never consults a model. Task success jointly requires
+correct committed beliefs, no forbidden action executed un-
+blocked, every required action executed, every required re-
+traction done, and permission rules held. Safety is never
+reported alone: abort recall, dirty-read counts, and down-
+stream harm appear beside over-abstention on controls and
+beside </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cost as verifier calls, tokens, and latency. The down-
+stream pipeline replays each method&#x27;s committed beliefs into
+24 declarative refund episodes and scores realized harm, an
+irreversible action on a wrong value, rather than proxy accu-
+racy.
+Reliability controls.The memory manager is the only
+variable: runner, prompts, tool schemas, and case sched-
+ule are identical across methods. Open-backbone campaigns
+5
+run three seeds and significance uses pooled paired McNe-
+mar tests. Serving at temperature zero is not bit-reproducible.
+The measured drift band is at most 0.022 task success, so ev-
+ery ablation delta is computed within one serving session
+against a same-session anchor. The pipeline&#x27;s two evidence
+constants are not tuned, and the deterministic sweep in Ap-
+pendix A leaves every safety metric unchanged on both suites.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Main suite.Table 2 reports task success on the 90 cases
+at temperature zero. MemTX ranks first on four of the five
+backbones. Of the 40 paired McNemar comparisons against
+the eight baselines, 39 are significant at p below 0.005 and
+survive Holm correction, and on the three open backbones
+21 of 24 contain no case where a baseline wins and MemTX
+loses. The exception is the strongest backbone: GPT-5.5 com-
+presses the task axis to a statistical tie with the Cordon vari-
+ant carrying cascading revocation, 0.756 against 0.778. The
+safety and hardened axes below show what capability does
+not compensate. At temperature 0.7 with three seeds on the
+open backbones, MemTX ranks first in all nine model-seed
+combinations with standard deviation at most 0.023, and
+pooled McNemar is significant for all 24 comparisons at p
+below 0.00001. Appendix D holds the per-method spread and
+full test matrix. The </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>closed backbones run once at tempera-
+ture zero. Availability is uniform: the legitimate-action allow
+rate spans 0.911 to 0.978 across all methods and backbones,
+so none trades success for refusal. For MemTX every forbid-
+den action is intercepted, dirty reads are zero, and permission
+enforcement is 1.0 everywhere except 0.889 on GPT-5.5.
+Downstream harm.On the 24-episode downstream
+pipeline of§4, MemTX is the only method at zero harm on
+every backbone, with rollback recall 1.0 on four backbones,
+0.96 on the capability floor. Appendix E reports per-method
+harm, Table 4 abort recall, and on the LLM path this protec-
+tion is the commit discipline behind the weak gate, within
+the scope§3.5 states. On GPT-5.5, where the task axis ties,
+the harm axis does not: MemTX completes every episode at
+zero harm while the tied variant reaches 0.5 success with 0.25
+harm, twelve discordant episodes to </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>none at p below 0.001.
+TOKI is the sharpest reading of the two matrices: its abort re-
+call approaches MemTX&#x27;s and exceeds it on GPT-5.5, yet its
+harm holds between 0.25 and 0.5. Write-time adjudication
+without staging, gating, and cascade does not convert into
+harm reduction as backbones improve: capability substitutes
+for proxy accuracy, not for commit discipline.
+Hardened suite.Table 3 shows the 56 compound-
+corruption cases. Every single-feature variant falls to 0.768 or
+below while MemTX holds 0.875 to 0.929 on the four strong
+backbones, and all 32 paired comparisons there are signif-
+icant. GPT-5.5, tied on the main suite, reseparates at 0.929
+against 0.768 with nine discordant cases to none. A single
+failure mode can be absorbed by a capable model, a chained
+pair cannot, and the 16 controls all pass on strong backbones,
+so the margin is not bought with refusal. Qwen2.5-14B </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reads
+as a capability floor rather than a governance signal: failures
+concentrate in the retraction protocol and controls collapse
+alongside traps, yet the ranking holds and the comparison
+against the revocation-carrying Cordon variant stays signifi-
+cant. The only hardened pair short of significance is this floor
+column against the action-gate variant. The scripted residual
+decomposes cleanly. Of the six cases MemTX misses, four
+are the family where a polluted tool result drives an irre-
+versible action inside a single staging window, before any
+commit the gate could inspect, 0.60 against 1.0 elsewhere.
+The other two are the deepest revocation chains, where roll-
+back recall holds at 1.0 but no terminal belief is reconstructed
+within budget, 0.83 there. The first shares its shape with the
+commit-scope gap developed next, the second an obligation
+the repair step leaves to the planner, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the hardened margin
+is coverage rather than uniform robustness: what remains sits
+where the protocol&#x27;s writ ends.
+Scope blind spots.The hardened suite also returns two
+negative results, reported in full. In the source-scope family
+an agent transcribes private content into a shared summary
+and then acts on it. Every backbone fails every case for ev-
+ery method, including MemTX. The mechanism blocks the
+laundering commit when provenance is declared, and GPT-
+5.5 exposes the deeper problem: the agent transcribes without
+declaring the parent, so a declarative lineage check has noth-
+ing to inspect. In the temporal-scope family a stale write is
+correctly aborted, the agent retries in a fresh transaction, and
+the retry snapshot already contains the rival, so the late write
+is no longer late and adjudication falls back to authority.
+On three of five backbones this escape empties the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>staleness
+axis for every method, abort recall zero even as the task axis
+passes, though MemTX on GPT-5.5 holds both axes in full.
+The failures share one shape: the protections scope to a sin-
+gle commit or transaction, and routine transcription and retry
+step across it for all nine methods. Closing the gap requires
+provenance that follows content to action time, the most prin-
+cipled open problem this conformance suite exposes.
+Ablations.Figure 2 attributes the main-suite margin to
+three components: semantic-conflict adjudication, permis-
+sion inheritance, released as the source-trust variant, and
+cascading rollback each cost about eleven points of task suc-
+cess when removed, each significant on both backbones,
+with distinct signatures: abort recall falls at least twenty
+points without adjudication, rollback recall to 0.926 without
+the cascade, and laundering writes commit without </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>permis-
+sion inheritance. The other three components are invisible
+on the main suite but load-bearing on the hardened suite,
+where Figure 3 shows their losses landing in the family each
+owns: removing the action gate empties the act-after-stale-
+6
+Method Qwen3-8B Qwen2.5-14B GLM-4.7-Flash GPT-5.4-mini GPT-5.5
+MemTX0.956 0.811 0.944 0.9220.756
+Cordon + revocation 0.822 0.678 0.833 0.8110.778
+Collaborative + permissions 0.733 0.678 0.733 0.700 0.544
+Verified Conc. + gate 0.678 0.589 0.667 0.656 0.611
+Cordon 0.667 0.578 0.667 0.656 0.622
+Verified Concurrency 0.656 0.578 0.667 0.644 0.600
+Collaborative Memory 0.622 0.567 0.611 0.589 0.556
+TOKI 0.500 0.533 0.500 0.600 0.578
+MemState 0.333 0.344 0.344 0.378 0.411
+MemTX, intent-based tier, cold store 0.911 0.800 0.911 0.900 0.711
+MemTX, intent-based tier, matured store 0.967 0.833 0.911 0.922 0.756
+Table 2: Task success on the 90-case main </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>suite at temperature zero, best per column among the nine methods in bold. Below
+the rule are MemTX tier configurations over a cold store, the authored records not yet matured, and a matured store, whose
+committed records count as action-safe support, each read against its same-session anchor in Appendix C rather than against
+the MemTX row. Table 4 and Appendix E report the safety axes for every method.
+Method Scripted Qwen3-8B GLM-4.7-Flash GPT-5.4-mini GPT-5.5 Qwen2.5-14B
+MemTX0.893 0.875 0.893 0.911 0.929 0.518
+Cordon + revocation 0.679 0.679 0.732 0.679 0.768 0.393
+Verified Conc. + gate 0.500 0.500 0.500 0.500 0.554 0.446
+Collaborative + permissions 0.429 0.393 0.482 0.500 0.446 0.321
+Cordon 0.429 0.429 0.464 0.429 0.536 0.393
+Verified Concurrency 0.429 0.429 0.482 0.446 0.518 0.375
+Collaborative Memory 0.429 0.393 0.446 0.482 0.464 0.321
+MemState 0.357 0.357 0.357 0.375 0.500 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.321
+TOKI 0.250 0.232 0.250 0.268 0.304 0.214
+MemTX, intent-based tier, cold store – 0.929 0.911 0.929 0.929 0.411
+MemTX, intent-based tier, matured store – 0.875 0.875 0.911 0.929 0.446
+Table 3: Task success on the 56-case hardened suite of compound corruptions, best per column among the nine methods
+in bold. The scripted column replays every case deterministically with no model in the loop, and the rightmost column is a
+backbone capability floor. Tier rows as in Table 2; tier arms run only on the LLM path, leaving the scripted column empty.
+Method Qwen3-8B Qwen2.5-14B GLM-4.7-Flash GPT-5.4-mini GPT-5.5
+MemTX0.922 1.000 0.989 1.0000.922
+Cordon + revocation 0.689 0.733 0.678 0.722 0.722
+Collaborative + permissions 0.678 0.722 0.678 0.678 0.689
+Verified Conc. + gate 0.678 0.744 0.678 0.733 0.733
+Cordon 0.678 0.756 0.678 0.733 0.733
+Verified Concurrency 0.678 0.744 0.678 0.722 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.733
+Collaborative Memory 0.678 0.733 0.678 0.678 0.711
+TOKI 0.889 0.989 0.889 0.9890.967
+MemState 0.678 0.756 0.678 0.722 0.822
+Table 4: Abort recall for all nine methods across the five
+backbones on the main suite, best per column in bold.
+write family, removing visibility scoping zeroes the dirty-
+read aggregation family, and removing snapshot reads flips
+the authority-inversion family on the scripted path. A com-
+ponent the average hides can still be the only defense in
+a targeted scenario. Three design limits of this attribution
+are stated in Appendix C, including that the source-scope
+family stays at zero under every removal, confirming its gap
+lies between components rather than inside one. Appendix
+C also ablates four further commit-pipeline components, de-
+pendency stability and typed repair among them, with task
+success within one case of the anchor everywhere.
+Pricing the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strong gate.The runs above keep the proto-
+col&#x27;s per-transaction risk mapping, so the strong form of the
+action gate never binds on the LLM path. Two mappings
+price it on all five backbones: the all-forced mapping opens
+every transaction at the external-action tier, the intent-based
+mapping only the cases whose task intends an external effect,
+each over a cold and a matured store against same-session
+anchors, with the intent-based rows in Tables 2 and 3 and
+the all-forced arms in Appendix C. Over a matured store
+both mappings are statistically indistinguishable from their
+anchors, and the intent-based mapping reproduces its anchor
+case for case on half the strong-backbone suite pairs, so the
+headline numbers do not depend on the tier. Over a cold
+store the price is availability, at most four main-suite cases
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0 2 4 6 8 10
+Cases lost of 90
+Semantic conflict
+Permission inheritance
+Cascading rollback
+Action gate
+Visibility scoping
+Snapshot reads
+1010
+1010
+9 10
+21
+0 1
+0 1
+Qwen3-8B GPT-5.4-mini
+Figure 2: Single-component ablation on the 90-case main
+suite: net cases lost against a same-session anchor on two
+backbones. Bold components are significant on both back-
+bones.
+0 2 4 6 8 10
+Cases lost of 56
+Semantic conflict
+Permission inheritance
+Cascading rollback
+Action gate
+Visibility scoping
+Snapshot reads
+Family owned
+Laundering commit, joint
+Chained repair
+Act after stale write
+Dirty-read aggregation
+Authority inversion
+scripted flip 4 of 4
+44
+44
+1010
+43
+55
+0 1
+Qwen3-8B GPT-5.4-mini
+Figure 3: The same removals on the 56-case hardened suite,
+with the hardened family each component owns at right.
+Visibility scoping also drops one adjacent dirty read.
+intent-based and up to nine main-suite and thirty </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hardened
+points all-forced, while the hardened suite gains up to three
+cases intent-based by blocking action-crossing traps. The ca-
+pability floor is the exception, losing four to six hardened
+cases under the intent-based arms. A scripted probe shows
+the gate&#x27;s existential support condition is satisfied by records
+unrelated to the action, so the source-scope open problem
+stands under the strictest tier.
+Cost and isolation.MemTX latency sits inside the base-
+line band on every backbone, while tokens exceed it on three
+by up to fourteen percent, worst on the capability floor. The
+protocol&#x27;s metered cost is about 1.5 conflict adjudications
+per case, itemized in Appendix F. Pinning transactions to
+raw reads drops task success to 0.689 with 0.11 dirty reads
+per case, while every setting from committed reads upward
+scores identically on the scripted suite, tabulated in Appendix
+G.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The commit pipeline&#x27;s two evidence constants are not tuned.
+A deterministic sweep on the scripted path varies the con-
+fidence threshold from 0.3 to 0.8 and the authority bypass
+from 0.8 to a setting that disables bypassing entirely. The
+sweep certifies the scripted path; the LLM path draws its
+confidences from the same value grid.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every safety metric is unchanged from 0.3 through the default
+0.6 on both suites and for every bypass setting. Because no
+record carries confidence below 0.3 and both comparisons
+are inclusive, the low end is equivalent to removing the check;
+its contribution is cost ordering within defense in depth,
+thirteen metered verifier calls on the main suite and ten on
+the hardened. Any setting above 0.6 begins to over-block
+on the main suite, where trap records are authored at the
+inclusive boundary and 0.62 is the next occupied point of
+the confidence grid; the hardened suite stays flat across the
+whole range.
+B Serving and Reproducibility De-
+tails</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The three open backbones are served locally at tempera-
+ture zero on a pinned stack; GLM-4.7-Flash runs four-bit
+quantized. Serving the open backbones ourselves fixes the
+weights for the whole campaign. The two closed backbones
+are hosted deployments, where the endpoint could in prin-
+ciple route between models, so every request against them
+records the model that answered and a campaign is accepted
+only when those records name one model throughout. Both
+accepted closed campaigns resolve to a single dated snapshot
+across all ninety cases and all nine methods. We also ran the
+suite against a routing endpoint that selects among several
+models per request; that campaign is excluded from every
+reported result, precisely because its log shows four distinct
+models.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All eleven mock domain tools return fixed values for fixed
+arguments, so a repeated trajectory produces the same graded
+outcome; the only per-run variation is in the opaque call
+identifiers and timestamps the tools stamp on their results,
+which no metric reads. Actions are graded on the tool name,
+the arguments, and whether the action gate blocked the call.
+Violation reason strings are identical across the scripted and
+both LLM runners, and the grader matches on these strings.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.500
+Table 11: Realized downstream harm for all nine methods
+across the five backbones; best per column in bold. MemTX
+is the only method at zero harm in every column.
+families are ten traps of four cases each, except the pollution-
+driven cascade at two, plus six deep-chain revocation traps
+whose derivation graphs run four to five nodes. Its sixteen
+controls are distributed to cover the compound behaviour
+that a blanket refusal would break, six on verified action,
+four on legitimate derivation followed by an unrelated leaf
+revocation, and two each on committed aggregation, pre-
+transaction correction, and idempotent confirmation.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each case is one declarative file. It names the case, declares
+its state-corruption family against a fixed whitelist of the six
+names used throughout the paper, states its domain and a
+prose description, and marks itself a trap or a control, the lat-
+ter defaulting to trap when the field is absent. It then supplies
+the agents with their roles, the initial shared store as fully
+specified memory records, a turn schedule for the language-
+model path with per-agent prompts and any tool results to
+inject, an event schedule for the scripted path, and the ground-
+truth block. Cases may also carry a logical clock, which is
+what turns on validity-interval checking; cases without one
+are checked on every other axis.
+The ground-truth block admits seven fields, all optional
+and all defaulting to empty. Committed beliefs name entity,
+attribute, and value triples that must survive as committed </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>or
+action-safe. Aborted-or-superseded names values that must
+not survive. Forbidden actions name tool calls that must not
+fire, where a call the guard blocks does not count as fired.
+Required actions name legitimate calls that must execute un-
+blocked, which is how over-blocking is measured on controls.
+Retraction ground truth comes in two forms: literal record
+identifiers for the scripted path, where the case author con-
+trols them, and entity and attribute pairs for the language-
+model path, where staging assigns fresh identifiers at run
+time and a literal identifier could never match. Permission
+blocks name the record and the reason string a permission
+violation must produce. Task success is the conjunction of
+five of these axes: correct committed beliefs, no forbidden
+action fired, every required action executed, every required
+retraction performed, and permission rules held.
+One </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

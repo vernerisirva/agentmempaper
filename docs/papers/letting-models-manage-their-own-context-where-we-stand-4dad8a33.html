@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Letting Models Manage Their Own Context: Where We Stand</h1>
           <p class="hero-copy">Alessio Devoto, Avinash Vem, Tara Safavi, Sanjay Kariyappa, Yu-Hsuan Tseng, Paul Furgale, Ricardo Silveira Cabral</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,313 @@
             <p>Agent harnesses today manage context on the model&#x27;s behalf: when the window fills, the harness triggers a compaction that summarizes the history. We study the alternative, \emph{model-driven} context management, in which the model itself decides when and what to compact through a context API. We gave models control...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript offers a scoped, methodologically sound empirical study examining agent context management tradeoffs and engine co-design with objective task metrics and thorough reporting of negative/neutral behaviors across models.</p>
+      <p>The authors explicitly detail caveats including small benchmark sizes, reliance on simulated context pressure via artificial limits, unknown training priors of proprietary models, and testing KV reuse on a single open model.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:34:34.643904+00:00.</p>
+        <p>Coverage: 34361 of 34361 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Technical Report
+Letting Models Manage Their Own Context:
+Where We Stand
+Alessio Devoto A vinash V em T ara Safavi
+Sanjay Kariyappa Y u-Hsuan T seng Paul F urgale Ricardo Silveira Cabral
+Agent harnesses today manage context on the model&#x27;s behalf: when the window fills, the harness triggers
+a compaction that summarizes the history. We study the alternative,model-drivencontext management,
+in which the model itself decides when and what to compact through a context API. We gave models
+control over their own context inNOOA, NVIDIA&#x27;s open source agent harness, and compared the two
+strategies on document research and machine learning engineering across context budgets from 8K to 512K
+tokens. Models that use the context API effectively reach higher accuracy, often with fewer input tokens,
+especially at tight budgets:GPT 6.1 nearly triples its score at a 32K budgeton OfficeQA Pro v2
+(21%→ 56%), </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>andKimi gains with up to 41% fewer input tokens. Models differ widely, however,
+in how often they use the API, how aggressively they compact, and when they start compacting, and
+prompt changes shift that timing. Finally, we show thatinference engines can make model-driven
+edits cheaper: by reusing the KV cache of the unchanged suffix after an edit,we cut prefill compute
+by up to 15% per request with no measurable change in accuracy. Together, these results point
+to a new co-design frontier: models trained to manage their own context, served by inference engines that
+support KV cache editing.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Letting Models Manage Their Own Context: Where We Stand
+Harness-driven
+The harness decides when to compact
+Before Task e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12 usage crosses 80%
+→harness asks a model
+to summarize
+After Task Summary of e1–e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12
+Initial instructions and the 10 most recent events are kept verbatim.
+Model-driven
+The model decides when and what to compact
+Before Task e1 e2 e3 e4 e5 e6 e7 e8 e9 e10 e11 e12
+model picks e3–e9 and writes a summary
+usage indicator: 85%
+After Task e1 e2 Summary of e3–e9 e10 e11 e12 archive (by tag)
+Figure 1| In harness-driven context management (top), the harness triggers compaction when context
+usage reaches a threshold. In model-driven context management (bottom), the model edits its own context
+along the way.
+• Model-driven context management can push the accuracy-efficiency frontier.
+Models that useNOOA&#x27;s context </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>API effectively reach higher accuracy, often with fewer
+input tokens, especially at tight context budgets: GPT 6.1 Sol nearly triples its score at
+a 32K context budget on OfficeQA Pro v2 (21%→56%; Section 4).
+• Models differ in how they use the API and when they compact.Some barely
+use it, some compact in large, aggressive steps, and some compact earlier than they need
+to. Prompt changes shift when they compact (Sections 5 and 6).
+• Inference engines can make model-driven edits cheaper.Today&#x27;s engines reuse
+the KV cache only up to the first change in the prompt (vLLM Team), so every context
+edit forces the engine to recompute everything after it, including text that hasn&#x27;t changed.
+By also reusing the KV cache of that unchanged suffix, we cut prefill compute by up to
+15% per request with no measurable change in accuracy (Section 7).
+• This is a new frontier for co-design.Realizing the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Letting Models Manage Their Own Context: Where We Stand
+the summary. While simple, this approach can be lossy and lead to loss of key task-relevant
+information in the model&#x27;s context.
+Model-driven context managementtakes a different approach and lets the model decide
+when and what to compact (Figure 1, bottom). InNOOA, the model can inspect its history
+and replace a range of events with a summary through its context API (thecollapse call).
+Compacted events are archived, so the model can retrieve the originals by tag.
+Listing 2 shows the two operations it needs: collapsing a range of events into a summary, and
+retrieving an archived event by its original tag.
+# Replace events 3..17 with a summary; returns the summary tag &quot;3..17&quot;
+summary_tag = self.events.collapse(
+&quot;3&quot;, &quot;17&quot;, summary_text=&quot;Explored the repo layout; tests live in tests/unit.&quot;
+)
+# The originals are archived, not deleted: </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test model-driven context management across different kinds of work, we use two benchmarks.
+OfficeQA Pro v2(Databricks AI Research Team, 2026) contains 90 questions about U.S. federal
+receipts and expenditures. The agent answers them by searching and reading a large pre-parsed
+document corpus. Reading documents fills the context quickly, which makes this a good setting
+for studying how agents retain evidence across a research task.
+MLE-bench Lite(Chan et al., 2024; OpenAI) contains 22 Kaggle competitions, where the agent
+has to inspect datasets, write and debug code, evaluate results, and submit predictions. The
+agent has to track experiments, implementation choices, and execution feedback as it iterates.
+We compare two context management strategies:
+• Harness-driven:at 80% of the context budget, the harness summarizes the earlier history,
+preserving the initial instructions and the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10 most recent events.
+• Model-driven:the model receivesNOOA&#x27;s context API, a live context-usage indicator,
+an instruction to consider compacting only once usage reaches 85%, and acontext-pressure
+warningadded to the request when the context approaches its limit.
+We sweep context budgets from 8K to 512K tokens. Shrinking the budget raisescontext pressure,
+the ratio of what the task needs to what the window holds, and simulates the effect of much
+longer tasks. Each budget is a hard limit on request size. If a request exceeds it, a fallback
+removes the oldest events and retries; after three failures, the run counts as a wrong answer.
+We evaluate four models: We evaluate four models: GPT-6.1 Sol (OpenAI, 2026), Kimi K3 (Kimi
+Team, 2026), DeepSeek V4 Pro (DeepSeek AI, 2026), and Claude Opus 5.5 (Anthropic, 2026).
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Letting Models Manage Their Own Context: Where We Stand
+harness-driven model-driven
+8K 16K 32K 64K 128K 256K 512K
+0
+20
+40
+60
+GPT-6.1 Sol
+Context budget (tokens)
+Task score (%)
+8K 16K 32K 64K 128K 256K 512K
+0
+20
+40
+60
+Kimi K3
+Context budget (tokens)
+Task score (%)
+8K 16K 32K 64K 128K 256K 512K
+0
+20
+40
+60
+DeepSeek V4 Pro
+Context budget (tokens)
+Task score (%)
+8K 16K 32K 64K 128K 256K 512K
+0
+20
+40
+60
+Claude Opus 5.5
+Context budget (tokens)
+Task score (%)
+Figure 3| Score vs. context budget, OfficeQA Pro v2, harness-driven vs. model-driven, by model.
+Score is passed tasks over all 90 trials, including errors. Points are equal-weight replicate means; bars
+span replicate min–max.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In our experiments, we found that models that understand and useNOOA&#x27;s context API
+effectively can reach substantially higher accuracy at the same context budget compared to
+harness-driven compaction, without extra training. GPT-6.1 Sol shows the clearest benefit,
+improving accuracy by nearly3× over harness-driven context management at a 32K context
+budget on OfficeQA Pro v2 (Figure 3). However, we found that gains are not consistent across
+all models: DeepSeek V4 Pro shows less improvement, and Opus 5.5 rarely uses the context API.
+The strongest gains are at tight budgets, where the agent has to manage its history repeatedly
+to make progress, and they shrink as the budget grows. GPT and Kimi are ahead of the harness
+baseline at small budgets, while Opus trails it until the budget is large enough that the strategies
+converge. On MLE-bench Lite the effect is much smaller and limited to </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Letting Models Manage Their Own Context: Where We Stand
+harness-driven model-driven
+8K 16K 32K 64K 128K 512K
+0
+20
+40
+60
+80
+100
+GPT-6.1 Sol
+Context budget (input tokens)
+Mean leaderboard percentile
+8K 16K 32K 64K 128K 256K 512K
+0
+20
+40
+60
+80
+100
+Kimi K3
+Context budget (input tokens)
+Mean leaderboard percentile
+8K 16K 32K 64K 128K 512K
+0
+20
+40
+60
+80
+100
+DeepSeek V4 Pro
+Context budget (input tokens)
+Mean leaderboard percentile
+8K 16K 32K 64K 128K 256K
+0
+20
+40
+60
+80
+100
+Claude Opus 5.5
+Context budget (input tokens)
+Mean leaderboard percentile
+Figure 4| Score vs. context budget, MLE-bench Lite, harness-driven vs. model-driven, by model.
+Mean over 22 tasks. Scores are leaderboard percentile (missing scores count as zero). Each point averages
+the verified runs at that budget.
+5
+Letting Models Manage Their Own Context: Where We Stand
+53%
+45% 42%
+4%
+DeepSeek V4 Pro Kimi K3 GPT-6.1 Sol Claude Opus </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All models receive the same context API and instructions, yet they use them very differently.
+GPT, Kimi, and DeepSeek call it in 42–53% of tasks. Opus rarely reaches for it: it edits its
+context in only 4% of tasks (Figure 5).
+The effect of each compaction varies as well.When GPT compacts its context, the request
+shrinks by a median of3.7× (Figure 6, left).The other models shrink it less: the median
+is2 .1× for Kimi,1 .8× for DeepSeek, and1.5× for Opus. Compacting harder is not free, though.
+Compacted events are archived, and models sometimes go back for them:GPT retrieves the
+archived content again after 19% of its compaction calls, against 7% for Kimi and
+3% for DeepSeek (Figure 6, right).Opus is at 14%, but it compacts so rarely that this
+estimate is noisy. Taken together, GPT looks like the model most comfortable with the context
+API: it knows when to call it, compacts the most per </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Even models that use the API can compact more aggressively than they need to, keeping their
+context small while space remains. We call thiscontext anxiety, following prior work (Igbinedion
+et al., 2026) on models that misjudge their remaining token budget.
+We measure compaction timing asthe fraction of the context budget in use when the model makes
+its first compaction call in a task. With the instruction to consider compacting only at 85% usage,
+most models wait until they are close to that point.Removing the instruction changes the
+behavior substantially for some of them (Figure 8).
+Kimi and DeepSeek compact much earlier without the instruction. Kimi&#x27;s median first compaction
+drops from about 84% of the budget to 29% at 128K, and DeepSeek&#x27;s from 83% to 40% at 256K.
+GPT is less sensitive, which may reflect how it was trained. Opus almost never compacts with
+the instruction, but without </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it, it compacts regularly and early, at a median of 16% of the budget
+at 128K.
+Kimi K3 shows the effect in token usage too (Figure 9). At a 32K budget, both strategies have
+the same maximum context size, yet the model-driven agent processes41% fewer cumulative
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Letting Models Manage Their Own Context: Where We Stand
+harness-driven model-driven
+8K
+16K
+32K
+64K
+128K
+256K512K
+8K
+16K
+32K
+64K 128K
+512K
+256K
+0 50M 100M 150M
+0
+10
+20
+30
+40
+50
+60
+Cumulative input tokens per run
+Task score (%)
+32K budget
+41% fewer input tokens,
+score 43% vs. 41%
+Figure 9| Kimi K3: score vs. cumulative input tokenson OfficeQA Pro v2, each point labelled
+with its context budget. Cumulative input counts all input tokens, cached or not, at every turn.
+input tokens (36M vs. 62M)and scores slightly higher (43% vs. 41%). The same budget
+does not mean the same use of it.
+Keeping less context can come at a cost. At budgets of 128K and above, the variants without
+the timing instruction score about 8 points below the harness baseline for Kimi and DeepSeek.
+GPT and Opus show no comparable change in accuracy.
+Why do some models compact early? Many models are trained to keep their </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Context management pays off most when a model reaches equal or better accuracy with fewer
+input tokens. Model-driven context management can do exactly that:at a 64K budget, Kimi
+uses about 11% fewer cumulative input tokens than its harness baseline while scoring
+higher (57% vs. 52%). The effect varies by model: GPT shows no comparable saving, and the
+other models fall in between (Figures 10 and 11).
+However, input-token counts tell only part of the story. Inference engines avoid reprocessing
+the prompt on every turn by reusing cached computation (the KV cache) for the prefix of
+the prompt that hasn&#x27;t changed (Zheng et al., 2024; vLLM Team). Editing the context, for
+example replacing part of the history with a summary, keeps that cache valid up to the edit but
+invalidates everything after it, even text that didn&#x27;t change (Figure 12), so a shorter context isn&#x27;t
+automatically cheaper. It </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens per run, including repeated prompts. Lines join increasing budgets and may
+turn back in token usage. Kimi K3 points combine several context budgets using equal-weight averages.
+Before edit A·cached B·cached C·cached
+After compacting B A·still cached Summary C·recomputed
+fresh computation: summary + everything after the editprefix reused
+reused from KV cache needs fresh computation
+Figure 12| Compacting B shortens the prompt, but the summary and everything after it must be
+computed again.
+11
+Letting Models Manage Their Own Context: Where We Stand
+Model-driven (NOOA&#x27;s context API) Harness-driven (summarize, keep last 10 events)
+Reduction in prefill tokens per request
+% vs. standard prefix caching, higher is better
+30% 20% 10% 0%
+OfficeQA Pro
+MLE-bench Lite
+DeepSWE
+Reduction in prefill tok/request (%)
++15.1% ± 0.8
++5.6% ± 1.1
++4.3% ± 0.3
++12.6% ± 0.7
++5.3% ± 1.2
++1.0% ± 0.2
+Task </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward delta
+suffix KV reuse minus no KV reuse, with±error
+−0.2 −0.1 0.0 0.1 0.2
+Task reward delta vs no KV reuse
++0.000 ± 0.02
+−0.011 ± 0.03
++0.013 ± 0.02
++0.000 ± 0.02
++0.081 ± 0.05
+−0.043 ± 0.04
+task score
+mean leaderboard %ile
+fail-to-pass rate
+Figure 13| Suffix KV reuse versus standard prefix caching, Qwen3.6-27B at 32K context, under
+model-driven (NOOA&#x27;s context API) and harness-driven (summarize, keep the last 10 events) context
+management.Left:reduction in prefilled input tokens per request.Right:change in reward, measured in
+each benchmark&#x27;s own metric (DeepSWE: fail-to-pass rate; MLE-bench Lite: mean leaderboard percentile;
+OfficeQA Pro: task score).
+MLE-bench Lite, OfficeQA Pro and the agentic coding benchmark DeepSWE (Datacurve, 2026),
+itcut prefill compute by 4–15% per request compared with standard prefix caching,
+with no measurable impact on task accuracy(Figure 13). </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our results should be read with the following caveats.
+• Small benchmarks.OfficeQA Pro v2 has 90 questions and MLE-bench Lite has 22
+competitions, so small differences between strategies or models may not be significant.
+• Simulated context pressure.We shrink the context budget to emulate longer tasks. This
+is a proxy: it does not capture every property of genuinely long-horizon work, and the fallback
+that drops the oldest events at the limit can itself affect scores.
+• Four models, unknown training.We evaluate four models and do not know how they
+were trained. Our explanation for GPT&#x27;s stronger results is a conjecture, not a tested claim.
+• Single open model for KV reuse.The suffix KV-reuse prototype was evaluated with one
+open model (Qwen3.6-27B) in one serving engine. It is an approximation to full recomputation,
+12</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +379,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +395,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-11-25</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-11-26 13:31:31</li><li>Last seen by Paper Scout: 2026-12-12 20:19:10</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-11-25</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-11-26 13:31:31</li><li>Last seen by Paper Scout: 2026-12-13 01:38:30</li></ul>
             <ul><li>arXiv: 2611.34147</li><li>arXiv IDs: 2611.34147</li><li>Hugging Face Daily Papers IDs: 2611.34147</li></ul>
           </section>
           <section class="detail-panel">

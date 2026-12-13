@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Regularized Score Centering</h1>
           <p class="hero-copy">Hao Bai, Chenlu Ye, Xuanchang Zhang, Aviral Kumar, Tong Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,364 @@
             <p>Asynchronous reinforcement learning increases training throughput, but data from stale policies and numerical mismatch between training and inference can destabilize learning. To stabilize off-policy learning, score centering (SC) removes the effect of reward baselines on the expected update. Our gradient diagnostic...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work presents a rigorous algorithmic contribution backed by sound theoretical proofs and comprehensive empirical benchmarking on standard environments with appropriate ablations and baselines.</p>
+      <p>The authors identify that theoretical guarantees assume specific beta choices and full-support deterministic settings, and note the need for further exploration into optimal optimizer steps under extreme staleness.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:48:18.326388+00:00.</p>
+        <p>Coverage: 147928 of 147928 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Asynchronous reinforcement learning increases training throughput, but data from stale
+policies and numerical mismatch between training and inference can destabilize learning. To
+stabilize off-policy learning, score centering (SC) removes the effect of reward baselines on the
+expected update, even without full importance sampling (IS). Our empirical study shows that
+full IS produces extreme gradients and that SC significantly reduces their magnitude. However,
+SC can still fail when the learner moves far from the behavior policy that generated the data.
+To limit this policy mismatch, we introduce Regularized Score Centering (RSC), which adds a
+reverse Kullback–Leibler (KL) penalty to encourage the learner&#x27;s next-token distribution to stay
+close to the behavior policy&#x27;s next-token distribution. RSC works with or without truncated
+importance sampling (TIS), which caps token importance </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>weights. Our theoretical analysis
+supports this approach, showing that KL regularization improves convergence guarantees. We
+evaluate dense and mixture-of-experts models on mathematical reasoning and agentic tasks,
+including online shopping, tool use, games, and fully asynchronous software engineering. RSC
+withTISsubstantiallyimprovessampleefficiencyacrossallagenticbenchmarks, attaininghigher
+training rewards with the same number of sampled responses. In final evaluations, it achieves
+top performance across all six agentic tasks, improving by14.3%on AppWorld and reaching
+9.9×the strongest baseline&#x27;s score on BabyAI.
+(a) Regularized Score Centering
+SC
+SC+TIS
+KL regularization
+−β KL(πθ∥µ)
+RSC (w/o IS)</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>atokencanhavedifferentvalue
+when the learner completes the response differently. Although TIS limits the weight of the current
+token, it does not correct the distribution of the preceding history or the subsequent continuation.
+Asthelearnerchanges, improvingthesurrogateonbehaviortrajectoriescanthereforefailtoimprove
+the reward obtained from the learner&#x27;s own trajectories.
+This dependence on behavior continuations motivates limiting how far the learner moves from
+the behavior policy. We introduce Regularized Score Centering (RSC), a family of methods that
+add reverse KL regularization to SC:RSC = SC + KL (+TIS). The family regularizes both SC
+2
+without IS and SC+TIS (Marek and Ryabinin, 2026). At each history, the KL penalty compares the
+learner&#x27;s next-token distribution with the behavior policy&#x27;s next-token distribution and encourages
+them to stay close. Because the behavior policy </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On
+Countdown, these failures persist even with Monte Carlo centering.
+Beyond these controlled comparisons, we evaluate RSC on mathematical reasoning with dense and
+MoEmodels, andonagentictasksspanningonlineshopping, tooluse, games, andfullyasynchronous
+software engineering. RSC with TIS attains substantially higher training rewards on Crafter and
+Craftax for the same number of sampled responses (Figure 7). In final evaluations, RSC with TIS
+achieves top performance across all six agentic tasks against baselines including IS-PPOClip, which
+combines importance sampling with PPO-style clipping. It raises AppWorld&#x27;s mean evaluation
+score by14.3%over SC and SC+TIS, and reaches9.9×the score of the strongest BabyAI baseline,
+IS-PPOClip.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>improvement in true reward.
+In experiments with periodic sampler refreshes, we replaceµwith a newer learner checkpoint at each
+refresh, so the KL reference changes along with the sampling policy. In fully asynchronous training,
+a batch can contain data from different checkpoints, andµdenotes the corresponding behavior
+policy for each sample. In both settings, we holdµfixed when differentiating the objective. With
+regularization strengthβ≥0, subtractingβKL(π θ∥µ)encourages the two distributions over the
+next token to remain close. Applying this penalty to the two choices of reward weights in Section 3.1
+gives RSC (w/o IS) and RSC (TIS). At a fixed historyh, the penalty is
+KL(πθ(· |h)∥µ(· |h)) :=
+X
+a
+πθ(a|h) log πθ(a|h)µ(a|h)
+=E a∼πθ(·|h)[logρ(h, a)] =Ea∼µ(·|h)[ρ(h, a) logρ(h, a)].
+(4)
+The sum runs over next tokens, withµ(a|h)&gt;0whereverπ θ(a|h)&gt;0. The expectation under
+the behavior policy </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lets us estimate the penalty from the same data as the reward term.
+To combine this penalty with centered reward updates, leta(ρ) =ρTIS andF a(ρ) = R ρ1 a(u)/u du.
+This choice gives∇ θFa(ρ) =a(ρ)ψ θ, withF a(ρ) = logρfor SC without IS. Holding the behavior
+policyµand the token advantagesA µt fixed, we writeρ t =π θ(at |h t)/µ(at |h t)and define the
+objective as
+W(π θ) =E x∼D, Y∼µ(·|x)
+
+
+HX
+t=1
+Aµt (ht, at)Fa(ρt)−β(ρ t logρ t −ρ t + 1)| {z }
+wt
+
+ .(5)
+Herew t is the token contribution to the objective. Its first term rewards actions according toAµt
+on behavior histories. Its second term penalizes policy separation: sinceE µ[ρt |h t] = 1, it has
+conditional expectationβKL(π θ(· |ht)∥µ(· |ht)). Combining these terms defines the regularized
+surrogate whose population gradient is
+∇θW(π θ) =E µ
+&quot; HX
+t=1
 
-        <ul></ul>
+Aµt (ht, at)ρTISt −βρ t logρ t ψθ(ht, at)
+#
+.(6)
+The expectation averages over </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contribution with exact centers or
+conditionally unbiased independent estimates, so the expected reward update is the same as if the
+token advantages were available. The estimator below in Equation (7) combines the group-centered
+rewardsA i with auxiliary actions sampled at the same history. We also allow the penalty weight to
+be capped independently of the reward weight:ρKL = min(ρ, cb), withc b ∈[1,∞]. Both effective
+ratios are computed from the originalρ. An infinite cap gives standard reverse KL, whereas a finite
+cap limits contributions from large ratios. The sampled token update is
+bgRSCi,t =A i
+
+ρTISi,t ψi,t − bEµ[ρTISψθ |h i,t]| {z }
+centered reward gradient
+−β bEµρKL logρ KL ψθ |h i,t| {z }
+KL penalty gradient
+.(7)
+For an uncapped penalty (cb =∞), draw a prompt andG≥2independent behavior responses.
+With the corrected group rewards and unbiased conditional centers of </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Proposition C.15,
+E
+&quot;
+1
+G
+GX
+i=1
+HX
+t=1
+bgRSCi,t
+#
+=∇ θW(π θ).(8)
+The expectation includes the prompt, responses, and auxiliary action samples. This identity shows
+that RSC performs stochastic gradient ascent onWin Equation (5). With exact conditional centers
+and the penalty estimated from generated actions, the proposition also gives a gradient identity for
+the fixed empirical objective when data are reused. A finite penalty cap uses the modified objective
+in Equation (C.6). Appendix A gives the sampling procedure and numerical settings.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Monte Carlo gives an unbiased estimate of the conditional center.The original SC im-
+plementation uses the 128 highest behavior probabilities and a modeled tail (Marek and Ryabinin,
+2026), introducing approximation bias. We replace this biased approximation with auxiliary draws
+fromµ. At the historyhpreceding each generated token, we draw auxiliary tokens independently
+with replacement fromµ(· |h). These draws are independent of the generated action and the
+continuation of the response, and require no additional response generation or reward evaluation.
+Backpropagation through the average learner log-probability of the auxiliary tokens gives an unbi-
+ased estimate ofE µ[ψθ |h]. For SC+TIS, each auxiliary log-probability receives its own detached
+ρTIS weight, giving an unbiased estimate ofEµ[ρTISψθ |h]. If a token is sampled more than once,
+each draw contributes to the estimate. Appendix </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A lists the sample counts.
+Monte Carlo centering improves learning over top-kestimation.Every tested Monte
+Carlo variant in Figure 4 achieves a higher final evaluation score than the corresponding Top-
+128 baseline. The math comparisons show substantial evaluation gains with both BF16 and FP8
+rollouts. Countdown shows the same advantage across the tested Monte Carlo sample counts,
+supporting direct sampling from the behavior policy to estimate the center.
+11
+−1.0
+−0.5
+0.0
+0.5
+Reward
+(a)
+−1.0
+−0.5
+0.0
+0.5
+Reward
+(b)
+0
+50Reward (%)
+(c)
+0 400 800
+Training update
+40
+60
+80Eval macro avg@32 (%)
+(d)
+0 400 800
+Training update
+40
+60
+80Eval macro avg@32 (%)
+(e)
+0 500 1000
+Training update
+0
+25
+50Eval reward (%)
+(f)
+Math · Qwen3-32B
+BF16 rollout
+Math · Qwen3-32B
+FP8 rollout
+Countdown
+Qwen3-0.6B
+Top 128
+MC32
+MC64
+MC128
+Top 128
+MC32
+MC64
+MC128 Top 128+tail MC128 MC512
+Figure 4:Monte Carlo centering </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RSC with TIS substantially improves final performance.RSC (TIS) achieves top final
+performance across all six tasks (Table 1). Compared with IS-PPOClip, the strongest baseline
+outside the RSC family on Crafter, Craftax and BabyAI, it improves the mean score by52%on
+14
+Crafter and16%on Craftax, and reaches9.9×its score on BabyAI. It also improves on SC+TIS
+by43%on WebShop and on SC and SC+TIS by14.3%on AppWorld, while scoring close to the
+maximum on TextWorld.
+RSC with TIS substantially improves sample efficiency on Crafter and Craftax.For the
+same number of sampled responses, RSC with TIS attains higher training rewards on both tasks,
+with the advantage persisting as training proceeds (Figure 7). Table 1 complements these learning
+curves with final learner evaluations.
+Table 1: Checkpoint evaluation scores (mean±sample standard deviation across three seeds). Crafter uses
+its geometric </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>achievement score, Craftax uses total episode reward, and other scores are reported in %. Bold
+marks the highest reported mean and the second highest mean if it is within 5% of the highest.
+Importance Sampling Score Centering
+Benchmark IS
+Sequence
+MIS TIS IS-PPOClip SC SC+TIS RSC (w/o IS) RSC (TIS)
+Final evaluation score(↑)
+WebShop 40.94±36.1347.25±40.950.00±0.0074.81±0.2841.42±35.5752.21±30.06 60.46±9.02 74.80±1.15
+TextWorld Cooking 21.77±16.4296.95±3.2219.77±13.4599.73±0.2599.06±0.8092.14±13.62 95.29±4.32 99.95±0.08
+AppWorld dev 6.43±11.147.02±5.260.00±0.009.36±3.6512.28±1.7512.28±4.64 11.11±3.65 14.04±1.75
+BabyAI 0.13±0.131.71±1.750.00±0.001.83±1.360.80±0.950.30±0.32 7.32±5.80 18.06±1.77
+Crafter 1.02±0.701.93±0.820.57±0.449.34±0.461.12±1.123.27±1.89 0.94±0.29 14.21±3.40
+Craftax 0.83±0.962.39±1.430.39±0.634.04±0.271.58±1.103.20±0.58 1.46±0.64 4.71±0.03
+0 500 1000
+0
+50
+100
+(a) </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RSC leads both SWE configurations.An RSC variant achieves the highest evaluation score
+in each configuration, A and B, where policy lag varies during training. Configuration B shows
+substantial gains: RSC (w/o IS) and RSC (TIS) raise evaluation scores over SC and SC+TIS by
+15
+approximately127%and51%, respectively. Figure 8 shows the training curves, and Table 2 reports
+the SWE-bench Verified scores. SWE training is computationally expensive and slow, so we evaluate
+a subset of baselines.
+Larger KL gains coincide with greater policy mismatch in this comparison.To exam-
+ine the difference between configurations A and B, we compare their policy lag and probability
+mismatch. The configurations have similar measured policy lag, defined as the number of learner
+updates between the policy version used for sampling and the policy version used for training.
+SC+TIS in B has approximately2×the </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mean|logπ θ −logµ|of SC+TIS in A over the same range
+of training updates. Thus, similar delays can correspond to different amounts of policy mismatch.
+The KL gains follow this contrast: with or without TIS, RSC&#x27;s improvement over its corresponding
+SC baseline is substantially larger in configuration B than in A, where the gain is small without
+TIS and negative with TIS. These are observational comparisons of single runs at different learning
+rates. These results suggest that a larger learning rate can increase off-policyness and that RSC
+can sustain improvements at higher learning rates than SC.
+0 200 400
+Training update
+20
+30
+40 (a) Training reward (%)
+0 200 400
+Training update
+0.01
+0.02
+0.03 (b) jlog ¼µ ¡ log ¹j
+0 200 400
+Training update
+10
+20
+30
+40 (c) Training reward (%)
+0 200 400
+Training update
+0.01
+0.04
+0.08 (d) jlog ¼µ ¡ log ¹j</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>IS TIS
+Figure 8:Fully asynchronous SWE training.Each method and configuration uses one seed. The left
+pair shows configuration A and the right pair configuration B, each with training reward followed by the
+absolute log-probability difference. Axes use restricted ranges. Appendix A.4 specifies the configurations
+and smoothing.
+Table 2:SWE-bench Verified evaluation (Average@8, %).Learning rates match the training panels.
+Appendix A.4 gives the evaluation protocol. Best scores are bold.
+LR IS TIS SC SC+TIS RSC (w/o IS) RSC (TIS)
+10−6 57.08 52.33 58.48 59.0661.1454.77
+2×10 −6 0.40 51.51 21.13 36.04 47.8954.47</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Experimental Settings
+Figures 5 through 7 compare methods on math and agentic tasks with periodic behavior policy
+updates, Figure 4 compares estimators of the conditional mean score, and Figure 8 studies fully
+asynchronous training for software engineering. Section 5.1 describes controlled sampling, and
+Section 6.1 describes fully asynchronous data collection. Final scores use each run&#x27;s last evaluation.
+Shared settings for controlled experiments.The controlled experiments in Figures 5 through
+7 use eight responses per prompt and one optimizer update per batch. The main SC comparisons
+use 128 independent Monte Carlo samples to estimate the conditional mean score at the history
+preceding each generated token. SC sets the importance weight to one, SC+TIS caps it at two, and
+RSC adds reverse KL regularization withβ= 0.01and a separate cap of two on the penalty ratio.
+SC and SC+TIS </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>select these hyperparameters without
+tuning them for higher benchmark scores. The empirical improvements reported in this paper are
+achieved with these untuned configurations.</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>discounted by the number of steps taken. The training set
+contains 16,384 combinations of levels and seeds for environment generation. TextWorld uses 1,000
+generated Cooking games with three ingredients, three objects to collect and six rooms. Reward is
+the final environment score divided by the maximum score. Crafter and the full Craftax environment
+use textual observations and sum the environment&#x27;s rewards for achievements and changes in health
+over each episode. All tasks allow 4,096 tokens in the initial prompt. Token budgets may end an
+episode before its action limit. BabyAI and Crafter additionally cap the number of generated action
+attempts at2×the environment&#x27;s step limit.
+Evaluation and reporting.Table 1 evaluates the policies compared in Figure 7. Each policy
+generates one evaluation episode per heldout instance, using greedy decoding in BF16. We pool
+the development and test </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>episodes for WebShop, BabyAI, Crafter and Craftax, and the validation
+and test episodes for TextWorld. AppWorld uses its development split. BabyAI, Crafter and
+Craftax use separate seeds to generate training and evaluation environments. We report the mean
+and sample standard deviation of the per-model scores across training runs. For Crafter, we first
+combine achievement counts across evaluation episodes, then compute its geometric achievement
+score. Craftax final scores average the total environment reward per episode. All episodes enter
+the score, including failures and truncations. For runs stopped because of low training scores, we
+evaluate the last available checkpoint.</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B 128K2×10 −6 200
+Both configurations in Figure 8 allow 262,144 total context tokens and 32,768 generated tokens per
+model call, with up to 131,072 tokens after the initial prompt and an agent time limit of 4,800
+seconds. We compute advantages by subtracting the group mean from each reward and dividing
+by the sample standard deviation plus10−6. SWE does not apply theG/(G−1)correction. We
+average the loss over generated action tokens within each trajectory, then average over trajectories.
+RSC uses uncapped reverse KL withβ= 0.001, while SC+TIS and RSC (TIS) cap the reward
+importance ratio at two. KL regularization to a fixed reference model and entropy bonuses are
+disabled.
+Table 2 evaluates the Figure 8 models on 498 SWE-bench Verified tasks (Jimenez et al., 2024,
+Chowdhury et al., 2024), with eight trajectories per task at temperature one. Average@8 is the
+mean success rate across </blockquote></details></li><li><strong>Contribution clarity — pages 28–29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with1/M= 0.
+Both theorems use the finite deterministic token tree, binary reward, and common full support
+specified at the start of this subsection. The target reward error isϵ, andδis the allowed failure
+probability over the sampled prompts, responses, and auxiliary tokens when present. The fitted
+policy is evaluated by a single fresh response, throughJ(πK).
+Theorem C.1(Horizon-independent outer rounds with regularization).Usea(ρ) =b(ρ) =
+min(ρ,2)andβ= 2. At each round, use the radius-1/2familyΓ k in Equation(C.5). ForN≥1,
+0&lt; ϵ &lt;1, and0&lt; δ &lt;1, choose
+K=
+
+4 log 6Nϵ  , e k ≤ ϵ160π2N K2 .
+28
+At every round, drawmfresh independent prompts fromDandG≥2independent responses per
+prompt fromµ=π k. Use exact conditional centers in Equation(C.9)and suppose the returned
+policy satisfies Equation(C.10). If
+m≥
+ 32K+ 1760π 2N K2H/⌊G/2⌋
+ϵ log
+ 4K
+δ N
+ ϵ
+2160π2N K2H
+
+,(C.14)
+thenV N (π0)−J(π </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>K)≤ϵwith probability at least1−δ.
+Theorem C.2(RSC (w/o IS) with finite samples and Monte Carlo centers).LetN≥1,0&lt; ϵ &lt;1,
+0&lt; δ &lt;1,G≥2, andM∈N∪ {∞}. Usea(ρ) = 1,b(ρ) = min(ρ,2),β= 2, and the radius-1/2
+family in Equation(C.5). Use Equation(C.9)with the conditional centers in Equation(C.13). Set
+K=
+ log(6N/ϵ)
+log(67/60)
+
+, κ= 4π 2N K,
+BM = 24 + 8e(1 + 1/M), ν= ϵ288κHK .(C.15)
+At each round, drawmfresh independent prompts fromDandGindependent responses per prompt
+fromµ=π k, with auxiliary tokens sampled as specified above. Suppose the fitting condition in
+Equation(C.10)holds withe k ≤ϵ/(32κK). If the number of prompt draws per round satisfies
+m≥
+ log[4KN(ν)/δ]
+ϵ
+
+32K+ 16κBM HK⌊G/2⌋  ,(C.16)
+then, with probability at least1−δ,
+VN (π0)−J(π K)≤ϵ, V N (π0) =E x
+
+1−(1−J x(π0))N  .(C.17)
+Theorems C.1 and C.2 give sufficient outer-round counts independent of the horizon, under their
+stated </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fitting conditions. Sections C.3.6 and C.3.7 combine the outer and inner lemmas to prove
+these results. The unregularized comparison appears in Theorem C.29.
+The guarantees concern the accuracy achieved by fitting a fixed dataset; they do not specify how
+many optimizer iterations are needed. Each outer round uses fresh data from the current policy.
+Horizon-independent round counts therefore still have horizon-dependent sampling costs.
+Relation to the experimental coefficient.The coefficient fixed in these theorems is a sufficient
+analytical choice. The controlled training experiments useβ= 0.01, and asynchronous SWE uses
+β= 0.001(Section A). The objectives and gradient identities apply at these smaller coefficients,
+but the stated convergence and sample bounds use the theorem assumptions. Extending those
+bounds to smaller positive coefficients requires tracking their effect on </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +430,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

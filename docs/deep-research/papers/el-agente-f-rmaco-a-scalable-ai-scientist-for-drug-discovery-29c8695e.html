@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>El Agente Fármaco: A Scalable AI Scientist for Drug Discovery</h1>
           <p class="hero-copy">Marcel Müller, Mohammad Ghazi Vakili, Yoshihiro Ogura, Ella Ashoori, Shimeng Wang, Alessandro Silva Nascimento, Eddie Calleja, Yutong Zhao, Yimeng Liu, Ella Miray Rajaonson, Aiwei Yin, Jiaru Bai, Yunheng Zou, Abraham C. Stern, Varinia Bernales, Alán Aspuru‐Guzik</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,159 @@
             <p>Computational drug discovery offers a growing range of tools for proposing and evaluating molecules, but combining them and deciding what to do next still requires substantial expert effort. Here, we introduce El Agente Fármaco, an AI scientist that uses modern large language model (LLM) technology to turn discovery...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific manuscript coverage is incomplete; no scientific decision or model call.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study offers a well-documented architectural advance in LLM-driven scientific computing, supported by transparent ablations, rigorous multi-task benchmarking, explicit accounting of costs and context sizes, and fully released artifacts.</p>
+      <p>The manuscript explicitly addresses key limitations: lack of prospective wet-lab assay validation for newly generated compounds, differences in sampling parameters across comparisons, and dependencies on upstream third-party web endpoints.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-11-05T11:53:26.331538+00:00.</p>
-        <p>Coverage: 168856 of 195147 eligible manuscript characters; omitted body: 26291. Extraction complete: True.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:45:03.016263+00:00.</p>
+        <p>Coverage: 195147 of 195147 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At the center ofEl Agente Fármacois the Fármaco Atlas, a SQLModel-based [31] persistent database
+that stores all scientific entities, results, artifacts, and workflow state in a unified relational schema.
+This design builds on earlier approaches to storing scientific state outside the conversation.El Agente
+persisted information in files [16], while El Agente Gráfico used a knowledge-graph-backed Python state
+for structured access during agent-steered workflows [22]. Files can store structured data, but a shared
+schema, query interface, and explicit provenance relationships must be provided by the surrounding system.
+Fármaco Atlas supplies these through a relational database that persists beyond individual chats and
+restarts, with large artifacts kept in registered external files.2
+The core database records comprise:
+• Protein and ligand entities:Protein targets and ligands defined by </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Progressive disclosure treats context retrieval as a query-planning problem: the agent requests the information
+needed for the current reasoning step.3 In Fármaco, this principle governs both access to scientific data
+and exposure of tool parameters.
+Disclosure of scientific data.Subset identifiers reference the collections selected for processing, while run
+summaries identify the stored results and fields available for querying. Generated metrics, structures, and
+artifacts are stored inFármaco Atlasor in files registered in the database. The agent retrieves detailed
+records through targeted structured query language (SQL) queries and accesses registered artifacts as needed
+for subsequent reasoning. The query interface enforces read-only access and bounded row previews, rejects
+broad SELECT * projections, and reports when results have been truncated. Oversized previews are
+shortened </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>requested
+tool requires database entities as input, the first step is a separate subgraph. This subgraph starts with an
+LLM-backed agent node that translates the high-level entity description into anSQL query command (see
+Figs. 2, 7 and 8). After theSQL command executes, the workflow verifies that only subset-native entity IDs
+are returned, then creates a subset entity from the resulting ID collection. The tool name and high-level
+task description are then passed to anotherLLM-backed agent node. At this stage, theLLM receives the
+relevant calculation settings and fills in run-specific parameters. The workflow then resolves each subset into
+the corresponding database entities, for example, 50 ligands, and dispatches their tool calls with bounded
+concurrency without furtherLLM interaction. After all tool calls have completed, the workflow records their
+outputs and returns a run summary, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compared El Agente Fármaco with its database and workflow interface, plain tool calls, and Codex
+across 22 tasks covering molecular filtering, conformer generation, sequence and structure analysis, ligand
+generation, binding-pose assessment, and synthesis-route exploration. Each configuration ran three repetitions
+per task with the same scientific instructions and supplied input files, usinggpt-6-sol throughout. Each result
+was assessed in three judge sessions usinggpt-6.1-sol, giving 198 agent runs and 594 judge assessments.
+Figure 3 highlights the balance between judged task quality, context use, and model cost.Fármacoachieved
+the highest mean judge score observed. Its smaller median peak context and lower cumulative token use are
+consistent with the design goal of keeping detailed scientific state outside the conversation while retrieving
+selected evidence for each decision. Its </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>7ZKF. This redocking was carried out outsideFármacousing
+AutoDock Vina [34], applied uniformly to all three sets so that no set inherited a score from its own pipeline.10
+Preparation settings and software versions are given in Sec. C.1. Figure 4 compares the compounds generated
+byFármacowith those selected through the earlier human-led campaign. Panel (a) presents the docking-
+score distributions for the agent-selected and purchased compounds, together with the experimentally validated
+ligands from the previous study as a reference. Both the agent-selected and purchased compounds achieved
+more favourable docking scores than the reference ligands. Panel (b) compares the Boltz-2 predictions. The
+median predicted pIC50 was 5.46 for the agent-selected compounds and 5.43 for the purchased set.11 The
+agent-selected compounds showed more favourable developability profiles. Compared with the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>purchased
+set, they had a higher mean quantitative estimate of drug-likeness (QED) (0.69 versus 0.52), fewer mean
+Lipinski rule-of-five violations (0.06 versus 0.54), and a lower mean calculatedlogP (2.84 versus 4.87). This
+comparison primarily demonstrates Fármaco&#x27;s enforcement of the developability constraints explicitly
+provided to the agent.
+Table 1 summarizes the selection counts, docking performance, Boltz-2 scores, developability descriptors, and
+scaffold diversity of the two campaigns. The 34 agent-selected compounds represented 34 distinct Murcko
+scaffold groups, whereas the 39 purchased compounds represented 30 groups. The two final sets also occupied
+distinct regions of chemical fingerprint space. The maximum Tanimoto similarity between an agent-selected
+compound and the purchased set was 0.30, and our structure-level comparison identified neither identical
+molecules nor </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shared Bemis–Murcko scaffolds.
+Overall, this single-target, retrospective analysis shows thatFármacoexecuted a multi-stage, constraint-
+aware computational prioritization workflow and proposed compounds that were computationally competitive
+under one common docking protocol while being chemically distinct from the expert-selected set.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>160 Hydrogen bond 8.138 7.454 0.684
+351 Hydrophobic 7.914 7.182 0.731
+369 Hydrogen bond 7.779 6.703 1.076
+DOCK scores and global ranks, similarity coefficients, compound-selection metadata, and experimental
+outcomes, enabling assessment of enrichment and pose recovery against experimental references. Eight
+scripted prompts and two follow-up questions guidedFármaco through dataset analysis, retrospective
+compound selection, pocket detection, structural comparison,ADMET triage, and molecular generation in a
+single conversation.
+For the docking task,Fármacoselected the 50 compounds with the best original global docking ranks from
+the 1,521 experimentally tested compounds. The four available co-crystal structures provided experimental
+references for assessing binding-pocket identification and ligand-pose recovery.Fármacodelegated pocket
+investigation to its specialized subagent, which used </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Seed-templated
+13
+Table 3 First six RBFE edges of the agent-designed TYK2 network.Ligand labels abbreviate the benchmark identifiers
+(Sec. C.5.1).∆∆ G values (kcalmol−1) are relative to EJM42; negative values favour the candidate. Calculated values
+are Azulene Studio estimates with 5 ps equilibration and 10 ps production per replica and three repeats; the uncertainty
+is the one Azulene Studio reports. Experimental values areRTln (Ki,B/Ki,A)at 298.15 K from published Ki [48],
+which were not shown to the agent. A and B denote the reference and candidate ligands, respectively.
+Candidate Transformation from EJM42 Calculated∆∆GExperimental∆∆G
+EJM31 ethyl→methyl−1.06±0.87 +0.24±0.25
+EJM43 ethyl→isopropyl+2.20±1.22 +1.53±0.25
+EJM50 ethyl→hydroxymethyl+0.50±0.72 +0.81±0.25
+EJM55 propanamide→methyl carbamate failed+0.58±0.25
+EJM54 propanamide→ethyl urea−0.05±0.81−0.75±0.25
+EJM45 </blockquote></details></li><li><strong>Contribution clarity — pages 30–31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transformation and is not used for the reported scale. That transformation is
+predicted_pic50 = 1 .364 (6 −affinity_pred_value ), which holds to numerical precision for all 34 agent-
+30
+selected TBXT compounds and for all ten AmpC shortlist predictions (Sec. C.3.5); the two quantities therefore
+differ by a factor of 1.364 in their deviation from 6 and must not be pooled or compared across runs that
+report different fields.
+The two-sided Mann–Whitney comparison used the 34 agent-selected and 39 purchased-compound docking
+scores (Tab. 5). The reported statistics are unchanged to two decimals when ties and a continuity correction
+are included in the asymptotic calculation.
+Table 5 Statistical comparison of TBXT docking scores.Agent-selected and purchased compounds were docked against
+PDB 7ZKF using the same protocol. The docking-score distributions were not significantly different, despite </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ranks only third of five by docking score. Conversely,
+M7 receives the best docking score (−7.40kcalmol −1) but has a measured affinity of approximately14± 9 µM.
+This result supports our use of docking scores as coarse ranking signals rather than quantitative estimates of
+affinity. It also suggests that the small differences between the agent-selected and purchased distributions
+should not be interpreted as meaningful. The best scores were−8.5and −8.4kcalmol −1 for the agent-selected
+and purchased sets, respectively, while their corresponding medians were−7.3and −7.5kcalmol −1. Overall,
+these computational scores neither establish binding nor predict potency.</blockquote></details></li><li><strong>Contribution clarity — page 40</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outcomes. The
+selected subset contained 26 hits (52.0%), including three withKi ≤ 10µM, compared with 298 hits among
+all 1,521 tested compounds (19.6%). The exercise therefore demonstrates execution of a rank-based selection
+rule, not independent blinded prediction. All reported hit rates describe the original authors&#x27; experimentally
+tested subset and do not estimate performance across the full 1.7-billion-molecule library.</blockquote></details></li><li><strong>Contribution clarity — page 56</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each run was assessed in three fresh standalone judge sessions usinggpt-6.1-sol with high reasoning effort.
+The judge received the original task, input-file names and unmodified inputs, the final response, a copy of
+the run&#x27;s saved workspace, and any task-specific rubric. The same evaluation instructions and task-specific
+criteria were used across configurations. The judge could inspect saved files, molecular structures, tables, and
+databases and recompute checks in a separate working directory. Task-specific rubrics emphasized issues
+such as alignment depth, scaffold retention, conformer validation, cohort membership, and distinguishing
+pose confidence from affinity. The criteria accepted scientifically valid alternative methods and credited
+evidence-supported diagnoses of failures.
+The judge assigned separate 0–10 scores for task completion, scientific correctness, evidence </blockquote></details></li><li><strong>Contribution clarity — page 56</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 15 and Fig. 9 summarize the benchmark results. The mean overall scores were 8.67 for Fármaco, 8.30 for
+plain tool calls, and 8.41 for Codex, with overlapping task-bootstrap confidence intervals. The corresponding
+pass shares were 151/198 (76.3%), 123/198 (62.1%), and 122/198 (61.6%) judge sessions. Partial verdicts
+numbered 47, 69, and 76, respectively; all six fail verdicts belonged to the plain-tool-call configuration. Using
+Codex for the judge sessions may favor the methods or presentation of mode C outputs, introducing a potential
+evaluator bias into these comparisons.
+Fármaco had the smallest median peak context, 21,718 input tokens, compared with 26,731 for plain tool
+calls and 34,674 for Codex. Median cumulative token use was 176,523, 234,014, and 566,426, respectively.
+Median recorded model cost was $0.195, $0.150, and $0.296 per run; search-adjusted costs were </blockquote></details></li><li><strong>Contribution clarity — pages 60–61</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>respectively. These costs include the model calls
+made inside the database workflows.
+60
+Table 17 Agreement of the benchmark shape rankings with the independently sampled reference.Correlation and overlap are
+means ± sample standard deviations over three runs per configuration. Top-10 overlap counts shared compounds, and
+top-rank agreement counts runs that select the reference&#x27;s first-ranked compound.
+FármacoPlain tool calls Codex
+Compounds ranked per run 49 49 49
+Spearman rank correlation0.941±0.020 0.946±0.002 0.906±0.123
+Top-10 overlap7.7±0.6 7.7±0.6 8.0±1.0
+Top-rank agreement 0/3 3/3 3/3</blockquote></details></li><li><strong>Contribution clarity — page 61</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All nine final responses contain complete rankings of the 49 candidate compounds with component and
+combined scores. The database-backed and plain-tool-call runs combined shape and color scores by addition.
+Codex used their mean in two runs and their sum in the third. We compared the delivered rank orders with
+the independently recomputed RDKit reference ranking, which samples up to 30 conformers per compound
+against ten aspirin conformers. Table 17 reports rank correlation and top-10 overlap for the current benchmark
+runs.
+Mean Spearman rank correlations with the reference were0.941 ± 0.020,0 .946 ± 0.002, and0 .906 ± 0.123
+for Fármaco, plain tool calls, and Codex. The database-backed runs placed metronidazole first, while plain
+tool calls and Codex placed salicylic acid first, matching the reference&#x27;s top-ranked compound. The reference
+measures agreement with a more extensively </blockquote></details></li><li><strong>Contribution clarity — page 62</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>given to the plain-tool-call
+configuration, in which theFármacodatabase is disabled and the underlying services are exposed as plain
+per-ligand tool calls. Both configurations usedgpt-5.5, completed all 256 predictions, returned a ranking, and
+performed the top-five interaction analysis. With the database, the agent imported the ligands, resolved the
+target, and submitted all 256 protein–ligand pairs through one subset-scoped workflow call. The workflow
+persisted the results, metrics, and predicted complexes without returning individual prediction payloads to the
+model&#x27;s context. The agent then queried the results, assembled the ranking, and completed the interaction
+analysis within a single user turn. The plain-tool-call configuration issued 256 individual prediction calls and
+required six user turns. It stopped before completing the library three times, completed the predictions </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

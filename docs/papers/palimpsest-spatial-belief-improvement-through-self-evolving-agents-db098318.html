@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Palimpsest: Spatial Belief Improvement through Self-Evolving Agents</h1>
           <p class="hero-copy">Tianjun Gu, Shao Zeng, Ruixin Zhang, Chenghua Gong, Haoran Li, Haonan Wang, Yuan Xie, Jingyu Gong, Jingyun Zhang, Jun Wang, Rizen Guo, Lizhuang Ma, Shouhong Ding, Xin Tan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,435 @@
             <p>Spatial reasoning from video requires integrating partial observations across time and viewpoints. Missing objects and incorrect labels in the initial world can affect multiple answers about the same scene. We introduce Palimpsest, an agent that builds an executable spatial world before receiving any questions. The...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>Palimpsest provides a well-controlled, technically rigorous investigation into persistent inference-time world-state revision for spatial reasoning. Extensive controls, including cross-question transfer tests and factorial decomposition, substantiate the core claims without overpromising on reconstruction accuracy.</p>
+      <p>The manuscript candidly discusses limitations including persistence of duplicate or fragmented entity instances, depth/scale estimation errors, dependence on external question triggers rather than autonomous goal convergence, and higher compute/inference costs compared to single-pass baselines.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:19:52.895490+00:00.</p>
+        <p>Coverage: 82670 of 82670 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Spatial reasoning from video requires integrating partial
+observations across time and viewpoints. Missing objects
+and incorrect labels in the initial world can affect multiple
+answers about the same scene. We introduce Palimpsest,
+an agent that builds an executable spatial world before re-
+ceiving any questions. The world links entity names and
+geometry to their supporting video observations. When an
+entity has weak support or a question exposes an unresolved
+reference, the agent revisits relevant views and writes ac-
+cepted revisions back to the world. Spatial programs then
+compute answers from the revised records. Across 380 ReVSI
+scenes, Palimpsest scores 67.2, a gain of 19.9 points over
+direct video answering with the same model backbone. In a
+separate test of missing-object recovery, revisions triggered
+only by other questions improve the score by 7.21 points over
+the world before </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a reason to revisit the video and check
+what it recorded. We call this feedbackself-evolution: gaps
+exposed by inspecting or querying the world guide evidence
+checks, and the resulting revisions persist in the world for
+later computations. Figure 1 illustrates this process.
+We introducePalimpsest, a self-evolving agent for spa-
+tial reasoning from video. Before receiving any questions,
+Palimpsest builds an executable spatial world that links en-
+tity records to their names, geometry, and supporting ob-
+servations. Weak support in an entity record or an unre-
+solved reference in a question can trigger a return to relevant
+views. The agent checks the affected records against those
+observations and writes accepted revisions back to the world.
+Spatial programs use those records to compute distances,
+directions, and counts.
+On 380 ReVSI scenes [ 33], the full Palimpsest system
+scores67.2, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compared with 47.32 for direct question an-
+swering from 32 video frames. A separate experiment tests
+whether objects recovered for one set of questions help
+answer another.
+Our contributions are as follows.
+• We formulate self-evolving spatial reasoning as revising
+a shared world when gaps in its records prompt further
+inspection of the video.
+• We develop Palimpsest, which builds an executable spatial
+world from video before seeing any questions. It answers
+questions by running spatial programs on that world.
+• Across all 380 ReVSI scenes, Palimpsest achieves an over-
+all score of67.2, a gain of19.9 pointsover direct ques-
+tion answering from 32 video frames, which scores 47.32.
+Across those scenes, missing-object recovery triggered by
+other questions gains 7.21 points over the world before
+recovery.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The initial world is built before any question is seen. It gives
+the agent a scene-wide set of entity hypotheses and preserves
+the observations needed to check them later.
+Observations from video.We combine the object names
+proposed by the vision-language model from 32 video
+frames with a fixed vocabulary drawn from ScanNet200 [21].
+A vocabulary filter removes terms such as object parts, mate-
+rials, and generic regions. SAM 3 [3] checks for the presence
+of each retained term and tracks detected objects across the
+sampled video frames. In parallel, Depth Anything 3 [ 19]
+estimates depth and camera parameters. We calibrate scale
+with DA3METRIC-LARGE and back-project each retained
+mask pixel u= (u, v,1)⊤ into the scene:
+xt(u) =Rt
 
-        <ul></ul>
+dt(u)K −1t u +t t.(1)
+Here t indexes the frame, (u, v)are image coordinates in
+pixels, and dt(u) is the depth at that pixel in meters. Kt is
+the camera </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The initial commitment rule uses the support available during
+construction. Once the world is built, Palimpsest can revisit
+the video to check an entity&#x27;s existence or name. A question
+can expose a different problem when its referring phrase has
+no usable binding. In either case, the agent starts from the
+current world, retrieves evidence for the record in question,
+and writes accepted changes back to the scene state.
+Check existing entities.The agent prioritizes entities with
+few observations, conflicting names, or missing detections
+in views where the entity is expected to be visible. Both
+existence and name checks use crops from the entity&#x27;s linked
+mask observations. Projected-view fallback is reserved for
+later phrase-specific checks with insufficient observed views.
+It favors views that add a different viewing direction and
+tracks views already judged. The vision-language </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model
+evaluates the selected evidence. For an existence check,
+let n+ and n− count affirmative and negative judgments
+on the selected views. The check confirms existence when
+n+−n− ≥2 and rejects it whenn−−n+ ≥2 . Name checks
+can remove rejected names or retain a newly supported one.
+A withdrawn entity returns to hypothesis status, with its
+original observations available for later checks. The ledger
+records the revisions and the judgments used in each round.
+Recover missing referents.When a phrase fails to bind,
+Palimpsest can use it to prompt segmentation and tracking,
+then check the resulting world against the video. It also
+checks synonym-based bindings on entity crops. If a phrase
+still lacks a committed referent, the agent can promote a
+hypothesis with an exact name or use a new detection to
+seed an entity. Recovery assumes the question names a
+real object. A plausible detection </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>can therefore still pro-
+duce a wrong binding.
+A missing phrase may also refer to an entity already
+in the world under a different name. The model shortlists
+plausible names and uses marked views to select among
+multiple candidates; a single available candidate is selected
+directly. In Fig. 3, the agent addsmulti-cookeras a binding
+to entity t11, which the world already callscoffee maker.
+The ledger records the association, and the entity retains
+its existing geometry. A spatial program can then use that
+geometry when asked about the multi-cooker.
+Inputvideo V , trigger questions Qtrig, and evaluation questions Qeval</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen2.5-7B 128 52.0 41.4 68.3 66.7 45.9 40.2 48.7 53.1
+GeoThinker-F F Qwen3-VL-8B 128 50.6 36.4 65.2 66.1 56.2 45.9 46.1 38.5
+Cambrian-BEV B 0.5B 64 45.0 37.6 41.7 46.3 60.2 34.6 44.3 50.2
+Cambrian-BEV B 0.5B 128 44.7 38.1 41.1 46.8 58.7 34.7 43.8 49.5
+Tool-assisted methods
+CROSS C Qwen3-VL-32B-Thinking 64 60.2 64.5 63.6 67.8 52.6 59.3 64.3 49.1
+Our runs (Qwen3-VL-8B)
+Direct video O Qwen3-VL-8B 32 47.3 41.5 49.8 70.5 39.8 52.9 39.9 36.8
+Initial world O Qwen3-VL-8B 32 42.5 40.0 40.9 41.6 68.345.7 42.9 18.2
+Palimpsest O Qwen3-VL-8B 32 67.2 53.1 67.8 70.7 68.2 71.0 83.9 55.8
+Table 1.ReVSI main results.Dark and light shading mark the top two values per column. Avg. is the seven-task mean. Published scores
+use source-specific frame settings. Score sources are ReVSI (R) [33], SpatialSpeak (S) [2], Video-ORA (V) [18], Render2Reason (T) [28],
+GeoThinker-F (F) [17], Cambrian-BEV (B) [23], CROSS </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ReVSI evaluates spatial reasoning from indoor videos and
+revises the scene annotations used in VSI-Bench [ 33]. It
+covers seven tasks, from counting objects and estimating
+sizes to judging distances and directions and planning routes.
+Reference answers depend on the sampled frames. For ex-
+ample, the correct object count can change when a frame
+subset excludes views of some instances. This protocol ties
+evaluation to the evidence available in the video and lets
+us test how different versions of the same world support
+answers to the same questions.
+We evaluate on 6,158 questions across 380 scenes in the
+32-frame ReVSI evaluation set. The direct video baseline
+answers from the benchmark&#x27;s 32 frames with Qwen3-VL-
+8B [1], the same backbone used for Palimpsest&#x27;s language-
+model calls. Palimpsest&#x27;s perception tools process 64 frames.
+The comparison therefore evaluates complete systems </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with
+different inference costs. Palimpsest builds the initial world
+before receiving any questions and uses a public class vo-
+cabulary. In the video-only setting, neither system receives
+the benchmark&#x27;s annotated geometry or answer labels.
+For multiple-choice questions, we compare the first word
+of the response with the reference choice after stripping a
+trailing period and ignoring case. For a numerical prediction
+ˆyand a positive reference value y, the per-question mean
+relative accuracy (MRA) is
+1
+10
+9X
+k=0
+1
+ |ˆy−y|
+y ≤0.50−0.05k
+
+.(3)
+The indicator is one when the relative error meets the toler-
+ance, which ranges from 50% to 5%. Missing or unparseable
+answers score zero. We average question scores within each
+benchmark subtype, then weight the subtypes equally within
+5
+Other EB entities Readout entities T arget / chosen option Reference object GT annotation (audit only)
+Facing </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Palimpsest scores67.2on ReVSI Tab. 1. It improves over
+direct video answering by19.9 pointswith a 95% confidence
+interval of [17.76, 22.05], and over readout from the initial
+world by 24.72 points [22.55, 26.98]. Direct video answering
+scores 47.32, while reading the initial world scores 42.49.
+The initial world already helps with room size, but its lower
+overall score shows how much accuracy the system loses
+when it reads the initial records directly. Averaging within
+each task group, final multiple-choice and numerical scores
+reach 70.24 and 64.95, respectively, compared with 43.19
+and 50.41 for direct video. Final object-size performance
+remains close to that of direct video answering.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We test whether revisions triggered by one group of ques-
+tions help answer another group about the same scene.
+Across all 380 ReVSI scenes, we alternate which group
+can trigger revisions and answer all questions using the
+same binding and readout procedure. The score is 47.3
+without question-triggered revision (None), 61.6 when the
+other group triggers revisions (Cross), and 67.1 when the
+question&#x27;s own group triggers them (Self). Cross gains 14.2
+points [12.2, 16.3], recovering 72% of the Self gain. The
+Cross–Self gap is small for relative distance and direction
+and largest for object size Fig. 6.
+We test whether an object recovered for one question
+helps answer another question about the same scene. We par-
+tition each scene&#x27;s questions by question-ID hash parity and
+vary which questions may trigger missing-object recovery.
+For each evaluated question, we compare three worlds: </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+world before recovery, the world revised using only ques-
+tions in the opposite partition, and the world revised using
+all questions. We use the same reader in all three conditions.
+This comparison covers all 380 scenes and varies only the
+triggers for the missing-object recovery operator.
+The score rises from 51.06 before recovery to 58.27 when
+only questions in the opposite partition trigger recovery, a
+gain of 7.21 points [5.89, 8.56]. Allowing all questions
+to trigger recovery raises the score to 59.30, an 8.25-point
+gain [6.89, 9.63]. Revisions triggered by other questions
+therefore recover 87% of the gain available to this operator
+on the same benchmark questions.
+Reuse depends on coverage of the recovery phrase. For
+1,316 questions with a matching trigger in the other partition,
+scores rise from 14.0 to 54.8, compared with 55.1 under
+all-question recovery. Of these, 1,082 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Palimpsest builds an executable spatial world from video and
+revises its records against visual evidence. On 380 ReVSI
+scenes, it scores 67.2, exceeding direct video answering by
+19.9 points. Both recovery-only and full-pipeline experi-
+ments show reuse by questions that did not trigger revision.
+Relative distance and direction retain most of their gains
+across partitions. The supplement also tests successive up-
+dates to one world on a fixed evaluation partition spanning
+333 scenes. Later rounds improve its answers, although
+external question groups prescribe the triggers.
+Object identity and extent remain limitations. The sup-
+plementary diagnostic finds higher annotated-object recall
+without an overall instance F1 gain. Semantic corrections
+can leave fragments and duplicates unresolved. Depth es-
+timates lift visible surfaces, while occluded parts may lie
+outside the stored extent. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM Usage Statement
+Qwen3-VL was used as a component of the system and
+as an experimental baseline for video answering, vocab-
+ulary and name binding, visual judgments, and size esti-
+mation. Qwen3-VL-32B and Cambrian-P-7B were also
+used in separate research comparisons. Anthropic Claude
+assisted with debugging, monitoring ablation experiments,
+and the model-assisted revision audit. OpenAI Codex as-
+sisted with LaTeX formatting, page layout, and additional
+model-assisted revision audits.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main language model is Qwen3-VL-8B-Instruct, served
+through the vLLM OpenAI-compatible API. The recorded
+main-run server log identifies vLLM 0.31.0, bfloat16
+weights, tensor parallelism of one, a context limit of 32,768
+tokens, and at most 32 images per request. Requests use tem-
+perature zero. The execution machine has eight RTX 5880
+Ada GPUs; the drivers use available devices for perception
+and independent model services. Separate environments
+support geometry, SAM 3, and language-model serving.
+The reproduction files provide scene lists, prompts, pa-
+rameters, source hashes, and stage-to-implementation map-
+pings. Inspected sources match the archived main-run hashes.
+Package versions describe the deployment at verification
+time; the historical server log separately records the main-
+run vLLM configuration.
+Saved-state replay evaluates archived worlds and caches,
+including the </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main configurations progress from 42.5 to 48.8 and then
+59.3, gaining 16.8 points through inspection, additional ob-
+servations, and recovery. Our factorial analysis starts from
+this revised state and examines the final 59.3–67.2 change.
+We replay earlier and final records (W0, W1) with earlier and
+final readers (R0, R1) on 380 scenes and 6,158 questions.
+Records include entities, attributes, bindings, and evidence
+caches. Both original combinations reproduce every saved
+answer without new model calls. Evidence acquisition dif-
+fered when the records were produced. Intervals use 10,000
+paired scene resamples with seed 20261106; gains use un-
+rounded scores.
+Table S4.Conditional effects and interaction.Gains are overall
+score points with paired 95% scene bootstrap intervals. Improved
+and declined count questions whose individual scores increase
+or decrease. The interaction is the </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first give the direct reader all 64 perception frames while
+keeping the 32-frame question set fixed at 380 scenes and
+6,158 questions. Its gain over 32-frame direct video is 2.0
+points [1.1, 2.8]; Palimpsest remains 17.9 points [15.7, 20.2]
+higher. We also rerun the complete pipeline on the previ-
+ously fixed 99 scenes and 1,645 questions using only the
+official 32 frames for language and perception. Depth, scale,
+SAM 3 processing, reconstruction, revisits, and recovery are
+recomputed without 64-frame perception caches.
+Table S6.Frame controls on a fixed question set.The full-set
+comparison covers 380 scenes and 6,158 questions. Every row in
+the perception-rerun block uses the same 99 scenes and 1,645 ques-
+tions. VLM / tools gives the language-model and perception-frame
+counts; direct readers have no separate tool input. Comparisons are
+made within each block.
+Condition VLM / tools </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overall
+380 scenes
+Direct 32 / — 47.3
+Direct 64 / — 49.3
+Palimpsest 32 / 64 67.2
+99-scene perception rerun
+Direct 32 / — 48.8
+Direct 64 / — 49.9
+Palimpsest 32 / 64 67.2
+Palimpsest 32 / 32 65.5
+The 32-frame pipeline differs from the 64-frame percep-
+tion setting by −1.7 points [−5.2, 1.3]. It exceeds 32-frame
+direct video by 16.7 points [12.3, 21.1] and 64-frame direct
+video by 15.6 [10.9, 20.4]. The system benefit persists with
+matched frame access. Compute remains unmatched, and
+these controls do not identify how much of the main gain
+comes from additional frames.
+C. Revision Reliability and World Quality</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We sample 30 events without replacement from each of
+eight operation types across the 380 final worlds, using seed
+20261118. Claude reviews the recorded change, up to four
+marked views, and nearby annotations when registration is
+available, without QA scores. Judgments are correct, in-
+correct, or undetermined. Annotations are used only after
+inference. This is a model-assisted audit, not human valida-
+tion; the exact judge revision was not recorded.
+The unit is one accepted edit, not a complete entity or an
+answer. The marked object must support its name or status
+change; insufficient evidence is undetermined. For word
+removal, the eligible population is the 4,611 updates that
+remove at least one word, excluding additive-only changes.
+The final sample contains 30 actual removals and 240 eligible
+judgments overall.1
+The weighted estimate is .877 with margin .065 among
+determined </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>judgments and .777 with margin .076 when un-
+determined cases count as incorrect. It describes edit events,
+not complete world entities. Recovery promotion and final
+binding have lower precision, .44 and .62. These fallbacks
+account for 38 and 43 events, respectively: 81 of 19,018
+eligible edits, or 0.43%. Promotion uses an exact-name
+hypothesis when no committed referent is available; final
+binding handles phrases still unresolved later. Promotion
+can precede a new detection, so it is not conditioned on ev-
+ery detector having failed. Their small event share does not
+imply negligible QA impact, since one edit can serve several
+questions. Attempts and rejection counts are incomplete, so
+these are not acceptance rates.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[.82, .99] .87
+Word addition 6,893 30 21 6 3 .78 [.59, .89] .70
+Recovery detection 222 30 23 5 2 .82 [.64, .92] .77
+Recovery promotion 38 30 12 15 3 .44 [.28, .63] .40
+Phrase binding 43 30 16 10 4 .62 [.43, .78] .53
+Population-weighted estimate 19,018 240 168 44 28 .877±.065 .777±.076
+Table S8.World quality on 281 consistently registered scenes.All stages share the initial-world registration and class-binding cache.
+Precision (Prec.), recall (Rec.), F1, duplicate (Dup.), other-class (Other), and no-box rates are percentages for visible annotated classes. The
+last two columns give committed and annotation-unbound entity counts per scene.
+Stage Prec. Rec. F1 Dup. Other No box Committed Unbound
+T 38.1 74.1 50.4 19.1 25.4 17.4 114.0 90.2
+pn 35.7 74.9 48.3 30.1 18.8 15.5 106.4 81.0
+P 36.1 78.4 49.5 29.3 19.1 15.4 107.5 81.2
+NEW 36.2 78.8 49.6 29.2 19.1 15.4 107.5 81.2
+stances. Duplicate, </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>but the aggregate table does not quantify its
+share. Duplicate entries remain unresolved instances under
+the metric, rather than a purely cosmetic denominator effect.
+From pn to NEW, recall rises from 74.9% to 78.8%, preci-
+sion from 35.7% to 36.2%, and F1 from 48.3% to 49.6%; du-
+plicates decline from 30.1% to 29.2%. Across the complete
+T–NEW comparison, recall gains 4.7 points [3.8, 5.6], preci-
+sion falls 2.0 [−2.9, −1.0], and F1 changes by −.8 [−1.7,
+.2]. Duplicates increase by 10.1 points [9.0, 11.3], with
+median matched-center error .264 m versus .268 m. Later
+question-triggered stages therefore improve on pn, while the
+full trajectory still leaves instance precision and geometry
+unresolved.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For the sequential experiment in Sec. D.4, we verify the
+inherited ledger prefix and sample only new events that ac-
+tually change entities or words. S1–S2 contains 76 eligible
+semantic/status events and S2–S3 contains 51. We draw
+20 per transition uniformly without replacement with seed
+20261127. Each event retains before/after records and saved
+detector or binding-candidate views; projected-box fallbacks
+are tagged. The initial Codex-assisted review checks visual
+support without QA outcomes and records a reason. One
+human reviewer then checks the same evidence under the
+same criteria, without access to QA outcomes, and confirms
+the C/I/U judgments. We report single-reviewer human veri-
+fication of the assisted review, not a separately blinded anno-
+tation study. Scalar estimates and auxiliary-cache verdicts
+are excluded.
+The sample contains 34 detections, five bindings, and </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[.640, .948]
+Table S10.Reuse across question partitions on all 380 scenes.None excludes question-triggered revision, Cross uses only the opposite
+partition as revision triggers, and Self uses the question&#x27;s own partition. Each row uses the same binding and reader across its three conditions.
+The recovery-only experiment isolates missing-object recovery with the earlier reader; the full-pipeline experiment uses the final reader and
+all question-triggered stages. Their baselines therefore differ. The reuse share is the Cross gain divided by the Self or Full gain. Self denotes
+own-partition triggers for the full pipeline; Full denotes all-question triggers for recovery only.
+Revision setting None Cross Self / Full Cross−None [95% CI] Reference gain [95% CI] Reuse share
+Missing-object recovery 51.1 58.3 59.3 +7.2 [5.9, 8.6] +8.3 [6.9, 9.6] 87%
+Full pipeline 47.3 61.6 67.1 +14.2 [12.2, 16.3] </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tests.
+Gains coexist with regressions. S1–S2 lowers scores on
+26 of 1,125 previously positive questions (2.3%); S2–S3
+lowers 13 of 1,163 (1.1%). S1–S3 lowers 28/1,125 (2.5%).
+17
+Positive includes partial numerical credit. Section C.3 sepa-
+rately assesses evidence supporting later-round edits.
+E. Execution Cost
+Build and revision costs are shared by questions about one
+scene. These are tool-intensive complete-system compar-
+isons, not equal-compute comparisons with a single direct-
+video request. The saved main-backbone run records the fol-
+lowing stages for 99 scenes on eight RTX 5880 Ada GPUs.
+Parallel services, batching, cache state, orchestration, and
+intermediate evaluation reads affect wall-clock time. The
+table reports collection-level intervals, not per-query latency
+or a minimal inference budget.
+Table S13.Elapsed stages in the recorded main-backbone run.
+Times are derived from </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adjacent stage timestamps for 99 scenes.
+The tracking-extension interval also includes the subsequent model-
+service startup. Intermediate evaluation reads and orchestration
+remain part of the complete execution trace. These collection-level
+times are not per-question latencies.
+Stage Approximate elapsed time
+Depth and metric scale 4 min
+Initial SAM 3 tracking 5 h 47 min
+Presence/tracking extension and ser-
+vice startup
+53 min
+First inspection sweep 8 min
+Question-driven tracking extension 4 min
+Second inspection sweep 8 min
+Recovery detection 13 min
+The main run lacks a complete request-level token log,
+preventing a measured token budget or compute-normalized
+comparison. An instrumented run on another backbone in-
+cludes intermediate evaluations and cached perception, so it
+cannot substitute for this measurement. Section B.3 controls
+visual access only.
+F. Traced Examples</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>revision and reuse, without es-
+tablishing autonomous target selection or convergence. Two
+exploratory self-generated trigger policies add .5 points [.1,
+.9] and .6 [−.1, 1.4] over no question-triggered revision on
+380 scenes, with no detected benefit when added to bench-
+mark triggers. Recovery and final-binding operators differ
+by trigger source in those tests, so the source effect is not
+isolated.
+Better access to world records does not ensure cleaner
+instance reconstruction. Fragmentation and duplicate enti-
+ties persist, and incomplete depth or scale cues limit metric
+geometry. Model-based size estimates can rely on common-
+sense priors. The original ledger audit is model-assisted;
+one human reviewer verifies the later-round sample. Edit
+reliability, QA utility, and physical world accuracy remain
+distinct evaluation targets.
+18</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +501,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +517,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-11 20:35:50</li><li>Last seen by Paper Scout: 2026-12-12 20:16:45</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-11 20:35:50</li><li>Last seen by Paper Scout: 2026-12-13 01:36:21</li></ul>
             <ul><li>arXiv: 2611.40627</li><li>Hugging Face Daily Papers IDs: 2611.40627</li><li>arXiv IDs: 2611.40627</li></ul>
           </section>
           <section class="detail-panel">

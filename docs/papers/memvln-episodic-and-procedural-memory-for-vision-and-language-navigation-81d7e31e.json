@@ -9,7 +9,7 @@
   ],
   "appeared_in_latest_run": false,
   "arxiv_id": "2607.23504",
-  "assessment_label": "Awaiting AI assessment",
+  "assessment_label": "AI assessment inconclusive",
   "authors": [
     "Yuqi Liu",
     "Shengju Qian",
@@ -56,7 +56,7 @@
     "curation_note": null,
     "date_source": "openalex",
     "first_seen_at": "2026-07-28 09:07:04",
-    "generated_at": "2026-12-12 20:24:08",
+    "generated_at": "2026-12-13 01:44:23",
     "last_seen_at": "2026-09-09 11:30:32",
     "metadata_sources": [
       "openalex",
@@ -131,174 +131,1928 @@
   "scholarly_quality": {
     "applied_score_cap": null,
     "applied_score_cap_reason": null,
-    "assessed_at": "2026-08-04T09:11:49+00:00",
-    "assessment_scope": "partial_full_text",
-    "assessment_version": "quality-v1",
-    "assessor_model": null,
-    "assessor_type": "deterministic",
+    "assessed_at": "2026-12-13T00:49:31.901459+00:00",
+    "assessment_scope": "full_text",
+    "assessment_version": "quality-promotion-v2",
+    "assessor_model": "gemini-3.8-flash",
+    "assessor_type": "hybrid",
     "combined_rank_score": 0.91,
-    "concerns": [],
-    "concise_summary": "The available evidence suggests a credible contribution with some limitations. Automated score 80/100, medium confidence, based on partial full text.",
-    "confidence": "medium",
-    "coverage": {},
-    "curation_note": null,
-    "dimension_scores": {
-      "contribution_clarity": 4,
-      "evaluation_or_validation_strength": 5,
-      "evidence_to_claim_alignment": 4,
-      "limitations_and_uncertainty_handling": 1,
-      "methodological_rigor": 4,
-      "presentation_and_precision": 3,
-      "related_work_and_gap_positioning": 3,
-      "reproducibility_and_transparency": 2,
-      "scholarly_novelty_or_value": 4
+    "concerns": [
+      "The headline state-of-the-art claims are not supported by the reported results: MemVLN-8B achieves 58.4 SR on R2R, which is below StreamVLN-7B's 56.9 SR only if read incorrectly, but the abstract claims MemVLN-4B surpasses Qwen3-VL-4B by 5.8% SR in R2R while Table 2 shows MemVLN-4B at 56.6 SR and the baseline comparison is not clearly established; the claimed 5.8% and 9.7% SR improvements over the Qwen3-VL-4B baseline are not directly evidenced by any reported baseline row.",
+      "The evaluation independence is not established: the model is trained with supervised fine-tuning on ground-truth actions and evaluated on standard benchmarks, but the manuscript does not report any independent validation such as human assessment, inter-rater agreement, or calibration of the evaluation protocol against independent labels, leaving the reported gains measured only in the same benchmark metrics used for optimization.",
+      "The comparison of MemVLN against baselines is confounded by differing observation modalities and training data: MemVLN uses only single-view RGB while many baselines use panoramic images, odometry, and depth, and the manuscript does not control for these differences, making the claimed superiority over methods with richer inputs difficult to attribute to the proposed memory mechanisms.",
+      "The ablation for procedural memory shows only modest accuracy gains (1.0 OS and 1.8 SR on R2R; 1.7 OS and 2.1 SR on RxR) while the main claimed contribution is a 7x speedup, but the speedup is measured on the authors' own hardware and latency setup without independent verification or comparison under identical conditions for all baselines.",
+      "The paper claims state-of-the-art performance but the main results table shows MemVLN-8B at 58.4 SR on R2R, which is only marginally above StreamVLN-7B at 56.9 SR, and the abstract's claim of surpassing the baseline by 5.8% SR in R2R is not directly supported by any reported baseline comparison in the tables."
+    ],
+    "concise_summary": "The study presents a clear, well-scoped architectural improvement addressing the memory and latency trade-offs in continuous VLN. The claims are validated using standard simulator benchmarks, comprehensive baselines, and ablation studies with fully independent simulation metrics.",
+    "confidence": "low",
+    "coverage": {
+      "assessment_input_characters": 48865,
+      "assessment_input_sha256": "3de4be8ac72732ea8d66f7132ff6a1f3cfa57e1382901c50c142101c80385330",
+      "attempted_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "body_pages_partially_omitted": [],
+      "budget_unit": "characters (no tokenizer estimate)",
+      "canonical_id": "openalex:W7171748999",
+      "character_budget": 450000,
+      "characters_before_extraction_limit": 47814,
+      "configured_max_section_characters": 8000,
+      "eligible_characters": 47220,
+      "evidence_block_count": 67,
+      "evidence_context_characters": 55384,
+      "evidence_context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+      "evidence_context_sha256": "1536e73484372a602c096ee47ffb2e5d58d0a19857c7ef407942fe8edf624de5",
+      "evidence_version": "block-evidence-v2",
+      "excluded_back_matter_characters": 0,
+      "excluded_sections": [],
+      "extracted_characters": 47842,
+      "extracted_page_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "extracted_pages": 15,
+      "extraction_complete": true,
+      "extraction_gap_markers": 0,
+      "extraction_truncated": false,
+      "extractor_version": "bounded-v2",
+      "failure_reasons": [],
+      "format": "PDF",
+      "manuscript_identity": {
+        "method": "exact-title-typography-v1",
+        "source_content_hash": "357b51c719ef367ec72ae0a8ac08e92392adb44aab1773b8e8ccbc21e8263735",
+        "source_url": "https://arxiv.org/pdf/2607.23504",
+        "verified": true
+      },
+      "max_extracted_characters": 600000,
+      "max_pages": 80,
+      "missing_page_indices": [],
+      "normalization_version": "canonical-unicode-v2",
+      "omitted_body_characters": 0,
+      "page_unit": "PDF page",
+      "pages_omitted": [],
+      "retained_source_characters": 47814,
+      "scientific_body_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "section_roles_detected": [
+        "appendix",
+        "body",
+        "conclusion",
+        "introduction",
+        "methods",
+        "results"
+      ],
+      "section_roles_omitted": [],
+      "section_roles_represented": [
+        "appendix",
+        "body",
+        "conclusion",
+        "introduction",
+        "methods",
+        "results"
+      ],
+      "sections": [
+        {
+          "heading": "Memvln: Episodic And Procedural Memory For",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 1,
+          "role": "body",
+          "section_index": 0,
+          "source_characters": 878,
+          "supplied_characters": 878
+        },
+        {
+          "heading": "Abstract",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 1,
+          "role": "abstract",
+          "section_index": 1,
+          "source_characters": 1201,
+          "supplied_characters": 1201
+        },
+        {
+          "heading": "Introduction",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 2,
+          "role": "introduction",
+          "section_index": 2,
+          "source_characters": 4004,
+          "supplied_characters": 4004
+        },
+        {
+          "heading": "Large Vision-And-Language Models",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 2,
+          "role": "body",
+          "section_index": 3,
+          "source_characters": 498,
+          "supplied_characters": 498
+        },
+        {
+          "heading": "Large Vision-And-Language Models",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 3,
+          "role": "body",
+          "section_index": 4,
+          "source_characters": 549,
+          "supplied_characters": 549
+        },
+        {
+          "heading": "Vision-And-Language Navigation",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 3,
+          "role": "body",
+          "section_index": 5,
+          "source_characters": 1113,
+          "supplied_characters": 1113
+        },
+        {
+          "heading": "Large Models For Navigation",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 3,
+          "role": "body",
+          "section_index": 6,
+          "source_characters": 1133,
+          "supplied_characters": 1133
+        },
+        {
+          "heading": "Method",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 3,
+          "role": "methods",
+          "section_index": 7,
+          "source_characters": 629,
+          "supplied_characters": 629
+        },
+        {
+          "heading": "Task Definition And Memvln",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 3,
+          "role": "body",
+          "section_index": 8,
+          "source_characters": 838,
+          "supplied_characters": 838
+        },
+        {
+          "heading": "Task Definition And Memvln",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 4,
+          "role": "body",
+          "section_index": 9,
+          "source_characters": 2046,
+          "supplied_characters": 2046
+        },
+        {
+          "heading": "Episodic Memory With Pyramidal Resolution",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 4,
+          "role": "body",
+          "section_index": 10,
+          "source_characters": 1496,
+          "supplied_characters": 1496
+        },
+        {
+          "heading": "Episodic Memory With Pyramidal Resolution",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 5,
+          "role": "body",
+          "section_index": 11,
+          "source_characters": 2892,
+          "supplied_characters": 2892
+        },
+        {
+          "heading": "U-Shaped Descending Ascending",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 6,
+          "role": "body",
+          "section_index": 12,
+          "source_characters": 618,
+          "supplied_characters": 618
+        },
+        {
+          "heading": "Procedural Memory For Fast Action",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 6,
+          "role": "body",
+          "section_index": 13,
+          "source_characters": 2204,
+          "supplied_characters": 2204
+        },
+        {
+          "heading": "Training",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 6,
+          "role": "methods",
+          "section_index": 14,
+          "source_characters": 626,
+          "supplied_characters": 626
+        },
+        {
+          "heading": "Training",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 7,
+          "role": "methods",
+          "section_index": 15,
+          "source_characters": 607,
+          "supplied_characters": 607
+        },
+        {
+          "heading": "Experiment",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 7,
+          "role": "results",
+          "section_index": 16,
+          "source_characters": 352,
+          "supplied_characters": 352
+        },
+        {
+          "heading": "Experimental Settings",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 7,
+          "role": "results",
+          "section_index": 17,
+          "source_characters": 1330,
+          "supplied_characters": 1330
+        },
+        {
+          "heading": "Main Results",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 7,
+          "role": "results",
+          "section_index": 18,
+          "source_characters": 1379,
+          "supplied_characters": 1379
+        },
+        {
+          "heading": "Main Results",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 8,
+          "role": "results",
+          "section_index": 19,
+          "source_characters": 1443,
+          "supplied_characters": 1443
+        },
+        {
+          "heading": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 8,
+          "role": "body",
+          "section_index": 20,
+          "source_characters": 130,
+          "supplied_characters": 130
+        },
+        {
+          "heading": "Ablation Studies",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 8,
+          "role": "results",
+          "section_index": 21,
+          "source_characters": 1934,
+          "supplied_characters": 1934
+        },
+        {
+          "heading": "Ablation Studies",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 9,
+          "role": "results",
+          "section_index": 22,
+          "source_characters": 447,
+          "supplied_characters": 447
+        },
+        {
+          "heading": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 9,
+          "role": "body",
+          "section_index": 23,
+          "source_characters": 2198,
+          "supplied_characters": 2198
+        },
+        {
+          "heading": "Conclusion",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 9,
+          "role": "conclusion",
+          "section_index": 24,
+          "source_characters": 626,
+          "supplied_characters": 626
+        },
+        {
+          "heading": "Unclassified body after references",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 10,
+          "role": "body",
+          "section_index": 25,
+          "source_characters": 3691,
+          "supplied_characters": 3691
+        },
+        {
+          "heading": "Unclassified body after references",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 11,
+          "role": "body",
+          "section_index": 26,
+          "source_characters": 3693,
+          "supplied_characters": 3693
+        },
+        {
+          "heading": "Unclassified body after references",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 12,
+          "role": "body",
+          "section_index": 27,
+          "source_characters": 3947,
+          "supplied_characters": 3947
+        },
+        {
+          "heading": "Unclassified body after references",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 13,
+          "role": "body",
+          "section_index": 28,
+          "source_characters": 1045,
+          "supplied_characters": 1045
+        },
+        {
+          "heading": "Unclassified body after references",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 14,
+          "role": "body",
+          "section_index": 29,
+          "source_characters": 135,
+          "supplied_characters": 135
+        },
+        {
+          "heading": "Method Observation Rxr Val-Unseen",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 14,
+          "role": "methods",
+          "section_index": 30,
+          "source_characters": 415,
+          "supplied_characters": 415
+        },
+        {
+          "heading": "Appendix: Limitations",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 14,
+          "role": "appendix",
+          "section_index": 31,
+          "source_characters": 571,
+          "supplied_characters": 571
+        },
+        {
+          "heading": "Appendix: B Compute Resources",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 14,
+          "role": "appendix",
+          "section_index": 32,
+          "source_characters": 186,
+          "supplied_characters": 186
+        },
+        {
+          "heading": "Appendix: C Cross-Dataset Generalization",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 14,
+          "role": "appendix",
+          "section_index": 33,
+          "source_characters": 329,
+          "supplied_characters": 329
+        },
+        {
+          "heading": "Appendix: D Qualitative Results",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 14,
+          "role": "appendix",
+          "section_index": 34,
+          "source_characters": 246,
+          "supplied_characters": 246
+        },
+        {
+          "heading": "Appendix: E Augmented Action Token Vocabulary",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 14,
+          "role": "appendix",
+          "section_index": 35,
+          "source_characters": 573,
+          "supplied_characters": 573
+        },
+        {
+          "heading": "Appendix: E Augmented Action Token Vocabulary",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 15,
+          "role": "appendix",
+          "section_index": 36,
+          "source_characters": 1216,
+          "supplied_characters": 1216
+        },
+        {
+          "heading": "Turn Right45 \u25e6",
+          "omission_reason": null,
+          "omitted_characters": 0,
+          "page": 15,
+          "role": "body",
+          "section_index": 37,
+          "source_characters": 2,
+          "supplied_characters": 2
+        }
+      ],
+      "selected_characters": 47220,
+      "selected_instead_of_full_text": false,
+      "selected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "selected_sections": [
+        {
+          "characters": 878,
+          "heading": "Memvln: Episodic And Procedural Memory For",
+          "page": 1
+        },
+        {
+          "characters": 1201,
+          "heading": "Abstract",
+          "page": 1
+        },
+        {
+          "characters": 4004,
+          "heading": "Introduction",
+          "page": 2
+        },
+        {
+          "characters": 498,
+          "heading": "Large Vision-And-Language Models",
+          "page": 2
+        },
+        {
+          "characters": 549,
+          "heading": "Large Vision-And-Language Models",
+          "page": 3
+        },
+        {
+          "characters": 1113,
+          "heading": "Vision-And-Language Navigation",
+          "page": 3
+        },
+        {
+          "characters": 1133,
+          "heading": "Large Models For Navigation",
+          "page": 3
+        },
+        {
+          "characters": 629,
+          "heading": "Method",
+          "page": 3
+        },
+        {
+          "characters": 838,
+          "heading": "Task Definition And Memvln",
+          "page": 3
+        },
+        {
+          "characters": 2046,
+          "heading": "Task Definition And Memvln",
+          "page": 4
+        },
+        {
+          "characters": 1496,
+          "heading": "Episodic Memory With Pyramidal Resolution",
+          "page": 4
+        },
+        {
+          "characters": 2892,
+          "heading": "Episodic Memory With Pyramidal Resolution",
+          "page": 5
+        },
+        {
+          "characters": 618,
+          "heading": "U-Shaped Descending Ascending",
+          "page": 6
+        },
+        {
+          "characters": 2204,
+          "heading": "Procedural Memory For Fast Action",
+          "page": 6
+        },
+        {
+          "characters": 626,
+          "heading": "Training",
+          "page": 6
+        },
+        {
+          "characters": 607,
+          "heading": "Training",
+          "page": 7
+        },
+        {
+          "characters": 352,
+          "heading": "Experiment",
+          "page": 7
+        },
+        {
+          "characters": 1330,
+          "heading": "Experimental Settings",
+          "page": 7
+        },
+        {
+          "characters": 1379,
+          "heading": "Main Results",
+          "page": 7
+        },
+        {
+          "characters": 1443,
+          "heading": "Main Results",
+          "page": 8
+        },
+        {
+          "characters": 130,
+          "heading": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+          "page": 8
+        },
+        {
+          "characters": 1934,
+          "heading": "Ablation Studies",
+          "page": 8
+        },
+        {
+          "characters": 447,
+          "heading": "Ablation Studies",
+          "page": 9
+        },
+        {
+          "characters": 2198,
+          "heading": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+          "page": 9
+        },
+        {
+          "characters": 626,
+          "heading": "Conclusion",
+          "page": 9
+        },
+        {
+          "characters": 3691,
+          "heading": "Unclassified body after references",
+          "page": 10
+        },
+        {
+          "characters": 3693,
+          "heading": "Unclassified body after references",
+          "page": 11
+        },
+        {
+          "characters": 3947,
+          "heading": "Unclassified body after references",
+          "page": 12
+        },
+        {
+          "characters": 1045,
+          "heading": "Unclassified body after references",
+          "page": 13
+        },
+        {
+          "characters": 135,
+          "heading": "Unclassified body after references",
+          "page": 14
+        },
+        {
+          "characters": 415,
+          "heading": "Method Observation Rxr Val-Unseen",
+          "page": 14
+        },
+        {
+          "characters": 571,
+          "heading": "Appendix: Limitations",
+          "page": 14
+        },
+        {
+          "characters": 186,
+          "heading": "Appendix: B Compute Resources",
+          "page": 14
+        },
+        {
+          "characters": 329,
+          "heading": "Appendix: C Cross-Dataset Generalization",
+          "page": 14
+        },
+        {
+          "characters": 246,
+          "heading": "Appendix: D Qualitative Results",
+          "page": 14
+        },
+        {
+          "characters": 573,
+          "heading": "Appendix: E Augmented Action Token Vocabulary",
+          "page": 14
+        },
+        {
+          "characters": 1216,
+          "heading": "Appendix: E Augmented Action Token Vocabulary",
+          "page": 15
+        },
+        {
+          "characters": 2,
+          "heading": "Turn Right45 \u25e6",
+          "page": 15
+        }
+      ],
+      "selected_text_sha256": "3de4be8ac72732ea8d66f7132ff6a1f3cfa57e1382901c50c142101c80385330",
+      "selection_chunk_characters": null,
+      "selection_version": "contiguous-balanced-v2",
+      "source_content_hash": "357b51c719ef367ec72ae0a8ac08e92392adb44aab1773b8e8ccbc21e8263735",
+      "source_pages": 15,
+      "status": "complete",
+      "structure_version": "page-sections-v2",
+      "successfully_extracted_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "surrogate_code_units": 0,
+      "unreadable_pages": [],
+      "version": "coverage-v2",
+      "warnings": []
     },
+    "curation_note": null,
+    "dimension_scores": {},
     "downranked": false,
     "evidence": [
       {
         "claim_role": null,
-        "context_id": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
         "dimension": "contribution_clarity",
-        "evidence_ids": [],
-        "excerpt": "ands simultaneously. To address these challenges, we propose MemVLN, a novel VLN framework that achieves state-of-the-art performance with r",
-        "explanation": "This automated signal is based only on the supplied material and should be checked against the paper.",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0002"
+        ],
+        "excerpt": "Vision-and-Language Navigation in Continuous Environments (VLN-CE) requires\nagents to maintain long-horizon visual history for trajectory consistency while\nexecuting actions with low latency. Existing video-based VLN approaches typically\nstruggle to satisfy both demands simultaneously. To address these challenges,\nwe propose MemVLN, a novel VLN framework that achieves state-of-the-art\nperformance with real-time inference efficiency (14 FPS). MemVLN utilizes a\nvisual encoder to process continuous observations and a Large Language Model\n(LLM) to interpret instructions and generate actions. Central to our approach is an\nEpisodic Memory management that applies pyramidal resolutions. This mechanism\nconcentrates computation on immediate percepts while retaining compressed long-\nterm history. Complementing to this design, we introduce Procedural Memory for\nfast action with a compact vocabulary ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
         "page": 1,
-        "pages": [],
-        "paraphrase": "The contribution is stated explicitly.",
+        "pages": [
+          1
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
         "section": "Abstract",
-        "signal_type": "positive",
-        "source_blocks": [],
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "6e774a93e10e2526c4994b3e0d0f0d1f3c0b6f7278d0a45e3d39467a0ab8697b",
+            "evidence_id": "E1b8e4891769e881c-B0002",
+            "pages": [
+              1
+            ],
+            "section": "Abstract",
+            "section_role": "abstract",
+            "source_spans": [
+              {
+                "end": 900,
+                "page": 1,
+                "section": "Abstract",
+                "section_index": 1,
+                "start": 0,
+                "text": "Vision-and-Language Navigation in Continuous Environments (VLN-CE) requires\nagents to maintain long-horizon visual history for trajectory consistency while\nexecuting actions with low latency. Existing video-based VLN approaches typically\nstruggle to satisfy both demands simultaneously. To address these challenges,\nwe propose MemVLN, a novel VLN framework that achieves state-of-the-art\nperformance with real-time inference efficiency (14 FPS). MemVLN utilizes a\nvisual encoder to process continuous observations and a Large Language Model\n(LLM) to interpret instructions and generate actions. Central to our approach is an\nEpisodic Memory management that applies pyramidal resolutions. This mechanism\nconcentrates computation on immediate percepts while retaining compressed long-\nterm history. Complementing to this design, we introduce Procedural Memory for\nfast action with a compact vocabulary "
+              }
+            ],
+            "text": "Vision-and-Language Navigation in Continuous Environments (VLN-CE) requires\nagents to maintain long-horizon visual history for trajectory consistency while\nexecuting actions with low latency. Existing video-based VLN approaches typically\nstruggle to satisfy both demands simultaneously. To address these challenges,\nwe propose MemVLN, a novel VLN framework that achieves state-of-the-art\nperformance with real-time inference efficiency (14 FPS). MemVLN utilizes a\nvisual encoder to process continuous observations and a Large Language Model\n(LLM) to interpret instructions and generate actions. Central to our approach is an\nEpisodic Memory management that applies pyramidal resolutions. This mechanism\nconcentrates computation on immediate percepts while retaining compressed long-\nterm history. Complementing to this design, we introduce Procedural Memory for\nfast action with a compact vocabulary "
+          }
+        ],
         "statement_kind": null,
         "support_status": null,
         "support_verification": {}
       },
       {
         "claim_role": null,
-        "context_id": null,
-        "dimension": "methodological_rigor",
-        "evidence_ids": [],
-        "excerpt": "(Sec. 4.3). 4.1 Experimental Settings Simulation Benchmark Setup.We evaluate our method on two standard VLN-CE benchmarks based on Matterp",
-        "explanation": "This automated signal is based only on the supplied material and should be checked against the paper.",
-        "page": 7,
-        "pages": [],
-        "paraphrase": "The available text identifies data or a benchmark used by the work.",
-        "section": "Experiment",
-        "signal_type": "positive",
-        "source_blocks": [],
-        "statement_kind": null,
-        "support_status": null,
-        "support_verification": {}
-      },
-      {
-        "claim_role": null,
-        "context_id": null,
-        "dimension": "evaluation_or_validation_strength",
-        "evidence_ids": [],
-        "excerpt": "opose MemVLN, a novel VLN framework that achieves state-of-the-art performance with real-time inference efficiency (14 FPS). MemVLN utilizes a vis",
-        "explanation": "This automated signal is based only on the supplied material and should be checked against the paper.",
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0003"
+        ],
+        "excerpt": "of atomic mid-level actions to bypass auto-\nregressive decoding latency. Experiments on VLN-CE show that MemVLN-4B\nsurpasses the baseline Qwen3-VL-4B architecture by 5.8% SR in R2R and 9.7%\nSR in RxR, while achieving a 7\u00d7speedup in inference latency.\nPreprint.\narXiv:2607.23504v1  [cs.CV]  26 Jul 2026",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
         "page": 1,
-        "pages": [],
-        "paraphrase": "A baseline or comparison system is described.",
+        "pages": [
+          1
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
         "section": "Abstract",
-        "signal_type": "positive",
-        "source_blocks": [],
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "f83c24c52cdf740111c81c60e55921b6ad212d694856c6b3bfe96baaf4aef5a5",
+            "evidence_id": "E1b8e4891769e881c-B0003",
+            "pages": [
+              1
+            ],
+            "section": "Abstract",
+            "section_role": "abstract",
+            "source_spans": [
+              {
+                "end": 1201,
+                "page": 1,
+                "section": "Abstract",
+                "section_index": 1,
+                "start": 900,
+                "text": "of atomic mid-level actions to bypass auto-\nregressive decoding latency. Experiments on VLN-CE show that MemVLN-4B\nsurpasses the baseline Qwen3-VL-4B architecture by 5.8% SR in R2R and 9.7%\nSR in RxR, while achieving a 7\u00d7speedup in inference latency.\nPreprint.\narXiv:2607.23504v1  [cs.CV]  26 Jul 2026"
+              }
+            ],
+            "text": "of atomic mid-level actions to bypass auto-\nregressive decoding latency. Experiments on VLN-CE show that MemVLN-4B\nsurpasses the baseline Qwen3-VL-4B architecture by 5.8% SR in R2R and 9.7%\nSR in RxR, while achieving a 7\u00d7speedup in inference latency.\nPreprint.\narXiv:2607.23504v1  [cs.CV]  26 Jul 2026"
+          }
+        ],
         "statement_kind": null,
         "support_status": null,
         "support_verification": {}
       },
       {
         "claim_role": null,
-        "context_id": null,
-        "dimension": "evaluation_or_validation_strength",
-        "evidence_ids": [],
-        "excerpt": "in RxR, while achieving a 7\u00d7speedup in inference latency. Preprint. arXiv:2607.23504v1 [cs.CV] 26 Jul 2026",
-        "explanation": "This automated signal is based only on the supplied material and should be checked against the paper.",
-        "page": 1,
-        "pages": [],
-        "paraphrase": "Quantitative evaluation signals were detected.",
-        "section": "Abstract",
-        "signal_type": "positive",
-        "source_blocks": [],
-        "statement_kind": null,
-        "support_status": null,
-        "support_verification": {}
-      },
-      {
-        "claim_role": null,
-        "context_id": null,
-        "dimension": "evaluation_or_validation_strength",
-        "evidence_ids": [],
-        "excerpt": "orming existing baselines. Furthermore, extensive ablation studies confirm the critical roles of both the hierarchical memory mechanism an",
-        "explanation": "This automated signal is based only on the supplied material and should be checked against the paper.",
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0006"
+        ],
+        "excerpt": "to reconcile\nthe need for long-form video context with the requirement for real-time responsiveness. MemVLN\nutilizes a visual encoder to process continuous observations and a large language model (LLM)\nto interpret instructions and generate actions. The core of MemVLN is the bio-inspired memory\nmechanism that mimics human episodic and procedural memory to optimize both observation\nmanagement and inference speed. For episodic memory, we implement a pyramidal resolution\nstrategy. This approach allocates high-resolution processing to immediate visual inputs for precise\nlocal navigation, while keeping a highly compressed summary of past observations to maintain\nglobal path consistency. For procedural memory, we overcome the latency bottleneck caused by the\nauto-regressive nature of LLMs through a fast action mechanism. By mapping continuous control\nsignals directly into a small vocabulary ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
         "page": 2,
-        "pages": [],
-        "paraphrase": "An ablation analysis is reported.",
+        "pages": [
+          2
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
         "section": "Introduction",
-        "signal_type": "positive",
-        "source_blocks": [],
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "6ce3bedf2c5c94e948693849eb2df2fcea2ccf65ccbc1b6415eaf0a787f0f098",
+            "evidence_id": "E1b8e4891769e881c-B0006",
+            "pages": [
+              2
+            ],
+            "section": "Introduction",
+            "section_role": "introduction",
+            "source_spans": [
+              {
+                "end": 2690,
+                "page": 2,
+                "section": "Introduction",
+                "section_index": 2,
+                "start": 1792,
+                "text": "to reconcile\nthe need for long-form video context with the requirement for real-time responsiveness. MemVLN\nutilizes a visual encoder to process continuous observations and a large language model (LLM)\nto interpret instructions and generate actions. The core of MemVLN is the bio-inspired memory\nmechanism that mimics human episodic and procedural memory to optimize both observation\nmanagement and inference speed. For episodic memory, we implement a pyramidal resolution\nstrategy. This approach allocates high-resolution processing to immediate visual inputs for precise\nlocal navigation, while keeping a highly compressed summary of past observations to maintain\nglobal path consistency. For procedural memory, we overcome the latency bottleneck caused by the\nauto-regressive nature of LLMs through a fast action mechanism. By mapping continuous control\nsignals directly into a small vocabulary "
+              }
+            ],
+            "text": "to reconcile\nthe need for long-form video context with the requirement for real-time responsiveness. MemVLN\nutilizes a visual encoder to process continuous observations and a large language model (LLM)\nto interpret instructions and generate actions. The core of MemVLN is the bio-inspired memory\nmechanism that mimics human episodic and procedural memory to optimize both observation\nmanagement and inference speed. For episodic memory, we implement a pyramidal resolution\nstrategy. This approach allocates high-resolution processing to immediate visual inputs for precise\nlocal navigation, while keeping a highly compressed summary of past observations to maintain\nglobal path consistency. For procedural memory, we overcome the latency bottleneck caused by the\nauto-regressive nature of LLMs through a fast action mechanism. By mapping continuous control\nsignals directly into a small vocabulary "
+          }
+        ],
         "statement_kind": null,
         "support_status": null,
         "support_verification": {}
       },
       {
         "claim_role": null,
-        "context_id": null,
-        "dimension": "evaluation_or_validation_strength",
-        "evidence_ids": [],
-        "excerpt": "l achieves better performance on RxR than on R2R. Qualitative analysis suggests that the detailed instructions in RxR provide stronger semantic ground",
-        "explanation": "This automated signal is based only on the supplied material and should be checked against the paper.",
-        "page": 7,
-        "pages": [],
-        "paraphrase": "The work reports an error or qualitative analysis.",
-        "section": "Experiment",
-        "signal_type": "positive",
-        "source_blocks": [],
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0007"
+        ],
+        "excerpt": "of atomic action primitives, this module bypasses slow\nauto-regressive decoding and enables rapid, real-time action prediction. Consequently, MemVLN\neffectively leverages long-term visual history while maintaining a real-time 14 FPS inference speed.\nWe validate our approach through comprehensive evaluations on two standard VLN-CE benchmarks:\nR2R-CE and RxR-CE. Despite relying exclusively on RGB video streams and natural language\ninstructions, MemVLN establishes new state-of-the-art performance, significantly outperforming\nexisting baselines. Furthermore, extensive ablation studies confirm the critical roles of both the\nhierarchical memory mechanism and the fast action tokenization in achieving robust, real-time control.\nTo summarize, our main contributions are:\n\u2022 We introduce MemVLN, a novel VLN model that effectively leverages long-form visual\nobservations and boosts inference speed to ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 2,
+        "pages": [
+          2
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Introduction",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "ff3ddc3e9467017c4965ae5c5374ff369b854fb9fde304de4398984a06cc77cf",
+            "evidence_id": "E1b8e4891769e881c-B0007",
+            "pages": [
+              2
+            ],
+            "section": "Introduction",
+            "section_role": "introduction",
+            "source_spans": [
+              {
+                "end": 3590,
+                "page": 2,
+                "section": "Introduction",
+                "section_index": 2,
+                "start": 2690,
+                "text": "of atomic action primitives, this module bypasses slow\nauto-regressive decoding and enables rapid, real-time action prediction. Consequently, MemVLN\neffectively leverages long-term visual history while maintaining a real-time 14 FPS inference speed.\nWe validate our approach through comprehensive evaluations on two standard VLN-CE benchmarks:\nR2R-CE and RxR-CE. Despite relying exclusively on RGB video streams and natural language\ninstructions, MemVLN establishes new state-of-the-art performance, significantly outperforming\nexisting baselines. Furthermore, extensive ablation studies confirm the critical roles of both the\nhierarchical memory mechanism and the fast action tokenization in achieving robust, real-time control.\nTo summarize, our main contributions are:\n\u2022 We introduce MemVLN, a novel VLN model that effectively leverages long-form visual\nobservations and boosts inference speed to "
+              }
+            ],
+            "text": "of atomic action primitives, this module bypasses slow\nauto-regressive decoding and enables rapid, real-time action prediction. Consequently, MemVLN\neffectively leverages long-term visual history while maintaining a real-time 14 FPS inference speed.\nWe validate our approach through comprehensive evaluations on two standard VLN-CE benchmarks:\nR2R-CE and RxR-CE. Despite relying exclusively on RGB video streams and natural language\ninstructions, MemVLN establishes new state-of-the-art performance, significantly outperforming\nexisting baselines. Furthermore, extensive ablation studies confirm the critical roles of both the\nhierarchical memory mechanism and the fast action tokenization in achieving robust, real-time control.\nTo summarize, our main contributions are:\n\u2022 We introduce MemVLN, a novel VLN model that effectively leverages long-form visual\nobservations and boosts inference speed to "
+          }
+        ],
         "statement_kind": null,
         "support_status": null,
         "support_verification": {}
       },
       {
         "claim_role": null,
-        "context_id": null,
-        "dimension": "methodological_rigor",
-        "evidence_ids": [],
-        "excerpt": "d 57.3% SPL on RxR. These results demonstrate the robustness of our approach across both standard and long-horizon tasks. Notably, MemVLN is",
-        "explanation": "This automated signal is based only on the supplied material and should be checked against the paper.",
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0015"
+        ],
+        "excerpt": "We present MemVLN, a VLN model for real-time, long-horizon navigation in VLN-CE. Following\nthe architectural overview (Sec. 3.1), we propose two novel memory designs: (i) the episodic\nmemory for observations management (Sec. 3.2), which utilizes pyramidal resolutions to process\nextensive visual histories; and (ii) the procedural memory for fast action (Sec. 3.3), a single-shot\ndecoding strategy achieving 14 FPS. Together, these components empower MemVLN with both\nglobal trajectory awareness and fluid, reactive control capabilities. Finally, we detail the training\nobjectives and the data used to optimize MemVLN (Sec. 3.4).",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Method",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "966732f632727b81b90ca490757c14a326b7777eee4132c51f64bc0114cc1edd",
+            "evidence_id": "E1b8e4891769e881c-B0015",
+            "pages": [
+              3
+            ],
+            "section": "Method",
+            "section_role": "methods",
+            "source_spans": [
+              {
+                "end": 629,
+                "page": 3,
+                "section": "Method",
+                "section_index": 7,
+                "start": 0,
+                "text": "We present MemVLN, a VLN model for real-time, long-horizon navigation in VLN-CE. Following\nthe architectural overview (Sec. 3.1), we propose two novel memory designs: (i) the episodic\nmemory for observations management (Sec. 3.2), which utilizes pyramidal resolutions to process\nextensive visual histories; and (ii) the procedural memory for fast action (Sec. 3.3), a single-shot\ndecoding strategy achieving 14 FPS. Together, these components empower MemVLN with both\nglobal trajectory awareness and fluid, reactive control capabilities. Finally, we detail the training\nobjectives and the data used to optimize MemVLN (Sec. 3.4)."
+              }
+            ],
+            "text": "We present MemVLN, a VLN model for real-time, long-horizon navigation in VLN-CE. Following\nthe architectural overview (Sec. 3.1), we propose two novel memory designs: (i) the episodic\nmemory for observations management (Sec. 3.2), which utilizes pyramidal resolutions to process\nextensive visual histories; and (ii) the procedural memory for fast action (Sec. 3.3), a single-shot\ndecoding strategy achieving 14 FPS. Together, these components empower MemVLN with both\nglobal trajectory awareness and fluid, reactive control capabilities. Finally, we detail the training\nobjectives and the data used to optimize MemVLN (Sec. 3.4)."
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0024"
+        ],
+        "excerpt": "rescaling function Rescale(\u00b7, r)based on its temporal distance from the current stepT:\nv\u2032t =\n\uf8f1\n\uf8f2\n\uf8f3\nRescale(vt, rimm), T\u2212B short < t\u2264T\u22121\nRescale(vt, rshort), T\u2212B long < t\u2264T\u2212B short\nRescale(vt, rlong),0\u2264t\u2264T\u2212B long\n(1)\nwhere rimm > rshort > rlong defines a descending hierarchy of resolutions. This pyramidal design is\nexplicitly calibrated to maintain a balanced token distribution: the resolution rlong and rshort are set\nsuch that the cumulative tokens from the entire long-term sequence do not exceed the token count of a\nsingle immediate frame. By strategically downsampling distant observations, MemVLN significantly\nexpands the agent's effective \"look-back\" window within the fixed context constraints, enabling the\nretention of sparse global landmarks without sacrificing the high-fidelity local cues necessary for\n5",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 5,
+        "pages": [
+          5
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Episodic Memory With Pyramidal Resolution",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "ea56f8b3b69ef4550bfbda6065cca847c13904b43fdf4d5003fd7970b3dbe789",
+            "evidence_id": "E1b8e4891769e881c-B0024",
+            "pages": [
+              5
+            ],
+            "section": "Episodic Memory With Pyramidal Resolution",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 2892,
+                "page": 5,
+                "section": "Episodic Memory With Pyramidal Resolution",
+                "section_index": 11,
+                "start": 2071,
+                "text": "rescaling function Rescale(\u00b7, r)based on its temporal distance from the current stepT:\nv\u2032t =\n\uf8f1\n\uf8f2\n\uf8f3\nRescale(vt, rimm), T\u2212B short < t\u2264T\u22121\nRescale(vt, rshort), T\u2212B long < t\u2264T\u2212B short\nRescale(vt, rlong),0\u2264t\u2264T\u2212B long\n(1)\nwhere rimm > rshort > rlong defines a descending hierarchy of resolutions. This pyramidal design is\nexplicitly calibrated to maintain a balanced token distribution: the resolution rlong and rshort are set\nsuch that the cumulative tokens from the entire long-term sequence do not exceed the token count of a\nsingle immediate frame. By strategically downsampling distant observations, MemVLN significantly\nexpands the agent's effective \"look-back\" window within the fixed context constraints, enabling the\nretention of sparse global landmarks without sacrificing the high-fidelity local cues necessary for\n5"
+              }
+            ],
+            "text": "rescaling function Rescale(\u00b7, r)based on its temporal distance from the current stepT:\nv\u2032t =\n\uf8f1\n\uf8f2\n\uf8f3\nRescale(vt, rimm), T\u2212B short < t\u2264T\u22121\nRescale(vt, rshort), T\u2212B long < t\u2264T\u2212B short\nRescale(vt, rlong),0\u2264t\u2264T\u2212B long\n(1)\nwhere rimm > rshort > rlong defines a descending hierarchy of resolutions. This pyramidal design is\nexplicitly calibrated to maintain a balanced token distribution: the resolution rlong and rshort are set\nsuch that the cumulative tokens from the entire long-term sequence do not exceed the token count of a\nsingle immediate frame. By strategically downsampling distant observations, MemVLN significantly\nexpands the agent's effective \"look-back\" window within the fixed context constraints, enabling the\nretention of sparse global landmarks without sacrificing the high-fidelity local cues necessary for\n5"
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0027"
+        ],
+        "excerpt": "time\nthreshold necessary for real-time control.\nFast Action.Autoregressive decoding introduces substantial latency in VLN, as actions are generated\ntoken by token through iterative inference. To overcome this bottleneck, we draw inspiration from\nprocedural memory, a form of long-term implicit memory that enables the automatic execution\nof skills and motor behaviors. Based on this principle, we reformulate navigation as a one-shot\nmid-level action prediction task, allowing decisions to be produced in a single forward pass. By\naugmenting the output space with a specialized vocabulary of atomic mid-level action tokens, denoted\nas Aaug, we enable each individual token to encapsulate either a mid-level action or a short-horizon\naction sequence. In practice, this is implemented by re-purposing a set of single tokens from the\noriginal LLM vocabulary to represent these augmented actions. This ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 6,
+        "pages": [
+          6
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Procedural Memory For Fast Action",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "c717e43b2b745ed0fe7167d880445579712e5bd3d96cd2664fe074a1691f949a",
+            "evidence_id": "E1b8e4891769e881c-B0027",
+            "pages": [
+              6
+            ],
+            "section": "Procedural Memory For Fast Action",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 1795,
+                "page": 6,
+                "section": "Procedural Memory For Fast Action",
+                "section_index": 13,
+                "start": 897,
+                "text": "time\nthreshold necessary for real-time control.\nFast Action.Autoregressive decoding introduces substantial latency in VLN, as actions are generated\ntoken by token through iterative inference. To overcome this bottleneck, we draw inspiration from\nprocedural memory, a form of long-term implicit memory that enables the automatic execution\nof skills and motor behaviors. Based on this principle, we reformulate navigation as a one-shot\nmid-level action prediction task, allowing decisions to be produced in a single forward pass. By\naugmenting the output space with a specialized vocabulary of atomic mid-level action tokens, denoted\nas Aaug, we enable each individual token to encapsulate either a mid-level action or a short-horizon\naction sequence. In practice, this is implemented by re-purposing a set of single tokens from the\noriginal LLM vocabulary to represent these augmented actions. This "
+              }
+            ],
+            "text": "time\nthreshold necessary for real-time control.\nFast Action.Autoregressive decoding introduces substantial latency in VLN, as actions are generated\ntoken by token through iterative inference. To overcome this bottleneck, we draw inspiration from\nprocedural memory, a form of long-term implicit memory that enables the automatic execution\nof skills and motor behaviors. Based on this principle, we reformulate navigation as a one-shot\nmid-level action prediction task, allowing decisions to be produced in a single forward pass. By\naugmenting the output space with a specialized vocabulary of atomic mid-level action tokens, denoted\nas Aaug, we enable each individual token to encapsulate either a mid-level action or a short-horizon\naction sequence. In practice, this is implemented by re-purposing a set of single tokens from the\noriginal LLM vocabulary to represent these augmented actions. This "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0029"
+        ],
+        "excerpt": "Objective.To optimize MemVLN, we use supervised fine-tuning that aligns multi-modal inputs\nwith discrete navigational action. For each training sample at time step t, given the pyramidal visual\nfeatures Ft and the linguistic instruction I, the model is trained to maximize the likelihood of\nthe ground-truth action a\u2217t \u2208 Aaug, where Aaug denotes the augmented action list. Specifically,\nwe employ a standard Cross-Entropy (CE) loss to supervise the action prediction. Since our fast\naction reduces the decision-making process to a single-shot prediction, the objective function L for a\ntrajectory of lengthTis formulated as:\n6\nL=\u2212 1T\nTX\nt=1\nlogP(a \u2217t |F t,I;\u03b8),(2)\nwhere\u03b8represents the trainable parameters of MemVLN.\nTraining Data.We train MemVLN on a diverse corpus of navigation datasets. To construct this\ntraining set, we utilize R2R [ 4], RxR [ 19], and their augmented variants generated via ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 6,
+        "pages": [
+          6,
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Training",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "1721c66e7e95a41b5d751ef513cd9330496bcb6b5ab4b115d7ed31e738c3be4b",
+            "evidence_id": "E1b8e4891769e881c-B0029",
+            "pages": [
+              6,
+              7
+            ],
+            "section": "Training",
+            "section_role": "methods",
+            "source_spans": [
+              {
+                "end": 626,
+                "page": 6,
+                "section": "Training",
+                "section_index": 14,
+                "start": 0,
+                "text": "Objective.To optimize MemVLN, we use supervised fine-tuning that aligns multi-modal inputs\nwith discrete navigational action. For each training sample at time step t, given the pyramidal visual\nfeatures Ft and the linguistic instruction I, the model is trained to maximize the likelihood of\nthe ground-truth action a\u2217t \u2208 Aaug, where Aaug denotes the augmented action list. Specifically,\nwe employ a standard Cross-Entropy (CE) loss to supervise the action prediction. Since our fast\naction reduces the decision-making process to a single-shot prediction, the objective function L for a\ntrajectory of lengthTis formulated as:\n6"
+              },
+              {
+                "end": 272,
+                "page": 7,
+                "section": "Training",
+                "section_index": 15,
+                "start": 0,
+                "text": "L=\u2212 1T\nTX\nt=1\nlogP(a \u2217t |F t,I;\u03b8),(2)\nwhere\u03b8represents the trainable parameters of MemVLN.\nTraining Data.We train MemVLN on a diverse corpus of navigation datasets. To construct this\ntraining set, we utilize R2R [ 4], RxR [ 19], and their augmented variants generated via "
+              }
+            ],
+            "text": "Objective.To optimize MemVLN, we use supervised fine-tuning that aligns multi-modal inputs\nwith discrete navigational action. For each training sample at time step t, given the pyramidal visual\nfeatures Ft and the linguistic instruction I, the model is trained to maximize the likelihood of\nthe ground-truth action a\u2217t \u2208 Aaug, where Aaug denotes the augmented action list. Specifically,\nwe employ a standard Cross-Entropy (CE) loss to supervise the action prediction. Since our fast\naction reduces the decision-making process to a single-shot prediction, the objective function L for a\ntrajectory of lengthTis formulated as:\n6\nL=\u2212 1T\nTX\nt=1\nlogP(a \u2217t |F t,I;\u03b8),(2)\nwhere\u03b8represents the trainable parameters of MemVLN.\nTraining Data.We train MemVLN on a diverse corpus of navigation datasets. To construct this\ntraining set, we utilize R2R [ 4], RxR [ 19], and their augmented variants generated via "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0030"
+        ],
+        "excerpt": "EnvDrop\n[33]. Additionally, we incorporate randomly sampled 416K pairs of ScaleVLN [42] sourced from\nthe HM3D [29] and Gibson [44] environments. To enhance the agent's adaptability to continuous\nenvironments, we further incorporate 557K human navigation trajectories [9] and 278K synthetic\ndata generated via the DAgger algorithm [31].",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
         "page": 7,
-        "pages": [],
-        "paraphrase": "Robustness or statistical analysis is reported.",
-        "section": "Experiment",
-        "signal_type": "positive",
-        "source_blocks": [],
+        "pages": [
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Training",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "42f186e6b7bed3e7ee29b5a44d8f23e6cacb2ccf0ab9898aee7f8d90aa3a8dae",
+            "evidence_id": "E1b8e4891769e881c-B0030",
+            "pages": [
+              7
+            ],
+            "section": "Training",
+            "section_role": "methods",
+            "source_spans": [
+              {
+                "end": 607,
+                "page": 7,
+                "section": "Training",
+                "section_index": 15,
+                "start": 272,
+                "text": "EnvDrop\n[33]. Additionally, we incorporate randomly sampled 416K pairs of ScaleVLN [42] sourced from\nthe HM3D [29] and Gibson [44] environments. To enhance the agent's adaptability to continuous\nenvironments, we further incorporate 557K human navigation trajectories [9] and 278K synthetic\ndata generated via the DAgger algorithm [31]."
+              }
+            ],
+            "text": "EnvDrop\n[33]. Additionally, we incorporate randomly sampled 416K pairs of ScaleVLN [42] sourced from\nthe HM3D [29] and Gibson [44] environments. To enhance the agent's adaptability to continuous\nenvironments, we further incorporate 557K human navigation trajectories [9] and 278K synthetic\ndata generated via the DAgger algorithm [31]."
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0032"
+        ],
+        "excerpt": "Simulation Benchmark Setup.We evaluate our method on two standard VLN-CE benchmarks\nbased on Matterport3D scenes within the Habitat simulator: R2R-CE [7] and RxR-CE [8]. While\nR2R-CE contains 5.6K English trajectories (avg. 10m), RxR-CE offers a more challenging scale\nwith 126K multilingual instructions and longer, more complex trajectories (avg. 15m). Performance\nis assessed on the Val Unseen split. Following standard protocols, both utilize a 90\u00b0 horizontal\nfield-of-view (HFOV) and require agents to execute realistic navigation via continuous control.\nEvaluation Metrics.We evaluate navigation performance using navigation error (NE), oracle success\nrate (OS), success rate (SR), and success weighted by path length (SPL). Our evaluation protocol is\nconsistent with prior work [9].\nImplementation Details.We adopt Qwen3-VL [ 6] as the default backbone, and the maximum image\nresolution is ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 7,
+        "pages": [
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Experimental Settings",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "f169f598769081a54793f12991cca271c2fd1a1ad34ce31cff35ed7a20995594",
+            "evidence_id": "E1b8e4891769e881c-B0032",
+            "pages": [
+              7
+            ],
+            "section": "Experimental Settings",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 897,
+                "page": 7,
+                "section": "Experimental Settings",
+                "section_index": 17,
+                "start": 0,
+                "text": "Simulation Benchmark Setup.We evaluate our method on two standard VLN-CE benchmarks\nbased on Matterport3D scenes within the Habitat simulator: R2R-CE [7] and RxR-CE [8]. While\nR2R-CE contains 5.6K English trajectories (avg. 10m), RxR-CE offers a more challenging scale\nwith 126K multilingual instructions and longer, more complex trajectories (avg. 15m). Performance\nis assessed on the Val Unseen split. Following standard protocols, both utilize a 90\u00b0 horizontal\nfield-of-view (HFOV) and require agents to execute realistic navigation via continuous control.\nEvaluation Metrics.We evaluate navigation performance using navigation error (NE), oracle success\nrate (OS), success rate (SR), and success weighted by path length (SPL). Our evaluation protocol is\nconsistent with prior work [9].\nImplementation Details.We adopt Qwen3-VL [ 6] as the default backbone, and the maximum image\nresolution is "
+              }
+            ],
+            "text": "Simulation Benchmark Setup.We evaluate our method on two standard VLN-CE benchmarks\nbased on Matterport3D scenes within the Habitat simulator: R2R-CE [7] and RxR-CE [8]. While\nR2R-CE contains 5.6K English trajectories (avg. 10m), RxR-CE offers a more challenging scale\nwith 126K multilingual instructions and longer, more complex trajectories (avg. 15m). Performance\nis assessed on the Val Unseen split. Following standard protocols, both utilize a 90\u00b0 horizontal\nfield-of-view (HFOV) and require agents to execute realistic navigation via continuous control.\nEvaluation Metrics.We evaluate navigation performance using navigation error (NE), oracle success\nrate (OS), success rate (SR), and success weighted by path length (SPL). Our evaluation protocol is\nconsistent with prior work [9].\nImplementation Details.We adopt Qwen3-VL [ 6] as the default backbone, and the maximum image\nresolution is "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0034"
+        ],
+        "excerpt": "We compare our approach against waypoint-based [ 18, 15, 16, 39, 3, 42], continuous con-\ntrol [7, 30, 13, 8, 41, 17], and VLM methods [ 9, 45, 43]. These baselines utilize a variety of\nobservation modalities, including panoramic images, odometry, and depth sensors. As shown in\nTable 2, MemVLN significantly outperforms methods that do not rely on simulator-pretrained way-\npoint predictors across both benchmarks using a single model. Specifically, MemVLN-8B achieves\nstate-of-the-art performance with 65.3% OS and 58.4% SR on R2R, and 66.0% SR and 57.3%\nSPL on RxR. These results demonstrate the robustness of our approach across both standard and\nlong-horizon tasks. Notably, MemVLN is trained solely on single-view RGB input to outperform\nmodels utilizing richer observations, such as panoramic views or depth. This suggests that MemVLN\neffectively compensates for limited visual fields and ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 7,
+        "pages": [
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Main Results",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "e54deab6dbdee4bf07afc7cceae7ca2c2a19a77cb0be9e7ca260d0d46a4f71b4",
+            "evidence_id": "E1b8e4891769e881c-B0034",
+            "pages": [
+              7
+            ],
+            "section": "Main Results",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 895,
+                "page": 7,
+                "section": "Main Results",
+                "section_index": 18,
+                "start": 0,
+                "text": "We compare our approach against waypoint-based [ 18, 15, 16, 39, 3, 42], continuous con-\ntrol [7, 30, 13, 8, 41, 17], and VLM methods [ 9, 45, 43]. These baselines utilize a variety of\nobservation modalities, including panoramic images, odometry, and depth sensors. As shown in\nTable 2, MemVLN significantly outperforms methods that do not rely on simulator-pretrained way-\npoint predictors across both benchmarks using a single model. Specifically, MemVLN-8B achieves\nstate-of-the-art performance with 65.3% OS and 58.4% SR on R2R, and 66.0% SR and 57.3%\nSPL on RxR. These results demonstrate the robustness of our approach across both standard and\nlong-horizon tasks. Notably, MemVLN is trained solely on single-view RGB input to outperform\nmodels utilizing richer observations, such as panoramic views or depth. This suggests that MemVLN\neffectively compensates for limited visual fields and "
+              }
+            ],
+            "text": "We compare our approach against waypoint-based [ 18, 15, 16, 39, 3, 42], continuous con-\ntrol [7, 30, 13, 8, 41, 17], and VLM methods [ 9, 45, 43]. These baselines utilize a variety of\nobservation modalities, including panoramic images, odometry, and depth sensors. As shown in\nTable 2, MemVLN significantly outperforms methods that do not rely on simulator-pretrained way-\npoint predictors across both benchmarks using a single model. Specifically, MemVLN-8B achieves\nstate-of-the-art performance with 65.3% OS and 58.4% SR on R2R, and 66.0% SR and 57.3%\nSPL on RxR. These results demonstrate the robustness of our approach across both standard and\nlong-horizon tasks. Notably, MemVLN is trained solely on single-view RGB input to outperform\nmodels utilizing richer observations, such as panoramic views or depth. This suggests that MemVLN\neffectively compensates for limited visual fields and "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0035"
+        ],
+        "excerpt": "sensor data through superior generalization.\nInterestingly, the model achieves better performance on RxR than on R2R. Qualitative analysis\nsuggests that the detailed instructions in RxR provide stronger semantic grounding, keeping the agent\non the correct path. Further qualitative details are provided in Section D. Following NaVILA [ 9],\nadditional experiments trained exclusively on R2R yield a zero-shot performance of 47.9 OS on RxR,\ndemonstrating cross-dataset generalization.\n7\nTable 2: Comparison with state-of-the-art methods on VLN-CE R2R and RxR Val-Unseen split. \u2217\nindicates methods using the waypoint predictor from [34]. 'Pano.' stands for Panoramic Images,\n'Odo.' stands for Odometry, and 'sRGB' refers to a single image.\nMethod Observation R2R RxR\nPano. Odo. Depth sRGB NE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193SR\u2191SPL\u2191\nWaypoint-based Navigation\nCMA\u2217 [15] \u2713 \u2713 \u2713 6.20 52.0 41.0 36.0 8.76 26.5 22.1\nVLN\u27f3BERT\u2217 ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 7,
+        "pages": [
+          7,
+          8
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Main Results",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "edd79ef9698d09bca264be34386f8b56085cee40c72b62a1a2b7688a21c236b6",
+            "evidence_id": "E1b8e4891769e881c-B0035",
+            "pages": [
+              7,
+              8
+            ],
+            "section": "Main Results",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 1379,
+                "page": 7,
+                "section": "Main Results",
+                "section_index": 18,
+                "start": 895,
+                "text": "sensor data through superior generalization.\nInterestingly, the model achieves better performance on RxR than on R2R. Qualitative analysis\nsuggests that the detailed instructions in RxR provide stronger semantic grounding, keeping the agent\non the correct path. Further qualitative details are provided in Section D. Following NaVILA [ 9],\nadditional experiments trained exclusively on R2R yield a zero-shot performance of 47.9 OS on RxR,\ndemonstrating cross-dataset generalization.\n7"
+              },
+              {
+                "end": 413,
+                "page": 8,
+                "section": "Main Results",
+                "section_index": 19,
+                "start": 0,
+                "text": "Table 2: Comparison with state-of-the-art methods on VLN-CE R2R and RxR Val-Unseen split. \u2217\nindicates methods using the waypoint predictor from [34]. 'Pano.' stands for Panoramic Images,\n'Odo.' stands for Odometry, and 'sRGB' refers to a single image.\nMethod Observation R2R RxR\nPano. Odo. Depth sRGB NE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193SR\u2191SPL\u2191\nWaypoint-based Navigation\nCMA\u2217 [15] \u2713 \u2713 \u2713 6.20 52.0 41.0 36.0 8.76 26.5 22.1\nVLN\u27f3BERT\u2217 "
+              }
+            ],
+            "text": "sensor data through superior generalization.\nInterestingly, the model achieves better performance on RxR than on R2R. Qualitative analysis\nsuggests that the detailed instructions in RxR provide stronger semantic grounding, keeping the agent\non the correct path. Further qualitative details are provided in Section D. Following NaVILA [ 9],\nadditional experiments trained exclusively on R2R yield a zero-shot performance of 47.9 OS on RxR,\ndemonstrating cross-dataset generalization.\n7\nTable 2: Comparison with state-of-the-art methods on VLN-CE R2R and RxR Val-Unseen split. \u2217\nindicates methods using the waypoint predictor from [34]. 'Pano.' stands for Panoramic Images,\n'Odo.' stands for Odometry, and 'sRGB' refers to a single image.\nMethod Observation R2R RxR\nPano. Odo. Depth sRGB NE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193SR\u2191SPL\u2191\nWaypoint-based Navigation\nCMA\u2217 [15] \u2713 \u2713 \u2713 6.20 52.0 41.0 36.0 8.76 26.5 22.1\nVLN\u27f3BERT\u2217 "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0036"
+        ],
+        "excerpt": "[15] \u2713 \u2713 \u2713 5.74 53.0 44.0 39.0 8.98 27.0 22.6\nSim2Sim\u2217 [16] \u2713 \u2713 \u2713 6.07 52.0 43.0 36.0 - - -\nGridMM\u2217 [39] \u2713 \u2713 \u2713 5.11 61.0 49.0 41.0 - - -\nETPNav\u2217 [3] \u2713 \u2713 \u2713 4.7165.0 57.0 49.0 5.64 54.7 44.8\nScaleVLN\u2217 [42] \u2713 \u2713 \u2713 4.80 - 55.0 51.0 - - -\nContinuous Action Control\nAG-CMTP [7] \u2713 \u2713 \u2713 7.90 39.2 23.1 19.1 - - -\nR2R-CMTP [7] \u2713 \u2713 \u2713 7.90 38.0 26.4 22.7 - - -\nLAW [30] \u2713 \u2713 \u2713 6.83 44.0 35.0 31.0 10.90 8.0 8.0\nCM2 [13] \u2713 \u2713 \u2713 7.02 41.5 34.3 27.6 - - -\nWS-MGMap [8] \u2713 \u2713 \u2713 6.28 47.6 38.9 34.3 - - -\nETPNav + FF [41] \u2713 \u2713 \u2713 5.95 55.8 44.9 30.4 8.79 25.5 18.1\nSeq2Seq [17] \u2713 \u2713 7.77 37.0 25.0 22.0 12.10 13.9 11.9\nCMA [17] \u2713 \u2713 7.37 40.0 32.0 30.0 - - -\nVision-and-Language Models (VLMs)\nNaVILA-8B [9] \u2713 5.22 62.5 54.0 49.0 6.77 49.3 44.0\nUni-NaVid-7B [45] \u2713 5.58 53.3 47.0 42.7 6.24 48.7 40.9\nStreamVLN-7B [43] \u2713 4.98 64.2 56.951.9 6.22 52.9 46.0\nMemVLN-4B \u2713 5.34 63.2 56.6 50.0 4.22 66.5 57.4\nMemVLN-8B \u2713 4.98 65.3 ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Main Results",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "077640e4625747bb8be573fbc8daa7f7efa304743f081f71c8d908d35b0dd126",
+            "evidence_id": "E1b8e4891769e881c-B0036",
+            "pages": [
+              8
+            ],
+            "section": "Main Results",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 1309,
+                "page": 8,
+                "section": "Main Results",
+                "section_index": 19,
+                "start": 413,
+                "text": "[15] \u2713 \u2713 \u2713 5.74 53.0 44.0 39.0 8.98 27.0 22.6\nSim2Sim\u2217 [16] \u2713 \u2713 \u2713 6.07 52.0 43.0 36.0 - - -\nGridMM\u2217 [39] \u2713 \u2713 \u2713 5.11 61.0 49.0 41.0 - - -\nETPNav\u2217 [3] \u2713 \u2713 \u2713 4.7165.0 57.0 49.0 5.64 54.7 44.8\nScaleVLN\u2217 [42] \u2713 \u2713 \u2713 4.80 - 55.0 51.0 - - -\nContinuous Action Control\nAG-CMTP [7] \u2713 \u2713 \u2713 7.90 39.2 23.1 19.1 - - -\nR2R-CMTP [7] \u2713 \u2713 \u2713 7.90 38.0 26.4 22.7 - - -\nLAW [30] \u2713 \u2713 \u2713 6.83 44.0 35.0 31.0 10.90 8.0 8.0\nCM2 [13] \u2713 \u2713 \u2713 7.02 41.5 34.3 27.6 - - -\nWS-MGMap [8] \u2713 \u2713 \u2713 6.28 47.6 38.9 34.3 - - -\nETPNav + FF [41] \u2713 \u2713 \u2713 5.95 55.8 44.9 30.4 8.79 25.5 18.1\nSeq2Seq [17] \u2713 \u2713 7.77 37.0 25.0 22.0 12.10 13.9 11.9\nCMA [17] \u2713 \u2713 7.37 40.0 32.0 30.0 - - -\nVision-and-Language Models (VLMs)\nNaVILA-8B [9] \u2713 5.22 62.5 54.0 49.0 6.77 49.3 44.0\nUni-NaVid-7B [45] \u2713 5.58 53.3 47.0 42.7 6.24 48.7 40.9\nStreamVLN-7B [43] \u2713 4.98 64.2 56.951.9 6.22 52.9 46.0\nMemVLN-4B \u2713 5.34 63.2 56.6 50.0 4.22 66.5 57.4\nMemVLN-8B \u2713 4.98 65.3 "
+              }
+            ],
+            "text": "[15] \u2713 \u2713 \u2713 5.74 53.0 44.0 39.0 8.98 27.0 22.6\nSim2Sim\u2217 [16] \u2713 \u2713 \u2713 6.07 52.0 43.0 36.0 - - -\nGridMM\u2217 [39] \u2713 \u2713 \u2713 5.11 61.0 49.0 41.0 - - -\nETPNav\u2217 [3] \u2713 \u2713 \u2713 4.7165.0 57.0 49.0 5.64 54.7 44.8\nScaleVLN\u2217 [42] \u2713 \u2713 \u2713 4.80 - 55.0 51.0 - - -\nContinuous Action Control\nAG-CMTP [7] \u2713 \u2713 \u2713 7.90 39.2 23.1 19.1 - - -\nR2R-CMTP [7] \u2713 \u2713 \u2713 7.90 38.0 26.4 22.7 - - -\nLAW [30] \u2713 \u2713 \u2713 6.83 44.0 35.0 31.0 10.90 8.0 8.0\nCM2 [13] \u2713 \u2713 \u2713 7.02 41.5 34.3 27.6 - - -\nWS-MGMap [8] \u2713 \u2713 \u2713 6.28 47.6 38.9 34.3 - - -\nETPNav + FF [41] \u2713 \u2713 \u2713 5.95 55.8 44.9 30.4 8.79 25.5 18.1\nSeq2Seq [17] \u2713 \u2713 7.77 37.0 25.0 22.0 12.10 13.9 11.9\nCMA [17] \u2713 \u2713 7.37 40.0 32.0 30.0 - - -\nVision-and-Language Models (VLMs)\nNaVILA-8B [9] \u2713 5.22 62.5 54.0 49.0 6.77 49.3 44.0\nUni-NaVid-7B [45] \u2713 5.58 53.3 47.0 42.7 6.24 48.7 40.9\nStreamVLN-7B [43] \u2713 4.98 64.2 56.951.9 6.22 52.9 46.0\nMemVLN-4B \u2713 5.34 63.2 56.6 50.0 4.22 66.5 57.4\nMemVLN-8B \u2713 4.98 65.3 "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0037"
+        ],
+        "excerpt": "58.4 51.2 4.56 66.0 57.3\nTable 3: Performance and inference speed comparison with and without fast action.\nMethod FastAct R2R RxR FPS\u2191",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Main Results",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "ac11740bdee98f8ec547efdf27086f1430f9e6464754f7959f71b790c14b5739",
+            "evidence_id": "E1b8e4891769e881c-B0037",
+            "pages": [
+              8
+            ],
+            "section": "Main Results",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 1443,
+                "page": 8,
+                "section": "Main Results",
+                "section_index": 19,
+                "start": 1309,
+                "text": "58.4 51.2 4.56 66.0 57.3\nTable 3: Performance and inference speed comparison with and without fast action.\nMethod FastAct R2R RxR FPS\u2191"
+              }
+            ],
+            "text": "58.4 51.2 4.56 66.0 57.3\nTable 3: Performance and inference speed comparison with and without fast action.\nMethod FastAct R2R RxR FPS\u2191"
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0038"
+        ],
+        "excerpt": "NE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193OS\u2191SR\u2191SPL\u2191\nMemVLN-4B 5.7 58.9 50.8 45.6 5.3 65.0 56.8 49.3 2\nMemVLN-4B \u2713 5.3 59.9 52.6 47.7 5.2 66.7 58.9 51.7 14",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "2b269fd081907e35c5fc35087d89a9375e5bddc0e80423f76fd32b2712003513",
+            "evidence_id": "E1b8e4891769e881c-B0038",
+            "pages": [
+              8
+            ],
+            "section": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 130,
+                "page": 8,
+                "section": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+                "section_index": 20,
+                "start": 0,
+                "text": "NE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193OS\u2191SR\u2191SPL\u2191\nMemVLN-4B 5.7 58.9 50.8 45.6 5.3 65.0 56.8 49.3 2\nMemVLN-4B \u2713 5.3 59.9 52.6 47.7 5.2 66.7 58.9 51.7 14"
+              }
+            ],
+            "text": "NE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193OS\u2191SR\u2191SPL\u2191\nMemVLN-4B 5.7 58.9 50.8 45.6 5.3 65.0 56.8 49.3 2\nMemVLN-4B \u2713 5.3 59.9 52.6 47.7 5.2 66.7 58.9 51.7 14"
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0039"
+        ],
+        "excerpt": "We conduct a series of ablation studies to evaluate the effectiveness of our design and the impact of\nkey hyperparameters. Unless otherwise specified, all models are initialized with Qwen3-VL-4B and\ntrained exclusively on the standard training splits of R2R and RxR. Furthermore, we investigate the\ninfluence of data scale by comparing performance across different training data configurations.\nProcedural Memory for Fast Action.In Table 3, we ablate the performance and inference efficiency\nof our procedural fast action. We compare our approach against the textual mid-level actions of\nNaVILA [9], which predicts descriptive text sequences (e.g., 'The next action is turn left 30 degrees').\nBy contrast, MemVLN circumvents the auto-regressive decoding bottleneck by mapping atomic\nmid-level actions to specialized single tokens. We evaluate the proposed fast action against ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Ablation Studies",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "d96240d6d38c9f7fcc87baea09fae75dfe5450e7e0e6db6c712697fd9c7a672c",
+            "evidence_id": "E1b8e4891769e881c-B0039",
+            "pages": [
+              8
+            ],
+            "section": "Ablation Studies",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 876,
+                "page": 8,
+                "section": "Ablation Studies",
+                "section_index": 21,
+                "start": 0,
+                "text": "We conduct a series of ablation studies to evaluate the effectiveness of our design and the impact of\nkey hyperparameters. Unless otherwise specified, all models are initialized with Qwen3-VL-4B and\ntrained exclusively on the standard training splits of R2R and RxR. Furthermore, we investigate the\ninfluence of data scale by comparing performance across different training data configurations.\nProcedural Memory for Fast Action.In Table 3, we ablate the performance and inference efficiency\nof our procedural fast action. We compare our approach against the textual mid-level actions of\nNaVILA [9], which predicts descriptive text sequences (e.g., 'The next action is turn left 30 degrees').\nBy contrast, MemVLN circumvents the auto-regressive decoding bottleneck by mapping atomic\nmid-level actions to specialized single tokens. We evaluate the proposed fast action against "
+              }
+            ],
+            "text": "We conduct a series of ablation studies to evaluate the effectiveness of our design and the impact of\nkey hyperparameters. Unless otherwise specified, all models are initialized with Qwen3-VL-4B and\ntrained exclusively on the standard training splits of R2R and RxR. Furthermore, we investigate the\ninfluence of data scale by comparing performance across different training data configurations.\nProcedural Memory for Fast Action.In Table 3, we ablate the performance and inference efficiency\nof our procedural fast action. We compare our approach against the textual mid-level actions of\nNaVILA [9], which predicts descriptive text sequences (e.g., 'The next action is turn left 30 degrees').\nBy contrast, MemVLN circumvents the auto-regressive decoding bottleneck by mapping atomic\nmid-level actions to specialized single tokens. We evaluate the proposed fast action against "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0040"
+        ],
+        "excerpt": "standard\nauto-regressive decoding under an identical 8-frame uniform sampling protocol. The empirical\nresults demonstrate two significant advantages. The most immediate benefit is a drastic reduction in\ninference latency. By mapping mid-level actions to specialized single tokens, the model bypasses\nsequential decoding bottlenecks, achieving a 7\u00d7 speedup (accelerating from 2 FPS to a real-time 14\nFPS). Besides, it consistently improves navigation accuracy across multiple benchmarks. Specifically,\nthe model yields absolute gains of 1.0 OS and 1.8 SR on R2R, and 1.7 OS and 2.1 SR on RxR.\nEpisodic Memory for Observations Management.We employ a pyramidal resolution where\nimmediate, short-term, and long-term frames are sampled at512\u00d7512,256\u00d7256, and128\u00d7128,\nrespectively. This multi-scale design allows the model to capture an extended visual history without\nincreasing the total visual token ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Ablation Studies",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "902972c77e02b256a23e1faaa8e9b75245dcf773681151958bb3fb4a4c2d14b3",
+            "evidence_id": "E1b8e4891769e881c-B0040",
+            "pages": [
+              8
+            ],
+            "section": "Ablation Studies",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 1773,
+                "page": 8,
+                "section": "Ablation Studies",
+                "section_index": 21,
+                "start": 876,
+                "text": "standard\nauto-regressive decoding under an identical 8-frame uniform sampling protocol. The empirical\nresults demonstrate two significant advantages. The most immediate benefit is a drastic reduction in\ninference latency. By mapping mid-level actions to specialized single tokens, the model bypasses\nsequential decoding bottlenecks, achieving a 7\u00d7 speedup (accelerating from 2 FPS to a real-time 14\nFPS). Besides, it consistently improves navigation accuracy across multiple benchmarks. Specifically,\nthe model yields absolute gains of 1.0 OS and 1.8 SR on R2R, and 1.7 OS and 2.1 SR on RxR.\nEpisodic Memory for Observations Management.We employ a pyramidal resolution where\nimmediate, short-term, and long-term frames are sampled at512\u00d7512,256\u00d7256, and128\u00d7128,\nrespectively. This multi-scale design allows the model to capture an extended visual history without\nincreasing the total visual token "
+              }
+            ],
+            "text": "standard\nauto-regressive decoding under an identical 8-frame uniform sampling protocol. The empirical\nresults demonstrate two significant advantages. The most immediate benefit is a drastic reduction in\ninference latency. By mapping mid-level actions to specialized single tokens, the model bypasses\nsequential decoding bottlenecks, achieving a 7\u00d7 speedup (accelerating from 2 FPS to a real-time 14\nFPS). Besides, it consistently improves navigation accuracy across multiple benchmarks. Specifically,\nthe model yields absolute gains of 1.0 OS and 1.8 SR on R2R, and 1.7 OS and 2.1 SR on RxR.\nEpisodic Memory for Observations Management.We employ a pyramidal resolution where\nimmediate, short-term, and long-term frames are sampled at512\u00d7512,256\u00d7256, and128\u00d7128,\nrespectively. This multi-scale design allows the model to capture an extended visual history without\nincreasing the total visual token "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0041"
+        ],
+        "excerpt": "budget. To validate this approach, we conduct ablation studies\nacross various pyramidal configurations while maintaining a constant number of visual tokens. As\n8\nTable 4: Performance comparison across different pyramidal configurations. The BEST column\ndenotes the count of best-performing metrics per row.\nPyramidal Config R2R RxR BEST\n# imm # short # long NE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193OS\u2191SR\u2191SPL\u2191 CNT\n8 0 0 5.3 59.952.6 47.7 5.266.758.9 51.7 3\n6 4 16 5.359.254.2 49.6 5.1 66.4 60.353.0 4\n4 8 32 5.359.7 53.849.6 4.966.260.4 53.0 5\nTable 5: Performance comparison across different pyramidal types.\nPyramidal Types R2R RxR",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 8,
+        "pages": [
+          8,
+          9
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Ablation Studies",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "b966dc52df80475f25b22be1fcc904317754771c197be58048d89304189bd24f",
+            "evidence_id": "E1b8e4891769e881c-B0041",
+            "pages": [
+              8,
+              9
+            ],
+            "section": "Ablation Studies",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 1934,
+                "page": 8,
+                "section": "Ablation Studies",
+                "section_index": 21,
+                "start": 1773,
+                "text": "budget. To validate this approach, we conduct ablation studies\nacross various pyramidal configurations while maintaining a constant number of visual tokens. As\n8"
+              },
+              {
+                "end": 447,
+                "page": 9,
+                "section": "Ablation Studies",
+                "section_index": 22,
+                "start": 0,
+                "text": "Table 4: Performance comparison across different pyramidal configurations. The BEST column\ndenotes the count of best-performing metrics per row.\nPyramidal Config R2R RxR BEST\n# imm # short # long NE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193OS\u2191SR\u2191SPL\u2191 CNT\n8 0 0 5.3 59.952.6 47.7 5.266.758.9 51.7 3\n6 4 16 5.359.254.2 49.6 5.1 66.4 60.353.0 4\n4 8 32 5.359.7 53.849.6 4.966.260.4 53.0 5\nTable 5: Performance comparison across different pyramidal types.\nPyramidal Types R2R RxR"
+              }
+            ],
+            "text": "budget. To validate this approach, we conduct ablation studies\nacross various pyramidal configurations while maintaining a constant number of visual tokens. As\n8\nTable 4: Performance comparison across different pyramidal configurations. The BEST column\ndenotes the count of best-performing metrics per row.\nPyramidal Config R2R RxR BEST\n# imm # short # long NE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193OS\u2191SR\u2191SPL\u2191 CNT\n8 0 0 5.3 59.952.6 47.7 5.266.758.9 51.7 3\n6 4 16 5.359.254.2 49.6 5.1 66.4 60.353.0 4\n4 8 32 5.359.7 53.849.6 4.966.260.4 53.0 5\nTable 5: Performance comparison across different pyramidal types.\nPyramidal Types R2R RxR"
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0042"
+        ],
+        "excerpt": "NE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193OS\u2191SR\u2191SPL\u2191\nU-Shaped 5.6 57.1 50.9 47.3 5.1 65.6 60.0 52.5\nDescending 6.3 51.3 43.8 39.7 6.7 54.0 46.8 40.5\nAscending 5.3 59.7 53.8 49.6 4.9 66.2 60.4 53.0\nTable 6: Ablation study on training data.\nVLN-CE Human Scale DAgger Envdrop R2R Val-Unseen RxR Val-Unseen\n\nNE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193OS\u2191SR\u2191SPL\u2191\n\u2713 5.3 59.7 53.8 49.6 4.9 66.2 60.4 53.0\n\u2713 \u2713 5.4 58.6 52.6 48.9 5.4 63.4 57.4 51.2\n\u2713 \u2713 \u2713 5.2 59.7 54.6 50.6 5.2 63.3 58.2 51.4\n\u2713 \u2713 \u2713 \u2713 5.4 61.0 54.6 48.1 4.7 70.8 63.9 54.2\n\u2713 \u2713 \u2713 \u2713 \u2713 5.3 63.2 56.6 50.0 4.2 72.8 66.5 57.4\nshown in Table 4, the model equipped with pyramidal resolution outperforms the baseline without it.\nSpecifically, the most notable improvements are observed in SR and SPL, demonstrating absolute\ngains of 1.2 in SR and 1.9 in SPL on the R2R, as well as 1.5 in SR and 1.3 in SPL on RxR. This\nindicates that the pyramidal design effectively enhances both navigation accuracy ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "2553cf07d8d1aeaca52b33f0c8acb2cb74d71994d853ccb408cd975ee6afd17b",
+            "evidence_id": "E1b8e4891769e881c-B0042",
+            "pages": [
+              9
+            ],
+            "section": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 899,
+                "page": 9,
+                "section": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+                "section_index": 23,
+                "start": 0,
+                "text": "NE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193OS\u2191SR\u2191SPL\u2191\nU-Shaped 5.6 57.1 50.9 47.3 5.1 65.6 60.0 52.5\nDescending 6.3 51.3 43.8 39.7 6.7 54.0 46.8 40.5\nAscending 5.3 59.7 53.8 49.6 4.9 66.2 60.4 53.0\nTable 6: Ablation study on training data.\nVLN-CE Human Scale DAgger Envdrop R2R Val-Unseen RxR Val-Unseen\n\nNE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193OS\u2191SR\u2191SPL\u2191\n\u2713 5.3 59.7 53.8 49.6 4.9 66.2 60.4 53.0\n\u2713 \u2713 5.4 58.6 52.6 48.9 5.4 63.4 57.4 51.2\n\u2713 \u2713 \u2713 5.2 59.7 54.6 50.6 5.2 63.3 58.2 51.4\n\u2713 \u2713 \u2713 \u2713 5.4 61.0 54.6 48.1 4.7 70.8 63.9 54.2\n\u2713 \u2713 \u2713 \u2713 \u2713 5.3 63.2 56.6 50.0 4.2 72.8 66.5 57.4\nshown in Table 4, the model equipped with pyramidal resolution outperforms the baseline without it.\nSpecifically, the most notable improvements are observed in SR and SPL, demonstrating absolute\ngains of 1.2 in SR and 1.9 in SPL on the R2R, as well as 1.5 in SR and 1.3 in SPL on RxR. This\nindicates that the pyramidal design effectively enhances both navigation accuracy "
+              }
+            ],
+            "text": "NE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193OS\u2191SR\u2191SPL\u2191\nU-Shaped 5.6 57.1 50.9 47.3 5.1 65.6 60.0 52.5\nDescending 6.3 51.3 43.8 39.7 6.7 54.0 46.8 40.5\nAscending 5.3 59.7 53.8 49.6 4.9 66.2 60.4 53.0\nTable 6: Ablation study on training data.\nVLN-CE Human Scale DAgger Envdrop R2R Val-Unseen RxR Val-Unseen\n\nNE\u2193OS\u2191SR\u2191SPL\u2191 NE\u2193OS\u2191SR\u2191SPL\u2191\n\u2713 5.3 59.7 53.8 49.6 4.9 66.2 60.4 53.0\n\u2713 \u2713 5.4 58.6 52.6 48.9 5.4 63.4 57.4 51.2\n\u2713 \u2713 \u2713 5.2 59.7 54.6 50.6 5.2 63.3 58.2 51.4\n\u2713 \u2713 \u2713 \u2713 5.4 61.0 54.6 48.1 4.7 70.8 63.9 54.2\n\u2713 \u2713 \u2713 \u2713 \u2713 5.3 63.2 56.6 50.0 4.2 72.8 66.5 57.4\nshown in Table 4, the model equipped with pyramidal resolution outperforms the baseline without it.\nSpecifically, the most notable improvements are observed in SR and SPL, demonstrating absolute\ngains of 1.2 in SR and 1.9 in SPL on the R2R, as well as 1.5 in SR and 1.3 in SPL on RxR. This\nindicates that the pyramidal design effectively enhances both navigation accuracy "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0043"
+        ],
+        "excerpt": "and path efficiency,\nwith the (4, 8, 32) configuration achieving the best overall performance. Furthermore, we find that the\nOS rate remains largely unchanged. This suggests that while models without the pyramidal design\ncan successfully pass through the target location, they fail to execute the correct stopping action.\nAs shown in Table 5, the ascending pyramidal configuration achieves the best performance. This\naligns with our expectations, as recent observations typically carry the most critical information for\nimmediate decision-making, making a higher resolution for these recent inputs highly beneficial.\nTraining Data.We conduct an ablation study on training data configurations in Table 6. Our results\nshow that performance scales with the training corpus size. Interestingly, incorporating human\nactivity and ScaleVLN data leads to a marginal performance drop; however, we retain ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "49641a7d3dce4c3e989d247cf6fd12ce717310f134e9d4945333af02585f57e7",
+            "evidence_id": "E1b8e4891769e881c-B0043",
+            "pages": [
+              9
+            ],
+            "section": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 1794,
+                "page": 9,
+                "section": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+                "section_index": 23,
+                "start": 899,
+                "text": "and path efficiency,\nwith the (4, 8, 32) configuration achieving the best overall performance. Furthermore, we find that the\nOS rate remains largely unchanged. This suggests that while models without the pyramidal design\ncan successfully pass through the target location, they fail to execute the correct stopping action.\nAs shown in Table 5, the ascending pyramidal configuration achieves the best performance. This\naligns with our expectations, as recent observations typically carry the most critical information for\nimmediate decision-making, making a higher resolution for these recent inputs highly beneficial.\nTraining Data.We conduct an ablation study on training data configurations in Table 6. Our results\nshow that performance scales with the training corpus size. Interestingly, incorporating human\nactivity and ScaleVLN data leads to a marginal performance drop; however, we retain "
+              }
+            ],
+            "text": "and path efficiency,\nwith the (4, 8, 32) configuration achieving the best overall performance. Furthermore, we find that the\nOS rate remains largely unchanged. This suggests that while models without the pyramidal design\ncan successfully pass through the target location, they fail to execute the correct stopping action.\nAs shown in Table 5, the ascending pyramidal configuration achieves the best performance. This\naligns with our expectations, as recent observations typically carry the most critical information for\nimmediate decision-making, making a higher resolution for these recent inputs highly beneficial.\nTraining Data.We conduct an ablation study on training data configurations in Table 6. Our results\nshow that performance scales with the training corpus size. Interestingly, incorporating human\nactivity and ScaleVLN data leads to a marginal performance drop; however, we retain "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0044"
+        ],
+        "excerpt": "these subsets\nto enhance environmental diversity, as R2R and RxR are restricted to indoor trajectories. Notably,\nDAgger data yields significant gains, improving OS by 2.4% and SR by 0.6% on R2R, and 4.6% OS /\n3.5% SR on RxR over the baseline, which underscores the importance of interactive, on-policy data\nfor robust navigation. Finally, the inclusion of all training data provides the best performance.",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "3d5d03712424a9276f6dea3ccc0200fcd09360a08309d4bfc27502191372c103",
+            "evidence_id": "E1b8e4891769e881c-B0044",
+            "pages": [
+              9
+            ],
+            "section": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 2198,
+                "page": 9,
+                "section": "Ne\u2193Os\u2191Sr\u2191Spl\u2191 Ne\u2193Os\u2191Sr\u2191Spl\u2191",
+                "section_index": 23,
+                "start": 1794,
+                "text": "these subsets\nto enhance environmental diversity, as R2R and RxR are restricted to indoor trajectories. Notably,\nDAgger data yields significant gains, improving OS by 2.4% and SR by 0.6% on R2R, and 4.6% OS /\n3.5% SR on RxR over the baseline, which underscores the importance of interactive, on-policy data\nfor robust navigation. Finally, the inclusion of all training data provides the best performance."
+              }
+            ],
+            "text": "these subsets\nto enhance environmental diversity, as R2R and RxR are restricted to indoor trajectories. Notably,\nDAgger data yields significant gains, improving OS by 2.4% and SR by 0.6% on R2R, and 4.6% OS /\n3.5% SR on RxR over the baseline, which underscores the importance of interactive, on-policy data\nfor robust navigation. Finally, the inclusion of all training data provides the best performance."
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0060"
+        ],
+        "excerpt": "Method Observation RxR Val-Unseen\nS.RGB Depth Odo. NE\u2193OS\u2191SR\u2191SPL\u2191\nLAW [30] \u2713 \u2713 \u2713 10.87 21.0 8.0 8.0\nCM2 [13] \u2713 \u2713 \u2713 8.98 25.3 14.4 9.2\nWS-MGMap [8] \u2713 \u2713 \u2713 9.83 29.8 15.0 12.1\nSeq2Seq [17] \u2713 \u2713 11.8 5.02 3.51 3.43\nCMA [17] \u2713 \u2713 11.7 10.7 4.41 2.47\nRGB-Seq2Seq [46] \u2713 11.2 12.2 0.0 0.0\nRGB-CMA [46] \u2713 9.55 14.8 0.0 0.0\nNaVid-7B [46] \u2713 8.41 34.5 23.8 21.2\nNaVILA-8B [9] \u2713 8.78 46.8 34.3 28.2\nMemVLN-4B \u2713 7.71 47.9 38.4 33.8",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 14,
+        "pages": [
+          14
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Method Observation Rxr Val-Unseen",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "79590b42d46eb4ba183241cb922be1d400a621e331a71fc69436ace15bda4073",
+            "evidence_id": "E1b8e4891769e881c-B0060",
+            "pages": [
+              14
+            ],
+            "section": "Method Observation Rxr Val-Unseen",
+            "section_role": "methods",
+            "source_spans": [
+              {
+                "end": 415,
+                "page": 14,
+                "section": "Method Observation Rxr Val-Unseen",
+                "section_index": 30,
+                "start": 0,
+                "text": "Method Observation RxR Val-Unseen\nS.RGB Depth Odo. NE\u2193OS\u2191SR\u2191SPL\u2191\nLAW [30] \u2713 \u2713 \u2713 10.87 21.0 8.0 8.0\nCM2 [13] \u2713 \u2713 \u2713 8.98 25.3 14.4 9.2\nWS-MGMap [8] \u2713 \u2713 \u2713 9.83 29.8 15.0 12.1\nSeq2Seq [17] \u2713 \u2713 11.8 5.02 3.51 3.43\nCMA [17] \u2713 \u2713 11.7 10.7 4.41 2.47\nRGB-Seq2Seq [46] \u2713 11.2 12.2 0.0 0.0\nRGB-CMA [46] \u2713 9.55 14.8 0.0 0.0\nNaVid-7B [46] \u2713 8.41 34.5 23.8 21.2\nNaVILA-8B [9] \u2713 8.78 46.8 34.3 28.2\nMemVLN-4B \u2713 7.71 47.9 38.4 33.8"
+              }
+            ],
+            "text": "Method Observation RxR Val-Unseen\nS.RGB Depth Odo. NE\u2193OS\u2191SR\u2191SPL\u2191\nLAW [30] \u2713 \u2713 \u2713 10.87 21.0 8.0 8.0\nCM2 [13] \u2713 \u2713 \u2713 8.98 25.3 14.4 9.2\nWS-MGMap [8] \u2713 \u2713 \u2713 9.83 29.8 15.0 12.1\nSeq2Seq [17] \u2713 \u2713 11.8 5.02 3.51 3.43\nCMA [17] \u2713 \u2713 11.7 10.7 4.41 2.47\nRGB-Seq2Seq [46] \u2713 11.2 12.2 0.0 0.0\nRGB-CMA [46] \u2713 9.55 14.8 0.0 0.0\nNaVid-7B [46] \u2713 8.41 34.5 23.8 21.2\nNaVILA-8B [9] \u2713 8.78 46.8 34.3 28.2\nMemVLN-4B \u2713 7.71 47.9 38.4 33.8"
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0061"
+        ],
+        "excerpt": "A Limitations\nThe limitations of this work stem from the computational and hardware requirements. First, scaling\nthis architecture to massive, trillion-parameter models is currently constrained by computational\nresources. Second, while MemVLN achieves real-time inference, it still relies on GPU acceleration,\nwhich may limit deployment on resource-constrained platforms, such as lightweight edge devices or\nmobile robots with strictly limited power budgets. Future work will explore model quantization and\nedge-optimized deployment to address these hardware constraints.",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 14,
+        "pages": [
+          14
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Appendix: Limitations",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "73c7058864167485199758ce5be4f4455a7abf3c87793e1a71342ba22fa94a31",
+            "evidence_id": "E1b8e4891769e881c-B0061",
+            "pages": [
+              14
+            ],
+            "section": "Appendix: Limitations",
+            "section_role": "appendix",
+            "source_spans": [
+              {
+                "end": 571,
+                "page": 14,
+                "section": "Appendix: Limitations",
+                "section_index": 31,
+                "start": 0,
+                "text": "A Limitations\nThe limitations of this work stem from the computational and hardware requirements. First, scaling\nthis architecture to massive, trillion-parameter models is currently constrained by computational\nresources. Second, while MemVLN achieves real-time inference, it still relies on GPU acceleration,\nwhich may limit deployment on resource-constrained platforms, such as lightweight edge devices or\nmobile robots with strictly limited power budgets. Future work will explore model quantization and\nedge-optimized deployment to address these hardware constraints."
+              }
+            ],
+            "text": "A Limitations\nThe limitations of this work stem from the computational and hardware requirements. First, scaling\nthis architecture to massive, trillion-parameter models is currently constrained by computational\nresources. Second, while MemVLN achieves real-time inference, it still relies on GPU acceleration,\nwhich may limit deployment on resource-constrained platforms, such as lightweight edge devices or\nmobile robots with strictly limited power budgets. Future work will explore model quantization and\nedge-optimized deployment to address these hardware constraints."
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0063"
+        ],
+        "excerpt": "C Cross-dataset Generalization\nTo evaluate cross-dataset generalization, we follow NaVILA [9] and train MemVLN exclusively on\nthe R2R dataset. We then evaluate its zero-shot performance on the RxR Val-Unseen split. As Table\n7 shows, our method outperforms NaVILA, the current state-of-the-art, improving SR by 12% and\nSPL by 20%.",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 14,
+        "pages": [
+          14
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Appendix: C Cross-Dataset Generalization",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "0c5d8694e70dc6788026390a02a24fd12cf6eea16fc78634e0af377d69a81970",
+            "evidence_id": "E1b8e4891769e881c-B0063",
+            "pages": [
+              14
+            ],
+            "section": "Appendix: C Cross-Dataset Generalization",
+            "section_role": "appendix",
+            "source_spans": [
+              {
+                "end": 329,
+                "page": 14,
+                "section": "Appendix: C Cross-Dataset Generalization",
+                "section_index": 33,
+                "start": 0,
+                "text": "C Cross-dataset Generalization\nTo evaluate cross-dataset generalization, we follow NaVILA [9] and train MemVLN exclusively on\nthe R2R dataset. We then evaluate its zero-shot performance on the RxR Val-Unseen split. As Table\n7 shows, our method outperforms NaVILA, the current state-of-the-art, improving SR by 12% and\nSPL by 20%."
+              }
+            ],
+            "text": "C Cross-dataset Generalization\nTo evaluate cross-dataset generalization, we follow NaVILA [9] and train MemVLN exclusively on\nthe R2R dataset. We then evaluate its zero-shot performance on the RxR Val-Unseen split. As Table\n7 shows, our method outperforms NaVILA, the current state-of-the-art, improving SR by 12% and\nSPL by 20%."
+          }
+        ],
         "statement_kind": null,
         "support_status": null,
         "support_verification": {}
       }
     ],
-    "full_text_assessed": false,
-    "full_text_url": null,
-    "gate_version": null,
+    "full_text_assessed": true,
+    "full_text_url": "https://arxiv.org/pdf/2607.23504",
+    "gate_version": "dual-promotion-v5",
     "manual_override": false,
     "missing_information": [],
-    "overall_quality_score": 80,
-    "paper_type": "empirical_research",
-    "positive_signals": [
-      "The contribution is stated explicitly.",
-      "The available text identifies data or a benchmark used by the work.",
-      "A baseline or comparison system is described.",
-      "Quantitative evaluation signals were detected.",
-      "An ablation analysis is reported.",
-      "The work reports an error or qualitative analysis.",
-      "Robustness or statistical analysis is reported."
-    ],
-    "promotion": {},
-    "rationale": "Scientific quality has not been assessed under the manuscript evidence gate.",
-    "recommendation": "promising",
-    "rubric_version": "scholarly-rubric-v1",
+    "overall_quality_score": null,
+    "paper_type": "systems_or_application",
+    "positive_signals": [],
+    "promotion": {
+      "adjudication": {
+        "audit_sample": {
+          "audited": true,
+          "rate_percent": 10,
+          "value": 7,
+          "version": "uncertain-audit-sha256-v1"
+        },
+        "disagreement": true,
+        "mode": "required",
+        "policy": "conditional-adjudication-v1",
+        "status": "completed"
+      },
+      "adjudicator": {
+        "blocking_reasons": [
+          "The headline state-of-the-art claims are not supported by the reported results: MemVLN-8B achieves 58.4 SR on R2R, which is below StreamVLN-7B's 56.9 SR only if read incorrectly, but the abstract claims MemVLN-4B surpasses Qwen3-VL-4B by 5.8% SR in R2R while Table 2 shows MemVLN-4B at 56.6 SR and the baseline comparison is not clearly established; the claimed 5.8% and 9.7% SR improvements over the Qwen3-VL-4B baseline are not directly evidenced by any reported baseline row.",
+          "The evaluation independence is not established: the model is trained with supervised fine-tuning on ground-truth actions and evaluated on standard benchmarks, but the manuscript does not report any independent validation such as human assessment, inter-rater agreement, or calibration of the evaluation protocol against independent labels, leaving the reported gains measured only in the same benchmark metrics used for optimization.",
+          "The comparison of MemVLN against baselines is confounded by differing observation modalities and training data: MemVLN uses only single-view RGB while many baselines use panoramic images, odometry, and depth, and the manuscript does not control for these differences, making the claimed superiority over methods with richer inputs difficult to attribute to the proposed memory mechanisms.",
+          "The ablation for procedural memory shows only modest accuracy gains (1.0 OS and 1.8 SR on R2R; 1.7 OS and 2.1 SR on RxR) while the main claimed contribution is a 7x speedup, but the speedup is measured on the authors' own hardware and latency setup without independent verification or comparison under identical conditions for all baselines.",
+          "The paper claims state-of-the-art performance but the main results table shows MemVLN-8B at 58.4 SR on R2R, which is only marginally above StreamVLN-7B at 56.9 SR, and the abstract's claim of surpassing the baseline by 5.8% SR in R2R is not directly supported by any reported baseline comparison in the tables."
+        ],
+        "canonical_id": "openalex:W7171748999",
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "evaluation_independence": {
+          "concern": "major",
+          "corroboration_direction": "unavailable",
+          "corroboration_summary": "The manuscript does not report any independent measurement such as human evaluation, inter-rater agreement, or calibration against independent labels; all reported outcomes are standard benchmark metrics computed by the authors' own evaluation protocol.",
+          "final_evaluation_signal": "Standard VLN-CE benchmark metrics (NE, OS, SR, SPL) on R2R-CE and RxR-CE Val-Unseen splits, computed by the authors' evaluation protocol.",
+          "independent_corroboration": "absent",
+          "optimization_signal": "Supervised fine-tuning with cross-entropy loss against ground-truth actions from R2R, RxR, EnvDrop, ScaleVLN, human navigation trajectories, and DAgger synthetic data.",
+          "signal_reuse": "materially_reused"
+        },
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0002",
+          "E1b8e4891769e881c-B0003",
+          "E1b8e4891769e881c-B0029",
+          "E1b8e4891769e881c-B0030",
+          "E1b8e4891769e881c-B0032",
+          "E1b8e4891769e881c-B0034",
+          "E1b8e4891769e881c-B0035",
+          "E1b8e4891769e881c-B0036",
+          "E1b8e4891769e881c-B0037",
+          "E1b8e4891769e881c-B0039",
+          "E1b8e4891769e881c-B0040",
+          "E1b8e4891769e881c-B0041",
+          "E1b8e4891769e881c-B0042",
+          "E1b8e4891769e881c-B0043",
+          "E1b8e4891769e881c-B0044",
+          "E1b8e4891769e881c-B0060",
+          "E1b8e4891769e881c-B0061",
+          "E1b8e4891769e881c-B0063"
+        ],
+        "promotion_decision": "uncertain",
+        "source_content_hash": "357b51c719ef367ec72ae0a8ac08e92392adb44aab1773b8e8ccbc21e8263735"
+      },
+      "adjudicator_model": "deepseek/deepseek-v4-pro-0813",
+      "adjudicator_provider": "openrouter",
+      "injection_scan": {
+        "matches": [],
+        "version": "reviewer-directed-v1"
+      },
+      "model_pair": {
+        "adjudicator": {
+          "family": "deepseek",
+          "model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "openrouter"
+        },
+        "independent_families": true,
+        "primary": {
+          "family": "gemini",
+          "model": "gemini-3.8-flash",
+          "provider": "google"
+        },
+        "version": "model-pair-v1"
+      },
+      "outcome": "success",
+      "primary": {
+        "canonical_id": "openalex:W7171748999",
+        "claim_evidence_alignment": "Reported experimental improvements (e.g., 58.4% SR on R2R and 66.0% SR on RxR with single RGB input) and inference speedup to 14 FPS directly correspond to the empirical findings in Tables 2, 3, and 4.",
+        "context_id": "1b8e4891769e881c95170e9d251153e2ffd9bc85d218cc243e4e84d5b11e892d",
+        "decision": "pass",
+        "evaluation_assessment": "The model is evaluated on standard benchmarks (R2R-CE and RxR-CE in Habitat) across standard navigation metrics (NE, OS, SR, SPL) as well as inference latency (FPS), accompanied by controlled ablations on pyramidal configurations, directionality, and action tokenization.",
+        "evaluation_independence": {
+          "concern": "none",
+          "corroboration_direction": "supports",
+          "corroboration_summary": "Evaluations are conducted on standard unseen environments using ground-truth physical reachability and path distance metrics within the Habitat simulator.",
+          "final_evaluation_signal": "Objective navigation metrics in Habitat simulation (Navigation Error, Oracle Success Rate, Success Rate, Success weighted by Path Length, and wall-clock FPS).",
+          "independent_corroboration": "present",
+          "optimization_signal": "Supervised cross-entropy loss on action token labels derived from ground-truth trajectories and DAgger demonstrations.",
+          "signal_reuse": "independent"
+        },
+        "evidence_ids": [
+          "E1b8e4891769e881c-B0002",
+          "E1b8e4891769e881c-B0006",
+          "E1b8e4891769e881c-B0007",
+          "E1b8e4891769e881c-B0015",
+          "E1b8e4891769e881c-B0024",
+          "E1b8e4891769e881c-B0027",
+          "E1b8e4891769e881c-B0029",
+          "E1b8e4891769e881c-B0032",
+          "E1b8e4891769e881c-B0034",
+          "E1b8e4891769e881c-B0036",
+          "E1b8e4891769e881c-B0037",
+          "E1b8e4891769e881c-B0038",
+          "E1b8e4891769e881c-B0040",
+          "E1b8e4891769e881c-B0041",
+          "E1b8e4891769e881c-B0042",
+          "E1b8e4891769e881c-B0060",
+          "E1b8e4891769e881c-B0061"
+        ],
+        "limitations": "The authors identify constraints regarding hardware dependencies, noting the need for GPU acceleration and difficulties scaling to edge devices or significantly larger parameter scales.",
+        "method_assessment": "The methodology is clearly structured, utilizing raw pixel downsampling across immediate, short-term, and long-term frames to maintain strict spatial grid topology compatible with architectures like M-RoPE, and mapping discrete navigation actions into single vocabulary tokens supervised via standard cross-entropy loss.",
+        "quality_rationale": "The study presents a clear, well-scoped architectural improvement addressing the memory and latency trade-offs in continuous VLN. The claims are validated using standard simulator benchmarks, comprehensive baselines, and ablation studies with fully independent simulation metrics.",
+        "scoped_contribution": "The paper introduces MemVLN, a vision-and-language navigation model designed for continuous environments (VLN-CE) that combines episodic memory via pyramidal image resolutions with procedural memory using single-token atomic mid-level actions to achieve 14 FPS inference.",
+        "source_content_hash": "357b51c719ef367ec72ae0a8ac08e92392adb44aab1773b8e8ccbc21e8263735"
+      },
+      "primary_model": "gemini-3.8-flash",
+      "primary_provider": "google",
+      "provenance_status": "pass"
+    },
+    "rationale": "The study presents a clear, well-scoped architectural improvement addressing the memory and latency trade-offs in continuous VLN. The claims are validated using standard simulator benchmarks, comprehensive baselines, and ablation studies with fully independent simulation metrics.",
+    "recommendation": "unknown",
+    "rubric_version": "scholarly-rubric-v2",
     "source_content_hash": "357b51c719ef367ec72ae0a8ac08e92392adb44aab1773b8e8ccbc21e8263735",
-    "status": "not_assessed",
+    "status": "uncertain",
     "suppressed": false,
-    "uncertainty": "Legacy assessment retained; manuscript review is required before promotion.",
+    "uncertainty": "The authors identify constraints regarding hardware dependencies, noting the need for GPU acceleration and difficulties scaling to edge devices or significantly larger parameter scales.",
     "verified_promotion": false
   },
   "semantic_scholar_id": "1af8b9812d954832d00ab7091f9dbd028dec41d8",

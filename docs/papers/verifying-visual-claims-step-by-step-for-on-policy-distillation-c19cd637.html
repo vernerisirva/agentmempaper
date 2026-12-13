@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Verifying Visual Claims Step by Step for On-Policy Distillation</h1>
           <p class="hero-copy">Peizhen Li, Zehong Cao, Yugu Li, Jianglin Qiao, Siyi Hu, Xiao-Ming Wu, Yang Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,185 @@
             <p>On-policy distillation (OPD) for vision-language reasoning can transfer a teacher&#x27;s visual errors to the student. When the teacher misidentifies an object attribute, misinterprets a spatial relation, or misreads a scene, the resulting erroneous claims can become supervision targets for the student&#x27;s intermediate rea...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a rigorous investigation of visual error transfer during on-policy distillation with strong empirical evaluation across multiple model sizes and diverse standard benchmarks. The method is clearly ablated against prompt-injection baselines and individual objective components.</p>
+      <p>The authors identify limitations regarding smaller gains on multi-image reasoning benchmarks (MV-MATH) where localized step-level corrections may be insufficient for cross-image correspondence.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:30:19.077480+00:00.</p>
+        <p>Coverage: 96211 of 96211 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-policy distillation (OPD) for vision–language reasoning can transfer a teacher&#x27;s visual errors to the
+student. When the teacher misidentifies an object attribute, misinterprets a spatial relation, or misreads
+a scene, the resulting erroneous claims can become supervision targets for the student&#x27;s intermediate
+reasoning steps. Existing vision-based OPD methods reweight or redirect the distillation signal toward
+image content, leaving individual visual claims in the teacher&#x27;s reasoning unverified. We propose Visual
+Verification for On-Policy Distillation (VV-OPD), which checks whether the image supports the visual
+claims made at each step of the teacher&#x27;s reasoning. VV-OPD uses the verification results to construct
+contrastive pairs that train the student policy to favor reasoning steps grounded in visual evidence.
+Across eight benchmarks, VV-OPD improves over OPD by 6.86 points on </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On-Policy Distillation
+(VV-OPD), which verifies teacher visual claims at the step level and uses the results to construct verified
+contrastive pairs. As shown in Fig. 1, VV-OPD pairs a potentially erroneous step from a recorded
+teacher trajectory with a local correction under the same image, question, and reasoning prefix. An
+independent verifier retains the pair only if the original claim contradicts the image, the corrected
+claim is supported by the image, and the rest of the step is preserved. The student learns from these
+pairs through a reference-freevisual consistency ranking(VCR) loss, which uses the student&#x27;s likelihood
+on the edited tokens to rank the corrected step above the original teacher step. This focuses direct
+supervision on the disputed visual claim. VCR isreward-gatedand applies only to questions for which at
+least one student rollout yields an incorrect answer. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>\(z^-\) teacher&#x27;s actual step
+… dressed in casual, smart casual clothing, not formal suits.
+GPT-6-Luna generates a local correction
+\(z^+\) verified local correction
+… dressed in formal suits, not casual clothing.
+GPT-6.1-Sol independent verifier · keeps the pair only if
+\(z^-\) contradicts the image \(z^+\) is supported by the image
+the rest of the step is preserved</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>failing any of these conditions are discarded. As
+illustrated in Fig. 2, the retained pairs form
+P=
+{︀
+(Ii,q i,h i,z +i ,z −i )}︀Ni=1 .(4)
+Each pair therefore provides a localized contrast between an actual teacher error and its verified,
+image-grounded alternative, rather than between unrelated reasoning trajectories.
+Models for pair construction.We use GPT-6-Luna for identifying visually contradicted teacher steps
+and generating local corrections, and GPT-6.1-Sol for independent verification. The verified pairs are
+constructed offline from recorded teacher trajectories, separately from the student-generated rollouts
+used during distillation.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sample onepx ∈ Px per update; for inactive questions (g=0 ), we skip the pair and set the VCR
+contribution to zero.
+VV-OPD objective.The student is trained by combining on-policy KL distillation with reward-gated
+VCR:
+LVV−OPD(θ) =E x,Yx
+[︃
+1
+|Yx|
+∑︁
+y∈Y x
+1
+|y|
+|y|∑︁
+t=1
+KLK(p tT∥p tθ)
++λg(x,Y x)ℓ VCR(θ;p x)
+]︃
+.
+(8)
+Here x∼ D, and Yx consists of student rollouts sampled fromπθ(· |x). Within the inner sum,ptT and
+ptθ are evaluated on the prefix of the particulary. The expectation also includes the random choice
+of px for active questions. The coefficientλ≥0 weights VCR; both losses update the same student
+parameters θ. Once the pairs are constructed offline, VV-OPD requires no additional teacher evaluations
+or student rollouts beyond OPD; its online overhead is scoring one verified pair per active question.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VV-OPD targets visually contradicted claims in multi-step reasoning, we select benchmarks
+that require reasoning over visual evidence rather than relying on textual information alone. For
+mathematical reasoning, we use MathVerse Zhang et al. [2024], WeMath Qiao et al. [2025], MV-
+MATH Wang et al. [2025], and MathVision Wang et al. [2024b]. For general multimodal reasoning, we
+use LogicVista Xiao et al. [2024], MMMU Yue et al. [2024] and its harder variant MMMU-Pro Yue
+et al. [2025], and MMStar Chen et al. [2024a].
+Evaluation metrics.We sample four responses per question at a decoding temperature of 1.0 and
+report their mean final-answer accuracy (Avg@4) under benchmark-specific evaluation protocols,
+including GPT-based answer judging where applicable. Final-answer accuracy alone cannot tell whether
+an answer rests on a correct reading of the image Uppaal et al. [2026], so we also </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>measure visual
+reasoning errors at the step level. For a benchmark, letZ denote the reasoning steps of all sampled
+responses, Zperc ⊆ Zthe perception steps that make claims about the image, andZerr ⊆ Zperc the
+steps with at least one visual claim that contradicts the image. We report two step-level visual reasoning
+error rates,
+VERchain = |Zerr||Z |, VERperc = |Zerr||Zperc| .(9)
+VERchain measures how often a step of the reasoning chain contradicts the image. Because a model
+can lower it simply by making fewer visual claims, we also reportVERperc, the error rate among the
+steps that do describe the image, which corresponds to the unfaithful perception rate of Uppaal et al.
+[2026].
+7
+VV-OPD: Verifying Visual Claims Step by Step for On-Policy Distillation
+Table 1:Main results on eight benchmarks.The primary setting uses Qwen3-VL-8B→2B. Scores are
+reported as Avg@4 (%), with macro-averages </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across four benchmarks per group. Green labels denote
+absolute gains over Base 2B.
+Method Math Reasoning General Multimodal
+MathVerse WeMath MV-MATH MathVisionAvgLogicVista MMMU MMMU-Pro MMStarAvg
+Base 2B 33.37 55.09 17.97 18.28 31.18 40.21 42.47 33.71 59.23 43.91
+SFT 35.72 57.04 19.89 16.69 32.34 40.77 43.31 33.21 58.48 43.94
+GRPO 37.35 62.04 19.71 19.84 34.74 42.06 44.22 34.00 60.53 45.20
+OPD 34.59 58.94 19.79 21.16 33.62 43.96 41.67 34.03 58.72 44.60
+VOLD 27.78 54.02 10.65 12.29 26.19 32.38 45.31 31.36 54.22 40.82
+Vision-OPD 31.14 56.01 14.50 23.06 31.18 41.95 45.03 34.18 55.00 44.04
+VA-OPD 37.35 63.1520.7826.25 36.88 42.11 47.50 36.04 60.33 46.50
+VV-OPD (ours) 42.96 69.9720.3128.67 40.48 ↑9.3047.09 48.50 38.14 62.17 48.97 ↑5.06
+Implementation details.We implement VV-OPD on veRL Sheng et al. [2025] and train for 5 epochs
+with AdamW, a constant learning rate of10−6, a batch size of </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>importance.
+Generalization beyond geometric reasoning.Although VV-OPD is trained on Geo3K, its improve-
+ments extend to general multimodal benchmarks. On MMMU and MMStar, standard OPD slightly
+underperforms the vanilla student (41.67 vs. 42.47 and 58.72 vs. 59.23), whereas VV-OPD achieves
+48.50 and 62.17, respectively. Similar improvements appear on LogicVista (+3.13 over OPD) and
+MMMU-Pro (+4.11). This pattern suggests that the learned preference for visually supported reasoning
+8
+VV-OPD: Verifying Visual Claims Step by Step for On-Policy Distillation
+Table 2:Step-level visual reasoning error rates (VER).Macro-averaged across benchmarks (%; lower
+is better). Chain and perc. denote all and perception steps. Green labels show reductions over Base 2B.
+Method Math Reasoning General Multimodal
+chain↓perc.↓chain↓perc.↓
+Base 2B 23.82 48.13 20.03 40.64
+OPD 19.07 45.66 18.83 42.01
+SFT 28.09 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Math Reasoning General Multimodal
+Avg@4↑chain↓perc.↓Avg@4↑chain↓perc.↓
+OPD 33.62 19.07 45.66 44.60 18.83 42.01
+VV-OPD (w/o mask) 35.12 18.34 44.95 45.74 18.22 40.65
+VV-OPD (w/o gating) 36.21 17.81 44.43 46.72 17.70 39.47
+VV-OPD (full) 40.48 15.73 42.42 48.97 16.49 36.77</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We analyze whether VV-OPD reduces the transfer of teacher errors beyond its training pairs. Both
+VV-OPD and OPD are trained on Geo3K and evaluated on held-out DMC data, whose errors are
+dominated by numeric values rather than the spatial relations and geometric elements of the training
+pairs (Fig. 3). We examine the student at two levels: how it scores fixed erroneous and corrected steps,
+and whether it repeats teacher errors when generating freely.
+Ranking margins during training.For each of 1,000 held-out DMC pairs, we compute the ranking
+margin ∆=s(z +)−s(z −), where s averages the student&#x27;s log-probabilities over all tokens of the step
+rather than only the edited tokens as in Eq. (5), and the paired gain∆∆=∆VV-OPD −∆ OPD between
+checkpoints at the same training step, so that∆∆&gt;0 means a larger margin under VV-OPD. The
+mean gain grows steadily from approximately zero at step 15 </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to+0.016 at step 310, and its 95%
+10
+VV-OPD: Verifying Visual Claims Step by Step for On-Policy Distillation
+Table 4:OPD vs. VV-OPD across teacher scales.All models are trained on Geo3K with a 2B student.
+Results are reported as Avg@4 (%), with group averages computed across four benchmarks. Green
+labels indicate improvements over the matched OPD baseline.
+T→S Method Math Reasoning General Multimodal
+MathVerse WeMath MV-MATH MathVisionAvgLogicVista MMMU MMMU-Pro MMStarAvg
+4B→2B OPD 33.86 56.54 18.21 20.21 32.21 40.16 43.06 34.45 58.77 44.11VV-OPD41.11 67.40 19.16 27.5038.79 ↑6.5846.42 46.97 37.08 60.8747.84 ↑3.73
+8B→2B OPD 34.59 58.94 19.79 21.16 33.62 43.96 41.67 34.03 58.72 44.60VV-OPD42.96 69.97 20.31 28.6740.48 ↑6.8647.09 48.50 38.14 62.1748.97 ↑4.37
+32B→2B OPD 41.38 63.35 21.35 26.10 38.05 48.24 47.33 38.75 59.90 48.56VV-OPD44.80 70.85 21.75 30.7542.04 ↑3.9950.49 52.67 41.96 </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Answer accuracy.We follow the benchmark-specific evaluation protocols implemented in VLMEvalKit,
+using an LLM judge (GPT-4o) for answer matching where required. For each question, we sample four
+responses at temperature 1.0 with a maximum generation length of 8,192 tokens and report their
+mean final-answer accuracy (Avg@4).
+Visual reasoning errors.For each benchmark and model, we evaluate 1,000 responses: the first
+two of the four responses generated for the accuracy evaluation, on a fixed random subset of 500
+questions shared across all models. Accuracy and visual consistency are thus measured on the same
+generations without additional sampling. For LogicVista, which contains only 447 questions, we use
+all questions, yielding 894 responses. Each response is split into reasoning steps by its&lt;step&gt; tags;
+responses without step tags are segmented by GPT-5-mini. GPT-6.1-Terra then serves </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as a multimodal
+judge using the prompt provided below. Given the original image, the question, and the numbered
+steps of a response, the judge extracts every direct perception claim as an exact quote from its step and
+labels it as supported, contradicted, or uncertain with respect to the image. A step belongs toZperc in
+Eq. (9) of the main paper if it contains at least one perception claim, and toZerr if at least one of its
+19
+VV-OPD: Verifying Visual Claims Step by Step for On-Policy Distillation
+claims is contradicted. Mathematical deductions, calculation errors, and final answers are not treated
+as visual claims. Results are macro-averaged across benchmarks.
+Visual Reasoning Error Judge Prompt
+You are an independent annotator of visual hallucinations in multimodal mathematical reasoning. Inspect
+the ORIGINAL IMAGE and QUESTION; then identify the reasoning steps that contain DIRECT </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>corrected steps above the erroneous ones, rather than
+from exposure to the verified contrastive pairs.
+Table S3:Direct pair injection versus VCR.All methods use the same training questions and optimiza-
+tion budget. Avg@4 (%) is macro-averaged over four benchmarks per group, while visual reasoning
+error rates (VER, %) are averaged over two benchmarks per group. Higher Avg@4 and lower VER are
+better.
+Method Math Reasoning General Multimodal
+Avg@4↑chain↓perc.↓Avg@4↑chain↓perc.↓
+OPD 33.62 19.07 45.66 44.60 18.83 42.01
+OPD + pair injection 33.99 20.38 45.29 43.75 19.35 40.84
+VV-OPD (ours) 40.48 15.73 42.42 48.97 16.49 36.77</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Construction.Verified contrastive pairs are constructed in three stages (Sec. 3.2 of the main paper).
+Their key instructions are summarized below.
+Pair Construction Prompts (Key Instructions)
+(1) Detection.Identify the earliest independent visual claim contradicted by the image, with a clean
+preceding prefix. Exclude math-only errors, downstream inferences, and uncertain visual observations.
+(2) Local correction.Minimally correct the contradicted visual claim within the original teacher step.
+Preserve the preceding context and all unaffected text; do not add reasoning steps or alter other claims.
+(3) Independent verification.Retain the pair only if the original claim contradicts the image, the correction
+is visually supported, and the preceding prefix is clean. Require a minimal same-fact edit, preservation of
+unaffected text, and exact-quoted spans. Reject uncertain cases or newly </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +251,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

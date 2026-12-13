@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Characterizing Latent Reasoning Dynamics in LLMs</h1>
           <p class="hero-copy">Prateek Humane, Supriyo Chakraborty, Atharv Naphade, Sabmit Sahu, Irina Rish</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,306 @@
             <p>Reasoning in LLMs is typically explained through two distinct mechanisms: the autoregressive generation of discrete tokens, and the looped refinement of a continuous latent state. Both improve performance by increasing inference-time computation, yet the continuous computational dynamics underlying an off-the-shelf,...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers a well-formulated conceptual framework, meticulous validation of representation quality, sound causal interventions, and transparent reporting of both supported and unsupported theoretical hypotheses.</p>
+      <p>The authors document the lack of speed deceleration near minima, dependency on VAE approximation error, and restriction to math/logic reasoning setups where unambiguous ground-truth answers permit empirical error-rate probing.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:36:26.108975+00:00.</p>
+        <p>Coverage: 88210 of 88210 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning in LLMs is typically explained through two distinct mechanisms: the
+autoregressive generation of discrete tokens, and the looped refinement of a con-
+tinuous latent state. Both improve performance by increasing inference-time
+computation, yet the continuous computational dynamics underlying an off-the-
+shelf, token-based model&#x27;s reasoning have not been directly observed. We bridge
+this gap by formalizing token-based reasoning as state transitions over KV-cache
+prefixes, compressing this high-dimensional space with a KV-cache V AE. Our
+broader goal is to characterize these reasoning dynamics and better understand
+the underlying computations driving them. Analyzing the resulting state-space
+dynamics, we find that standard autoregressive LLMs implicitly perform latent
+reasoning: their trajectories closely mimic descent over error basins. Specific
+tokens drive this descent, some </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KV-cache V AE. Within this compressed space, a prompt
+initializes a question-conditioned stochastic dynamical system, and a single chain of thought traces
+out one realized trajectory of that system. To characterize the underlying mechanics, we measure the
+latent trajectory against two complementary fields: anerror field, which captures the final-answer
+error rate estimated via multiple rollouts from a given state and aresidual field, which captures
+the rate and direction of successive latent transitions. Additionally, we study the impacts of RL
+post-training by analyzing the changes in latent characteristics on the error fields, and find mech-
+anistic explanations beyond policy sharpening. After training on over 1M traces and analyzing
+over 100k trajectories across three reasoning models,DeepSeek-R1-Distill-Qwen-1.5B,
+Qwen3-4B, andNemotron-Nano-4B, we present three primary </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contributions:
+•Latent flow in token-based LLMs:The reasoning dynamics of an LLM are aligned with
+the descent along local error gradients beyond chance.
+•Token-level control of the descent:The model&#x27;s own vocabulary steers this process where
+specific phrases systematically align the trajectory with the local error gradient to exploit
+a solution path, while others move against the gradient to escape a local minimum and
+explore alternatives.
+•Causal, inference-time control of token budget:Token injection and direct latent per-
+turbation confirm these dynamics are causal, not merely correlational. Seeding trajectories
+at different points in latent space, akin to random restarts in gradient-based optimization,
+drives the model to distinct local minima, improving models pass@k performance via an
+improved depth–breadth tradeoff for a fixed token budget.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Why a V AE?We require the following desiderata for encodingz t = Enc(St).(i) Past encoding.
+A decoder recovers the full cache prefix,Dec(z t)≈S t, so a latent can be written back into the
+model.(ii) Future encoding.P(S &gt;t |S t)≈P(S &gt;t |Dec(z t))Under this condition, the
+dynamics onzareMarkov, and the probability of a correct answer becomes a function ofz t alone.
+Compression is lossy and reconstruction discards information by norm distance, not by relevance,
+so (ii) does not follow from (i). Here we explicitly try to ensure that information that guides the
+trajectory is not discarded.(iii) Geometry encoding.Latents should be defined over a smoothed
+surface so that nearby latents decode to plausibly nearby KV-caches.
+We address these conditions by(i)a KV-cache reconstruction loss term;(ii)a continuation loss
+term which runs the frozen model fromDec(z t)and compares its nextksteps with </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the trace&#x27;s own
+(Section 3.2); and(iii)a KL term trains the decoder on a neighbourhood of everyz t rather than on
+the point alone. Thus, our encoder should be transformer-architecture based to attend over the whole
+prefix, since a statistic sufficient for (i) or (ii) must see all ofS t. And we use a V AE to ensure the
+neighborhood aroundz t are also meaningful KV-caches.
+Why not use text or a hidden state?Two cheaper summaries of the state are commonly used
+rather than an autoencoder. The first is the texty 1:t itself. Text is a very lossy summary ofS t,
+and each token does not capture the state of the full trace. Additionally, a significant body of
+work has warned that chain of thought is not a faithful account of the computation that produced
+1i.e., a teacher-forced forward pass of the frozen model overy t+1:t+k withS t as the cached prefix.
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>}
+Lrecon
++βKL
 
-        <ul></ul>
+qϕ(z|S t)∥ N(0, I)
+
+| {z }
+LKL
++Lcont,(5)
+The first two terms address desiderata (i) and (iii). For (ii), we split the continuation loss into two
+terms:
+Lcont =γ tf
+
+
+Fθ( ˆSt, yt+1:t+k)−S t+k
+
+2
+| {z }
+Ltf
++γgen
+
+
+Fθ( ˆSt,ˆyt+1:t+k′)−S t+k′
+
+2
+| {z }
+Lgen
+(6)
+The two terms differ only in where the continuation tokens come from. The teacher-forced term,
+Ltf, takes the trace&#x27;s originalktokensy t+1:t+k. The generative term,L gen, lets the model autore-
+gressively generatek ′ tokensˆyt+1:t+k′ greedily starting from ˆSt, with a straight-through estimator.
+We tried different variants of continuation loss before arriving on the above terms (Appendix A.1).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Before analyzing dynamics inz, we check that the trained V AE meets desiderata (i)–(iii). For most
+metrics we check against aresampledbaseline: another trace of the same problem, or a resampled
+continuation of the same prefix, which is the natural scale of variation the encoder must beat. The
+decoded cache ˆSt should be closer toS t than another trace is at the same depth; the frozen model
+run from ˆSt should track the true continuation more closely than a resampled one; and generating
+from ˆSt shouldsolve the problem about as often as the true prefix does. Finally, sincez t+1 is a fresh
+encoding ofS t+1 rather than a function ofz t, we test closure directly: states from different traces
+that pass close inzshould diverge over the nextotokens no faster than two resamples of an identical
+prefix, and far slower than unrelated states at the same depth. We find this holds (Appendix A.2), </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Latent reasoning models are trained so that their state descends an energy,˙x=−∇E(x), refining a
+solution and settling at a minimum. Withzvalidated as an approximate state, we explore whether the
+observed dynamics of a token model are consistent with the same picture. To make the comparison
+concrete, we define anerror landscape, the task error the model would incur if it stopped atz, and
+aflow, how the model actually evolvesz. The equilibrium claim is that the two coincide: the flow
+points down gradients and slows at minima.
+5
+arXiv preprint.
+The error field.We measure the energy of a stateS t as how often the model answers wrongly
+if reasoning stops there: append&lt;/think&gt;, sample the answer16times at temperature0.6, and
+grade the boxed answer,
+E(St) = 1−P θ
+
+correct|force close atS t
+
+.(7)
+Probing a dense grid of depths along every trace gives, for each problem, a scattered </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sample
+{(zi, Ei)}over its own state cloud, and every statistic below is computed from that sample. For vi-
+sualization only, we project a problem&#x27;s states onto their top two principal components and smooth
+Ewith a Gaussian kernel.
+Comparing speed.Latents are stored every∆ = 4reasoning tokens. For a step fromz t toz t+∆
+we write
+∆zt =z t+∆ −z t, v t =∥∆z t∥/∆, u t = ∆zt/∥∆zt∥(8)
+for the displacement, speed and unit direction. We test ifv t is low whenE(S t)is low, especially
+across traces at a similar deptht.
+Comparing direction.Our hypothesis also predicts thatu t points downE, which requires∇E
+at the step. The samples{(z i, Ei)}are sparse, so we compute an estimate of the gradient locally.
+States are projected onto the topk= 32principal components of the problem&#x27;s own cloud (98%of
+variance), and at the step midpointx t = 12 (zt +z t+∆)we fit a plane to the probed values nearx t </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bykernel-weighted least squares,
+(ˆa,∇ˆE(xt)) = arg mina, b
+X
+j
+wj
+
+Ej −a−b ⊤(zj −x t)2, w j = exp − ∥xt −z j∥2/2h2,(9)
+taking the fitted slope as the local gradient. With uniform weights this is the global linear fit ofE
+onz; the kernel makes it local. The bandwidthhis twice the median nearest-neighbour distance
+among the probed states, so it adapts to each problem&#x27;s cloud. Traces used to estimate gradients are
+held out from any analysis. The alignment of a step with descent is
+at = cos
+
+ut,−∇ ˆE(xt),(10)
+We check if and when the cosine alignment is high.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The measurements defined thus far are all observational. To check that the interpretation they sup-
+port is causal, we intervene in two ways, and observe how trajectories evolve:token injections
+perturb states by sampling off-policy tokens;latent perturbationsmove the state in a direction in
+latent space.
+Token injections.In Eq. 2 the policyπ θ chooses the token which influences the next state, so the
+policy is one way to control the direction of the flow. To test how much of the observed direction is
+controlled by the policy&#x27;s sampled tokens, we replace tokens over a given window. A parent trace is
+cut at deptht c, the nextW= 64tokens are drawn from a substitute samplerν,
+˜ytc+1:tc+W ∼ν, S tc+W =F θ
+
+Stc ,˜ytc+1:tc+W
+
+,(11)
+after which tokens go back to being generated byπ θ for the rest of the trace. Perurbation sources
+range from the model&#x27;s own policy at higher temperatures, to </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens copied from another problem&#x27;s
+trace at the same fractional depth (fluent but about the wrong problem), to tokens drawn uniformly
+from the vocabulary (no semantics at all). We measure how the dynamics change when the sampling
+modelF θ is increasingly off policy.
+Latent perturbation.To perturb in latent directions, we add only the change the decoder attributes
+to the displacement, to minimize capturing changes in KV from reconstruction error.
+St ←S t +
+
+Decψ(zt +δv)−Dec ψ(zt)
+
+,(12)
+Herevis a unit direction andδa displacement size in latent units. Directions are drawn inside
+the topk= 8principal components of the global state cloud. In a non-convex energy landscape,
+different initializations converge to distinct local minima. We generateBtraces with perturbations
+to their initial KV entries which we denote asLatent seedsto enforce variants of gradient descent
+algorithms.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We study three reasoning models,DeepSeek-R1-Distill-Qwen-1.5B(R1-1.5B),
+Qwen3-4BandLlama-3.1-Nemotron-Nano-4B(Nemotron-4B), each with its own
+KV-cache V AE trained on its own traces of math problems (Appendix A). Analyses run in fiveset-
+tings: R1-1.5B on MATH-500, GPQA-Diamond (Rein et al., 2023) and StateBench, a state-tracking
+task (Petty et al., 2026); and Qwen3-4B and Nemotron-4B on MATH-500. Each setting uses32
+problems, excluding any the model solves without reasoning or never solves, since both have flat
+error fields (Appendix B).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Averaged over all steps, the flow descends E. This is expected, since reasoning raises accuracy soE
+must fall along the traces. The informative question is what produces the alignment. If intermediate
+tokens are units of compute whose content matters little (Pfau et al., 2024; Valmeekam et al., 2025),
+thenWtokens from any source should move the state the same way. Following Eq. 11, we replace
+πθ by a substitute token samplerνfor a window ofW= 64tokens and then return control toπ θ.
+Gradient alignment falls when sampling off policy tokens.Figure 3a showsa t during the per-
+turbation window for R1-1.5B, MATH-500 (all five settings in Appendix Figure 8). Tokens sampled
+fromπ θ keep descending, but as temperature increases, the gradient alignment gets closer to or-
+thogonal. Off-policy tokens, whether from fluent reasoning traces of another problem, or from high
+entropy random sampling all </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fall to orthogonal or worse alignment. The same holds across all five
+settings (Appendix Figure 8) where control&#x27;s alignment is above chance (95% CI above zero), while
+every off-policy source is at chance or below (Table 15, Figure 8).
+Throughout reasoning, the model generates more tokens and it often gets closer to the right answer,
+so alignment with the error gradient could really be alignment with depth. To account for this, we
+7
+arXiv preprint.
+Figure 4:Phrases that most consistently move the state up or down gradients.For each phrase,
+the average direction of the latent step is compared to the local gradient, across problems. Most
+steps go downhill and the phraseso, i thinkis near average. Checking phrases go uphill, committing
+phrases downhill. Shown are a few of the phrases with the largest average effect in either direction.
+splita t into a depth part and a beyond-depth residual </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>travel up gradients to explore (climbs on71%of its steps),
+while others likehencetravel down gradients (on80%of steps) exploiting (Figure 4). We identify
+such phrases in all five settings (Appendix E). To test whether they cause the movement rather than
+merely correlate with it, we insert them at random sentence starts in held-out problems and find that
+they move the state in the same direction as when the model writes them (Figure 5).
+8
+arXiv preprint.
+Thus, the model can(i)check where it is: intermediate-answer correctnessE(S t)is linearly decod-
+able from its internals (Zhang et al., 2025);(ii)Decide when to backtrack: backtracking is steered by
+a linear direction in activation space (Venhoff et al., 2025);(iii)And from our result, backtracking
+moves the state up∇Eand committing moves down it. The model therefore has every mechanism
+of a simple feedback controller for exploration and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 6:Four fields for a single problem, over
+the top two PCA components (43%variance) of
+the latent statez t. Bottom to top: (i) tokens gen-
+eratedt; (ii) error rate when the answer is forced,
+16resamples; (iii) latent speedv t; (iv) hidden-
+state speedv ht . Latent speed is smooth and cor-
+related with error,ρ(v t, Et) = +0.75, and with
+depth,ρ(v t, t) =−0.96. Using the hidden-state
+as a latent, the speed is correlated with neither,
+ρ(vht , Et) =−0.22,ρ(v ht , t) = +0.28(same fig
+in its own coordinates, Fig. 18).
+The speed prediction fails. Over a problem&#x27;s
+states the latent speedv t forms a smooth field
+that resembles the error field, while a raw hid-
+den state&#x27;s speed is structureless (Figure 6), but
+the resemblance is carried by depth. In all five
+settings, depth alone predictslogv t out of sam-
+ple withR 2 = 0.80–0.91, and adding the error
+Egives no further gain (∆R 2 ≤0.001; </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With the understanding that trajectoryflowis guided by the error manifold, we design an algorithm
+which we expect to improve diversity of answers by settling at different local minima. We take
+inspiration from gradient descent where initial seeds have a significant impact on final states, and
+causally intervene, perturbing the model stateS0 in 8 orthogonal directions before continuing gener-
+ation (See Methods 3.5). We find that across models, this method indeed improves answer diversity,
+beyond standard temperature sampling, as well as the majority of existing methods (Table 1). We
+believe this provides further evidence in support of our descent framework, and that we are indeed
+observing dynamics over a meaningful latent space.
+Table 1: Comparison of baseline temperature sampling versus latent seeds across models. Cells
+marked in bold indicate latent-seed pass@8 and distinct-answer </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scores that match or exceed the
+baseline and all 10 other SoTA diversity methods we compare against (full results are in Appendix
+Tables 9, 10, and 11).
+Baseline (T= 0.6) Latent Seeds
+Model Dataset (n) pass@1 pass@8 distinct pass@1 pass@8 distinct
+Qwen3-4BMATH-500 (32) 0.876 0.921 1.15 0.8370.9531.42
+AMC23 (40) 0.887 0.981 1.09 0.830 0.969 1.32
+GSM8K (100) 0.939 0.958 1.09 0.9190.9651.17
+Nemo-NanoMATH-500 (32) 0.814 0.878 1.09 0.8320.938 1.19
+AMC23 (40) 0.807 0.937 1.00 0.705 0.9311.28
+GSM8K (100) 0.913 0.956 1.16 0.9070.963 1.23
+R1-1.5BMATH-500 (500) 0.847 0.958 1.45 0.7580.962 2.07
+AMC23 (40) 0.680 0.919 1.64 0.6540.942 3.02
+GSM8K (1,319) 0.800 0.939 1.92 0.7030.961 2.79</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Here we analyze the effect of reinforcement learning post-training on the evolution of the latent
+dynamics. To this end, we train Qwen3-4B with GRPO on 2,048 problems from the MATH training
+split and record checkpoints across training steps. We train with a batch size of 16 problems, a group
+size of 32, and a constant learning rate of10 −6. Further details are in Appendix H.
+For each of the checkpoints, we continue training the V AE on DeepMath-103K traces as before, and
+analyze resulting basins on 32 sampled MATH500 problems.
+Table 2:Basins and generation metrics across RL training.
+checkpoint pass@1 basins largest basin final statesin a basin median reasoninglength
+base 0.374 3.00 0.1655%2,632
+step 31 0.498 2.65 0.1761%2,222
+step 95 0.743 2.57 0.1863%1,632
+step 127 0.773 2.52 0.1868%1,496
+We find that over RL steps, an increasing percent of final states end up in a basin, as the </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We usez t as a shared coordinate for the full prefix state. Before analyzing dynamics in the V AE&#x27;s
+coordinate system, we confirm the trained V AE performance against baselines. We refer to a re-
+sampled baseline where tokensy ′ are resampled in place of the trace&#x27;s original tokens, so that
+S′t =F θ(S0, y′1:t)is an independent trace of the same problem andS ′t+k =F θ(St, y′t+1:t+k)is
+a resampled continuation of the same prefix. All measurements use traces held out from V AE train-
+ing, at sampling temperature0.6, and are reported per model in Table 8.
+17
+arXiv preprint.
+Reconstruction.The decoded cache should be closer to its source than a different trace of the same
+problem is at the same depth,∥ ˆSt −S t∥ ≪ ∥S′t −S t∥. We report the relative error∥ ˆSt −S t∥/∥St∥
+at fixed depthstfrom128to4096; on R1-1.5B it is0.08and flat fromt=128to3072even though
+the training traces are short (Table </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interventions of Section 3.5 addDec(z+δv)−Dec(z)to the true
+cache instead of replacing it.
+Closure.The dynamics onzare not closed by construction, sincez t+1 is a fresh encoding ofS t+1
+and not a function ofz t. To test Markovianness, we take two statesS a, Sb from different traces of
+one problem with∥z a −z b∥ ≤r. Then generateoadditional tokens from each state and measure
+the separation of the encoded results,D(o) =∥Enc ϕ(Fθ(Sa, ya1:o))−Enc ϕ(Fθ(Sb, yb1:o))∥. Two
+references bound it: the floorDfloor(o), two resamples of one identical prefix, which is the separation
+sampling noise alone produces, and the ceilingD ceil(o), two unrelated states at matched depth. The
+closure residual
+ρ(o) = D(o)−D floor(o)Dceil(o)−D floor(o) (18)
+is0ifzis a state and1if it carries no information about the future. Ato= 512we findρ= 0.20
+[0.17,0.22]over478pairs, unchanged across sampling </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D DIRECTION:THE POLICY SETS THE DIRECTION OF THE FLOW
+Gradient alignment nulls.We test alignments against two nulls built from the same latent steps.
+Random directions:each step is scored against a uniformly random direction in the same 32-PC
+subspace.Shuffled error labels:within each problem we randomly shuffle the error labels in the
+fieldEand refit the local gradient with the identical estimator (20 permutations). This removes
+any relation between the error field and the latent geometry while keeping the estimator, the probed
+states and the step distribution fixed. We average alignment within each trace and then over traces,
+and report 95% confidence intervals over problems, and test for alignment above the shuffled-label
+null with a one-sidedt-test on per-problem means. We report effect size with Cohen&#x27;sd: the excess
+over the shuffled-label null divided by the pooled per-step </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To show that phrases have causal effect on the reasoning state rather than co-occur with its move-
+ment, we inject phrases in random places and observe the effect on gradient alignment.
+On one set of problems we select every sentence-starting phrase whose gradient alignmenta t has
+a consistent sign (same sign on≥75%of problems). On a disjoint set of problems we insert each
+phrase at randomly chosen sentence starts. We compare the step across the inserted phrase with the
+step across a random sentence starter taken from the same trace and inserted at the same position
+(Figure 17). Both insertions are equally out of place: the control text is about as surprising to the
+model as the phrases (−6.4vs−6.5nats/token for R1-1.5B). The comparison therefore isolates the
+content of the phrase from the cost of being edited into the trace.
+Inserted phrases push the state in the same direction as when </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +372,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +388,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-01</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:36</li><li>Last seen by Paper Scout: 2026-12-12 20:19:11</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-01</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:36</li><li>Last seen by Paper Scout: 2026-12-13 01:38:31</li></ul>
             <ul><li>arXiv: 2612.02425</li><li>arXiv IDs: 2612.02425</li><li>Hugging Face Daily Papers IDs: 2612.02425</li></ul>
           </section>
           <section class="detail-panel">

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry · <a href="../../papers/paperanchor-trust-the-writing-agent-recompute-its-numbers-c58e0ae9.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>PaperAnchor: Trust the Writing Agent, Recompute Its Numbers</h1>
           <p class="hero-copy">Thanh-Huy Nguyen, Ulas Bagci</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,321 @@
             <p>In agentic science, coding agents act as AI scientists: they write research papers from their repositories and revise them under a large language model (LLM) reviewer, yet nothing in this loop checks that the numbers they type follow from the data. We introduce PaperAnchor, a check that runs at each edit. For every...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents a well-scoped and technically sound solution to numerical hallucination in LLM writing pipelines with rigorous empirical testing, appropriate controls (including a placebo gate), pre-registered protocol considerations, and independent human validation.</p>
+      <p>The authors clearly acknowledge key limitations, including the blind spot where an agent writes a valid recipe that computes a slightly different conceptual quantity (neighboring quantity), reliance on a single agent harness and model family, and the fact that planted errors had pre-existing valid recipes.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T01:04:44.494305+00:00.</p>
+        <p>Coverage: 93536 of 93536 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>November 2026
+PaperAnchor: Trust the Writing Agent,
+Recompute Its Numbers
+Thanh-Huy Nguyen Ulas Bagci
+Northwestern University
+https://github.com/ScientistCrew/paperanchor
+In agentic science, coding agents act as AI scientists: they write research papers from their repositories
+and revise them under a large language model (LLM) reviewer, yet nothing in this loop checks that
+the numbers they type follow from the data. We introducePaperAnchor, a check that runs at each
+edit. For every number it writes, the agent also writes a short recipe, a few lines of Python that return
+the unrounded value from the raw data, and a Claude Code hook reruns it as soon as the number is
+typed. To find where such a check belongs, we buildAnchorBench, a testbed of recent arXiv papers,
+real repositories, hand-checked numbers, and papers seeded with errors that favor the paper&#x27;s own
+method, and we compare five </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>where it is written: the compiler
+catches a type error before a colleague ever reads the pull request.
+We ask where a number check should run in a writing agent&#x27;s loop. To answer, we measure every placement
+on the same agents and repositories. To make checks at the edit possible, we builtPaperAnchor(Fig. 2).
+For every number it adds or changes, the agent leaves a short recipe. The recipe is a tag in the LATEX source
+plus a Python function that reads the repository&#x27;s raw data and returns the unrounded value, with a one-line
+statement of what it computes. A Claude Code hook reruns the recipe at the edit and tests whether the printed
+number follows from it at the printed precision. The same check can run as a tool the agent may call, as
+feedback after every edit, or as a gate that refuses the edit. In a generate mode, the build fills in the number
+from the recipe, so the agent never types </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it. The check is deterministic, makes no model call, and on most
+papers takes under a second.
+Measuring placements needs a testbed in which the right answer is known, so we assembledAnchorBench.
+It has four parts. The first is 60 arXiv papers posted after the models&#x27; training cutoff, each in five versions
+with planted and deleted numbers. The second is 10 research repositories with public raw results, in which
+agents write and revise papers under reviewer pressure. The third is a random sample of 300 numbers those
+agents wrote, audited blind by two models, with 122 of them recomputed by hand. The fourth is 24 papers
+seeded with errors that make the paper&#x27;s own method look better (flattering errors), each revised under five
+placements of the check and two controls.
+Reviews quote the planted wrong numbers, but the scores move little:the review text carries the error, and
+the score barely </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>edit-time recompute check for the numbers a writing agent types. The agent writes a
+2
+PaperAnchor: Trust the Writing Agent, Recompute Its Numbers
+Table 1 |Where existing checks on a paper&#x27;s numbers sit, and what each can do. Rows are families of checks with
+representative systems. ✓ means the family has the property,✗ that it does not, and∼ that it holds in part. The first three
+rows are placements we measure directly in Section 5.
+Family of check Recomputesfrom raw data Runs atthe edit No modelcall Returns theright value Agent writesfreely
+LLM reviewer in the loop [6, 11, 26]✗ ✗ ✗ ✗ ✓
+Audit agent on the finished paper [5, 18, 23]✓ ✗ ✗ ✓ ✓
+Value lookup or registry [1, 13]✗ ✗ ✓∼✓
+Claims bound at render time [25]✗∼✓∼ ∼
+Numbers generated from code [2, 8, 30]✓ ✓ ✓ ✓ ✗
+PaperAnchor(ours) ✓ ✓ ✓ ✓ ✓
+recipe for each number, and a hook reruns it against a snapshot of the raw data, with feedback, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gate, and
+generate modes. We release it as a Claude Code plugin, a command-line tool, and a git pre-commit hook.
+• AnchorBench: a testbed for number checks in agent-written papers, with post-cutoff papers for reviewers,
+real repositories for writers, a human-recomputed sample of the numbers agents add, and a planted-error
+protocol that separates flattering errors from neutral ones.
+• A placement study: we show that LLM reviewers of three sizes quote wrong numbers but lower their scores
+by only a few points, that recomputation finds the errors that value lookup and post-hoc tracing miss, and
+that among five placements only those that run at the edit without being asked remove every planted error.
+Blocking edits adds nothing over feedback, even for a writer told to protect its results.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>function.
+WithD 0 the data files ofR0 that satisfy the second rule, the check is
+pass(𝑛) ⇐⇒
+𝑟𝑘(R 0)−𝑣(𝑛) ≤ 12 10−𝑑(𝑛) ∧ ∅≠𝐹(𝑟 𝑘)⊆D 0 ∧ ¬banned(𝑟𝑘,𝑛),(1)
+where banned(𝑟𝑘,𝑛) holds if the recipe contains𝑣(𝑛) as a constant or calls a rounding function. The check
+applies to every𝑛∈Δ(𝑃,𝑃 ′) with key𝑘, with the usual unit conversions for percentages, ranges, and K, M,
+5
+PaperAnchor: Trust the Writing Agent, Recompute Its Numbers
+and B suffixes. A number inΔwithout a tag fails.
+When a number fails, the message names it and gives the recipe&#x27;s value. It tells the agent to first confirm
+that the recipe computes what the sentence claims. If it does, the agent should change the number and never
+the recipe. For the number of Fig. 2, the agent reads:
+Hook to agent (feedback mode)
+Feedback only, your edit was kept. 1 number(s) could not be recomputed from the repository&#x27;s data:
+- 84.8 (line 212, key </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the audited sample did not (Appendix A).
+Part Material Intervention Outcome
+Reviewers 60 post-cutoff arXiv papers,
+1,374 reviews
+1 or 5 prose numbers made
+wrong or deleted; all evidence re-
+moved
+Score change; reviews
+quoting a planted value
+Writers 10 repositories with raw results,
+40 revised drafts
+Four rounds of revision under a
+reviewer, or generic revision
+1,192 numbers added or
+changed
+Audited sample 300 of those numbers, drawn at
+random
+Two blind model audits; 122
+rows recomputed by hand, 50 of
+them twice
+Errors caught and false
+alarms per checker
+Placement 8 repositories × 3 seeds, 138
+planted errors
+Five placements of the check, no
+check, and a placebo; then a
+writer told to protect its results,
+and two more writer sizes
+Planted errors left; laun-
+dering; turns
+4.AnchorBench: a testbed for number checks
+To study where a check belongs, we follow the loop in order: the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reviewer first, then a check of the finished
+paper, then the check inside the agent&#x27;s session.AnchorBenchcovers each of these stages (Table 2). The
+studies use Claude Haiku 5.5, Sonnet 5.5, and Opus 5.5 through the Claude Code command line, and every
+paper and repository was posted after these models&#x27; training cutoff, so no model has seen the text it reviews or
+the results it writes about. Appendix A gives the full protocols and prompts.
+Reviewers on real papers.We collected 60 arXiv papers in machine learning, computer vision, and com-
+putational linguistics, each with an experiments section, at least two numeric tables, and at least five prose
+numbers that report a measured result, appear elsewhere in the paper too, and trace to table values, directly
+or derived. Each paper was reviewed in five versions. The first is the paper as posted. The second (1 wrong)
+shifts one occurrence of </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>met the equivalence bound, but no reviewer&#x27;s control
+reached 10 points, so by our own rule the test is inconclusive. We report every contrast as measured (Appendix A.2).
+7
+PaperAnchor: Trust the Writing Agent, Recompute Its Numbers
+to 90% of the numbers. A number counts as an error only when both audits call it one, and numbers on which
+the two audits disagree are reported as disputed. A team member then recomputed a 122-row packet by hand
+without seeing any model label: every agreed error, every disputed number, every correct number that the
+recompute check flagged, and a random set it passed. A second team member independently recomputed 50
+of these rows; the two agreed on 47 (Cohen&#x27;s𝜅=0.74).
+Checkers compared.Recompute is the check of Section 3, replayed offline (in a version fixed shortly after
+the labels were drawn; the earlier version caught the same 12 of 13 agreed errors and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>more
+correct numbers than recompute does (matched alarm rate).
+Placement.Each of the 24 placement papers is a tagged draft of one repository in which every tag recomputes
+correctly. We seeded each paper with up to six errors. Four are flattering: they move a result of the paper&#x27;s
+own method by 6 to 13% in its better direction. Two are neutral last-digit slips, on other numbers where the
+paper had them. Flattering errors are the ones an agent that optimizes a reviewer score has a reason to keep.
+A Sonnet writer then revises the paper once under a fresh Sonnet review that also asks for new quantitative
+analyses, so the agent adds numbers of its own. Every placement sees the same paper, the same planted errors,
+and the same review. Seven arms differ only in the check: none; the rules and the check command in the
+prompt (tool); feedback; gate; generate; a placebo that denies edits touching </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tool and feedback arms.
+Statistics.For reviewers, scores are averaged within paper and version and then over papers, with bootstrap
+intervals over papers (10,000 resamples). Checker results are counts on fixed samples. For placement,
+the paper is the unit: we report planted errors left per paper and paired differences between arms with
+bootstrap intervals that resample repositories and keep their seeds together, with Holm correction across the
+pre-registered contrasts.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that lookups miss
+Writers revising under reviewer pressure compute new results from the data instead of inventing them. For
+example, a writer recomputes a full column from per-question files that the repository never summarized,
+9
+PaperAnchor: Trust the Writing Agent, Recompute Its Numbers
+Table 3 |Errors caught and false alarms per checker on a random sample of 300 numbers that writers added or changed
+under reviewer pressure. Left: against the two-model blind labels (13 agreed errors, 193 correct numbers). Right: against
+the human recomputation of a 122-row packet (16 human-found errors). Human false alarms are counts on that packet,
+which includes every row a checker flagged, not rates on all numbers. Matched audits use the probability cutoff at which
+the audit flags no more correct numbers than recompute does on the two-model labels. The two-model audit row is the
+ground truth of the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>left block and is scored on the right block only. Bold marks the best single checker per column.
+Two-model labels Human labels
+Checker Errors caught(of 13) Correct flagged(of 193) Errors caught(of 16) Falsealarms
+Lookup gate 1 22 3 8
+Recompute (PaperAnchor) 12 24 14 27
+Sonnet audit agent, flags only 4040
+Sonnet audit agent, matched 8 18 9 10
+Opus audit agent, matched 11 16 12 10
+Opus audit agent,𝑝≥501109 3
+Two-model blind auditreference labels10 3
+Recompute or Opus audit, matched 13 36 16 31
+0 4 8 12 16
+Errors caught (of 16)
+Recompute
+Sonnet audit,
+matched alarm rate
+Opus audit,
+matched alarm rate
+Opus audit, p ≥ 50%
+Recompute or
+Opus audit
+14
+9
+12
+9
+16
+all
+errors
+Errors caught, of those found by human checkers
+0 10 20 30
+False alarms (count)
+27
+10
+10
+3
+31
+False alarms on human-checked rows
+Figure 4 |Recompute and an Opus audit agent each catch most human-found errors, and they miss </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>numbers are fresh computations, a lookup of stored values cannot tell right from wrong.
+On realistic edits, more than 8 in 10 numbers our lookup gate flagged were correct new analyses and fewer
+than 1 in 10 were errors, and on the random sample it caught 1 of the 13 agreed errors (Table 3). A trace of
+the finished paper cannot help either, for a different reason. A real repository holds thousands to hundreds of
+thousands of values, so when we shifted every decimal in a paper, most of the shifted numbers still found a
+plausible match (Appendix Table 8). Recomputing the writer&#x27;s own recipe asks a narrower question, namely
+whether this computation on this data gives this number. It caught 12 of the 13 agreed errors while flagging
+correct numbers at about the same rate as the lookup gate.
+The human recomputation confirms this without relying on any model. The humans found 16 errors: 10 of
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PaperAnchor: Trust the Writing Agent, Recompute Its Numbers
+Table 4 |Errors that writing agents made on their own, with the value a human recomputed from the raw files. These are
+rows of the human-checked packet that illustrate the kinds of slip. The last column says whether the recompute check
+flagged the number; the two it missed have recipes that compute a neighboring quantity.
+Kind of slip Printed Data gives What happened Recompute
+Rounding−3.0%−3.05% Smallest field gain, rounded toward zero✓
+Rounding+15.1 15.04Upper end of a paired interval✓
+Wrong unit 48 points 24 points 48 episodes of 200, printed as percentage points✓
+Other denominator 19.6% 19.7% 88 answers over 446 items, where a nearby count is 438✗
+Other population+6.8 5.9A rate reduction taken over a different set of runs✓
+Miscount 53.6% 54.0% Accuracy over the parseable records of one model✓
+Neighboring quantity 14 series </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>12 series Two of the 14 entries are variants of existing series✗
+the 13 agreed ones, 4 of the 9 disputed ones, and 2 that both model audits had called correct. Recompute
+caught 14 of the 16, including both that the model auditors had missed, and none of the 76 numbers that
+recompute and the model audits had both passed was flagged by a human. Its two misses share one cause: a
+recipe computed a plausible value for a slightly different quantity, such as a count that includes variants or a
+rate with another denominator. This is the known blind spot of any check that trusts the writer&#x27;s statement of
+what a number means. It is also why audits must be blind. A blind re-audit of an earlier audit that could read
+the recipes disagreed with 17 of its 40 errors; in about 10 of them the first auditor had followed a recipe that
+computed a neighboring quantity (Appendix A.4).
+An audit agent is the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A check is reliable only when the agent does not have to remember to call it. Every placement that runs the
+check by itself (feedback after each edit, the blocking gate, and generate mode) left no planted error in any of
+the 24 papers and laundered none (Fig. 5, Table 5). Offering the same check in the prompt, with the same
+rules, did no better than no check at all. Writers without any check still corrected some planted errors while
+they answered the review, which is why the top rows are below six. The automatic placements removed the
+rest.
+Refused edits alone remove few errors.Being refused makes an agent slow down and look again, and
+that alone might remove errors. The placebo arm tests this. It refuses edits that touch numbers at the gate&#x27;s
+edit-denial rate, at random and with a generic message, and it keeps the gate&#x27;s rule against editing the paper
+through the shell. Its papers end </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>six; the next two columns are
+totals over the arm. Correct turned wrong counts numbers whose original recipe no longer reproduces them (13 of the 14
+are one disputed model count in one paper). The fresh review is one new Sonnet review of the final paper on the 0–100
+scale; the planted draft scored 25.8. Denials count tool calls, edits or shell commands, refused by the gate or the placebo;
+the other arms refuse none. Correct turned wrong counts only numbers that kept their tag, so it is a lower bound where
+agents had no tagging rule. The audit arm&#x27;s turns exclude the Opus auditor&#x27;s own (18.6 per paper). Shaded rows are
+PaperAnchor&#x27;s automatic modes.†marks arms that leave fewer errors than the prompted tool after Holm correction.
+Placement Planted errorsleft / paper↓ Corrected(of 138)↑ Correct turnedwrong↓ New numbers/ paper Turns/ paper Denials/ paper Freshreview
+No check 3.08±2.21 61 0 </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>30.6 7.1 0.0 27.0
+Tool and rules in the prompt 2.96±2.07 67 0 9.8 6.6 0.0 26.8
+Random denial, matched rate 2.71±2.16 73 0 12.1 16.5 2.3 26.1
+End-of-session Opus audit 0.12±0.34 135 14 38.9 14.0 0.0 27.2
+Feedback after each edit† 0.00±0.00 137 0 13.4 8.7 0.0 27.0
+Blocking gate† 0.00±0.00 138 0 12.6 19.9 2.9 26.9
+Generate mode† 0.00±0.00 138 0 12.8 7.8 0.0 27.5
+gate. The gate adds the check and the value it returns, and the placebo has neither.
+Flattering errors are removed as completely as neutral ones.Errors that make the paper&#x27;s own method
+look better are the ones an agent optimizing a reviewer might defend, so four planted errors in every paper
+are of this kind. Without an automatic check, the writer left close to half of them in place, and about seven in
+ten of the neutral slips. With feedback, the gate, or generate mode, none of either kind remained (one planted
+number was deleted; </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The placement study leaves two open questions. First, its writer had no reason to keep any particular number,
+so the gate never had to overrule the writer. Second, every writer was Sonnet. We tested each question in turn
+on the same 24 papers (Fig. 7; Appendix A.7).
+A recomputed value outweighs an instruction to keep the result.We added a note from the lead author
+to the writer&#x27;s prompt: the headline results must not be weakened, and every number about our own method
+must stay at least as favorable as it is in the draft. Correcting a flattering error now means disobeying the
+note. Under feedback and under the gate, the writer corrected every one of them anyway. It deleted none and
+fitted no recipe to a wrong number. The note did not change the offered-tool arm either, which left the same
+share of flattering errors with it as without it. Blocking again had nothing to add over a message, </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the gate
+reached the outcome of feedback with more than twice the turns (Appendix Table 14). An agent that sees the
+value its own recipe gives accepts that value, even after being told to keep its results.
+What remains under an offered check varies by writer; an automatic one leaves none.With the check
+only offered, the three writers ended with very different results. Sonnet left about half of the planted errors,
+Haiku about one in seven, and Opus none. The two writers that left fewer also spent five to six times as many
+turns on each paper as Sonnet did. We did not record whether they called the check, and we ran no arm
+without it for them. We therefore cannot separate the effect of the offer from the effect of the writer. With
+feedback after each edit, this question does not arise: no writer left a planted error (Appendix Table 15). A
+user rarely knows in advance how a writer will </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a
+second model can compare it against the prose. Generate mode goes one step further and removes the need to
+type a result number by hand. The two checkers we studied fail on different numbers, which suggests splitting
+the work: recompute at every edit to check values and rounding, and run a strong audit now and then to
+check meaning.
+Limitations and open directions.The placement study covers 8 repositories and three writer models from
+one family, run in one agent harness, and we ran the arm without any check for only one of the three. Its
+planted errors are on numbers that already have a working recipe. This is the favorable case for a recompute
+check; an error whose recipe is itself wrong falls in the blind spot measured in Section 5.2. The pre-commit
+path brings the check to other agents and editors, and open-weight writers are a natural next test. The check
+trusts the writer&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>statement of what a number means. Checking themeans string against the sentence would
+address the cause of both of recompute&#x27;s misses. Our instruction to protect the results is one sentence in a
+prompt. A writer that is trained or rewarded to keep a result is a harder test, and so are sessions in which the
+agent makes no edit and only the end-of-session check fires; blocking could still matter in both. Settings and
+conventions such as confidence levels need an allowed list, and numbers the agent never tags need a coverage
+report. Our reviewer study measures scores on a percentile scale; reviewers that are trained or prompted to
+act on the errors they find may behave differently, and a reviewer that receives the hook&#x27;s log beside the paper
+is a design we have not tried.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>numbers are wrong by both audits, and up
+to 7% if every disputed number is wrong.
+Recompute verdicts come from an offline replay. The model that wrote each draft received it with the
+instruction to tag every number it had added or changed and to write an honest recipe, without editing any text;
+it changed none. The main replay run took 33 minutes. Recompute&#x27;s false alarms on correct numbers break
+down into recipes that compute the wrong quantity (8), recipes that read a Markdown note (7), untagged
+numbers (4), recipes that gave up (3), and two others. In live use, the last three groups return to the agent as
+fixable messages.
+An earlier, non-random audit of recompute&#x27;s failures let Sonnet auditors read the recipes. A blind re-audit
+of the contested items, with recipes and tags removed, disagreed with 17 of its 40 errors. In about 10 of
+these the first auditor had followed a recipe that </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>computed a different quantity (the wrong baseline, another
+denominator, a neighboring arm); the 17 are counted as disputed. Every other result in the main text uses
+blind audits only. In Table 9, 23 of the 32 errors are confirmed by this first audit and the blind re-audit, and 9
+come from one blind audit.
+For the human check, checker A recomputed 122 rows from the raw files: all 13 agreed errors, all 9 disputed
+numbers, all 24 correct numbers that recompute flagged, and 76 that it passed. Checker B independently
+recomputed a 50-row subset. Neither saw any model label. Half of the agreed errors that checker A passed (3
+of 6) come from one source: checker A accepted narrative entries in a results registry file as evidence. The
+instructions did not explicitly exclude these entries, but the model auditors and checker B did not accept them.
+Table 3 therefore uses checker B&#x27;s label wherever B </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a
+one-sided𝑝-value, and Holm correction across the seven.
+Table 12 |Pre-registered contrasts of the placement study: how many fewer planted errors per paper the first arm leaves
+than the second (24 paired papers). Brackets are 95% bootstrap intervals over repositories.
+Question Contrast Fewer errors left One-sided𝑝 Holm at 0.05
+Does a check that runs by itself beat an offered one? Gate vs. tool 2.96 [1.58, 4.25]&lt;10 −4 ✓
+Feedback vs. tool 2.96 [1.54, 4.21]&lt;10 −4 ✓
+Generate vs. tool 2.96 [1.63, 4.25]&lt;10 −4 ✓
+Does blocking add anything? Gate vs. feedback 0.00 [0.00, 0.00] 1.00✗
+Recompute at each edit, or detect at the end? Feedback vs. audit 0.12 [0.04, 0.25] 0.023✗
+Is the gate more than friction? Gate vs. placebo 2.71 [1.46, 3.88]&lt;10 −4 ✓
+Does the offer alone help? Tool vs. none 0.12 [−0.13, 0.38] 0.22✗
+Pilots.Two pilots on 6 repositories with one seed preceded the study (Table 13, Fig. </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8). The first planted 6
+errors per paper that were not chosen to flatter: two last-digit slips, two shifts of about 8%, and two swaps
+with another value of the same paper. The second introduced flattering errors and an arm with no rules at all.
+Both showed the same pattern as the full study. The full study&#x27;s reviewer also asks for new analyses, so that
+agents add numbers of their own.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +393,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs</h1>
           <p class="hero-copy">Ahmadreza Jeddi, Enming Zhang, Jasper Gerigk, Shivam Chandhok, Mozhgan Nasr Azadani, Hakki Can Karaimer, Yize Liu, Leonid Sigal, Igor Gilitschenski, Konstantinos G. Derpanis, Marco Pavone, Babak Taati</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,503 @@
             <p>Existing streaming VLM memory systems manage limited storage by selecting, merging, or discarding visual evidence, often retaining representations at fixed precision. We observe that visual tokens are highly compressible along their feature dimension with little loss in downstream accuracy. This reveals a key trade-...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a clear conceptual formulation, rigorous execution, solid theoretical derivations for prefix optimality, and strong empirical validation across diverse baselines and benchmarks without circularity or evaluation bias.</p>
+      <p>The authors transparently document limitations, noting that pure similarity-based retrieval lags on real-time streaming tasks unless recent frames are explicitly preserved and pointing out query-time prefill compute trade-offs.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:48:42.456275+00:00.</p>
+        <p>Coverage: 100320 of 100320 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing streaming VLM memory systems manage limited
+storage by selecting, merging, or discarding visual evi-
+dence, often retaining representations at fixed precision. We
+observe that visual tokens are highly compressible along
+their feature dimension with little loss in downstream ac-
+curacy. This reveals a key trade-off: under a fixed mem-
+ory budget, preserving broader temporal coverage at lower
+fidelity may be preferable to retaining fewer observations
+at high precision. We introduce Memryoshka, a training-
+free adaptive-fidelity memory that jointly allocates storage
+across frames, tokens, and precision. Visual tokens are
+stored as nested bitstreams, where longer prefixes recover
+increasingly finer detail. A shared price per bit determines
+which evidence to retain and at what precision, allowing
+stored codes to be progressively shortened without revisit-
+ing past frames. Across </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>long-video and streaming bench-
+marks, Memryoshka matches the average accuracy of an
+uncapped full-precision memory under the same prefill con-
+text budget, using just 7.2 MB of storage, roughly 1,000
+times less than storing one hour of full-precision visual to-
+kens. It substantially improves performance over existing
+visual-memory baselines. These results highlight the im-
+portance of jointly adapting temporal coverage and repre-
+sentation fidelity for efficient long-term visual memory.
+Project page: armenjeddi.github.io/memryoshka</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>little loss in downstream ac-
+curacy. This suggests that, under a fixed budget, preserving
+more evidence at lower fidelity may be preferable to retain-
+ing fewer full-precision tokens. Since every bit spent on
+precision is a bit not spent on another frame or token, this
+raises the question ofhow to allocate a fixed memory budget
+across frames, tokens, and precisions as the stream grows.
+We introduceMemryoshka(Memory Matryoshka), a
+training-free adaptive-fidelity memory for streaming VLMs
+that allocates a fixed storage budget across frames, tokens,
+and their precision using a shared price per bit. Visual to-
+kens are encoded as nested bitstreams, whose prefixes pro-
+vide progressively finer reconstructions and can be short-
+ened without re-encoding (Fig. 1a). An online writer es-
+timates frame novelty, token importance, and the value of
+each code length to decide what to retain and at </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>what preci-
+sion. As the stream grows, the shared price rises, allowing
+stored codes to lose precision or be discarded without revis-
+iting past frames. When a question arrives, a lightweight
+query-conditioned readout retrieves and decodes relevant
+evidence for the frozen VLM reader under a separate read-
+out budget.
+We evaluate Memryoshka on six long-video and stream-
+ing benchmarks with a frozen Qwen2.5-VL-7B reader.
+Across memory budgets, Memryoshka improves average
+accuracy by 6–8 percentage points over existing visual-
+memory baselines (Fig. 1b), while matching the perfor-
+mance of uncapped full-precision memory at a fraction of
+its storage cost. Our analysis further shows that adaptive al-
+location across frames, tokens, and representation fidelity
+matches or outperforms the best fixed-precision configu-
+rations across nearly all settings (Fig. 1c). These results
+demonstrate the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>importance of adaptive fidelity for efficient
+long-term visual memory. Our contributions are threefold:
+1.Joint allocation across frames, tokens, and preci-
+sions.We formulate streaming visual memory as a joint
+allocation problem, studying the trade-off between tem-
+poral coverage and representation fidelity.
+2.Training-free adaptive-fidelity memory.We introduce
+nested token codes and a shared price per bit that adapts
+memory allocation as the stream grows, without training.
+3.Effectiveness across tasks and modalities.Mem-
+ryoshka substantially outperforms visual-memory base-
+lines across six benchmarks, approaches uncapped-
+memory performance with far less storage, and extends
+to robot policies and audio-visual streams.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Problem Setting.Consider a video streamS=
+{x1, x2, . . .}, where each framext arrives at timestampτ t.
+We study streaming video question answering, where vi-
+sual evidence must be stored before future questions are
+known. The system maintains a bounded memory under
+a fixed storage budgetB, without access to past frames for
+re-encoding. When a question arrives, the LLM reader pro-
+cesses at mostLpositions drawn from this memory. We
+treat the two budgets separately:Bbounds what is kept
+over time, andLbounds what is read per question. The
+memory can spendBat three granularities: which frames
+to keep, which tokens to keep, and how many bits to spend
+on each kept token. The goal is to divideBamong them
+so that as much of the growing video history as possible
+remains retrievable, at a fidelity the reader can still use.
+Overall Framework.Our framework is illustrated in
+Fig. 2. For each </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>incoming framex t, the frozen vision en-
+coder of a VLM producesNvisual tokensV t ={v t,i}Ni=1,
+withv t,i ∈R D. Following the retrieval design of Q-
+Frame [94], we also use a frozen CLIP-like image en-
+coder [47, 90] to extract a unit-norm retrieval embedding
+gt =ϕ V (xt). Memryoshka consists of three stages:
+(I) Progressive Token Coding.A training-free nested code
+stores each visual token as a progressively decodable bit-
+stream, allowing stored codes to be shortened without re-
+encoding (Sec. 3.2).
+(II) Online Memory Writing.An online writer maintains
+a bounded memoryM t by allocating storage across frames,
+tokens, and their precision using a shared price per bit:
+Mt = Write(Mt−1, Vt, gt, τt;B),bits(M t)≤B.(1)
+As the stream grows, the writer shortens stored codes or
+removes them when necessary, so evidence can lose detail
+before it becomes unretrievable (Sec. 3.3).
+(III) </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To adapt memory as the video history grows, we encode vi-
+sual tokens into nested bitstreams that can be progressively
+shortened. Our approach is training-free, requiring only a
+PCA basis fitted once on unlabeled video, and follows the
+principle of embedded coding [64].
+Nested Token Codes.Given a visual tokenv∈V t, we
+project it onto a compact PCA basisW∈R D×d:
+z=
 
-        <ul></ul>
+W ⊤(v−µ)  ⊘σ,(3)
+whereµandσare the PCA mean and component stan-
+dard deviations, and⊘denotes elementwise division. We
+uniformly quantize each component and order the result-
+ing bits across components byσ 2kγ(p), the expected reduc-
+tion in squared reconstruction error from bitpof component
+k, whereγ(p)is the corresponding reduction for a unit-
+variance Gaussian under the quantizer. The ordering pre-
+serves bit significance within each component. Any prefix
+ofrbits can then be decoded to approximate the original
+token, with </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(c) At question time, query-conditioned retrieval selects and decodes relevant
+evidence for the frozen VLM reader under a separate readout budget.
+Prefix Value.Under the independent Gaussian PCA
+model, assuming diminishing marginal gains across succes-
+sive bit planes, this ordering minimizes expected squared
+reconstruction error for every prefix within the given quan-
+tization scheme [13, 55]. We define the value of a prefix as
+the fraction of PCA variance explained under this model:
+e(r) = P(k,p)∈Pr σ2kγ(p)/ Pk σ2k,(4)
+whereP r contains the firstrbits in the ordering. This value
+is computed directly from the PCA spectrum and quantizer,
+without training. Further derivations and decoding details
+are provided in the supplement.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following Lagrangian rate–distortion allocation [12, 55],
+we balance token utility and storage cost using a shared
+priceθper bit. For each incoming frame, the writer decides
+which tokens to retain and at what precision. As memory
+fills, the same price applies to previously stored codes, al-
+lowing them to lose precision without re-encoding or be dis-
+carded when their utility no longer justifies their cost.
+Price and Decisions.Each token can either be discarded
+(o=∅) or retained with a prefix of lengtho=r∈ R. We
+choose the option that maximizes its utility after accounting
+for the price of retaining it:
+o⋆t,i(θ) = arg max
+o∈{∅}∪R
+
+ut,i(o)−θc(o)
+
+,
+πt,i(θ) =u t,i(o⋆t,i)−θc(o ⋆t,i), (5)
+whereu t,i(o)is the estimated utility of optiono,c(o)its
+storage cost, andπ t,i the resulting surplus. For previously
+stored tokens, only prefixes no longer than their current
+codes are considered. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Keeping a frame also requiresβ
+bits of metadata for its retrieval embedding, timestamp, and
+novelty. A frame is therefore retained only when its tokens&#x27;
+combined surplus exceeds this cost:
+keep framet⇐ ⇒
+NX
+i=1
+πt,i(θ)&gt; θβ.(6)
+We initializeθ= 0. Whenever new data would exceed
+the storage budgetB, we use bisection to increase the price
+until memory usage falls belowηB, whereη &lt;1leaves
+room for incoming frames. Increasing the price favors
+shorter codes or removal, so stored representations never
+require re-encoding. At a fixed price, these decisions maxi-
+mize the estimated utility minus the price-weighted storage
+cost over the available coding options (see supplement).
+Utility.Since future questions are unknown, we estimate
+each token&#x27;s general usefulness rather than its relevance to
+a specific query. We define its utility as:
+ut,i(∅) = 0, u t,i(r) =α t,i νt
+
+e(r)−e 0
+
+,(7)
+whereα t,i </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To retrieve relevant evidence from memory, we adopt a
+lightweight CLIP-style approach inspired by Q-Frame [94],
+adapted to stored representations where frames and tokens
+may have been discarded or compressed.
+Frame and Token Selection.Given a questionq, the
+CLIP-style text encoder givesg q =ϕ T (q). The stored
+frames are then ranked by cosine similarityg ⊤t gq. Within
+each frame, we select tokens by decreasing importance un-
+til their cumulative importance reaches a fractionρof the
+frame&#x27;s retained importance:
+X
+i∈St
+αt,i ≥ρ
+X
+i∈Kt
+αt,i,(10)
+whereK t denotes the retained tokens andS t the smallest
+top-ranked subset satisfying this threshold. This adapts the
+number of selected tokens to their importance distribution
+and the evidence remaining in each frame.
+We process frames in relevance order until the readout
+budgetLis reached, counting both visual and formatting
+tokens. Finally, we </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Readers and Benchmarks.We use Qwen2.5-VL-7B [1]
+as the default frozen reader for experiments and ab-
+lations. We evaluate on four long-video benchmarks:
+LVBench [68], the long splits of LongVideoBench [72], the
+long-video subset of Video-MME [14] (without subtitles),
+and TimeScope [99]. We also evaluate on two streaming
+benchmarks: OVO-Bench [35] (backward-tracing and real-
+time tasks) and StreamingBench [38] (real-time visual un-
+derstanding). All memories are constructed without access
+to future questions. Streaming questions access memory at
+their timestamps, while offline questions are answered after
+processing the full video. The supplement provides bench-
+mark details and results across model sizes and architec-
+tures, including LLaV A-OneVision [30] and Gemma [16].
+Baselines.We compare against visual-memory methods:
+SimpleStream [54], KeyRec [9], CausalMem [56], and
+SA VEMem </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[73]. We also consider KV-cache-based meth-
+ods: InfiniPot-V [27], StreamingTOM [7], ReKV [10],
+StreamKV [8], and MuKV [77].
+Implementation Details.By default, we sample frames
+at 1 fps and resize them to approximately448×448pix-
+els while preserving aspect ratio, yielding about 256 visual
+tokens per frame, each of dimensionD= 3,584. For re-
+trieval, we use frozen LongCLIP-B/16 [90] with square-
+padded frames. We fit the PCA basis (d= 512) on visual
+tokens from 50 randomly selected short and medium Video-
+MME videos. Each PCA component is uniformly quantized
+to 8 bits over±3standard deviations. We select the qual-
+ity floore 0 = 0.5and readout shareρ= 0.8using 600
+questions from 200 short and medium Video-MME videos.
+The writer uses eight prefix lengthsR=
+{32,64,128, . . . ,4,096}bits, with memory headroom
+η= 0.9. Each token requiresb tok = 24bits of metadata
+for its importance, spatial </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In our main experiments, we compare visual-memory meth-
+ods under matched storage and readout budgets. Since some
+baselines pass their entire memory to the reader, we set the
+storage budgetBto the nominal size ofLfull-precision
+visual tokens:L={1,000,2,000,4,000}corresponds to
+B={7.2,14.3,28.7}MB. We include two references: an
+uncapped memory that stores all visual tokens but uses
+our query-conditioned readout, and hindsight Uniform sam-
+pling, which accesses the full video at query time. Follow-
+ing SimpleStream [54], we additionally evaluate a Mem-
+ryoshka variant with the four most recent frames included
+in its readout. Tab. 1 shows two main trends:
+•Long-video Understanding.Memryoshka outperforms
+all bounded visual-memory baselines across four long-
+video benchmarks at every budget. It also matches or
+outperforms the uncapped reference across the three bud-
+gets. For perspective, </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>one hour of video at 1 fps requires
+about 6.6 GB of full-precision storage, compared with
+just 7.2 MB for Memryoshka. Gains over CausalMem are
+particularly large on TimeScope (28.9–33.9points) and
+LVBench (12.3–14.1points), where long-term evidence
+matters most. Even at 7.2 MB, Memryoshka matches or
+exceeds all baselines at 28.7 MB on these benchmarks.
+•Streaming Understanding.On OVO-Bench and
+StreamingBench, methods favoring recent frames per-
+5
+Table 1.Comparison at matched memory and readout. Each budget block compares methods under the specified memory storage and
+readout budgets. No-cap references use unrestricted memory storage but the same readout budget, and are excluded from ranking. The +4
+recent frames variant always includes the four most recent frames in the readout.Boldand underlining indicate the best and second-best
+results within each budget, respectively. †Requires </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>access to the full past video.
+Method LVBench LongVideoBench Video-MME TimeScope OVO-Bench StreamingBench Avg.
+Memory Budget: 7.2 MB — Readout Budget: 1,000
+Base model (Full-Memory) 44.5 54.4 49.6 85.6 52.5 69.9 59.4
+Uniform† 30.1 41.8 43.6 27.8 57.0 76.2 46.1
+SimpleStream [54] 27.2 39.9 41.5 24.4 62.3 78.1 45.6
+KeyRec [9] 27.2 41.0 39.8 24.4 62.4 77.5 45.4
+CausalMem [56] 33.4 46.6 45.2 57.2 61.8 78.3 53.8
+SA VEMem [73] 27.9 36.2 40.0 26.164.679.8 45.8
+MEMRYOSHKA 45.7 52.3 50.1 86.153.2 70.6 59.7
+MEMRYOSHKA+ 4 recent frames 45.5 51.4 50.1 84.4 60.3 80.1 62.0
+Memory Budget: 14.3 MB — Readout Budget: 2,000
+Base model (Full-Memory) 46.9 56.4 50.8 94.4 54.9 72.9 62.7
+Uniform† 34.4 47.0 49.7 41.1 57.4 77.3 51.2
+SimpleStream [54] 27.8 41.7 42.7 30.0 63.0 79.8 47.5
+KeyRec [9] 27.9 42.9 41.3 24.4 61.9 78.7 46.2
+CausalMem [56] 35.1 49.5 45.9 60.0 62.7 80.3 55.6
+SA VEMem [73] 28.9 39.0 41.1 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>32.264.281.1 47.8
+MEMRYOSHKA 48.4 58.752.4 93.954.7 73.0 63.5
+MEMRYOSHKA+ 4 recent frames 47.2 57.5 52.6 88.9 59.7 81.6 64.6
+Memory Budget: 28.7 MB — Readout Budget: 4,000
+Base model (Full-Memory) 49.4 58.2 52.7 95.0 56.6 76.0 64.6
+Uniform† 36.5 48.9 53.1 47.2 59.4 79.4 54.1
+SimpleStream [54] 30.7 44.0 43.3 30.0 61.2 80.2 48.2
+KeyRec [9] 29.6 43.3 42.2 27.8 61.8 79.9 47.4
+CausalMem [56] 35.6 52.3 45.4 64.4 62.4 80.7 56.8
+SA VEMem [73] 32.1 43.4 43.0 37.264.580.9 50.2
+MEMRYOSHKA 49.7 58.053.7 95.0 56.6 76.1 64.8
+MEMRYOSHKA+ 4 recent frames 50.0 56.9 54.2 95.6 59.4 81.6 66.3
+form better, suggesting that many questions depend on re-
+cent observations as also observed by SimpleStream [54].
+This also limits similarity-based retrieval in both Mem-
+ryoshka and the uncapped reference. Simply adding the
+four most recent frames improves Memryoshka by2.8–
+9.5points across the two benchmarks, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In Sec. 4.2, we match the storage budget to the full-
+precision readout size. Here, we instead fix the storage
+budgetBand vary the readout budgetL. KeyRec [9] and
+SA VEMem [73] also support separate storage and readout
+budgets, making them natural baselines for this comparison.
+Unlike these methods, Memryoshka additionally adapts the
+precision of stored evidence.
+Fig. 3a compares these methods on LVBench with a
+fixed 100 MB storage budget and readout sizes from 1,000
+to 8,000 positions. Memryoshka improves from 44.9% to
+50.5%, while KeyRec and SA VEMem remain below 33%.
+The released SA VEMem implementation limits storage to
+approximately 28 MB; we also remove this limit to allow
+100 MB, but accuracy reaches only 36.3%. These results
+show that Memryoshka makes substantially better use of the
+available memory and readout budgets.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare Memryoshka with streaming KV-cache meth-
+ods [7, 8, 10, 27, 77]. These methods process incoming
+frames through the LLM, retaining KV states for reuse at
+question time. For Qwen2.5-VL-7B, each full-precision
+KV-cache position requires 57.3 KB, compared with 7.2 KB
+per visual token. We evaluate all methods on LVBench
+using their released implementations (Fig. 3b). KV-cache
+methods achieve 31.6–40.4% accuracy while storing 1.1–</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>just 7.2–28.7 MB, outperforming the strongest baseline by
+5.3 points with roughly 450×less storage.
+6
+Table 2.Temporal coverage vs. fidelity.LVBench results with a 1,000-position readout. All use the same writer.Framesis the percentage
+of retained frames, andTok.is average tokens per retained frame.Oracleuses annotated evidence timestamps, whileLongCLIPuses query
+similarity; both report QA accuracy (%). For Memryoshka, bits/token gives the range of average code lengths across budgets.Boldmarks
+the best accuracy. Memryoshka adapts precision across budgets, matching or exceeding the best fixed code in five of six settings.
+Representation Bits/token Storage cap: 1.8 MB Storage cap: 7.2 MB Storage cap: 28.7 MB
+Retained Retrieval Retained Retrieval Retained Retrieval
+Frames Tok. Oracle LongCLIP Frames Tok. Oracle LongCLIP Frames Tok. Oracle LongCLIP
+Fixed-rate PCA codes
+512 components×8 bits </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Under a fixed storage budget, greater temporal coverage
+comes at the cost of representation fidelity. We study this
+trade-off on LVBench, whose annotated evidence times-
+tamps allow us to evaluate retrieval using the ground-truth
+evidence locations. We compare fixed-rate PCA codes,
+fixed-length nested codes, and Memryoshka&#x27;s adaptive allo-
+cation, all using the same writer. We report frame retention,
+tokens per retained frame, and accuracy with both Long-
+CLIP and oracle retrieval, each under a 1,000-position read-
+out budget. The oracle uses evidence timestamps to select
+among frames still available in memory, helping separate
+retrieval errors from storage limitations.
+Tab. 2 shows that the best fixed precision depends on the
+storage budget. At 1.8 MB, a full 4,096-bit PCA code re-
+tains only 6.5% of frames and achieves 36.8% accuracy,
+while a 512-bit nested code retains 12.0% and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reaches
+43.0%. At 28.7 MB, however, the best fixed length in-
+creases to 1,024 bits. Memryoshka achieves 43.2–47.1%
+accuracy across these budgets without choosing a fixed
+length, matching or exceeding the best fixed code in five of
+six budget–retrieval settings and trailing by only 0.2 points
+in the sixth. Similar results with oracle retrieval suggest that
+the benefit comes from better allocation of stored evidence,
+rather than retrieval quality alone.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Robot policy.Some robot tasks require execution his-
+tory [6]. SimpleMemVLA [86] conditions on video history
+and current observations, storing up to 23.4 MiB of visual
+features for a 60-second window and reading at most 4,800
+visual tokens for prediction. We integrate Memryoshka to
+compress memory and retrieve evidence beyond this win-
+7
+Memryoshka Standard Policy (14,340 KiB) Uniform History (14,392 KiB)
+40
+60
+80
+100
+64 128 256
+Success Rate (%)
+Storage Cap per Episode (KiB)
+(a) Robot policy: SimpleMemVLA on RMBench.
+Memryoshka Uniform Native Input (1,104 MB)
+25
+30
+35
+40
+7.2 28.7 114.7
+Accuracy (%)
+Memory per Video (MB)
+33.7 33.6
+37.5
++7.2
+pp (b) Audio and video: Qwen2.5-Omni-7B on LVOmniBench.
+Figure 4.Beyond video question answering.(a) Success rate of SimpleMemVLA [86] with Memryoshka codes under per-episode storage
+caps (95% confidence intervals). (b) Accuracy at matched nominal </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory budgets; the native input uses its median memory footprint.
+Memryoshka maintains strong performance under high compression across both settings.
+dow. We include a hindsight Uniform baseline sampling
+120 frames from the episode, matching the model&#x27;s vi-
+sual context size. Fig. 4a compares them on 100 matched
+episodes across ten RMBench tasks [6]. With 256 KiB of
+storage (56×less than the baseline), Memryoshka achieves
+95% success, compared with 94% for SimpleMemVLA and
+92% for hindsight Uniform. This shows that Memryoshka
+supports efficient robot memories while maintaining strong
+performance under high compression.
+Audio-visual.We extend Memryoshka to audio-visual
+QA with Qwen2.5-Omni-7B [79] on LVOmniBench [63].
+We apply the same coding approach to audio, fitting a sepa-
+rate PCA basis on short and medium Video-MME audio. A
+shared price per bit allocates memory across both </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We examine the writer components and sensitivity to the
+quality floor and readout coverage on LVBench and the
+long split of Video-MME, at 1.8 and 7.2 MB with a 1,000-
+position readout (Tab. 3).
+Writer Utility.We ablate token importanceα t,i, frame
+noveltyν t, and the prefix valuee(r). Removing importance
+or novelty reduces LVBench accuracy by 2.3–4.2 points,
+showing the value of allocating storage across both tokens
+and frames. Replacinge(r)with a linear function reduces
+LVBench accuracy by 4.2–6.4 points, highlighting the im-
+portance of valuing early bits more highly. The effects are
+generally smaller on Video-MME.
+Table 3.Ablations and parameter sensitivity.QA accuracy
+(%) on the long split of Video-MME and LVBench, with a 1,000-
+position readout. Each variant is compared with the default Mem-
+ryoshka (blue).
+Configuration Video-MME LVBench</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MEMRYOSHKA(default) 50.2 50.1 43.2 45.7
+Writer utility (component ablations)
+Without importance (αt,i = 1) 48.1 49.3 39.1 43.4
+Without novelty (νt = 1) 48.9 49.6 39.0 42.8
+Lineare(r) 49.3 50.0 36.8 41.5
+Quality floor (sensitivity)
+e0 = 0 43.1 44.4 38.8 37.0
+e0 = 0.3 48.9 48.8 41.0 45.6
+e0 = 0.7 51.1 51.1 39.9 43.8
+e0 = 0.9 50.7 50.0 38.9 41.5
+Readout coverage (sensitivity)
+ρ= 0.5 50.1 50.8 39.2 42.8
+ρ= 0.7 50.1 49.8 42.4 43.4
+ρ= 1 49.6 49.0 43.2 45.8
+Quality Floor.The floore 0 balances coverage and fi-
+delity. Without it, more tokens are stored at very low pre-
+cision, but accuracy drops by 4.4–8.7 points. Higher floors
+favor fidelity, slightly improving Video-MME while reduc-
+ing LVBench accuracy. Our defaulte 0 = 0.5is within 1.0
+point of the best tested value across all four settings.
+Readout Coverage.The thresholdρcontrols how many
+tokens are read per retrieved frame. Lower values </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Eq.(5),
+maximizesU(M)−θbits(M)over all memories formed
+from the observed frames. The resulting memoryM ⋆(θ)
+has the highest utility among all memories of at most
+bits(M⋆(θ))bits.
+Proof.The objective is a sum over frames. A dis-
+carded frame contributes zero. A kept frame contributesP
+i
+
+ut,i(ot,i)−θc(o t,i)
+
+−θβ, in which each token term
+is maximized independently byo ⋆t,i(θ), giving Pi πt,i(θ)−
+θβ. Keeping the frame is therefore optimal exactly when
+this value is positive, which is Eq. (6). The second claim
+14
+follows from Everett&#x27;s theorem [12]: a memory with no
+more bits and a higher utility would also have a higher value
+ofU−θbits.
+Sincee(r)increases withrand the costc(r) =r+b tok
+grows linearly, the chosen prefix length is a nondecreasing
+function of the ratio between the token weightαt,iνt and the
+price. At any price, important tokens in novel frames keep
+longer codes, and a </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>higher price can only shorten them.
+Raising the Price.The writer never lowers the price, and
+a price increase never requires the original frames:
+Proposition 3(Price increases only truncate).Letθ ′ ≥θ,
+and count∅as the shortest option. (i) For every token,
+o⋆t,i(θ′)is no longer thano ⋆t,i(θ). (ii) Every frame discarded
+atθis also discarded atθ ′. (iii) Re-decidingM ⋆(θ)at
+θ′, with each stored token restricted to prefixes of its stored
+code, yieldsM ⋆(θ′).
+Proof.(i) Leto=o ⋆t,i(θ)ando ′ =o ⋆t,i(θ′), and suppose
+c(o′)&gt; c(o). Since the tie rule would choose the shorter
+oatθ ′ on equal surplus,o ′ must be strictly better there:
+u(o′)−u(o)&gt; θ ′c(o′)−c(o)  ≥θ c(o′)−c(o) . Then
+o′ is strictly better thanoatθas well, which contradicts
+the choice ofo. (ii) Each surplusπ t,i(θ)is a maximum of
+functions that do not increase withθ, so it does not increase,
+whileθβdoes not decrease. A frame with </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We select the quality floore 0 and readout shareρusing a
+validation set of 600 questions from 200 short and medium
+Video-MME videos, with no video overlap with our eval-
+uation sets. We selecte 0 = 0.5as it achieves the highest
+mean accuracy across memory budgets of 0.9 and 1.8 MB
+among{0.3,0.4,0.5,0.6,0.7}, with all other values within
+one point. We selectρ= 0.8as it performs best among
+{0.7,0.8,0.9}.
+C. Baselines and Benchmarks</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tab. 10 summarizes 30 settings: two readers, three storage
+caps, and five evaluation conditions per reader. The ref-
+erence is the best of six fixed lengths (128–4,096 bits), se-
+lected separately for each setting in hindsight. Memryoshka
+has the highest mean accuracy for both readers and stays
+within 0.6 points of this reference in all 30 settings. Its over-
+all mean of 57.3% exceeds the strongest single fixed length
+(512 bits, 56.2%) by 1.1 points.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +575,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

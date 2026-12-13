@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>AutoMaster: Autonomous Post-Training by Making the Same Model a Better Teacher</h1>
           <p class="hero-copy">Guoxin Chen, Shuang Sun, Fanzhe Meng, Xinyu Tang, Ruihua Song, Wayne Xin Zhao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,273 @@
             <p>Task success alone does not specify which behaviors post-training should reinforce. Even successful teacher trajectories can contain unsupported assumptions, unproductive repetition, or superficial verification. We propose Skill-FT (Skill-Guided Fine-Tuning), which uses natural-language skills to suppress undesirabl...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study offers a rigorous, well-controlled experimental design with thorough ablations isolating prompt guidance from data curation. The claims are fully backed by objective benchmark verifiers and robust uncertainty metrics.</p>
+      <p>The manuscript acknowledges exploratory variance across rounds, performance dependency on student capacity (showing weaker or less consistent gains for smaller 4B models where confidence intervals on search and SWE cross zero), and the requirement for execution sandbox infrastructure.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:51:58.856813+00:00.</p>
+        <p>Coverage: 65426 of 65426 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AutoMaster: Autonomous Post-Training by Making
+the Same Model a Better Teacher
+Guoxin Chen*, Shuang Sun *, Fanzhe Meng *, Xinyu Tang,
+Ruihua SongB and Wayne Xin Zhao B
+1Gaoling School of Artificial Intelligence, Renmin University of China
+Task success alone does not specify which behaviors post-training should reinforce. Even successful
+teacher trajectories can contain unsupported assumptions, unproductive repetition, or superficial
+verification. We propose Skill-FT (Skill-Guided Fine-Tuning), which uses natural-language skills
+to suppress undesirable habits and elicit underrepresented effective behaviors during teacher roll-
+outs, then fine-tunes a student model on the resulting trajectories. We introduce AutoMaster, an
+autonomous post-training system in which an LLM agent develops these interventions through
+trajectory analysis, skill design, data selection, and feedback from rollouts </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and evaluation. Across
+Terminal, Search, and software engineering tasks with 4B and 9B student models, AutoMaster im-
+proves mean performance over Vanilla SFT on successful unguided teacher trajectories by 1.42–8.99
+percentage points, with the teacher, task pool, training set size, and SFT recipe held fixed. Together
+with the ablations and trajectory analyses, these results suggest that behavioral shaping can make
+a fixed model a more effective teacher. We further find that retaining skill instructions during SFT
+yields higher mean performance than removing them across all six settings, despite their absence at
+evaluation and identical supervised outputs. These findings suggest that preserving skill context as
+part of a training demonstration can support better behavioral internalization.
+∗Equal Contributions. BCorresponding authors.Date:Nov. 20, 2026.
+a Same model, better </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>where
+it is applied, or select different demonstrations in the next round.
+We evaluate AutoMaster on terminal, search, and software engineering tasks with Qwen3.5-4B
+and Qwen3.5-9B (Qwen Team, 2026) as students. With the teacher, training task pool, number of
+demonstrations, and SFT recipe held fixed, AutoMaster improves mean performance over Vanilla
+SFT on successful unguided teacher rollouts by 1.42–8.99 percentage points across the six settings.
+Removing either skill guidance or agent-directed selection lowers performance in every setting. The
+full method also outperforms SFT on unguided demonstrations matched by task ID and per-task
+sample count, showing that matching the training tasks alone does not recover the full gains.
+These comparisons revealpost-training headroom that Vanilla SFT on successful unguided rollouts leaves
+untapped. By using Skill-FT to shape what the teacher </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>settings
+show that retaining skill instructions in the SFT input improves student performance by 2.15–
+4.01 percentage points even without test-time skills. This suggests that preserving the context
+behind supervised reasoning and actions can support better behavioral internalization.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ready
+for SFT
+Outer loop
+Training &amp; evaluation
+Skills retained
+Student model Fine-tuned student Model evaluation
+Student evaluation feedback
+Supervised fine-tuning No skill guidance
+AutoMaster LLM agent Orchestrates both loops
+Node = action
+Bad behavior
+Good behavior
+Skill design &amp; data curation
+within fixed pool
+Skills Task subsets
+Skill 1 D1
+Skill 2 D2
+Skill 3 D3
+Needs
+refinement
+Figure 2. Overview of AutoMaster.An LLM agent designs skills for subsets of a fixed training
+task pool and tests them in pilot teacher rollouts. It refines the skills as needed, runs promising
+interventions on larger batches, and selects demonstrations for SFT. In each outer-loop round, the
+student is trained from the same initial checkpoint, with any skill instructions used by the teacher
+retained in the training input. The student is evaluated without generated skills.
+to use for training. In the outer </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To shape the behavioral patterns represented in training trajectories, we guide the teacher with
+natural-language skills. These skills are designed to suppress undesirable habits and elicit effective
+behaviors that are underrepresented in unguided rollouts. A skill specifies how to reason or act in
+relevant situations and may include behavioral principles, concrete procedures, or domain-specific
+knowledge. Skills can be shared across tasks or combined to address different aspects of the same
+task. For a task x, let s denote the combined text of the selected skills. We append s to the base
+system promptpand generate a trajectory through interaction with the task environment:
+τ∼Rollout(π T,x;p⊕s), (1)
+where πT denotes the teacher model and ⊕ denotes text concatenation. This guidance conditions
+the teacher&#x27;s reasoning and actions during execution, enabling behavioral interventions even </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+tasks it already solves.
+To internalize the demonstrated behaviors, we fine-tune the student on selected teacher trajectories
+using standard SFT. For each trajectory, we retain the original system prompt, including any skill
+instructions, so the student sees the same instructions that guided the teacher. At evaluation, the
+student follows the benchmark&#x27;s official protocol without the generated skills.
+4
+AutoMaster: Autonomous Post-Training by Making the Same Model a Better Teacher
+LLM agent
+Skill	design	·	trajectory	analysis	·	data	selection
+Docker Linked experiment records
+Skills Rollout	trajectories Training	set Checkpoint Evaluation
+access	history
+MCP service
+Tools: Read	data Submit	rollout Submit	SFT
+tool	calls	/	results
+Data pool
+Tasks
+Initial	trajectories
+Rollout service
+Teacher	API
+Teacher	harness
+model	calls
+Training and evaluation service
+SFT service
+GPU	training
+Execution </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The outer loop evaluates the student trained on the demonstrations selected in each round. In round
+r, the inner loop produces a training set Dr. SFT starts from the same initial student checkpoint θ0
+in every round:
+θr =SFT(θ 0,D r). (2)
+The agent receives both scores and trajectories from evaluating θr without generated skills. Scores
+summarize how well the student performs, while trajectories let the agent inspect how it handled
+individual tasks. The agent can compare these observations with earlier skills, teacher rollouts,
+and training sets to decide whether to revise a skill, change its task coverage, or select different
+demonstrations in the next round. This experiment history carries forward, while each student is
+trained fromθ 0.
+5
+AutoMaster: Autonomous Post-Training by Making the Same Model a Better Teacher</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and Task Pools.We evaluate Terminal, Search, and software engineering (SWE) tasks
+using Terminal-Bench 2.1 (Merrill et al., 2026), BrowseComp (BC; using the Lite-185 subset released
+by Traverse) (Wei et al., 2025; Ma et al., 2026), and Doc2Repo (Chen et al., 2026b), respectively. For
+each domain, we randomly sample 1,000 training tasks from public datasets (Meng et al., 2026;
+Deng et al., 2026; Zhao et al., 2026b) to form a fixed task pool shared across all methods.
+Models and Baselines.We use Qwen3.5-4B and Qwen3.5-9B (Qwen Team, 2026) as students.
+Across all experiments, the LLM agent runs in Codex with GPT-6 Astra (OpenAI, 2026) at xhigh
+reasoning effort, while DeepSeek-V4-Pro-Preview (DeepSeek-AI, 2026) serves as the teacher at high
+reasoning effort. We compare againstBase, the student without additional fine-tuning, andVanilla
+SFT, which performs standard SFT on 512 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectories randomly sampled from successful unguided
+teacher rollouts on the shared task pool.
+Training and Evaluation.For AutoMaster, the agent starts with trajectories generated by the
+initial student and the unguided teacher on the training task pool, with a budget of five outer-loop
+rounds. Across all settings, each training run starts from the corresponding initial checkpoint
+and performs full-parameter SFT on 512 trajectories for three epochs, with a learning rate of 10−5
+and a global batch size of 32. We evaluate final-epoch checkpoints without generated skills using
+domain-specific harnesses (Meng et al., 2026; Sun et al., 2026; Chen et al., 2026b), with identical
+settings across methods within each domain. We measure task accuracy on Terminal-Bench 2.1 and
+BC and mean test pass rate on Doc2Repo, reporting mean ± SD over three evaluation runs per
+checkpoint. Further </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>experimental details are provided in Appendix A.
+6
+AutoMaster: Autonomous Post-Training by Making the Same Model a Better Teacher
+Table 1. Main results with Qwen3.5-4B and Qwen3.5-9B. We report task accuracy for Terminal-
+Bench 2.1 and BrowseComp, and mean test pass rate for Doc2Repo, all in percent (higher is better).
+Results are mean ± SD over three evaluation runs per checkpoint. Bold marks the highest mean in
+each column.∆gives the gain over Vanilla SFT in percentage points.
+Terminal-Bench 2.1 BrowseComp Doc2Repo
+Method 4B 9B 4B 9B 4B 9B
+Base 15.73±2.25 25.47±2.59 33.69±0.82 35.50±2.72 21.39±2.61 33.42±1.60
+Vanilla SFT 22.47±1.12 26.59±1.30 43.24±0.54 46.85±2.98 32.30±4.00 36.05±3.89
+AutoMaster 28.09±2.2535.58±1.3046.13±2.9851.53±1.2533.72±3.5840.79±3.21
+∆over Vanilla SFT+5.62+8.99+2.88+4.68+1.42+4.74</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 shows that AutoMaster achieves the highest mean score across all six benchmark–model
+comparisons. Vanilla SFT improves over Base in every setting, demonstrating the effectiveness
+of learning from successful teacher trajectories. Building on this baseline, AutoMaster yields
+further gains of 1.42–8.99 percentage points with the same training set size and SFT recipe. Paired
+confidence intervals for these gains are reported in Appendix A.6. The gains are larger for the 9B
+model than for the 4B model across all three domains.
+On Terminal-Bench 2.1, Vanilla SFT raises the 9B student&#x27;s accuracy from 25.47% to 26.59%. With the
+same teacher, training task pool, number of demonstrations, and SFT recipe, AutoMaster reaches
+35.58%.The modest gain from imitating successful unguided rollouts therefore understates what this student
+can learn from the same teacher: changing how demonstrations </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To understand how AutoMaster improves on Vanilla SFT, we separately ablate skill guidance and
+data selection. Inw/o Skill Guidance, the LLM agent selects training trajectories from unguided
+teacher rollouts. Inw/o Data Selection, the agent designs and refines skills for a fixed, randomly
+sampled subset of training tasks, without agent-directed trajectory selection. Both variants retain
+autonomous experimentation with the same teacher, task pool, training set size, and SFT recipe.
+Removing either component lowers mean performance in all six settings, but their relative con-
+tributions vary (Figure 4). On Terminal-Bench 2.1 with the 4B student, skill guidance without
+agent-directed selection yields higher mean accuracy than selection from unguided rollouts (20.22%
+versus 17.60%). Both fall below Vanilla SFT (22.47%), whereas the full method reaches 28.09%. On
+BrowseComp at the same model </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>size, the ordering reverses: selection from unguided rollouts yields
+45.77%, compared with 43.78% for guidance without selection. One possible explanation is that the
+value of selection depends on what the teacher already demonstrates: selection can favor trajectories
+that exhibit useful behaviors, while guidance can elicit behaviors that are rare in unguided rollouts.
+To test whether the choice of training tasks alone explains the gains, we constructTask-Matched SFT
+from unguided rollouts by the same teacher, matching both the task IDs and the per-task sample
+counts of AutoMaster&#x27;s final training set. With task composition held fixed, AutoMaster achieves
+higher mean scores in all six settings, by 1.08–10.11 percentage points. Across the four Terminal
+and Search training corpora, both the unguided rollout and the selected AutoMaster demonstration
+7</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We investigate how to help the student internalize skill-guided behaviors. Specifically, we examine
+whether the skill instructions used to guide teacher rollouts should be retained during fine-tuning.
+We compareKeep, which retains these instructions in the training input, withRemove, which omits
+them. Both conditions use the same trajectories and SFT recipe. All models are evaluated without
+generated skills, following the official evaluation protocols.
+Removing the skill instructions leaves the supervised reasoning, responses, and tool calls unchanged
+while making the training prompt more like the evaluation prompt, which contains no generated
+skills. Yetstudents perform better when the training input retains the instructions that guided the teacher.
+Across all six settings,KeepexceedsRemovein mean score by 2.15–4.01 percentage points (Figure 6).
+Figure 7 illustrates a possible </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>explanation. In (a), the teacher consults the skill to decide whether the
+9
+AutoMaster: Autonomous Post-Training by Making the Same Model a Better Teacher
+4B 9B
+0
+10
+20
+30
+40
+Accuracy (%) +3.00
++3.75
+(a) Terminal-Bench 2.1
+4B 9B
+0
+10
+20
+30
+40
+50
+60
+Accuracy (%) +3.60 +2.34
+(b) BrowseComp
+4B 9B
+0
+10
+20
+30
+40
+50
+Pass rate (%) +4.01
++2.15
+(c) Doc2Repo
+Remove Keep
+Figure 6. Retaining skill instructions during SFT improves performance without test-time skills.
+Both conditions use the same teacher trajectories and SFT recipe. Keep retains the skill instructions
+in the training input, whereas Remove omits them. All students are evaluated without skills under
+the official benchmark protocols. Bars show mean scores over three evaluation runs per checkpoint,
+circles show individual runs, and error bars indicate ±1 SD. Labels give the gain of Keep over
+Remove in percentage points.
+a Applying a </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Having examined how skill context affects learning from teacher demonstrations, we next investi-
+gate how AutoMaster develops the interventions used to generate and curate those demonstrations.
+The agent draws on accumulated rollout and training feedback to explore alternative behavioral
+hypotheses and intervention strategies.
+Figure 8 shows that continued experimentation identifies higher-performing candidates in all six
+benchmark–model settings. The highest mean scores occur in rounds two through four, exceeding
+first-round performance by 2.16–4.87 percentage points. Variation across rounds is consistent with
+the exploratory protocol: the agent continues to investigate alternative interventions after finding a
+strong candidate, without requiring each trial to improve on its predecessor. On BrowseComp-9B,
+mean accuracy remains near 49% for the first three rounds before reaching 51.53% </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each SFT run, we evaluate the checkpoint saved at the end of the third epoch without generated
+skills. We follow each benchmark&#x27;s official evaluation protocol using the domain-specific harnesses
+listed in Table A1. Inference and execution settings are identical across methods within each
+domain. These benchmark evaluations provide scores and execution trajectories for subsequent
+experimentation.
+Across all domains, we use a temperature of 1.0, a top-p of 0.95, a maximum of 65,500 tokens per
+model response, and a limit of 600 execution steps per task. The per-task agent time limit is three
+hours for Terminal-Bench 2.1 and four hours for Doc2Repo. No overall task time limit is imposed
+for BrowseComp.
+At the end of autonomous experimentation, AutoMaster selects a checkpoint based on the accu-
+mulated evaluation feedback and records its choice in a final report. For all methods, we </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>summarize variation across tasks or repositories for the
+reported checkpoints and recorded evaluations.
+Table A6. Paired performance gains over Vanilla SFT.∆ denotes the mean gain of AutoMaster over
+Vanilla SFT. Gains and pointwise 95% bootstrap confidence intervals are reported in percentage
+points and computed from unrounded scores. N denotes the number of evaluation tasks, or
+repositories for Doc2Repo.
+Benchmark ModelN∆95% CI
+Terminal-Bench 2.1 4B 89+5.62[1.12, 10.49]
+9B 89+8.99[2.25, 16.10]
+BrowseComp 4B 185+2.88[−1.08, 6.85]
+9B 185+4.68[0.72, 8.83]
+Doc2Repo 4B 50+1.42[−1.94, 5.33]
+9B 50+4.74[0.65, 8.93]
+Table A6 shows positive mean gains across all six benchmark–model settings. For the 4B model, the
+confidence interval lies entirely above zero on Terminal-Bench 2.1, while the smaller mean gains on
+BrowseComp and Doc2Repo have intervals that include zero. For the 9B model, mean </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gains range
+from 4.68 to 8.99 percentage points, and the lower bounds of all three 95% confidence intervals are
+positive, providing consistent paired evidence of improvements across domains.
+B Skills Generated by AutoMaster
+This section presents four skills generated by AutoMaster and used in the teacher trajectories
+analyzed in Sections 5.1 and 5.2. They illustrate how behavioral objectives are translated into
+instructions specifying conditions of application, concrete procedures, and domain-specific knowl-
+edge.
+Skill instructions are reproduced verbatim, with formatting adapted and metadata and enclosing tags omitted.
+The numerical and grammar instructions are shown in full. [...] marks omitted passages in the search and
+contract instructions.
+Evidence–claim consistency.This skill links completion claims to executable numerical checks and
+requires the specified acceptance criterion </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +339,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

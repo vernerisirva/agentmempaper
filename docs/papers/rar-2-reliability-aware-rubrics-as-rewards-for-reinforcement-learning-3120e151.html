@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>RAR^2: Reliability-Aware Rubrics as Rewards for Reinforcement Learning</h1>
           <p class="hero-copy">Zhangyue Yin, Yufei Huang, Xiong Kuang, Zongwei Li, Hao Ma, Jirui Yang, Boyang Liu, Qiushi Sun, Helena Shunhua Zhao, Ming Zhang, Shihan Dou, Tao Gui, Xuanjing Huang, Jianfeng Yan, Fengzong Lian</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,212 @@
             <p>LLMs are increasingly deployed across open-ended tasks, where high-quality outputs must satisfy multiple, task-specific criteria. Rubric-based evaluation makes these criteria explicit and is used to assess complex outputs in specialized, high-stakes domains. The Rubrics as Rewards (RaR) framework extends this approa...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study addresses a concrete, well-motivated problem in LLM rubric rewards with sound Bayesian variance decomposition, thorough ablation studies, and independent human corroboration.</p>
+      <p>The work notes reliance on repeated judge rollouts (K=5), which incurs additional computational overhead mitigated by parallelization, and observes degradation when filtering thresholds are set excessively high.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T01:03:58.624115+00:00.</p>
+        <p>Coverage: 68038 of 68038 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>standard RaR implicitly assumes noise-free
+rubric verdicts and therefore cannot distinguish genuine differences between responses from those
+induced by unstable judgments. To address this limitation, we proposeReliability-Aware Rubrics as
+Rewards(RAR 2).RAR 2 measures stability through within-response variance and discrimination
+through between-response variance. A Beta–Binomial random-effects model then assesses whether
+each rubric&#x27;s apparent discrimination is supported by stable judgments, and a reliability gate
+filters out rubric signals that lack such support. Experiments show thatRAR2 achieves the best
+performance across models of different sizes and diverse tasks. Additional analyses demonstrate
+thatRAR 2 deliversconsistentperformancegainsacrossjudgereasoning-effortsettingsandimproves
+agreement with expert assessments across judge models.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across responses.RAR2 targets this stable, discriminative signal
+while filtering apparent contrast caused by inconsistent judgments.
+How can we provide stable and discriminative rubric-based reward signals for reinforcement
+learning?
+To address this challenge, we introduceReliability-Aware Rubrics as Rewards(RAR 2), a novel
+method for selecting rubric signals that are both stable and discriminative. Leveraging multiple
+evaluations under a fixed judge protocol,RAR2 assesses judgment stability from within-response
+variance and response discrimination from between-response variance. Because direct variance
+estimatesareimpreciseforsmallresponsegroups,aBeta–Binomialrandom-effectsmodelestimatesthe
+posteriorreliabilityofeachrubric&#x27;sresponsecontrast.RAR 2 retainsrubricsignalswhosediscrimination
+is supported by stable judgments and filters unreliable signals from the training reward. The </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fix a rubric𝑟 and use the entries𝑣𝑔𝑘 of its verdict matrix𝑉𝑟. Summarize the𝐾 verdicts for response
+𝑦𝑔 by its positive-verdict count
+𝑛𝑔 :=
+𝐾∑︁
+𝑘=1
+𝑣𝑔𝑘,n:=(𝑛 1,...,𝑛 𝐺).(4)
+Thus one rubric is represented by a length-𝐺count vector rather than a three-index verdict tensor.
+For𝐺≥ 2and 𝐾≥ 2,RAR 2 fits each rubric independently with a Beta–Binomial random-effects
+model [21, 32]:
+𝑞𝑔|𝜇,𝜙 iid∼Beta(𝜇𝜅,(1−𝜇)𝜅 ), 𝜅=𝜙 −1−1,
+𝑛𝑔|𝜇,𝜙 ind∼BetaBinomial(𝐾,𝜇𝜅,(1−𝜇)𝜅 ).(5)
+Here𝜇 is the rubric&#x27;s mean judge pass probability across responses, while𝜙is the intraclass correlation
+between repeated verdicts for the same response. Under this parameterization, the concentration𝜅 is
+fully specified by𝜙 rather than estimated independently. Every rubric has its own(𝜇,𝜙) pair, and we
+keep omitting the index𝑟because each fit concerns a single rubric.
+For the fixed ensemble size𝐾, define rubric reliability as the fraction </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of variance in¯𝑣𝑔 attributable
+to stable differences between responses:
+𝜌𝐾 := Var(𝑞𝑔)Var(¯𝑣𝑔) = 𝐾𝜙1+(𝐾−1)𝜙 .(6)
+4
+RAR2: Reliability-Aware Rubrics as Rewards for Reinforcement Learning
+Algorithm 1Reliability-Aware Rubrics as Rewards
+Require: prompt𝑥, policy𝜋𝜃, rubricsetR={𝑟 1,...,𝑟 𝑀} withweights 𝑤𝑟, groupsize𝐺, judgmentsperresponse
+𝐾, threshold𝜏
+1:sample responses𝑦 1,...,𝑦 𝐺∼𝜋 𝜃(·|𝑥)
+2:collect binary verdicts𝑣 𝑔𝑘,𝑟 for every response, judgment, and rubric
+3:for all𝑟∈Rdo
+4:𝑛 𝑔,𝑟← ˝𝐾𝑘=1𝑣𝑔𝑘,𝑟 for𝑔=1,...,𝐺
+5:n 𝑟←(𝑛 1,𝑟,...,𝑛 𝐺,𝑟)
+6:𝑅 𝑟←ℙ(𝜌 𝐾≥ 12|n 𝑟)under the Beta–Binomial model
+7:ifevidence is insufficient or domain policy protects𝑟then
+8:𝑚 𝑟←1
+9:else
+10:𝑚 𝑟←𝕀[𝑅 𝑟≥𝜏]
+11:𝑊 𝑚← ˝𝑟∈R 𝑚𝑟 max(𝑤𝑟,0)
+12:if𝑊 𝑚 =0then
+13:𝑚 𝑟←1for every𝑟∈R
+14:𝑊 𝑚← ˝𝑟∈R max(𝑤𝑟,0)
+15:for𝑔=1,...,𝐺do
+16:𝑆 𝑔← 1𝐾𝑊𝑚 ˝𝑟∈R 𝑤𝑟𝑚𝑟𝑛𝑔,𝑟
+17: ¯𝑆← 1𝐺 ˝𝐺𝑔=1𝑆𝑔
+18:update𝜋 𝜃 from the relative credits{𝑆𝑔− ¯𝑆}𝐺𝑔=1</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let 𝜏∈( 0, 1) be the required posterior confidence and let𝑚𝑟∈{ 0, 1} indicate whether rubric𝑟 is
+retained.RAR 2 uses
+𝑚𝑟 =
+(
+1,if a fail-open safeguard applies,
+𝕀[𝑅𝑟≥𝜏],otherwise.
+(11)
+Fail-open safeguards retain a rubric when evidence is insufficient or when the rubric is protected
+for normative reasons. The threshold𝜏 controls the tradeoff between retaining noisy rubrics and
+discarding reliable rubrics. Because𝜌𝐾 =𝜎 2𝐵/(𝜎 2𝐵+𝜎 2𝑊/𝐾), the event𝜌𝐾≥ 12 is equivalent to𝜎2𝐵≥𝜎 2𝑊/𝐾.
+The gate therefore asks whether a rubric&#x27;s between-response contrast is at least as large as the judge
+noise that remains after averaging𝐾 verdicts, combining stability and discrimination in a single
+criterion, as detailed in Appendix A.3.
+Reliability-aware reward construction.For illustration, consider a group-relative update such as
+GRPO [28], which assigns credit by comparing rewards within the𝐺-response </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>five evaluation sets,Δ is the gain ofRAR2
+over RaR, and boldface marks the best result for each policy model. RaR averages𝐾 judgments per
+rubric and explicitly aggregates all rubrics.
+Method HealthBench PRBench $OneMillion-Bench Avg.
+Non-Hard Hard Global CN
+Qwen3-4Bpolicy model
+RaR 46.23±0.6139.56±0.3318.67±0.3523.57±0.8225.06±0.7930.62
+ARL47.17±0.7040.73±0.3019.22±0.2423.88±0.6925.49±0.7831.30
+POW3R47.66±0.5941.88±0.2019.88±0.2324.62±0.5126.44±0.7432.10
+RAR2 49.71±0.28 43.01±0.23 20.76±0.13 26.11±0.29 28.96±0.66 33.71
+Δvs. RaR +3.48 +3.45 +2.09 +2.54 +3.90 +3.09
+Qwen3-30B-A3Bpolicy model
+RaR 69.74±0.6447.46±0.7438.70±0.8131.04±0.7832.30±0.8943.85
+ARL70.33±0.9948.73±0.7239.24±0.7731.31±0.8933.18±0.8344.56
+POW3R71.96±0.6950.26±0.6539.71±0.5932.28±0.5733.83±0.7445.61
+RAR2 74.34±0.58 52.23±0.33 41.67±0.41 33.83±0.68 35.47±0.58 47.51
+Δvs. RaR +4.60 +4.77 +2.97 +2.79 +3.17 +3.66</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.HealthBench provides conversation-specific physician rubrics [3]. We construct a
+category-balanced split of 4,000 training and 1,000 test conversations. PRBench comprises 1,100
+expert-authored tasks in finance and law [1]. We split them evenly into 550 training and 550 test
+tasks and report results separately for the Non-Hard and Hard subsets, each pooled across the two
+domains. $OneMillion-Bench contains 400 expert-curated tasks across five professional domains [43].
+We use balanced training and test splits of 200 tasks each, with equal coverage of the five domains
+and the Global and CN subsets.
+Models and baselines.We evaluate Qwen3-4B-Instruct-2507 (Qwen3-4B) and Qwen3-30B-A3B-
+Instruct-2507 (Qwen3-30B-A3B) policies [22, 23, 36] with a gpt-oss-120b rubric judge [19]. All main
+experiments use high judge reasoning effort. We additionally evaluate Qwen3-4B on HealthBench </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+PRBench at low, medium, and high judge reasoning effort to measure sensitivity to this setting. We
+compareRAR 2 with three baselines. RaR [8] explicitly aggregates rubric verdicts without a reliability
+gate,ARL[ 13] optimizes one semantic rubric class at a time, andPOW3R[38] emphasizes rubrics
+that exhibit contrast across rollouts. All methods use𝐺= 16rollouts per prompt. For the rubric
+types in Figure 3, we determine each rubric&#x27;s discrimination and stability from its between-response
+and within-response variance, respectively, as specified in Appendix C.3. Appendix B details the
+experimental setup, and Table 2 lists the complete optimization settings. Appendix C.1 analyzes the
+choice of the hyperparameter𝜏, and Appendix C.2 compares the reliability gate with random rubric
+removal and a moment-based gate.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>incurs only a 2.9% training-time overhead on PRBench and a 1.6%
+overhead on HealthBench. Its runtime is comparable to those ofARLandPOW3R, within 1% of each
+on both benchmarks, and is even slightly shorter than that ofARLon HealthBench. This modest
+overheadstemsfromthemutualindependenceofjudgecalls, whichenablestheirconcurrentexecution.
+Consequently,RAR2 can estimate rubric reliability without a substantial increase in wall-clock time.
+ Finding 7. The training signal ofRAR2 reaches more than 95% agreement with human
+experts.
+Figures 6(b) and 6(c) compare the agreement between expert assessments and the learning signals
+produced by various judge models during training.RAR2 improves agreement for every judge–
+benchmark pair, with gains over RaR ranging from13.74%to23 .69%on PRBench and from10.96%
+to26.10%on HealthBench. Hy4 preview exhibits the largest improvement, with an agreement gain </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of
+26.10%on HealthBench. Agreement withRAR2 remains above95%across all eight settings, showing
+10
+RAR2: Reliability-Aware Rubrics as Rewards for Reinforcement Learning
+consistent gains across judge models. Agreement is computed on the same sampled rubric–response
+decisions for both methods. Appendix C gives the annotation protocol and further analyses.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We report the Expert Score on all benchmarks, following the rubric scoring rule of HealthBench
+[3] and PRBench [1]. For the𝑗-th test prompt𝑥𝑗, 𝑗= 1,...,𝑁 , let𝑦𝑗 be the policy response and let
+𝑐𝑟(𝑥𝑗,𝑦 𝑗) be the verdict on rubric𝑟 averaged over the test judgments. The prompt score𝑠𝑗 is𝑆RaR in
+Eq. 1 computed on the full rubric set, that is, the weighted sum of rubric verdicts divided by the total
+positive weight𝑊. The benchmark score, reported in percent, is
+Score=max
+n
+0, 1𝑁
+𝑁∑︁
+𝑗=1
+𝑠𝑗
+o
+.(26)
+The length penalty and the format reward are excluded from evaluation. All held-out results use one
+fixed protocol, regardless of the method or the training judge: the evaluation judge is gpt-oss-120b at
+high reasoning effort, each rubric is judged𝐾= 3times, and every method is scored on the complete
+rubric set with the gate disabled. In Figure 4, only the reasoning effort of the training judge </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PNQ PNR PNS PNT PNU PNV PNW PNX PNY
+gate thresho¯d𝜏
+P
+QP
+RP
+SP
+TPrubric drop rate HEI
+𝜏= P.UU
+hea¯thbench
+prbench
+Donemi¯¯ionMbench
+Figure 7| Rubric drop rate under different gate thresholds𝜏.The drop rate is the fraction of
+rubrics removed by the reliability gate during training. The dashed line marks the default𝜏=0.55.
+1.87%, and1.33%of rubrics on HealthBench, PRBench, and $OneMillion-Bench, so unstable learning
+signals are left largely unfiltered andRAR2 gains just0.18to0 .56percentage points over RaR. At
+𝜏= 0.70, the removal rates rise to25.76%,11 .91%, and12.25%, and performance degrades on
+every slice to below RaR because useful rubrics are discarded along with noisy ones. We therefore set
+𝜏=0.55, which balances the reliability of the learning signal against the amount of signal.
+Table 3| Held-out Qwen3-4B scores (%) under different gate thresholds𝜏.Boldface marks the
+best score </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RAR2: Reliability-Aware Rubrics as Rewards for Reinforcement Learning
+Table 4| Gate ablations with Qwen3-4B (%).Entries are mean± standard deviation over three
+runs with seeds 41, 42, and 43. Boldface marks the best mean in each column.
+Method HealthBench PRBench $OneMillion-Bench
+Non-Hard Hard Global CN
+RaR 46.23±0.610639.56±0.330018.67±0.351023.57±0.821725.06±0.7901
+Random removal 43.09±0.526438.85±0.352712.26±0.692519.33±0.419222.72±0.5734
+Moment-based gate 48.65±0.428742.57±0.338520.36±0.529525.91±0.347628.45±0.4926
+RAR2 49.71±0.282543.01±0.227720.76±0.125726.11±0.288428.96±0.6582
+As illustrated in Table 4, random removal falls below RaR on all five slices, so removal alone is
+not beneficial. The moment-based gate improves on RaR by1.69to3 .39percentage points, showing
+that the reliability criterion is what makes removal useful.RAR2 attains a higher mean than the
+moment-based gate </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Expert agreement in Figures 3(c), 6(b), and 6(c) is computed over items, where an item is one rubric
+criterion applied to one policy response. For each benchmark, we uniformly sample100training
+examples from the first epoch and annotate all items they induce, using the same items for both
+methods and all four judges. Two experts label each item independently, with Pass or Fail for RaR
+and with Pass, Fail, or Drop forRAR2, where Drop means that the criterion should not contribute to
+the reward for that response. A third expert adjudicates disagreements. Agreement is the fraction
+of all sampled items on which a method&#x27;s decision matches the final expert label. Items thatRAR2
+drops remain in the denominator and count as agreement only when the experts also chose Drop.
+Tables 5 and 6 give the confusion matrices behind Figure 6(b).
+22</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Drop 0.11 0.31 13.47
+The experts judged12.57%to14 .55%of items inapplicable, depending on the judge, andRAR2
+matches them on11.32%to13 .64%of all items. Most of the gain over RaR, however, comes from
+fewer Pass/Fail confusions, which for gpt-oss-120b fall from27.78%of all items to1.76%. Because
+Eq. 6 measures reproducibility rather than correctness, these comparisons against human experts
+provide the evidence that the retained judgments are also accurate.</blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To evaluate the trained policies without rubric scoring, we sampled100held-out questions from each
+of HealthBench and PRBench and generated one response per question from the Qwen3-4B policies
+trained with RaR and withRAR2. Experts compared each pair on overall quality and chose the better
+response or a tie, with the response order randomized and the method identities hidden. As Table 7
+shows, experts preferredRAR2 in72of the100HealthBench pairs and in79of the100PRBench
+pairs, against9and18losses.
+Table 7| Blind pairwise human preference between Qwen3-4B policies trained with RaR and
+withRAR 2.Entries are numbers of pairs from the perspective ofRAR2. With100pairs per benchmark,
+the counts equal percentages.
+Benchmark PairsRAR 2 wins Tie RaR wins
+HealthBench 100 72 19 9
+PRBench 100 79 3 18
+23
+RAR2: Reliability-Aware Rubrics as Rewards for Reinforcement Learning</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +290,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

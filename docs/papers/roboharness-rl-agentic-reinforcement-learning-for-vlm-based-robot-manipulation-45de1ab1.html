@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>RoboHarness-RL: Agentic Reinforcement Learning for VLM-Based Robot Manipulation</h1>
           <p class="hero-copy">Liyang Li, Mingyu Liu, Xiaoman Li, Zhiyue Zhao, Jin-Chuan Shi, Canyu Zhao, Haokai Zhang, Jinyuan Tian, Linhao Zhong, Hao Chen, Chunhua Shen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,467 @@
             <p>Agentic harnesses enable frontier vision-language models (VLMs) to manipulate robots through perception, planning, and control tools, yet achieving comparable performance with compact open-weight VLMs remains challenging. We present RoboHarness-RL, an agentic reinforcement learning framework for improving VLM-based...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a scoped and thoroughly executed contribution to tool-calling robotic manipulation, supported by transparent methodology, strong baseline comparisons, ablations, and rigorous statistical analysis.</p>
+      <p>The authors explicitly disclose reliance on simulation benchmarks, dependency on teacher demonstrations for initialization, performance gaps relative to large proprietary models on randomized bimanual tasks, and the restriction to single training runs due to high compute cost.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:41:34.333471+00:00.</p>
+        <p>Coverage: 135547 of 135547 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agentic harnesses enable frontier vision-language models
+(VLMs) to manipulate robots through perception, plan-
+ning, and control tools, yet achieving comparable perfor-
+mance with compact open-weight VLMs remains challeng-
+ing. We presentRoboHarness-RL, an agentic reinforce-
+ment learning framework for improving VLM-based robot
+manipulation through tool calls. Starting from supervised
+fine-tuning on successful teacher demonstrations, the VLM
+further improves through multi-turn reinforcement learn-
+ing with task-outcome rewards, without relying on vision-
+language-action models or world action models. To sup-
+port efficient multi-turn training, we developLiteHarness,
+which uses hierarchical memory to keep interaction con-
+texts compact while preserving task performance. With
+Qwen3.5-9B, RL raises success from 31.2% to 44.0% on
+RoboTwin 2.0 and from 57.8% to 73.3% on LIBERO-Pro;
+these </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gains extend to randomized RoboTwin scenes unseen
+during training (26.4% to 38.0%). Behavioral analysis fur-
+*Equal contribution. †Corresponding authors.
+ther shows that RL reduces repetitive-call rates by up to
+4×, shortens successful executions, and improves recovery
+from negative feedback. Project page:https://aim-
+uofa.github.io/RoboHarness-RL/.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>collection and policy up-
+dates. Second, tasks that the current policy consistently
+solves or fails may provide little group-relative learning sig-
+nal, yet still consume rollout budget.
+We address both withRoboHarness-RL, an agentic RL
+framework that trains VLMs to manipulate through tool
+calls, with no VLA or W AM generating actions. After fine-
+tuning on teacher demonstrations, the VLM learns through
+multi-turn GRPO with task-outcome rewards. Interac-
+tion runs throughLiteHarness, whose hierarchical mem-
+ory keeps recent interactions in detail, summarizes older ac-
+tions, and records failures separately. Compared with com-
+pressed full history, it roughly halves the prompt tokens per
+call while achieving higher success. Adaptive scheduling
+postpones solved tasks, removes persistently failed ones,
+and allocates more rollouts to tasks with a learning signal.
+With Qwen3.5-9B [42], RL </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>raises success from 31.2%
+after SFT to44.0%on RoboTwin 2.0 [4] and from 57.8%
+to73.3%on LIBERO-Pro. Although trained only in clean
+scenes, the policy also improves from 26.4% to38.0%in
+randomized RoboTwin scenes. RL also succeeds on tasks
+that SFT fails to solve in evaluation. Behavioral analysis
+shows how RL changes the way the model uses the harness:
+on RoboTwin, repetitive-call rates drop from about 10% to
+under 3%, jointly successful episodes require about a third
+fewer model calls, and the policy more often recovers to
+complete the task after execution failures (Fig. 1c).
+Our main contributions are as follows:
+• We proposeRoboHarness-RL, an agentic RL framework
+that trains VLMs to manipulate robots through multi-turn
+tool calls without relying on VLAs or W AMs.
+• We designLiteHarnessand adaptive task scheduling
+for efficient multi-turn RL. Hierarchical memory roughly
+halves prompt </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens per call and improves success.
+• We show that RL improves over supervised imitation by
+12.8 and 15.5 percentage pointson RoboTwin 2.0 and
+LIBERO-Pro, respectively. These gains extend to ran-
+domized scenes unseen during training. RL also reduces
+repetitive tool calls, shortens successful executions, and
+improves recovery after negative feedback.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context short. Full interface spec-
+ifications are provided in Appendix B.1.
+Hierarchical memory.Hierarchical memory controls
+context growth by retaining different parts of the interac-
+tion history at different levels of detail. Without it, feed-
+back from every query and action would accumulate, and
+the policy often issues several queries before each robot ac-
+tion. Omitting fixed instructions, the context is written as
+ht = [St;F t;R t],(1)
+whereS t,F t, andR t denote historical summaries, failure
+records, and recent interactions, respectively. Here,[·;·]
+denotes concatenation, and all memory components contain
+only information available before model callt.
+St summarizes actions older than the recent window
+and their outcomes to maintain a concise account of task
+progress. To discourage repeated unsuccessful attempts,F t
+consolidates failed actions and rejected calls with their </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agentic RL
+Learning from teacher demonstrations.The teacher re-
+ceives detailed tool descriptions, while the student uses
+LiteHarness&#x27;s concise ones with the same tool names and
+argument schemas. The teacher acts under the same mem-
+ory rules, and each of its responses is paired with the con-
+text the student would receive at that call. The policy is
+fine-tuned on successful demonstrations by maximizing the
+likelihood of teacher responses:
+LSFT(θ) =−E (x,h,y∗)∼DSFT [logπ θ(y∗ |x, h)],(2)
+whereD SFT contains task instructionsx, student contexts
+h, and teacher responsesy ∗.
+Multi-turn agentic reinforcement learning.The super-
+vised policy is further trained with multi-turn group relative
+policy optimization (GRPO) [44]. In each round, a batch of
+tasks and initial states is selected by the schedule in Sec. 3.4.
+For each, the rollout policyπθold generates a group ofGtra-
+jectories through </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LiteHarness, which executes the requested
+tools and returns feedback until the episode ends.
+Each trajectoryτ i receives a rewardr i based on task suc-
+cess, with a bounded penalty for prolonged querying with-
+out robot action while the task remains incomplete. Its
+group-relative advantage [9] is
+Ai =r i − 1G
+GX
+k=1
+rk.(3)
+Each response inherits its trajectory&#x27;s group-relative ad-
+vantageA i, with a penaltyp i,t subtracted for invalid tool
+calls. To reduce the influence of trajectories with more
+training responses, we apply a weight ¯M /Mi, yielding
+bAi,t = ( ¯M /Mi)(Ai −p i,t). Here,M i counts training re-
+sponses in trajectoryτ i, and ¯Mis the mean response count
+across trajectories in the batch. With the token-level proba-
+bility ratio
+ρi,t,j(θ) = πθ(yi,t,j |x i, hi,t, yi,t,&lt;j)πθold (yi,t,j |x i, hi,t, yi,t,&lt;j) ,(4)
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1. Success rates (%) with LiteHarness; separate training per benchmark, clean-only on RoboTwin. RoboTwin: 250 episodes/condi-
+tion; LIBERO-Pro: 100 per Task/Swap column (800 overall). RL gain: percentage points over SFT. Randomized SFT is rescored to the
+task-specific call budgets.
+Base model Training
+RoboTwin 2.0 LIBERO-Pro
+Clean Randomized Spatial Object Goal Long Avg.
+Task Swap Task Swap Task Swap Task Swap
+Qwen3.5-9B
+Base 20.0 15.6 1.0 1.0 2.0 0.0 5.0 5.0 0.0 0.0 1.8
+SFT 31.2 26.4 77.0 71.0 86.0 79.0 52.0 49.0 19.0 29.0 57.8
+SFT + RL 44.0 38.0 95.0 81.0 86.0 86.0 83.0 71.0 42.0 42.0 73.3
+RL gain +12.8 +11.6 +18.0 +10.0 +0.0 +7.0 +31.0 +22.0 +23.0 +13.0 +15.5
+wherey i,t,j is thej-th token of responsey i,t, the policy
+minimizes
+LGRPO(θ) =E B
+h
+wi,t,j ℓDC
 
-        <ul></ul>
+ρi,t,j(θ), bAi,t
+i
+−βH(π θ),
+(5)
+whereBindexes training tokens,ℓ DC is the dual-clipped
+loss,w i,t,j is the rollout </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LIBERO-
+Pro, where SFT already solves most episodes of the Spatial
+and Object suites, later rounds draw twice as many groups
+from the harder Goal and Long suites. Budget values and
+scheduling parameters are provided in Appendix D.4.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark and protocol.We train a separate policy on
+each of RoboTwin 2.0 [4] and LIBERO-Pro [72], with dis-
+joint training and evaluation initial states. RoboTwin has
+50 bimanual tasks; we train only in clean scenes and eval-
+uate on five held-out clean states per task with unseen in-
+structions and on ORA&#x27;s randomized set [61], which adds
+distractors and varies backgrounds, lighting, and tabletop
+height (250 episodes each). LIBERO-Pro covers the Spa-
+tial, Object, Goal, and Long suites under task and swap
+perturbations, with ten tasks per variant and ten initial
+states each (800 episodes). Success follows the official
+task checks, and SFT and RL are evaluated on the same
+instances and settings.
+Implementation details.Both policies use Qwen3.5-
+9B [42] and LiteHarness. SFT uses 393 and 781 successful
+GPT-6 Astra demonstrations for RoboTwin and LIBERO-
+Pro, respectively. We train for </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agentic RL provides substantial gains beyond teacher
+imitation on both benchmarks(Table 1). We compare
+SFT and RL with the same Qwen3.5-9B backbone and Lite-
+Harness, keeping evaluation conditions fixed within each
+benchmark. Perception tools and motion planners remain
+unchanged, and RL uses no additional teacher demonstra-
+tions. On RoboTwin 2.0, SFT raises clean-scene suc-
+5
+Table 2. LIBERO-Pro comparison. Suite success rates (%) aver-
+age Task and Swap; Avg. covers all 800 episodes.
+System Base model VLA Spat. Obj. Goal Long Avg.
+End-to-end VLAs
+π0.5 [69]π 0.5 – 10.5 9.0 20.0 4.5 11.0
+πRLinf [69]π 0.5 – 50.5 74.5 43.5 31.5 50.0
+Agents with frontier models via API
+Harness VLA [69] GPT-6 Astra Yes 99.0 99.5 93.5 78.5 92.6
+Harness VLA [69] Opus 4.7 Yes 87.0 89.0 87.0 66.5 82.4
+ORA [61] DS-V4.1-Flash No 94.5 95.5 77.5 58.0 81.4
+Agents with compact open-weight models
+AgenticRoboRL [35] </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3.5-9B Yes 91.0 95.5 57.5 40.0 71.0
+RoboHarness-RL Qwen3.5-9B No 88.0 86.0 77.0 42.0 73.3
+DS: DeepSeek; VLA: learned VLA executor; –: inapplicable; bold: ours.
+0
+5
+10
+15
+20
+0 5 10 15 20 25
+RL round
+RL gain (pp)
+RoboTwin clean RoboTwin rand. LIBERO-Pro
+Figure 4. RL learning curves. Each point is the gain in success rate
+over SFT at an evaluated checkpoint (round 0: SFT). RoboTwin:
+full clean and randomized evaluations; LIBERO-Pro: initial states
+1–3 of each task cell (240 episodes).
+cess from 20.0% to 31.2%, while subsequent RL brings
+it to 44.0%. The 12.8-point RL gain is comparable to the
+11.2 points obtained from imitation, showing that teacher
+demonstrations leave considerable room for further im-
+provement through interaction. On LIBERO-Pro, success
+increases from 57.8% after SFT to 73.3% after RL, adding
+15.5 percentage points across the full four-suite evaluation.
+The gains </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>build up over training: every evaluated check-
+point improves over SFT on both benchmarks (Fig. 4).
+The gains generalize to unseen scenes.Although
+RoboTwin training uses only clean scenes, RL raises
+randomized-scene success from 26.4% to 38.0%. This 11.6-
+point gain is close to the 12.8 points in clean scenes, sug-
+gesting that the improvement extends beyond the visual
+conditions encountered during training.
+The gains are largest on the hardest suites.On
+LIBERO-Pro, Goal improves by 31.0 points under Task per-
+turbations and 22.0 under Swap, and Long by 23.0 and 13.0
+points. Spatial and Object start from higher SFT baselines
+and gain 0.0–18.0 points, with Object under Task perturba-
+tions unchanged at 86.0%. Seven of the eight combinations
+of suite and perturbation type thus improve, while the mag-
+nitude depends on the task suite.
+Table 3. RoboTwin 2.0 success (%). Data: </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RL succeeds on nine tasks in each RoboTwin
+scene condition that SFT never solves in the evaluated trials.
+Improvements far outnumber regressions.On
+RoboTwin, success rises on 19 of 50 tasks and falls on
+nine in clean scenes, and rises on 21 and falls on seven in
+randomized scenes. On LIBERO-Pro, comparing the two
+policies on the same 800 task–initial-state pairs, RL turns
+155 SFT failures into successes, while 31 SFT successes
+become failures. Regressions and remaining failures con-
+centrate on long-horizon and precise manipulation: success
+stays limited on LIBERO-Pro Long, and RL fails all five
+clean three-block stacking trials, two of which SFT solves.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(b). Frames replay actions; numbers index
+model calls. Bottom: repetition over 250 clean episodes and success over 85 pairs with negative checks for both policies.
+Table 4. Mean counts per episode on states solved by both SFT
+and RL. Change: RL minus SFT; ∗:p &lt;0.05, paired sign test.
+VLM calls↓Read-only queries↓Robot decisions↓
+SFT RL Change SFT RL Change SFT RL Change
+RT clean 23.3 15.4−7.9 ∗ 12.7 7.3−5.3 ∗ 8.1 5.8−2.2 ∗
+RT rand. 21.0 13.1−7.9 ∗ 11.4 6.6−4.7 ∗ 6.9 5.0−1.8
+LIBERO-Pro 28.1 25.1−2.9 ∗ 13.4 12.6−0.813.1 11.4−1.8 ∗
+in clean scenes and 8.4 in randomized scenes (Table 3).
+The harness and training contribute separately: with the
+untrained 9B model, LiteHarness already reaches 20.0%
+clean-scene success, compared with 10.0% for ORA and
+3.6% for K1, and SFT and RL raise it to 44.0%.
+A gap to frontier-model agents remains, mainly
+in randomized bimanual scenes.Against ORA </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RL reduces repetitive tool use.We count consecutive calls
+with identical arguments as repetitive when they cannot
+yield a new result: queries repeated without a state change,
+or actions retried after rejection or failure to move the robot.
+Repeated actions that move the robot, such as successive
+pushes, are excluded. Figure 5a illustrates such repetition:
+SFT retries the same invalid compute call until its budget
+is exhausted. RL reduces the repetition rate from 10.4% to
+2.8% on clean RoboTwin, from 10.9% to 2.5% on random-
+ized RoboTwin, and from 9.1% to 5.7% on LIBERO-Pro.
+Even when all consecutive calls with identical arguments
+are counted, regardless of whether they change the environ-
+ment, RL reduces repetition from 12.3% to 3.0% on clean
+RoboTwin, from 12.4% to 2.7% on randomized RoboTwin,
+and from 12.8% to 7.5% on LIBERO-Pro.
+RL completes tasks with fewer calls.We compare </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only
+initial states that both policies solve, since failed episodes
+mostly run until a budget is exhausted. On these states,
+VLM calls per episode drop from 23.3 to 15.4 on clean
+RoboTwin, from 21.0 to 13.1 on randomized RoboTwin,
+and from 28.1 to 25.1 on LIBERO-Pro (Table 4). The sav-
+ings come from different sources: on RoboTwin, mainly
+from fewer read-only queries (12.7 to 7.3 and 11.4 to
+6.6), whereas on LIBERO-Pro query counts barely change
+and robot decisions drop from 13.1 to 11.4. RL thus
+shortens successful executions by issuing fewer queries on
+RoboTwin and by needing fewer actions on LIBERO-Pro.
+RL recovers more often after negative feedback.Fig-
+ure 5 compares their responses to negative feedback. When
+a compute call is rejected for invalid arguments (a), SFT re-
+submits near-identical expressions until the budget runs out,
+whereas RL rewrites the call and completes the </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>placement.
+When a completion check reports that the laptop is not
+yet open (b), SFT keeps querying and checking, whereas
+RL pushes the lid further until the check succeeds. When
+both policies receive execution-failure feedback on paired
+initial states, success rises from 23.4% to 33.8% on clean
+RoboTwin (201 pairs), 18.7% to 30.6% on randomized
+7
+20.4
+0.0
+42.0 41.7 44.0
+75.4
+40.8
+70.4
+28.0
+54.2
+highest success
+success (%) RoboTwin LIBERO-Pro
+none recentwindow hierarchical(ours) full,compressed full,raw
+15.4 12.3 21.9 18.3 28.4 24.4
+53.7 53.1
+43.0 51.3balanced cost
+prompt tokens per call (K)
+Figure 6. Memory ablation after RL. Hierarchical memory
+(shaded) gives the highest success at about half the tokens of com-
+pressed full history.
+RoboTwin (209 pairs), and 42.5% to 57.5% on LIBERO-
+Pro (428 pairs), all significant (Appendix A.6).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hierarchical memory.We vary only the visible interac-
+tion history, keeping prompts, tools, budgets, and initial
+states fixed (Fig. 6). On LIBERO-Pro, we evaluate ini-
+tial states 1–3 of each task cell (240 episodes). For the
+RL model, hierarchical memory achieves 44.0% success on
+RoboTwin and 75.4% on LIBERO-Pro. Removing history
+reduces success to 20.4% and 0%, respectively, while a re-
+cent window without summaries or a failure record reaches
+42.0% and 41.7%. Full raw history yields only 28.0% suc-
+cess on RoboTwin and 54.2% on LIBERO-Pro. Even with
+ORA&#x27;s built-in compression, full history uses roughly twice
+as many prompt tokens per call as hierarchical memory,
+yet achieves lower success rates: 40.8% versus 44.0% on
+RoboTwin and 70.4% versus 75.4% on LIBERO-Pro.
+Since the RL policy is trained with hierarchical mem-
+ory, its performance may partly reflect familiarity with this
+memory </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>setting. To examine whether the benefit extends
+to a model without such training, we also evaluate the base
+Qwen3.5-9B on RoboTwin. Hierarchical memory achieves
+20.0% success, compared with 12.8% without history and
+8.4% with the full raw history. This consistent advantage
+suggests that the benefit is not solely due to training with
+hierarchical memory.
+These context savings also improve execution and
+training efficiency.Hierarchical memory uses about half
+the prompt tokens per call of the compressed full history
+(28.4K vs. 53.7K on RoboTwin and 24.4K vs. 53.1K on
+LIBERO-Pro) and 23% less time per episode on RoboTwin.
+On the same three RoboTwin task groups, one policy update
+under the compressed full history takes 1.65×the GPU time
+of hierarchical memory (4.00 vs. 2.43 GPU-hours). More-
+over, 76% of its calls in the clean evaluation exceed our
+Table 5. Task-scheduling ablation on </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LIBERO-Pro (success, %).
+Both runs continue from the round-15 checkpoint for ten rounds.
+T / S: task / swap variant (100 episodes each); All: 800 episodes.
+Spatial Object Goal Long
+T S T S T S T S All
+Round 15 8882868671 67 39 33 69.0
+Uniform 87 789982 74 65 33 38 69.5
+Scheduled (ours)9581 8686 83 71 42 42 73.3
+45K-token training limit, and even with the limit raised to
+78K, 10% of its training rows still exceed it, whereas all
+hierarchical rows fit (Appendix D.5).
+Task scheduling. Adaptive scheduling sustains gains in
+later rounds(Table 5). Starting from the round-15 check-
+point (69.0% success on 800 evaluation episodes), we com-
+pare ten additional rounds with adaptive scheduling versus
+uniform sampling. Uniform sampling visits every task cell
+once per cycle in random order; both settings use the same
+learning rate, temperature, budgets, and batch size. Adap-
+tive scheduling reaches </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>73.3%, significantly improving over
+the starting checkpoint (p= 0.002), while uniform sam-
+pling remains at 69.5% (p= 0.81; paired sign tests).
+Most of the advantage comes from Goal and Long,
+where adaptive scheduling produces 28 more successes than
+uniform sampling, compared with only two additional suc-
+cesses on Spatial and Object. This matches the schedule&#x27;s
+emphasis on the harder suites: from round 12 onward, Goal
+and Long receive eight of the twelve rollout groups per
+round. The advantage persists across checkpoints: rounds
+18, 20, and 24 achieve 577, 569, and 588 successes out of
+800, respectively, all exceeding the uniform run&#x27;s final 556.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train a separate policy for each benchmark. Table A1
+summarizes how initial states and instructions are divided
+between training and evaluation.
+RoboTwin 2.0.RoboTwin 2.0 [4] contains 50 bimanual
+manipulation tasks, listed in Table A2. An initial state is
+determined by the task and a random seed, which sets the
+object instances and their poses. Following ORA [61], we
+use only seeds that pass a qualification check: the bench-
+mark&#x27;s scripted expert solves the task, the success condition
+does not already hold at reset, and the final successful state
+remains stable for 250 further physics steps. Success is de-
+termined by the official task-specific check.
+Table A1. Training and evaluation splits. No evaluation initial
+state is used for teacher demonstrations or RL rollouts.
+Training Evaluation
+RoboTwin,
+clean
+Qualifieddemo clean
+seeds; task-level instruc-
+tions
+5 held-out seeds per </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task
+(250); unseen instructions
+RoboTwin,
+randomized
+– ORA&#x27;s 5 released
+demo randomized
+seeds per task (250);
+unseen instructions
+LIBERO-Pro,
+Task / Swap
+Initial states 11–49 Initial states 1–10 of 80
+task cells (800)
+Clean scenes use RoboTwin&#x27;sdemo cleanconfigura-
+tion. For each task, the first five qualified clean seeds that
+were not used in any earlier data collection form the held-
+out clean evaluation set, giving 250 episodes. Each evalua-
+tion episode receives an instruction drawn from RoboTwin&#x27;s
+unseen instruction split for the objects in that episode.1 The
+remaining qualified clean seeds are divided into disjoint sets
+for teacher demonstrations and RL rollouts; the RL pool
+contains 1,798 seeds, between 32 and 53 per task. Train-
+ing episodes use ORA&#x27;s task-level instruction for each task,
+except forplace a2b leftandplace a2b right,
+which have no task-level instruction and </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because SFT and RL are evaluated on identical task–initial-
+state pairs, we compare them with paired tests (Table A4).
+For success rates, we report 95% Wilson intervals for each
+policy and a 95% interval for the RL gain from a bootstrap
+that resamples tasks (10,000 resamples), which accounts for
+the correlation among episodes of the same task. Thep-
+values come from exact two-sided McNemar tests on the
+discordant pairs. The RL gain is significant on all three eval-
+uations, and every bootstrap interval for the gain excludes
+zero.
+The behavioral findings in Sec. 4.4 are tested with exact
+two-sided sign tests over paired episodes. Per-episode rates
+of repetitive calls, as defined in Sec. 4.4, are lower after RL
+in all three settings (p= 3×10 −7 and4×10 −6 on clean and
+randomized RoboTwin, andp= 0.013on LIBERO-Pro).
+Counting all identical consecutive calls givesp &lt;10 −7 on
+both RoboTwin </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(pp) Discordantp
+RT clean 31.2[25.8, 37.2]44.0[38.0, 50.2]12.8[4.4, 21.6]59 / 277×10 −4
+RT rand. 26.4[21.3, 32.2]38.0[32.2, 44.2]11.6[5.6, 18.0]53 / 241×10 −3
+LIBERO-Pro 57.8[54.3, 61.1]73.3[70.1, 76.2]15.5[11.0, 20.2]155 / 315×10 −21
+B. LiteHarness</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reward.The reward of episodeiis its official success,
+reduced by a bounded penalty for stalling after a failed com-
+pletion check:
+ri =⊮[success i]−λ min(ei, c)c ,(6)
+wheree i counts read-only calls made after a negative
+check taskresult and before the next robot action, be-
+yond the first four of each such run, summed over the
+episode. We useλ= 0.5andc= 160, so the penalty never
+exceeds half of the success reward and successful episodes
+always rank above failed ones within a group. The penalty
+targets the most common failure of the SFT policies: af-
+ter a negative check, the policy keeps querying without act-
+ing until the model-call budget is exhausted. Such episodes
+frequently form groups in which every rollout fails, which
+yield no gradient under success alone; the penalty separates
+failures that keep acting from failures that stall. Groups
+whose rewards span less than 0.05 are </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Simulation.All experiments are conducted in simulation.
+Agentic RL collects many multi-call rollouts in every round,
+which simulation provides at scale but would be difficult to
+collect on real robots; evaluating transfer to real robots is
+Table A12. Furthest stage reached in failed LIBERO-Pro episodes.</blockquote></details></li><li><strong>Contribution clarity — pages 28–29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and 4.3).
+Statistical scope.Each RL run of 25 rounds takes about
+415 GPU hours (Table A9), and evaluating one checkpoint
+takes 250 or 800 multi-call episodes. We therefore train one
+RL run per benchmark and evaluate each reported check-
+point once; the paired tests in Appendix A.6 capture varia-
+tion across episodes, not across training seeds.
+28
+A  |  After blocked descent: repeat the motion or close in place
+T ask: Pick the ketchup and place it in the basket.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +533,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

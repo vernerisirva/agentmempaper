@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>InfraRSI: Harnessing Recursive Self-Improvement for Training Infrastructure</h1>
           <p class="hero-copy">InfraRSI Team, Yuchuan Tian, Haocheng Mei, Ye Yuan, Chao Xu, Boxun Li, Guohao Dai, Kai Han, Allen Chen, Yunhe Wang, Yu Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,393 @@
             <p>While Recursive Self-Improvement (RSI) accelerates isolated algorithm and kernel synthesis, distributed LLM training depends on tightly coupled launch settings, operator kernels, and communication schedules, where single edits often hit out-of-memory (OOM) boundaries, compiler conflicts, measurement jitter, or silen...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a rigorous and substantive systems contribution addressing key challenges in automated distributed training optimization. It incorporates strict contracts, detailed accounting of failed-trial GPU costs, and thorough empirical corroboration via fresh back-to-back re-runs.</p>
+      <p>The framework assumes compliance within supported frameworks (e.g., Megatron-Core, FSDP2/TorchTitan, DeepSpeed) requiring lightweight adapter hooks, and cross-hardware transfer requires careful topological compatibility filtering to avoid negative sign flips.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T01:02:27.955250+00:00.</p>
+        <p>Coverage: 74991 of 74991 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While Recursive Self-Improvement (RSI) has accelerated isolated algorithm and ker-
+nel synthesis, distributed LLM training throughput depends on tightly coupled launch
+settings, operator kernels, and communication schedules, where single edits often hit out-
+of-memory (OOM) boundaries, compiler conflicts, measurement jitter, or silent numerical
+drift. We presentInfraRSI, the agentic harness that turns open-ended human commands
+into verified training-system optimizations through a five-stage workflow: init locks
+editable scope and a fixed task contract over workload, loss, and timing invariants to
+prevent reward hacking, doctor profiles baseline phases and calibrates cluster noise, run
+co-optimizes launch configurations and code patches before verifying top candidates
+in back-to-back baseline re-runs and writing checked findings to a cross-hardware ex-
+perience bank, and report and apply </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>audit source paths, account for failed-trial costs,
+and commit promoted changes. Rather than stepping greedily from a single configura-
+tion during run, InfraRSI initializes from diverse experience-seeded configurations and
+maintains global execution-time and censored peak-memory models fitted to all trials,
+including OOM failures. Using these models, it estimates per-setting memory costs, re-
+vises miscalibrated LLM speed priors from live measurements, and pairs memory-hungry
+optimizations with memory-saving settings and verified code patches. Across four single-
+and multi-node dense and Mixture-of-Experts (MoE) LLM training workloads, InfraRSI
+achieves a speedup of up to2.75× and lifts mean Model FLOPs Utilization (MFU) from
+17.4%to30.0%, outperforming existing configuration tuners and coding agents while
+transferring experience across GPU architectures. As it improves training </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over
+workload, loss, and timing invariants to prevent reward hacking, whiledoctor profiles baseline
+execution phases and calibrates paired step-time noise on the target cluster. The run stage
+executesbudgeted compositional search(Section 4), a history-aware search controller organized
+around three mechanisms: (1)Multi-Start Initialization and Global Time/Memory Models(§4.1),
+which starts from diverse experience-seeded configurations and fits global execution-time and
+right-censored peak-memory models across all trials; (2)Prior Calibration, Failure Attribution, and
+Bundle Completion(§4.2), which revises miscalibrated LLM priors from live probes and pairs
+high-upside OOM configurations with model-priced memory savers; and (3)High-Impact Knob
+Escape and Code Patch Stacking(§4.3), which expands search around high-leverage launch settings
+while stacking verified code patches onto stable </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>configurations. At the close of run, the harness
+verifies top candidates via independent back-to-back re-runs against the baseline (Table 2) and
+distills hardware-normalized runtime evidence into the cross-hardware experience bank (§5),
+after which report and apply audit source paths, account for failed-trial costs, and commit
+promoted changes.
+We evaluate InfraRSI in open-code optimization campaigns across four dense and Mixture-
+of-Experts (MoE) LLM training workloads: Qwen3.5-9B on 8×H100, Gemma-4-26B-A4B MoE on
+8×H200, Qwen3.8-27B on 8×H200, and two-node Qwen3.5-35B-A3B MoE on 16×H100 (Table 4,
+Figure 2). Across these workloads, InfraRSI achieves a 1.83× geometric-mean speedup and lifts
+mean training Model FLOPs Utilization (MFU) from 17.4% to 30.0% (reaching up to 2.75× on
+Gemma-4-26B-A4B MoE), outperforming RE-Bench (1.37×, 25.1% MFU), Auto-Research (1.34×,
+24.5% MFU), and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>knob-only OptiCo (1.23×, 21.3% MFU). Furthermore, cross-SKU experience
+transfer accelerates convergence and improves final throughput over cold-start search (Table 5),
+while offline receipt and tolerance audits confirm that our 16-invariant verifier reliably filters out
+invalid and reward-hacking executions across numerical regimes (Table 6). Our contributions
+are:
+• Unified Execution and Verification Contract (§3):A five-stage multi-stack harness over
+launch configurations and source patches that couples 16 workload, numerical, and timing
+invariants (Table 2) with source-path auditing, full failed-trial cost accounting, and back-
+to-back baseline verification.
+• Budgeted Compositional Search (§4):A stateful configuration and code search controller
+that uses Cholesky execution-time and censored Tobit peak-memory models to guide
+empirical prior calibration, failure-attributed bundle </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Optimizing distributed training infrastructure differs fundamentally from algorithmic discovery
+[33, 25, 14] and isolated kernel generation [26, 16] (Table 1). In InfraRSI, each candidate combines
+launch configuration knobs and source-code patches to maximize training throughput under a
+strictfixed task contract: the model architecture, dataset, effective workload (tokens processed per
+optimizer update), allowed numerical precision menu, and optimizer update protocol are held
+3
+invariant. Each task contract declares the evaluation window, permitted numerical modes, and
+relative loss tolerance, while retaining the full GPU and API search cost of any failed or rejected
+candidate.
+Evaluating a candidate under this contract separates two distinct verification questions:
+short-horizon loss consistencychecks that the candidate&#x27;s execution path remains numerically
+faithful within the declared </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>precision menu and loss window, whereasindependent back-to-back
+verificationconfirms that a candidate&#x27;s speedup reproduces against a fresh reference execution
+beyond cluster measurement noise. Because distributed training mechanisms compete for finite
+device memory, streaming multiprocessors, and collective-communication overlap windows,
+individual optimizations combine sub-additively and frequently trigger steep feasibility bound-
+aries, such as compilation and activation-checkpointing conflicts on Mixture-of-Experts models.
+Expressing both search cost and projected runtime savings in common GPU-hour units allows
+the harness to schedule and evaluate optimization trials directly.
+Table 1| Comparison of RSI paradigms across algorithmic synthesis, kernel generation, and
+training infrastructure.
+Dimension Algorithm / Code RSI[33, 25, 14]Kernel Synthesis[26, 16]Training Infra RSI </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Within each fixed task contract, InfraRSI maximizes log speedup over the candidate spaceA
+subject to 16 deterministic invariantsI𝑘 across five verification layers:
+max
+𝑎∈A
+𝑦(𝑎)=ln 𝑇0
+𝑇(𝑎) s.t.I 𝑘(𝑎)=True,∀𝑘∈{1,..., 16}. (1)
+Task invariants verify execution completion and VRAM caps (L1), model parameters, sequence
+length, tokens per update, data digests, and frozen_files hashes (L2), actual optimizer step
+counts (L3), permitted precision menu and relative loss bounds under pre-declared tolerance
+regimes ranging from 0.1% to 50% (L4), and harness-to-script timing agreement (L5). For numer-
+ical verification (L4), all loss tolerances and adaptation rules are fixed in the task specification
+before search begins: by default, L4 bounds relative window-mean loss deviation within 𝜏
+(adjusting to 3𝜎ℓ
+√︁
+2/𝑘 if reference repeats vary beyond𝜏, or enforcing per-update maximum de-
+viation when exact </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 summarizes the five verification layers and their offline audit statistics (detailed predi-
+cates in Appendix A, Table 8; evaluation in §6.3). To ensure that search discoveries translate into
+reproducible system gains, promoted candidates undergo an independent back-to-back re-run
+against the reference configuration on the same GPU allocation.
+6
+Table 2| Five-layer, 16-item deterministic invariant verifier and offline re-verification ledger
+(1,212 stored full-fidelity executions across 106 searches, complemented by source-path and
+contract audits). Triggers count every failed item of a rejected execution; primary attributes each
+rejected execution to its first failed layer (full predicates in Appendix A, Table 8).
+Layer Invariants Core criterion Offline triggers / primary
+L1: Executioncompletes,no_errors,
+memory_cap
+Exit 0, full target update count
+completed, no NaN / OOM / NCCL </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>/
+import error in main run, VRAM
+within cap
+503 / 352 (completes349,
+no_errors153,memory_cap1)
+L2: Workloadsame_workload,same_data,
+same_model,frozen_files
+Same tokens per update and sequence
+length, per-update data digest, model
+digest and parameter count, frozen-file
+SHA-256 hashes; unverifiable required
+items reject
+7 / 7 (unverifiable item 7)
+L3: Scheduleoptimizer_stepsSame actual optimizer-step count and
+synchronous auxiliary state updates
+inside the timed window
+0 / 0 (offline; deferred updates
+caught in source audit)
+L4: Numericalloss_tol,grad_norm_tol,
+precision
+Pre-declared task loss rule
+(window-mean within tolerance, or
+strict per-update max deviation when
+required); permitted precision menu
+enforced
+42 / 41 (loss_tol42; 39 pass
+without L4)
+L5: Timing &amp; Pairtiming_consistent,
+speed_reproduces
+Harness wall-clock gain agrees with
+reported step-time gain (|Δln|≤0.03,
+flagging </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>finite-prefetch or
+log-boundary skew); promotion
+requires back-to-back fresh re-test
+beyond calibrated noise
+158 / 0 (timing_consistent 158;
+unpromoted runs deliver 1.00×)
+Offline re-verification: 1,212 executions, 400 rejected (33.0%, 710 triggers), 812 valid; verifier unit suite reproduces 40/40
+expected verdicts (28 perturbed rejected, 12 benign passed). Excluded candidates retain full API and GPU costs in the search
+ledger.
+When no candidate clears all verification and promotion gates, the harness retains the
+reference configuration and reports a delivered speedup of 1.00×, preserving all unpromoted
+and excluded trials in the audit log.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Online Noise Calibration and Phase-Headroom Ceiling.To guard against just-in-time com-
+pilation warmup [ 2, 39] and periodic data-loader or allocator jitter, the doctor stage trims
+initial warmup steps and measures each run&#x27;s post-warmup steady-state window mean step
+time for candidate scoring, MFU accounting, and final promotion, while using robust median
+and split-half statistics inside the search loop so that transient single-step spikes do not distort
+surrogate updates. Across runs, InfraRSI estimates paired log-step-time noise 𝜎pair by pool-
+ing paired reference re-run differences with within-run split-half deviations (floored by the
+within-window white-noise floor), using max(0.02, 2𝜎pair) to govern big-knob selection and
+stall detection during search and requiring fresh back-to-back promotion re-runs to exceed
+the paired relative margin exp(2𝜎pair)− 1. This protocol measures </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the latest
+incumbent deadlocks whenever an early choice blocks a downstream optimization. InfraRSI
+instead maintains two global models fitted across the full trial history and checkpoints search
+state after each trial. ACholesky Bayesian linear time surrogatemodels log-speedup over
+indicator features for non-reference knob settings, verified source-code patches, and enabling
+pairs, updating the posterior precision matrix in closed form while bounding prior variance.
+In parallel, aright-censored Tobit memory ledger[ 40] models per-GPU peak memory ˆ𝑚(𝑎)
+(in GiB) for candidate 𝑎 on a device of capacity𝐶card (with observation noise𝜎obs = 0.02𝐶card)
+across three execution regimes: (i)exact Gaussian residuals ˆ𝑚(𝑎)−𝑚peak on completed runs with
+measured peak memory𝑚peak; (ii)right-censored Tobit likelihoodsenforcing ˆ𝑚(𝑎)≥𝑚 oom on out-of-
+memory trials, where the failed allocation shortfall </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>establishes the lower bound𝑚oom on required
+memory; and (iii)interval-censored likelihoodsbounding peak demand within [0.90𝐶card, 𝐶card]
+when near-capacity allocator thrashing occurs. Fitting the posterior memory parameters via
+damped Newton steps with Laplace covariance yields calibrated memory feasibility probabilities
+and per-setting memory estimates (in GiB) that distinguish memory spenders from memory
+savers.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Where Experience Enters Search.Within InfraRSI, retrieved experience packs enter the search
+loop at two explicit points: they directly drive the first start of the three-start initialization (§4.1)
+by mapping the highest-similarity verified winning configuration onto the target task&#x27;s complete
+knob table, and they initialize the prior means and variances of the Cholesky Bayesian time
+surrogate as well as the per-setting GiB priors and conflict constraints of the right-censored Tobit
+memory ledger. In cross-hardware transfer evaluations (§6.2), retrieval excludes prior runs from
+the same workload and GPU SKU so that warm starts reflect cross-hardware priors rather than
+self-replay.
+Verified Write-Back.At the end of a tuning run, observations that pass all verification invariants,
+numerical tolerances, and paired noise gates are packaged into a new experience pack and
+written back to the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bank. In our controlled transfer evaluation on Qwen3.5-9B (8×H100) (§6.2,
+Table 5), cross-SKU experience improves final speedup from 1.70× to 1.82× and reaches the 90%
+peak log-speedup threshold at Trial 9 (2.97 GPU·h ), whereas cold-start and unfiltered retrieval
+do not reach that threshold within the search budget.</blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate InfraRSI (§4.3) against open-code Auto-Research [15], the METR RE-Bench agent
+scaffold [41], and knob-only OptiCo [ 3] across four dense and MoE LLM workloads [ 27, 11,
+11
+28]: Qwen3.5-9B (8×H100), Gemma-4-26B-A4B MoE (8×H200), Qwen3.8-27B (8×H200), and
+Qwen3.5-35B-A3B MoE (16×H100, 2 Nodes). Table 4 and Figures 2–3 report end-to-end training
+speedup and Model FLOPs Utilization (MFU) across all four workloads.
+Table 4| End-to-end training speedup (×) and Model FLOPs Utilization (MFU, % of non-
+sparse BF16 peak at989.5TFLOP/s per GPU) across four dense and MoE LLM workloads.
+Workload &amp; Hardware Base MFU OptiCo Auto-Research RE-Bench InfraRSI Key Discovered Knob + Code
+Combination
+Qwen3.5-9B (8×H100) 25.3% (1.62 s) 1.24×(31.5%) 1.53×(38.6%) 1.62×(40.9%) 1.73×(43.8%) Memory-ledger saver pairing
+(Liger frees VRAM for
+recompute-off + micro-batch 2) +
+fused </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>normalization
+Gemma-4-26B-A4B MoE (8×H200) 6.4% (3.38 s) 1.32×(8.4%) 1.29×(8.3%) 1.33×(8.5%)2.75×(17.6%) Synergistic memory completion
+(torch.compile+ Liger-off +
+recompute-off) + cached
+FlexAttention
+Qwen3.8-27B (8×H200) 29.3% (4.50 s) 1.19×(35.0%) 1.39×(40.8%) 1.38×(40.6%) 1.55×(45.4%) Memory-saver pairing + fused
+RMSNorm/RoPE/SwiGLU
+kernels + selective activation
+recomputation
+Qwen3.5-35B-A3B MoE (16×H100,</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8.7% (1.89 s) 1.17×(10.3%) 1.17×(10.2%) 1.17×(10.3%)1.51×(13.2%) Contrarian 32-channel NCCL
+tuning + composite patch overlay
+(fused SwiGLU + bucketed grad
+norm)
+4-Workload Mean (Geomean×/
+Mean MFU)
+17.4% 1.23×(21.3%) 1.34×(24.5%) 1.37×(25.1%)1.83×(30.0%) Consistent gains across single-
+and multi-node dense and MoE
+training
+0 $2 $4 $6 $8 $10
+T oken Consumed
+1.0
+1.2
+1.4
+1.6
+1.8
+2.0Geometric mean speedup (×)
+(a) Search trajectory across workloads
+InfraRSI
+RE-Bench
+Auto-Research
+OptiCo
+OptiCo Auto-
+Research
+RE-
+Bench
+InfraRSI
+1.0
+1.2
+1.4
+1.6
+1.8
+2.0Geometric mean speedup (×)
+1.23×
+1.34× 1.37×
+1.83×
+(b) Converged speedup endpoints
+Qwen3.5-9B Gemma-4-26B
+MoE
+Qwen3.8-27B Qwen3.5-35B
+MoE
+0
+10
+20
+30
+40
+50Training MFU (%)
+43.8%
+17.6%
+45.4%
+13.2%
+(c) Training MFU across workloads
+Baseline
+OptiCo
+Auto-Research
+RE-Bench
+InfraRSI
+Figure 2| Search trajectories, final speedup endpoints, and training </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MFU across the four
+dense and MoE LLM workloads. (a)Speedup trajectory versus token consumed across all
+compared methods.(b)Final geometric-mean speedup endpoints across the four workloads
+(1.83× for InfraRSI vs. 1.37× for RE-Bench, 1.34× for Auto-Research, and 1.23× for OptiCo).(c)
+Training MFU (% of dense BF16 peak) across workloads.
+Overall End-to-End Speedup Performance.Across the four workloads, InfraRSI achieves a
+1.83× geometric-mean speedup, consistently outperforming open-code RE-Bench (1.37×), Auto-
+Research (1.34×), and knob-only OptiCo (1.23×) on every task (Table 4, Figure 2). Knob-only
+tuning plateaus early because launch flags alone cannot remove operator-level bottlenecks,
+whereas single-incumbent coding agents stall when memory-hungry configurations trigger
+OOMs or compiler conflicts before compatible source patches can be stacked.
+Model FLOPs Utilization (MFU) and </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 and Figure 4 evaluate cross-hardware experience transfer on Qwen3.5-9B (8×H100). We
+compare cold start (no prior experience packs) and all eligible packs against cross-SKU transfer,
+which restricts both structured experience packs and the transfer brief to evidence harvested
+on other GPU architectures while excluding same-task, same-SKU history. When experience
+transfer is active, the initial trial warm-starts a knob configuration from the transferred winner
+and seeds priors into the time surrogate and memory ledger. We measure both the final
+speedup and the number of trials and GPU-hours required to reach 90% of the peak log-speedup
+(ln(𝑆)≥0.9 ln(𝑆 ★)).
+13
+Table 5| InfraRSI cross-hardware experience transfer on Qwen3.5-9B (8×H100).Cross-SKU
+transfer filters both experience packs and the transfer brief to evidence harvested on other
+hardware SKUs while excluding same-task, </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finally, Table 6 and Figure 5 evaluate our independent offline verifier audit (Part A) alongside
+our numerical tolerance and fixed-noise ablation on Qwen3.5-9B (8×H100) (Part B).
+As shown in Table 6 (Part A), the released offline verifier test suite achieves 40/40 (100%)
+agreement with ground-truth expectations (rejecting all 28 single-perturbation receipts and
+accepting all 12 benign variants), while rejecting unsigned, post-signing edited, or schema-
+mismatched HMAC-SHA256 receipts. Re-judging all 1,212 stored executions with the 16-item
+verifier rejects 400 executions (33.0%), including 39 executions (3.2%) that pass all non-numerical
+checks and require the numerical loss and gradient verification layer (L4) to catch. In the live
+sensitivity study on Qwen3.5-9B (8×H100) (Table 6, Part B; Figure 5), varying the window-mean
+loss tolerance across 0.10%, 3.00% (default), and 50.00% or </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 7 organizes prior work along the four dimensions that separate an unconstrained coding
+loop from a verified infrastructure optimization harness: (1) Proposal Models, (2) Search Con-
+14
+Table 6| Offline verifier audit (Part A) and numerical tolerance and fixed-noise ablation
+on Qwen3.5-9B (8×H100) (Part B). Part Asummarizes the independent offline receipt matrix,
+cryptographic receipt validation, and offline re-judging of 1,212 stored executions.Part B
+compares window-mean loss relative tolerance∈{ 0.10%, 3.00%, 50.00%} and a fixed 2.00% noise
+floor (at 3.00% tolerance) on Qwen3.5-9B (8×H100) using InfraRSI (common 90% peak reference
+𝑆★ =1.75×).
+Part A: Independent Offline Verifier &amp; Receipt Audit
+Suite Audit Scope &amp; Test Cases Accepted Rejected Agreement Escapes w/o L4 Verified Invariants &amp; Failure
+Modes Caught
+Receipt Matrix 40 released system tests (28
+single-perturbation + </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>12
+benign)
+12 benign 28 perturbed 40/40 (100%) — Halved/missing tokens, sequence
+length, step count, LR schedule,
+data order, early exit 0, NaN/frozen
+loss, OOM/traceback, memory cap,
+edited frozen files, clock skew,
+model digest
+HMAC-SHA256 Cryptographic receipt
+integrity test
+0 All invalid 100% — Rejects unsigned receipts,
+post-signing step-time edits, and
+mismatched receipt schemas
+Historical Corpus Offline re-judge of 1,212
+stored executions
+812 (67.0%) 400 (33.0%) — 39 (3.2%) 39 executions pass non-numerical
+checks and require the L4 numerical
+loss/gradient layer to reject
+Part B: InfraRSI Tolerance &amp; Fixed-Noise Ablation on Qwen3.5-9B (8×H100,𝑆★ =1.75×)
+Arm Setting (Qwen3.5-9B,
+8×H100)
+Valid / Comp. Final Speedup 90% Peak Search Cost Verification &amp; Resource
+Accounting Notes
+Strict Tol. Relative tolerance 0.10% 13/16 1.70× Trial 11 6.48 GPU·h All candidates pass strict </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>numerical
+and timing boundary audits
+Default Tol. Relative tolerance 3.00%
+(default)
+14/17 1.74×Trial 10 7.05 GPU·h Default task contract; preserves full
+failed/excluded search costs
+Relaxed Tol. Relative tolerance 50.00% 13/17 1.75× Trial 10 6.90 GPU·h Admits wider loss variance within
+declared precision menu
+Fixed Noise Fixed 2.00% noise floor, tol.
+3.00%
+11/15 1.72×Trial 11 6.02 GPU·h Replaces calibrated cluster noise
+floor with fixed 2.00% gate
+0 $2 $4 $6 $8 $10
+T oken Consumed
+1.0
+1.2
+1.4
+1.6
+1.8Speedup (×)
+(a) Search trajectory on Qwen3.5-9B (8×H100)
+T olerance 0.10%
+T olerance 3.00% (default)
+T olerance 50.00%
+Fixed noise 0.02
+1.65 1.70 1.75 1.80
+Speedup (×)
+Fixed noise 0.02
+T olerance 50.00%
+T olerance 3.00%
+T olerance 0.10%
+1.72×
+1.75×
+1.74×
+1.70×
+(b) Final speedup on Qwen3.5-9B (8×H100)
+Figure 5| InfraRSI numerical tolerance and fixed-noise settings on Qwen3.5-9B (8×H100). </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Systems Design and Implementation (OSDI), pages 559–578.
+21
+A. Deterministic Five-Layer Verifier Specification
+Table 8 provides the complete specification of the five-layer, 16-item deterministic verifier (§3.3–
+§3.4, Eq. (1)), comprising 11 always-on checks, 3 conditional checks, 1 informational check, and
+1 promotion gate, alongside the per-item offline audit counts across 1,212 stored executions.
+Table 8| Five-layer, 16-item deterministic verifier specification and offline audit across 1,212
+stored executions(&quot;pri.&quot; denotes the execution&#x27;s first failed layer; 𝑁tgt: target updates; 𝑘:
+evaluation window;𝜏: relative tolerance, 0.03 by default).
+Lay Invariant ID Mode Implemented Predicate Audit (1,212)
+L1completesAlways Exit code 0, no timeout, and every requested update ran
+(𝑁done =𝑁 tgt)
+349 (349 pri.)
+no_errorsAlways No NaN/Inf loss, OOM, NCCL/CUDA error or traceback line
+(collective </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>crashed run
+speed_reproducesPromo Fresh back-to-back re-run (reference, candidate): relative
+window-mean speedup𝑇 reref/𝑇recand−1 exceeds the paired noisemargin exp(2𝜎 pair)−1</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +459,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>ThinkMorph-SSL: Scaling Interleaved Multimodal Reasoning with Pretext Tasks</h1>
           <p class="hero-copy">Jiawei Gu, Linjie Li, Yiming Liu, Yunzhuo Hao, Huichen Wang, Guanzheng Chen, Zhichao Peng, Luxin Xu, Xinyu Zhang, Li Luo, Disen Lan, Zican Hu, Mingyang Song, David Valente, Alex Jinpeng Wang, Yafu Li, Ganqu Cui, Zhengyuan Yang, Qizhe Xie, Yejin Choi, Ranjay Krishna, Yu Cheng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,306 @@
             <p>People reason with pictures as well as words. Interleaved multimodal reasoning gives models a similar way to solve problems by creating intermediate images and using them to guide further reasoning. Training models with this ability usually relies on task-specific demonstrations, which are difficult to collect. We i...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific manuscript coverage is incomplete; no scientific decision or model call.</p>
-      <p>No promotion; review candidates may remain pending indefinitely.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a scoped and well-executed contribution to multimodal reasoning, supported by extensive technical details, solid experimental rigor across diverse benchmarks, proper controls, and informative failure case analyses.</p>
+      <p>The authors clearly acknowledge inference latency and compute overhead from intermediate visual generation, untested scaling with larger compute or model sizes, and the impossibility of completely ruling out pretraining data contamination given proprietary backbone pretraining corpora.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-promotion-v2. Gate: dual-promotion-v3.</p>
-        <p>Assessed: 2026-12-08T15:31:00.209957+00:00.</p>
-        <p>Coverage: 168186 of 190501 eligible manuscript characters; omitted body: 22315. Extraction complete: True.</p>
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:27:11.635033+00:00.</p>
+        <p>Coverage: 190501 of 190501 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>People reason with pictures as well as words. Interleaved multimodal reasoning
+gives models a similar way to solve problems by creating intermediate images and
+using them to guide further reasoning. Training models with this ability usually
+relies on task-specific demonstrations, which are difficult to collect. We introduce
+ThinkMorph-SSL, a two-stage training recipe that uses images themselves as a
+source of supervision. The first stage,pretext reasoning, converts visual pretext
+tasks, such as image colorization and denoising, intoinstruction-freeinterleaved
+traces. Models describe a corrupted or transformed image, generate a restored
+or canonical image, and interpret the result. The second stage uses automatically
+constructed demonstrations for question-driven instruction tuning. At the same
+instruction-tuning budget, models trained with pretext reasoning outperform those
+trained with </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supervision. We introduce ThinkMorph-SSL, a
+two-stage recipe illustrated in Figure 1. Stage 1,pretext reasoning, converts seven visual pretext
+tasks into question-free interleaved traces, hereafter calledinstruction-free, that train the model to
+read a transformed image, generate a restored or canonical visual state, and reason over the result
+(Pretext-270K). Stage 2 uses instruction tuning on question-driven traces constructed with nine
+automatic, task-specific pipelines (Instruct-180K).
+Our experiments show that instruction-free pretext practice makes subsequent instruction tuning more
+effective. With the tuning budget held fixed, this practice adds an average of6.49 pointsin accuracy
+on three representative benchmarks, and its benefits generalize across unified backbones. Surprisingly,
+instruction-free traces still yield slightly better results than explicitly instructed ones, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both sources of supervision share the same interleaved autoregressive interface (Figure 1). In Stage 1,
+pretext reasoning builds task-independent traces from unlabeled images; in Stage 2, task-specific
+instruction tuning uses traces that connect intermediate images to questions and answers. The model
+thus first learns the mechanics of producing and reading visual states, then how to use them for
+vision-centric reasoning.
+Stage 1: pretext reasoning.This stage constructsinstruction-freetraces from corrupted–clean
+image pairs (Figure 1, top): the input is a corrupted or transformed image Ic with no instruction, not
+even a question. The target trace is
+Ic →T 0 →I 0 →T 1,
+where T0 describes the visible evidence, I0 is the restored or canonical image, and T1 describes the
+resulting visual state. This can be factorized as
+pθ(T0, I0, T1 |I c) =p θ(T0 |I c)pθ(I0 |I c, T0)pθ(T1 |I c, T0, I0).
+We </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We curate two datasets. Pretext-270K, used in Stage 1, is generated automatically from raw images
+with programmatic corruptions and contains instruction-free Text–Image–Text traces. Instruct-180K,
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scenes, panoramas, and 3D environments: SA-1B [ 40],
+PixMo-Cap [16], VSI-590K [102], LLaV A-OneVision-1.5-Instruct-Data [2], DeepVision-103K [72],
+Matterport3D [9, 23], Realsee3D [47], and 360+x [10]. This diversity keeps the corpus from being
+tied to a single image domain, and the source-agnostic pipeline accepts new image pools.
+Automatic construction pipeline.For each image, we apply one of the seven transformations to
+create a corrupted input and use the original image as the clean target. We then synthesize the two
+text segments with a strong multimodal model [58]: first captioning the clean image, then generating
+T0 for the corrupted view andT 1 for the restored view using both images and the reference caption.
+Importantly, the inputs carry no instruction such as &quot;denoise this image&quot; or &quot;restore the jigsaw.&quot; The
+model must infer the transformation from visual evidence and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>metadata rather than being synthesized by a language model.
+Reasoning trace synthesis and quality control.After constructing the input, intermediate visual
+state, and ground-truth answer, we synthesize traces in a shared interleaved format. Each visual
+state is placed before the reasoning step that uses it, enforcing the intended causal order of first
+constructing or inspecting the state and then answering from it. We apply task-specific quality checks,
+such as yaw/FOV validation for panoramas, coverage checks for bird&#x27;s-eye-view renders, IoU-based
+deduplication for segmentation, and multi-model judging for visual search. The shared synthesis
+prompt further prevents premature answer leakage, requires grounded references to generated images,
+and disallows describing an intermediate image before it appears.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training.We build ThinkMorph-SSL on BAGEL-7B-MoT [ 17] and InternVL-U-4B [76]. Both
+backbones generate text and images. Stage 1 trains on Pretext-270K, and Stage 2 continues from the
+Stage-1 checkpoint on Instruct-180K. Both stages use the same system prompt with a &lt;gen_image&gt;
+delimiter. Appendix G gives the full details.
+Evaluation.We evaluate on twelve benchmarks at three levels:L1basic visual perception (V ⋆ [93],
+HR-4K, HR-8K [ 85], MME-RW-L [ 115], RealWorldQA [ 97]),L2static spatial understanding
+(BLINK [25], CV-Bench [77], SAT [66]), andL3mental world modeling (MMSI [ 103], Mind-
+Cube [106], OmniSpatial [38], SpatialViz [84]). Only V ⋆, MMSI, and MindCube share a source
+dataset or task family with Instruct-180K, so the other nine are out-of-domain. Benchmark questions
+and templates never appear in our training data. We score every model with VLMEvalKit [21] and
+use GPT-5 [58] as </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the LLM judge. Appendix G.2 gives the full protocol.
+Baselines.We compare against closed-source APIs (GPT-5 [ 58], Claude Sonnet 4.6 [3], Gemini 2.5
+Flash [ 28]), open-source vision–language models (Qwen2.5-VL-7B/32B [ 4]), and open-source
+unified models (Janus-Pro [13], Chameleon [74], SenseNova-U1-8B [60], LongCat-Next-A3B [75],
+Show-o2-7B [99]). We also run the untrained BAGEL backbone under several inference settings.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare its performance with the baseline and other models, examine whether its answers rely
+on the generated images, and measure the cost of interleaved reasoning at inference time.
+Table 3: Level 1 benchmarks (Basic Visual Perception).HR-4K / HR-8K are HRBench at 4K / 8K resolutions; MME-RW-L
+is the average of the Reasoning and Perception sub-scores.∆is computed against BAGEL think-4k.
+Level 1: Basic Visual Perception Avg
+Model V ⋆ HR-4K HR-8K MME-RW-L RealWorldQA L1
+Closed-source
+GPT-5 69.63 67.50 65.50 56.80 73.86 66.66
+Claude Sonnet 4.6 66.49 72.50 64.50 46.95 71.50 64.39
+Gemini 2.5 Flash 76.96 82.75 78.50 51.02 75.16 72.88
+Open-source
+Qwen2.5-VL-7B 71.20 61.38 58.75 43.10 61.96 59.28
+Qwen2.5-VL-32B 75.92 66.62 64.38 45.28 63.01 63.04
+Unified
+Janus-Pro 38.22 44.88 39.63 23.19 41.83 37.55
+Chameleon 28.27 26.25 24.88 24.13 36.21 27.95
+SenseNova-U1-8B 61.26 56.38 52.25 39.52 69.67 </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>55.82
+LongCat-Next-A3B 76.44 65.38 62.00 40.78 71.76 63.27
+Show-o2-7B 42.93 49.75 43.25 41.01 64.05 48.20
+BAGEL inference variants
+BAGEL no-think 52.88 46.88 39.50 41.88 70.59 50.35
+BAGEL think-4k 58.64 59.38 48.88 25.64 64.44 51.40
+BAGEL think-16k 61.26 63.00 50.50 25.64 68.89 53.86
+ThinkMorph-SSL (Ours) 68.06 67.00 55.38 45.28 70.46 61.24
+∆baseline +9.42 +7.62 +6.50 +19.64 +6.02 +9.84
+6
+Table 4: Level 2 (Static Spatial Understanding) and Level 3 (Mental World Modeling) benchmarks.CV-Bench is split
+into CV-2D and CV-3D.∆is computed against BAGEL think-4k.
+Level 2: Static Spatial Understanding Level 3: Mental World Modeling Avg
+Model BLINK CV-2D CV-3D SAT MMSI MindCube OmniSpat SpatViz L2 L3
+Closed-source
+GPT-5 67.70 77.68 87.58 81.33 42.50 42.33 57.34 53.47 78.57 48.91
+Claude Sonnet 4.6 63.28 69.25 82.33 44.67 32.70 43.18 50.29 44.58 64.88 42.69
+Gemini 2.5 Flash 67.23 74.21 80.75 65.33 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>35.90 42.20 53.62 29.66 71.88 40.35
+Open-source
+Qwen2.5-VL-7B 54.87 69.97 64.00 45.33 28.80 30.95 41.88 30.76 58.54 33.10
+Qwen2.5-VL-32B 59.55 74.28 83.33 43.33 27.60 33.10 47.75 35.25 65.12 35.93
+Unified
+Janus-Pro 38.51 68.74 66.75 22.00 27.80 37.50 28.70 18.64 49.00 28.16
+Chameleon 16.52 27.36 47.50 18.67 5.10 28.85 22.90 21.53 27.51 19.60
+SenseNova-U1-8B 68.60 81.45 90.33 72.00 38.70 64.13 45.66 31.27 78.10 44.94
+LongCat-Next-A3B 56.34 73.17 80.75 27.33 28.80 39.90 40.18 28.56 59.40 34.36
+Show-o2-7B 43.35 67.95 74.08 26.00 29.00 40.00 40.51 30.68 52.84 35.05
+BAGEL inference variants
+BAGEL no-think 63.91 70.92 43.17 46.67 31.60 34.71 45.79 33.56 56.17 36.42
+BAGEL think-4k 53.39 72.81 85.17 47.33 27.40 29.66 31.57 12.97 64.67 25.40
+BAGEL think-16k 52.97 74.30 83.00 46.67 29.00 29.66 35.09 13.56 64.23 26.83
+ThinkMorph-SSL (Ours) 58.02 74.79 86.75 56.00 34.40 60.38 45.27 33.22 68.89 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>43.32
+∆baseline +4.63 +1.98 +1.58 +8.67 +7.00 +30.72 +13.70 +20.25 +4.22 +17.92
+Gains are consistent across all twelve benchmarks.Tables 3 and 4 show that ThinkMorph-SSL
+improves on the baseline on every benchmark. The improvement spans visual perception and spatial
+reasoning. L3 has the largest average gain at 17.92 points, compared with 9.84 on L1 and 4.22 on
+L2. The larger L3 gain may reflect a division of labor between generation and perception. A unified
+model can construct the unseen state, then inspect it visually, turning part of mental simulation into
+a perceptual judgment. The gains extend beyond the training task families. The three in-domain
+benchmarks gain 15.71 points on average. Allnine out-of-domain benchmarksalso improve, by
+9.87 points on average. At the benchmark level, MindCube gains the most at 30.72 points. SpatialViz
+has the largest gain among out-of-domain </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmarks at 20.25 points. These gains combine pretext
+reasoning and instruction tuning.
+Mental World Modeling
+Question: The pictures are taken continuously from a first-person
+perspective. At the moment of the last picture, in which direction is
+the blue glass bottle relative to you?
+A: Right B: Front C: Left D: Back
+Other models: GPT-6 Sol Claude Opus 5.5 Gemini 3.8 Flash Qwen2.5-VL-7B BAGEL think-4kD D D D C
+ThinkMorph-SSL:
+&lt;think&gt; … The second view is a close-up of a wooden wall, suggesting the
+camera has turned … I will generate a merged panoramic view … &lt;/think&gt;
+&lt;think&gt; In the merged panoramic view, the wooden wall occupies the left
+side, … and the kitchen island with the blue glass bottle sits on the far right.
+… when facing the wooden wall, the bottle is no longer in front; it lies off to
+the viewer&#x27;s right side. … &lt;/think&gt; &lt;answer&gt; A &lt;/answer&gt;
+&lt;gen_image&gt;[Image size: (512, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TeaCache
+BAGEL think-16k
+BAGEL think-4k
+BAGEL no-think
+Latency (s)
+62.3
+21.3
+112.4
+44.3
+1.3
+Figure 5: Accuracy and latency on V⋆.TeaCache reduces
+latency without lowering accuracy.
+Table 5: Does the image matter?Spatial (train):
+150 spatial problems from Instruct-180K. MMSI (test):
+150 test problems. Eight traces per problem. Left:
+within-problem accuracy w/ vs. w/o images. Right:
+error rates w/ vs. w/o critical defects.
+Accuracy (%) Error rate (%)
+Split w/ img w/o img∆defect none
+Spatial (train) 69.4 32.2 +37.2 40.7 15.4
+MMSI (test) 31.3 18.5 +12.8 67.8 47.4
+The model leverages its own generated images for
+reasoning.We analyze sampled traces from both splits
+in Table 5, comparing image use, image defects, and
+answer accuracy. We first check whether traces with
+images are more accurate. The model chooses whether
+to generate an image. Higher accuracy alone cannot
+show that the image </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>caused the gain. For questions
+with both image and image-free traces, we compare
+accuracy between the two groups. Accuracy is 37.2
+points higher with images on the training subset and
+12.8 on MMSI. We then check whether image defects
+accompany answer errors. A judge flags critical defects without seeing the final answer. Traces with
+defective images have higher error rates on both splits. On MMSI, the gap is 20.4 points.
+The failure in Figure 4 further illustrates this link between image defects and answer errors. The
+panorama omits the desk and monitors from Input 2. It also duplicates the sofa, red pillow, and chair.
+The model answers front right instead of directly in front. The model appears to use the generated
+scene as evidence, making its answer vulnerable to missing or distorted spatial information.
+The cost of interleaved reasoning can be reduced without losing accuracy.More </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main results combine pretext reasoning and instruction tuning. Here, we isolate the contribution
+of pretext reasoning, then examine the training schedule and the use of instructions in Stage 1.
+8
+V*
+(L1)
+SAT
+(L2)
+SpatViz
+(L3)
+0
+20
+40
+60
+80Acc (%)
++6.28 +7.33
++5.85
+Full training data
+1 2 3 4
+Stage-2 training epochs
+50
+55
+60
+65
+70MindCube Acc (%)
++4.9
+BAGEL-7B
+1 2 3 4
+Stage-2 training epochs
++4.7
+InternVL-U-4B
+Spatial training subset
+Stage 2 only Gain from Stage 1 BAGEL S1 → S2 BAGEL S2 only InternVL-U S1 → S2 InternVL-U S2 only
+Figure 6: Ablations of pretext reasoning. Left:Stage-2-only accuracy (solid) and the gain from Stage 1 (hatched). Middle
+and right: MindCube accuracy with and without Stage 1 on BAGEL-7B and InternVL-U-4B.
+Pretext reasoning helps at the same instruction-tuning budget.Figure 6 compares the two-stage
+training recipe of ThinkMorph-SSL with Stage 2 alone in two </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>settings.(1) Full training data.
+We evaluate one representative benchmark per level. The staged run starts from the same Stage-1
+checkpoint used for the main results in Tables 3 and 4. Both runs use Instruct-180K with matched
+Stage-2 training budgets. Pretext reasoning helps across all three task levels, with an average gain of
+6.49 points.(2) Across backbones.We compare BAGEL-7B and InternVL-U-4B using identical
+data and training settings. Stage 2 uses the spatial training subset of Instruct-180K, with the Stage-1
+pretext-training budget unchanged. On MindCube, the staged BAGEL run leads from the second
+epoch and finishes 4.9 points ahead. On InternVL-U, the gain stays below 0.5 points for the first three
+epochs, then reaches 4.72 points in the fourth. These results suggest that pretext reasoning helps
+across backbones, with its benefit emerging as instruction tuning progresses.
+1 2 3 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduced ThinkMorph-SSL, a two-stage recipe for scaling interleaved multimodal reasoning
+through self-supervised visual practice. Pretext-270K provides instruction-free traces for produc-
+ing and interpreting intermediate images, while Instruct-180K supplies automatically constructed
+demonstrations for question-driven instruction tuning. Pretext training improves subsequent learning
+at a fixed instruction-tuning budget, and the full recipe improves performance across perception,
+spatial understanding, and mental world modeling. These findings show that supervision need not
+be designed around downstream questions to benefit interleaved reasoning. Images themselves can
+provide scalable training targets that make learning from task-specific demonstrations more effective.
+Limitations.Our pretext pipeline constructs supervision automatically, but we have not systemati-
+cally measured </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>how performance changes with more pretext data, training compute, or larger models.
+We study seven visual pretext tasks and evaluate mainly perception and spatial reasoning; whether the
+recipe extends to other tasks and domains remains open. Interleaved reasoning also has substantial
+inference costs, which may limit its use when compute or latency is constrained. Finally, the base
+model&#x27;s pretraining data are not public, so overlap with our source data cannot be ruled out.
+Broader impact.We openly release the datasets, model checkpoints, and code to support research
+on interleaved multimodal reasoning. Better spatial reasoning could help assistive systems describe
+scenes and explain layouts. The model may also reproduce biases in its pretrained backbone and the
+public datasets used here; we have not audited those biases.
+Acknowledgments and Disclosure of Funding
+This project was </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Visual search targets a single object inside an object-dense scene. Images must contain at least 135
+annotated bounding boxes to ensure sufficient object density for unambiguous target selection. For
+each candidate target, a templated GPT call conditioned on the full image with a red bounding box
+drawn around the target or a high-resolution crop of that object generates a four-option multiple-choice
+question spanning fine-grained attribute recognition, spatial relationships, OCR, and visual reasoning.
+The correct answer must be verifiable from the cropped view alone, so the intermediate image—the
+full scene with the red bounding box rendered—is by construction the visual artifact required to
+answer. A four-model judge ensemble (GPT-4.1, Gemini-2.5 Pro, GPT-5.1, and Gemini-3-Pro-
+Preview) then rejects items on any of four failure criteria: visual mismatch or ambiguity (VIS_FAIL),
+poor </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and reject answers that are purely vertical, and pitch shifts work analogously.
+Uniqueness grounding sends every named noun phrase from the questions back to the model in a
+separate call asking it to count visible candidate matches in its image, and only objects flagged as
+uniquely present survive; we found object naming from a single forward pass to be the largest
+source of unverifiable references. Finally, a reverse-solve gate re-runs each question blind against
+a fresh model call with the exact images and options under a prompt that requires explicit object
+localization, angular and depth judgment, 8-direction classification, and option matching, and
+items where the reverse-solver disagrees with the generator are dropped.
+• Step 4: Post-processing.After CoT generation we apply a conservative line-by-line filter as a
+final defense against CoT-level inconsistencies that the </blockquote></details></li><li><strong>Contribution clarity — page 49</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each such interval a
+Stage-2 epoch. The one-stage run trains on both sets together and samples them in proportion to their
+size. The instructed variant differs from the staged run only in the Stage-1 inputs. InternVL-U-4B
+uses the same settings as BAGEL-7B.
+Loss and optimisation.The training objective sums a cross-entropy term on text tokens and a
+mean-squared-error term on the V AE latents that the image-generation head produces; both terms are
+evaluated at every interleaved trace position the processor labels as supervised. We never freeze the
+image-generation pathway: at Pretext-270K time the V AE-MSE term teaches the model to reproduce
+the restored image, and at Instruct-180K time it teaches the model to generate intermediate visual
+states that the subsequent thoughts can attend to. The V AE encoder itself ( vae_model) is frozen
+across both stages so the latent space stays fixed. </blockquote></details></li><li><strong>Contribution clarity — pages 51–52</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their own decoding defaults as published in
+VLMEvalKit; we do not override them, so each baseline is reproduced under the same configuration
+that was used to report its public numbers.
+Per-benchmark scoring protocols.We evaluate the twelve benchmarks reported in the main text,
+with CV-Bench counted once although its 2D and 3D splits are reported separately. For each
+benchmark we list the split we use and the scoring rule. Unless otherwise stated, scoring is rule-based
+MCQ: the predicted letter is extracted from the model&#x27;s final &lt;answer&gt; span (or, for non-interleaved
+baselines, from the raw response) and compared against the gold letter; questions whose response
+cannot be parsed into a letter fall back to the LLM judge described below.
+51
+Table 13:Decoding settings used by our model for every evaluated benchmark. Baselines use their own published defaults.
+Field Value Notes
+ngpus8 one </blockquote></details></li><li><strong>Contribution clarity — pages 52–53</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>allowed before the model is forced to commit to an
+answer. This trigger is specific to our interleaved interface; baselines run plain text-only decoding.
+Judge configuration and prompts.
+52
+Judge model.For benchmarks that do not reduce to exact letter matching we use a single LLM
+judge: GPT-5. Decoding is deterministic (temperature=0, max_tokens=default), and we retry
+up to three times before falling back to gradeC(INV ALID).
+Generic extract-and-grade prompt.The judge uses one prompt template for every benchmark.
+It is asked to do two things in one call:(i)extract a normalized final answer from the candidate
+trace, and(ii)grade that extracted answer against the gold answer as one of A=correct, B=incorrect,
+C=invalid. The prompt is reproduced verbatim in the box below. The output format is a single line
+&lt;GRADE&gt;\t&lt;EXTRACTED_ANSWER&gt;; we parse the first non-empty line of the response to </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

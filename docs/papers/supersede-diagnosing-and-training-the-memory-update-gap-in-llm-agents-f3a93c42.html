@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Supersede: Diagnosing and Training the Memory-Update Gap in LLM Agents</h1>
           <p class="hero-copy">Vedant Patel</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,285 @@
             <p>Large language model (LLM) agents operate over long, multi-session interactions in which facts change: a user moves, a price updates, a plan is revised. Acting correctly requires using the current value of a fact and discarding values that have been superseded. We isolate this ability on real conversational data and...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript addresses a well-defined and critical challenge in agent memory with sound controls and clear baseline isolation. The empirical findings are supported by solid statistical tests, and the training methodology demonstrates credible out-of-distribution transfer without circular optimization leakage.</p>
+      <p>The authors explicitly disclose the single-seed nature of the training run, modest absolute accuracy gains for the 3B model, potential surface-level noise in the programmatic matcher, and small sample sizes in the long-history scale experiment.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:38:43.944226+00:00.</p>
+        <p>Coverage: 34171 of 34171 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Large language model (LLM) agents increasingly operate over long, multi-
+session interactions in which facts change: a user moves, a price updates, a
+plan is revised. Acting correctly requires using thecurrentvalue of a fact
+and discarding values that have beensuperseded. We isolate this ability
+on real conversational data and show that it is a distinct, unsolved failure.
+On the knowledge-update subset of LongMemEval, replacing an agent&#x27;s
+full context with a bounded, self-maintained memory drops accuracy from
+92% to 77% even on a frontier model (gpt-5.4), a gap that is statistically
+significant (paired McNemar p&lt; 0.005) andpersists across model scalewhile
+full-context accuracy saturates near 92%. The bottleneck is therefore mem-
+ory maintenance, not comprehension, and it is not closed by a stronger
+model. We then ask whether this is merely an artifact of an undersized
+memory, and find </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it is not: as the conversation grows 24×, accuracy falls
+further (from 68% to 28%), and granting the agent proportionally more
+memory yields no detectable recovery (28% → 28%, n= 25). The failure
+scales with the length of the conversation, not with the compression ra-
+tio. We releaseSupersede, an open reinforcement-learning environment
+(built on the verifiers / prime-rl stack) that turns this measurement into
+a training signal: agents are rewarded for answering from the current value
+and penalized for stale ones. Finally, we close the loop and show the gap is
+trainable: GRPO fine-tuning a small open model (Qwen2.5-3B) on this envi-
+ronment nearly doubles its held-out supersession accuracy on real, unseen
+conversations (9.0% → 16.7%, a single run), along a monotonic checkpoint
+curve that indicates the learned policy, not the harness, carries the gain. To
+our knowledge this is the first </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vary only whether the agent has full context or a bounded, self-maintained memory.
+Bounded memory degradesknowledge-updateaccuracy significantly (Section 5.1),
+isolating memory maintenance, not reading comprehension, as the cause.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>does not shrink to zero as the model improves; full-context accuracy, by contrast,
+saturates. A bigger model does not fix it.
+3. Scale, not size.As the conversation grows 24 ×, the failure deepens (68%→28%),
+and giving the agent proportionally more memory yields no detectable recovery
+at n= 25 (Section 5.2). The failure tracks the length of the conversation, not the
+compression ratio, so a bigger memory does not fix it either.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ment with GRPO nearly doubles held-out supersession accuracy on real, unseen
+conversations (9.0% → 16.7%, Section 5.3; a single training run, multi-seed signif-
+icance in ongoing work), monotonically as training progresses. Where a bigger
+model and a bigger memory did not, a trained memory policy does, turning the
+diagnosis into a fix.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task.A task is a multi-session interaction followed by a query about the current value of
+a fact that changed during the interaction. The agent processes one session at a time and
+maintains aboundedmemory (a notes field capped at B characters); crucially, raw sessions
+arenever re-fed. After the final session, the agent answers the query using its memory alone.
+Figure 1 shows the rollout.
+Reward.The primary reward is rcur =1[the final answer conveys the current value] ,
+scored by a programmatic, ungameable matcher (normalized variant match with a token-
+overlap fallback), so the environment can be evaluated and trained without an auxiliary
+judge model. When the superseded values are known (our synthetic tasks, or update-
+annotated items), a penalty rstale =−1[the answer asserts a superseded value] is added; on
+gold-only data it is inert. The combined reward is r=r cur +λr stale. The runs </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reported
+here optimize rcur alone (weight 1.0); the stale penalty enters only in the environment&#x27;s
+ablation. This makes the forgetting-aware accuracy of Uddin et al. (2026) a dense training
+signal rather than a post-hoc score.
+3
+Preprint. Under review.
+Data.Tasks are drawn from the LongMemEval knowledge-update subset (real conver-
+sational supersession) and from a procedural generator of synthetic timelines used for
+controls and ablations. The environment is implemented as a verifiers MultiTurnEnv; the
+prompt assembly enforces the no-re-feed property, and rollouts terminate when the answer
+is produced.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>∼2 sessions/question), graded by
+an LLM judge (gpt-4.1-mini) following the LongMemEval protocol. Because this judge is
+itself one of the evaluated models, we cross-check it against the judge-free programmatic
+matcher (Section 5.2), which agrees to within a few points, guarding against self-grading
+bias. Section 5.2 uses the same questions on the much longer s split (∼48 sessions, ∼122k
+tokens/question), graded by the programmatic matcher held constant across conditions for
+a fair comparison. The environment&#x27;s intrinsic reward uses the same matcher.
+Conditions.FULL-CONTEXTplaces every session in the model context and asks the ques-
+tion (an upper bound where memory is not the bottleneck). BOUNDED-MEMORYis the
+Supersede agent of Section 3: a notes field of B characters (B=300 unless noted), rewritten
+one session at a time, with raw sessions never re-fed. For the scale study we vary both </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward),
+on the prime-rl stack (LoRA, rank 32, α= 64 (Hu et al., 2022); learning rate 10−5; batch 32,
+group 8; 4× A10G GPUs). Training tasks come from the procedural generator inbounded-
+memorymode (a fixed set of 2000 episodes, disjoint from the real held-out questions) — 6–8
+session timelines in which an introduced fact is later superseded and the update is buried
+among distractor sessions. Two points make this a genuine test rather than a tautology.
+First, the held-out evaluation is therealLongMemEval oracle set (Section 5.1), never seen
+in training, so we measure transfer from synthetic to real supersession, not memorization.
+Second, the synthetic saturation noted above is a property offrontiermodels reading the
+fullhistory by last-mention scan; for a small model that must insteadmaintainthe fact in
+a bounded memory, even templated supersession is an unsolved behavior to learn </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(its
+untrained reward is far from ceiling, Section 5.3). Base and trained models are graded
+by the same programmatic matcher used in Section 5.2, so the pre/post comparison is
+internally exact. All held-out evaluations (base and every checkpoint) use greedy decoding
+4
+Preprint. Under review.
+gpt-4.1-mini gpt-4.1 gpt-5.4
+0
+20
+40
+60
+80
+100Knowledge-update accuracy (%)
+82
+91 92
+63 64
+77
+−19
+−27
+−15
+synthetic in-context (100%)
+Full context Bounded memory
+Figure 2: Knowledge-update accuracy ( n= 78 oracle questions, LongMemEval judge
+protocol): full context vs. bounded memory, across three models. Stronger models read
+context better (full-context rises to 92%) but bounded-memory accuracy does not catch up;
+this supersession gap is the cost of memory maintenance under updates. The dotted line
+marks synthetic in-context performance (100%), which is saturated and uninformative.
+Table 1: </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LongMemEval knowledge-update, oracle split ( n= 78). The full-
+context → bounded-memory gap is significant on both the small and the frontier model.
+(McNemar is not computed for the intermediate gpt-4.1; the small and frontier models
+bracket the effect.)
+Model Full context Bounded memory Paired McNemar
+gpt-4.1-mini 82% 63%p=0.0035
+gpt-4.1 91% 64% —
+gpt-5.4 92% 77%p=0.0033
+(temperature 0), so a checkpoint&#x27;s score is deterministic under re-evaluation: re-running the
+eval reproduces the same count, and the only stochastic factor in the held-out result is the
+single training seed, which we flag in Section 7.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(gold:four), the agent
+5
+Preprint. Under review.
+oracle
+(2 sessions)
+300 char mem
+_s
+(48 sessions)
+300 char mem
+_s
+(48 sessions)
+~6,500 char mem
+0
+10
+20
+30
+40
+50
+60
+70
+80Knowledge-update accuracy (%)
+68%
+28% 28%
+−40 points
+(24× longer history,
+same memory)
+24× more memory: no recovery
+Figure 3: Scale, not size (gpt-4.1-mini, n= 25, programmatic matcher held constant across
+conditions). Growing the conversation 24 × at a fixed 300-character memory collapses
+accuracy (68% →28%). Giving the agent 24× more memory (constant ratio) recovers none
+of it (28%→28%). The failure tracks conversation length, not the compression ratio.
+Table 2: Scale study, LongMemEval knowledge-update (n= 25, gpt-4.1-mini). More history
+collapses accuracy; proportional memory does not restore it.
+Split History Memory Accuracy
+oracle∼2 sessions 300 char 68%
+s∼48 sessions 300 char 28%
+s∼48 sessions∼7,150 char (const. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A natural objection to Section 5.1 is that B= 300 characters is simply too small, that the
+failure is an artifact of an undersized memory rather than of supersession. We test this
+directly by growing the conversation 24× (oracle → s) and, separately, growing the memory
+proportionally. Results (gpt-4.1-mini,n=25) are in Table 2 and Figure 3.
+More history collapses supersession.At a fixed 300-character memory, lengthening the
+conversation from ∼2 to ∼48 sessions drops accuracy from 68% to 28% (paired McNemar
+p= 0.002), a 40-point fall driven by relevant facts being squeezed out or overwritten by
+stale ones across the longer history.
+Proportional memory yields no detectable recovery (n= 25).Granting the agent 24 ×
+more memory (the constant-ratio setting, ∼7,150 characters) leaves accuracy unchanged
+at 28%. This is not because the budget went unused: every one of the 25 answers </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>differs
+between the two s conditions, so the larger memory demonstrably changed the agent&#x27;s
+behavior; it simply helped and hurt in equal measure (McNemar b=c= 4, no net
+effect). The failure therefore tracks thelengthof the conversation, not the compression ratio.
+Combined with Section 5.1, neither a bigger model nor a bigger memory closes the gap.
+6
+Preprint. Under review.
+0 50 100 150
+GRPO step
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0Train reward (procedural)
+start 0.66
+converged: zero-advantage
+abort (step 174)
+(a) the policy learns supersession
+per-step reward
+moving avg
+base 50 100 150 175
+Checkpoint (GRPO step)
+6
+8
+10
+12
+14
+16
+18Held-out oracle accuracy (%)
+untrained baseline (9.0%)
+9.0%
+12.8%
+16.7%
++86%
+(7 → 13 / 78)
+(b) it transfers to real held-out data
+Figure 4: Training closes the gap.(a)GRPO reward on procedural episodes rises from 0.66 to
+0.97 and then self-terminates by step 175: once nearly </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>every rollout in a group succeeds, the
+group-relative advantage vanishes and there is no gradient left: the procedural distribution
+is solved.(b)On thereal, held-out LongMemEval oracle set, the trained policy lifts accuracy
+from the 9.0% untrained baseline to 16.7%. The rise is monotonic and switches on precisely
+when the reward saturates (˜step 100): the learned behavior transfers, and is still climbing at
+the final checkpoint.
+Table 3: Held-out gap-closing. Qwen2.5-3B on the LongMemEval knowledge-update oracle
+set (n= 78, bounded memory, programmatic matcher), by GRPO checkpoint. Pre and post
+differ only by the trained LoRA adapter.
+Checkpoint Oracle accuracy vs. baseline
+base (untrained) 7/78=9.0% —
+step 50 7/78=9.0%+0.0
+step 100 7/78=9.0%+0.0
+step 150 10/78=12.8%+3.8
+step17513/78=16.7%+7.7
+Environment validation.Running the released environment end-to-end on all 78 ques-
+tions, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sections 5.1 and 5.2 closed off the two easy escapes: neither a stronger model nor a larger
+memory removes the gap. The remaining hypothesis is that supersession is apolicythat
+must be learned. We test it directly by training on the environment and measuring transfer
+to the real held-out benchmark.
+The policy learns the behavior.On the procedural training distribution, GRPO reward
+climbs from 0.66 to 0.97 (Figure 4a). The run halts itself at step 175 on ten consecutive
+zero-advantage batches: once almost every sampled rollout in a group answers correctly,
+GRPO&#x27;s group-relative advantage (and hence the gradient) goes to zero. The model has
+exhausted what the easy episodes can teach. This is a property of the curriculum, not a
+failure of training, and it upper-bounds what this run can reach (Section 7).
+And it transfers to real data.The question is whether anything learned on </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>synthetic
+timelines survives on real conversations. It does (Table 3, Figure 4b): held-out oracle
+accuracy rises from 9.0% to 16.7% (13 /78 vs. 7/78 correct), a +7.7-point (+86% relative)
+gain that nearly doubles the untrained baseline (a single run; see Section 7). Theshapeof the
+7
+Preprint. Under review.
+curve is the evidence that this is real learning and not a lucky checkpoint: accuracy is flat
+through step 100, then rises monotonically (12.8%, 16.7%). It begins to rise exactly when the
+training reward saturates, i.e. once the behavior is actually acquired. Because the harness,
+prompt, data split, and matcher are all held fixed, the only thing that changed is the policy;
+the gain is attributable to training alone. It is still climbing at the last checkpoint before the
+run self-terminated, so 16.7% is a floor on what this curriculum yields, not a ceiling.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The training result is a proof of mechanism, not a finished policy. It uses a single small
+model (Qwen2.5-3B) and a single run; the absolute gain ( +7.7 points) is modest and the
+trained accuracy (16.7%) remains far below the frontier full-context ceiling, as expected for
+a 3B model and bounded further by the curriculum. Because the procedural episodes are
+solved before the run ends (training self-terminates on zero advantage, Section 5.3), this
+curriculum cannot teach harder supersession than it contains; the clear next lever is longer,
+more implicit training episodes that do not saturate, and we expect them to extend the curve
+in Figure 4b rather than bend it. What the result does establish is directional and clean:
+training on the environment moves held-out accuracy monotonically, where model size and
+memory size did not.
+The diagnosis carries its own caveats. The scale study uses n= </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>25 (vs. n= 78 for the
+main gap), so the 40-point drop is robust but the constant-ratio null is measured on a
+smaller, noisier sample. The additional s sessions are distractors, so our &quot;scale&quot; axis
+grows the surrounding conversation rather than the number of updates to the tracked fact;
+both worsen memory maintenance, but they are not identical. Grading by LLM judge
+(Section 5.1) introduces some noise (a few failures are judge strictness, e.g. &quot;over 25&quot; vs. gold
+&quot;25&quot;); the paired significance survives a handful of such flips, and the scale and training
+studies avoid this by using the programmatic matcher throughout. The two diagnosis scales
+are themselves graded differently (the frontier gap of Section 5.1 by judge, the trainable
+result by matcher), so their absolute numbers are not directly comparable; what the claim
+rests on is the matcher held fixed across the base/trained comparison. </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>That matcher is
+lenient on surface form (a manual audit of the trained model&#x27;s matched answers found
+most carry the gold value verbatim, with a few crediting near-misses); because it grades
+base and trained identically, the pre/postdeltais unaffected, though absolute accuracies
+should be read as matcher-graded. Finally, the training gain is a single run: we offer the
+monotonic checkpoint curve as evidence that it reflects learning rather than a lucky seed,
+but its statistical significance is not formally established at n= 78, which we address with
+multi-seed runs in ongoing work.
+8
+Preprint. Under review.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Reward matcher
+The environment scores answers with a programmatic, judge-free matcher, so it can be
+trained and evaluated without an auxiliary model. Given a model answer a and a gold
+(current) valueg:</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>when its token overlap with a gold variant exceeds 0.6.
+rcur =1[match] . When the superseded values are known, the same matcher is run against
+each stale value; a positive match there triggers the penalty rstale. The matcher is intention-
+ally lenient on surface form but strict onwhichvalue is reported: the quantity supersession
+turns on.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +363,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

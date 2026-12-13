@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>World In-Context Learning for Agentic Robot Manipulation</h1>
           <p class="hero-copy">Heng Fang, Zehui Guo, Yuehan Zhang, Mingyang Du, Dingkang Liang, Xiang Bai</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,368 @@
             <p>Trained action policies write manipulation skill into network weights, tying what is learned to the distribution it is learned from. In-context learning (ICL) avoids this coupling but has not matched trained policies, because a demonstration recorded in another scene carries no feedback from the world the robot curr...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>This paper presents an exceptionally clear conceptual framing, rigorous architectural safeguards for data isolation, and thorough experimental validation across 50 benchmark tasks and physical hardware. The ablations methodically verify the individual contributions of demonstration anchoring, world rehearsal, and deployment recovery.</p>
+      <p>The authors explicitly discuss high inference token costs and latency compared to native action policies, dependency on commercial API stability, decaying gains from recursive self-improvement on very difficult tasks, and restriction to rigid/articulated objects rather than deformable manipulation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:31:30.014011+00:00.</p>
+        <p>Coverage: 126651 of 126651 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learns each task through rehearsal in simulation, freezes
+the learned knowledge as a Task Memory, and deploys the frozen memory on new scenes with
+data isolation that ensures every deployment input is available on a real robot. On all 50 tasks
+of RoboTwin 2.0, RoboScript reaches 83.4% mean success across clean and randomized settings
+with one demonstration per task and no gradient updates, exceeding the strongest trained action
+policy by over 20 points. The method generalizes across visual distributions, improves through
+reflection, scales with the foundation model, and transfers to a physical dual-arm robot through
+cross-embodiment memory adaptation. With a world in the loop, a robot can learn a manipulation
+task in its context as well as it learns one in its weights.
+Code:https://github.com/ArcheOne-AI/RoboScript
+Project page:https://ArcheOne-AI.github.io/RoboScript</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>construction. Every acting agent, whether in rehearsal or
+in deployment, observes only camera images with depth and proprioception, the same inputs available on
+a real robot. Privileged simulator information serves only as supervision during learning, and a memory
+linter rejects coordinates, ground-truth terms, and seed identifiers. This strict separation ensures that what is
+learned in simulation is directly deployable on a physical robot. As shown in Fig. 2, the method, environment,
+embodiment, and foundation model are modular like Lego blocks. Each runs as an independent service and
+can be replaced, making RoboScript a reusable platform for agentic manipulation.
+We conduct extensive experiments and present the main results on all 50 tasks of RoboTwin 2.0, leading
+to five findings. 1) One demonstration with rehearsal is sufficient. With one clean demonstration per task,
+RoboScript </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reaches 83.4% mean success across the clean and randomized settings without gradient updates,
+whereas the strongest trained action policy, trained with 50 demonstrations, reaches 61.7%. 2) What is
+learned in context generalizes across distributions. Rehearsing only on clean scenes, RoboScript maintains
+comparable success under domain randomization, whereas trained action policies retain at most 65.1% of
+their clean success. 3) Reflection improves the frozen memory. Each round of reflection rescues more episodes
+than it breaks on difficult tasks. 4) The framework improves with the foundation model. Without any change
+to code, prompts, or protocol, GPT-6.1-Sol reaches 83.6/83.2% on clean/randomized scenes, GPT-5.6-Luna
+reaches 79.8/76.0%, and even DeepSeek-V4.1-Flash, a lightweight model, reaches 77.8/78.4%, surpassing the
+strongest trained action policy. 5) Task Memories transfer across </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>embodiments. With a lightweight adapter
+that rewrites an existing memory for a new robot, RoboScript deploys on a physical dual-arm robot without
+retraining or re-rehearsing. These findings jointly show that with a world in the loop, a robot can learn a
+manipulation task in its context as well as it learns one in its weights.
+Our contributions are as follows.
+• We formulate WICL, a learning paradigm that extends in-context learning with feedback from a world.
+WICL decouples task skill from network weights and opens a path toward recursive self-improvement
+without retraining. We explain why the resulting knowledge transfers across worlds.
+• We build a modular infrastructure for agent-centric manipulation with strict data isolation that ensures
+deployability on real hardware. We implement WICL on RoboScript with a lifecycle covering skill building,
+task learning, deployment, and recursive </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Formulation.WICL extends in-context learning with feedback from a world, in the same way that rein-
+forcement learning extends imitation learning. Letπθ be a foundation model with frozen weightsθ that acts
+conditioned on an observationo and a context C. A task is specified by a demonstrationd and a set of
+instances, split into a rehearsal setEreh and an evaluation setEtest with Ereh ∩ Etest = ∅. A world W takes an
+instance e and a policy, and returns a trajectoryτ together with feedbackr. Learning starts from a context
+built from the demonstration and alternates between rehearsal and revision, as shown in Fig. 3a,
+C0 =I θ(d),(τ k, rk)∼W
 
-        <ul></ul>
+πθ(· |o, Ck), ek
+
+, C k+1 =U θ(Ck, τk, rk),(1)
+where ek ∈ Ereh and W supplies the observation o at each step. The same frozen model performs the
+initialization Iθ and the updateUθ, so learning changes only the context. Learning stops when a </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>convergence
+4
+(b) Recursive Self-improvement Gj+1=θ(Gj, Dj)
+B0 (C⋆, G0)
+ B1 (C⋆, G1)
+ B2 (C⋆, G2)…
+θD0 G1
+ θD1 G2
+seed blocks do not overlap
+(c) Transfer across Worlds σ(W) = σ(W′) = σ(W″)
+Wsim
+ W′perturbed
+ W″real-world
+SharedSemantics σ
+context C⋆
+weights θ
+(a) World In-Context Learning
+One Demonstration
+1 demo d
+C0=θ(d)
+Rehearse in a World e.g.simulator W
+Ck
+πθ(· | o, Ck)
+(τk, rk)
+Ck+1=θ(Ck, τk, rk) Ereh
+freeze
+Deploy the Frozen Context
+C⋆
+ clean
+ perturbed
+ real-world
+at~ πθ(· | ot, C⋆) Etest
+Ereh∩ Etest= ∅
+Figure 3(a) The WICL pipeline. From one demonstration, the agent rehearses in a world, freezes the context, and
+deploys it on unseen instances. (b) Recursive self-improvement over disjoint evaluation blocks with frozen weights. (c)
+Context knowledge refers to shared semanticsσand transfers across worlds, whereas trained weights do not.
+rule is met, and the final contextC ⋆ is </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The agent learns a Task MemoryC ⋆ from a single demonstrationd in two stages that together realize Eq.(1).
+Both stages rehearse in the world, differing only in which instances the agent faces. As shown in Fig. 4, border
+6
+color marks the data tier of each role.
+Task Memory as semantic knowledge.The Task Memory is a structured Markdown document that
+describes the roles of the objects and how to find them, the workflow of each stage, specifications for grasping
+and placing, learned parameters, and lessons from past attempts. GraspSpec and PlaceSpec are relative
+specifications expressed in terms of perceived object parts, such as &quot;approach the handle from the left and
+grasp at its midpoint.&quot; They never contain positions in a particular scene. This representation is the concrete
+form of the semantic knowledge in Sec. 3. The memory refers only to object roles and relative geometry </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+therefore applies to any scene that contains the same objects in reachable positions. A memory linter enforces
+this property by rejecting coordinates, ground-truth terms, and instance identifiers.
+Imitation (S1).Imitation starts from the initialization C0 = Iθ(d). A reader role studies the demonstration
+and writes an initial Task Memory. An acting role then practices the task on the demonstration instance, and
+a reviewing role revises the memory after each attempt until the agent succeeds repeatedly.
+Rehearsal (S2).Rehearsal extends this to new training instances, realizingCk+1 = Uθ(Ck, τk, rk). The agent
+practices on one instance after another, and only its first attempt on each instance counts. After a failure,
+the reviewing role receives a ground-truth diagnosis and revises a cached copy of the memory. The revision
+is merged into the shared memory only if it makes that instance </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>succeed. Edits are typed and subject to a
+budget that decreases with experience, so the memory stabilizes as the agent practices. Rehearsal stops when
+enough recent first attempts succeed, and the memory is frozen after passing the linter.
+Data isolation during learning.As Fig. 4 indicates, every acting agent observes only deployable data, the
+same inputs available on a real robot. Privileged data enters only as supervision. In S1, the reader uses it to
+understand the demonstration. In S2, the reviewer receives a ground-truth diagnosis of each failure. What
+this supervision teaches reaches the acting agent only through the Task Memory, and the linter ensures that
+the memory holds semantic knowledge, not simulator facts. The actor therefore runs entirely on data that a
+real robot can provide and never accesses any simulator-specific privileged information. This isolation ensures
+that the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At deployment, the agent acts with the frozen memoryC ⋆ on instances it has never seen and receives no
+feedback r from the world, as defined by Eq.(2). It runs under the official protocol of the benchmark with
+unseen instructions. As Fig. 4 shows, the deployed actor uses only deployable data.
+Scene anticipation.Before manipulating an object, the agent maps the demonstration&#x27;s semantic blueprint
+onto the current scene. It identifies which object plays each role in the memory, checks which arm can reach
+each grasp and placement, and verifies that the planned sequence is feasible. This step may call the motion
+planner but never receives feedback about success and uses only deployable data.
+Failure recovery without reset.A failed action does not end the episode. The agent moves to a safe pose,
+observes the scene again, and continues from the current state without resetting the environment, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bounded
+only by the official step limit. The agent declares the task done only after its perception confirms that the
+scene matches the final state of the demonstration. The simulator&#x27;s success check is the final judge, so a wrong
+declaration never counts as a success. On a real robot, the same procedure runs under human supervision.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent. Trained action policies are trained jointly on all tasks with 50 clean demonstrations per task.
+†Randomized setting only, five seeds per task.Nis unreported fine-tuning demonstrations for LingBot-VLA [79].
+Method Demosper task Trained Agent Success Rate (%) Retention(%)Clean Rand. Avg.
+Trained action policies
+Vision-language-action models (VLAs)
+StarVLA [70] 50✓ ✗46.5 3.2 24.8 6.8
+GR00T-N1.7 [59] 50✓ ✗43.6 20.7 32.2 47.5
+GalaxeaVLA [38] 50✓ ✗62.7 12.7 37.7 20.3
+Xiaomi-Robotics-0 [8] 50✓ ✗62.9 18.2 40.6 28.9
+Abot-M0 [85] 50✓ ✗57.4 30.4 43.9 52.9
+X-VLA [96] 50✓ ✗68.0 20.9 44.5 30.7
+Spatial Forcing [45] 50✓ ✗77.2 26.7 52.0 34.6
+π0.5 [2] 50✓ ✗70.7 46.0 58.4 65.1
+World action models (WAMs)
+AHA-WAM [7] 50✓ ✗64.3 3.2 33.8 5.0
+FastWAM [89] 50✓ ✗77.8 1.9 39.9 2.4
+X-WAM [28] 50✓ ✗70.0 25.8 47.9 36.9
+LingBot-VA [47] 50✓ ✗80.7 34.6 57.7 42.9
+4D-WAM [84] 50✓ ✗81.5 41.8 61.7 51.3
+Agents with </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trained policies
+HarnessVLA (frozen base) [93]† N✓ ✗– 50.4 – –
+HarnessVLA (Codex) [93]† N+1✓ ✓– 58.0 – –
+HarnessVLA (Claude Code) [93]† N+1✓ ✓– 58.4 – –
+Action-policy-free agents
+RoboScript (DeepSeek-V4.1-Flash) 1 ✗ ✓ 77.8 78.4 78.1 100.8
+RoboScript (GPT-5.6-Luna) 1 ✗ ✓ 79.8 76.0 77.9 95.2
+RoboScript (GPT-6.1-Sol) 1 ✗ ✓ 83.6 83.2 83.4 99.5</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark and protocol.RoboTwin 2.0 [11] defines 50 dual-arm tasks in a clean setting (fixed background)
+and a randomized setting (randomized textures, lighting, table height, and distractors). The agent first builds
+its skill set across all 50 tasks, then learns each task from one automatically selected clean demonstration,
+with rehearsal on clean scenes only. The frozen Task Memory is evaluated in both settings with the official
+server, unseen instructions, and the official step limit. Each task is evaluated on 10 episodes per setting (1,000
+episodes total), as each episode requires dozens of model calls. We report success rate averaged over all tasks,
+the mean of the two settings, and retention (randomized divided by clean).
+8
+(a) Per-Task Success, Clean vs. Randomized
+π0.5, 50 Demos Flash, 1 Demo Luna, 1 Demo Sol, 1 Demo
+Execution
+Knowledge
+Perception
+False accept.
+(28%, 29%)
+(b) </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0 50 100
+Clean (%)
+
+0 50 100
+Clean (%)
+
+0 50 100
+Clean (%)
+
+Clean Rand.0
+40
+80Failed Episodes (of 500)
+22
+37
+23
+82
+23
+17
+38
+29
+84
+24
+Figure 5 Success under randomization.(a) Per-task success. Dot area counts tasks at one point, the band marks a
+change within 10 points, and the diamond marks the mean. (b) Failed episodes of GPT-6.1-Sol by physical root cause.
+Hatched bars count false acceptances, which cut across the causes.
+Baselines.Trained action policies (VLAs and WAMs) are trained on all 50 tasks with 50 clean demonstrations
+per task and evaluated on 100 episodes. The agent-with-policy baseline is HarnessVLA [93], which orchestrates
+a fine-tuned VLA with a coding agent. All baseline results come from the official leaderboard [11] or published
+reports, excluding policies trained on randomized data.
+Foundation models and model service.We run RoboScript with GPT-6.1-Sol, GPT-5.6-Luna, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tab. 1 compares RoboScript with trained action policies and agents with trained policies on all 50 tasks.
+One demonstration with rehearsal is sufficient.With one demonstration per task and no gradient
+update, RoboScript (GPT-6.1-Sol) reaches a mean of 83.4% (83.6 clean, 83.2 randomized), with a 95% Wilson
+interval of 81.0 to 85.6. The strongest trained policy, 4D-WAM trained on 50 demonstrations per task, reaches
+61.7% (81.5 clean, 41.8 randomized). The two are comparable in the clean setting, yet the mean differs by
+21.7 points because trained policies lose most of their success under randomization. These gains come from a
+single demonstration and rehearsal in a simulator, without any training data, gradient computation, or access
+to the randomized distribution.
+What is learned in context holds across distributions.The three foundation models retain 95.2% to
+100.8% of their clean </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>success under randomization, whereas trained policies retain at most 65.1%. The Task
+Memory stores semantic knowledge that does not depend on visual appearance, so it applies equally to both
+settings. Even though the agent rehearses only on clean scenes and never observes any randomized instance,
+RoboScript exceeds HarnessVLA (58.4% randomized), which fine-tunes its base policy on RoboTwin data, by
+24.8 points. Sec. 5.3 analyzes where the remaining failures come from.
+The advantage does not depend on the strongest foundation model.DeepSeek-V4.1-Flash and
+GPT-5.6-Luna reach means of 78.1% and 77.9%, both above every trained policy. GPT-6.1-Sol leads them by
+5.3 and 5.5 points, and a paired bootstrap over tasks keeps both gaps above zero (95% intervals 0.7 to 10.0
+and 0.8 to 10.2). The two weaker models differ by only 0.2 points. All three use the same code, prompts, and
+protocol, </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Demo
+Demo
+Figure 8 Deployment with a frozen Task Memory.Evaluation episodes of GPT-6.1-Sol, with t the simulator step.
+Blue marks the demonstration, red an error, and green success. (a) The agent mirrors the demonstration to the other
+arm. (b) A refused finish leads it to the skipped stage. (c) It grasps the dropped bottle again.
+Table 2 Ablations.Success rate (%) of GPT-6.1-Sol on 10 tasks, with 10 episodes per task in each setting. Each
+variant is compared with the shaded full method above it on the same seeds. The second group builds the memory
+without interacting with the world, and the third group learns every memory from scratch.
+Variant Success Rate (%)
+Clean Rand. Avg.
+Deploying a frozen memory
+RoboScript 77.0 80.0 78.5
+w/o arm check 78.0 72.0 75.0
+w/o completion check 72.0 82.0 77.0
+w/o recovery 68.0 70.0 69.0
+Without the world
+Demonstration written to memory 69.0 69.0 </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>69.0
+Demonstration in deployment context 69.0 66.0 67.5
+Instruction only 68.0 68.0 68.0
+Learning
+RoboScript (relearned) 87.0 85.0 86.0
+w/o demonstration 58.0 55.0 56.5
+w/o privileged supervision 87.0 86.0 86.5
+gives 67.5%, and a memory that holds only the instruction gives 68.0%, so the three variants differ by at most
+1.5 points (pairwisep≥ 0.76). The world in turn needs the demonstration. Rehearsal from the instruction
+alone reaches 56.5%, which is 11.5 points below the same instruction-only memory deployed without rehearsal
+(p= 0.004).
+The demonstration anchors learning.Without a demonstration, the agent begins rehearsal from an
+11
+(a) Weak-Task Success (b) Rescued vs. Broken (c) Guidance Entries
+Both arms,
+beside the pot
+Memory only,
+drags it across
+Memory only,
+the can falls off
+Entry: &quot;When a spacing correction would cross the
+pot, release the supported can and observe </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comes from episodes that skip a manipulation stage.
+Privileged supervision is not the source of performance.Learning has two privileged inputs. The
+demonstration stage observes ground-truth object state, and the reviewing role in rehearsal reads a ground-
+truth diagnosis of each failed attempt. We remove both at once and also restrict every role of the demonstration
+stage to deployable observations. Only the official success signal that each task records and the keypoints
+from the robot trajectory of the demonstration remain. This privilege-free variant reaches 86.5%, against
+86.0% for the full method. Since the acting agent also uses only deployable observations during rehearsal and
+evaluation, the learned Task Memory does not depend on privileged information.</blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the RSI loop (Eq.(3)) on the frozen memories of GPT-6.1-Sol over three rounds. Each round
+draws a new set of clean seeds with 10 episodes per task and evaluates the memory both with and without
+guidance on the same seeds, so the paired gap isolates the effect of reflection. The reflection agent reads only
+deployable observations and whether each episode succeeded.
+On the 17 weak tasks (clean success≤8 of 10 before reflection), guidance rescues more episodes than it breaks
+12
+Table 3 Foundation models and cost.DS is DeepSeek, and Avg. is the success rate (%) of Tab. 1. Exits counts the
+tasks that pass the S1 exit rule, and Instances is the mean number of S2 instances per task. Evaluation columns are
+means per episode, with tokens in millions. Cost covers learning and evaluation at list API price.
+Model Avg. S1 S2 Evaluation episode Cost
+Exits Attempts Instances Calls Tokens </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Steps (USD)
+DS-V4.1-Flash 78.1 50/50 301 11.1 53.1 3.89 183 739
+GPT-5.6-Luna 77.9 47/50 518 14.5 62.2 2.61 190 308
+GPT-6.1-Sol 83.4 49/50 329 12.5 54.7 2.33 149 1,911
+in every round, with net gains of+18,+8, and+4 episodes (Fig. 9a). On all 50 tasks the net gains are+18,
++7, and+1 (Fig. 9b). The gains concentrate on harder tasks where the reflection agent identifies failure
+patterns that the original memory did not address. The number of guidance entries grows from 74 to 97 to
+112 (Fig. 9c). Fig. 9d shows one episode in which a round 3 entry changes the action the agent takes. This
+confirms that frozen weights do not prevent improvement when the knowledge is stored in readable context.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task Objects
+RGB-D Cameras
+Dual-Arm PIPER
+Figure 10Real-robot setup
+with a dual-arm PiPER and
+RGB-D cameras.
+We deploy RoboScript on a physical dual-arm PiPER robot (Fig. 10) to
+test whether Task Memories learned in simulation transfer to a different
+embodiment. The PiPER has two 6-DoF arms with parallel-jaw grippers and
+a different kinematic structure than simulated ALOHA used during rehearsal.
+Setup.We take the frozen Task Memories from the main experiment (GPT-
+6.1-Sol) and apply a lightweight adapter that remaps the embodiment-specific
+parameters for the PiPER robot. The adapter maps coordinate conventions,
+arm kinematics, and gripper parameters while leaving the task workflow, object
+roles, and relative specifications unchanged. The original demonstrations and
+rehearsal are not repeated. We plan the full action sequence from the memory
+offline so the robot executes each step </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>without online replanning, and test four
+tasks with 10 episodes each.
+Results.Fig. 11 shows execution frames for the four tasks. RoboScript succeeds on 10 of 10, 7 of 10, 7 of 10,
+and 6 of 10 episodes on Click Bell, Grab Roller, Move Playingcard Away, and Stack Bowls Two, respectively.
+These tasks cover pressing, bimanual grasping, pick-and-place, and stacking. Failures are mainly caused by
+gripper misalignment and depth estimation errors on real sensors. The memories were rehearsed entirely
+in simulation on a different robot, yet they produce working behavior on real hardware through parameter
+remapping alone. This validates WICL&#x27;s prediction that semantic knowledge transfers across worlds.
+13</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Imitation.S1 involves three roles. A demonstration reader studies the recorded demonstration, including its
+frames, the motion of the robot, and the key operations extracted from gripper events. It writes the first
+version of the Task Memory. An acting role attempts the task on the instance of the demonstration. Some
+attempts may consult the demonstration as hints, and the others rely on the memory alone. A reviewing
+role reads the record of each attempt and revises the memory. An attempt passes when the official success
+check fires and the key operations of the demonstration were carried out in order. S1 ends once the attempts
+without hints pass consistently within a window of recent attempts. Tab. 4 lists the values used in all runs.
+Rehearsal.S2 runs on new training instances in order, and only the first attempt on each instance counts. If
+it fails, the reviewing role edits a cached </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>copy of the memory, and the instance is retried with that copy. The
+edits enter the shared memory only if a retry succeeds. The number of edits allowed per revision and the step
+size of numerical updates both decrease as rehearsal proceeds, so the memory changes quickly at first and
+stabilizes later. Rehearsal stops when enough recent first attempts succeed within a sliding window, or after a
+fixed instance budget. If the budget is reached before the early-stopping rule triggers, the version with the
+best record of first attempts is frozen.
+Task Memory.The Task Memory is a structured Markdown document. Its sections hold the instruction,
+the roles of the objects and how to find them, the workflow of each stage with its completion criteria, lessons,
+and notes. A separate table holds typed parameters such as grasp and placement specifications. Reviewing
+roles change the memory only through </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Two tiers.Tab. 5 lists the data available to each role. The deployable tier contains RGB-D images from
+the head and wrist cameras, camera intrinsics and extrinsics, measured and commanded joint states, gripper
+openings, feedback from the motion planner, the step count, and the instruction. The privileged tier
+contains ground-truth object poses, asset annotations and meshes, articulation states, contacts, ground-truth
+segmentation, the success check, and expert trajectories.
+Enforcement.The boundary is enforced by construction. Agent-side code reaches the simulator only through
+an interface that returns deployable data, and only the control plane holds the privileged interface. The
+hub derives the tools of each role from its tier and refuses privileged calls in evaluation stages. Deployment
+mounts no privileged tool at all, and observations, error messages, and tool outputs are filtered </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>so that no
+privileged value passes through them. Automated tests check that every evaluation stage refuses privileged
+tools, that a single module alone may access privileged state, and that no text shown to the model in rehearsal
+or deployment is tied to a particular task.
+Supervision during learning.Privileged data serves only as supervision during learning. Every role in
+imitation runs at the privileged tier, since imitation takes place on the instance of the demonstration. In
+rehearsal, the reviewing role receives a ground-truth diagnosis of each failure, stated in terms of the objects
+and roles of the episode. This supervision reaches the acting agent only through the memory, which must
+pass the linter. A privilege-free variant that removes all of this supervision is evaluated in Sec. 5.4.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Statistical uncertainty.Over the 1,000 deployment episodes of each model, the 95% Wilson interval of the
+mean is 81.0 to 85.6 for GPT-6.1-Sol, 75.2 to 80.4 for GPT-5.6-Luna, and 75.4 to 80.6 for DeepSeek-V4.1-Flash.
+Resampling tasks instead of episodes gives 77.5 to 89.0, 70.7 to 84.6, and 71.4 to 84.4, which reflects the
+spread of difficulty across tasks. The frozen GPT-6.1-Sol memories, evaluated on four further disjoint seed
+blocks in the clean setting, reach 83.4%, 84.6%, 85.2%, and 83.0%.
+S1 exit.DeepSeek-V4.1-Flash passes the S1 exit rule on all 50 tasks. GPT-6.1-Sol passes on 49 (place_fan
+does not exit). GPT-5.6-Luna passes on 47 (place_fan, put_object_cabinet, and place_cans_plasticbox
+do not exit). A task that does not exit is frozen with the best available memory, defined as the memory
+version that has at least one official success and the highest Wilson 95% lower bound on </blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations.RoboScript relies on commercial foundation models served through APIs, whose service quality
+varies over time and can shift success by several points between sessions. Inference is also slow compared with
+a trained policy, since an evaluation episode with GPT-6.1-Sol takes on average 54.7 model calls and the robot
+waits for each call before it acts. Reflection improves the frozen memories in every round, but the net gain
+23
+(a) LESSON
+added in rehearsal to the
+Task Memory of
+move_stapler_pad
+Clean, same seeds
+4/10→9/10
+L1 Whengrounding the stapler or verifying its released placement, especially whencheck_done
+passes but on or official completion fails,douse the live instruction&#x27;s stapler and mat descriptions
+and choose_arm rule. Confirm the whole stapler includes its lower base, upper body and hinge
+before applying the pose grasp. After release, withdraw and remeasure the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +434,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

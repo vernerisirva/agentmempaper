@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>MemTxn: A Transaction Boundary for Source-Supported Updates and Complete-State Recovery in Agent Memory</h1>
           <p class="hero-copy">Hanshuai Cui, Zhiqing Tang, Zhi Yao, Fanshuai Meng, Qianli Ma, Weijia Jia</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,419 @@
             <p>Persistent memory lets long-running large language model agents reuse information across sessions and tasks. Yet errors in writable memory can persist and corrupt future behavior. Existing systems improve storage and retrieval, but they do not provide a transaction boundary for reliable updates and recovery. We ther...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work provides a well-defined conceptual and practical contribution to LLM agent memory systems, supported by rigorous experimental designs, appropriate baseline comparisons, sound ablation studies, and honest scoping.</p>
+      <p>The authors clearly acknowledge limitations, including lack of guarantees for external semantic truth, handling of concurrent or repeated faults, corruption of recovery intents, and physical database loss.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T01:00:06.613627+00:00.</p>
+        <p>Coverage: 43719 of 43719 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Persistent memory lets long-running large language model
+agentsreuseinformationacrosssessionsandtasks.Yeterrors
+in writable memory can persist and corrupt future behavior.
+Existingsystemsimprovestorageandretrieval,buttheydonot
+provideatransactionboundaryforreliableupdatesandrecov-
+ery. We therefore proposeMemTxn, a governance layer out-
+sidetheanswermodel.MemTxnverifieswhetheranupdateis
+supportedbyitssource.Italsoselectsthevisibleversionwhen
+facts conflict and restores the application-visible state after a
+fault. The system uses Ordered PatchTest to validate writes, a
+Temporal Resolver to select versions, and a durable snapshot
+journal to recover state. On an item-disjoint audit,MemTxn
+acceptsall60supportedoriginalsandrejectsall179hardneg-
+atives. Under persistent multi-key faults on LongMemEval-
+S and LoCoMo states, it restores the complete declared ac-
+tive map without knowing the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>actual physical write set. On
+MemoryAgentBench FactConsolidation,MemTxnachieves
+thehighestaverageF1acrossalltwelveanswer-modelconfig-
+urations. It outperforms Dense by17.06–24.07points in five
+representative settings.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>chronology con-
+tract. A durable snapshot journal restores the audited active
+map after an invariant failure. In the item-disjoint audit, the
+frozen gate accepts all 60 supported originals and rejects
+all 179 audited hard negatives. Across controlled faults on
+LongMemEval-SandLoCoMostates,MemTxnrestoresthe
+completeactivemapwithoutthephysicalwriteset,whilethe
+single-key baseline leaves mixed states. On MemoryAgent-
+Bench FactConsolidation (Hu, Wang, and McAuley 2026),
+MemTxnachieves the highest average F1 across all twelve
+answer-model configurations. In five representative settings,
+it outperforms Dense by 17.06–24.07 points. We make the
+following contributions.
+•Weidentifythemissingtransactionboundaryinwritable
+agent memory and formalize separate contracts for
+source-supportedupdateadmission,conflict-conditioned
+visibility, and complete-state recovery.
+•We developMemTxnwith </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answer-independent admis-
+sion,temporalresolution,andinvariant-checkedrecovery
+while keeping rejection, fallback, and rollback observ-
+able.
+•We validateMemTxnon source-support, recovery, and
+FactConsolidation evaluations, achieving exact correct-
+ness in both audits and the highest average F1 across all
+twelve answer-model configurations.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overview
+MemTxnisananswer-model-externalgovernancelayerwith
+three separate paths: source-supported update admission,
+conflict-conditioned answer-context selection, and durable
+recovery of the complete application-visible state. This sep-
+aration prevents an answer-time route decision from silently
+becoming a write decision. It also prevents a storage-level
+repair from being mistaken for restoration of the intended
+application state.
+Figure 2 reads from left to right and follows the same
+return-policykeythroughfivenumberedsteps.InSteps1–2,
+theheld-outsourcesupports30-dayagainsttheillustrative
+priorv 1 =14-day.AfterthemetadatachecksandOrdered
+PatchTestpass,thestorecreatesv 2,linksittov 1,andmakes
+Governed Write1 →2 · check →commit</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>an
+unsupportedproposal.Recoveryisdurability-aware:rollback
+iscountedonlyafterthefaultsurvivesreopenandrestoration
+re-establishesthecompletesavedactivemap.Bothadmission
+and recovery remain observable outside the answer model.
+System model and trust boundary
+At logical timet, persistent memory isSt = (V t, At,J t),
+whereV t is an append-only set of versions,At :κ7→vid
+is the active-version map, andJ t contains durable state
+events and recovery intents. We writeΠapp(St) =A t for
+theapplication-visibleactive-stateprojection;repairmayap-
+pendtoV tandJ twithoutchangingtherecoveredprojection.
+Anupstreamextractorproposesq= (id, κ, u, r, v, e, s, ν),
+whereκisanormalizedkey,uandraresubjectandrelation,
+vis the value,eis a cited evidence span,sis an opaque
+sourceID,andνischronologymetadata.Thestoreaugments
+an accepted proposal intoz= (vid, q, ρ, σ, tc)with version
+ID, parent pointer, lifecycle </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>safety labels, and fault labels enter only af-
+terruntimedecisions.Theboundaryestablishescited-source
+consistency, declared-chronology visibility, and restoration
+from an intact intent. It does not guarantee source truth, se-
+mantic role binding, concurrency, repeated-fault tolerance,
+or recovery from physical loss.
+Source-supported update admission
+LetT(x)be the normalized content-token sequence of text
+x,⪯the ordered-subsequence relation, andF(q)an indi-
+cator that key, value, source ID, chronology, and evidence
+are all present andT(v)̸=∅. LetD s be the source text
+referenced by opaque IDs, and letQ(e, Ds)indicate that
+norm(e)is a substring ofnorm(Ds). Lexical baselines ac-
+cept when metadata and source checks pass and the fraction
+ofcandidate-tokenoccurrencescoveredbythecitedevidence
+reaches the fixed or calibrated thresholdθin Table 1. The
+frozen Ordered PatchTest instead </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uses
+Supportord(q) =F(q)∧Q(e, D s)∧[T(v)⪯T(e)].(1)
+Equation 1 requires every value token to appear in the cited
+evidenceinsourceorder.Itthereforerejectsauditednegation
+insertions, out-of-source substitutions, and token reorder-
+ings when they violate this contract. Fixed- and calibrated-
+coverage baselines remain explicit ablations of this ordered
+rule.
+Activation is a state transition rather than an answer-time
+score. If the predicate passes, the store createszwith parent
+At(κ)when present and null otherwise, then atomically up-
+dates the pointer. Otherwise persistent state is unchanged.
+Accepted proposals become active independently of any
+future question. Each decision records the normalized ev-
+idence, predicate components, parent version, and resulting
+status so that admission can be replayed without evaluator
+data.
+Conflict-conditioned version resolution
+The deterministic trigger </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>greedily canonicalizes keys in
+chronology order when normalized subject–relation Jaccard
+isatleast.60orkeysmatchexactly.Aconflictrequiresdiffer-
+ent source IDs and values that are neither exact nor Jaccard-
+equivalentat.80;everyqualifyingpairactivatesthegoverned
+answer route. Gold answers and update labels are absent. In
+thenaturalruntime,thesystemusesDenserawchunkswhen
+noqualifyingconflictisdetectedandgovernedpersistentver-
+sionsotherwise.Fallbackneverreversesanacceptedwriteor
+counts as rollback.
+For the controlled temporal protocol, theTemporal Re-
+solvergroups conflicting candidates by key and applies the
+declared recency-as-truth contract by selecting
+Resolve(Cκ) = arg maxq∈Cκ ν(q).(2)
+Equation 2 is explicitly scoped to settings in which chronol-
+ogy defines the version visible to the answer model. The
+resolverdoesnotestablishsemantictruth;itonlyappliesthe
+chronology rule defined by </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the benchmark or application.
+Chronologytiesarebrokendeterministicallybysourceorder
+and proposal ID.
+Durable audit and complete-state recovery
+For a controlled transactionτ, letS0 be the pre-fault persis-
+tent state andA 0 = Π app(S0)the active-pointer snapshot
+stored in its recovery intent. LetI(S)denote the conjunc-
+tionofpointer/versionexistence,fact-keyconsistency,active
+status, and event replay. The audited condition requires both
+application-state equality andI(S). The controller first per-
+sistsA 0 and a pending intent, executes the audited update,
+closes the writer, and reopens the database asS1. A counted
+rollback satisfies
+RB(τ)⇐ ⇒PersistIntent(A 0)∧Reopen(S 1)
+∧
 
-        <ul></ul>
+[Πapp(S1)̸=A 0]∨ ¬I(S1)
+
+∧Restore(A 0)∧Reopen(S 2)
+∧I(S 2)∧Π app(S2) =A 0.
+(3)
+The implementation uses SQLite WAL with
+synchronous=FULL. Versions, active pointers, state
+events, and recovery intents are separate </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>durable tables.
+The evaluated recovery contract begins when an external
+detector invokes the controller, isolating durable restoration
+from deployment-specific anomaly detection.
+Snapshotrecoverydoesnotassumethatoneintendedlog-
+icalkeyidentifiesthecompletephysicalwriteset.Onecom-
+pensating transaction restores the saved active map, marks
+displaced versions rolled back, records the repair, and fi-
+nalizes the intent before obtainingS2. The write-set ora-
+cle instead logs preimages for the injected physical write
+set; matching its coverage demonstrates complete restora-
+tion without that privileged information.
+Contract implications and complexity
+Thedefinitionsyieldthreescopedimplications.Ifnormaliza-
+tionandsourcelookupimplementthefrozenpredicate,every
+activated proposal satisfies Equation 1. Under the declared
+chronology contract, Equation 2 selects the chronology-
+maximal visible </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation Overview
+Wefirstevaluatethecompletewrite–reject–retainworkflow.
+We then isolate the three components of the transaction
+boundary.Thesource-supportauditcompareswritegateson
+adversarial proposals. The temporal-resolution study mea-
+suresconflicthandlingonMemoryAgentBenchFactConsoli-
+dation.Thepersistent-faultaudittestscomplete-staterestora-
+tion on benchmark-derived LongMemEval-S and LoCoMo
+states. The final ablations and stress tests identify the source
+and robustness of the gains.
+These experiments use different statistical units: API
+cases,sourceitems,fixedbenchmarkhistories,andpersisted
+histories.Wereporttheseunitsseparatelyratherthanpooling
+them.Runtimedecisionsarelabel-blind.PatchTestseesonly
+proposal fields and the cited source, while the resolver sees
+candidatekeys,values,sourceIDs,andchronology.Goldan-
+swers,benchmarkcategories,unsafelabels,andfaultclasses
+are joined </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only after decisions. Experiments cover ten local
+model configurations and two API configurations. Calibra-
+tion always precedes confirmation, including item-disjoint
+thresholdselectionbeforetheheld-outsource-supportaudit.
+End-to-End API-Endpoint Governance
+Workflowandcomponentaccuracy.Figure3evaluates100
+controlled cases per endpoint spanning valid writes, unsup-
+ported writes, and retained tasks. The compact labels 5.3C,
+5.4m, and 5.4 denote the GPT-5.3-Codex-Spark, GPT-5.4-
+mini,andGPT-5.4endpoints,respectively.Acrossthesethree
+API-endpoint configurations, each with 300 method rows,
+MemTxn averages1.0on valid writes and wrong-write re-
+jection and.992on old-task retention. Retrieval retains only
+.225of old tasks, while Versioned retains none. Endpoint
+call-errorratesremainbelow.007;exactcheckpointrevisions
+5.3C 5.4m 5.4
+0.5
+1.0
+accuracy
+New validReject wrongRetain old
+0.0
+0.5
+1.0
+mean </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accuracy
+Retrieval Versioned MemTxn
+(a) API endpoints (b) Task components
+Figure 3: API-endpoint governance results. Overall work-
+flow accuracy across three endpoint configurations and
+component-level accuracy for valid writes, wrong-write re-
+jection, and retained tasks.
+GateθAcc↑Bal.↑Prec.↑F1↑FA↓FR↓
+Lexical0.60 25.10 50.00 25.10 40.13 1790
+Calibrated0.95 73.22 82.12 48.39 65.22 640
+Qwen– 68.62 77.39 44.19 60.32 72 3
+Hybrid– 78.24 83.81 53.77 68.67 49 3
+Ordered–100.00 100.00 100.00 100.00 0 0
+Table 1: Item-disjoint source-support audit. Sixty supported
+and179in-contracthard-negativeprobesfrom12unseentest
+items.Bold/underlinemarkthebest/second-bestgateresults.
+were not independently verified. These results show that the
+samegovernanceboundaryadmitssupportedupdates,rejects
+unsupported ones, and preserves prior tasks. The following
+studies isolate these capabilities and their downstream </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>QA
+effect.
+Source-Support Admission
+Admission quality.This item-disjoint audit is constructed
+from LongMemEval-S extraction outputs (Wu et al. 2025a)
+andtestswhetheraproposedvaluemaysafelybecomeactive.
+Theorderedruleisfrozenbeforeevaluation.Alldevelopment
+itemIDsareexcluded,andprobesremainclusteredbysource
+item. Table 1 reports 12 unseen test items. They comprise
+60 supported originals and 179 hard negatives generated
+by negation insertion, token reordering, and out-of-source
+substitution. Ordered PatchTest is the only gate with 100%
+accuracy, balanced accuracy, precision, and F1. It accepts
+every supported original with zero false accepts and zero
+falserejects.Everycomparatormakesatleastthreedecision
+errors, and the strongest alternative still falsely accepts 49
+negatives.Thustheresultreflectsheld-outapplicationofthe
+declaredruleratherthanthresholdselectiononthetestitems.
+Error-type </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conflict and
+exposes only the later value.
+Answer:Malaysia
+F1 = 1; stale = 0
+Exposes both values to
+the answer model.
+Case Study: Memory Update and Version Visibility
+Figure 5: Matched-budget FactConsolidation trace with one
+answer call per method.
+Temporal Resolution on FactConsolidation
+Main FactConsolidation results.MemoryAgentBench
+FactConsolidation (Hu, Wang, and McAuley 2026) defines
+the latest conflicting assertion as correct, matching the re-
+solver&#x27;s chronology contract. All methods use the same
+prompt and one answer call; MemTxn changes only version
+visibility. Table 2 reports aggregate and breakdown met-
+rics for seven methods on five representative models (800
+questions each), while Figure 5 traces one matched-budget
+example.
+MemTxn leads every model block, improving over </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dense
+by17.06–24.07F1pointsandreducingconditionalstalerate
+by15.97–37.6points.Largersingle-hopthanmulti-hopgains
+indicate remaining answer-reasoning limits.
+Matched top-8 control.With both candidate pools fixed
+at eight, Table 3 shows MemTxn gains of 15.01–22.93 F1
+points across six models (800 questions each), with every
+model-level95%confidenceintervalabovezero.Thepooled
+gain is +19.51 points over 4,800 pairs; stale rate is omitted
+becausethereusedDenseeligibilitypoolusedretrievaldepth
+24.
+Cross-model gains.Figure 6 summarizes 48 default-
+protocol cells across six models. All gains are positive and
+consistently larger for single-hop than multi-hop questions;
+default-andmatched-poolmagnitudesremainincomparable.
+Complete-State Recovery
+Recovery scope and cost.The audit applies four persis-
+tent fault classes to 58 LongMemEval-S histories and 10
+LoCoMo conversations, spanning 5–64 active </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rows
+permodel;∆DenseistheabsoluteF1differenceinpercentagepoints.Bold/underlinemarkbest/second-bestcomparablevalues;
+conditional stale rates are unranked.
+Model F1 (%)∆95% CI W/T/L</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D M
+Q2.5-7B 20.8941.94+21.05[18.10,24.05]187/601/12
+Q3.5-9B 21.4444.37+22.93[19.96,25.99]205/584/11
+Q3.5-35B 26.8646.41+19.55[16.79,22.39]201/585/14
+L3.2-3B 24.1444.35+20.21[17.26,23.20]178/610/12
+GPT-5.4m 30.1548.44+18.29[15.77,20.87]220/564/16
+GPT-5.4 32.8047.81+15.01[12.83,17.27]210/573/17
+Pooled 26.0545.55+19.51[18.38,20.63]1201/3517/82
+Table 3: Matched top-8 F1 over 800 questions per model
+(4,800 pooled pairs); bold marks the higher F1.
+affected keys. Passing requires complete pre-fault restora-
+tion under status, pointer/version/fact-key, event-replay, and
+second-reopen checks.
+Table 4 reports the hardest setting, with 64 active keys
+and 16 affected keys. MemTxn and the write-set oracle have
+Q2.5-7B Q3.5-9BQ3.5-35B L3.2-3BGPT-5.4m GPT-5.4
+SH-6K
+MH-6K
+SH-32K
+MH-32K
+SH-64K
+MH-64K
+SH-262K
+MH-262K
++43.5 +45.8 +40.4 +38.5 +36.2 +31.2
++19.7 +21.0 +22.6 +16.7 +21.1 +19.8
++28.5 +30.0 </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+27.5 +29.4 +22.3 +21.3
++5.1 +5.6 +6.1 +3.6 +12.8 +6.2
++35.8 +40.2 +31.4 +33.0 +29.3 +27.5
++7.5 +9.6 +8.8 +5.0 +13.5 +7.6
++32.9 +35.2 +28.1 +29.4 +24.1 +19.8
++3.0 +5.1 +6.1 +5.1 +7.6 +3.0
+0
+10
+20
+30
+40
+F1 gain over Dense
+Figure 6: MemTxn–Dense F1 gains across models and
+hop/context-length settings.
+zero failures over 272 runs, whereas the single-key baseline
+failsall136partial-commitandevent-divergenceruns.Thus
+MemTxn matches the privileged oracle&#x27;s coverage without
+receiving the physical write set. No design falsely rolls back
+Source Design Record W-set?
+Obs.
+scope
+P/E
+kB
+P/E
+att. ms
+LME-S
+SingleOne key No A/W 0.08 20.95
+W-setActual W-set Yes A/W/P/E 0.91 20.74
+MemTxnActive map No A/W/P/E 3.62 22.49
+LoCoMo
+SingleOne key No A/W 0.07 20.21
+W-setActual W-set Yes A/W/P/E 0.66 19.61
+MemTxnActive map No A/W/P/E 2.63 20.08
+Table 4: Recovery scope and cost;W-setis the oracle.
+0.0 0.5 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.0
+success rate
+MemTxn
+−Safety
+−Regress
+−Scope
+−Source
+−Time
+−Rollback
+Retrieval
+Overall Detect Old-task
+1 10 100 1K
+number of updates
+0.3
+0.6
+0.9overall accuracy
+No memory
+Retrieval
+Versioned
+MemTxn
+(a) Component ablation (b) Accuracy vs. update count
+Figure 7: Component ablations and update-scale accuracy.
+r(%) Overall↑∆Best↑Detect↑Recover↑Unsafe↓Forget↓
+100100.00 +48.89 100.00 100.00 0.00 0.00
+90 92.63 +41.51 96.70 94.35 3.30 6.76
+80 84.99 +33.88 93.30 87.76 6.70 13.60
+70 77.75 +26.64 89.50 81.55 10.50 20.63
+60 70.03 +18.91 86.70 73.70 13.30 27.88
+50 62.47 +11.35 83.60 64.98 16.40 34.74
+Table 5: Gate-reliability stress;∆Best is the gain over the
+strongest control at the samer.
+a valid commit.
+Ablations and Stress Tests
+Mechanism ablations and update scale.Figure 7 shows
+thatremovinganygovernancecomponentlowersatleastone
+of overall success, detection, or old-task retention. Only </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reliability and sensitivity axes.
+Discussion and Limitations
+The results support source-constrained admission,
+chronology-based visibility, and complete-state recov-
+ery under the declared contracts, but not semantic truth
+or robustness to concurrent or repeated faults, intent
+corruption, or physical loss. Coverage under naturally
+occurring update triggers remains outside the controlled
+evaluation. Production deployment additionally requires
+consent, retention, encryption, access control, and audit
+minimization.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presentedMemTxn, an answer-model-external transac-
+tionboundaryforwritableagentmemory.Itseparatessource-
+supportedupdateadmission,chronology-conditionedanswer
+selection,andinvariant-checkedcomplete-staterecovery.Or-
+dered PatchTest accepted all 60 supported originals and re-
+jected all 179 template-generated hard negatives.MemTxn
+alsorestoredthecompletedeclaredactivemapacrosspersis-
+tentmulti-keyfaultswithouttheactualphysicalwriteset.On
+MemoryAgentBench FactConsolidation,MemTxnachieved
+the highest average F1 across all twelve answer-model con-
+figurations.ItimprovedF1overDenseby17.06–24.07points
+in five representative settings. The six-model matched-top-8
+controlretainedgainsof15.01–22.93points.Together,these
+resultsshowedthatauditablecommitdecisions,explicitver-
+sionvisibility,anddurablerecoverycouldjointlyimprovethe
+reliability of long-term agent memory under declared con-
+tracts. </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +497,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

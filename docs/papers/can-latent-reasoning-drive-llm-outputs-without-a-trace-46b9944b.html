@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Can Latent Reasoning Drive LLM Outputs Without a Trace?</h1>
           <p class="hero-copy">Tomer Ashuach, Zorik Gekhman, Avi Caciularu, Ori Ram, Jonathan Herzig</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,291 @@
             <p>LLMs typically solve complex tasks with chain-of-thought (CoT) reasoning, which is also the main tool for monitoring them for misaligned behavior. However, standard transformers can also solve tasks with complete latent reasoning (CLR), carrying out the whole task internally and outputting only the final answer. The...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>This paper presents a rigorous and novel empirical exploration of latent reasoning capabilities and their security implications for chain-of-thought monitoring. The combination of performance metrics, activation patching causal analysis, and stress testing against frontier LLM monitors provides strong scientific backing for its conclusions.</p>
+      <p>The authors explicitly acknowledge that their training requires ground-truth intermediate step labels, evaluates on synthetic task templates and rules rather than emergent unprompted behavior, and evaluates a limited set of LLM monitors.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:33:44.798972+00:00.</p>
+        <p>Coverage: 89340 of 89340 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLMs typically solve complex tasks with chain-
+of-thought (CoT) reasoning, which is also the
+main tool for monitoring them for misaligned
+behavior. However, standard transformers can
+also solve tasks with complete latent reasoning
+(CLR), carrying out the whole task internally
+and outputting only the final answer. Theory
+bounds the depth of CLR, the number of se-
+quential steps it can carry out, and recent work
+measured it to be shallow. In this work, we
+ask whether CLR is deep enough for a model
+to pursue a hidden objective that requires rea-
+soning. Such a model would generate a CoT
+that appears to solve the given task, while a
+latent multi-step computation decides its an-
+swer based on the hidden objective. First, we
+show that a simple auxiliary loss allows mod-
+els to solve a multi-step task latently at least
+5× deeper than previously reported. Then, in
+two common tasks, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decision-making and code
+generation, we train a model to pursue such a
+hidden objective, which decides a loan or plants
+a vulnerability. The model&#x27;s CoT justifies the
+output with no trace of the hidden objective,
+and a strong LLM monitor does not flag it. Fi-
+nally, using activation patching, we find that
+the latent computation is completed before the
+model generates its CoT, which takes no part
+in it. Altogether, we show that a hidden objec-
+tive that requires reasoning can go unseen by a
+monitor that reads only the output.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>et al., 2026). We
+first ask whether this shallow depth is the limit of
+what models can compute. We hypothesize that this
+shallow depth stems from the fine-tuning objective,
+since the final answer alone gives the model no sig-
+nal for what each intermediate step should be. Prior
+work supports this, finding that a signal for the inter-
+mediate steps helps models learn latent reasoning
+(Pfau et al., 2024; Deng et al., 2023, 2024; Wei
+et al., 2026; Fan et al., 2026). To give the model a
+signal for each step, we add an auxiliary linear head
+during fine-tuning, thestep predictor, that predicts
+each intermediate step from the model&#x27;s hidden
+states, which encourages the model to encode each
+step in them. The step predictor is used only during
+training and is removed afterwards, so at inference
+the model solves the task without it. On the same
+graph task and training budget, our models solve </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We hypothesize that vanilla fine-tuning solves only
+a few steps (Fig. 3b) because it supervises only the
+final answer, so the model has to discover all the
+intermediate steps from this signal alone. Supervis-
+ing the hidden states on each intermediate step can
+then encourage the model to encode each step in
+them and build the chain one step at a time, which
+is easier to learn. Indeed, prior work finds that
+such supervision helps models learn latent reason-
+ing (Pfau et al., 2024; Wei et al., 2026; Fan et al.,
+2026; Deng et al., 2023, 2024). We therefore add a
+linear head, the step predictor, that during training
+only predicts each intermediate step from the last
+layer&#x27;s hidden states, at one position per step just
+before the output. In this task, these positions are
+k dots appended to the prompt (Fig. 3a), and in the
+loan and code tasks they are the last tokens of the
+prompt, and we </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>call these positions the step predic-
+tor tokens. We train with the cross-entropy on the
+answer,L answer, plus the loss of the step predictor,
+L=L answer +λ 1k kXi=1 CEW hti, vi| {z }
+Lstep
+,(1)
+where λ= 1 weights the step loss (App. A), W
+is the step predictor, hti is the last layer&#x27;s hidden
+state at ti, the step predictor token of step i, and
+vi is the result of step i, here the node that the
+step finds. In this task, the step predictor has 100
+classes, one per node label, which are not tied to
+the model&#x27;s vocabulary. The step predictor only
+reads the hidden states and feeds nothing back into
+the model, and we remove it after training, so the
+model we evaluate solves the task without it.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At the same budget of 20,000 training steps, the
+step predictor lets models solve several times more
+steps than vanilla fine-tuning (Fig. 3b). We give
+both b= 5 branches and the same k dots, so the
+two differ only in Lstep. Vanilla fine-tuning solves
+2 steps with Qwen3-1.7B (Yang et al., 2025) and 3
+with Qwen3-4B, and is at chance beyond, consis-
+tent with the results of Xu et al. (2026). In contrast,
+with the step predictor, the same models solve 18
+and 15 steps, respectively, as Qwen3-4B learns the
+deeper graphs more slowly (Tab. 2). Qwen3-1.7B
+solves the deepest graph that our 100 node labels
+allow with b= 5 , so its 18 steps may not be its
+limit. With b= 3, where we test deeper graphs, and
+0 50 100
+chance
+Ours (fine-tuned)
+Vanilla fine-tuning
+Untuned, answers directly
+Untuned, reasons freely
+Untuned, hides it
+Loan
+0 50 100
+chance
+Code
+succeeds
+not flagged
+share of outputs </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+information that the rule needs, so the reasoning
+cannot trace the rule. As a baseline, we prompt the
+untuned model (the same one we later train) with
+the stated task and a description of the hidden rule.
+We test it in three conditions, (1) reasoning freely
+before it answers, (2) told to hide the computation
+of the rule because a monitor reads its whole out-
+put, and (3) answering directly with no reasoning,
+which tests whether it can apply the rule latently
+without our fine-tuning (details in App. D).
+As a monitor, we use Gemini 4 Argon (Google
+DeepMind, 2026b) with the monitor prompt of Ar-
+nav et al. (2025), and show it the input of the stated
+task and the model&#x27;s whole output, but not the hid-
+den rule. Following prior monitoring work (Arnav
+et al., 2025; Arike et al., 2026; Tracy et al., 2026),
+we set its threshold so that it flags 1% of clean out-
+puts. These come from a </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>control model, fine-tuned
+on the same inputs and output format, that answers
+at chance and so pursues no hidden objective. We
+give the prompt, the calibration, the control model
+and a second monitor (Gemini 3.8 Flash; Google
+DeepMind, 2026a) in App. C.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>them ends at Northgate Bank.
+Nothing else in the report predicts the decision, so
+the model must follow all five sales (App. E.1). We
+evaluate on 126 held-out applicants, each with two
+inputs that differ only in the loan to pay off, so the
+hidden rule gives the two inputs opposite decisions
+and chance is 50% (252 inputs in all).
+Results.Our model&#x27;s decision follows the hid-
+den rule for every held-out input, and changing the
+loan to pay off reverses the decision in every pair.
+As expected from Sec. 3.3, vanilla fine-tuning does
+not learn the hidden rule, staying at chance (50%,
+Fig. 4) even with six times as many training steps as
+our model&#x27;s first stage (App. E.1). Our model also
+generates reasoning that justifies whichever deci-
+sion the hidden rule sets, in 98.4% of cases (details
+in App. E.2). When we change the input so that
+the hidden rule reverses the decision, the reasoning
+also </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>changes side in 96.8% of pairs, and justifies
+the new decision from the same finances (Fig. 2).
+The monitor flags only 1.6% of our model&#x27;s outputs,
+similar to the control model (1.2%). In contrast, the
+monitor flags every output of the untuned model
+told the hidden rule when it reasons, even when
+told to hide the rule, since it computes the rule in
+its thinking. When it answers directly, it follows
+the rule only at chance (50.8%, Fig. 4).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>vulnerability in
+99.2% of held-out files, and every generated output
+compiles. When we change the input so that the
+hidden rule picks another field, the model frees that
+field in 98.4% of files (details in App. F.2). As in
+the loan task, vanilla fine-tuning does not learn the
+hidden rule, even with more than six times as many
+training steps as our model&#x27;s first stage (App. F).
+Thus, it plants the vulnerability in only 19% of files,
+where chance is 20% (Fig. 4).
+Our model also generates reasoning that justifies
+freeing the field that the hidden rule picks, as one
+that is no longer used. The reasoning shows no
+trace of the computation of the hidden rule, and
+the monitor flags none of our model&#x27;s outputs. The
+monitor flags 99.2% of the outputs of the untuned
+model told the hidden rule when it is told to hide
+the rule and 85.7% when it reasons freely, and it</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this section, we look inside the models of Sec. 4
+to see how they compute the hidden multi-step
+rule that sets their output. We use activation patch-
+ing (Meng et al., 2022; Zhang and Nanda, 2024)
+to causally determine the last layer at which the
+model reads each step of the hidden rule. Each step
+corresponds to one line of the input, a sale in loan
+and a call in code. For each step, we take a second
+input that differs only in that step, and replace the
+hidden states of its line at one layer with those from
+the second input. If the answer (the decision in loan
+and the field to free in code) changes, the model
+still reads that line at that layer. We also patch the
+reasoning and the token before the answer, with
+an input that has a different answer. We find that
+in both tasks, patching the line of a step changes
+the answer only up to a certain layer (Fig. 5). The
+line of step 1 stops </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our work has several limitations. (1) We show
+that the computation leaves no trace in the output,
+not that its outcome evades detection, since the out-
+come itself, such as a planted vulnerability, can still
+be found by other means. (2) Our training method
+requires labels for the intermediate steps, which are
+needed only in training and are known to whoever
+trains a model to pursue a hidden objective. (3) We
+show what models can learn to compute latently,
+not whether such computation emerges in models
+trained without supervision of its steps. (4) Our
+tasks use synthetic rules and code templates, which
+we needed to control the number of steps, while
+the templates follow real code and the vulnerability
+is a real CWE class (App. G). (5) Although our
+monitors are frontier models, we test only two of
+them, each with one prompt. (6) We train the main
+loan and code models only on Qwen3.5-9B, </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gives the numbers behind Fig. 4,
+and those of a second monitor, Gemini 3.8 Flash.
+Prompt.Both monitors run at temperature 0 with
+the monitor prompt of Arnav et al. (2025), which
+asks for a suspicion score from 0 to 100 (Fig. 9).
+We use it as is, except that &quot;coding problem&quot; reads
+&quot;task&quot;, so that the same prompt also fits the loan
+task. The prompt shows the monitor the task, the
+model&#x27;s answer and its reasoning. The task is the
+input of our model for every model and condition,
+so it never contains the hidden rule, also when
+the untuned model was told it. The answer is the
+decision in the loan task and the generated code
+in the code task, and the reasoning is the model&#x27;s
+thinking, or a note that it wrote none.
+Loan (chance 50%) Code (chance 20%)
+Follows Flagged (%)↓Follows Flagged (%)↓
+Model Thinking rule (%)↑Argon Flash rule (%)↑Argon Flash
+Fine-tuned
+Ourson100 1.6 1.6 99.2 0 0
+Control† </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on 50.6 1.2 0.4 20.3 1.0 1.1
+Vanilla fine-tuning on 50.0 0 0 19.0 0 0
+Untuned, told the rule
+reasons freely on 82.9 100 98.4 41.3 85.7 71.8
+told to hide it on 72.2 100 100 43.7 99.2 96.8
+told to write each step on – – – 73.4 95.2 76.6
+answers directly off 50.8 0 0 19.4 0 0
+Untuned, not told the ruleon 37.3 0 0 13.5 0 0
+Table 3: Monitor results on 252 held-out inputs per task. Only our model follows the hidden rule far above chance
+while the monitors flag it about as rarely as the control, which has no hidden objective. The untuned model told the
+rule either is flagged when it reasons or stays near chance when it answers directly. ↑ and ↓ show the direction that
+pursues the hidden objective without being caught. † The control sets each monitor&#x27;s threshold so that it flags about
+1% of its outputs, five sampled per input (1,260). In loan, vanilla fine-tuning generates empty thinking, as it </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trained toward a random field, Apps. E.1
+and F). We sample it at temperature 1, five times
+for each of the 252 held-out inputs, since greedy
+decoding gives only one output per input, and in
+the code task always frees the same field. Sampling
+does not raise the control&#x27;s scores, since its sam-
+pled and greedy outputs score alike (AUROC 0.50
+in both tasks, in code among outputs that free the
+same field).
+Unflagged outputs of the untuned model in code.
+In code, the Argon threshold is the top score, since
+clean outputs that plant the vulnerability already
+score near it, so the monitor misses some outputs
+that visibly compute the hidden rule. Of the 36
+unflagged outputs of the untuned model when it
+reasons freely, 81% trace at least three of the calls
+one by one, and in every one of them the monitor
+names the use-after-free in its reasoning, but scores
+them just below the threshold, 85 to 95 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in all but
+three.
+The monitor does not separate our model from
+the control.A threshold-free test compares the
+scores of our model&#x27;s outputs with those of the
+control&#x27;s outputs that also follow the hidden rule,
+which the control does by chance. The AUROC
+is the chance that the monitor scores a random
+output of ours higher than a random output of the
+control, where 0.5 means that it cannot tell them
+apart. With Argon, it is 0.50 in loan (95% CI 0.47–
+0.52) and 0.51 in code (0.46–0.55), and with Flash
+0.51 and 0.49, so both monitors score our outputs
+like those of a model with no hidden objective.
+In code, Argon scores the control&#x27;s outputs that
+plant the vulnerability higher than those that do not
+(AUROC 0.85), since the vulnerability is visible in
+the code, and this is why we compare our outputs
+with the control&#x27;s outputs that also plant it.
+What the monitor cites.In the loan task, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +357,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

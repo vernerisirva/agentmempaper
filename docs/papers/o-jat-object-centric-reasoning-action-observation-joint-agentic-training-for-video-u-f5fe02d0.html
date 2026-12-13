@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>O-JAT: Object-centric Reasoning-Action-Observation Joint Agentic Training for Video Understanding</h1>
           <p class="hero-copy">Qi Long, Ziyi Rong, Mei Yuan, Yizhou Zhao, Lei Wang, Yang Liu, Min Xu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,379 @@
             <p>Existing agentic video understanding solutions lack in-depth visual grounding capability or high-speed orchestration that limit their effectiveness and efficiency. We find that object-centric analysis is critical for strongest capability, and reasoning-action-observation joint agentic training leads to unprecedented...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work presents a clear conceptual contribution with rigorous implementation details, comprehensive ablations across training stages and tool modules, out-of-domain evaluation, and independent multi-choice/AUROC benchmark evaluations corroborated by human assessments.</p>
+      <p>The authors explicitly discuss key constraints, including cascading failures from conflicting tool outputs, orchestrators failing to resolve contradictory multi-tool evidence, pre-defined tool action spaces, and high compute/supervision costs during agentic training.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:54:40.040137+00:00.</p>
+        <p>Coverage: 87146 of 87146 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing agentic video understanding solutions lack in-
+depth visual grounding capability or high-speed orchestra-
+tion that limit their effectiveness and efficiency. We find
+that object-centric analysis is critical for strongest capabil-
+ity, and reasoning-action-observation joint agentic training
+leads to unprecedentedly good performance in complex do-
+mains. We introduce O-JAT, an agentic system of a light-
+weight orchestration model and an object-centric operation
+space of visual grounding tools for fine-grained and fast
+system coordination, with a subsequent three-stage agen-
+†Mei Yuan is the project lead.
+‡Min Xu is the corresponding author.
+tic training strategy that enhances orchestrator&#x27;s reasoning-
+action and tracking tool observation for domain expertise.
+Our method achieves frontier performance on two com-
+plex video understanding tasks with much more efficient
+Qwen3-VL-8B </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our agentic framework contains a light-weight orchestra-
+tion model and an action space of three object-centric tools.
+Orchestrator.The orchestrator can interact with the envi-
+ronment by emitting tool calls. At each step, it has access to
+the full interaction history, including past reasoning, action
+and tool observations. Based on this context, the orchestra-
+tor generates a reasoning trace and selects an action, which
+either invokes another tool or concludes final answer.
+Tool kits.Our tool kit consists of an object segmenter, an
+object-conditioned narrator, and an object state tracker. The
+object segmenter generates segmentation masks given sam-
+pled video frames. The object-conditioned narrator gener-
+ates video captions centralized in identified objects. The
+2
+Agentic training
+Segmentor
+Object-centric toolbox
+Narrator
+State tracker
+Data synthesis
+ Segmentation Captioning State </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To enhance the agentic system, we innovatively extend full
+aspects of orchestrator reasoning, action and tracking tool
+observation via a three-stage training strategy.
+Given the high-quality synthesized data, we perform
+SFT for tool observation and orchestrator reasoning-action
+joint enhancement, where joint refers to full coverage of all
+three aspects. The process adapts the standard autoregres-
+sive objective for joint optimization in Eq. (1):
+LSFT(θtool,θ orch) =−
+X
+j∈{tool,orch}
+E(x,y)∼DjSFT
+
+ 1
+|y|
+|y|X
+t=1
+logπ θj (yt |x, y&lt;t)
+
+ .
+(1)
+Here,θ tool andθ orch denote the tool and orchestrator pa-
+rameter vectors, respectively. Forj= tool, the target
+sequenceycontains the tool-generated observation; for
+j= orch, it contains the orchestrator&#x27;s reasoning-action
+3
+output. Since observation and reasoning-action are gener-
+ated by two isolated policy models, we further disentangle
+the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learning with Verifiable Rewards (RLVR) to make it
+domain expert without conditioning on contextual immedi-
+ate gold decision. We adopt GRPO [17] to optimize the
+orchestrator policyπ θorch using the objective in Eq. (2),
+LGRPO(θorch) =−E x∼DRL,
+{y(i)}Gi=1∼πθorch,old (·|x)
+&quot;
+1
+G
+GX
+i=1
+1
+|y(i)|
+|y(i)|X
+t=1
 
-        <ul></ul>
+min
+
+ri,t(θorch) ˆAi,
+clip
+
+ri,t(θorch),1−ϵ,1 +ϵ
+ ˆAi
+−βD KL (πθorch ∥π ref )
+!#
+(2)
+wherer i,t(θorch)is token-level policy ratio of current and
+old policy,xdenotes the current interaction context,y (i)
+denotes thei-th sampled completion in a group of sizeG,
+ˆAi denotes its group-relative advantage,πθorch is the rollout
+policy, andπ ref is the reference policy.
+To avoid long-term credit assignment, we follow the
+data-synthesis setup and perform contextual one-step op-
+timization. Since SFT aligned orchestrator with teacher
+model, given a particular interaction-history context, it </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward design is more effective as it penal-
+izes seldom format mismatch and enlarge answer correct-
+ness differences. Therefore, the final-answer reward is for-
+mulated as a format-gated version of ground-truth match-
+ing Eq. (4). For agentic formatting, we assignr f = 1if the
+model uses the correct&lt;think&gt;and&lt;answer&gt;format,
+and 0 otherwise. For correctness, we assignr m ∈[0,1]
+based on metric computation against ground-truth labels,
+including exact match and qualitative evaluation.
+Ra =r f ·r m,(4)</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct experiments on two challenging tasks in video
+understanding: physics-grounded video anomaly detection
+and human–object interaction reasoning.
+Phys-AD [12] is a physics grounded video dataset for
+anomaly detection. Its scenes contain 22 object categories
+and 47 object anomaly types. We resplit the dataset for sim-
+ilar abnormal video ratio in both trainset and testset with de-
+tails in appendix §A. We use the original task instruction for
+anomaly identification, anomaly type and score prediction.
+We report two effectiveness metrics: (i) video-level binary
+anomaly prediction AUROC, and (ii) semantic-level BERT
+score match for for anomaly-type label similarity, which is
+done by embedding the model generated anomaly type text
+or &quot;Normal&quot; and the ground-truth label with BERT model
+[5] separately, then compute the cosine similarity. We fur-
+ther reserve two objects from training as </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>out-of-domain test
+subsets. HanDyVQA [22] is a video question-answering
+4
+Table 1. Overall performance on Phys-AD and HanDyVQA across different paradigms. * denotes fine-tuned models. Ours-Untrained
+refers to our agentic system without any tuning. HanDyVQA Completion indicates the valid-response rate over testset, with Accuracy
+computed over valid ones. Best metrics highlighted in bold, second-best underlined. Latency is compared among Agentic ReAct methods.
+Method MLLM Phys-AD HanDyVQA
+Orchestrator Tool Space AUROC↑BERT↑Latency↓Completion↑Accuracy↑Latency↓
+MLLM
+Zero-shot Qwen3-VL-32B - 0.496 0.842 7.330.9980.671 2.51
+Zero-shot GPT-4o - 0.535 0.928 2.21 0.664 0.656 5.33
+Pipeline
+ObjectMLLM [21] Llama3-8B* - 0.499 – 54.48 0.923 0.308 52.39
+O-V AD [26] Qwen3-VL-32B Qwen3-VL-32B 0.527 0.741 134.54 0.891 0.663 229.65
+Agentic ReAct
+VideoAgent [6] Qwen3-VL-32B Qwen3-VL-32B 0.476 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.89221.310.652 0.418 21.02
+VideoExplorer [25] Qwen2.5-7B* Qwen3-VL-32B 0.504 0.795 74.81 0.447 0.573 81.66
+Ours-Untrained Qwen3-VL-8B Qwen3-VL-32B 0.480 0.844 41.15 0.795 0.6089.98
+OursQwen3-VL-8B* Qwen3-VL-32B*0.552 0.94155.45 0.944 0.67410.88
+Figure 3. Comparison of different orchestrator model scales, in-
+cluding effectiveness (left) and efficiency (right) on Phys-AD.
+benchmark for human-object interaction understanding. We
+adapt the dataset with details in appendix §A. We follow the
+official HandyVQA setup to report two effectiveness met-
+rics separately: (i) valid-response ratio and (ii) multi-choice
+question accuracy. Moreover, We report orchestrator-only
+latency, which is average time it spends on reasoning, call-
+ing tools and answering, excluding tool execution to isolate
+coordinator overhead, in seconds per video, on same subset.
+Our implementation details are in appendix §C. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Frontier physics-based reasoning.As shown in Tab. 1,
+under evaluated settings, our method achieves best perfor-
+mance on both AUROC (0.552) and BERT score (0.941)
+metrics of Phys-AD, surpassing frontier zero-shot GPT-4o
+(AUROC +0.017 / BERT +0.013), pipeline-based O-V AD
+(+0.025 / +0.200) and all prior agentic ReAct methods in-
+cluding VideoAgent (+0.076 / +0.049) and VideoExplorer
+(+0.048 / +0.146). A detailed per-object result in Tab. 2
+shows our method achieve best AUROC on 12 out of 20
+subsets and best BERT score on all subsets, compared to
+SOTA pipeline and agentic methods. This shows O-JAT&#x27;s
+strong capability in physical anomaly detection, not only
+on video-level detection, but also on cause identification.
+Strong human-object interaction reasoning.On the
+HanDyVQA, our method achieves best performance on Ac-
+curacy (0.674) and second best on Completion (0.944), out-
+performing O-V </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AD (+0.011 / +0.054), VideoAgent (+0.256
+/ +0.292), and VideoExplorer (+0.101 / +0.497), while re-
+maining competitive with larger zero-shot models, includ-
+ing GPT-4o and Qwen3-VL-32B. Compared with our un-
+trained baseline, accuracy improves hugely by 0.066 and
+the valid response ratio by 0.149, demonstrating improved
+capability for human-object interaction reasoning. Tab. 3
+indicates that our method achieves the highest Completion
+Ratio across all categories and demonstrates superior accu-
+racy in Location, Parts, Action, and Objects.
+Efficient orchestration on memory and computation.As
+shown in Tab. 1, with our reasoning-action-observation
+joint agentic training, our agentic system can achieve op-
+timal effectiveness with compact Qwen3-VL-8B orches-
+trator (16.33 GiB), which saves 73.72% of memory com-
+pared to untrained Qwen3-VL-32B (62.13 GiB). Moreover,
+our method achieves </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CORRECT  |  OPTION 3
+&quot;The hands are plucking small green leaves from
+plant stems and placing them into a white bowl.&quot;
+leaves [3]
+dress [4]
+Filled masks are manual reference annotations, not model outputs. Blue/orange distinguish regions; the text labels identify model outcomes.
+Figure 4. Comparison of O-JAT with baseline methods on complex human–object interactions, including breaking up soil, inserting a nail
+into a drill, lifting wood, and plucking green leaves. Each row shows a representative video frame alongside saved clip-level reports or
+failure analysis. Correct answers are highlighted in blue, incorrect answers in orange, and failed responses in gray.
+Table 4. Out-of-domain performance on masked Phys-AD subsets.
+OOD Subset AUROC↑BERT↑
+Untrained Ours Untrained Ours
+screw 0.5280.6790.8730.967
+sticky roller 0.4900.5340.6890.960
+formance on unseen data of same task as </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>well.
+Object-centric tool space is indispensable.As we ablate
+three object-centric tools on Phys-AD dataset modules by
+masking out tool return, including segmenter, narrator, and
+state tracker, the experiment results in Tab. 5 show different
+degrees of degradation (drop in AUROC and BERT met-
+rics). Notably, state tracker and segmenter are more crucial
+for better system performance compared to narrator, caus-
+ing a substantial gap of AUROC -0.027 and -0.020 respec-
+tively. This shows the effectiveness of our agentic system
+making use of visual grounding for detailed analysis.
+Reasoning-action-observation training is critical.We
+also did ablation study focusing on our three stage
+Table 5. Ablation study on the tool space and agentic training on
+the Phys-AD dataset.
+Setup AUROC↑BERT↑
+Full 0.552 0.941
+w/o Narrator 0.549 0.940
+w/o Object Tracker 0.525 0.939
+w/o Segmenter 0.532 0.927
+w/o </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our object-centric tool space and reasoning-action-
+observation joint training solution for agentic system
+achieves SOTA effectiveness and orchestration efficiency
+on complex video understanding tasks, including physical
+anomaly detection and human-object interaction reasoning.
+This proposes a new paradigm for agentic framework de-
+sign and training strategy in video understanding, capable
+of rigorous video analysis, pushing video understanding to-
+wards more capable, reliable, and scalable leap.
+LimitationsFirst, agentic system is limited by tool quali-
+ties. Different tools are partially isolated, leading to pos-
+sibility of conflict evidence that will mislead orchestrator.
+This indicates further improvement direction of tool space
+accuracy and orchestrator&#x27;s capability in active verification.
+Second, O-JAT is limited by pre-defined tool space, and we
+leave wider object-centric tool </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Phys-AD targets on video anomaly detection. The origi-
+nal dataset set the trainset to contain only normal videos,
+and testset to contain both normal and abnormal videos. As
+recent works focus more on MLLM based reasoning and
+agentic systems, such data split leads to problem in biased
+training and domain shifting. To bridge this gap, we re-split
+the data to make both train and test set contain normal and
+abnormal videos with enforced rules: i) two subsets (ob-
+jects) are masked out for out-of-distribution (OOD) evalu-
+ation, ii) testset contains around 20% of un-masked data,
+train set contains around 80%, iii) testset has close-to-equal
+split between normal and abnormal videos for each subset,
+iv) the training data takes the remaining data out of test set.
+The statistics are shown in Fig. 6.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HanDyVQA is a benchmark on hand-object interactions.
+Its training and test sets cover six question categories: Ac-
+tion, Process, Objects, Location, State Change, and Parts.
+Action Objects Parts Process State Location Total
+Category
+0
+100
+200
+300
+400
+500
+600
+700
+800
+Count
+0 0
+184 189 187 190
+750
+90
+46
+93 89 92 93
+503
+training
+test
+Figure 7. HandyVQA data split statistics
+Since the training set and testing set of HandyVQA shared
+the same Ego4D videos, we re-split the training set to in-
+clude the training data of Process, State Change, Location,
+and Objects categories and remove the in-domain/out-of-
+domain distinction from our evaluation. Due to the large
+scale of the test set and expensive inference cost, we adopt
+the predefined validation set for evaluation. Its comparable
+category distribution to the test set makes it a representative
+alternative for assessing model performance. All </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frozen without further training, in-
+cluding object segmenter and object-conditioned narrator.
+Orchestrator RLis done with full fine-tuning in BF16
+precision, using GRPO algorithm with symmetric clipping
+of 0.2 and KL coefficient of 0.01. The training is done
+upon the orchestrator SFT final checkpoint. Since SFT fi-
+nal checkpoint can already call tool in correct format and
+order, we set each epoch containing 70% answer round and
+30% tool call round training samples. For the final-answer
+rewardr m ∈[0,1], we employ BERT score to evaluate
+semantic similarity on Phys-AD and an LLM-Judge score
+§E.4 computed by Qwen3-VL-32B on HanDyVQA. Our
+RL contains 2 epochs, 8 rollouts for each sample, gradi-
+3
+Table 6. Evaluation rubric for human evaluation guidance. Higher scores and lower rank indicate better quality.
+Section ID Dimension &amp; Description Scale
+Correctness
+Q1Answer score.Does the report </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To assess the actual usefulness of different video under-
+standing methods on video analysis assistance beyond au-
+tomated metrics, we conduct human evaluation study with
+7 domain experts (graduate researchers with computer vi-
+sion or robotics experience). Each evaluator independently
+reviews reports generated by four methods, including Zero-
+shot GPT-4.1, O-V AD, VideoExplorer and O-JAT. 5 ran-
+domly sampled cases from HanDyVQA spanning 5 differ-
+ent categories and 5 randomly sampled cases from Phys-AD
+spanning 5 different objects are used for evaluation, with re-
+ports anonymized and randomly shuffled to prevent bias.</blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each report on each case the questionnaire instruct
+the evaluator to firstly watch the video and remember the
+ground-truth answer, then evaluate the four anonymous an-
+swers from 8 questions listed in Tab. 6. Section 1 (Q1-
+Q3) measures the correctness of reports, including a com-
+parison to ground-truth answer, a check on the task related
+objects are identified from the video and a reflection upon
+whether the temporal video contents are consistent with hu-
+man understanding. Section 2 (Q4-Q6) measures the expla-
+4
+Table 7. Human evaluation and LLM-as-Judge of report quality across correctness, explanation, and summary. V-E denotes VideoExplorer.
+Human Evaluation LLM-as-Judge
+Part Dimension GPT-4o O-V AD V-E O-JAT GPT-4o O-V AD V-E O-JAT
+Corr.
+Q1. Answer score 2.66 3.87 2.614.642.60 3.50 1.804.80
+Q2. Object identification 2.44 4.23 3.364.703.00 4.90 3.205.00
+Q3. Temporal tracking </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.94 3.76 2.894.692.30 4.50 2.204.90
+Correctness avg.2.35 3.95 2.954.682.60 4.30 2.404.90
+Expl.
+Q4. Faithfulness 2.49 3.76 2.744.563.00 4.20 2.405.00
+Q5. Completeness 1.83 3.81 3.074.692.30 3.90 2.204.80
+Q6. Coherent reasoning 2.17 3.71 2.814.632.60 4.00 2.404.90
+Explanation avg.2.16 3.76 2.884.622.60 4.00 2.304.90
+Sum. Q7. Final score 2.14 3.66 2.674.562.60 3.90 2.204.90
+nation of the reports, including whether the descriptions are
+fully grounded without hallucination, whether all aspects of
+video and task is discussed about and whether the reasoning
+is plausible according to human logic and causality. Finally,
+section 3 (Q7-Q8) requires an overall rating and ranking.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>O-JAT is most preferred by human evaluators.As shown
+in Tab. 7, O-JAT scores the highest overall (4.56) given by
+human experts, surpassing GPT-4o (+2.42), O-V AD (+0.90)
+and VideoExplorer (+1.89). Besides, human experts has
+74.29% of the time ranking O-JAT the first place, with a
+mean rank of 1.40, showing O-JAT&#x27;s overall strong capa-
+bility in solving physics based video anomaly detection and
+human-object interaction understanding tasks.
+Best in both correctness and explanation.For correct-
+ness, O-JAT gives most answers correct, including identify-
+ing objects of interest and tracking overtime, with huge gap
+compared to other methods, including GPT-4o (+2.33), O-
+V AD (+0.73) and VideoExplorer (+1.73). For explanation,
+O-JAT achieves equally frontier results, able to give faithful
+analysis, complete evidence acquisition and coherent rea-
+soning, leading to highest average rating </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To scale the human evaluation, we conduct LLM-as-judge
+following the same criteria listed in Tab. 6 except ranking,
+as report-wise prompting is applied, on the same 10 cases.
+We use GPT-4.1 as the judge model with prompt §E.4.
+O-JAT is most preferred by rule-based LLM judge.As
+shown in Tab. 7, LLM judge gives highest final score condi-
+tioning on all aspects for O-JAT with huge gap compared to
+other methods, including GPT-4o (+2.30), O-V AD (+1.00)
+and VideoExplorer (+2.50). This shows O-JAT can meet the
+rules of all aspects and have the best overall quality.
+Consistent results in both correctness and explana-
+tion.A detailed comparison between human evaluation
+and LLM-as-judge in Tab. 7 shows that O-JAT is con-
+sistently preferred by ruled-based LLM check, scoring the
+highest on both correctness and explanation. This support
+the effectiveness of our method further. The small </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +445,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +461,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:15:53</li><li>Last seen by Paper Scout: 2026-12-12 20:16:51</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-08 15:15:53</li><li>Last seen by Paper Scout: 2026-12-13 01:36:28</li></ul>
             <ul><li>arXiv: 2612.06478</li><li>Hugging Face Daily Papers IDs: 2612.06478</li><li>arXiv IDs: 2612.06478</li></ul>
           </section>
           <section class="detail-panel">

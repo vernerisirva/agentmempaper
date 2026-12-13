@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Pushing the Error Frontier: Recursive Self-Improvement of Long-Horizon Agents via Frontier-Aligned Self-Distillation</h1>
           <p class="hero-copy">Yuyang Hu, Yashu Liu, Tong Zhao, Xuanyu Zhou, Hongjin Qian, Jiajie Jin, Ling Huang, Zhicheng Dou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,410 @@
             <p>LLM-based agents can now handle longer tasks, such as web shopping and browser navigation. They often do well in the early steps but get stuck later. Outcome-based training such as group relative policy optimization (GRPO) offers little feedback about where these bottlenecks lie or how to overcome them. Another rece...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper provides a coherent conceptual framework, fully described mathematical formulations, extensive empirical evaluations across multiple standardized interactive environments with standard deviations reported, and comprehensive ablations isolating each design choice.</p>
+      <p>The manuscript acknowledges that offline supervised initialization (SFT) is required to teach rule extraction before RL, training requires additional forward passes for localization and paired scoring, and performance on ScienceWorld shows smaller gains at the 1.7B model scale.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:50:20.378282+00:00.</p>
+        <p>Coverage: 69075 of 69075 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM-based agents can now handle longer tasks, such as web shopping and browser navigation. They
+often do well in the early steps but get stuck later. Outcome-based training such as group relative policy
+optimization (GRPO) offers little feedback about where these bottlenecks lie or how to overcome them.
+Another recent approach, on-policy distillation (OPD), provides dense feedback, but dense feedback
+alone does not specify where teaching should begin or when a rule should stop supervising. We argue
+that teaching should focus on the current bottleneck and advance as the agent learns. We introduce
+the error frontier: the position separating a mastered prefix, which the agent executes reliably, from an
+unmastered suffix, where progress becomes less reliable and success less likely. Our insight is to turn
+hindsight at this position into supervision for overcoming the bottleneck. We propose </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FRONTIERSD to
+combine frontier localization with local self-distillation. Entropy recall and action-support comparison
+selecttheteachingposition,wheretheagentextractsahindsightruleanddistillsrule-guidedpredictions
+in the original decision context. Rule influence controls teaching strength and scope, alongside full-
+trajectory GRPO. After initialization with externally labeled examples, the same agent generates fresh
+trajectories and rules for successive updates, forming a recursive self-improvement loop. We evaluate
+Qwen3-1.7B and Qwen3-4B in four environments without guidance at test time. FrontierSD improves
+success on WebShop, ALFWorld seen, and MiniHack at both scales. The 4B gains over the strongest
+reported baselines are 4.3 and 10.8 percentage points on WebShop and ALFWorld seen, respectively;
+successonALFWorldunseenreaches91.8%. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>experience (WHAT), such as checking the requested
+color before choosing a product option. We use its rule-guided predictions as local self-distillation
+targets, turning hindsight into supervision on the agent&#x27;s original responses (Figure1).
+We then decide how strongly and how long to teach (HOW). The rule&#x27;s influence on predictions
+controls distillation weights and the extent of the teaching interval, concentrating supervision where
+the rule affects the agent&#x27;s decisions. Full-trajectory GRPO continues alongside local distillation, so
+theagentalsolearnsfromtaskoutcomes. Together,thesecomponentsaddresswhereteachingbegins
+and how far it extends.
+Astheagentmastersmoresteps, itsmasteredprefixcanextendintothepreviouslyunmasteredsuffix.
+We therefore repeat localization and teaching on fresh trajectories. We first initialize rule generation
+with externally labeled examples through SFT. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Thereafter, the same agent acts, identifies teaching
+positions, writes rules, and learnsfromthem; theupdated agentsuppliesthe nextround&#x27;sexperience
+and rules. This cross-round loop is ourrecursive self-improvementprocess (Section4.1), which adapts
+teaching to changing bottlenecks. We evaluate the resulting agent without guidance.
+WeevaluateQwen3-1.7BandQwen3-4BonWebShop, ALFWorld, MiniHack, andScienceWorld, with
+no guidance at test time. FrontierSD improves WebShop, ALFWorld seen, and MiniHack success at
+bothscales. ForQwen3-4B,WebShopandALFWorldseensuccessreach78.0%and93.6%,exceeding
+thestrongestreportedbaselinesby4.3and10.8percentagepoints,respectively. Thelearnedbehavior
+also transfers to unseen ALFWorld tasks, where 4B reaches 91.8% success. Training curves show
+how the gains develop, while later teaching positions and fewer guidance triggers connect learning
+progress with an </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use the frontier as the starting point for a recurring teaching process (Figure3). Each round, we
+collect eight guidance-free rollouts per task, identify where the agent needs help (WHERE), extract
+a rule from what happened there (WHAT), and learn from that rule through local distillation (HOW).
+We retain full-trajectory GRPO so the agent also learns from task outcomes.
+One agent for interaction and teaching.We want guidance to come from the agent&#x27;s own expe-
+rience as its capabilities change. We first use GLM-5.3 labels for SFT to initialize rule extraction.
+Thereafter, one trainable policy𝜋𝜃 acts, samples localization alternatives, writes rules, and scores its
+recorded responses with and without a rule. The guided scoring branch shares the current weights
+and stops gradients; a frozen SFT copy supplies the KL reference.
+Recursive self-improvement across rounds.At round 𝑟, we use𝜃𝑟 </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to collect trajectories, choose
+teachingpositions,andgeneraterules. Eachruleiswrittenonceforitssourcetrajectoryandkeptfixed
+during learning; teacher distributions are recomputed with current parameters in each minibatch.
+The joint update produces𝜃𝑟+1, which supplies the next round&#x27;s experience and rules. This feedback
+5
+Error frontier: a moving teaching target
+Agent πθ
+No guidance
+at test time
+action
+feedback
+Environment
+Round r
+Update θ
+R
+Round r + 1
+Update θ
+R
+Round r + 2 R
+Fr
+Fr+1
+Fr+2
+Recorded prefix Local teaching Remaining trajectory
+Fresh rollout →  relocalize
+action + observation (node) GRPO: full trajectory OPD: local window
+(a) WHERE · Locate (b) WHAT · Guide (c) HOW · Internalize</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following the frontier definition, we first need to locate where the agent&#x27;s reliable behavior gives
+way to difficulty. We must repeat this search over many trajectories during training, so sampling
+alternatives at every decision would be costly. Entropy provides a cheap first signal, while additional
+samples let us check the agent&#x27;s support for a particular action more closely. To balance localization
+qualityandcost, weusearecall-and-rerankdesign: spendlittlecomputationtofindcandidates, then
+spend the sampling budget on these candidates.
+Recall with action entropy.We first recall potentially uncertain positions from the recorded re-
+sponses. Let 𝑐𝑡,𝑘 = (𝑥, ℎ𝑡, 𝑠𝑡, 𝑦𝑡,&lt;𝑘 ) denote the recorded input and response-token prefix. We compute
+𝐻𝑡 = 1|D𝑡 | Õ𝑘∈ D𝑡
+&quot;
+−
+Õ
+𝑣
+𝜋𝜃(𝑣 | 𝑐𝑡,𝑘 ) log 𝜋𝜃(𝑣 | 𝑐𝑡,𝑘 )
+#
+, (1)
+where D𝑡 contains the parsed action&#x27;s token positions. The five highest-entropy </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decisions formC5(𝜏),
+withearlierdecisionspreferredonties. Whennoactionisparsed,recallusesthenon-specialresponse
+tokens.
+Rerank with sampled action support.We then ask whether the agent consistently supports the
+action it actually took. At each recalled position, we draw eight independent next responses from the
+recordedinputwithoutexecutingtheiractions. Wegroupthevalidcommandsandmatchtheoriginal
+action to these groups. This converts the inexpensive token-level signal into action-level evidence: if
+6
+another action attracts more support than the original, the recorded choice is less reliably supported
+by the agent itself. Let𝑛orig𝑡 be its group&#x27;s count, or zero if unmatched, and𝑛alt𝑡 the largest count
+among other groups. Counts use only the eight new samples. We define
+Δ𝑡 = (𝑛alt𝑡 − 𝑛orig𝑡 )/8,
+E (𝜏) = {𝑡 ∈ C5(𝜏) : Δ𝑡 &gt; 0, 𝑛 alt𝑡 ≥ 3},
+b𝐹(𝜏) = arg max
+𝑡∈ E (𝜏)
+(Δ𝑡, −𝑡).
+(2)
+We check all </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Having selected where to teach, we next ask what could help the agent there. The final reward alone
+gives little instruction, whereas the recorded experience shows how its decisions developed. We
+therefore let the same agent review this experience and extract guidance for the selected difficulty.
+At 𝑓 = b𝐹(𝜏), we build𝑋 𝑓 from the task, original decision input, complete compact interaction prefix,
+therecordeddecisionsfrom 𝑓 through min( 𝑓 +3, 𝑇) (including 𝑓, atmostfourdecisions), andepisode
+outcome. Weoptionallyaddasuccessfulrolloutofthesametask. Thelocalizationsamplesserveonly
+to select the position; rule extraction uses the recorded trajectory evidence.
+Wecompressthisexperienceintoareusablecondition–decisionrule, sampling 𝑧 ∼ 𝜋𝜃(· | 𝑋 𝑓 ) fromthe
+same policy. Such a rule says when the guidance applies and what to check next, making the hind-
+sight useful for learning at the frontier. </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We now know where to teach and what guidance to provide. The remaining question is how to
+turn this guidance into a policy that can act without the rule. We use the same agent&#x27;s rule-guided
+predictions as teacher targets for its original responses. At each token, the ordinary input gives the
+7
+student distribution, and adding𝑧 gives a stop-gradient teacher:
+𝑝𝑡,𝑘 = 𝜋𝜃(· | 𝑐𝑡,𝑘 ),
+𝑞𝑧𝑡,𝑘 = 𝜋sg(𝜃) (· | 𝑐𝑡,𝑘 , 𝑧). (3)
+Both branches use the same recorded history, state, response-token prefix𝑦𝑡,&lt;𝑘, and current param-
+eters; the guided branch adds𝑧 and stops gradients. Distillation transfers the rule-induced change
+into the unguided policy.
+Influence and teaching strength.We also need to decide how strongly and how long to apply this
+supervision. A rule extracted for the current difficulty may matter for nearby decisions and lose
+relevance as the trajectory moves on. We therefore use its effect </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on predictions to control teaching,
+measuring influence with full-vocabulary Jensen–Shannon divergence:
+𝐼𝑡 = 1|J𝑡 | Õ𝑘∈ J𝑡 JS𝑞𝑧𝑡,𝑘 , sg( 𝑝𝑡,𝑘 ) . (4)
+where J𝑡 contains action-token positions, falling back to all saved response tokens, including special
+tokens, when no action is parsed. Influence controls teaching strength and duration; the distillation
+loss supervises the full response.
+Teaching starts only when the recorded history and visible state match𝐶 𝑓. We initialize¯𝐼 𝑓 = 𝐼 𝑓 and
+smooth later influences with¯𝐼𝑡 = 0.5𝐼𝑡 + 0.5¯𝐼𝑡−1. Up to the first three guided decisions establish a
+reference scale:
+𝑏𝑡 = max𝑓 ≤ 𝑗≤min(𝑡, 𝑓 +2) ¯𝐼 𝑗, 𝑟 𝑡 = min
 
-        <ul></ul>
+1,
+¯𝐼𝑡
+𝑏𝑡 + 𝜖
+
+.
+We let this reference grow during the first three guided decisions, then fix it at𝐼ref. We use𝜖 &gt; 0 for
+numerical stability. Scaling influence relative to this reference lets us adapt teaching strength to each
+rule </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>without choosing a shared absolute JS threshold.
+Teaching interval and local objective.We want the teaching interval to end when the rule&#x27;s in-
+fluence stays small, while tolerating an isolated low-influence decision. We therefore stop after two
+consecutivedecisionswith 𝑟𝑡 &lt; 0.1. Let 𝑒bethefirstsuchstoppingdecision, orthetrajectory&#x27;slastde-
+cision if none occurs. The active interval is[ 𝑓 , 𝑒]; the stopping decision receives its computed weight,
+after which the interval remains closed.
+Within this interval, we train the unguided policy to match the guided teacher, minimizing forward
+KL over all original response tokens:
+ℓOPD𝑖,𝑡 = 1| 𝑦𝑖,𝑡 | Õ𝑘 KL(𝑞𝑧𝑖,𝑡,𝑘 ∥ 𝑝𝑖,𝑡,𝑘 ),
+LOPD = 1𝑁orig Õ𝑖,𝑡 sg(𝑤𝑖,𝑡) ℓOPD𝑖,𝑡 . (5)
+Here 𝑖 indexes trajectories, 𝑁orig = ˝𝑖 𝑇𝑖, and 𝑤𝑖,𝑡 = 𝑟𝑖,𝑡 inside the interval and zero outside. We
+normalize by all original decisions, counted before applying the teaching mask. </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Shorter intervals
+and smaller weights therefore reduce the total teaching contribution. We stop gradients through the
+teachertargets,influence,andweights,andupdateonlytheunguidedstudentdistribution. Weassess
+the resulting policy without guidance.
+8
+Table 1:Main results (mean± standard deviation). ALFWorld/WebShop baseline results are taken from Table 1 of
+OCSD (Yang et al., 2026c). Success rates are percentages; WebShop score uses 0–100. Darker/lighter blue marks
+the best/second-best mean within each backbone, including ties.
+Method ALFWorld (Seen) WebShop MiniHack ScienceWorld
+Pick Look Clean Heat Cool Pick2 Overall Score Success Success Score Success
+Qwen3-1.7B
+Vanilla 19.2±1.1 32 .7±4.0 5 .1±1.5 1 .5±0.9 3 .9±1.1 5 .8±1.3 10 .3±0.8 36.6±1.3 4 .7±1.9 23.4±1.4 −31.7±1.2 1 .3±0.5
+Skill-prompt 15.2±1.8 28 .8±4.3 4 .5±0.6 0 .6±0.6 3 .3±1.0 8 .8±1.2 9 .3±0.7 37.9±0.9 6 .3±2.1 21.9±3.1 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>−28.0±3.2 1 .6±0.0
+GRPO 70.4±8.0 44 .0±1.7 40 .6±7.4 38 .6±5.8 33 .5±5.8 30 .1±7.3 46 .6±0.7 71.8±1.0 48 .4±0.8 52.3±4.3 8.3±3.1 23 .4±1.4
+OPSD 33.9±3.5 30 .7±7.9 5 .4±1.8 1 .6±2.3 2 .9±2.0 11 .6±5.0 14 .6±0.3 50.3±0.6 11 .4±0.5 38.8±2.3 6.3±2.9 17 .2±2.7
+GRPO+OPSD 63.1±7.2 41 .5±5.8 39 .2±9.2 44 .8±9.4 27 .3±7.5 29 .1±1.8 41 .7±2.4 72.1±2.6 49 .0±1.9 43.0±4.3 9.7±2.3 24 .5±1.6
+RLSD 49.9±6.2 51 .9±2.6 46 .7±3.6 47 .5±7.4 38 .1±3.0 26 .9±4.7 44 .5±1.7 76.3±2.5 52 .1±2.9 63.0±3.7 13.2±3.1 25.0±2.7
+SDAR 66.7±9.7 50 .6±7.5 51 .4±7.9 33 .7±6.5 43 .1±3.0 38 .1±3.6 51 .6±2.2 73.4±1.0 53 .4±1.0 65.1±2.7 8.9±1.3 27.3±1.4
+OCSD 75.9±4.9 63.1±2.7 51.9±4.7 47.7±4.3 46.4±1.8 42.3±6.9 55.5±2.3 74.7±3.4 54.4±1.2 64.3±3.2 10.9±0.4 29.4±1.2
+FRONTIERSD (Ours) 80.0±2.9 69.2±0.0 85.2±3.7 81.3±0.0 64.0±4.0 50.0±4.2 72.1±1.2 77.7±1.8 65.8±1.1 75.8±3.4 10.4±0.5 29.4±1.2
+Qwen3-4B
+Vanilla 62.6±1.1 30 .7±3.1 20 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>86.9±1.7 73.7±1.6 81.0±1.8 16.36±1.8 36 .7±4.3
+FRONTIERSD (Ours) 100.0±0.0 84.6±0.0 96.3±3.7 100.0±0.0 92.0±4.0 83.3±4.2 93.6±1.2 87.4±1.8 78.0±1.2 88.0±4.0 33.4±3.3 45.3±2.1</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Local guidance helps with the current difficulty, while task outcomes tell us whether the whole inter-
+action succeeded. We therefore combine both signals. We assign each recorded decision its episode
+return with the invalid-action penalty, then normalize across the decision rows of the task&#x27;s eight
+rollouts. Each decision&#x27;s response tokens share this advantage. We use clipped policy optimization
+with negative-advantage dual clipping, a frozen-reference KL penalty, and entropy regularization:
+Lagent = LPG + 𝛽KLLrefKL
+− 𝛽HH + 𝜆OPDLOPD.
+(6)
+We apply the policy-gradient, reference, and entropy terms to all original decisions, including those
+outside teaching intervals or without a usable rule. We restrict onlyLOPD to the adaptive interval.
+We freeze the RL-initial SFT checkpoint as the reference to anchor regularization, while using the
+current agent as the self-teacher so that guidance </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and benchmarks. We evaluate Qwen3-1.7B and Qwen3-4B (Yang et al., 2025) on Web-
+Shop (Yao et al., 2023a) for product search and purchase, ALFWorld (Shridhar et al., 2021) for
+9
+household instruction following, MiniHack (Samvelyan et al., 2021) for navigation and object inter-
+action,andScienceWorld( Wangetal. ,2022)forinteractivescientificreasoning. WereportALFWorld
+seen/unseen separately. Benchmark descriptions and metrics appear in AppendixC.1.
+Baselines. We compare the original Qwen3 backbone (Vanilla) (Yang et al., 2025) and an inference-
+time guidance control (Skill-prompt), reward-only GRPO (Shao et al., 2024), direct self-distillation
+(OPSD (Zhao et al., 2026a) and GRPO+OPSD (Lu et al., 2026)), and methods that integrate distil-
+lation with RL: RLSD (Yang et al., 2026a), SDAR (Lu et al., 2026), and OCSD (Yang et al., 2026c).
+These comparisons cover prompting, outcome </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learning, and dense supervision; AppendixC.2 de-
+scribes each baseline.
+Training. We initialize guidance generation by SFT with GLM-5.3 labels, then run 150 RL updates
+with 16 tasks and eight rollouts per task. Two-stage localization and adaptive OPD focus teaching on
+current bottlenecks (AppendixA).
+Evaluation protocol.FrontierSD acts without guidance at test time; Skill-prompt retains inference-
+time guidance. We report repeated evaluations as mean and standard deviation across three seeds at
+a fixed checkpoint; ALFWorld seen uses sample standard deviation and pools all 140 tasks for each
+run&#x27;s Overall. Baseline statistics follow their reported protocols. Our 4B ALFWorld and WebShop
+results use update 150; complete-split evaluations use temperature 0.4 and seed 0.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare task performance in Table1, evaluating FrontierSD without guidance, and find three
+patterns.
+(1) Local teaching improves the agent&#x27;s independent task performance.On WebShop and ALF-
+World, we outperform both outcome-only GRPO and trajectory-wide distillation baselines at both
+model scales (Table1). For example, our 4B success exceeds the strongest reported baseline, OCSD,
+by 4.3 and 10.8 percentage points, respectively. The consistent direction across scales supports com-
+bining task-outcome learning with targeted teaching. Since evaluation removes guidance, the gains
+reflect improvements retained by the learned policy when acting independently.
+(2) The gains extend across different task requirements.We obtain the highest reported mean
+in all six ALFWorld categories at both scales. At 1.7B, the largest gains over OCSD occur on Clean
+and Heat. Thus, the aggregate result </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WecompareQwen3-1.7Bvariantstoexaminelocalteaching,itsstartingposition,anditsstrength(Ta-
+ble2). ALFWorld Overall weights seen/unseen success by 140/134 tasks; changes use the displayed
+values.
+Local distillation adds useful supervision. Removing OPD while retaining full-trajectory GRPO
+lowers performance on both environments, including a 9.5-point drop in ALFWorld Overall. This
+10
+Table 2:Qwen3-1.7B ablations. ALFWorld Overall combines seen/unseen success; WebShop reports score/success.
+Subscripts show changes from the full method (success: percentage points).
+Variant ALFWorld WebShop
+Seen Unseen Overall Score Success
+Random localization 62.9↓ 9.2 64.2↓ 1.5 63.5↓ 5.5 66.7↓ 11.0 52.2↓ 13.6
+First-step localization 67.8↓ 4.3 65.7 0.0 66.8↓ 2.2 68.1↓ 9.6 53.8↓ 12.0
+LLM-judged localization 71.2↓ 0.9 66.0↑ 0.3 68.7↓ 0.3 75.2↓ 2.5 64.7↓ 1.1
+Max-entropy localization 69.3↓ 2.8 64.7↓ 1.0 67.1↓ 1.9 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The learned behavior transfers to unseen tasks.We evaluate on all 134 ALFWorld unseen tasks
+and compare six task categories with GRPO (Figure4). The 4B result uses the same final-update-150
+model and guidance-free protocol as the 140-task seen evaluation. Its unseen success remains close
+to seen performance and reaches 91.8%, with gains over GRPO in every category. Thus, the benefit
+extends to new task instances across different interaction requirements, supporting the transfer of
+behavior learned through local teaching. At 1.7B, FrontierSD succeeds on 88 of 134 tasks (65.7%),
+improving over GRPO in five categories and matching it on Heat. Table2 uses this same 1.7B unseen
+result.
+The advantage emerges early and persists during training.We track WebShop reward at each up-
+date and dev success every five updates from 0 to 150, for both methods and model scales (Figure5).
+Light traces </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retain individual observations; thick traces average observations within±10 updates.
+11
+FrontierSD exceeds GRPO at every measured post-initialization dev evaluation at both scales. The
+4BmodelsurpassesGRPO&#x27;sbestdevresultoveritsfullrunbyupdate65, showingthattheadvantage
+develops well before training ends. Reward and dev success improve together despite fluctuations,
+suggesting that the training benefit carries over to dev tasks. These curves compare progress per
+base-rollout update; FrontierSD additionally performs localization generations and paired scoring.
+GRPO
+FrontierSD
+(a) Qwen3-1.7B
+20
+50
+75
+100
++16.7
+Pick
++22.2
+Look
++25.8
+Clean
++0.0
+Heat
++23.8
+Cool
++17.6
+Pick2
++17.9
+Overall
+(b) Qwen3-4B
+20
+50
+75
+100
++12.5
+Pick
++16.7
+Look
++6.5
+Clean
++39.1
+Heat
++14.3
+Cool
++5.9
+Pick2
++15.7
+Overall
+Success rate (%)
+Figure 4: Complete-split ALFWorld unseen success:
+(a) Qwen3-1.7B; (b) Qwen3-4B. </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WebShop
+ALFWorld
+MiniHack
+ScienceWorld
+1.7B
+4B
+First 10
+Last 10
+(a) Frontier position (%)
+40
+50
+60
+70
+(b) Guidance rate (%)
+0
+25
+50
+75
+100
+Figure 6: Relative frontier position (left) and guidance rate
+(right; fraction with a selected position). Circles/diamonds
+show first-/last-ten-recorded-round means; coral/blue-gray
+denotes 1.7B/4B. Horizontal segments connect paired win-
+dows. Axis ranges are 35–75% and 0–100%.
+We track all eight environment–model settings
+using two statistics (Figure6). Relative fron-
+tier position divides the selected turn by the
+actual length of its failed trajectory; a higher
+valueplaces teaching farther intothe trajectory.
+Guidance rate is the fraction of trajectories pro-
+cessed by WHERE for which two-stage local-
+ization selects a teaching position, b𝐹(𝜏) ≠ ⊥.
+We compare the first ten and last ten available
+recorded rounds for each statistic, using each
+run&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>available observation window.
+Selected teaching positions move later.Se-
+lected positions move later in seven of eight set-
+tings, with the largest shifts on MiniHack; ALF-
+World 1.7B is nearly unchanged (Figure6(a)).
+This pattern is consistent with a growing mastered prefix: as earlier steps become more reliable,
+teaching shifts toward difficulties farther along the task. Relocalization lets us follow those diffi-
+culties instead of continuing to teach at an earlier position. The statistic describes changing failed
+trajectories and task mixtures, so we interpret the shift together with task performance and guidance
+demand.
+Laterteachingpositionsusuallycoincidewithfewerlocalizationtriggers. Guidanceratesdecline
+in all WebShop, ALFWorld, and MiniHack settings (Figure6(b)); WebShop 4B falls from about 75%
+to 34%. Thus, fewer trajectories meet the action-support criterion for selecting a </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We prepare the agent for hindsight-guidance extraction using offline supervision. With the original
+same-scaleQwenmodelassourceagent,wecollecteighttrajectoriesoneachof180trainingtasksper
+benchmark, separating 162 tasks for SFT training and 18 for validation. We use both successful and
+failed experience. Offline position selection controls which examples teach this extraction interface;
+online WHERE separately determines which policy decisions receive OPD.
+For supervised initialization on Qwen3-4B ALFWorld and WebShop, we reuse the online localization
+function: Top-5recall,eightsamplespercandidate,andsupport-marginselectionafterallcandidates
+are checked.
+We use GLM-5.3 for offline structured guidance labels and train only on guidance completion tokens:
+LSFT = −𝔼(𝑋 ,𝑧∗ )∼D SFT
+1
+|𝑧∗|
+Õ
+𝑘
+log 𝜋𝜃(𝑧∗𝑘 | 𝑋 , 𝑧∗&lt;𝑘). (7)
+We perform three full-parameter epochs of guidance-completion training at </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learning rate5 × 10−6
+and global batch size 8. The resulting weights initialize the agent and its frozen reference. Since this
+SFT changes all parameters, we distinguish its initialization effect from subsequent local distillation.
+Online self-teaching uses the resulting agent parameters.
+A.2 Action Grouping, Masks, and Guidance Budgets
+For ALFWorld, MiniHack, and ScienceWorld, we group valid commands by exact match after case
+and whitespace normalization, preserving object identifiers and targets. We retain malformed or
+no-action responses in the records but exclude them from valid action groups; infrastructure fail-
+ures remain sampling errors. For WebShop, we group non-search commands exactly and merge
+approximate search[...] intents using deterministic lexical rules grounded in visible requests and
+product-categoryvocabularyfromtrainingtasks. </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>commands, and executed actions through generation and
+environment-feedback metadata.
+A.3 GRPO, Optimizers, and Distributed Batching
+We train for 150 RL updates. Each update samples 16 tasks and generates eight independent tra-
+jectories per task, yielding 128 base trajectories before localization sampling. Policy rollouts use
+temperature 1.0. We apply OPD with weight𝜆OPD = 0.01 only within adaptive teaching intervals.
+Qwen&#x27;s native thinking template is disabled while benchmark-required output formats are preserved.
+Weuseaction-stepGRPO followingOCSD,with rewardsandinteractionbudgetsset foreach environ-
+ment. We apply the RL objective to the complete recorded trajectory, combining local teaching with
+task-outcome learning. Reference k3 KL and entropy coefficients are 0.01 and 0.001, respectively;
+the frozen RL-initial SFT model supplies the reference.
+Inourcurrentoptimizerconfiguration, </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We vary the OPD weight on ALFWorld seen and WebShop (Table3). A small weight, 0.01, gives the
+highest mean on all three metrics. Increasing the weight generally lowers performance, with local
+fluctuations at intermediate values. This suggests that stronger distillation is not automatically more
+useful: local guidance needs to be balanced with full-trajectory outcome learning. The same ranking
+across the two environments motivates the small coefficient used in our training configuration.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with out-of-range bins
+zero-padded; the uniform reference undergoes identical alignment and padding. The plotted band
+is the across-task interquartile range.
+The aligned center contains a mean 19.2% of JS mass, with task-bootstrap 95% interval [8.1%,
+32.3%], compared with a 10% uniform reference. Selecting a decline interval with the first eight
+continuations and evaluating it with the other eight gives a mean decline of 5.8 percentage points,
+with interval [−8.3, 20.8]. The split-half interval spans zero, and the uniform reference lies within
+the JS interval, reflecting variability across the 15 sampled tasks. JS quantifies the change in the
+action distribution induced by the reference. The 60,771 additional diagnostic actions are separate
+from branch-free online training.
+C Benchmarks and Baselines</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Vanilla (Yang et al., 2025) and Skill-prompt Vanilla uses the original Qwen3 backbone with-
+out task-specific post-training. We use Skill-prompt as an inference-time guidance control: it adds
+guidance to the context without updating model weights. This control evaluates explicit prompting,
+related to the trajectory-derived guidance studied byWang et al.(2026a).
+GRPO (Shao et al., 2024) The reward-only baseline trains on task outcomes using group-relative
+policy optimization. It provides the comparison for learning from complete-trajectory rewards with-
+out an additional distillation objective.
+OPSD (Zhao et al., 2026a) and GRPO+OPSD (Lu et al., 2026) OPSD uses the same model with
+privileged context as a teacher and distills its token predictions on the student&#x27;s own responses. The
+standalone baseline trains through distillation, while GRPO+OPSD directly combines it with the
+reward-based </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +476,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

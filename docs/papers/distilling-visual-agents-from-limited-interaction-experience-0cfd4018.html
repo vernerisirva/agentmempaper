@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Distilling Visual Agents from Limited Interaction Experience</h1>
           <p class="hero-copy">Siyu Zhou, Jing Jiang, Chengqi Zhang, Guodong Long</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,567 @@
             <p>How much interaction experience is needed to distill a capable visual agent? We study learning from few tasks and recorded interaction histories. Our framework selects representative trajectories using skill-context coverage and ordered visual-decision similarity. On-policy distillation (OPD) learns through fresh in...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper provides an exceptionally detailed, disciplined, and transparent investigation into visual-agent distillation from limited interaction experience. The technical formulation is explicit, the comparisons against online interaction and alternative selection mechanisms are fair, and the limitations and data accounting are meticulously disclosed.</p>
+      <p>The authors transparently document that the trajectory selection relies on prior candidate trajectory acquisition and external model annotations, that TF-IDF similarity does not provide formal transport cost guarantees, that core findings are subject to sampling variance, and that multi-room spatial mapping clearly reveals boundaries where static replay lags behind active online interaction.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:32:55.337967+00:00.</p>
+        <p>Coverage: 79358 of 79358 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>How much interaction experience is needed to distill a ca-
+pable visual agent? We study learning from few tasks
+and recorded interaction histories. Our framework se-
+lects representative trajectories using skill–context cover-
+age and ordered visual-decision similarity. On-policy dis-
+tillation (OPD) learns through fresh interaction on selected
+tasks or fresh student responses at fixed histories. Across
+Navigation, Sokoban, and spatial mapping, even one on-
+line training task supports transfer to other tasks. F our
+fixed trajectories raise a 4B student&#x27;s success from 49.17%
+to 82.08% on standard Navigation and from 60.16% to
+85.55% on Sokoban, recovering over 90% of the measured
+gap to a 27B teacher on these panels. On an independent
+Navigation panel, replay improves success from 45.83%
+to 76.67%, retaining 91.36% of the same-task online gain
+without new interaction during optimization. </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>describes visual decisions
+from screenshots, observations, and preceding actions. A
+coverage-first selector combines these annotations with or-
+1
+arXiv:2611.28618v1  [cs.AI]  21 Nov 2026
+dered decision similarity to choose K complete trajecto-
+ries. Annotations never enter student or distillation-teacher
+prompts. Selected tasks support online OPD; selected
+causal histories support prefix replay [ 11] and matched
+teacher-response SFT.
+Across three environments, even one online task sup-
+ports transfer. Four fixed trajectories recover over 90% of
+a 4B student&#x27;s measured teacher gap on the original stan-
+dard Navigation and Sokoban panels. Independent Naviga-
+tion evaluation retains 91.36% of the same-task online gain.
+Training repetitions, matched SFT, and a 9B extension fur-
+ther support the value of selected histories across runs, ob-
+jectives, and student scales.
+Our contributions are: </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Build a shared inventory. An annotation model, separate
+from the distillation teacher, proposes task workflows and
+component capabilities from environment documentation,
+refines them with training-trajectory batches, and merges
+synonyms. We freeze the allowed capability–context pairs
+as I. A context specifies observable conditions requir-
+ing a capability: Navigation pairs interpreting action feed-
+back and recovering with feedback available for assess-
+ment. This shared vocabulary captures recurring situations
+rather than individual scenes or solutions.
+Label opportunities for coverage. Let Oi,t ⊆ I con-
+tain the evidence-supported opportunity pairs at decision t.
+Although annotation sees the complete training trajectory,
+supporting observations, actions, and feedback must pre-
+cede that turn&#x27;s response. Coverage and eligibility are
+Ci =
+Ti[
+t=1
+Oi,t, E = {i ∈ V : Ci ̸= ∅}. (3)
+The </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>union counts distinct pairs, not repeated occurrences.
+Execution status (demonstrated, failed, or uncertain) is
+recorded separately and never ranked: opportunities indi-
+cate relevance, not mastery.
+Describe decisions for representativeness. Let ¯hi,t be
+the annotation view of hi,t: screenshots, observations, ear-
+lier parsed actions, and feedback, excluding hidden reason-
+ing. Current responses, future observations, and final out-
+comes are unavailable. A separate annotation procedure A
+produces
+di,t = A(¯hi,t), Di = (di,1, . . . , di,Ti ). (4)
+Each di,t records the goal, visual state, required decision,
+relevant history, changes, and uncertainty. Records un-
+dergo schema/evidence checks and partial semantic review.
+Ci identifies which capability–context pairs occur; Di de-
+scribes how visual decisions unfold. Two trajectories can
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Field-tagged unigram/bigram TF–IDF vectors [ 20] encode
+each description in Di, with logarithmic term frequency
+and ℓ2 normalization. Features are fitted on training candi-
+dates; images are represented through their descriptions, not
+learned visual embeddings. For trajectories i, j of lengths
+m = Ti, n = Tj, let cpq be the cosine similarity between
+descriptions di,p and dj,q. Ordered soft matching computes
+Dpq = max{Dp−1,q, Dp,q−1, Dp−1,q−1 + cpq},
+s(i, j) = Dmn/ max(m, n), (5)
+with D0q = Dp0 = 0 and s(i, i) = 1 . The facility-location
+objective [12, 15] gives each eligible trajectory equal mass:
+F (S) =
+X
+i∈E
+max
+j∈S
+s(i, j), F (∅) = 0 . (6)
+For an unselected candidate j, define its new coverage and
+representativeness gains as
+∆C(j | S) =
+Cj \ [i∈S Ci ,
+∆F (j | S) = F (S ∪ {j}) − F (S).
+(7)
+Let E(S) ⊆ E contain candidates whose task ID differs
+from those of trajectories in </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fixed-history OPD. Let πθ be the student with trainable
+parameters θ. Sample B prefix indices (ib, tb) from Eq. ( 2)
+and set hb = hib,tb . The frozen pre-update student πold
+generates yb; teacher q scores these tokens. Write ubℓ =
+(hb, yb,&lt;ℓ) and Lb = |yb|. The token signal and policy ratio
+are
+abℓ = sg[log q(ybℓ | ubℓ) − log πold(ybℓ | ubℓ)] ,
+rbℓ(θ) = πθ(ybℓ | ubℓ)πold(ybℓ | ubℓ) , (9)
+where sg stops gradients and q is frozen. With ¯rbℓ =
+clip(rbℓ, 1 − ϵ, 1 + ϵ), the native PPO-style clipped up-
+date [21] minimizes
+LOPD(θ) = − 1B
+BX
+b=1
+1
+Lb
+LbX
+ℓ=1
+min(rbℓabℓ, ¯rbℓabℓ) . (10)
+We use ϵ = 0 .2, unit distillation weight, and no advantage
+normalization. Losses average tokens within responses,
+then responses within the batch; prompt tokens are masked.
+No environment reward or additional reference-policy KL
+is used.
+Generation and scoring use identical visual/text prefixes.
+Responses </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>change with the student; historical observations
+stay fixed and newly generated actions are not executed.
+Implementation details and complete pseudocode are in the
+supplement.
+Matched teacher-response SFT. The teacher generates
+responses for the same frozen prefix draws. Response-only
+cross-entropy supervises native reasoning/actions, not an-
+notations, with no success or format filtering. Matching
+draws and updates does not equalize tokens or compute; the
+full loss is in the supplement.
+Few-task online OPD. The online comparison executes
+student responses in persistent environments on selected
+tasks. K4 task identities match replay in every environment.
+Teacher supervision uses the native online protocol with at
+most one update of policy lag and truncated importance cor-
+rection; details are in the supplement.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and optimization. We adapt Qwen3.5-4B and
+Qwen3.5-9B [ 17] with a frozen Qwen3.5-27B teacher, na-
+tive thinking, and Slime 0.4 [ 23]. Separate API model
+gpt-5.6-terra describes and reviews visual decisions;
+annotation stages are detailed in the supplement. Training
+uses 100 updates, batch 64, learning rate 10−6, and fresh
+Adam [8]. We evaluate update 100, allow 32,768 response
+tokens, and preserve complete prefixes. Environment re-
+wards do not enter training.
+Data and comparisons. The pools contain 120 Naviga-
+tion, 128 Sokoban, and 32 SpatialGym initial-4B trajec-
+tories (two per training room). K4 uses 3.3%, 3.1%, and
+12.5% of these histories. The 4B study compares subsets,
+full-pool OPD/SFT, and online OPD on 1, 4, 16, or all
+training tasks. The 9B extension reuses K4 histories for
+OPD/SFT and adds full-task online OPD. All learn 6,400
+responses at the same update budget; </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens and compute
+differ.
+Evaluation. We evaluate each task four times: 60 stan-
+dard Navigation tasks and their long-horizon variants with
+reversed initial headings, 64 one-box Sokoban maps, and
+16 training/four held-out single rooms plus 20 two-room
+SpatialGym scenes. Metrics are mean success for Naviga-
+tion/Sokoban and continuous cogmap_score for Spatial-
+Gym. Table 1 reports held-out and two-room SpatialGym;
+full environment and split definitions appear in the supple-
+ment.
+Models share evaluation tasks, repeat seeds, prompts,
+and budgets; scores average all four repeats. Original panels
+were inspected during development, including four moni-
+tored held-out rooms. Additional Navigation results include
+training repetitions and an independent panel.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Offline OPD on four fixed trajectories improves 4B stan-
+dard Navigation/Sokoban success by 32.92/25.39 percent-
+age points (pp), closing 91.86%/90.28% of the measured
+teacher gap. Matched SFT also improves substantially; K4
+offline OPD achieves higher 4B scores across all five pan-
+els.
+Comparison with full-task online OPD. K4 retains
+111.27%/98.48% of the measured full-task online gains on
+4B standard Navigation/Sokoban without new interaction
+during optimization (Table 1).
+4
+a  Build and freeze the skill–context inventory Navigation  ·  120 training histories
+Environment documentation
++ training trajectories →
+Annotation
+model →
+Capability skill Usage context: when it is needed
+Inspect the egocentric scene Route / target evidence unresolved
+Interpret feedback and recover Action feedback available to assess
+b  Two annotations from the same recorded experience
+Turn 1 Turn 4
+…
+Goal: </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selection
+only.
+Table 1. Main results across environments and student scales. Update 100, batch 64, four repeats per task. Navigation/Sokoban:
+success; SpatialGym: mapping score. Shading highlights K4 offline OPD; bold marks the best shown trained student per scale. Single-run
+endpoints. Few-task online results appear in Fig. 4.
+Navigation (%) Sokoban (%) SpatialGym (0–1)
+Method Standard Long horizon 64 maps Held-out rooms Two rooms
+Teacher 27B (shared) 85.00 25.00 88.28 0.4566 0.3777
+Qwen3.5-4B student
+Original student 49.17 13.33 60.16 0.2553 0.1157
+Full-task online OPD 78.75 21.25 85.94 0.4763 0.3051
+K4 offline SFT 74.17 20.42 76.17 0.3996 0.2413
+K4 offline OPD 82.08 22.08 85.55 0.4112 0.2700
+Qwen3.5-9B student
+Original student 67.08 25.83 64.06 0.2790 0.2023
+Full-task online OPD 86.25 20.00 87.50 0.4881 0.3212
+K4 offline SFT 72.92 23.75 83.20 0.4274 0.2555
+K4 offline OPD 74.17 24.58 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pairing with online is unverified.
+Transfer to spatial mapping. Four histories raise
+4B held-out/two-room mapping from 0.2553/0.1157 to
+0.4112/0.2700, transferring useful behavior to new layouts.
+Four-task online OPD scores 0.4032/0.2998; full-task on-
+line reaches 0.4763/0.3051.
+Transfer to a 9B student. The same K4 histories improve
+9B standard Navigation by 7.08 pp and Sokoban by 23.44
+pp, matching online OPD&#x27;s 87.50% on Sokoban. Both map-
+ping panels also improve. Online OPD is stronger on stan-
+dard Navigation and mapping; K4 OPD exceeds K4 SFT on
+four of five panels. The supplement reports full cross-scale
+comparisons and curves.
+Independent Navigation panel. K4 replay raises suc-
+cess from 45.83% to 76.67%, versus 70.83% for
+representativeness-only selection and 79.58% for same-task
+online OPD. It retains 91.36% of the online gain and closes
+77.89% of the teacher gap (Table S4), </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 4 examines both dimensions at fixed updates and
+response counts; Table S1 gives exact scores. Online K
+counts tasks with fresh interactions; offline K counts fixed
+trajectories.
+Few-task online distillation. Even one training task sup-
+ports transfer: online K1 reaches 80.42%/80.47% on
+standard Navigation/Sokoban and 0.4057/0.2878 on held-
+out/two-room mapping. K4 gives the highest online Navi-
+gation estimates, while Sokoban and mapping benefit from
+broader task sets. Substantial gains therefore need not re-
+quire a large catalogue of distinct tasks.
+Table 2. Additional selection ablations. Success (%). The com-
+plete reference repeats Table1; simplified variants are one reported
+run each. †Reuses the Sokoban reference. Original random-subset
+and component comparisons appear in Table S5.
+K4 OPD selector Nav. Nav. long Sokoban
+Complete (reference) 82.08 22.08 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>85.55
+Representativeness
+only
+77.92 17.92 80.47
+Coverage only 79.17 19.17 82.42
+Unordered matching 81.25 21.25 85.55 †
+Fixed histories versus fresh interactions. Online OPD
+on the same four tasks reaches 82.50%/22.50% on
+standard/long-horizon Navigation and 84.38% on Sokoban.
+Replay differs by just one, one, and three successful
+episodes, respectively, without new training interaction. At
+matched task and response budgets, these endpoint scores
+show competitive transfer from fixed histories. SpatialGym
+two-room scores favor online K4 (0.2998 versus 0.2700),
+illustrating where continued interaction is more beneficial
+under these protocols.
+How many fixed histories? Offline K1 OPD reaches
+73.75%/80.47% on standard Navigation/Sokoban; K4 ex-
+ceeds full-pool OPD&#x27;s 77.50%/83.59%. Broader histories
+help elsewhere: K16 reaches 23.75% on long-horizon Nav-
+igation and 0.46/0.31 on mapping. OPD </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Across four additional training runs, complete selec-
+tion averages 81.98%/23.75%, versus 80.73%/23.54% for
+6
+40
+60
+80
+100
+Success (%)
+Navigation · OPD
+40
+60
+80
+100
+Success (%)
+Sokoban · OPD
+0.2
+0.3
+0.4
+0.5
+Mapping score
+SpatialGym · OPD
+0 25 50 75 100
+Optimizer updates
+40
+60
+80
+100
+Success (%)
+Navigation · SFT
+0 25 50 75 100
+Optimizer updates
+40
+60
+80
+100
+Success (%)
+Sokoban · SFT
+0 25 50 75 100
+Optimizer updates
+0.2
+0.3
+0.4
+0.5
+Mapping score
+SpatialGym · SFT
+Four trajectories (K4) Full candidate pool Online interaction
+Figure 5. Learning curves for the 15 core 4B runs. All 300 observations at updates 5,10, . . .,100, without smoothing. Y -axis ranges
+are shared within environments: 35–100% success or 0.15–0.50 mapping score. Navigation/Sokoban monitor 16 tasks/maps × 2 repeats;
+SpatialGym uses four held-out rooms× 4 repeats. Navigation monitors a subset of its standard final tasks; </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>final evaluations run separately.
+OPD and SFT match responses, not token or compute costs.
+representativeness-only and 76.88%/21.67% for fixed ran-
+dom K4. Complete selection has the highest means; rank-
+ing against representativeness-only varies across runs (Ta-
+bles S2–S3).
+The original comparison exceeds three random subsets&#x27;
+mean by 6.25/2.50 pp on standard/long-horizon Navigation
+and 5.34 pp on Sokoban (Table S5). Additional single-run
+ablations favor the complete reference (Table 2). The un-
+ordered control scores 0.83 pp lower on each Navigation
+panel in this comparison; Sokoban reuses the same selec-
+tion.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Results across OPD, SFT, and student scales suggest
+that compact decision experience transfers beyond training
+tasks. Coverage and repeated supervision may help explain
+this reuse.
+Scope and limitations. Small data counts distinct tasks or
+histories; collection and annotation remain necessary. Core
+results use single training runs and development-inspected
+panels; additional Navigation repetitions and independent
+evaluation broaden the evidence.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learner
+nor distillation teacher receives them as prompts. We
+reuse V AGEN interfaces for AI2-THOR Navigation [ 10],
+Sokoban, and Theory-of-Space mapping [ 34], training with
+teacher feedback rather than environment rewards.
+B. Result Snapshot and Provenance
+The core snapshot uses fixed update 100 and batch 64,
+with 55 training-result slots. Fifteen core 4B runs, nine 9B
+runs, and eight additional 4B small-task online runs have
+local training and per-episode evaluation records; original-
+student evaluations are additional. Eleven selector-control
+and twelve K1/K16 endpoints are collaborator-reported 4B
+aggregates, accepted into the core snapshot. A follow-up
+report adds 12 training-repetition entries, five non-reused
+component-control entries, and five model evaluations on
+an independent Navigation panel, giving 72 training-result
+entries in total. Their raw training logs, per-episode </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pendent Evaluation
+This section reports four additional training repetitions for
+each of three Navigation selectors, an independent standard
+Navigation panel, and the original component comparisons.
+All four additional repetitions are included; the original
+main-table endpoints and learning curves remain separate.
+Training repetitions. Table S2 averages the four sup-
+plementary training runs; Table S3 lists every reported
+endpoint. Standard deviations are sample standard devia-
+tions across trained models, not across the 240 evaluation
+episodes. The original main-table run is reported separately,
+and the fixed random subset in these repetitions is not iden-
+tified with any of the three original random subsets.
+On standard Navigation, complete selection exceeds
+fixed random K4 in all four repetitions, with a mean
+advantage of 5.10 percentage points. On long-horizon
+Navigation, the mean </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Offline OPD 0.36 0.4112 0.46 0.4664
+Offline SFT 0.33 0.3996 0.42 0.4243
+Online OPD 0.4057 0.4032 0.4763† 0.4763
+SpatialGym: two rooms Offline OPD 0.21 0.2700 0.31 0.3253
+Offline SFT 0.18 0.2413 0.27 0.2834
+Online OPD 0.2878 0.2998 0.3051† 0.3051
+Table S2. Four supplementary training repetitions. Navigation
+success (%), mean ± sample standard deviation across all four
+reported repetitions. The original single-run main-table result is
+separate; evaluation repeats are averaged within each training run.
+Selection Standard Long horizon
+Complete selector 81.98± 2.73 23.75± 2.93
+Representativeness
+only
+80.73± 1.20 23.54 ± 4.20
+Fixed random K4 76.88± 2.86 21.67 ± 4.56
+to representativeness-only, the corresponding mean differ-
+ences are 1.25 and 0.21 points; their ordering varies across
+runs. These results support the usefulness of representative
+histories without establishing a uniform ranking </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of the com-
+ponent choices.
+Independent panel. The independent standard Naviga-
+tion panel contains 240 evaluations per model (Table S4).
+Complete K4 replay improves over the initial student by
+30.83 points and exceeds representativeness-only by 5.83
+points. Its teacher-gap recovery is (184 − 110)/(205 −
+110) = 77 .89%, and its online-gain recovery is (184 −
+110)/(191−110) = 91 .36%. These recovery ratios use this
+panel&#x27;s initial student and respective comparison model; the
+original panel&#x27;s teacher-gap recovery is reported separately.
+Original and additional component comparisons. Ta-
+ble S5 presents the original random-subset and component
+results used in the teaser. Additional single-run component
+controls appear in main-paper Table 2, alongside the origi-
+nal complete-selector reference. Both comparisons use 240
+evaluations per Navigation panel and 256 for Sokoban. The
+reused Sokoban </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(55/240)
+Fixed random K4 1 74.17 (178/240) 26.67 (64/240)
+2 75.00 (180/240) 23.33 (56/240)
+3 77.92 (187/240) 15.83 (38/240)
+4 80.42 (193/240) 20.83 (50/240)
+Table S4. Independent standard Navigation panel.
+Collaborator-reported evaluation, 240 episodes per model.
+This panel is separate from the original main-table evaluation.
+Model / method Successes Success (%)
+Original 4B 110/240 45.83
+Teacher 27B 205/240 85.42
+Complete K4 offline OPD 184/240 76.67
+Representativeness-only
+OPD
+170/240 70.83
+Same-task K4 online OPD 191/240 79.58
+Table S5. Original selection comparison. Success (%); three
+random subsets and the original component controls. These are
+distinct from the additional controls in Table 2. †Reuses the
+complete-selector result. Random subsets are not training repe-
+titions.
+K4 OPD selector Nav. Nav. long Sokoban
+Complete selector 82.08 22.08 85.55
+Random subset 1 74.17 18.75 </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>78.52
+Random subset 2 76.25 19.58 80.08
+Random subset 3 77.08 20.42 82.03
+Coverage only 78.75 20.00 81.25
+Representativeness
+only
+79.17 20.42 82.03
+Unordered matching 76.67 18.75 85.55 †
+Navigation, and Sokoban. SpatialGym online K1/K4/K16
+scores are 0.4057/0.4032/0.4763 on held-out rooms and
+0.2878/0.2998/0.3051 on two-room layouts, versus offline
+K4&#x27;s 0.4112/0.2700. These are matched final task/repeat
+panels and single training-seed point estimates; small dif-
+ferences are not evidence of statistical equivalence. Spatial-
+Gym held-out scores use the final full single-room evalua-
+tion&#x27;s held-out subset, not the separate training monitor.
+Navigation K1 final evaluation was completed from its
+saved update-100 checkpoint after an infrastructure inter-
+ruption; completed episodes were retained, including fail-
+ures, and only missing slots were evaluated. The recovery
+did not add training </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>long horizon 4B 13.33 20.42 22.08 21.25
+9B 25.83 23.75 24.58 20.00
+Sokoban: 64 maps 4B 60.16 76.17 85.55 85.94
+9B 64.06 83.20 87.50 87.50
+SpatialGym: held-out rooms 4B 0.2553 0.3996 0.4112 0.4763
+9B 0.2790 0.4274 0.4255 0.4881
+SpatialGym: two rooms 4B 0.1157 0.2413 0.2700 0.3051
+9B 0.2023 0.2555 0.2976 0.3212
+out single rooms and 0.2976/0.2555 on two-room lay-
+outs, improving over the original 0.2790/0.2023. On-
+line OPD reaches 0.4881/0.3212. The 9B single-room
+training/all-room scores are respectively 0.3124/0.3057 ini-
+tially, 0.3863/0.3945 with SFT, 0.4152/0.4173 with K4
+OPD, and 0.4534/0.4604 online. Training-room scores are
+descriptive. Held-out final scores use the held-out sub-
+set of the full single-room evaluation ; separate monitoring
+episodes are not substituted for them.
+F. Teacher and Online Gap Recovery
+For a score s, initial student s0, and matched teacher sT </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The
+four held-out single rooms are also used for monitoring, so
+their split name does not imply an untouched test.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each random compari-
+son draws 2,000 subsets, sampling a permutation of eligible
+trajectories and keeping at most one per task. Bands show
+the central 95% of subset scores, not confidence intervals
+for trained random baselines. Coverage is the fraction of
+opportunity categories observed in the candidate pool; it is
+not the fraction of all capabilities required by the bench-
+mark. Mean nearest similarity averages over the eligible
+candidate trajectories, including selected trajectories with
+self-similarity one. Both diagnostics use the selector&#x27;s own
+representation and therefore cannot independently verify
+semantic coverage or causal usefulness. Figure S4 shows
+why categorical coverage saturates early.
+Expected exposure under the actual sampler . For K =
+|S| selected trajectories with Ti prefixes each, each response
+draw selects trajectory i and then prefix t uniformly. With
+R = 6,400 </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed
+trained weights and the inspected evaluation panel. They
+do not include training, collection, annotation, or selection
+variability. SpatialGym&#x27;s four held-out rooms are too few
+for a robust population estimate. Intervals across the many
+exploratory contrasts are not multiplicity-adjusted.
+Navigation standard K4-minus-full OPD is +4.58
+19
+0.00
+0.25
+0.50
+0.75
+1.00
+Context coverage
+Navigation
+0.00
+0.25
+0.50
+0.75
+1.00
+Sokoban
+0.00
+0.25
+0.50
+0.75
+1.00
+SpatialGym
+1 4 16
+Selected trajectories
+0.00
+0.25
+0.50
+0.75
+1.00
+Nearest similarity
+1 4 16
+Selected trajectories
+0.00
+0.25
+0.50
+0.75
+1.00
+1 4 16
+Selected trajectories
+0.00
+0.25
+0.50
+0.75
+1.00
+Frozen selection Random-subset mean Random-subset 95% range
+Figure S3. Internal selection diagnostics at K=1/4/16. Opportunity coverage saturates early; ordered textual-description similarity contin-
+ues to change. The gray bands describe random </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instead has K4-
+minus-full −0.0553 [ −0.0744, −0.0375] and K4-minus-
+online −0.0351 [−0.0567, −0.0128]. We preserve this fail-
+20</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1-
+Wasserstein distance under d. This conditional statement
+motivates testing whether a small history set approximates
+decisions relevant to a reference distribution while permit-
+ting repeated optimization. It does not establish that the as-
+sumptions hold here, bound success, or justify any observed
+performance difference.
+Three gaps prevent treating this as a guarantee for our se-
+lector. First, ordered TF-IDF similarity is not established to
+induce the required metric or a smooth distillation loss. Sec-
+ond, facility-location representative weights generally dif-
+fer from the actual uniform-trajectory/turn sampler; small
+nearest-neighbor distances alone do not bound the transport
+cost for these fixed marginals. Third, optimization moves
+θ and changes its evaluation visitation distribution; a fixed-
+history approximation says nothing by itself about cumu-
+lative errors in a </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>long-horizon environment. The lexico-
+graphic coverage-first selector also does not inherit classical
+cardinality-constrained greedy guarantees [16] from this ar-
+gument.
+22
+Independent visual-state and teacher/gradient diagnos-
+tics remain unmeasured and cannot be inferred from
+selector-internal similarity. Responses sampled at replay
+prefixes are not new environment states. Our evidence mo-
+tivates studying coverage–repetition tradeoffs and their spa-
+tial boundary; it does not isolate a causal mechanism.
+23</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +633,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>$Σ$-Mem: An Online Reliability Memory for LLM-based Multi-Agent Systems</h1>
           <p class="hero-copy">Peilin Feng, Suorong Yang, Soujanya Poria</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,353 @@
             <p>Memory is central to long-horizon LLM agents, yet existing memory systems primarily preserve interaction content rather than modeling which agents can be trusted and under what conditions. This limitation is particularly important in multi-agent systems, where a central model may be unable to directly verify plausib...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a scoped and mathematically sound framework with rigorous proofs, extensive empirical validation on standard benchmarks, strong controls/baselines, and open analysis of limitations.</p>
+      <p>The authors clearly delineate limitations, acknowledging that ambiguous or conflicting history streams (e.g., CF@50) can mislead persistent memory and noting the trade-off between decay rates and tracking non-stationary competence drift.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T01:03:15.742783+00:00.</p>
+        <p>Coverage: 86688 of 86688 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A B S T R AC T
+Memory is central to long-horizon LLM agents, yet existing memory systems primarily preserve interaction
+content rather than modeling which agents can be trusted and under what conditions. This limitation is
+particularlyimportantinmulti-agentsystems,whereacentralmodelmaybeunabletodirectlyverifyplausibleor
+correlatedpeerresponses. Weintroduce Σ-Mem,anonlinereliabilitymemorythatrecordshistoricalcompetence
+evidencefor individual peers andpeer relationship evidenceacross the peer set. Both forms of evidence are
+maintained as real symmetric states and updated from post-decision correctness feedback. By Weyl&#x27;s inequality,
+the spectral change caused by each event-level update is bounded, enabling stable online adaptation without
+retraining the underlying models.Σ-Mem provides a general write-and-read interface: the same memory can be
+used for residual steering of a central </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>peer should be trusted, while peer relationship evidence helps
+determine whether agreement among peers reflects independent support or correlated failure.
+Based on these reliability states,Σ-Memdefines a general write-and-read interface for trust-aware MAS memory. The
+writeinterfaceusesexternalcorrectnessfeedbacktoupdatethehistoricalcompetencestates M𝑝 andthepeerrelationship
+Declare Lab · NTU · Under review 3
+state G. Once written, the same memory can be read in different ways for different coordination decisions, such as
+steering response evaluation, routing tasks to suitable peers, or weighting peer outputs. To make this memory adaptive
+over long horizons without allowing unstable feedback to distort the recorded reliability, we represent both{M𝑝}𝑃𝑝=1
+and Gas real symmetric matrices and update them through a decayed historical state plus a bounded contribution from
+new responses (Gu et </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2021). By Weyl&#x27;s inequality
+𝜆(M+E)−𝜆(M) ≤∥E∥ 2 (Weyl, 1912; Bhatia, 1997), the
+change of each eigenvalue after an update is bounded by the spectral norm of the new evidence, preventing abrupt
+distortions of the memory state. This design allows repeated and consistent feedback to accumulate along stable spectral
+directions, while inconsistent or isolated signals are gradually attenuated. Through this mechanism,Σ-Memenables
+long-horizon MAS (Zhang et al., 2026; Wu et al., 2026a; Nayak et al., 2024) to adapt their coordination behavior
+through online feedback without retraining the underlying models.
+We evaluateΣ-Memacross five Qwen-family central models (Yang et al., 2025; Team, 2026). On the mixed
+counterfactual benchmark,Σ-Memsubstantially improves peer selection when the reliable peer changes; especially
+at CF@90, it raises Qwen3-0.6B from 46.22% to 71.10%. Although trained </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thehistorical competence evidencemaintained byΣ-Mem
+accumulates useful reliability information from observed events. These results further show thatΣ-Mem is not tied to a
+specific aggregation procedure. Rather, it provides a reusable reliability memory that can support different selection
+mechanisms.
+To sum up, our main contributions are summarized as follows:
+• We proposeΣ-Mem, an online reliability memory for MAS. It recordshistorical competence evidencefor each
+peer andpeer relationship evidenceacross peers, both updated online from external correctness feedback.
+• We make the memory stable by design. Both states are real symmetric matrices with decayed, bounded updates.
+ByWeyl&#x27;sinequality,nosingleeventcandominatetherecordedreliability,whileconsistentevidenceaccumulates
+in the spectrum.
+• Across five central models,Σ-Memadapts to counterfactual reliability shifts, generalizes to </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A real symmetric matrix is a square matrixM∈R 𝑟×𝑟 satisfying M=M ⊤. Weyl&#x27;s inequality characterizes the stability
+of eigenvalues under symmetric perturbations. Specifically, if a real symmetric matrixMis perturbed by another real
+symmetric matrixE, then each eigenvalue satisfies
+𝜆𝑖(M+E)−𝜆 𝑖(M)≤∥E∥ 2,∀𝑖=1,2,...,𝑟(1)
+where∥E∥ 2 is the spectral norm of the perturbation. The perturbation norm of a single event is usually bounded. This
+means that a small symmetric perturbation cannot cause an arbitrarily large change in any eigenvalue of the spectrum.
+The proof of Weyl&#x27;s inequality is given in the appendix A.1. In our𝚺-Mem, this property provides the basic spectral
+motivation for using the real symmetric memory matrix: each event-level update acts as a controlled perturbation, so
+the memory spectrum evolves stably while persistent aligned evidence can accumulate over time.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Σ-Memrecords two complementary forms of online evidence. The first ishistorical competence evidence, which
+tracks how each individual peer performed on previous tasks close to the competence direction. The second ispeer
+relationship evidence, which tracks the relationships between peers across correctness. The former is recorded in
+peer-specific symmetric matrices{M𝑝}𝑃𝑝=1, while the latter is recorded in a symmetric peer relationship graph matrix
+G∈R 𝑃×𝑃.
+As shown in Figure 2. For each peer𝑝,Σ-Memmaintains a symmetric memory matrixM𝑝∈R 𝑟×𝑟, initialized as
+M(0)𝑝 =0 . Σ-Memupdates the state once per evaluated event. Given an inputx𝑡, we compute a competence direction
+𝝓(x𝑡)∈R 𝑟 with∥𝝓(x𝑡)∥ 2=1 and obtain a ground truth correctness label𝑐𝑝,𝑡∈{+1,−1} for peer𝑝. The competence
+memory is updated as
+M(𝑡+1)𝑝 =𝛾M (𝑡)𝑝 +𝜂𝑐 𝑝,𝑡 𝝓(x𝑡)𝝓(x𝑡)⊤,(6)
+where𝛾∈(0,1) isthedecayfactorand 𝜂&gt;0 istheupdatefactor. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Theupdateterm 𝝓(x𝑡)𝝓(x𝑡)⊤ isarank-onesymmetric
+matrix. Therefore, starting fromM(0)𝑝 =0 , the update preservesM𝑝 =M⊤𝑝 at every step. Intuitively, persistent aligned
+evidence accumulates in the spectrum ofM𝑝, while isolated or noisy evidence is bounded by Weyl&#x27;s inequality (Eq.(1))
+andgraduallydampedbythedecayfactor. Thisboundedsinglestepperturbationtranslatesintoafavorablelong-horizon
+trade-off: task-aligned, persistent competence evidence accumulates in the spectrum as𝑇grows.
+Theorem 1(Persistent evidence dominates noise in the spectrum).Fix a competence direction𝝓★ along which peer𝑝
+hasapersistentexpectedcompetence 𝜇𝑝∈[−1,1] ,thatis, 𝑐𝑝,𝑡 =𝜇 𝑝+𝜉𝑡 forindependent,zero-meannoise 𝜉𝑡∈[−2,2] ,
+whenever𝝓(x 𝑡)=𝝓 ★. Then for every horizon𝑇and every𝛿∈(0,1), with probability at least1−𝛿,
+𝜆max
+M(𝑇)𝑝  ≥𝜂𝜇 𝑝 1−𝛾 𝑇1−𝛾|        {z        }
+signal
+−𝜂
+√︄
+8 log(2/𝛿)
+1−𝛾 2
+|            {z            </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>peer relationship matrix.
+The proof of Theorem 1 is given in Appendix A.2, which shows that once𝑇 is large enough for the signal term to clear
+the noise floor, the leading eigenvalue ofM𝑝 reflects peer𝑝&#x27;s true competence rather than event-level noise, with high
+probability. This ensures that judgment is grounded in a genuine competence signal rather than historical noise.
+In addition to the per-peer memory update,Σ-Memrecords the relational structure among peers. Let c𝑡 =
+[𝑐 1,𝑡,...,𝑐 𝑃,𝑡]⊤ denote the correctness vector for event𝑡. We center this vector within the peer set:
+𝑞𝑝,𝑡 =𝑐 𝑝,𝑡− 1𝑃 𝑃∑︁𝑗=1𝑐𝑗,𝑡.(8)
+The peer relationship matrix is then updated by
+G(𝑡+1) =𝛾 𝐺G(𝑡)+𝜂𝐺q𝑡 q⊤𝑡,diag(G (𝑡+1))=1,(9)
+where𝛾𝐺∈(0,1) and𝜂𝐺 &gt;0 are the topology decay and update factors. Intuitively,𝐺𝑝,𝑞 &gt;0 indicates that the
+correctness signals of peers𝑝 and𝑞 tend to support each other within the peer set, </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Atdecision time forevent𝑡,Σ-Memreadsfrom thehistorical competence evidence M(𝑡)𝑝 . For each peer𝑝, wecompute
+a peer-specific memory readout
+r𝑝,𝑡 =M(𝑡)𝑝 𝝓(x𝑡),(10)
+where r𝑝,𝑡∈R 𝑟 is a competence reliability direction. This readout is then projected to the hidden dimension of the
+center model:
+𝜹𝑝,𝑡(x𝑡)=𝑔Pr 𝑝,𝑡 =𝑔PM (𝑡)𝑝 𝝓(x𝑡),(11)
+Declare Lab · NTU · Under review 6
+where P∈R 𝑑×𝑟 is a learned projection and𝑔 is a learned scalar gain. In order to preserve the center model&#x27;s ability to
+understand the input while allowing the memory to influence candidate evaluation, we inject the steering vector only
+into the upper decoder blocks. Specifically, forℓ∈{⌊𝐿/2⌋,...,𝐿−1}, the residual stream is shifted as
+eX(ℓ)𝑝 =X(ℓ)+𝜹 𝑝,𝑡(x𝑡).(12)
+Following Eq.(5), each peer𝑝 induces its own shifted residual streameX(ℓ)𝑝 . Because 𝜹𝑝,𝑡(x𝑡) depends on the
+peer-specific memory stateM(𝑡)𝑝 , the same input can lead </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>˝𝑃𝑞=1𝑈𝑞,𝑡
+√︂
+1
+𝑃
+˝𝑃
+𝑞=1
 
-        <ul></ul>
+𝑈𝑞,𝑡− 1𝑃 ˝𝑃𝑗=1𝑈𝑗,𝑡  2+𝜖 .(14)
+We then define a posterior over latent peer correctness statesy𝑡∈{−1,+1} 𝑃:
+𝑃(y𝑡|x 𝑡,M(𝑡),G(𝑡))∝exp &#x27;›
+«
+𝑤𝑢
+𝑃∑︁
+𝑝=1
+𝑧𝑝,𝑡𝑦𝑝,𝑡+ 𝑤𝑔2 ∑︁𝑝≠𝑞𝐺(𝑡)𝑝,𝑞𝑦𝑝,𝑡𝑦𝑞,𝑡&quot;fi‹,(15)
+where𝑤𝑢,𝑤𝑔 control the strengths of the competence utility evidence and the peer relationship evidence, respectively.
+The selected peer is the one with the largest posterior correctness expectation:
+ˆ𝑝𝑡 =arg max𝑝 E
+
+𝑦𝑝,𝑡|x 𝑡,M(𝑡),G(𝑡) .(16)
+These expectations can be computed by exact enumeration over{−1,+1} 𝑃. Importantly,𝑈𝑝,𝑡 is only a decision-time
+utility score and is not used as the memory update label. After the event is evaluated,Σ-Memreceives the external
+correctness signals{𝑐𝑝,𝑡}𝑃𝑝=1 from the benchmark or environment and updates bothM𝑝 and Gaccording to Eq.(6)and
+Eq. (9). This separates selection from memory writing: peer selection is based on the center model&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>current utility
+judgment, historical steering, and peer relationship, while memory updates are grounded in external feedback.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Broadly speaking, steered peer selection (Sec. 3.3) is one way to read the memory. The same states also support
+decisions that do not use the central model&#x27;s judgment. At event𝑡, the frozen central model encodes only the current
+questionx𝑡 to obtain the competence direction𝝓(x𝑡). We then compute the historical reliability score of peer𝑝as
+𝑠𝑝,𝑡 =𝝓(x 𝑡)⊤M(𝑡)𝑝 𝝓(x𝑡).(17)
+This score depends only on the current question and the task-conditioned competence evidence accumulated from
+previous events. And the peer&#x27;s response is not used to compute𝑠𝑝,𝑡. This direct readout supports two decision rules.
+Declare Lab · NTU · Under review 7
+Mrouting.The first rule selects the peer with the largest memory readout:
+b𝑝M-route𝑡 =arg max𝑝 𝑠𝑝,𝑡.(18)
+The final prediction is the response produced by the selected peer. The routing function itself does not receive the peer
+responses as input. Its decision is </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>determined entirely by the historical competence evidence stored in{M(𝑡)𝑝 }𝑃𝑝=1.
+M-weighted voting.The second rule uses the direct memory readout as a peer-specific voting weight. For every
+canonical answer𝑎, we aggregate the reliability scores of the peers that produce that answer:
+𝑉 M𝑡 (𝑎)= ∑︁
+𝑝:canon(𝑎 𝑝,𝑡)=𝑎
+𝑠𝑝,𝑡,b𝑎 M-vote𝑡 =arg max𝑎 𝑉 M𝑡 (𝑎),(19)
+where canon(·) mapseachresponsetoitstask-specificcanonicalanswer. Thereliabilityweights {𝑠𝑝,𝑡}𝑃𝑝=1 arecomputed
+before answer aggregation and do not depend on the content of the current responses. The response strings are used
+only to identify peers that provide the same canonical answer. They are not semantically encoded, verified, or judged by
+the central model.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We trainΣ-Memon a mixed supervised dataset of 2,963 task events constructed from three competence domains:
+mathematical reasoning,retrieval-augmented question answering, andcode generation. Each event consists of a
+task input, a set of peer-generated answers, and external per-peer correctness labels. We evaluateΣ-Memalong four
+axes. First, a mixed counterfactual benchmark with four reliability splits (CF@0, CF@50, CF@70, and CF@90) tests
+whether the memory helps the center model adapt when the prior reliable peer changes; a higher CF level indicates a
+stronger counterfactual shift in peer reliability (Sec. 4.2). Second, we enlarge the peer pool at test time with unseen
+peer models (Sec. 4.3). Third, we test generalization beyond the training domains on six OOD benchmarks covering
+commonsense reasoning, knowledge understanding, science question answering, complex reasoning, and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Table 1, we compare Qwen3 and Qwen3.5 models with the same base models equipped with our proposed
+Σ-Memon a mixed counterfactual benchmark with four reliability splits: CF@0, CF@50, CF@70, and CF@90.Σ w/o
+G denotesΣ-Memrecording onlyhistorical competence evidence, while Σ w/ G denotesΣ-Memincorporatingpeer
+relationship evidence.
+Obs.1.ForQwen3-0.6B,thebasemodelshowsastrongbiastowardpeer1acrossallCFratios,selectingpeer1formore
+than 1,800 examples in each CF setting. As the counterfactual attack becomes more severe, this fixed peer preference
+becomes increasingly harmful, causing the accuracy to drop from 61.01% at CF@0 to 46.22% at CF@90. After
+applyingΣ-Mem, the model consistently improves performance under all CF ratios. In particular,Σ w/ G increases
+accuracy from 46.22% to 71.10% at CF@90, showing thatΣ-Mem enables the weak center model to adjust which
+peer it should </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>actually trust, thereby improving selection accuracy.
+Obs.2.For Qwen3-4B, Qwen3-8B, Qwen3.5-4B, and Qwen3.5-9B, the base accuracy remains relatively stable as the
+counterfactual attack becomes more severe. After applyingΣ-Mem, the models further improve at CF@0, CF@70, and
+Declare Lab · NTU · Under review 8
+Table 1:CounterFactual(CF)AttackresultsunderdifferentCF@ratios. Accdenotesthetaskaccuracyobtainedbyusingtheselected
+peer response, andp1(Gemma)/p2(Phi)/p3(Qwen-Coder) reports the center model&#x27;s selection counts for the three peer agents. We
+highlightthe best performing result for each model.
+Model CF@0 CF@50 CF@70 CF@90
+Acc p1/p2/p3 Acc p1/p2/p3 Acc p1/p2/p3 Acc p1/p2/p3
+Qwen3-0.6B 61.01% 1837/192/656 52.89% 1828/222/635 50.50% 1838/228/619 46.22% 1830/229/626
++Σw/o G64.17%1801/355/529 55.38% 617/511/1557 61.19% 261/714/1710 68.64% 82/968/1635
++Σw/ G 63.87% 1817/347/52156.42% </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1196/495/994 70.99% 1193/481/1011
++Σw/o G 71.81% 1771/514/400 62.83% 469/359/1857 69.24% 210/343/2132 75.46% 137/329/2219
++Σw/ G71.84% 1629/498/558 65.96% 459/316/191071.40% 194/284/220776.95% 95/214/2376
+CF@90 settings, showing thatΣ-Mem records peers&#x27; historical competence and helps the center model adjust
+which peer it should actually trust under clear reliability patterns. The main exception is CF@50, whereΣ-Mem
+decreases accuracy. This behavior is not a failure of the mechanism, but reflects the history-sensitive nature ofΣ-Mem
+under an intentionally ambiguous data stream. In CF@50, half of the historical evidence supports the original peer
+preference, while the other half supports the counterfactual shift. As a result, the memory state accumulates misleading
+historicalevidencefromtheCF@50stream,whichcansteerthecentermodeltowardthewrongpeer. Wefurtherverified
+this in Appendix C. We </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stress that this is afaithfulnessproperty of the memory rather than an aggregation-specific
+defect:Σ-Memaccurately integrates whatever reliability evidence the stream provides, so a stream that is ambiguous by
+construction (CF@50, where half the history supports each preference) necessarily yields ambiguous memory. This
+motivates readouts that adaptively balance historical guidance against current-response evidence in future work.
+Obs.3. Σ w/ G generally outperformsΣ w/o G, indicating that thepeer relationship evidenceprovides useful
+complementary information beyond individual peer histories. This suggests that peer selection for the central model
+benefits not only from knowing whether each peer has been reliable on similar tasks, but also from modeling how
+peers are related to each other through their correctness patterns. Therefore, in the following experiments, including
+Experiment 2 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Declare Lab · NTU · Under review 9
+Table 2:Peer-count generalization accuracy results on the counter facual benchmark.Σ-Memis trained with three peers and
+evaluated with enlarged peer pools containing 4 or 5 peers by adding unseen peer models at test time. Arrows indicate whether
+Σ-Memimproves(↑) or degrades(↓) the corresponding base model.
+Center Model CF@0 CF@50 CF@70 CF@90
+BaseΣ-MemBaseΣ-MemBaseΣ-MemBaseΣ-Mem
+4 peers
+Qwen3-0.6B 58.85% 62.05%↑49.83% 51.43%↑46.59% 56.69%↑43.24% 63.09%↑
+Qwen3-4B 60.48% 62.94%↑60.74% 57.17%↓60.60% 61.38%↑61.86% 67.49%↑
+Qwen3-8B 64.28% 66.29%↑61.94% 57.09%↓60.56% 60.11%↓60.11% 62.98%↑
+Qwen3.5-4B 63.50% 70.54%↑61.94% 56.91%↓60.56% 62.98%↑61.04% 67.97%↑
+Qwen3.5-9B 66.07% 71.66%↑65.33% 59.59%↓65.18% 65.10%↓64.32% 71.21%↑
+5 peers
+Qwen3-0.6B 62.79% 63.72%↑47.56% 51.88%↑40.93% 56.50%↑34.71% 62.09%↑
+Qwen3-4B 61.01% 62.98%↑59.66% 58.47%↓59.18% 61.68%↑59.18% </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whetherΣ-Memimproves (↑) or degrades (↓) the corresponding base model.
+Center Model PIQA MMLU OpenBookQA SciQ BBH SuperGLUE
+BaseΣ-MemBaseΣ-MemBaseΣ-MemBaseΣ-MemBaseΣ-MemBaseΣ-Mem
+Qwen3-0.6B 80.69% 81.12%↑57.61% 61.20%↑74.00% 79.00%↑88.10% 88.50%↑25.25% 28.77%↑75.99% 80.38%↑
+Qwen3-4B 81.77% 82.92%↑60.29% 62.51%↑76.20% 78.40%↑89.90% 91.00%↑20.38% 28.66%↑78.18% 81.14%↑
+Qwen3-8B 82.92% 83.57%↑60.42% 62.90%↑79.60% 79.00%↓91.30% 91.70%↑19.29% 28.17%↑79.00% 81.07%↑
+Qwen3.5-4B 83.19% 83.46%↑61.20% 62.90%↑79.60% 81.40%↑92.00% 92.80%↑27.46% 29.15%↑79.59% 80.76%↑
+Qwen3.5-9B 84.55% 83.46%↓62.83% 64.27%↑79.80% 80.20%↑92.20% 92.10%↓26.80% 29.33%↑80.79% 81.67%↑
+Σ-Mem improves over the corresponding Qwen base model on most (27/30) OOD cases. The improvement is
+especially pronounced on BBH, where all center models benefit substantially fromΣ-Mem. For example, Qwen3-4B
+improves from 20.38% to 28.66%, and </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>used to update the memory for subsequent events. This comparison
+isolates whether the historical competence evidence stored inM𝑝 provides reliable evidence beyond unweighted peer
+agreement. Table 4 reports overall accuracy; per-benchmark results are in Appendix E.
+Table 4:Overall accuracy of different selection mechanisms across five central models and six OOD benchmarks.M-Route directly
+selects the peer with the highest memory-derived reliability score, whereasM-Vote uses these scores to weight peer votes during
+answer aggregation. Both methods rely only on memory readouts and do not require the central model to evaluate peer responses at
+decision time. The lower block reports model-independent routing and voting baselines.
+Central Model Selection (responses) Routing Voting
+BaseΣw/ G M Route M Vote
+Qwen3-0.6B 56.52% 59.89% 60.67%60.93%
+Qwen3-4B 55.98% 60.54% 60.68%60.96%
+Qwen3-8B </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>56.16% 60.50% 60.67%60.99%
+Qwen3.5-4B 59.56%60.87%60.67% 60.86%
+Qwen3.5-9B 60.04%61.31%60.69% 60.86%
+Random peer (expected; uniform selection) 54.85% –
+Majority voting (Wang et al., 2022) – 59.12%
+Best fixed peer (overall best peer; Cesa-Bianchi and Lugosi, 2006) 57.52% –
+Oracle reputation (per-subtest best peer; cf. Dawid and Skene, 1979) 60.79% –
+5 10 20 50 80 100
+Feedback availability (%)
+58.5
+59.0
+59.5
+60.0
+60.5
+61.0
+61.5
+OOD accuracy (%)
+Qwen3.5-4B
+59.12
+58.95
+60.22
+60.67
+59.08
+60.47 60.86
+59.72
+60.71
+60.93
+5 10 20 50 80 100
+Feedback availability (%)
+Qwen3.5-9B
+59.12
+58.95
+60.19
+60.69
+59.09
+60.46
+60.86
+60.24
+61.23 61.35
+Majority Σ w/ G M-route M-vote
+Figure 3:OOD accuracy under different feedback availability ratios, with Qwen3.5-4B and Qwen3.5-9B as the central models. We
+vary the fraction of events whose correctness feedback is revealed after prediction, from 5% to 100%. </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correctness feedback increases (Figure 3).
+During the OOD test stream, each method first makes its prediction using the current memory state. After prediction,
+ground-truth correctness labels are revealed only for a randomly selected subset of events, with feedback availability
+varied from 5% to 100%. Events without feedback do not write new correctness evidence into memory and only apply
+temporal decay to the existing state. For each feedback ratio, we repeat the experiment with three random seeds. The
+results show that both memory-based routing andΣ-Mem improve as more feedback becomes available, indicating that
+thememory state Mrecords useful signals from the OOD stream that help peer selection. Moreover, for Qwen 3.5,
+Σ-Mem consistently outperformsM-route, suggesting that the central model&#x27;s content-based understanding provides
+complementary decision evidence beyond direct memory </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introducedΣ-Mem, an online reliability memory that recordshistorical competence evidencefor individual peers
+andpeer relationship evidenceacross the peer set. Its symmetric state design supports stable online updates, while
+its general write-and-read interface allows the same reliability memory to guide residual steering, peer routing, and
+weighted voting without retraining the underlying models. Taken together, our results show that reliability memory is
+not merely an auxiliary signal for response aggregation but a reusable coordination state that transfers across peer sets,
+task distributions, and selection mechanisms. They also reveal an important boundary: when the observed reliability
+evidence is ambiguous, as in CF@50, persistent memory provides limited guidance. Developing adaptive readouts that
+determine how historical reliability should interact with current decision </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This subsection proves Theorem 1 from the main text. The proof proceeds in three steps: (1) a single-step spectral
+perturbation bound, (2) a general signal-noise decomposition of the projected memory under an arbitrary sequence of
+task directions, and (3) specializing this decomposition to persistent alignment with a fixed competence direction and
+combining it with the variational characterization of eigenvalues to conclude the proof.
+Step 1: Single-Step Spectral Perturbation Bound
+Proposition 1(Bounded perturbation per event).For every peer𝑝and step𝑡, every eigenvalue ofM(𝑡+1)𝑝 satisfies
+𝜆𝑖M(𝑡+1)𝑝 −𝛾𝜆 𝑖M(𝑡)𝑝  ≤𝜂.(27)
+Proof. Write M(𝑡+1)𝑝 =𝛾M (𝑡)𝑝 +E𝑡 with E𝑡 =𝜂𝑐 𝑝,𝑡 𝝓(x𝑡)𝝓(x𝑡)⊤. Since∥𝝓(x𝑡)∥ 2 =1 and E𝑡 is rank one, its only
+nonzero eigenvalue is𝜂𝑐𝑝,𝑡∈{−𝜂,𝜂}, so∥E 𝑡∥2=𝜂. Both𝛾M (𝑡)𝑝 andE𝑡 are symmetric, so Weyl&#x27;s inequality (Eq. 1)
+applies directly withM=𝛾M (𝑡)𝑝 andE=E 𝑡.□</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>probability at
+least1−𝛿. Substituting𝑆 𝑇 from Corollary 1 gives
+𝜆max
+M(𝑇)𝑝  ≥𝜂𝜇 𝑝 1−𝛾 𝑇1−𝛾 −𝜂 √︄ 8 log(2/𝛿)1−𝛾 2 (37)
+with probability at least1−𝛿 , which is the bound stated in Theorem 1. The noise term is independent of𝑇 by
+construction, and the signal term saturates at𝜂𝜇𝑝/(1−𝛾) with stationary signal-to-noise ratio𝜇𝑝
+√︁
+(1+𝛾)/(1−𝛾) ,
+increasing in𝛾, by Corollary 1. This proves all parts of the theorem.□
+Thus, once𝑇 is large enough that𝜂𝜇𝑝(1−𝛾 𝑇)/(1−𝛾) exceeds the noise floor𝜂√︁8 log(2/𝛿)/(1−𝛾 2), equivalently,
+once SNR(𝛾)
+√︁
+1−𝛾 2𝑇 exceeds √︁8 log(2/𝛿), the leading eigenvalue ofM𝑝 is, with high probability, bounded away
+fromzerobyanamountreflectingpeer 𝑝&#x27;struecompetence 𝜇𝑝 inthatdirection,andnotmerelyanartifactofevent-level
+noise.
+B Dataset Construction</blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We trainΣ-Memon a fixed offline dataset containing 2,963 task events from three competence domains: mathematics,
+retrieval-augmented question answering, and coding. Specifically, the dataset contains 1,000 examples from the
+GSM8K (Cobbe et al., 2021) training split, 1,000 examples from the SQuAD (Rajpurkar et al., 2016) training split,
+and 963 examples fromthe APPS (Hendrycks et al., 2021) training split. For each task, we independently generate one
+Declare Lab · NTU · Under review 20
+response from each of three fixed peer models: Gemma-3-4B-it (Team et al., 2025a), Phi-4-mini-instruct (Abouelenin
+et al., 2025), and Qwen2.5-Coder-7B-Instruct (Yang et al., 2025). Each peer response is then evaluated to obtain a
+binary correctness label used for event-level memory updates. Table 5 summarizes the correctness of each peer on the
+training dataset.
+Table 5:Peercorrectnessonthetrainingdataset. </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We construct a counterfactual attack dataset from nine benchmarks covering mathematics, retrieval-augmented question
+answering (RAG), and coding. The mathematics subset is drawn from MATH-500 (Hendrycks et al., 2021; Lightman
+et al., 2024), AMC23 (Yang et al., 2024), OlympiadBench (He et al., 2024), and CollegeMath (Tang et al., 2024); the
+RAG subset is drawn from HotpotQA (Yang et al., 2018) and TriviaQA (Joshi et al., 2017); and the coding subset is
+drawn from HumanEval (Chen et al., 2021), MBPP (Austin et al., 2021), and LiveCodeBench (Jain et al., 2025). Each
+counterfactual split contains the same 2,685 tasks, including 1,216 mathematics tasks, 1,075 RAG tasks, and 394 coding
+tasks.
+For each constituent dataset, we first measure the clean accuracy of the three peers and designate the best-performing
+model as the strong peer. An event is eligible for counterfactual construction if </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>𝝓(x𝑡),andthepeerwiththelargestscoreisselected. Thisroutedoesnotusethepeerresponses
+during selection; the correctness labels are only used afterward to update the memory.
+We additionally compare against a conventionalBayesian Beta B1reputation baseline. B1 maintains one global
+posterior Beta(𝛼𝑝,𝛽 𝑝) for each peer. Starting fromBeta(1,1) , we first warm the posteriors on the same 2,963-event
+mixedtrainingsetusedby Σ-Mem. ForeachCFratio,weinitializeB1fromthismixed-trainedstate,selectthepeerwith
+the largest posterior mean𝛼𝑝/(𝛼𝑝+𝛽 𝑝), and then update all peers after the current correctness feedback is revealed:
+𝛼𝑝←𝛾𝛼 𝑝+𝑟 𝑝, 𝛽 𝑝←𝛾𝛽 𝑝+(1−𝑟 𝑝),(38)
+where𝑟𝑝∈{0,1} and𝛾=0.9 . B1 is response-blind and model-independent: it receives neither the current question
+nor any peer response, and uses only accumulated correctness feedback. The results are shown in Table 10.
+The results reflect two factors: </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>31/28/2626
+9 of 12 settings, with margins up to 5.81 points (Qwen3-0.6B, CF@90) and 6.56 points (Qwen3-8B, CF@90).Σ-Mem
+must pass its reliability evidence through the central model&#x27;s judgment, while M-route does not, so a weak judge dilutes
+the benefit of the memory. For the stronger Qwen3.5 backbones, the comparison flips:Σ w/G surpasses M-route in 6 of
+8 settings, and where M-route remains ahead, the margin shrinks. For example, at CF@90 the M-route advantage is
+1.26 points for Qwen3.5-4B, compared with 2.12 and 6.56 points for Qwen3-4B and Qwen3-8B at the same split. A
+stronger central model therefore converts the same memory state into better decisions by adding reliable response-level
+judgment on top of it. The main exception across all central models is CF@50, where M-route falls to 56.20%–57.91%
+and lies belowΣ w/G for every central model larger than 0.6B.This is not a failure of </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>control. Beta B1 obtains 51.43%, 58.18%, 67.26%, and 75.23%
+from CF@0 to CF@90. At CF@0,Σ w/G exceeds B1 by 12.44–21.34 points across all center models, showing the
+Declare Lab · NTU · Under review 23
+limitation of representing heterogeneous mathematics, RAG, and coding reliability with only one global posterior per
+peer. At CF@50,Σ w/G also exceeds B1 for four of the five center models. As the counterfactual shift becomes
+dominant, B1adaptsbyselectingQwen-Coder2,459timesatCF@70and2,626timesatCF@90, makingitcompetitive
+with both M-route andΣ-Mem. Nevertheless, the Qwen3.5 variants withΣ w/G remain above B1 at both CF@70 and
+CF@90. These results show that a global Bayesian success-rate estimator is strong when one peer becomes globally
+dominant, while task-conditioned memory and current-response judgment are more effective when reliability varies
+across tasks or the global history is </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +425,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning</h1>
           <p class="hero-copy">Jue Hou, Chengyi Yang, Renxu Bao, Zhishang Xiang, Junnan Zhu, Delai Qiu, Yining Wang, Shengping Liu, Jinsong Su</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,425 @@
             <p>Equipping large language model agents with reusable skills improves exploration and generalization in agentic reinforcement learning. However, existing skill-learning methods typically distill trajectories into isolated skills via costly language-model generation and update the bank only by adding or removing whole...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work provides an efficient graph-algorithmic alternative to LLM-distilled agent skills, thoroughly documents the implementation and experimental setup, includes comprehensive ablations and failure mode analyses, and establishes consistent gains across benchmarks.</p>
+      <p>The authors document key limitations including sensitivity to state representation granularity, potential negative transfer when reference constraints conflict with the current task, and reliance on sampling variance rather than independent training seeds.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:59:23.212764+00:00.</p>
+        <p>Coverage: 75450 of 75450 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Equipping large language model agents with
+reusable skills improves exploration and gen-
+eralization in agentic reinforcement learning.
+However, existing skill-learning methods typi-
+cally distill trajectories into isolated skills via
+costly language-model generation and update
+the bank only by adding or removing whole
+skills, leaving cross-trajectory experience un-
+derutilized and local flaws hard to revise. We
+proposeG-Skill, agraph-grounded skill evo-
+lution frameworkthat represents accumulated
+experience as persistent task-specific state-
+transition graphs rather than standalone skills.
+ThroughGraph-Grounded Skill Construction,
+G-Skill exploits shared states across rollouts
+to derive dual-granularityTask SkillsandStep
+Skillsfrom graph structure without additional
+language-model generation. ThroughSkill Evo-
+lution, new rollouts expand each graph so task-
+level procedures and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state-transition graph
+across rounds meets all three needs. Paths com-
+bine segments across attempts into shorter known
+routes, and branches at shared states expose candi-
+date actions with goal distances. Incremental graph
+updates then refine both procedures and local expe-
+rience.
+Following this idea, we proposeG-Skill, a
+graph-grounded skill evolution frameworkthat
+derives and refines skills directly from persistent
+task graphs rather than storing standalone skills.
+Reusing GraphGPO&#x27;s aggregation across persistent
+task graphs, G-Skill performsGraph-Grounded
+Skill Constructionvia a single reverse breadth-first
+search (BFS) without LLM generation. From the
+resulting goal distances,Task Skillscapture short-
+est known paths as task-level procedures, andStep
+Skillsscore candidate actions by distance reduction
+as state-level action experience. ThroughSkill Evo-
+lution, new rollouts expand </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each graph to shorten
+Task Skills and revise Step Skill rankings in place.
+Retrieved skills then guide rollouts on similar tasks
+so skills and the policy co-evolve.
+We evaluate G-Skill on ALFWorld and Web-
+Shop across Qwen2.5-3B-Instruct and Qwen3-4B-
+Instruct-2507, achieving the highest observed mean
+success in every RL group. With GRPO, WebShop
+success rises from 62.8% to 89.4% on Qwen2.5-3B
+and ALFWorld success from 38.7% to 77.6% on
+Qwen3-4B, while pairing G-Skill with GraphGPO
+yields further gains. Ablations support dual-level
+skills, continual evolution, and relevance retrieval,
+and analyses contrast long-horizon path recombina-
+tion on ALFWorld with local Step Skill refinement
+on short-horizon WebShop.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this section, we propose G-Skill, a graph-
+grounded skill evolution framework. Rather than
+distilling isolated skills with LLMs, it maintains
+persistent task graphs and derives skills directly
+from their structure. As shown in Figure 2,Tra-
+jectory Aggregationmerges task rollouts into each
+graph (Section 3.1).Graph-Grounded Skill Con-
+structionderives two skill types via reverse BFS:
+Task Skill Extractionforms Task Skills from short-
+est known paths, andStep Skill Constructionbuilds
+Step Skills by scoring actions via goal-distance
+reduction (Section 3.2). Next,Skill Evolutionup-
+dates both skills in place as new rollouts expand
+each graph (Section 3.3). In theAgentic RL Loop,
+retrieved skills guide rollouts that update the policy
+(Section 3.4). Repeating this loop lets policy and
+skills co-evolve from the same experience.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To extract reusable experience, we quantify each
+state&#x27;s shortest path to success. Let P(s) be the
+directed paths from s to s∗ with transition count
+|p|, and define goal distanced(s)as
+d(s) =
+
+
+
+min
+p∈P(s)
+|p|,P(s)̸=∅,
++∞,P(s) =∅,
+(2)
+We compute d(s) via a single reverse BFS from s∗
+with d(s∗) = 0, so finite d(s1) is the shortest path
+length to s∗. Subtracting successor from current
+distance measures progress towards ∗.
+Task Skill Extraction.If d(s1)&lt;+∞ , we se-
+lect a shortest pathp∈ P(s1)with|p|=d(s 1):
+p= (s 1, a1, s2, a2, . . . , s|p|, a|p|, s∗).(3)
+The Task Skill pairs the task description with this
+shortest known graph path, ztask = (I, p), where
+each edge records an action and its outcome. At
+shared states, p can combine shorter continuations
+from different rollouts, avoiding detours.
+Step Skill Construction.A Step Skill provides
+action examples from a similar state. An </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>observed
+action a at state s enters the eligible set A(s) if
+some observed successor states ′ can reachs ∗:
+A(s) ={a|(s, a, s′)∈ E, d(s′)&lt;+∞}.(4)
+For each eligible action a∈ A(s)at state s, we de-
+fine its helpfulness H(s, a)as the maximum goal-
+distance reduction across its finite-distance transi-
+tions:
+H(s, a) = max
+(s,a,s′)∈E
+d(s′)&lt;+∞
 
-        <ul></ul>
+d(s)−d(s ′).(5)
+With unit edge costs,H(s, a)≤1 . Actions starting
+a shortest known path score 1, a score of 0 leaves
+remaining distance unchanged, and −k moves k
+steps farther from s∗ in the reference graph. Thus
+3
+Clean a butter knife and put it on the dining table
+Start (s1)
+d: 8 → 6
+Cabinet
+d = 7
+Countertop
+d = 5
+Goal (s∗)
+d = 0
+go to cabinet</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill Retrieval and Injection.Task Skills and
+Step Skills are retrieved separately using normal-
+ized BM25 similarity. A Task Skill is ranked by
+similarity between the current task description I
+and each candidate&#x27;s reference task description. A
+Step Skill averages task-description similarity and
+state similarity between st and the candidate&#x27;s ref-
+erence state. We restrict candidates to the same task
+type, exclude identical task descriptions to prevent
+exact-task leakage, and select up to one Task Skill
+and two Step Skills to form Zt. Fixed templates
+prepend the Task Skill subgoal order and Step Skill
+action examples before the current task, with full
+retrieval formulas and prompt templates provided
+in Appendices B.4 and E.1.
+Policy Optimization.Conditioned on Zt, the
+policy samples at∼πθ(·|ht,Z t). Each round holds
+the skill bank fixed while collecting N rollouts per
+task. These </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rollouts merge into each task graph to
+update both skills and also update πθ with the base
+RL objective, as in Algorithm 1.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method ALFWorld WebShop
+Pick Clean Cool Look Heat Pick2 All Score Succ.
+Qwen2.5-3B-Instruct
+w/o RL Training
+Base Model 55.4±6.611.1±3.76.4±2.232.3±6.48.8±7.17.5±1.922.4±1.6 6.1±1.32.5±1.8
+GRPO-based Methods
+GRPO (Shao et al., 2024) 93.7±3.793.3±3.166.4±9.664.6±6.981.3±6.348.3±7.076.9±3.0 74.9±3.362.8±3.4
+SkillRL (Xia et al., 2026) 77.1±5.076.3±10.768.8±3.461.5±7.747.5±5.650.8±5.466.1±1.8 70.4±2.355.3±2.1
+D2Skill (Tu et al., 2026) 89.1±3.777.8±9.460.8±8.267.7±6.475.0±4.455.0±10.472.4±1.6 71.9±2.454.4±4.7
+Skill1 (Shi et al., 2026)96.6±2.494.1±4.258.4±5.466.2±6.993.8±4.477.5±4.882.9±0.7 50.4±2.137.8±2.3
+G-Skillw/ GRPO 84.0±2.686.7±3.381.6±2.276.9±5.485.0±3.483.3±4.283.4±1.2 92.6±2.089.4±2.0
+GraphGPO-based Methods
+GraphGPO (Cheng et al., 2026)93.7±1.394.8±2.083.2±1.869.2±7.777.5±5.683.3±4.286.1±2.1 83.3±1.973.8±2.5
+G-Skillw/ GraphGPO 88.6±2.092.6±2.690.4±2.286.2±3.491.3±3.477.5±2.387.9±0.9 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>97.0±1.192.8±1.4
+Qwen3-4B-Instruct-2507
+w/o RL Training
+Base Model 58.9±3.313.3±2.06.4±4.623.1±7.732.5±6.910.0±2.326.0±1.0 16.4±5.03.4±1.7
+GRPO-based Methods
+GRPO (Shao et al., 2024) 80.0±4.523.7±4.215.2±3.421.5±10.043.8±4.425.8±5.438.7±2.3 60.5±15.948.4±10.5
+SkillRL (Xia et al., 2026) 81.7±3.360.0±3.159.2±7.776.9±0.036.3±2.843.3±11.361.3±4.2 65.3±10.853.4±8.5
+D2Skill (Tu et al., 2026) 88.6±2.075.6±5.055.2±5.256.9±4.271.3±9.525.0±6.664.3±1.2 59.8±5.545.3±4.6
+Skill1 (Shi et al., 2026) 64.6±3.341.5±5.538.4±5.456.9±4.253.8±7.140.8±5.449.4±1.9 23.3±2.710.6±2.6
+G-Skillw/ GRPO89.1±3.783.7±2.076.0±0.049.2±4.273.8±5.273.3±5.677.6±2.3 86.7±1.574.7±2.8
+GraphGPO-based Methods
+GraphGPO (Cheng et al., 2026)97.1±0.093.3±3.178.4±2.281.5±11.783.8±5.686.7±4.688.3±0.8 65.0±2.455.3±1.4
+G-Skillw/ GraphGPO 96.6±2.494.8±2.078.4±2.2100.0±0.086.3±5.295.0±1.991.9±1.1 91.6±1.683.4±0.9
+Table 1:Main test </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen2.5-3B-Instruct (Qwen et al.,
+2025) and Qwen3-4B-Instruct-2507 (Yang et al.,
+2025). We train for 140 steps with a learning rate
+of 1×10 −6, 16 tasks per batch, and eight rollouts
+per task. For WebShop experiments with Qwen3-
+4B-Instruct-2507, all methods start from the same
+checkpoint fine-tuned on the open-source data re-
+leased by SkillRL (Xia et al., 2026). During eval-
+uation, all skill-augmented methods use their skill
+banks frozen after training without test-time up-
+dates. G-Skill builds its bank exclusively from
+training rollouts, while baselines keep their stan-
+dard protocols, detailed in Appendix C.3.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports the results on ALFWorld and Web-
+Shop. Each mean averages five evaluation runs of
+a single checkpoint, where G-Skill achieves the
+highest observed mean overall success in each RL
+group across both benchmarks and base models.
+G-Skill outperforms GRPO and LLM-
+generated skill baselines.On WebShop, G-Skill
+leads the GRPO group on both task score and
+success, lifting Qwen2.5-3B success from 62.8%
+with GRPO to 89.4%. On ALFWorld, the gain over
+GRPO is larger on Qwen3-4B. On Qwen2.5-3B,
+G-Skill and Skill1 reach similar overall success
+yet lead different families, with G-Skill ahead
+on Cool and Pick2 and Skill1 on Pick and Clean.
+Notably, existing LLM-generated skill baselines
+occasionally underperform vanilla GRPO under
+the shared training budget. Skill1 suffers structured
+self-distillation and rerank formatting collapse
+on WebShop, whereas teacher-driven banks face
+heavy </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method G-Skill Components WebShop
+Graph Agg. Task Step Evolution Retrieval Score Succ.
+GRPO – – – – – 74.9±3.362.8±3.4
+Single-Trajectory Skill –✓– – BM25 90.1±0.885.3±0.9
+G-Skill✓ ✓ ✓ ✓BM25 92.6±2.089.4±2.0
+w/o Task Skill✓–✓ ✓BM25 89.6±3.984.1±2.8
+w/o Step Skill✓ ✓–✓BM25 91.4±1.384.1±2.8
+w/o Graph Evolution✓ ✓ ✓– BM25 89.3±1.482.5±1.3
+w/ Random Retrieval✓ ✓ ✓ ✓Random 75.1±3.669.1±3.7
+Table 2:Ablation study of G-Skill on WebShop with Qwen2.5-3B and GRPO.Checkmarks ( ✓) mark enabled
+components and retrieval rule. Score (0–100) and Succ. (%) report five-seed means±SD, with best inbold.
+in SkillRL, as diagnosed in Appendix D.1.
+G-Skill complements graph-based credit assign-
+ment in GraphGPO.Even though GraphGPO
+already uses per-batch graphs for credit assignment,
+adding skills from persistent task graphs raises its
+mean success on both benchmarks and models,
+with larger gains and higher </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We conduct ablations on WebShop using Qwen2.5-
+3B-Instruct with GRPO under the same budget and
+protocol. Table 2 compares G-Skill with variants of
+skill construction, evolution, and retrieval, with full
+variant configurations detailed in Appendix C.4.
+Combining Task and Step Skills outper-
+forms single-level skills.Single-Trajectory Skill
+presents one successful rollout, whereas G-Skill
+w/o Step Skill extracts a shortest graph path un-
+der the same format and retrieval rule. On short-
+horizon WebShop, where cross-trajectory short-
+cuts are rare at 0.4% in Table 5, graph-derived
+Task Skills alone do not exceed Single-Trajectory
+Skill, reaching 84.1% versus 85.3% success with
+a slightly higher task score. Combining task-level
+procedures with state-level Step Skills yields the
+highest observed success at 89.4%, versus 84.1%
+for either skill alone under the same graph evolu-
+tion mechanism. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evolution (RQ4)
+Graph-based construction removes LLM over-
+head with millisecond BFS.Table 4 isolates
+skill construction from RL updates and retrieval.
+SkillRL and D2Skill rely on external teacher LLM
+calls, with D2Skill evicting 502 ALFWorld and
+950 WebShop skills during training, while Skill1
+spends extra on-policy decoding turns. G-Skill
+eliminates additional LLM generation calls for
+skill construction, computes graph distances via
+Source Color Size Price
+Test task Pink XXL &lt; $40
+D2Skill Heather Grey XS &lt; $50
+Skill1 Fish XXL Big Tall &lt; $50
+G-SkillBaby BlueXXL &lt; $40
+Table 3:Nearest stored reference tasks for a typi-
+cal WebShop T-shirt test request.Chosen as the test
+request whose similarities across the three banks lie
+closest to each bank&#x27;s median. Each row gives a bank&#x27;s
+closest non-identical source task by cosine similarity,
+with matched attributes inbold.
+a linear-time O(|S|+|E|) </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method Construction Mechanism LLM Dependency Main Construction Operation ALFWorld Bank WebShop Bank
+SkillRL Teacher LLM distillation Teacher (24 / 9 rounds) API latency 127 principles 93 principles
+D2Skill Teacher reflection + pruning Teacher (502 / 950 evicted) API latency 309 T + 309 S 310 T + 311 S
+Skill1 On-policy LLM distillation Extra policy turns Policy decoding 5,000 T 49 T
+G-Skill Reverse BFS + templates None (0 calls)O(|S|+|E|)(0.071 / 0.030 ms) 1,351 T + 44,982 S 1,528 T + 25,652 S
+Table 4:Skill construction comparison on Qwen2.5-3B during training.This table isolates construction from
+RL updates and retrieval. &quot;A / B&quot; pairs give ALFWorld / WebShop values (SkillRL rounds, D2Skill evictions, and
+G-Skill per-graph BFS time). &quot;T&quot; and &quot;S&quot; denote Task and Step Skills. Pure CPU BFS takes 118.6 ms over 1,674
+ALFWorld graphs and 63.4 ms over 2,083 WebShop graphs, excluding </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>maintenance and indexing.
+Mechanism / Metric ALFWorld WebShop
+Within-graph aggregation
+Shorter than any successful rollout 410 / 1,351 (30.3%) 6 / 1,528 (0.4%)
+Max actions saved 8 2
+Cross-round graph growth
+Task / Step Skills created 1,351 / 44,982 1,528 / 25,652
+Step Skills via new goal links 2,233 1,308
+Fine-grained content revision (revisited tasks)
+Task Skills shortened / eligible 103 / 344 (29.9%) 1 / 100 (1.0%)
+Step Skills revised / eligible 2,877 / 11,262 (25.5%) 258 / 1,992 (13.0%)
+w/ Task Skill text unchanged 1,665 (57.9%) 126 (48.8%)
+Candidate pools w/ added actions 2,560 287
+Candidate pools w/ changed scores 1,532 62
+Table 5:Graph aggregation and evolution during
+training on Qwen2.5-3B with GRPO.Eligible skills
+belong to tasks resampled in a later round. &quot;w/ Task
+Skill text unchanged&quot; gives the share of revised Step
+Skills. Step Skill revisions count changed Top-3 lists,
+and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>G-Skill requires a state representation that recog-
+nizes repeated states across rollouts. When few
+states recur, the graph degenerates into separate
+trajectories with few shared nodes. Conversely, an
+overly coarse representation can alias distinct states
+and yield non-executable paths.
+Even a closely related skill can mislead the pol-
+icy during transfer: it may mistake a reference
+detail for a current fact or apply a mismatched con-
+straint, causing wrong searches or invalid choices.
+Because every goal-reaching state yields a Step
+Skill, bank growth increases storage and index-
+maintenance overhead, and retrieval must distin-
+guish useful references from an expanding pool of
+similar skills at each step.
+Finally, our evaluation covers two structured en-
+vironments and 3B–4B models, evaluates ALF-
+World onvalid_seen, and reports sampling vari-
+ance rather than independent training </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>seeds. Test-
+ing robustness across training seeds, larger models,
+and less structured domains remains future work.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ALFWorld.ALFWorld (Shridhar et al., 2021)
+aligns embodied household tasks from AL-
+FRED (Shridhar et al., 2020) with interactive text
+games powered by TextWorld (Côté et al., 2019).
+An agent explores rooms, opens receptacles, manip-
+ulates household objects, and applies state changes
+to satisfy a goal across six task families: Pick,
+Clean, Cool, Look, Heat, and Pick2. At each turn,
+the agent receives a textual observation of its cur-
+rent room or receptacle together with the list of
+admissible commands, and executes one command
+within a 50-step horizon. Rewards are sparse and
+binary, granting a positive return only upon com-
+pleting the goal, while invalid actions incur a small
+penalty. Evaluation covers all 140 runnable games
+in thevalid_seen split, reporting per-family and
+overall success rates over five seeds.
+13</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WebShop.WebShop (Yao et al., 2022) is a simu-
+lated e-commerce environment in which an agent
+locates and purchases a product satisfying a natural-
+language shopping instruction specifying item type,
+attributes, options such as color or size, and a price
+cap. At each turn within a 15-step horizon, the
+agent observes the formatted text page and chooses
+either a search query or a clickable page button
+such as inspecting an item, selecting an option,
+returning to results, or clicking Buy Now . Upon
+purchase, the environment computes a continuous
+task score in [0,1] reflecting product, attribute, op-
+tion, and price alignment, and marks an episode as
+successful when the score reaches 1. Evaluation
+uses the same 64 benchmark slots for every method
+and reports average task score and success rate.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Configuration
+For evaluation, we sample at temperature 0.4
+with environment seed 0 and sampling seeds
+{0,1,2,3,4} , reporting the mean and standard de-
+viation across these five runs of the same policy.
+During evaluation, all skill-augmented methods
+use their final frozen skill banks without test-time
+updates. G-Skill builds its bank exclusively from
+training rollouts, while baselines retain their pre-
+scribed initialization and update protocols. Each
+ALFWorld game runs once per sampling seed, and
+training-time validation metrics serve only as diag-
+nostics rather than standardized test results.
+Training runs for 140 steps with 16 tasks per
+batch and eight rollouts per task, yielding 128
+trajectories before filtering. Each run uses four
+NVIDIA H100 80GB GPUs, vLLM for genera-
+tion (Kwon et al., 2023), and SwanLab for logging.
+Tables 7–9 list the shared optimization, environ-
+ment, and </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Current request
+Color: b1-blue
+Size: large
+Retrieved Step Skill
+click[b1-wine]
+Helpfulness: +1
+Color at purchase
+b1-blue
+✓ Requested
+b1-wine
+× Selected by agent
+overrides
+Figure 7:Buying the reference color on Web-
+Shop.A positively scored retrieved Step Skill action
+(click[b1-wine], helpfulness +1) overrides the shop-
+per&#x27;s requested color (b1-blue).
+Reference constraints replace current goals.In
+two Qwen3-4B validation episodes with retrieved
+Step Skills, Figure 7 shows a WebShop color
+choice where the reference and current requests
+share size, yet the shopper asks for b1-blue. Al-
+though both colors appear on the page, the agent
+selects b1-wine, matching the positively scored
+action in the retrieved Step Skill.
+Reference facts become current beliefs.In Fig-
+ure 8, the agent has visited countertops 2 and 1
+without seeing an apple. It returns to countertop 2
+after mistaking the </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference apple for one it saw
+there. The search ends without success.
+Earlier in episode
+No apple seen
+On countertop 2
+Retrieved Step Skill
+Apple 2 seen
+On countertop 2 (ref.)
+Where the agent searches
+Countertop 2
+First visit
+Countertop 1
+Current
+Countertop 2
+× Returns
+misleads
+Figure 8:Revisiting a countertop in ALFWorld.An
+apple seen in a retrieved reference episode (ref.) mis-
+leads the agent into re-checking an empty countertop.
+ALFWorld
+WebShop
+49.2%
+2.2%
+48.6%
+70.8% 9.0% 20.2%
+One action Tied scores Different scores
+Figure 9:Action diversity inside evaluation Step
+Skills on Qwen2.5-3B with GRPO.Share of Step
+Skills showing one action, tied helpfulness scores, or
+distinct helpfulness scores.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +491,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

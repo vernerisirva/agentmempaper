@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Retain or Consolidate? Budget-Dependent Operator Selection for Language Agent Memory</h1>
           <p class="hero-copy">Qingcan Kang, Mingyang Liu, Shixiong Kai, Kaichao Liang, Tang Z, Yuqi Cui, Tao Zhong, Mingxuan Yuan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,504 @@
             <p>Language agents depend on memory across interactions. However, the limited context windows of large language models (LLMs) and their inference costs constrain how much memory can be used at once. Existing systems mainly follow two strategies: memory retention and memory consolidation. Retention keeps raw records and...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study demonstrates high technical rigor, thorough uncertainty reporting via bootstrap intervals, well-calibrated scope, negative control/stress tests, and explicit ablation across multiple models and benchmarks.</p>
+      <p>The authors transparently report that the trained router does not beat fixed baselines in the full-history retrieval transfer setting and note the restriction to single-step query-time consolidation rather than recurring background memory updates.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:29:07.880883+00:00.</p>
+        <p>Coverage: 59663 of 59663 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memoryallowslanguageagentstodrawoninformationfrom
+pastinteractionstosupportfuturereasoningandaction.How-
+ever, the finite context windows and inference costs of large
+language models (LLMs) limit how much stored information
+can be used. Existing agent systems primarily address this
+challenge through two memory-management strategies: re-
+tention and consolidation. Retention preserves exact details
+in raw records but may exclude relevant evidence under tight
+budgets; consolidation improves evidence coverage through
+compression but risks losing query-critical details. Neither
+strategy is universally preferable. This raises two coupled
+questions:whenshould consolidation replace retention, and
+whichoperator—Merge,Abstract, orRewrite—should be
+used? We formalize the joint decision by decomposing each
+consolidation operator&#x27;s value into a coverage effect on evi-
+dence omitted by retention and </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a signed replacement effect
+from replacing raw evidence that already fits. This balance
+explains why the preferred action changes with relative bud-
+get pressure. We operationalize the mechanism with Offline
+Abstraction-Safety(OAS),alightweightlearnerthatestimates
+actionutilitiesfrompre-generationfeaturesandusesheld-out
+harm calibration to limit harmful replacements. Experiments
+onthepublicLongMemEvalandLoCoMobenchmarksreveal
+a consistent budget-dependent pattern. On LongMemEval,
+consolidationimprovesaccuracybyupto48percentagepoints
+under tight budgets, whereas retention is preferable under
+loose budgets, when most relevant raw evidence can be re-
+tained in full. LoCoMo reproduces this crossover at a smaller
+absolute budget, consistent with its shorter evidence. These
+results suggest that the choice between retention and consol-
+idation depends on evidence length relative to the </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>representation.
+arXiv:2607.17545v2  [cs.AI]  21 Jul 2026
+We formulate retention and the three consolidation oper-
+ators as a finite, budget-dependent action set. Each action
+has a well-defined conditional expected answer utility. The
+optimal action would be obtained by comparing these four
+utilities, but the utilities of unexecuted actions are counter-
+factual and hence unavailable at deployment; the obstacle
+is missing utility information, not a difficult combinatorial
+solver.Toexplainhowthepreferredactionchanges,weintro-
+duce an idealized mechanism model that decomposes each
+operator&#x27;svalueintotwoterms:acoverageeffectonevidence
+omitted by retention and a signedreplacement effecton raw
+evidencethatalreadyfits.Theirbalancechangeswithrelative
+budget pressure and determines both when consolidation is
+beneficialandwhichoperatorprovidesthegreatestexpected
+utility.
+We operationalize this </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>formulation with Offline
+Abstraction-Safety (OAS), a lightweight multi-action utility
+learner. OAS estimates the unavailable action utilities from
+features observed before generation, including budget scale,
+evidence-fit pressure, cluster geometry, and query type, and
+then applies a plug-in maximizer. A held-out safety thresh-
+old limits harmful replacements. Linear regression is the
+primaryestimatorbecausetheavailablesupervisionfavorsa
+low-capacity model. A multilayer perceptron (MLP) serves
+asanonlinearcapacitycontrol,testingwhetherridgeregres-
+sionunderfitstheaction-utilityrelationship.Thisdesignuses
+learning where it is needed: to estimate counterfactual utili-
+tiesratherthantoobscureasimplefinite-actionoptimization.
+Experiments on the public LongMemEval and LoCoMo
+benchmarks support this account. On LongMemEval, con-
+solidation improves absolute accuracy over retention by as
+much </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as48%under tight budgets, whereas retention leads
+every consolidation operator by8%–11%once the raw ev-
+idence largely fits. A second answer model reproduces this
+reversal.LoCoMoexhibitsthesamepattern,butitscrossover
+occurs at a smaller absolute budget because its evidence is
+shorter. This result supports relative budget pressure rather
+than a universal token threshold. Operator comparisons ad-
+dress thewhichquestion: cross-noteAbstractandMerge
+are generally more effective than localRewriteunder com-
+pression, although neither cross-note operator dominates in
+everysetting.OASimprovesthecontrolledwhen–whichde-
+cision under budget-stressed conditions. Its separately eval-
+uatedfull-historyvariantdoesnotsurpassthestrongestfixed
+policy,whichboundsourclaim:theexperimentsvalidatethe
+budget-dependent mechanism more strongly than general-
+purpose instance-level routing.
+Our contributions are as </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We formalize memory consolidation as a one-step query-
+time decision under a token budget imposed by context ca-
+pacity or deployment cost. The objective is to use the avail-
+able context efficiently while maintaining answer utility. We
+formalize why consolidation can either improve or reduce
+answerutility,andthenlearnalightweightutilityrouterthat
+decides when to consolidate and which operator to apply
+from features available before generation. The presentation
+has three steps: we first define the four-action decision, then
+derive an idealized mechanism for its budget dependence,
+and finally describe how OAS learns the decision from of-
+fline outcomes without observing generated records at test
+time.
+Problem Formulation
+Memory, budget, and retrieval.LetM={m i}Ni=1 be
+an agent memory whose notes contain text, metadata, and
+embeddingse i. A retrieverRB maps a queryqand a mem-
+ory state to </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>an ordered subsetS=RB(q, M)whose token
+cost obeys the context budgetB; that is, the total cost of the
+selected notes does not exceed the budget. The budget may
+reflect the model&#x27;s context-window limit or a smaller oper-
+ating limit chosen to control inference cost and latency. An
+answer model then produces a response from(q, S), which
+a fixed judge grades against the reference answer to obtain
+the binary utilityu(q, S)∈ {0,1}. Within each paired com-
+parison, retriever, answerer, grader, and budget are fixed, so
+only the memory representation changes.
+Generative consolidation operators.For a candidate ev-
+idenceclusterC⊆M,theagentmayapplyagenerativeop-
+erator that emits a budget-targeted representation˜mo,B(C)
+not present among the raw records. The generative family
+isO gen ={Merge,Abstract,Rewrite}.Mergeconsol-
+idates several notes into one compact factual record,Ab-
+stractsynthesizes </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unknown objective, not a computationally
+difficult argmax.
+An Idealized Mechanism for Budget Dependence
+We use a deliberately simplified proxy utility to isolate two
+effects of replacing raw memories with a generated record.
+Here,surrogatemeans an analyzable mechanism model: it
+isdesignedtoexplainthedirectionoftheobservedaccuracy
+change, but is not assumed to equal the LLM-judged accu-
+racyuin Definition 1. The construction applies separately
+to every generative operator; we omit the operator subscript
+temporarilyforreadability.Thismodeldescribestheaverage
+budgeteffectoveraquerypopulation.Theinstance-levelde-
+cisionremainstheconditional-utilityprobleminEq.(3)and
+is learned by OAS below.
+LetQdenote the set of possible queries and letq∼F
+denote a query drawn from the evaluation distribution. </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The
+queryistheonlyrandomvariableinthissurrogate;themem-
+oryset,budget,retriever,andgeneratedrecordareheldfixed.
+The distributionFrepresents how frequently queries occur;
+PrF andE F denoteprobabilityandexpectationunderF.We
+do not fit a parametric density: in our benchmark analysis,
+Fistheuniformempiricaldistributionoverevaluationques-
+tions,soprobabilitiesarequestionfractionsandexpectations
+arequestionaverages.Foranynotemandqueryitsupports,
+the signed fidelityφm(q)∈[−1,1]represents whether the
+noteprovidesaccurateevidenceormisleadingevidence:pos-
+itive values denote correct support, negative values denote
+misleadingsupport,andzerodenotesnocontribution.Inthis
+deliberatelysimplifiedmodel,s B(q, M)isthesignedfidelity
+contributed by the highest-ranked applicable note retrieved
+from memory stateMunder budgetB; it is zero if no re-
+trieved note supports the query. We define the proxy </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>replacement
+region on which retrieval changes from an incumbent raw
+notem raw(q)to˜mB.
+This assumption localizes the intervention: replacingC
+may change evidence only for queries supported by the gen-
+erated record. It is used solely to obtain the exact two-term
+decompositioninProposition1;OASandtheempiricalcom-
+parisons do not require it. The assumption is restrictive be-
+cause it excludes retrieval or packing spillovers outsideHB.
+Without it, the utility change contains an additional residual
+spillover term.
+Proposition 1(Operator-indexed budget decomposition).
+For eacho∈ Ogen, letH B,o be the queries supported by
+˜mo,B, letXB,o =H B,o \G B, and letJB,o ⊆H B,o ∩G B
+be its replacement region. Under Assumption 1, the opera-
+tor&#x27;s surrogate-utility change∆UB,o =U B(TC,o,B(M))−
+UB(M)is
+∆UB,o =C B,o +R B,o,
+CB,o = PrF (q∈X B,o)E F [φ ˜mo,B (q)|q∈X B,o],
+RB,o = PrF (q∈J B,o)E F [φ ˜mo,B </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>harm
+shouldconcentratewherecompressionreducesfidelity,such
+as timestamps, corrections, and entity bindings. The experi-
+ments test these directional implications but do not identify
+thelatentfidelityfunctionsorequatethesurrogatewithLLM
+answeraccuracy.Whichnamedoperatorhasthelargestgain
+remains an empirical question.
+Offline Abstraction-Safety Learning
+The mechanism indicates that the optimal decision de-
+pends on unobservable quantities (the true fidelity of a not-
+yet-generated compact record). Offline Abstraction-Safety
+(OAS) makes the decision learnable by recovering supervi-
+sionin hindsightand fitting a lightweight router that acts on
+features availablebeforegeneration.
+Labeling.For each training instancez= (M, C, q, B),
+we evaluate retention and every generative action under the
+same retriever, budget, answer model, and grader. This pro-
+duces action utilitiesua(z), paired gains </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from Eq. (1), and a
+harmeventwhenageneratedactionhaslowerutilitythanre-
+tention. These outcomes are not semantic ground truth; they
+aresystem-specificsupervisionalignedwiththedownstream
+answer metric. They are observed only offline and are never
+used as test-time features.
+Observability separation.The query and candidate ev-
+idence are observed, but the decision is madebeforethe
+compact record is generated and its answer utility is known.
+OASfitsautilityrouteronpre-generationfeaturesandsuper-
+vises it with outcomes recovered offline. This is query-time
+adaptive packing, not query-agnostic memory maintenance.
+Online-observable feature map.Each observed instance
+zisrepresentedbyan11-dimensionalfeaturevectorψ(z)∈
+R11. Seven entries are scalar features: normalized bud-
+getB/512, constituent count, token pressure (candidate-
+evidence cost divided byB), the budget-fit fractionfB </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>∈R:
+bµa(z) =b a +⟨θ a, ψ(z)⟩,(7)
+and deploysbπ(z) = arg maxa∈A bµa(z). Thus &quot;when&quot; is the
+comparison with predicted retention utility and &quot;which&quot; is
+thelargestpredictedgenerated-actionutility;botharelearned
+from the same low-capacity model.
+Utility regression.Offline paired evaluation supplies
+ua,i ∈[0,1]for actionaon training instancei. We fit the
+four responses by ridge regression,
+(bba, bθa) = arg minb,θ 1n
+nX
+i=1
 
-        <ul></ul>
+ua,i −b− ⟨θ, ψ(zi)⟩
+2
++λ∥θ∥ 22.
+(8)
+Here,nis the number of training instances andλ≥0is the
+regularization strength; the intercept is not penalized. The
+valueofλisselectedbyinnergroupedcross-validationusing
+training questions only, after which the utility functions are
+frozen. This direct objective respects effect magnitude and
+avoidstreatingabundantzero-gaintiesaspositiveornegative
+classification examples.
+Accurate action-utility estimates are sufficient for accu-
+rate </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selection: if every predicted utility is withinϵof its
+conditional target, plug-in maximization loses at most2ϵ
+in conditional utility (see the supplementary material). This
+standard comparison does not require ridge regression to
+be correctly specified. We use the linear form as a regu-
+larized, data-efficient inductive bias, not as an assumption
+thatthetruedecisionboundaryislinear.Aone-hidden-layer
+MLP is evaluated under the same grouped protocol to test
+whether additional nonlinear capacity improves utility esti-
+mation.Theexperimentsandsupplementarymaterialreport
+that it does not improve reliably over ridge.
+Risk-controlled operating threshold.Leto +(z) =
+arg maxo∈Ogen bµo(z)be the generated action with the high-
+est predicted utility, and define its predicted advantage
+s(z) =bµo+(z)(z)−bµret(z).Giventhefrozenutilityrouter,a
+separateoperatingthresholdτ safe,B </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ischosenforeachbudget
+on a held-out validation split. Candidate thresholds are the
+observed validation advantages, together with an abstain-
+all option. Calibration first restricts attention to thresholds
+whose empirical frequency of harmful generated selections
+satisfies a specified harm constraint, and then selects the
+threshold with the highest validation accuracy. We require
+zeroobservedharmfulselectionsonthecalibrationsplit.The
+abstain-all option guarantees feasibility. The unconstrained
+router selects the action with the largest predicted utility;
+the calibrated variant selectso+(z)only when its predicted
+advantage reaches the budget-specific threshold. Otherwise,
+it retains the raw notes. Because the candidate thresholds
+form a nested acceptance family, calibration requires only a
+sweepovervalidationscores.Tiesinvalidationaccuracyare
+resolved toward the more conservative </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate every operator across all budgets on Long-
+MemEval and on a fixed, outcome-blind, evidence-length-
+stratified LoCoMo sample. The two datasets have different
+evidence-lengthdistributions,allowingustotestwhetherthe
+consolidation boundary follows observable budget pressure
+rather than a fixed token value.
+Our experiments answer three questions.(Q1)Does
+the value of consolidation reverse sign with the mem-
+ory budget?(Q2)Does the best generative operator
+(Merge/Abstract/Rewrite) depend on the budget?(Q3)
+Can a shared lightweight scorer learn the joint decision of
+whentoconsolidateandwhichoperatorfrompre-generation
+featuresalone?Q1teststhebudget-dependentsignpredicted
+by Proposition 1; Q2 tests its operator-indexed comparison;
+a fit-stratified diagnostic probes the coverage and replace-
+ment effects; and Q3 evaluates the learned approximation to
+Eq. (3).
+Setup.LongMemEval (Wu et </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al. 2025) is the primary
+benchmark. Its pool is split into fit, development, and test
+roles before modeling, and routing further separates utility
+fitting, threshold calibration, and testing by question. In the
+controlledevaluation,everyactionreceivesthesamegoldev-
+idenceanddiffersonlyinitsbudgetedrepresentation.Reten-
+tion packs complete raw items, whereasAbstract,Merge,
+andRewriteproducetherepresentationsdefinedintheprob-
+lemformulation.Thispairingisolatesthewhen–whichdeci-
+sion from evidence discovery.
+LongMemEval uses budgets of 32, 64, 128, and 256 to-
+kens. Asingle evidence turnhas a mediancost of 59tokens,
+whileretentionfullyfitsallrequiredevidencefor1.3%,9.3%,
+52.0%, and85.3%of the test questions at these budgets. We
+define budget regimes by this full-fit rate rather than by the
+absolutetokenvalue:32and64tokensareseverelytightand
+tight, 128 tokens is the transition regime, and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>256 tokens is
+loose.LoCoMo(Maharanaetal.2024)providesanoutcome-
+blind,evidence-length-stratifiedreplicationwithshorterevi-
+denceandcorrespondinglysmallerbudgetsof16,32,64,and
+128 tokens. Every generated representation is deterministi-
+cally capped at its target budget. Full evidence distributions
+and implementation details are in the supplementary mate-
+rial.
+Answers are generated and graded with DeepSeek-V3.2
+under a common prompt, with three paired realizations
+Figure 2:The budget crossover across consolidation op-
+erators.Mean accuracy of retention,Abstract,Merge,
+andRewriteon the LongMemEval test partition with three
+label realizations. At 32 tokens,Abstractreaches52.0%
+accuracy versus4.0%for its paired retention baseline, an
+absolute gain of48.0%. Every consolidation operator leads
+retention in the tight regimes, and the advantage narrows
+in the 128-token transition regime. At the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loose 256-token
+budget,retentionexceedseveryconsolidationoperator.Thus
+consolidation is favored when raw evidence does not fit,
+whereas retention is favored when most evidence already
+fits.Question-levelpaireduncertaintyisreportedinthesup-
+plementarymaterial.Theplottedretentioncurveaveragesall
+pairedretentionrealizations;operatoreffectsandconfidence
+intervals use each operator&#x27;s within-run retention counter-
+part.
+on LongMemEval. Statistical comparisons average repeats
+within question and use question-level paired bootstrap in-
+tervalsandrandomizationtests.AGLM-5.2replicationtests
+answer-model sensitivity. An additional full-history evalua-
+tion supplies both methods with the same candidates from
+BM25, a sparse lexical retriever that scores term matches
+with adjustments for term rarity and turn length (Robertson
+andZaragoza2009).Theserobustnessprotocolsaredetailed
+in the supplementary </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>material.
+The Budget Crossover (Q1)
+Figure 2 reports the budget sweep. Retention accuracy de-
+creasesfrom74.5%attheloosebudgetto3.9%attheseverely
+tight budget as fewer raw evidence turns fit. Every consol-
+idation operator has a higher accuracy point estimate than
+retention in the tight and transition regimes, whereas re-
+tention has the highest accuracy at the loose budget. For
+the representativeAbstractcomparison, the tight-budget
+absolute accuracy gain is48.0%, with a bootstrap interval
+from37.3%to58.2%;itsloose-budgetdifferenceis−8.0%,
+with an interval from−16.9%to0.5%. The corresponding
+loose-budget interval forMergeexcludes zero in the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>128 Incomplete+.343(.38/.04; 36)
+128 Complete−.043(.06/.10; 39)
+256 Incomplete−.061(.21/.27; 11)
+256 Complete−.083(.07/.16; 64)
+Merge
+128 Incomplete+.324(.41/.08; 36)
+128 Complete−.145(.06/.21; 39)
+256 Incomplete+.152(.27/.12; 11)
+256 Complete−.151(.04/.19; 64)
+Rewrite
+128 Incomplete+.306(.39/.08; 36)
+128 Complete−.094(.08/.17; 39)
+256 Incomplete−.061(.18/.24; 11)
+256 Complete−.089(.07/.16; 64)
+Table 1:Fit-stratified mechanism diagnostic.Paired gain
+accordingtowhetherretentionpacksallcandidateevidence;
+parenthesesreporthelpedandharmedratesandstratumsize.
+Thetableusesthetransitionandloosebudgets,wherebothfit
+strataaresufficientlypopulatedforcomparison.At32and64
+tokens,completefitoccursforonlyoneandsevenquestions,
+respectively; their aggregate tight-budget results appear in
+Figure 2.
+Cross-model replication.The complete retain-versus-
+abstract sweep with GLM-5.2 reproduces the same </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answer
+towhen: abstraction improves accuracy in the severely tight
+regime and is worse than retention in the loose regime. Full
+results are reported in the supplementary material.
+Full-historyretrievalevaluation.Withidenticallexically
+retrieved candidates, abstraction again improves over reten-
+tion in the tight regimes, while its advantage disappears as
+the budget loosens. This auxiliary result shows that the bud-
+get interaction survives retrieval noise; it does not establish
+superiorityoveroptimizedend-to-endmemorysystems.Full
+results and paired uncertainty are in the supplementary ma-
+terial.
+Which Operator? Budget-Dependent Tradeoffs
+(Q2)
+The operator leader changes with budget. In both tight
+regimes,Abstractranksfirst,followedbyMerge,Rewrite,
+andretention;undertheloosebudget,retentionranksfirstand
+everygeneratedoperatorhasanegativepairedgain.Thetwo
+cross-note operators outperform </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>localRewriteunder com-
+pression, but their direct difference is not significant. Thus
+whichisnotauniversalnamedoperator:cross-notefusionis
+preferredforfragmentedevidence,whilethechoicebetween
+abstraction and merging remains instance dependent. Full
+pairwise tests and per-type results are in the supplementary
+material.
+Mechanism Diagnostic: Coverage and Replacement
+We test the surrogate&#x27;s observable implication by strati-
+fying outcomes on the retention fit fractionf B. Table 1
+shows that every operator gains when some evidence does
+not fit but loses when all evidence fits in the transition
+PolicyBAccuracy Gain [95% CI] Harm
+Direct
+OAS
+32 .545+.507[.404,.607] 3
+64 .618+.357[.227,.483] 12
+128 .640+.119[.015,.224] 14
+256 .745.000[−.061,.064] 10
+Calibrated
+OAS
+32 .487+.449[.345,.551] 1
+64 .403+.142[.056,.234] 3
+128 .613+.092[.034,.160] 2
+256 .742−.003[−.009,.000] 1
+Table 2:Joint when–which </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>routing.Direct OAS selects
+the action with the largest predicted utility. Calibrated OAS
+applies a budget-specific harm threshold fitted on disjoint
+questions and otherwise retains the raw evidence. Gain is
+relativetoretention;Harmcountslower-utilitygeneratedse-
+lections. All results use grouped five-fold cross-fitting.
+regime; the full-fit loss persists under the loose budget.
+This coverage–replacement interaction supports Proposi-
+tion 1 without claiming to identify its latent fidelity terms.
+A Unified Gate for When and Which (Q3)
+OASisevaluatedbygroupedfive-foldcross-fitting:utilityfit-
+ting,thresholdcalibration,andtestingusedisjointquestions,
+andallbudgetsofaquestionremaininonefold.Table2shows
+significant gains over retention in the three stressed regimes
+and no difference under the loose budget. Selected actions
+shift from cross-note operators toward retention as evidence
+fit </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>grows, thereby realizing bothwhenandwhich. Calibra-
+tion reduces harmful replacements at some utility cost; its
+empirical constraint is not a population safety certificate.
+Cross-Dataset Replication on LoCoMo
+LoCoMo replicates both conclusions. In its severely tight
+regime,AbstractandMergeattain48.0%accuracy, com-
+paredwith12.9%forretentionand26.7%forRewrite;their
+paired gains remain significant in both tight regimes. The
+advantage disappears once 64 tokens accommodate the ev-
+idence for approximately three quarters of the sample. Be-
+cause LoCoMo evidence is shorter, this earlier crossover
+supports relative fit pressure, as predicted by Proposition 1,
+rather than an absolute token threshold. It also replicates the
+whichresult: cross-note synthesis is preferred under com-
+pression, without establishing universal dominance </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We formulate memory management as a joint, budget-
+dependent when–which decision. Its coverage and replace-
+ment effects explain the consistent pattern across Long-
+MemEval and LoCoMo: consolidation is preferred while
+relevantrawevidencedoesnotfit,retentionbecomesprefer-
+able after it fits, and cross-note synthesis is more effective
+than local rewriting under compression. OAS operational-
+izes this mechanism through lightweight multi-action utility
+learning.Theresultsestablishrelativebudgetpressure,rather
+than a universal operator or token threshold, as the central
+determinant of consolidation.
+Limitations and future work.The controlled study iso-
+lates representation from retrieval; future work can jointly
+learnretrieval,consolidation,andpackinginpersistentmem-
+ory.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>proportionally over four gold-evidence-cost strata.
+Each row uses the operator-paired retention realization and
+10,000 paired bootstrap samples over question IDs. Helped
+and Harmed count questions on which the generated action
+is better or worse than retention.
+Model Budget Retention Abstract Paired gain [95% CI] Helped/Harmed
+DeepSeek-V3.2 32 0.040 0.520 +0.480 [+0.373,+0.582] 49/2
+64 0.253 0.587 +0.333 [+0.204,+0.458] 37/10
+128 0.502 0.644 +0.142 [+0.044,+0.244] 22/11
+256 0.751 0.671 -0.080 [-0.169,+0.005] 8/18
+GLM-5.2 32 0.027 0.507 +0.480 [+0.360,+0.600] 37/1
+64 0.267 0.627 +0.360 [+0.227,+0.493] 32/5
+128 0.453 0.707 +0.253 [+0.120,+0.387] 24/5
+256 0.707 0.560 -0.147 [-0.267,-0.027] 7/18
+Table 5:Cross-model budget crossoveron the same Long-
+MemEval questions. DeepSeek-V3.2 averages three paired
+realizations per question; GLM-5.2 uses one complete real-
+ization scored by the fixed </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DeepSeek-V3.2 judge. Intervals
+are10,000question-levelpairedbootstrapreplicates;Helped
+andHarmeddenotequestionsimprovedorworsenedafterav-
+eraging available reruns.
+withGLM-5.2,thesameprompts,onepairedrealizationper
+question, and the fixed primary DeepSeek-V3.2 judge. We
+partition the500-item LongMemEval_S into disjoint train
+(350), dev (75), and test (75) splits before the reported op-
+erator comparisons. The budget and operator sweeps cover
+the entire test partition; no question is filtered by outcome,
+evidence length, or operator success. Question-level paired
+bootstrap and sign-flip inference are computed from the
+cached outcomes. The utility-router table is a grouped five-
+foldcross-fittedestimateonthecontrolledevaluationmatrix:
+foreachrotation,threefoldstrain,onedisjointfoldcalibrates
+thresholds, and the last fold tests; all budgets of a question
+remain in one </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the frozen safe router reaches39.3%and re-
+duces harmful generated choices from nine to six relative to
+fixedMerge. The hindsight action oracle reaches50.3%, so
+heterogeneousactionvalueexists,butthesafepre-generation
+routerdoesnotrankitreliablyontheindependentfull-history
+split.Thisresultisthebasisforthepaper&#x27;srestrictedrouting
+claim: the controlled evaluation supports learnable when–
+which structure, whereas transferable end-to-end routing is
+not established.
+Policy 32 tokens 64 tokens 128 tokens 256 tokens Macro
+Retention .173 (0) .267 (0) .387 (0) .480 (0) .327
+Fixed abstract .373 (2) .400 (4) .480 (1) .453 (6) .427
+Fixed merge .387 (2) .453 (2) .467 (2) .520 (3).457
+Fixed rewrite .320 (2) .440 (1) .440 (2) .480 (3) .420
+Per-budget policy selected on fit data .387 (2) .453 (2) .467 (2) .520 (3).457
+Direct ridge .347 (2) .440 (2) .480 (1) .520 (2) .447
+Frozen safe router .347 (2) .307 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +582,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

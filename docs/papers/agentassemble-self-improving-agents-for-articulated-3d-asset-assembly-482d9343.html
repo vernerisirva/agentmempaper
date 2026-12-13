@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>AgentAssemble: Self-Improving Agents for Articulated 3D Asset Assembly</h1>
           <p class="hero-copy">Lian Fu, Fengbi Lan, Ruihan Yu, Kaipeng Zhang, Zhixiang Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,259 @@
             <p>Articulated 3D assets, doors, drawers, faucets, appliances, are essential ingredients for physical simulation, embodied AI training, and interactive content, yet authoring them remains expensive, because every part must be placed at the right pose and scale and every joint must be given the right pivot and axis. Fee...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a complete, reproducible system architecture with thoroughly documented prompts, algorithms, and metric definitions. The empirical evaluation incorporates sound controls (held-out test split, independent executor models, multiple rollouts per object) and clean ablations that directly validate each architectural component.</p>
+      <p>The authors clearly acknowledge computational and latency overheads (~2 minutes per assembly rollout), dependence on the underlying multi-modal LLM reasoning capability, and the prerequisite of ground-truth URDF models for the training and validation splits.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:40:29.901755+00:00.</p>
+        <p>Coverage: 109181 of 109181 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>experience. An LLM-driven agent is given separate part
+meshes, a reference image, and a kinematic template, and must produce a valid description file. We
+present AgentAssemble, a self-improvement framework with two nested loops. In the inner Runtime
+Assembly Loop, an Executor agent assembles the parts under the current Skill, while a Runtime
+Validator script checks intermediate results without ground truth. In the outer Self-Improvement
+Loop, a GT-based Evaluator script scores each predicted URDF kinematically, invariant to naming,
+axis sign, and offset placement, and a Skill Evolver agent rewrites the Skill, including its checks
+and helper tools, from the resulting diagnostics. Both loops run on a lightweight, agent-native
+simulation and rendering engine on which many agents assemble in parallel. We also introduce
+ArtiAssembly, a benchmark of 300 articulated objects with ground-truth </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the parts into a URDF, with feedback from aRuntime Validatorscript that checks intermediate
+assemblies without ground truth. AGT-based Evaluatorscript then compares each result kinematically with
+the ground truth and returns a pass decision, a graded fitness score, and per-joint diagnostics that name the
+failing check of every joint. ASkill Evolveragent rewrites the Skill, checks included, from the diagnostics of
+a batch of rollouts. Every edit passes atwo-layer regression strategy, in which the Skill Evolver first tests the
+edit on a few train objects and a validation gate then admits the new Skill only if its fitness improves on a
+separate split. To supervise and evaluate the framework, we introduce theArtiAssemblybenchmark, a set of
+300 procedurally generated articulated objects with ground-truth URDFs.
+Contributions.In summary, this paper makes three contributions.
+• Aself-improving </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stored. We therefore compare the two URDFs by the motion they
+produce, after matching every link of U to its ground-truth counterpart by geometry. We call U correct
+when it meets three conditions. First, its structure equals that of U∗x, i.e. the same link tree and the same
+joint types and limits. Second, at the rest configuration q=0 every link lies within a tolerance τ of its
+ground-truth counterpart, which requires the right orientation, size, and placement of the part. Third, when
+each joint is driven through its limits, the moving links stay within τ of their ground-truth trajectories,
+which requires the right pivot and axis. The comparison yields three outputs.
+• Pass: Φ(U, U∗x )∈ {0, 1} is one when U is correct, i.e. when every check passes, and zero otherwise, so
+an assembly with a single misplaced joint counts as a failure. ThePass Rateis the fraction of rollouts
+withΦ=1, i.e. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GT-based Evaluator.After export, the Evaluator compares the predicted URDF U with the ground truth
+U∗x using three checks. Thestructural check cstr ∈ {0, 1} tests that U is a valid tree whose links all match
+the ground truth. Let J ∗ denote the set of movable joints of the ground truth U∗x. For every joint j∈ J∗,
+thearticulation check cartj ∈ {0, 1} tests the type, the axis direction, and the limits of the joint. Thegeometric
+check cgeoj ∈ {0, 1} tests that the rest pose, the pivot, and the trajectory of the moving links over a sweep of
+the joint lie within a tolerance τ=max( 2 cm, 0.04d) of the ground truth, in which d is the diagonal of the
+ground-truth object. A joint is correct when all three checks pass,
+cj =c str cartj cgeoj . (1)
+The Evaluator also records the drift δj of the trajectory from the ground truth and the measured errors ej
+behind the checks, such as the axis angle and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the pivot distance. These records form the diagnostics
+E(U,U ∗x ) =cstr, (cartj ,c geoj ,δ j,e j)	j∈J ∗ . (2)
+The graded score gives each joint half of its credit for being correct and half for being close,
+ϕ(U,U ∗x ) = 1|J ∗| ∑j∈J ∗ h 12 cj + 12 clip1− δj3τ , 0, 1 i, (3)
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>S0 S1 S2 S3 S4 S5 S6 S7 S8 S9 S10 S11
+0.40
+0.45
+0.50
+0.55
+0.60
+0.65
+0.70
+0.75Fitness
+(a) Fitness over the rounds
+test train validation accepted rejected
+−0.05 0 +0.10
+Δ validation fitness
+S1 no edit survived the Evolver&#x27;s trials
+S2 cavity-mouth detection for hollow parts -0.002
+S3 render-to-reference image comparison +0.089
+S4 pivot axes from rotational evidence -0.013
+S5 parent-first sync of joint frames +0.001
+S6 attachment depth from parent geometry +0.061
+S7 part scale from distal landmarks -0.019
+S8 hinge angle from image edges +0.012
+S9 circular rims as bearing-axis evidence +0.086
+S10 no edit survived the Evolver&#x27;s trials
+S11 numerical check of motion sign -0.016
+(b) Edit and gate decision of every round
+accepted rejected
+Figure 3Self-improvement of the Skill from the seed Skill S0 to the last candidate S11. St is the candidate Skill of round
+t. (a) Fitness on the three splits. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Test: the champion after each round on the test split, with a diamond at the seed
+Skill S0 and at each accepted Skill. Train: each candidate on the train split. Validation: the champion after each round,
+pooled over its validation sessions, with a dot for each candidate. (b) The edit that the Skill Evolver proposed in every
+round and the decision of the validation gate. The dot is the mean per-object difference in validation fitness between
+the candidate and the champion, and the whisker spans 1.5 standard errors on each side. A candidate is accepted when
+its whisker stays to the right of zero.
+and ϕ= 0 when no URDF is exported or a structural check fails. We build the Evaluator from deterministic
+checks, whereas other work uses agents as judges [ 24], because a model that grades its own output can be
+biased. The Evaluator is the only place where ground truth enters the system, and its </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outputs are redacted
+of ground-truth values before any agent sees them.
+Skill Evolver.The Skill Evolver is a code-writing agent that turns the Skill St into St+1. It receives the
+Evaluator&#x27;s diagnostics {E(U k, U∗xk )}k∈Bt of the batch of rollouts Bt of round t, together with the rolloutartifacts, reads the current Skill, and rewrites it. It may edit every component of the Skill, and everything
+else stays frozen, which keeps rollouts comparable across rounds. An audit of its transcript after every
+round confirms that it reads no ground-truth file.
+Self-improvement with Regression Strategy.The self-improvement process keeps achampion S⋆, the best
+Skill found so far, which starts as the seed Skill S0. In each round, the diagnostics of the train rollouts are
+grouped into clusters of failures that share a joint type and an error pattern, and the Skill Evolver works on
+theN c largest </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>attempts
+is discarded, and the edits that are kept for the different clusters accumulate in the same candidate St. A
+candidate St that is better on the train objects may still overfit to them through case-specific edits. The
+second layer of regression is thevalidation gate. St is run on a separate validation split with K sessions per
+object, and the candidate is accepted if the mean per-object difference in fitness between the candidate and
+the champion exceeds zero by a fixed number of standard errors. A rejected candidate is discarded and the
+next round forks from the same champion. The separate split guards against overfitting to the train objects,
+and the K sessions guard against accepting an edit on the noise of a single rollout. Only if a candidate
+passes both layers of regression is it accepted as the new champion S⋆ for the next round. The two-layer
+regression strategy thus </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dataset and splits.We introduce theArtiAssemblybenchmark, a set of 300 articulated everyday objects in
+four tiers of planned complexity, generated with the agent-driven method Procedura [ 24]. Every object
+belongs to a different object category, e.g. laptop, cash register, or dishwasher, across 26 domains. Table 1
+compares the dataset with existing ones. For each object, we merge the geometry into one mesh per link,
+replace every semantic name and material with a neutral index and a flat color, rotate and rescale each
+non-root mesh at random, and blank the joint origins, joint axes, link orientations, and link scales in the
+URDF template that the agent must fill. To bound the cost of the rollouts, we run the study on a 120-object
+subset selected with the seed Skill S0 before any self-improvement. We run S0 with K= 3 sessions on the
+213 objects that have at most eight joints and whose </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>links are all visible in the reference image, where it
+reaches a fitness of 0.538 and a Pass Rate of 37.2%. The subset is drawn from the 105 objects that S0 never
+solves, which leave room for improvement, and the 53 that it always solves, which reveal regressions. It
+is split at random into train, validation, and test sets of 40 objects each, used for the feedback to the Skill
+Evolver, the validation gate, and the final evaluation, and every split holds 32 objects of the first group and 8
+of the second. All results that we report come from new sessions, so the screening sessions are never reused.
+Table 1ArtiAssembly and existing sets of articulated objects. Category: number of object categories, where every object
+of ArtiAssembly belongs to its own category. Tiers: complexity tiers defined. Code: parametric source code of the
+geometry released.
+Dataset Obj. Category Tiers Code </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>22.5
+USDCraft [54] astra 100.0 100.0 100.0 100.0 100.0 91.7 91.7 96.2 91.7 80.0 76.9 78.2 71.9 76.9 50.0 83.2 84.0 81.3 83.2 75.0
+Ours,S 0 sol 97.0 97.0100.097.0 97.0 80.6 93.5 87.2 83.3 62.2 70.9 89.7 69.6 73.1 35.7 76.0 91.5 77.3 78.1 62.5
+Ours,S best sol 100.0 100.0 100.0 100.0 100.0 91.7 93.5 92.3 92.6 86.7 86.3 93.2 83.6 87.2 73.8 89.1 93.9 87.5 89.9 85.8
+Ours,S 0 astra 100.0 100.0 100.0 100.0 100.0 85.2 96.3 89.7 85.2 71.1 77.4 92.7 77.2 80.3 45.2 81.6 94.4 82.8 83.5 70.0
+Ours,S best astra 100.0 100.0 100.0 100.0 100.0 100.0 100.0 100.0 100.0 100.0 89.7 94.4 90.6 90.6 78.6 93.6 96.5 94.1 94.1 92.5
+Implementation.The two LLM agents, the Executor and the Skill Evolver, run on gpt-6.1-sol. The Executor
+runs at low reasoning effort with a budget of 60 tool turns per rollout, and the Skill Evolver runs at the
+highest effort. Every round rolls out the train objects with one Executor </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We run the Self-Improvement Loop with the settings above, starting from the seed SkillS 0 that states only
+the input, the output, and the SDK. Figure 3a plots the twelve rounds on the three splits, and Figure 3b lists
+the edit and the gate decision of every round.
+Metrics.We reportPass Rate, the mean of the pass predicate Φ, andFitness, the mean of the graded score ϕ
+of Eq. (3), both computed by the GT-based Evaluator. Both are averaged first over the K Executor sessions
+of an object and then over objects.
+Train.On the train split, the fitness of the candidate rises from 0.431 under the seed Skill S0 to 0.698 in the
+last round.
+Validation and selection.The gate compares every candidate with the champion on the validation split and
+accepted three of the nine edited candidates, S3, S6, and S9, each by a paired gain of 0.06 to 0.09 fitness,
+as shown in Figure 3b. The three accepted edits </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are generic geometric procedures. The gate rejected six
+candidates whose difference from the champion lay between −0.02 and +0.01, and two rounds produced
+no edit. The validation fitness of the champion, pooled over all of its validation sessions, rises in three steps
+from 0.455 to 0.687, and the run returns the last champion,S 9.
+Test.On the test split, also shown in Figure 3a, S9 raises fitness over the seed Skill S0 by 0.207 ± 0.041
+(mean and standard error over objects) and Pass Rate from 30.0% to 52.5%, and its test result agrees with its
+validation estimate. The gain of the selected Skill thus holds on object categories that the loop never saw.
+Qualitative results.Figure 4 shows four test objects. Under the seed Skill S0, parts are left at the wrong size,
+orientation, or position, e.g. the blade of the tape measure is stretched and detached, and the drawers of the
+cash register </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This experiment tests whether the improved Skill also helps Executor models that took no part in the
+self-improvement. We run the seed Skill S0 and the three champions unchanged on the test split with
+claude-opus-5-5 and gpt-6.1-terra as the Executor, at the same reasoning effort and turn budget.
+As shown in Figure 5, fitness rises with every champion under both models. S9 raises the fitness of
+claude-opus-5-5 by 0.165 ± 0.034 and its Pass Rate from 18.3% to 33.3%, and it raises the fitness of
+gpt-6.1-terraby 0.256±0.039 and its Pass Rate from 18.3% to 39.2%.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reported for revolute joints, requires the distance between the two axis lines to be
+at most the tolerance τ of the GT-based Evaluator.Motionrequires the drift of the moving links over the
+ground-truth joint range to be at most τ. A joint is correct when its type and all of the above are correct,
+and an object is correct when all of its joints are. A missing prediction counts as incorrect, and the joint
+type is given to our method by the template. These metrics score the joint parameters only, whereas the
+pass predicate Φ also requires every part to lie within τ of the ground truth at rest and along the motion,
+which is whyObj.exceeds the Pass Rate.
+Results.As shown in Table 2, with gpt-6-astra, the model that USDCraft uses, the seed Skill S0 recovers
+fewer correct objects than USDCraft, and S9 reaches 93.6% of the joints and 92.5 ± 3.9% of the objects correct,
+against 75.0±6.9% of the </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>objects for USDCraft. The gain grows with difficulty, and on the hard objectsS 9
+raises the share of fully correct objects from 45.2% under S0 to 78.6%, against 50.0% for USDCraft. S9 was
+9
+Table 3Ablation study on the test split. Pass Rate is a percentage. ∆ is the paired fitness gain over the seed Skill S0,
+given as mean and standard error over objects.
+Skill Fitness↑Pass Rate↑∆
+Seed SkillS 0 0.474 30.0 –
+Human-curated Skill 0.541 37.5+0.067±0.024
+w/oregression strategy 0.475 30.0+0.001±0.032
+w/odiagnostics 0.609 47.5+0.135±0.030
+Full method (S 9)0.681 52.5+0.207±0.041
+improved withgpt-6.1-solonly, with which it also exceeds USDCraft in every column over all objects.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 compares the full method with two variants of the self-improvement and with a human-curated
+Skill, all evaluated on the test split.
+Regression strategy.We repeat the run with the regression strategy removed, so that every edit of the Skill
+Evolver is kept and used in the next round. The Skill of round 9 falls back to the level of the seed Skill S0,
+as edits that do not help are kept and accumulate over the rounds. The regression strategy is therefore what
+turns unreliable edits into a steady improvement.
+Diagnostics of the Evaluator.We repeat the run with the Skill Evolver receiving only the fitness of each
+rollout, without the per-joint diagnostics E of Eq. (2). The regression strategy still filters the edits, so the
+final champion improves over S0, and it stays below the full method by 0.072 ± 0.046 fitness in the paired
+comparison, a gap that is suggestive at this sample </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>size. The diagnostics tell the Evolver which joint failed
+and in which check, so that its edits can address the actual failures.
+Human-curated Skill.This Skill was written by a human while testing the agent on this task. It improves over
+S0 by a small margin and stays below S9 by 0.140 ± 0.043 fitness, so the self-improvement finds procedures
+beyond those of the human-curated Skill.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented AgentAssemble, a self-improvement framework that assembles articulated 3D assets from
+part meshes, together with theArtiAssemblybenchmark. Starting from a seed Skill without an assembly
+procedure, the Self-Improvement Loop wrote one with geometric helper tools and no human edit. The
+resulting Skill raises the test fitness from 0.474 to 0.681 on held-out object categories, and it also improves
+assembly with Executor models that took no part in the self-improvement. With the Executor model
+of USDCraft, it recovers all joints of 92.5% of the test objects, against 75.0% for this baseline. The GT-
+based Evaluator and the two-layer regression strategy are what make this improvement reliable, since
+the diagnostics direct the edits and only the edits that help are kept. Our method has limitations, as an
+assembly under S9 takes about two minutes and the result is bounded by the </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm 1 gives the Self-Improvement Loop, and the rest of this subsection states what the pseudocode
+leaves out. Ground-truth files and unredacted Evaluator outputs are held outside the Skill Evolver&#x27;s file
+scope, and an audit of every agent transcript for ground-truth paths runs after each round. The validation
+gate uses K= 3 sessions per object and z= 1.5, and the standard error is that of the 40 per-object differences
+in mean fitness. The champion is run again in every round, and its sessions are pooled over rounds. A
+rejected candidate whose difference is positive with z≥ 0.5 receives three more sessions per object, as does
+the champion, and the decision is repeated on the pooled sessions. This happened once in the run, for
+S5, which remained rejected. After a rejection the next candidate is forked from the champion. The Skill
+Evolver is told of the rejection and still receives </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 9 lists the values plotted in Figure 5 together with the paired comparison with the seed Skill S0 for
+each Executor model on the test split. Every accepted Skill improves on the seed Skill S0 under every model,
+and the gain of S6 and S9 exceeds 2.6 standard errors in all three. Under claude-opus-5-5, Pass Rate stops
+rising after S6 while fitness continues to rise. We also ran S0 and S9 with gpt-6-astra, the model of the
+USDCraft comparison in Section 4.4. It is the strongest of the four Executors under both Skills, and S9 raises
+its fitness by 0.246 ± 0.049 and its Pass Rate from 43.3% to 71.7%. The gain of S9 is therefore of similar size
+under all four models, between 0.165 and 0.256 fitness, although the Skill was improved with gpt-6.1-sol
+only.
+Table 9Test-split results of the seed Skill S0 and the three accepted Skills under four Executor models. The Skills were
+obtained with </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gpt-6.1-sol only, and gpt-6-astra was run with S0 and S9. Fit.: fitness. Pass: Pass Rate in percent. ∆
+is the mean per-object difference in fitness from S0 with its standard error, z is ∆ in standard errors, W/L counts the
+objects whose fitness rises or falls, and∆Pass is in percentage points.
+Executor Skill Fit. Pass∆zW/L∆Pass
+solS 0 0.474 30.0 – – – –
+S3 0.512 34.2+0.038±0.029 1.3 24/15+4.2±5.0
+S6 0.639 45.8+0.165±0.036 4.6 34/6+15.8±5.2
+S9 0.681 52.5+0.207±0.041 5.1 32/8+22.5±5.5
+opusS 0 0.387 18.3 – – – –
+S3 0.471 30.8+0.084±0.042 2.0 24/15+12.5±5.2
+S6 0.496 33.3+0.109±0.041 2.6 30/10+15.0±5.2
+S9 0.552 33.3+0.165±0.034 4.8 32/7+15.0±4.8
+terraS 0 0.316 18.3 – – – –
+S3 0.415 29.2+0.099±0.042 2.4 25/12+10.8±5.4
+S6 0.534 38.3+0.218±0.044 5.0 36/4+20.0±5.3
+S9 0.572 39.2+0.256±0.039 6.5 35/5+20.8±4.7
+astraS 0 0.568 43.3 – – – –
+S9 0.814 71.7+0.246±0.049 5.1 33/7+28.3±7.0</blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section details the variants of Table 3. Each variant is one run of twelve rounds from the seed Skill S0
+with the configuration of Table 4, and it differs from the full method only in what is stated below. Table 12
+gives the test result of the Skills that we evaluated.
+Without regression strategy.Both layers are removed. The Skill Evolver does not test its edits on train objects,
+no candidate is evaluated on the validation split, and the Skill that the Evolver writes in round t is used
+in round t+1 whatever its result. The Evolver edited the Skill in every round, with two or three edits per
+round. This variant has no champion, so Table 3 reports its Skill of round 9, the round in which the full
+method wrote its final champion, and Table 12 adds the Skills of rounds 3 and 6. The train fitness reaches
+0.594 in round 3 and 0.605 in round 7 and then falls to 0.524 in the last round, </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whereas the full method
+ends at 0.698. The same course appears on the test split. The Skills of rounds 3 and 6 improve over S0 by
+0.09 fitness, and the Skill of round 9 is back at the level of S0. Early edits thus help in this variant too, and
+later edits undo the gain because nothing removes an edit that hurts. The Skill also grows without bound,
+to 35.7k characters of Markdown and four helper scripts in round 9, against 9.3k characters and two helper
+scripts forS 9 of the full method.
+Without diagnostics.The Skill Evolver receives the pass predicate and the fitness of every train rollout and
+nothing else. The per-check results and the per-joint records are withheld, and the Evaluator&#x27;s output
+files are moved out of its reach before every turn. Without the diagnostics the failures cannot be grouped
+into clusters, so the Evolver makes one edit per round and tries it on one train object. </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The validation gate
+is unchanged. The gate accepted five of the eleven candidates, in rounds 1, 4, 6, 7, and 8, with paired
+validation gains between 0.045 and 0.098 fitness. On the test split the first two champions lie slightly below
+S0, and the gain arrives with the champions of rounds 7 and 8, whose edits add an image comparison
+registered on the root and a closure check for members with two bearings. The final champion reaches a
+fitness of 0.609 and a Pass Rate of 47.5%, below the 0.681 and 52.5% of the full method. With the score alone,
+the Evolver arrives at related procedures later in the run.
+Human-curated Skill.This Skill keeps the task statement of S0 and adds a written procedure of 12.3k
+characters without helper scripts. It raises the fitness of S0 by 0.067 ± 0.024 and the Pass Rate from 30.0% to
+37.5%. Rest-pose alignment passes in 48.3% of its test sessions, between the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +325,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

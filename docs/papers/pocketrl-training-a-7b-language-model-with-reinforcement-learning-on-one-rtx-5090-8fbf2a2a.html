@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090</h1>
           <p class="hero-copy">Stephen Chung, Wenyu Du</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,324 @@
             <p>It is now common to post-train large language models with reinforcement learning with verifiable rewards (RLVR), but its heavy memory use, and hence high cost, is an important bottleneck for RLVR research and a major expense in training frontier models. We introduce PocketRL, a low-cost, memory-efficient RLVR code b...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides a well-defined technical contribution supported by solid empirical profiling, ablations, theoretical retention bounds, and independent evaluation on standard external benchmarks without circularity.</p>
+      <p>The authors explicitly acknowledge limitations, noting evaluations are restricted to reasoning in the mathematical domain across one model family up to 27B, and that rental-cost calculations depend on external market fluctuations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:47:05.639363+00:00.</p>
+        <p>Coverage: 58782 of 58782 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PocketRL: Training a 7B Language Model with
+Reinforcement Learning on One RTX 5090
+Stephen Chung Wenyu Du
+DualverseAI
+It is now common to post-train large language models with reinforcement learning with verifiable
+rewards (RLVR), but its heavy memory use, and hence high cost, is an important bottleneck for
+RLVR research and a major expense in training frontier models. We introducePocketRL, a low-
+cost, memory-efficient RLVR code base that trains a 7B model on a single RTX 5090 and a 27B
+model on only four, without CPU offloading. PocketRL combines two ideas. First, we project each
+layer&#x27;s gradient and optimizer state onto a small basis fitted to the layer&#x27;s input activations by a QR
+factorisation, which we call ActGRA, and show that such a basis retains far more of the gradient than
+the random projections used in prior work. Second, we propose training on 16-bit weights with half
+an </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>extra byte per weight that carries the rounding error, which prevents small updates from being
+lost. The same 16-bit weights are used for inference, which saves further memory. Together, these
+methods reduce memory use for training a 7B model by 84%. This enables us to train a competitive
+7B model in less than 8 hours on a single RTX 5090 for just $4.71, less than 9% of the cost of
+training comparable models. PocketRL also reduces the cost of a 27B training step by more than 77%
+compared with similar code bases. We open-source our PocketRL code base.
+Date:27-Nov-2026
+Correspondence:info@dualverse.ai
+Code:https://github.com/dualverse-ai/pocketrl
+$5 $10 $30 $100 $300 $1,000
+Training cost (USD)
+45
+50
+55
+60
+65
+70
+75
+80
+85
+90MATH-500 accuracy (%)
+Base 7B model before </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>activations instead of being random. The gradient of a layer is a
+weighted sum of the layer&#x27;s activations, and these activations are concentrated in a few directions, so the
+gradient often concentrates in the same directions. Therefore, ActGRA finds these activation directions with
+one QR factorisation and projects the gradient onto them. At rank 128, ActGRA retains 45% of the gradient,
+against 7% for a random projection, and reaches higher accuracy than LoGRA (79.9±0.6% against 77.6±
+0.4% on MATH-500 at update 500, 7B model).
+For the second problem, the 32-bit training weights, we propose to replace the training weights with 16-bit
+ones and to use half an extra byte per weight to store each update at higher precision, so that small updates
+are still retained. Since inference typically uses 16-bit weights, the same 16-bit training weights can be
+used directly for inference, saving a </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Compressing Gradient.We consider how to compress the gradient during the backward pass. Take a linear
+layer with weight matrixW∈R d×k as an example. Its gradient is
+G=
+∑
+t
+gtx⊤t ∈R d×k,(1)
+where the sum runs over all tokenstin the batch,x t∈R k is the layer&#x27;s input activation at tokent, and
+gt∈R d is the gradient of the loss with respect to the layer&#x27;s output at that token. Standard training with
+Adam [9] storesGand two moment buffers of the same size asWfor every matrix, leading to high memory
+usage.
+To reduce memory usage, gradient compression stores the gradient in a lower-dimensional space by projecting
+it alongr≪kdirections. LetQ∈R k×r be the projection basis whose columns are theserorthonormal
+3
+PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
+directions. The coordinates of the projected gradient in the span ofQare
+S=GQ=
+∑
+t
+gt (Q⊤xt)⊤∈R </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>activations&#x27; squared norm as possible usingrorthonormal
+vectors. To that end, we propose ActGRA, which applies the randomized range finder of Halko et al. [10].
+Specifically, we stackNtoken activations drawn from sampled sequences of the current batch into the rows
+ofX fit∈R N×k, draw anr×NmatrixΩof independent standard Gaussian entries, and compute
+Z= (1/
+√
+N) ΩXfit, Z ⊤ =QR.(3)
+Each row ofZmixes the sampled layer activations at random, and so directions that account for more of the
+activations&#x27; squared norm tend to appear more strongly in these mixtures. We can then use QR factorization
+to extract an orthonormal basisQfor the span of these mixtures.
+Theoretical Analysis of ActGRA.To compare projection basesQ, we define the retention ratioρ(Q) =
+∥GQ∥2F/∥G∥2F as the fraction of the squared gradient norm retained by the projection, assuming a nonzero
+gradientGand orthonormal columns </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inQ∈R k×r. A higher retention ratioρ(Q)means that the projection
+keeps a larger share of the gradient&#x27;s squared norm. First we consider a uniformly random basis.
+Proposition 1(Random basis).LetG∈R d×k be any fixed nonzero matrix, and let the orthonormal columns
+ofQ∈R k×r span a uniformly distributedr-dimensional subspace ofRk. Then the expected retained fraction
+satisfies
+E[ρ(Q)] = rk.
+This shows that whenris much smaller thank, a random basis discards most of the gradient&#x27;s squared norm
+on average.
+Next we consider the activation-fitted basis in ActGRA. Collecting all tokens in the batch intoNrows, we
+stack the layer activations inX∈RN×k and the matching output gradients inΓ∈RN×d, so thatG= Γ⊤X.
+Let∥Γ∥ op denote the spectral norm ofΓ, and letσ1(X)≥σ 2(X)≥...denote the singular values ofX.
+Proposition 2(Fitted basis).Suppose we computeQby applying Eq.(3)to all activations in the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>batch
+(Xfit =X). If the batch is fixed withG̸= 0and the integer1≤q≤r−2counts the leading activation
+directions used for comparison, then the expected retained fraction satisfies
+E[ρ(Q)]≥1− ∥Γ∥2op
+∥G∥2F
+r−1
+r−q−1
+∑
+j&gt;q
+σj(X)2.
+Ifrank(X)≤r, thenρ(Q) = 1almost surely.
+Intuitively, the result shows that the fraction retained by the activation-fitted basisQdepends on how
+concentrated the activations are. If the activations vary mainly along a few directions, then random Gaussian
+combinations of the activations mostly lie along those same directions, and the QR factorisation gives a basis
+Qthat tends to capture those directions. ActGRA can therefore retain most of the gradient&#x27;s squared norm
+on average, provided the output gradients give little weight to the activation directions thatQmisses.
+Appendix A provides the proofs, and Section 3.3 reports measurements across layers.
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With the small learning rates typically used in RLVR, a small optimizer update can vanish if we use BF16
+weights, since rounding may map the updated weight back to its old value [11]. Standard mixed-precision
+training avoids this loss by keeping an FP32 master copy of each weight [12]. In PocketRL, we keep each
+weight in BF16 and save the rounding difference in a low-bit remainder. Adding this remainder to the next
+update lets small changes accumulate across steps.
+Concretely, for a single weight at stept, letwt be its BF16 value and∆wt its update from Eq. (5). Let
+h(w)be the gap between adjacent BF16 numbers at the magnitude ofw. We store the rounding difference
+as a signed four-bit countnt, where each count representsh(wt)/16. Starting withn0 = 0, we add the saved
+difference and the new update in FP32, then round the sum to BF16:
+ut =w t + nt16h(wt) + ∆wt, w t+1 = </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>roundBF16(ut).(7)
+The difference left over isut−w t+1. We express this difference in units ofh(wt+1)/16and stochastically
+round to an integer (sround) [13]:
+nt+1 = sround
+(16 (ut−w t+1)
+h(wt+1)
+)
+,
+which is then used in the next update in Eq. (7). We store the four-bit countnt alongside the 16-bit weight,
+for a total of 2.5 bytes per weight.
+We combine ActGRA and this quantized rounding remainder in the PocketRL code base. Training and
+inference share the same weights to save further memory. Together, they lower the persistent memory cost
+of training a 7B model by 84%, from 113GiB to 18GiB (Table 1).
+5
+PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
+Table 1: Memory budget for RLVR on Qwen2.5-Math-7B.
+Standard Training PocketRL
+Inference weights (16-bit) 14.19GiB shared
+Training weights (16-bit) 14.19GiB 14.19GiB
+Master weights (32-bit) 28.37GiB </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first evaluate the training speed and cost of PocketRL on Qwen2.5-Math-1.5B, Qwen2.5-Math-7B, and
+Qwen3.8-27B. We compare it with five public RLVR codebases, Oat [14], verl [15], OpenRLHF [16], LoGRA
+[5], and TRL [17], on the same RL step with 16 prompts and eight sampled answers per prompt (Table 2).
+Due to the significant memory reduction, PocketRL is able to train the 7B model on one RTX 5090 and the
+27B model on four, without CPU offloading. The other codebases require at least two RTX 5090s at 7B or
+four H100s at 27B.
+At 7B on a single H100, PocketRL completes 100 RL updates in 1.8 hours, 61% less time than the 4.6 hours
+required by TRL, the next-fastest codebase. At 27B, PocketRL takes 4.3 hours on four H100s, 9% more
+time than LoGRA takes on eight H100s (3.9 hours). Switching to RTX 5090s, which have less memory and a
+lower price, further reduces the cost of PocketRL by 72% at </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>7B and 51% at 27B. This brings the cost of 100
+steps to $1.40 at 7B and $23.59 at 27B. These costs are 78% and 77% below the next cheapest configurations,
+Oat at $6.42 for 7B and LoGRA at $102.82 for 27B.
+Table 2: Cost and memory of 100 RL steps.Each code base uses the smallest number of GPUs, up to eight,
+that completes an update. Time and USD are for 100 RL steps of the same workload.†CPU offloading.
+Qwen2.5-Math-1.5B Qwen2.5-Math-7B Qwen3.8-27B
+Code base GPUs
+Peak
+GiB/GPU
+Time
+(h) USD GPUs
+Peak
+GiB/GPU
+Time
+(h) USD GPUs
+Peak
+GiB/GPU
+Time
+(h) USD</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RTX 5090
+PocketRL (ours)1 14.31.8 1.171 22.52.2 1.404 27.69.1 23.59
+Oat 1 30.6 † 3.0 1.95 2 31.3 † 5.0 6.42 OOM on 8
+verl 1 23.3 † 3.4 2.18 4 31.4 † 4.8 12.45 OOM on 8
+OpenRLHF 1 30.1 † 3.6 2.33 2 31.2 † 5.9 7.58 OOM on 8
+LoGRA 2 17.6 2.3 2.96 4 31.0 3.0 7.63 OOM on 8
+TRL 1 24.4 2.5 1.62 2 31.4 † 12.1 15.67 OOM on 8
+H100
+PocketRL (ours)1 14.40.9 2.671 22.51.8 4.994 73.9 4.347.87
+Oat 1 51.4 1.1 3.08 1 48.2 † 4.9 13.87 OOM on 8
+verl 1 30.4 † 2.3 6.37 1 78.3 † 5.8 16.29 8 67.2 † 13.1 343.22
+OpenRLHF 1 34.2 † 2.1 5.99 1 46.3 † 10.5 29.46 4 75.6 † 16.7 187.83
+LoGRA 2 69.2 2.8 16.01 2 69.4 9.3 52.30 8 71.93.9102.82
+TRL 1 41.2 1.8 4.96 1 78.6 4.6 12.94 8 38.8 † 6.6 174.09</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train Qwen2.5-Math-1.5B and Qwen2.5-Math-7B [18] from their public weights, and Qwen3.8-27B [19]
+as a scaling test. We train on 8,552 level 3–5 problems from MATH [20] after excluding our held-out
+problems. We use our PocketRL codebase with Dr. GRPO [3] as the base RL algorithm for all main runs,
+each with three seeds. We compare how gradients are compressed and the respective optimizers, including
+6
+PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
+ActGRA (with the optimizer in Section 2.1), LoGRA (with its proposed RowAdam optimizer), and Dense
+(uncompressed gradients with standard Adam). For LoGRA, we also use the authors&#x27; predicted-KL controller
+to stabilize training by adjusting the step size according to the predicted KL divergence between the old and
+updated policies. All 1.5B and 7B runs use one RTX 5090, except Dense at 7B, which requires more </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory
+and uses two H100s. We report avg@8, the fraction of correct answers across eight samples per question
+at temperature 1, on six mathematics test sets. Appendix C gives the hyperparameters and experimental
+details.
+Figure 4 shows the learning curves. All three methods improve gradually, with ActGRA performing slightly
+better than the other two. Table 3 shows the final-step results. Across the six mathematics test sets at
+1.5B, ActGRA finishes at 32.9% (±0.2), compared with 32.5% (±0.2) for LoGRA and 30.3% (±0.2) for
+Dense. At 7B, ActGRA finishes at 43.0% (±0.2), compared with 41.8% (±0.3) for LoGRA and 40.1%
+(±0.7) for Dense. Surprisingly, we observe at both 1.5B and 7B that Dense performs worse than ActGRA.
+We hypothesize that restricting each update to a low-rank subspace reduces fitting to noise in the sampled
+rewards and helps generalization; similar performance gains from </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>low-rank gradient projection have been
+observed in previous work [7]. Altogether, these results suggest that ActGRA compresses gradients with no
+observed performance loss compared with dense training.
+We also compare our trained models with other released RLVR models trained from the same base model.
+Averaged across the six mathematics test sets, PocketRL-1.5B scores 32.9%, compared with the released 1.5B
+mean of 33.2%, and PocketRL-7B scores 43.0%, compared with the released 7B mean of 42.1%. Despite this
+similar performance, the training cost differs: training the 1.5B model with PocketRL costs $5.31 and the
+7B model $4.71, while the next cheapest released models cost 18.7×and 11.5×as much, demonstrating the
+cost efficiency of PocketRL.
+For the scaling test, we train Qwen3.8-27B for 100 steps. 27B ActGRA improves on the base model by
+13.5 percentage points on MATH-500, from 80.85% to </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Gradient retention.We then analyze how much of the squared gradient norm ActGRA retains compared
+with the random projection used in LoGRA, on the 1.5B model (Figure 5a). At rank 128, LoGRA&#x27;s random
+projection retains 7.3%, close to the 7.35% predicted by Proposition 1. In contrast, ActGRA retains 45.5%,
+consistent with our theoretical analysis that it retains a larger portion of the gradient. As expected, the
+gradient retention ratio increases with rankrfor both methods, though LoGRA requires rank 512 to achieve
+a similar retention ratio to ActGRA at rank 32.
+To isolate the effect of the projection basis on downstream performance, we perform additional training
+by replacing only the basisQin ActGRA with the random projection used in LoGRA, without adding
+LoGRA&#x27;s predicted-KL controller. Figure 5b shows the learning curves. At update 500, MATH-500 avg@8
+accuracy falls from 68.2% to 55.4% </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on the 1.5B model. This indicates that ActGRA&#x27;s fitted basis improves
+downstream performance over a random basis without requiring an extra predicted-KL controller to stabilize
+learning.
+Quantized Rounding Remainder.To evaluate BF16 training weights with the quantized rounding remainder,
+we compare four matched runs using BF16 with an eight-bit or a four-bit remainder, plain BF16, and FP32
+master weights (Figure 5c). Removing the four-bit remainder reduces MATH-500 avg@8 accuracy from
+69.05% to 60.9% at step 500, showing its importance for accumulating small updates. BF16 weights with a
+four-bit remainder, BF16 weights with an eight-bit remainder, and FP32 master weights all perform similarly,
+suggesting that a four-bit remainder is sufficient to compensate for the lost precision.
+7
+PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
+0 100 200 300 400 500 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Math
+500
+AIME
+2024
+AIME
+2025
+AMC
+2023
+Minerva
+Math
+Olympiad
+Bench Average
+Est. Cost
+(USD)
+Mem.
+(GiB)
+Train
+time (h)
+Qwen2.5-Math-1.5B
+Base model 21.9 2.5 1.7 16.3 5.4 12.6 10.0 – – –
+Dense 64.5 (0.3)13.2 (0.9)5.7 (0.6) 44.5 (0.4) 24.8 (0.3) 29.3 (0.2) 30.3 (0.2) 6.53 25.6 10.1
+LoGRA 69.2 (0.4) 12.1 (2.1) 7.6 (0.5) 45.2 (0.6)27.7 (0.5)32.8 (0.2) 32.5 (0.2) 5.66 27.4 8.8
+ActGRA70.0 (0.5)10.8 (0.7)8.5 (0.8) 47.5 (0.7)27.1 (0.3)33.8 (0.4) 32.9 (0.2) 5.31 15.8 8.2
+Released models (1.5B)
+Oat-Zero [3] 71.3 19.2 7.1 53.4 29.9 34.3 35.9 99 – –
+ExGRPO [21] 66.8 10.4 10.8 38.4 25.3 30.9 30.4 689 – –
+Mean 69.0 14.8 9.0 45.9 27.6 32.6 33.2 394 – –
+Qwen2.5-Math-7B
+Base model 30.2 10.8 2.5 20.0 7.2 9.5 13.4 – – –
+Dense 76.1 (0.4) 22.2 (1.6) 9.3 (0.9) 60.6 (1.6) 33.7 (0.6) 38.7 (0.2) 40.1 (0.7) 46.42 74.5 7.8
+LoGRA 77.6 (0.4)24.4 (1.0)11.7 (0.4) 61.7 (0.7) 34.8 (0.8) 40.6 (0.6) 41.8 (0.3) 7.93 31.3 </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>12.3
+ActGRA79.9 (0.6)23.9 (2.2)12.5 (0.9) 63.2 (1.3) 36.4 (0.5) 42.0 (0.5) 43.0 (0.2) 4.71 22.5 7.3
+Released models (7B)
+RePO-Zero [22] 74.1 16.7 9.6 59.7 33.0 36.9 38.3 54 – –
+Oat-Zero [3] 79.4 35.4 11.2 65.6 36.4 42.1 45.0 112 – –
+SimpleRL-Zoo [4] 76.3 24.2 11.2 61.2 34.8 38.9 41.1 788 – –
+PRIME-Zero [23] 80.8 18.3 15.0 59.4 40.1 41.3 42.5 1077 – –
+ExGRPO [21] 82.7 25.8 15.0 63.1 38.1 46.3 45.2 944 – –
+GPG-Zero [24] 72.9 23.8 10.4 63.1 33.8 37.7 40.3 613 – –
+Mean 77.7 24.0 12.1 62.0 36.0 40.5 42.1 598 – –
+Qwen3.8-27B
+Base model 80.8 25.8 25.4 66.6 41.2 47.4 47.9 – – –
+ActGRA 94.3 (0.4) 51.1 (1.9) 44.3 (0.4) 86.4 (1.9) 49.8 (0.7) 62.5 (0.4) 64.7 (0.3) 23.53 31.1 9.1
+9
+PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate our training checkpoints every 50 updates on the six mathematics test sets in Thinker&#x27;s evalua-
+tionsuite[26]: MATH-500[33], AIME2024, AIME2025, AMC2023, MinervaMath[34], andOlympiadBench
+[35], comprising 1,547 test questions in total. At each checkpoint, every question receives one greedy response
+and eight independently seeded sampled responses (temperature 1, top-p1) generated with the Qwen-Math
+prompt at 1.5B and 7B and the native chat template at 27B, a 3,000-token response cap, and a 4,096-token
+context window. All responses are graded with the Dr. GRPO boxed-answer grader [3], and the six-set mean
+is the unweighted average across the six mathematics test sets. We evaluate each released checkpoint with
+its authors&#x27; training prompt.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We analyze how concentrated the input activations are across the base model and two trained checkpoints.
+Figure 7a shows the activation retention ratio—the fraction of the squared activation norm captured along
+the leading directions of the activations. On average, the leading 128 directions already capture 67.7% of the
+squared norm, whereas a random subspace of the same dimension is expected to capture only 7.3%. This
+concentration supports the use of an activation-fitted projection in ActGRA.
+We then investigate whether capturing the activations also captures the gradient. Because weight gradients
+are weighted sums of input activations, a subspace could in principle capture a large portion of the activations
+whilemissingthegradientiftheupstreamgradientsgivelittleweighttothosedirections. Inpractice, however,
+a basis that captures more of the activations generally also captures more of </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the gradient. Figure 7b shows
+a Pearson correlation of 0.94 between the activation and gradient retention ratios across 42 weight matrices,
+each averaged over six measurements. This relationship supports using activations alone to choose directions
+that also retain the gradient.
+18
+PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090
+Finally, Figure7cplotsthe252individualgradientretentionratiomeasurementspermethodforActGRAand
+a random basis across weight matrices. ActGRA exhibits a larger standard deviation in gradient retention
+than the random basis (18.6 vs. 2.4 percentage points), plausibly because the concentration of activations
+varies across weight matrices. Nonetheless, ActGRA retains a much larger portion of the gradient on average
+than the random basis (45.5% vs. 7.3%).
+16 32 64 128 256 </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this section, we explain how we measure the gradient retention ratio in Figure 5a and Figure 7b and 7c.
+We evaluate Qwen2.5-Math-1.5B at updates 0 (the base model), 50, and 250. For each checkpoint, we
+sample two batches of 16 prompts with eight responses per prompt, run a backward pass, and accumulate
+the full weight gradients in FP32. We measure the query, key, value, attention-output, gate, up, and down
+projections in transformer blocks 0, 4, 10, 14, 22, and 27, giving 42 weight matrices.
+At each rankr, we fit the ActGRA basisQto one batch using the proposed method and measure retention
+on the other batch as∥GQ∥2F/∥G∥2F, whereGis the full weight gradient, then do the same in reverse order.
+For random projection, we orthonormalizerrandom sign vectors. At each rank, we average the individual
+retention ratios over 42 weight matrices, three checkpoints, and both batches.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We perform an additional hyperparameter sensitivity analysis on Qwen2.5-Math-1.5B, reporting MATH-500
+avg@8 accuracy in Table 6. First, decreasing the ActGRA rank from 128 to 32 leads to a minor performance
+drop from 68.2% to 67.7%. We also vary the learning rate. Increasing the default (10−6) fourfold yields
+similar final performance (68.8%), whereas increasing it further causes accuracy to deteriorate substantially
+(51.7% at10−5). Finally, using the predicted-KL controller proposed in LoGRA with ActGRA leads to worse
+performance at 65.9%.
+We also evaluated LoRA in our PocketRL codebase. At each method&#x27;s best tested learning rate, LoRA
+performs similarly to ActGRA (68.8% vs. 68.8%, Table 6). In the 7B PocketRL profile at matched rank 128,
+LoRA uses substantially more memory. LoGRA also reports higher peak training memory for LoRA than
+for LoGRA [5]. LoRA runs out of memory on a single </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our empirical evidence is limited to six mathematics test sets evaluated on one model family at the 1.5B, 7B,
+and 27B scales. Evaluating even larger models would be valuable, but it was beyond our available resources.
+The cost savings also depend on GPU rental prices and availability, both of which fluctuate and are outside
+our control.
+20</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +390,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +406,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-11-27</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-11-30 14:51:34</li><li>Last seen by Paper Scout: 2026-12-12 20:19:10</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-11-27</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-11-30 14:51:34</li><li>Last seen by Paper Scout: 2026-12-13 01:38:30</li></ul>
             <ul><li>arXiv: 2611.37942</li><li>arXiv IDs: 2611.37942</li><li>Hugging Face Daily Papers IDs: 2611.37942</li></ul>
           </section>
           <section class="detail-panel">

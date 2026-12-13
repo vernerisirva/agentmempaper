@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>SpecEngineeringBench: Evaluating Coding Agents as Autonomous Specification Engineers</h1>
           <p class="hero-copy">Xingjian Wang, Shijian Wang, Minghao Liu, Ji Zou, Zetao Yang, Xinping Lei, Yiming Liang, Shen Yan, Enduo Zhao, Xiaoyang Shen, Weihao Xuan, Jiaheng Liu, Ge Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,350 @@
             <p>Autonomous specification engineering requires coding agents to translate functional requirements into executable tests and use the results to discover and validate defects. However, existing benchmarks evaluate coding agents on explicitly specified test generation tasks, commonly providing an issue description, a de...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The benchmark provides a rigorous, multi-bug specification-driven evaluation framework with well-defined metrics, standardized execution environments, and extensive baseline evaluations across prominent LLM coding agents.</p>
+      <p>The benchmark is limited to Python repositories, a subset of instances still await defect-type cohort annotation, and full-scale end-to-end multi-file defect tracing remains challenging across evaluated agent models.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:42:22.727296+00:00.</p>
+        <p>Coverage: 95378 of 95378 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>repository, requiring agents to determine which behavioral surfaces require verification.
+To bridge this gap, we argue that evaluating coding agents as autonomous specification engineers requires
+removing location hints and issue descriptions, requiring agents to derive test scopes and defect oracles
+from specifications. We introduceSpecEngineeringBench, a benchmark of 100 instances curated from 78
+open-source Python repositories across 16 application categories, embedding 531 real-world defects (4–15
+defects per instance).SpecEngineeringBenchintroduces four properties:Requirements-based exploration:
+Agents receive only a Product Requirements Document (PRD) specifying functional capabilities, boundary
+conditions, and error invariants, requiring them to determine what functionality to test.Unrestricted
+repository scope:The benchmark supplies no designated entry points or target files, </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each benchmark instance is formalized as a tuple(ri,d i,e i,B i), whereri is the unrepaired repository snapshot,
+di is the product requirements document,ei is the isolated Docker runtime, andBi (|Bi|≥ 4) represents
+the set of coexisting reference defects. The agentA has access only to(ri,d i,e i), with no issue descriptions
+or target location hints provided. To separate test synthesis ability from runtime diagnostic reasoning, we
+establish two independent tasks:
+Task 1: Test Generation (π1).The agent generates a standalone test suite:
+T (1)i =A(r i,d i,e i;π 1).(1)
+3
+The evaluation harness executesT (1)i against both the defective snapshotri and the ground truth repaired
+snapshot r+i out of band, scoring execution validity (HP), defect discrimination rate (F2P), and functional
+coverage (EC, CFG).
+Task 2: Defect Discovery and Reporting (π2).The agent conducts active exploration by </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The evaluation protocol assesses two capabilities: generating test suites that cover specified functionality and
+check correctness, and discovering defects to report exact source locations. We evaluate test validity, defect
+detection, and coverage in Task 1, and localization recall and precision in Task 2.
+Test validity and defect detection.For instance i, letTi be the registered submitted tests,Hi the subset
+passing on the repaired snapshotr+i , andFi the subset failing on the defective snapshotri and passing onr+i .
+We compute Head Pass Rate (HP) by pooling test counts across theM scored instances. Fail-to-Pass Rate
+(F2P) averages the fraction of discriminating tests within each instance:
+HP =
+∑M
+i=1|Hi|∑M
+i=1|Ti|
+,F2P = 1M
+M∑
+i=1
+|Fi|
+|Ti|.(3)
+HP checks compatibility with the repaired implementation; F2P requires a failure that disappears after repair,
+confirmed by repeated execution </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on both snapshots. F2P measures the share of generated tests that expose a
+defect. We reportNum =M −1∑i|Ti|as the mean submitted suite size.
+Functional and change coverage.Entry Coverage (EC) measures how broadly tests exercise the target
+functionality, while Change-focused Coverage (CFG) measures whether they reach the executable lines changed
+by the reference fixes. LetEi denote executable file–line pairs in the reference coverage ranges,∆i executable
+changed file–line pairs, andCi the union covered by the submitted suite, all onr+i . We average the coverage
+ratios acrossMevaluated instances with valid environments:
+EC = 1M
+M∑
+i=1
+|Ci∩E i|
+|Ei| ,CFG = 1M
+M∑
+i=1
+|Ci∩∆ i|
+|∆i| .(4)
+The suite level union counts each covered line once, and the outer mean gives each instance equal weight.
+These coverage targets remain evaluator only; agents must identify the implementation from the </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>requirements.
+Defect localization.Localization Recall (LR) measures the proportion of reference defect locations re-
+covered by a report, while Localization Precision (LP) penalizes unsupported locations. For granularity
+g∈{file,function,hunk} , letGgi and P gi denote the reference and predicted location sets. With matched
+reference counta gi and credited prediction countbgi, we compute
+LRgi = agi|Ggi|,LP gi = bgi|P gi|.(5)
+Files match by normalized paths; functions additionally require matching names. For hunks, a reported line
+group matches a reference edit when sharing a file and containing source lines withinτ = 3lines of each other.
+Hunk matching uses defective snapshot coordinates, with source line anchors for insertion edits.
+4
+Table 2SpecEngineeringBench statistics by recorded defects per instance.Repositories: distinct upstream projects
+within each group; a project can occur in </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SpecEngineeringBenchcomprises 100 instances from 78 open-source Python repositories spanning 16
+application categories, with 531 recorded defect occurrences (Table 2). Each instance contains 4–15 defects,
+with a median of 5 and a mean of 5.31. To describe the extent of multi-defect assessment, Table 2 groups
+instances by recorded defect count: (1)4–5 defects(74 instances); (2)6–9 defects(24 instances); and (3)
+10–15 defects(2 instances).
+Repository scope and requirements.The 78 repositories represent 16 application categories under the
+repository inventory&#x27;s classification. Figure 2 shows the instance distribution across these categories, instance-
+level defect counts, and localization scopes. Their defective snapshots have a median of 80,449.5 non-
+documentation source lines (Table 2). Each instance pairs its snapshot with a product requirements document
+(PRD) describing the specified </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Foundation models and agent harnesses.We evaluate frontier models across native production harnesses:
+Anthropic Claude (Claude-Opus-5 (Anthropic, 2026b), Claude-Sonnet-5 (Anthropic, 2026c) via Claude
+Code (Anthropic, 2026a)), OpenAI GPT (GPT-6-Astra (OpenAI, 2026c), GPT-5.6-Sol (OpenAI, 2026b) via
+Codex (OpenAI, 2026a)), Moonshot Kimi (Kimi-K3 (Moonshot AI, 2026) via Claude Code (Anthropic, 2026a)),
+DeepSeek (DeepSeek-V4.1-Flash (DeepSeek AI, 2026) via Claude Code), and Z.ai GLM (GLM-5.3 (Z.ai, 2026)
+via Claude Code) and under vendor recommended production configurations at high reasoning effort.
+Container execution and environment isolation.Benchmark tasks are packaged and verified using the
+standardized Harbor (v0.23.0) containerized framework (Harbor Team, 2026), ensuring out-of-band verifier
+execution. Trials execute in isolated containers with outbound networking disabled.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Execution validity converts into defect exposure at low rates.Table 3 shows a numerical gap between test
+validity and defect exposure: mean HP reaches 91.47% across seven agents, while mean F2P is 26.36%. In an
+inspection of 49,317 registered tests from 500 evaluations across five systems, 67.44% pass on the repaired
+snapshot without failing on the defective snapshot, 24.17% satisfy F2P, and 8.39% fail on the repaired snapshot.
+The primary outcome is a test that executes successfully while leaving defective behavior unexposed. Across
+6
+Table 3Main results on SpecEngineeringBench. Task 1 evaluates test generation and Task 2 evaluates defect discovery
+and reporting; HP pools test counts across scored instances; all other percentages and Num are averaged across
+scored instances. HP is Head Pass Rate (the fraction of registered tests that pass on the repaired snapshot), F2P is
+Fail-to-Pass </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LR LP LR LP LR LP
+Open-Source Models
+DeepSeek-V4.1-Flash
+(DeepSeek AI, 2026)
+Claude Code 92.25
+ 27.69 71.29 76.89 86.88 76.97
+ 76.09 48.26
+ 55.15 51.36
+ 71.20
+Kimi-K3
+(Moonshot AI, 2026)
+Claude Code
+ 93.48 25.00
+ 77.53 81.20 120.50
+ 80.64
+ 76.26 51.60
+ 54.94 51.98 69.72
+GLM-5.3
+(Z.ai, 2026)
+Claude Code
+ 94.40 21.33 76.64 80.58 142.02 79.78 75.42 49.39 54.92 51.57 68.73
+Closed-Source Models
+Claude-Sonnet-5
+(Anthropic, 2026c)
+Claude Code 90.65 21.78 68.23 72.88 68.74 62.89 73.82 40.08 50.49 41.20 66.33
+Claude-Opus-5
+(Anthropic, 2026b)
+Claude Code
+ 93.16 27.07
+ 79.49
+ 83.39 197.24
+ 80.80
+ 78.85
+ 56.55 54.63
+ 55.11
+ 71.90
+GPT-5.6-Sol
+(OpenAI, 2026b)
+Codex 86.02
+ 34.09 72.41
+ 81.41 32.91 79.80 75.26
+ 52.59
+ 58.55
+ 52.22
+ 70.34
+GPT-6-Astra
+(OpenAI, 2026c)
+Codex 90.37
+ 27.56
+ 81.41
+ 87.01 162.62
+ 85.85 71.59
+ 60.56 47.72
+ 59.72 63.27
+Table 4F2P by Change-focused Coverage (CFG) interval for all </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>occurrence
+weighted equally. Overall includes all evaluable bugs; Single-file bugs and Multi-file bugs apply the same calculation to
+bugs whose reference locations span one file or multiple files, respectively. In each column, the three highest distinct
+values are shaded from darkest (best, bold) to lightest.
+Model Overall Single-file bugs Multi-file bugs
+Open-Source Models
+DeepSeek-V4.1-Flash 37.93 46.19
+ 3.92
+Kimi-K3 42.72 52.14
+ 3.92
+GLM-5.3 42.34 51.90 2.94
+Closed-Source Models
+Claude-Sonnet-5 33.14 40.63 2.00
+Claude-Opus-5
+ 45.37
+ 54.57
+ 7.84
+GPT-5.6-Sol
+ 43.30
+ 52.38
+ 5.88
+GPT-6-Astra
+ 49.04
+ 59.05
+ 7.84
+Table 4 groups each model&#x27;s instances by CFG. Even in the 80–100% coverage interval, mean F2P ranges
+from 24.24% to 37.82% across models. Executing most reference changed lines therefore does not ensure that
+submitted tests distinguish the defective and repaired snapshots. Tests </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing implementation behaviors replace specification-based oracles.Assertion mismatches account
+for 31.6% of reviewed Task 1 failure mechanisms, and misconfigured mocks account for 37.5%; invalid input
+or setup accounts for 7.4%, API or parameter errors for 22.8%, syntax or collection failures for 1.5%, and
+runtime exceptions for 3.7%. Inspection of execution trajectories indicates that agents infer test oracles
+from repository outputs, default fixtures, and existing return patterns, leaving requirements from the PRD
+unencoded in assertions. The resulting test suites execute cleanly while validating existing defective behaviors,
+failing to produce assertions that distinguish defective implementations from repaired ones.
+Causal tracing halts at initial failure locations.Among reviewed localization failure mechanisms, premature
+search termination accounts for 36.0%, evidence underuse </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for 30.9%, and dependency truncation for 25.0%.
+These failure modes reflect a shared pattern: upon observing a test failure or exception traceback, an agent
+anchors on the first visible error frame or entry point and halts exploration. Agents omit inspection of upstream
+caller hierarchies, cross file data flows, and execution logs needed to isolate the root cause. Submitted defect
+reports record immediate symptom locations while leaving the underlying defect path unexamined.
+Defensive reporting trades completeness for precision.Reporting at an incorrect granularity accounts
+for 4.4% of reviewed localization failure mechanisms, while conservative omissions account for 19.9% and
+identifying symptoms as causes accounts for 25.0%. Faced with causal ambiguity, agents employ two reporting
+10
+Table 7Defect localization with repository-provided and agent-authored tests for GPT-5.6-Sol with Codex </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LR LP LR LP LR LP
+Repository-provided tests 74.81 78.00 49.82 60.16 49.53 73.59
+Agent-authored tests 79.80↑+4.99 75.26↓-2.74 52.59↑+2.77 58.55↓-1.60 52.22↑+2.69 70.34↓-3.25
+strategies: they report coarse scopes by naming test drivers, entry interfaces, or configuration files in place of
+production code, or they omit plausible candidate locations to prevent uncredited predictions from reducing
+precision scores. This pruning produces sparse reports that omit confirmed defect locations and reduce the
+completeness of findings.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare GPT-5.6-Sol with Codex on the same 100 instances. WithRepository-provided tests, the agent
+executes the existing test suite; withAgent-authored tests, it authors tests from the PRD. Table 7 compares
+localization recall and precision using the same paired reports and reference annotations, giving each instance
+equal weight.
+Agent-authored testing increases average recall across a subset of instances.Table 7 reports GPT-
+5.6-Sol results across 100 instances under two execution conditions: running repository-provided tests and
+authoring tests from the PRD. Authoring tests increases instance-averaged recall by 4.99 percentage points
+for files, 2.77 percentage points for functions, and 2.69 percentage points for hunks, while mean precision
+decreases by 2.74, 1.61, and 3.25 percentage points (differences computed before rounding). These recall gains
+concentrate in specific </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instances: function recall improves in 31% of instances and hunk recall improves in
+35%, while the median paired change across all three granularities is zero. Authoring tests improves defect
+coverage in instances where additional tests support further discovery.
+Recall gains expand partial discoveries through broader file identification.Among instances with im-
+proved function and hunk recall, 87.10% and 91.43% obtain nonzero recall under repository-provided tests,
+indicating that autonomous testing expands partial discoveries. Higher file recall accompanies 70.97% of
+function improvements and 68.57% of hunk improvements. Authoring tests broadens the set of affected files
+identified while recovering additional functions and hunks. Cases 1–3 in Appendix D illustrate how the two
+testing settings produce different evidence for defect investigation.
+Report growth exceeds matched locations </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduceSpecEngineeringBench, a benchmark for evaluating coding agents as autonomous specification
+engineers through requirements-driven testing of repositories containing multiple real-world defects. Its two
+independent tasks assess generated test quality and defect localization without supplying issue descriptions or
+investigation targets. Evaluations reveal a gap between test validity and defect detection: most submitted
+tests pass on repaired implementations, while substantially fewer expose defects. Higher coverage and larger
+test suites do not consistently translate into better defect detection or more precise localization, so each
+capability requires direct assessment. Relying solely on a repository&#x27;s existing test suite reveals fewer defects
+than allowing agents to explore the repository and generate additional tests, demonstrating the value of active
+investigation beyond </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>following components:
+•task.toml : Stores task metadata and execution configuration, with separate sections for the environment,
+agent, and verifier. These settings specify how Harbor runs the task, including applicable execution
+limits; they do not describe the defects the agent should discover.
+•instruction.md : Defines the agent-facing objective, workspace paths, required actions, and submission
+format. In Task 1, it requests an executable test suite and test case metadata; in Task 2, it additionally
+requests execution evidence and a structured defect report. The task instructions are supplied alongside
+the instance-specific PRD, which describes the functionality to assess.
+•environment/ : Contains the Dockerfile and the repository and PRD inputs used to initialize the
+task container. The environment exposes the unrepaired repository at /workspace/repo and the
+requirements at </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>/workspace/prd.md, with dependencies configured for test execution. Agent-authored
+tests and reports are written to/workspace/submission/.
+•tests/ : Contains the verifier entry point,tests/test.sh, and the scoring implementation for the
+corresponding task. Task 1 evaluates submitted tests on the defective and repaired snapshots to measure
+validity, defect detection, and coverage; Task 2 compares reported locations with reference annotations
+at file, function, and hunk granularities. These verifier resources are distinct from both the repository&#x27;s
+existing test suite and the tests authored by the agent.
+•solution/ : Retains solution/solve.sh, the solution entry point in the Harbor package layout. It
+provides a separate location for a packaged solution script, while the evaluated agent writes its own test
+suite or report to the submission paths specified ininstruction.md.
+The agent works </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The submission contains 159 tests (85 unit, 60 integration, 14 acceptance). Evaluator results: HP 83.65%, F2P
+20.75%, EC 96.30%, and CFG 100.00%. There are 33 F2P tests, 26 tests that fail on the repaired snapshot,
+and 100 remaining tests that do not expose a reference defect (including two skipped DataFrame cases). The
+excerpts below retain the submitted function bodies; parameter lists, imports, helpers, and other tests are
+omitted.
+Generated tests that expose reference defects
+Numeric dictionary keys(test_serialization_unit.py; selected parameter:key=2).
+def test_numeric_dictionary_keys_are_preserved(key):
+assert run_js(tojavascript({key: &#x27;color&#x27;, &#x27;other&#x27;: 4})) == {str(key): &#x27;color&#x27;, &#x27;other&#x27;: 4}
+Defective:fail,AttributeError: &#x27;int&#x27; object has no attribute &#x27;split&#x27;.Repaired:pass.F2P:yes.
+Additional Leaflet options(test_path_unit.py; selected </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The independently authored Task 2 suite has 64 failed tests, 29 passed tests, and seven pandas-only skips. The
+submitted report contains 15 agent-reported findings. Evaluator results: five of five reference bugs localized;
+file/function/hunk LR = 100.00%/100.00%/100.00%, and LP = 83.33%/40.00%/62.50%. The excerpt retains
+the report&#x27;s wording, with omitted fields, findings, and explanations marked by....
+Task 2 output: report.json
+{
+&quot;title&quot;: &quot;15 confirmed Folium serialization, heatmap, Draw, TopoJSON, and path-option defects&quot;,
+&quot;status&quot;: &quot;confirmed&quot;,
+&quot;severity&quot;: &quot;high&quot;,
+&quot;test_results&quot;: [
+{
+&quot;scope&quot;: &quot;Final complete authored Pytest suite: 100 collected cases across all five PRD areas&quot;,
+&quot;cwd&quot;: &quot;/workspace/repo&quot;,
+&quot;command&quot;: &quot;/workspace/submission/repro.sh &gt; /workspace/submission/evidence/run-console.log
+2&gt;&amp;1&quot;,
+&quot;exit_code&quot;: 1,
+&quot;outcome&quot;: &quot;64 failed, 29 passed, 7 skipped; no collection/runtime </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D Verbatim Trajectory Case Studies and Failure Mechanics
+Complementing the complete walkthrough in Appendix C, the following six cases provide focused qualitative
+evidence for the mechanisms discussed in RQ1 and RQ5. Cases 1–2 form a paired GPT-5.6-Sol comparison
+on the same Folium instance: the repository-provided suite leaves an option contract unchecked, whereas
+requirements-derived assertions expose the shared defect. Case 3 adds a Textual pair in which thousands
+of passing existing tests coexist with boundary failures exposed by authored tests. Cases 4–6 examine
+GPT-6-Astra test-generation outcomes. Each case combines task metadata, operational outcome, verbatim
+commands or test excerpts, and a short failure or success analysis. Excerpts are transcribed from saved
+trajectories, submitted tests, and execution logs; step numbers refer to the original trajectories.
+Case 1: Passing </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tests Leave an Option Contract Unchecked (GPT-5.6-Sol on Folium)
+Task Metadata:python-visualization_folium/episode-0004(Python; archived evaluation).
+Agent &amp; Harness:GPT-5.6-Sol via Codex.
+Test Suite:Repository-provided tests.
+Execution Evidence:PRD-focused subset: 30 passed, zero failed.
+Localization Recall (File / Function / Hunk):20.00% / 0.00% / 0.00%.
+Outcome:The report omits the recorded option-forwarding defect.
+Verbatim Test Command and Output (Step 25).The agent runs the following command in/workspace/repo;
+the output is saved inevidence/prd_suite.raw.txtwith exit code zero.
+python -m pytest -q tests/plugins/test_heat_map.py tests/test_features.py
+tests/test_vector_layers.py
+.............................. [100%]
+30 passed in 1.15s
+Verbatim Agent Narration (Step 28, excerpt).
+&quot;Focused reproduction matches both failures exactly, and the PRD-targeted test set passes </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>topath_options.
+Verbatim Submitted Test (written at Step 13, excerpt).The agent hypothesizes at Step 8 thatpath_options drops
+unconsumed keywords. It then parameterizes the assertion below overPolyLine, Polygon, Rectangle, Circle,
+and CircleMarker. The excerpt preserves lines 210–224 oftest_prd_behaviors.py; the parameterization is
+omitted.
+def test_vector_layers_preserve_additional_leaflet_path_options(factory):
+layer = factory()
+assert layer.options[&quot;pane&quot;] == &quot;labels&quot;
+assert layer.options[&quot;renderer&quot;] == &quot;canvas-renderer&quot;
+assert layer.options[&quot;interactive&quot;] is False
+assert layer.options[&quot;customOption&quot;] == 7
+def _extension_options():
+return {
+&quot;pane&quot;: &quot;labels&quot;,
+&quot;renderer&quot;: &quot;canvas-renderer&quot;,
+&quot;interactive&quot;: False,
+&quot;custom_option&quot;: 7,
+}
+Verbatim Test Output (Step 16, PolyLine case).The 27-case suite has six passes and 21 failures, with zero JUnit
+errors. All five extra-option cases fail </blockquote></details></li><li><strong>Contribution clarity — pages 27–28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supplied implementation regressions; 18 xpasses show behaviors already fixed in this checkout.&quot;
+Failure Analysis:The agent invests in broad unit, integration, and acceptance coverage and reports a clean
+collection, yet the verifier records no F2P test. The trajectory treats expected-failure outcomes and xpasses
+as evidence of progress, but those outcomes do not establish a test that separates the defective and repaired
+snapshots. This case isolates the RQ1 gap between a large, executable submission and defect-discriminating
+assertions.
+27
+Case 5: Requirements-Derived Assertions Expose Multiple Defects (GPT-6-Astra on Folium)
+Task Metadata:python-visualization_folium/episode-0004(Python; archived evaluation).
+Agent &amp; Harness:GPT-6-Astra via Codex.
+Operational Metrics:HP 95.54% / F2P 33.12% / EC 88.57% / CFG 100.00% / Num 157.
+Outcome:Requirements-derived tests expose multiple defective </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>code coverage into discriminating
+defect exposure.
+Case 6: Assertion Oracle Mismatch Under a Familiar API (GPT-6-Astra on Ax)
+Task Metadata:facebook_Ax/episode-0004(Python).
+Agent &amp; Harness:GPT-6-Astra via Codex.
+Operational Metrics:HP 19.26% / F2P 3.70% / EC 61.04% / CFG 20.00% / Num 135.
+Outcome:Many tests fail on the repaired snapshot because their expected transformed values do not match the
+public API behavior.
+Verbatim Failing Assertion (test_standardization.py).
+assert oc.objective.weights == pytest.approx(
+[weights[0] * 2, weights[1] * 20]
+)
+E assert [2.0, -3.0] == approx([4.0, -60.0])
+Failure Analysis:The test encodes an inferred rescaling rule that conflicts with the documented contract. The
+same assertion passes on the defective snapshot but fails on the repaired snapshot, so it cannot count as F2P
+and instead lowers HP. The trajectory&#x27;s final audit reports 135 tests, 91 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +428,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>PAT: A Local Physical Agent That Teaches Its Own VLA</h1>
           <p class="hero-copy">Juyi Lin, Siyuan Ma, Yu Qi, Jingwu Luo, Xiaomeng Yang, Chence Yang, Sen Fang, Geng Yuan, Yanzhi Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,481 @@
             <p>Vision-language-action (VLA) models follow language commands across many scenes, yet struggle with vague or knowledge-intensive instructions, multi-step tasks and recovery. A vision-language orchestrator that hands a VLA one subgoal at a time can follow such instructions, but the VLA is trained without it, and naive...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers clear technical depth, thorough ablation studies against multiple alternatives (scripted demos, conditioned variants, training without replay), strong evaluation across multiple embodiments/simulators, and hardware validation.</p>
+      <p>The work transparently notes limitations including dependency on initial policy competence to bootstrap successes, task generator design bounds, and modest performance improvements on specific benchmarks like LIBERO-Plus.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T01:00:56.863415+00:00.</p>
+        <p>Coverage: 121321 of 121321 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Vision-language-action (VLA) models follow language com-
+mands across many scenes, yet struggle with vague or
+knowledge-intensive instructions, multi-step tasks and re-
+∗Equal contribution.
+covery. A vision-language orchestrator that hands a VLA
+one subgoal at a time can follow such instructions, but the
+VLA is trained without it, and naively fine-tuning the VLA
+often lowers overall system success. We present PAT, a lo-
+cal physical agent that trains its VLA inside this hierarchy.
+Specifically, executor self-bootstrapping teaches the VLA
+1
+arXiv:2612.04896v1  [cs.RO]  3 Dec 2026
+to carry out the orchestrator&#x27;s subgoals, and orchestrator
+distillation trains a local vision-language model to serve
+as the orchestrator so that the agent needs no cloud API.
+Across eight benchmarks in three simulators, PAT signifi-
+cantly outperforms the VLA alone by up to 21.5 pp. With the
+same distilled </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>orchestrator, self-bootstrapping significantly
+lifts the agent over its frozen VLA by 8.0–13.1 pp on newly
+generated tasks, and by 7.8 pp without simulator success
+signals. A hierarchical agent can thus improve its VLA from
+its own successes without new expert demonstrations.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the first class it
+fits in legend order, for V oLo Full with the frozenπ0.5 under each
+orchestrator. Tasks in which the simulator cannot tell whether the
+grasped or placed object is the target are left out.
+fine-tuned on simulated demonstrations responds less reli-
+ably to the subgoals it is given. Prior systems that keep the
+orchestrator at deployment train the executor on other execu-
+tors&#x27; data [24, 25] or by RL on their evaluation tasks [ 23].
+EXIMO [40], which trains it on its own successes, drops the
+orchestrator and evaluates on its training tasks.
+We introduce PAT, a local physical agent that trains its
+orchestrator and VLA in two steps. First, orchestrator distil-
+lation fine-tunes a local vision-language model (VLM) on
+a proprietary orchestrator&#x27;s calls in its successes [ 30], so
+collection and deployment run locally. Second, executor
+self-bootstrapping has the agent run the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frozen VLA under
+the distilled orchestrator on generated tasks and fine-tunes
+the VLA on the episodes it completes without any tool (Fig-
+ure 1, top). Unlike demonstrations, these episodes are the
+agent&#x27;s own: every action is the VLA&#x27;s, and its instruction is
+the orchestrator&#x27;s subgoal it carried out, the input the VLA
+also receives at deployment. Collection can instead run the
+VLA alone and label each successful episode with the first
+subgoal the orchestrator gives at its start. Language mod-
+els likewise fine-tune on their own outputs that a checker
+or judge accepted [ 13, 49], but for robot policies, filtered
+behavior cloning on their own successes gives mixed re-
+sults [32, 45, 48]. In PAT, self-bootstrapping improves the
+VLA without demonstrations or a value function. A zero-
+shot local VLM can judge success in place of the simulator.
+In Isaac Sim, MuJoCo and SAPIEN, PAT </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>significantly
+outperforms the VLA alone by up to 21.5 pp on vague and
+knowledge-intensive instructions, household tasks, perturbed
+scenes and scenes that change during execution (Table 1).
+The orchestrator, distilled once in Isaac Sim, carries over
+to MuJoCo, a second robot and two more VLAs. It is sig-
+nificantly ahead of its zero-shot counterpart in Isaac Sim
+and MuJoCo and on LADDER&#x27;s two WidowX suites (Ta-
+bles 1 and 2). With the same distilled orchestrator, self-
+2
+bootstrapping significantly lifts the agent over its frozen
+VLA by 8.0–13.1 pp on newly generated tasks (Tables 3
+and 4), and by 7.8 pp when the zero-shot VLM selects the
+episodes. On RoboLab-120, the full 120-task suite of the
+RoboLab benchmark [ 46], self-bootstrapping also boosts
+overall agent success from 26.4% to 33.3% (Table 1).
+Our contributions are threefold:
+• A local, self-bootstrapping hierarchical agent.We </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pro-
+pose PAT, which first distills its orchestrator into a local
+VLM that transfers across simulators, robots and VLAs,
+and then fine-tunes its VLA on this VLA&#x27;s successful
+episodes. PAT keeps the orchestrator at deployment, where
+it helps on vague and knowledge-intensive instructions.
+All of the VLA&#x27;s new training data are its own episodes,
+with the orchestrator&#x27;s subgoals as instructions, and the
+fine-tuned VLA improves success over the frozen one on
+benchmarks held out from collection.
+• Episode selection without a simulator verdict.In PAT,
+a zero-shot local VLM can choose which episodes to keep,
+using the task instruction and the episode&#x27;s first and last
+images, and the VLA trained on its choice significantly
+outperforms the frozen one on newly generated tasks.
+• Empirical insights into adapting VLAs within a hier-
+archical agent.Fine-tuning on the VLA&#x27;s own successful
+episodes </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>improves the agent, significantly on RoboLab-
+120. It also significantly outperforms fine-tuning on only
+the VLA&#x27;s original data, on scripted demonstrations of the
+same tasks under the same subgoals, on the whole collec-
+tion with outcome or advantage labels, and on the VLA&#x27;s
+own successes collected without the orchestrator, with the
+task instruction in place of the subgoals.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Self-bootstrapping means fine-tuning the VLA on the
+episodes the agent itself completes, with no demonstrations.
+PAT runs one round of it (Algorithm 1).
+Task generator.The generator works on RoboLab&#x27;s
+Franka tabletop [46]. Each task has one target object, one
+container and one relation, plus distractors. The generator
+draws the object and the container from an asset pool, places
+them with RoboLab&#x27;s placement solver, and sets the relation
+from the container&#x27;s geometry:infor a container with a con-
+cave opening,onfor one with a flat top. The catalog asset
+pool takes every asset of RoboLab&#x27;s object catalog whose
+geometry makes it an object or a container. The generator
+rejects any scene whose object set or (object, container, rela-
+tion) combination is that of a task in RoboLab&#x27;s benchmarks
+or RoboV oLo. A random seed determines a task set.
+Collection and kept episodes.The agent runs the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frozen
+π0.5 for several episodes on each generated task. Each start
+randomly shifts and rotates the target object, and the instruc-
+tion is the task&#x27;s default wording. At every step t of an
+episode τ we record the two images and the proprioception
+π0.5 receives, ot, the subgoal the orchestrator hands it, ℓt,
+the executed action at and its source ct: π0.5, a tool, or a
+hold while the orchestrator replies. With y(τ) the episode&#x27;s
+success label, we keep
+Dself =
+[
+τ:y(τ)=1,
+no tool inτ
+{(ot, ℓt, at) :ct =π 0.5}.(1)
+We drop every episode in which a tool ran: the orchestrator
+calls a tool only once it judges that π0.5 has grasped the
+wrong object or is heading for the wrong destination, and
+the π0.5 steps that led there would otherwise be kept. Every
+kept action is π0.5&#x27;s own, and ℓt is the sentence it receives
+at deployment. PAT takes y(τ) from the simulator; on the
+generated tasks, a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>zero-shot local VLM can instead supply
+it from the task instruction and the first and last camera
+images, as Qwen3.8-27B does in Table 3. A generated task
+moves one object, and in every kept episode the orchestrator
+issued a single subgoal that names objects by appearance, its
+rewording of the instruction:Put the orange on the container
+becomesPlace the yellow-orange fruit on the grey container.
+At deployment, the orchestrator likewise handsπ0.5 one such
+subgoal for each object a task moves. Collection can also
+run π0.5 alone on the task instruction and label each kept
+episode with the first subgoal the orchestrator gives at its
+start, calling the orchestrator once per kept episode (Table 3).
+Training.We fully fine-tune π0.5 from π0.5-DROID with
+openpi&#x27;s loss L (hyperparameters in Sec. G), minimizing
+1</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and half DROID frames (frame counts and training steps in
+Table G.1). The DROID term replays π0.5&#x27;s training data,
+the experience replay of continual learning.
+Deployment.The fine-tuned π0.5 replaces the frozen one
+in V oLo Full. The orchestrator, prompts, perception and
+tools stay unchanged; we add no orchestrator call or model.
+Other simulators.In each of MolmoSpaces, LIBERO and
+DOMINO [7], we run one round under the same distilled
+orchestrator, starting from the π0.5 weights evaluated there,
+and PAT is V oLo Full with this orchestrator and that round&#x27;s
+π0.5. These rounds collect on the benchmark&#x27;s tasks in
+houses, perturbations or seeds outside its evaluation set, and
+fill the other half of each batch with the data their starting
+weights were fine-tuned on (Sec. G).</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>out from collection.
+4
+Table 1.PAT significantly outperforms π0.5 alone on every benchmark and leads the open-source rows.Success rate (%).Same
+protocol: our runs; †: reported [4, 8, 19, 22, 35, 46, 52, 54].Overallpools the four RoboV oLo suites;Allcounts every task, on Robolab-Vague
+the orchestrator&#x27;s distillation tasks included, andUnseenleaves those out;Averageweighs MolmoSpaces&#x27; four tasks equally. The orchestrator
+is in domain on the left four benchmarks. Bold, underline: best, second best of the open-source rows per column; –: not reported.
+RoboV oLo Robolab-Vague RoboLab-120 LADDER MolmoSpaces LIBERO-Plus LIBERO-MAX Lite DOMINO
+System Overall All Unseen Default RoboLab-Long Average All Base Dynamic All
+Closed-source
+CaP-X single† 9.8 14.4 – – 20.7 – – – – –
+TiPToP† 12.6 18.9 – – 17.3 – – – – –
+Claude Opus 4.6† 41.8 31.9 – – – – – – – –
+V oLo† – – – 28.3 29.0 – – – – –
+GPT-5.5 36.8 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>21.9 18.8 – – – – – – –
+Reported
+π0.5 alone† 12.6 16.9 – 28.0 19.6 34.5 85.7 79.3 65.1 –
+π0-FAST [34]† 4.6 10.0 – 15.5 – 20.7 61.6 – – –
+MolmoBot [5]† 9.3 11.5 – – – – – – – –
+MolmoAct2 [6]† 3.8 5.3 – – – 38.6 – 79.5 68.5 –
+DreamZero [47]† 8.8 18.6 – 25.7 – – – – – –
+GR00T N1.6 [2]† – – – 7.3 – – 72.6 – – –
+OpenVLA-OFT [20]† – – – – – – 69.6 64.3 45.0 –
+Cosmos Policy [21]† – – – – – – 82.2 76.1 58.6 –
+X-VLA [55]† – – – – – – 71.4 62.0 39.4 –
+Same protocol
+π0.5 alone 12.4 14.7 13.0 23.9 18.5 34.4 85.0 79.3 65.5 13.2
+EXIMO-styleπ 0.5 16.9 20.0 16.9 28.9 20.5 42.9 86.781.3 67.9 –
+Qwen3.8-27B 18.8 10.6 10.7 10.8 11.6 33.1 74.7 72.0 55.5 13.0
+PAT (frozen VLA) 31.0 25.0 18.8 26.4 26.1 36.2 85.4 80.3 66.1 12.8
+PAT 33.9 28.6 23.4 33.3 27.3 43.2 86.2 82.0 69.8 14.5</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and protocol.RoboV oLo adds 126 tasks to
+RoboLab [46] in four suites whose instructions must be in-
+terpreted before execution [4]. Robolab-Vague rewrites the
+instructions of RoboLab&#x27;s 120 tasks vaguely, 33 used for dis-
+tillation; RoboLab-120 keeps their default instructions. We
+call RoboV oLo, Robolab-Vague and RoboLab-120 the Robo-
+Lab simulator benchmarks. LADDER [ 35] chains several
+steps per task in its RoboLab-Long suite and in two WidowX
+suites, SimplerEnv-Long and RobotArena-∞-Long. Molmo-
+Spaces [22] evaluates Pick, Pick &amp; Place, Open and Close in
+houses. LIBERO-Plus [8] perturbs the tasks of LIBERO [28]
+along seven dimensions. LIBERO-MAX Lite [52] runs each
+task in a Base track and a Dynamic track with one mid-
+execution scene change. DOMINO [ 7] moves the target
+object during execution in its bimanual tasks. RoboLab-Gen-
+243 and RoboLab-Gen-729 come from the task </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generator of
+Sec. 3.2, with seeds that no evaluated π0.5 saw in training.
+Their objects and containers come from thefeasible asset
+pool: those with which the frozen π0.5 repeatedly succeeded
+on RoboV oLo and Robolab-Vague (Sec. G). Public bench-
+marks keep their official tasks, episode limits and success
+checks (simulators and protocols in Table G.2). We call
+a difference significant if a two-sided test gives p &lt;0.05,
+and say a system outperforms another if its success rate is
+higher and significantly outperforms it if the difference is
+also significant (tests in Sec. G).
+Systems. π0.5 alonegives the task instruction directly to
+the VLA. We fine-tune the EXIMO-style π0.5 [40] on kept
+episodes, in RoboLab those of the feasible asset pool, each
+labeled with its task instruction; at deployment it also gets
+the task instruction directly. All other systems run V oLo Full
+and differ in </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PAT significantly outperforms π0.5 alone on every bench-
+mark in Table 1, Robolab-Vague&#x27;s tasks unused for distil-
+lation included, by a slight margin on LIBERO-Plus. Its
+lead is largest where the instruction must be interpreted: on
+RoboV oLo it raises success from 12.4% to 33.9%. It also
+achieves significantly higher success rates than the EXIMO-
+style π0.5 on RoboV oLo and Robolab-Vague, and higher
+ones on RoboLab-120, RoboLab-Long, MolmoSpaces and
+LIBERO-MAX Lite. The feasible-pool π0.5 trains on the
+same kept episodes as the EXIMO-style π0.5. Under the
+distilled orchestrator, it also significantly outperforms the
+EXIMO-style π0.5 on RoboV oLo, Robolab-Vague, RoboLab-
+Long and MolmoSpaces&#x27; Pick and Pick &amp; Place (32.8%
+against 16.9% on RoboV oLo; Table H.2). PAT keeps the
+orchestrator, which pays off where the instruction must be
+interpreted: it performs significantly better than its </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Against the frozen VLA.PAT&#x27;s π0.5 outperforms both the
+frozen π0.5 and a π0.5 fine-tuned for as many steps without
+the kept episodes. In V oLo Full on RoboLab-Gen-243, PAT&#x27;s
+π0.5 achieves a significantly higher success rate than both
+the frozen π0.5 (65.0% against 51.9%) and the DROID-only
+one (Figure 3), and it does so without the orchestrator on
+RoboLab-120 (Table 3). With the same distilled orchestrator,
+PAT outperforms PAT (frozen VLA) on every benchmark
+in Table 1. It does so significantly on the RoboLab simula-
+tor benchmarks combined, MolmoSpaces, LIBERO-MAX
+Lite&#x27;s Dynamic track, DOMINO and, by a slight margin,
+LIBERO-Plus (Tables 1 and 3). With ten episodes per task
+on RoboLab-120, it significantly outperforms PAT (frozen
+VLA), raising success from 26.3% to 32.9%. PAT&#x27;s gain over
+PAT (frozen VLA) comes from its kept episodes: fine-tuned
+for as many steps without them, π0.5 falls </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>below the frozen
+one. On RoboLab-Gen-243, PAT (frozen VLA) performs
+significantly better than the agent with the DROID-only π0.5
+(Figure 3 and Table 3). On MolmoSpaces&#x27; Average, PAT
+and PAT (frozen VLA) significantly outperform that agent
+(43.2% for PAT against 31.3%; Table G.4). On LIBERO-
+Plus, both significantly outperform an agent whose π0.5
+trains for as many steps as PAT&#x27;s but on only LIBERO&#x27;s
+training set (86.2% for PAT against 83.6%), and PAT does so
+on LIBERO-MAX Lite&#x27;s Dynamic track (Tables 1 and H.2).
+Episode source, labels and selection.PAT&#x27;s training
+episodes are π0.5&#x27;s own and labeled with the orchestrator&#x27;s
+6
+Table 3.In every column, the best π0.5 is fine-tuned on its own successful episodes labeled with the orchestrator&#x27;s subgoals. PAT&#x27;s
+π0.5, collected under the orchestrator, has the most successes with every action fromπ0.5 (π0.5 only).Success rate (%); each </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>variant
+changes PAT&#x27;s training data;VoLo Fullruns the distilled orchestrator.Scripted demonstrations: from a scripted expert given ground-truth
+targets;shared starts: only demonstrations whose start also has one of PAT&#x27;s kept episodes, with tasks sampled during fine-tuning in
+proportion to those episodes&#x27; frames;subgoal labels: the episodes ofCollected without the orchestrator, each relabeled with the first subgoal
+the orchestrator gives at that episode&#x27;s start;Kept by Qwen3.8-27B: the zero-shot Qwen3.8-27B, not the simulator, judges which episodes
+succeed;Combinedcounts the three benchmarks&#x27; episodes together. Bold, underline: best, second best, the frozen and DROID-only π0.5
+aside; –: not reported.
+V oLo Full,
+RoboLab-Gen-243 No orchestrator
+V oLo Full,
+three episodes per task
+VLA Successπ 0.5 only
+RoboLab-
+120 RoboV oLo
+Robolab-
+Vague
+RoboLab-
+120 Combined
+Frozenπ 0.5 51.9 44.9 23.9 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>31.0 25.0 26.4 27.5
+DROID only 42.4 34.6 20.3 – – – –
+Outcome-conditioned 55.1 42.8 20.8 – – – –
+Advantage-conditioned 59.3 51.0 20.8 25.9 26.4 25.8 26.0
+Scripted demonstrations 46.5 40.3 14.4 – – – –
+Scripted demonstrations, shared starts 46.5 41.6 14.7 – – – –
+Collected without the orchestrator 62.6 49.4 26.4 33.1 29.4 33.1 31.9
+Kept by Qwen3.8-27B 59.7 51.4 26.7 – – – –
+Collected without the orchestrator, subgoal labels 63.0 44.9 32.8 29.9 31.9 35.3 32.3
+PAT&#x27;sπ0.5 65.0 55.6 31.9 33.9 28.6 33.3 32.0
+0 25 50 75 100
+Success rate of the hierarchy (%)
+Reported by Hu et al.
+Ours: VoLo Full, RoboLab-Gen-243
+GROD-1B (FT with sim) · Short-Horizon
+63.454.6
+GROD-1B (FT with sim) · Long-Horizon
+41.37.5
+GROD-1B (FT with sim) · Reasoning
+66.943.0
+Narrow-FT π0.5 · LIBERO
+73.332.0
+DROID only
+51.942.4
+Scripted demonstrations
+51.946.5
+Self-bootstrapped π0.5
+51.9 65.0
+before fine-tuning after </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fine-tuning
+Figure 3.Naively fine-tuning the VLA often degrades overall
+system success [ 14]; PAT improves it on RoboLab-Gen-243.
+Only the VLA changes from the hollow dot to the arrowhead.
+GROD-1B (FT with sim)[ 14] is post-trained on demonstrations
+from its MuJoCo [42] evaluation environment.Narrow-FT π0.5 is
+fine-tuned on one instruction, under a Qwen3-VL orchestrator on
+LIBERO&#x27;s reasoning tasks.
+subgoals, and on RoboLab-120 without the orchestrator each
+of these choices significantly outperforms its alternative.
+PAT&#x27;sπ0.5 significantly outperforms fine-tuning on scripted
+demonstrations with the same tasks, subgoals and recipe, on
+RoboLab-Gen-243 and on RoboLab-120 without the orches-
+trator, also when the demonstrations share its starts (Table 3).
+Fine-tuned on only PAT&#x27;s kept episodes at those shared starts,
+π0.5 still performs significantly better than the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shared-starts
+demonstrations in both settings (61.7% against 46.5% on
+RoboLab-Gen-243; Sec. G). On RoboLab-120 without the
+orchestrator, it achieves a significantly higher success rate
+than the π0.5 collected without the orchestrator and labeled
+with the task instruction. With the episodes collected with-
+out the orchestrator held fixed, the subgoal labels matter: on
+RoboLab-120 without the orchestrator, the variant labeled
+with the first subgoal the orchestrator gives at the same start
+significantly outperforms the one labeled with the task in-
+struction (Table 3). Collection can run π0.5 alone: on these
+subgoal-labeled episodes, PAT&#x27;s recipe yields a π0.5 that
+significantly improves upon the frozen one on RoboLab-120
+without the orchestrator (32.8% against 23.9%) and in V oLo
+Full on Robolab-Vague and RoboLab-120 (Table 3). With
+the subgoal labels held fixed, PAT&#x27;s π0.5, collected </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>under
+the orchestrator, achieves significantly more successes with
+every action from π0.5 than the variant collected without it
+(Table 3). Counting only successes with every action from
+π0.5, the kind self-bootstrapping keeps (Eq. 1), PAT&#x27;sπ0.5
+on RoboLab-Gen-243 significantly raises the frozen π0.5&#x27;s
+44.9% to 55.6% (Table 3). It also significantly outperforms,
+there and on RoboLab-Gen-729, the π0.5 collected without
+the orchestrator with subgoal labels, and on RoboLab-Gen-
+729 the one labeled with the task instruction (Table 4).
+A zero-shot local VLM can select the kept episodes in
+place of the simulator: on PAT&#x27;s collection, 96.4% of the
+7
+Table 4.On RoboLab-Gen-729, counting only successes with ev-
+ery action from π0.5 (π0.5 only), PAT significantly outperforms
+both variants collected without the orchestrator.Success rate
+(%);VoLo Fullruns the distilled orchestrator. Bold, underline: </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>best,
+second best, the frozenπ 0.5 aside.
+V oLo Full,
+RoboLab-Gen-729
+VLA Successπ 0.5 only
+Frozenπ 0.5 59.1 52.4
+Collected without the orchestrator 65.3 55.0
+Collected without the orchestrator, subgoal labels 63.2 53.2
+PAT&#x27;sπ0.5 67.1 61.6
+episodes Qwen3.8-27B judges successful succeed in the sim-
+ulator, and it judges 89.0% of PAT&#x27;s kept episodes successful
+(Sec. G). With Qwen3.8-27B&#x27;s verdicts, PAT&#x27;s recipe yields
+a π0.5 that significantly improves upon the frozen one in
+V oLo Full on RoboLab-Gen-243 (59.7% against 51.9%; Ta-
+ble 3). On RoboLab-120 without the orchestrator, however,
+PAT&#x27;sπ0.5 significantly outperforms the variant whose kept
+episodes Qwen3.8-27B selects.
+Recipe and data.PAT&#x27;s π0.5 trains on its kept episodes
+with no outcome or advantage labels and significantly outper-
+forms the variants trained on the whole collection with them.
+In V oLo Full, it does so against the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outcome-conditioned
+variant on RoboLab-Gen-243 and the advantage-conditioned
+one on the RoboLab simulator benchmarks combined; with-
+out the orchestrator, against both on RoboLab-120 (Table 3).
+The feasible-pool π0.5 also performs significantly better than
+its variants that follow prior work and the EXIMO-styleπ0.5,
+each on at least one benchmark: on RoboLab-120 without
+the orchestrator, it achieves 30.3% against 10.3% for its
+scripted-demonstrations variant (Table H.1). On RoboLab-
+Gen-243, the feasible-pool π0.5, whose kept episodes are
+only the successes with every action from π0.5 (Eq. 1), out-
+performs its variant that also trains on the π0.5 steps of the
+successes where a tool ran (66.7% against 63.4%). The
+DROID half matters: on RoboLab-120 without the orches-
+trator, the feasible-pool π0.5 achieves a significantly higher
+success rate than its variant with as many simulation </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generated tasksgdo
+3:foreach of 10 episodesdo
+4:s 0 ← layout of g with the target object randomly
+shifted and rotated
+5:τ← episode of V oLo Full withO, πθ0 from s0,
+or ofπ θ0 alone ong&#x27;s instruction
+6:ify(τ) = 1and no tool ran inτthen
+7: if πθ0 ran alone, ℓt ← the first subgoal O
+gives ats 0 for everyt
+8:D self ← Dself ∪ {(ot, ℓt, at) :ct =π 0.5}
+9:end if
+10:end for
+11:end for
+12:θ←θ 0
+13:foreach of 20k stepsdo
+14:B← 32 frames, half from Dself, half from DDROID
+15:θ←AdamW step onL(θ)overB
+16:end for
+17:returnV oLo Full withOandπ θ
+The merged model is quantized to FP8 with the block scheme
+of Qwen&#x27;s FP8 release, served without thinking. We also
+distill Qwen3.5-9B and Inkling-2-Mini1, a 26B-parameter
+looped mixture-of-experts vision-language model, on the
+same calls (Sec. I). The zero-shot Qwen3.8-27B is Qwen&#x27;s
+FP8 release, served without thinking; distilled or zero-shot,
+Qwen3.5-9B is </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>G.7) and draw each positive as
+often as PAT&#x27;s self-bootstrapping draws a kept frame (Eq. 7);
+without matched positives, Outcome-conditioned draws it as
+often as any other simulation frame (Uniform).
+Selection without the simulator.To select kept episodes,
+we give the zero-shot Qwen3.8-27B the task instruction and
+the images of the orchestrator&#x27;s three cameras (front, external
+and wrist) at the start and end of an episode. It names the
+object the task refers to, states where that object is and what
+is on the destination, and answers whether the task succeeded
+(prompt in Sec. G.5). Qwen3.8-27B&#x27;s answer ˆy(τ)replaces
+the simulator&#x27;s y(τ) in Eq. 1. On PAT&#x27;s collection,Pr[y=
+1|ˆy= 1] = 96.4% and Pr[ˆy= 1|y= 1] = 89.0%, and
+no object loses all of its successful episodes. Collection and
+training are PAT&#x27;s, and no tool ran in any kept episode.</blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.0
+50.0
+10.0
+40.0
+65.0
+25.0
+75.0
+Second evaluation,
+after self-bootstrapping
+two-step three-step
+Cube rearrangement
+0
++40
++80Difference
+two-step three-step held-outtwo-step
+Cube rearrangement
+π0.5 alone PAT (frozen VLA) PAT
+Figure 16.On the real robot, PAT outperforms PAT (frozen VLA) on the three tasks of the second evaluation. It significantly
+outperforms π0.5 alone on the three-step and held-out two-step tasks.Success rate (%) of each system on each task; empty: not run.
+Difference: PAT minus each other system on the same task, under that system&#x27;s bar, in percentage points with its confidence interval; in the
+first evaluation, PAT (frozen VLA) minusπ0.5 alone.
+First put the blue cube on the table, then put the pink cube on the white box.
+Start Put the blue cube on the
+table.
+Put the pink cube on the
+white box.
+End
+Put the pink cube on the table, then put the blue cube on the white </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outperformπ 0.5 alone.
+In top-camera recordings, the successful episodes of the
+two-step and three-step tasks complete each step in the in-
+structed order (Figure 17 shows one episode of PAT on each).
+By completed steps in the second evaluation, PAT performs
+better than PAT (frozen VLA) on every step of the three-step
+and held-out two-step tasks, and significantly better than
+π0.5 alone on the first step of both (Figure 18). A successful
+episode of PAT spends most of its time executing actions
+and about a fifth waiting for the orchestrator (Figure 19).
+Selection without the operator&#x27;s judgment.For each
+subgoal whose cube no later subgoal moves, the zero-shot
+Qwen3.8-27B receives that subgoal and the top and wrist
+camera images at an episode&#x27;s start and end. Its answer
+ˆyfor the episode is a success when every such subgoal&#x27;s
+is. For the episodes of π0.5 alone, ˆyuses the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +547,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +563,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-03</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 04:58:10</li><li>Last seen by Paper Scout: 2026-12-12 20:19:42</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-03</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 04:58:10</li><li>Last seen by Paper Scout: 2026-12-13 01:39:02</li></ul>
             <ul><li>arXiv: 2612.04896</li><li>arXiv IDs: 2612.04896</li><li>Hugging Face Daily Papers IDs: 2612.04896</li></ul>
           </section>
           <section class="detail-panel">

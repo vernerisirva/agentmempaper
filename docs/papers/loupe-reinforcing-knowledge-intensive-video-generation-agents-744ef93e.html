@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Loupe: Reinforcing Knowledge-Intensive Video Generation Agents</h1>
           <p class="hero-copy">Kai Zeng, Ruichuan An, Zhen Fang, Xi Fang, Han Lyu, Moran Li, Yingchen Yu, Yifan Dai, Bohan Zeng, Quanqing Xu, Zhengzhou Zhu, Wentao Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,323 @@
             <p>Knowledge-intensive video generation remains challenging because prompts often omit the facts, appearances, and temporal relationships required for accurate generation. While search-based workflows can retrieve missing evidence, manually designed strategies limit adaptive planning, and conventional training suffers...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript offers a methodologically sound and comprehensively documented solution to credit assignment in multi-turn retrieval-augmented video generation. The technical presentation is rigorous, the empirical results consistently substantiate performance claims across diverse benchmarks and backbones, and the assessment incorporates thorough human evaluation and ablation checks.</p>
+      <p>The authors explicitly acknowledge dependencies on the availability and accuracy of external search results, potential judge variability, and the reality that well-grounded plans do not guarantee downstream generative video fidelity.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T01:05:09.049526+00:00.</p>
+        <p>Coverage: 113708 of 113708 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Knowledge-intensive video generation remains challenging because prompts often omit the facts, appearances,
+and temporal relationships required for accurate generation. While search-based workflows can retrieve
+missing evidence, manually designed strategies limit adaptive planning, and conventional training suffers from
+costly video-level feedback and coarse trajectory-level credit assignment. In this paper, we presentLoupe, a
+video generation agent that retrieves and verifies textual and visual evidence to construct evidence-grounded
+temporal video prompts with reference images. We further introduceRubric-Based Credit (RBC), which
+leverages prompt-specific factual, visual, and temporal requirements to evaluate intermediate search and
+planning decisions before video rendering. Building on RBC,RBC-SFTreweights assistant-token learning
+by step quality, whileRBC-GRPOincorporates step-level </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>credits alongside a final planning reward, without
+rendering videos during RL. To address the lack of dedicated search-oriented evaluation, we constructSearch-
+VBench, which contains 150 held-out prompts across seven categories. Experiments show that Loupe improves
+all four evaluation dimensions across three video generators, raising the overall score of MiniMax-H3 from
+32.80 to 70.67 and outperforming an untrained search workflow. Ablation experiments show that full RBC
+training outperforms standard SFT followed by trajectory-level GRPO by 5.27 points. Human evaluations and
+results on Sci-VBench and KIVI-Bench further demonstrate improved generation quality, scientific grounding,
+factual precision, and helpfulness.
+✉Contact:asbeforekz@gmail.com, wentao.zhang@pku.edu.cn
+/gl⌢beProject Page:https://zengkaiya.github.io/Loupe/
+Text Prompt: Recreate the 2028 Tesla Roadster First Look: </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>producing
+temporally coherent video prompts and supporting reference images for downstream generators.
+To train Loupe, we introduceRubric-Based Credit (RBC), which evaluates intermediate decisions
+against request-derived requirements and retrieved evidence. For each prompt, RBC constructs a
+rubric comprisingreference requirements, specifying the entities, facts, visual attributes, and temporal
+relations to establish, andgrounding types, characterizing associated knowledge needs. A process judge
+evaluates each assistant step using the rubric and interaction history, assigning credit according to its
+contribution to evidence acquisition and utilization. Building on RBC,RBC-SFTreweights assistant-
+token loss according to normalized step credits, whileRBC-GRPOincorporates step-specific credits
+into relative advantage estimation across corresponding turn positions, alongside a final reward </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluates(𝑥,𝑞,ℎ 𝑡,𝑎𝑡) to determine whether turn𝑡 advances an unresolved requirement,
+correctly uses evidence, repeats an unproductive action, or introduces unsupported information. Note
+that the tool observations from the current turn are not provided to the judge; they are used to assess
+evidence use in the next turn. Credit starts at the neutral value of one and is adjusted by the rubric
+items:
+𝑟𝑡 =clip &#x27;›
+«
+1+
+∑︁
+𝑗∈A 𝑡
+Δ𝑗,0,2 &quot;fi
+‹
+,(1)
+whereA𝑡 is the set of applicable scoring items andΔ𝑗 is an item&#x27;s adjustment. The result is one score
+per assistant turn, including the final plan. The concrete adjustments are listed in Tab.1. The judge
+rewards focused information seeking, verified factual or visual evidence, and correct synthesis. It
+4</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>= 𝑟𝑡˝𝑇
+𝑠=1𝑟𝑠
+.
+(2)
+Here,𝑛𝑡 denotes the number of supervised assistant tokens in turn𝑡. Tool observations remain context
+and are excluded from both supervision and normalization. All tokens in an assistant turn share the
+same weight, giving higher-credit turns greater influence per token. We compute the weighted token
+mean within each trajectory and then average across trajectories in the batch. The objective reduces
+to the ordinary SFT loss when all credits are equal and positive.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Starting from RBC-SFT, we sample a group of rollouts for each prompt and score their assistant turns
+with the same RBC judge. Intermediate rewards measure progress against the rubric. Because even
+useful searches and sufficient evidence can still yield an incomplete plan, an outcome judge separately
+evaluates the final video prompt and selected images against the request. The process judge scores on
+the range[0, 2]. To improve the accuracy of the outcome judge, we set its scoring range to[0, 1] and
+multiply its output credit by 2 to align the two complementary reward ranges.
+For rollout𝑔, let𝑟𝑔,𝑡 be the process credit,𝑜𝑔 the outcome credit, and𝑇𝑔 its number of assistant turns.
+We assign
+𝑅𝑔,𝑡 =
+(
+𝑟𝑔,𝑡, 𝑡 &lt;𝑇 𝑔,
+𝜆𝑟𝑔,𝑇𝑔+(1−𝜆)𝑜 𝑔, 𝑡=𝑇 𝑔.
+(3)
+The terminal mixture evaluates both the planning decision and the completeness of the resulting
+generation input.
+We normalize rewards across rollouts </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training Details.We use Qwen3-VL-8B-Instruct [5] as the agent backbone. RBC-SFT is trained on
+approximately 16K filtered teacher trajectories, and RBC-GRPO is initialized from this checkpoint
+using a separate pool of 2K prompts. GLM-5.3-Flash [43] serves as the process judge. We use AdamW
+with learning rates of10−5 (SFT) and10−6 (RL), and batch size 16. Each RL prompt has six rollouts,
+up to ten interaction turns, five returned images per turn, a 36K context length, and a 4K response
+limit per turn. Overlong and repetitive rollouts are masked. Unless otherwise specified, the final
+7
+Table 2.Loupe improves all four Search-VBench dimensions across three backbones.Green arrows denote
+absolute gains over each backbone. Gemini 3.1 Pro serves as a strong teacher reference.Boldmarks the best value
+in each group, excluding Gemini.
+Method Faithfulness↑ VisualCorrectness↑ TemporalDynamics↑ </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Aesthetics↑ Overall↑
+Open-source models
+CogVideoX1.5-5B [40] 26.67 8.00 29.33 46.67 23.73
+HunyuanVideo-1.5 [37] 25.338.6745.33 51.00 27.80
+LTX-2.5 [14] 23.338.6745.33 53.00 27.80
+Wan 2.1 T2V-14B [31] 28.67 8.00 40.67 53.33 27.73
+Wan 2.2 T2V-A14B [32] 34.678.6742.67 53.00 29.53
+MiniMax-H3 [23]37.008.0053.67 57.33 32.80
+Closed-source models
+Wan 3.0 [4] 48.00 9.67 55.67 59.00 36.40
+Seedance 2.0 [25]65.67 20.00 69.33 69.67 48.93
+Agentic models
+Gemini 3.1 Pro + MiniMax-H3 84.33 63.67 77.33 71.67 72.13
+Prompt Rewriting + MiniMax-H3 39.00 8.00 59.67 62.33 35.40
+Workflow + MiniMax-H3 60.33 29.33 61.33 66.67 49.40
+Loupe + MiniMax-H3 (Ours)81.33↑44.3363.33↑55.3375.33↑21.6670.00↑12.6770.67↑37.87
+Loupe + Wan 3.0 (Ours) 79.67↑31.6762.33↑52.6676.67↑21.0072.00↑13.0070.60↑34.20
+Loupe + Seedance 2.0 (Ours) 80.33↑14.6661.33↑41.3374.33↑5.0070.67↑1.0069.60↑20.67
+reward uses𝜆= 0.3. Additional details on </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>data construction, system prompts, judge prompts, and
+reproducibility are provided in the supplementary material.
+Search-VBench.Search-VBench comprises 150 held-out prompts across seven categories (Fig.5), with
+339 reference images and 566 evaluation rubric items. It evaluates Faithfulness (𝐹), Visual Correctness
+(𝑉), Temporal Dynamics (𝑇), and Aesthetics (𝐴), measuring content fidelity, knowledge-dependent
+appearances, action and event ordering, and visual quality, respectively. Gemini 3.1 Pro [13] scores
+each dimension on a three-level scale (0,0.5, or1), with three independent evaluations per video.
+We average the evaluations and compute Overall as0.2𝐹+ 0.4𝑉+ 0.2𝑇+ 0.2𝐴. When no valid
+reference image is available,𝑉 is omitted, and the remaining weights are renormalized. All reported
+Search-VBench scores are scaled to[0,100].
+External Benchmarks and Baselines.Sci-VBench [44] evaluates </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The results in Tab.2 show that Loupe improves every Search-VBench dimension for all three paired
+backbones. Overall rises by 37.87 points for MiniMax-H3, 34.20 for Wan 3.0, and 20.67 for Seedance
+2.0. The largest gains are in Visual Correctness, which increases by 55.33, 52.66, and 41.33 points,
+respectively.
+8
+Table 3.Loupe improves scientific grounding on Sci-VBench. Boldmarks the best score within each group.
+Results for open-source and closed-source models are reproduced by us.
+Method VT↑SC↑PG↑SCC↑Avg.↑
+Open-source models
+CogVideoX1.5 [40] 3.60 2.23 2.10 1.46 2.35
+LTX-2.3 [14] 3.66 2.35 2.15 1.44 2.40
+LongCat-Video [28] 3.56 2.66 2.04 1.35 2.40
+LTX-2 [14] 3.76 2.76 1.80 1.31 2.41
+HunyuanVideo-1.5 [37] 3.48 2.90 2.08 1.47 2.48
+Wan2.2-5B [32] 3.512.982.15 1.39 2.51
+Cosmos3-Nano [1]3.772.92 2.03 1.40 2.53
+MiniMax-H3 [23] 3.64 2.942.64 1.75 2.74
+Closed-source models
+Wan-2.6 [30] 3.60 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2.85 2.79 1.86 2.78
+Wan 3.0 [4] 3.82 2.80 2.81 1.88 2.83
+Kling-2.6 [17] 3.653.072.89 1.91 2.88
+Sora-2 [29] 3.52 2.51 3.35 2.65 3.01
+Veo-3.1-Fast [12] 3.78 2.80 3.11 2.71 3.10
+Veo-3.1 [12] 3.88 2.66 3.17 2.87 3.14
+Seedance 2.0 [25] 3.57 2.79 3.40 3.10 3.22
+HappyHorse-1.1 [3] 3.71 3.07 3.55 2.94 3.32
+Gemini-Omni-Flash [11]3.902.633.65 3.38 3.39
+Agentic models
+Loupe + MiniMax-H3 3.67↑0.033.33↑0.393.51↑0.872.97↑1.223.37↑0.63
+Loupe + Wan 3.03.81↓0.012.83↑0.033.69↑0.883.43↑1.553.44↑0.61
+Loupe + Seedance 2.0 3.61↑0.043.58↑0.793.93↑0.533.56↑0.463.67↑0.45
+These gains match the role of retrieved references: a named entity becomes a concrete visual target
+rather than an appearance inferred from the short request alone. With MiniMax-H3, Loupe surpasses
+Prompt Rewriting and Workflow across all four dimensions, improving the overall score by 35.27 and
+21.27 points, respectively. This confirms that </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training yields gains beyond prompt refinement and
+search alone, and Loupe&#x27;s results are also close to those of the strong closed-source Gemini 3.1 Pro
+model. The agent also improves temporal content without replacing the renderer. MiniMax-H3 and
+Wan 3.0 gain 21.66 and 21.00 points in Temporal Dynamics, while Seedance 2.0 gains 5.00 points
+from a stronger baseline. This convergence indicates that missing knowledge and planning account
+for part of the gap between their direct-generation results. Additional experimental results, including
+per-category results, human evaluation, and judge–human agreement, are provided in Appx.D.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As shown in Tab.3, Loupe improves performance on scientific content on Sci-VBench. The Avg. scores
+rise from 2.74 to 3.37 for MiniMax-H3, from 2.83 to 3.44 for Wan 3.0, and from 3.22 to 3.67 for
+Seedance 2.0; in particular, Loupe enables Seedance 2.0 to surpass Gemini-Omni-Flash and become
+the new state of the art among our reproduced baselines. VT changes by at most 0.04 across the
+paired backbones, so the gains primarily concern what the video depicts rather than low-level visual
+quality.
+The KIVI-Bench results in Tab.4 show that Loupe also improves the factuality and usefulness of
+MiniMax-H3&#x27;s long-form videos. FactP rises from 74.1 to 83.1 and HelpS from 50.9 to 63.5. Details of
+the reproduction experiments are provided in Appx.B.
+9
+Table 4.Loupe improves the factual precision and helpfulness of MiniMax-H3 on KIVI-Bench. Boldmarks the
+best value within each group. * denotes results </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we reproduced.
+Factuality Helpfulness
+Model #Cor.↑Total FactP↑Rel↑Cmp↑Clr↑HelpS↑
+Human (reference) 426 437 97.8 84.0 78.7 83.2 81.9
+Open-source models
+Wan 2.2 [32] 306 426 73.1 57.4 53.0 34.8 48.4
+HunyuanVideo-1.5 [37] 259 403 63.2 41.3 38.0 19.3 32.9
+Helios-Base [42] 221 350 64.2 43.3 24.1 13.5 27.0
+LongCat-Video [28] 184 341 50.8 23.3 15.4 7.2 15.3
+LongLive 1.0 [39] 176 384 46.5 28.3 15.4 3.9 15.9
+MiniMax-H3* [23]388 528 74.1 60.2 55.6 37.2 50.9
+Closed-source models
+HappyHorse 1.0 [3] 362 43783.270.2 66.5 48.1 61.6
+Seedance 2.5 [7]396 48682.377.2 70.9 61.7 69.9
+Agentic models
+Loupe + MiniMax-H3 (Ours)442 538 83.1↑9.070.6 66.7 53.3 63.5↑12.6</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We ablate Loupe on Search-VBench with MiniMax-H3 (Tab.5 and Tab.6). Base passes the original
+prompt directly to the generator. All RL variants use the same training data and number of updates.
+(1) Demonstration weighting.Vanilla SFT raises Overall from 32.80 to 62.00. RBC-SFT adds 2.47
+points by emphasizing useful decisions within each demonstration, such as reducing redundant search
+and terminating early.
+(2) Step-level credit.RBC-GRPO (𝜆= 0.3) consistently outperforms Traj-GRPO under both initializa-
+tions: by 1.73 points with Vanilla SFT and 4.54 points with RBC-SFT. This demonstrates the benefits
+of step-specific feedback beyond trajectory-level rewards.
+(3) Complete system comparison.Our full training pipeline, combining RBC-SFT and RBC-GRPO
+(𝜆= 0.3), outperforms conventional SFT followed by Traj-GRPO by 5.27 Overall points (70.67 vs.
+65.40). This demonstrates the effectiveness of </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>integrating demonstration-level weighting and step-level
+credit assignment into a unified training framework.
+Table 5.Ablation Study. Boldmarks the best in each column.
+Method Faith. Visual Temp. Aesth. Overall
+Base 37.00 8.00 53.67 57.33 32.80
+Vanilla SFT 76.00 45.67 71.67 71.00 62.00
++ Traj-GRPO 79.33 52.33 73.33 69.67 65.40
++ RBC-GRPO (𝜆=0.3) 80.33 55.67 73.67 70.33 67.13
+RBC-SFT 79.00 49.3376.0068.67 64.47
++ Traj-GRPO 80.00 53.67 74.33 69.00 66.13
++ RBC-GRPO (discounted return,𝛾=0.9) 81.67 56.33 74.00 69.67 67.60
++ RBC-GRPO (group normalization) 82.33 56.67 73.67 70.33 67.93
++ RBC-GRPO (𝜆=0.7)82.6758.00 72.6771.3368.53
++ RBC-GRPO (𝜆=1.0) 80.33 61.00 72.67 69.33 68.87
++ RBC-GRPO (𝜆=0.3)81.3363.3375.33 70.0070.67
+(4) Terminal reward.The best tested mixture (𝜆= 0.3) reaches 70.67 Overall, compared with 68.87
+for process credit alone. The final-plan reward checks whether useful evidence </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We draw knowledge-intensive seed requests from Gen-Searcher [9] and GenEvolve [8], and use
+entity information from EntiWeave [2] to broaden coverage. Next, we use Gemini 3.1 Pro [13],
+Qwen3.8-Flash-Next [24], and GLM-5.3 [43] to rewrite or generate requests that involve explicit
+action, state changes, or temporal development. The resulting task pool spans the seven categories in
+Tab.S1. The categories organize the primary knowledge need; a request can involve several grounding
+types.
+Table S1.Training task taxonomy.Descriptions distinguish the knowledge to acquire from the dynamic content to
+express.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>causal connection between intervention and outcome
+A.3 Teacher Rollouts, Filtering, and Splits
+The teacher [13] interacts with the same text search, image search, and page-browsing environment
+as Loupe. We retain the ordered assistant outputs, tool calls, returned observations, and final prompt
+with selected references. This preserves the alignment between each assistant turn and the evidence
+available when it acts. The Loupe system prompt in Appx.G.2 specifies the interaction and output
+format.
+Filtering removes trajectories with invalid formats, severe repetition, premature termination, or clear
+deviation from the task. Local mistakes in an otherwise usable trajectory are handled by RBC rather
+than automatically triggering whole-trajectory rejection.
+The retained SFT set contains approximately 16K trajectories. The RL pool contains 2K prompts
+disjoint from the SFT prompts. The </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The benchmark uses a held-out pool built through the knowledge-intensive request construction
+pipeline. Fig.5 shows several qualitative examples. The benchmark contains 339 reference-image
+entries and 566 evaluation rubrics. Difficulty annotations comprise 56 medium, 79 hard, and 15
+expert requests.
+This evaluation metadata is constructed with GLM-5.3-Flash [43] and then manually verified, with
+images that do not match the request filtered out. These evaluation references serve a different role
+17
+from images selected by the agent as generation inputs: the former define visual evidence for judging,
+while the latter condition rendering.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table S3.Training settings for the SFT and RL stages.
+Setting Value
+Agent backbone Qwen3-VL-8B-Instruct
+SFT trajectories 16K
+RL prompt pool 2K, disjoint from SFT
+Initialization for RL RBC-SFT checkpoint
+Process-credit judge GLM-5.3-Flash
+Outcome judge GLM-5.3-Flash
+Optimizer, both stages AdamW
+SFT / RL learning rate 10−5 /10−6
+Batch size, both stages 16
+Rollouts / group size 6 per prompt
+Final-turn mixture𝜆=0.3
+Maximum interaction turns 10
+Returned images per turn At most 5
+Context / response budget 36K / 4K per turn
+Temperature / top-𝑝0.7 / 0.95
+GRPO clip 0.28
+SFT / RL epochs 2 / 1
+Hardware / precision 16 A100 / BF16
+Seeds 42
+Tab.S3 summarizes the implementation settings. The process and final-plan judge templates are
+provided in Appx.G.3 and Appx.G.4. We use Serper for text and image search and URL to Text for
+webpage browsing. The tool-call limit per trajectory is 20 during teacher </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As RBC relies on an LLM-based process reward model, its scoring reliability may be affected by inherent
+judgment variability. Moreover, the adjustment ranges in Tab.1 are manually specified, making it
+important to assess the stability and accuracy of the resulting credits.
+We conduct two complementary evaluations. First, we randomly sample 1K trajectories and ask the
+RBC Judge to independently score each step three times. We define self-consistency as the proportion
+of steps whose maximum and minimum assigned credits differ by at most 0.1. Under this criterion, the
+judge achieves 93.6% self-consistency, indicating stable scoring across repeated evaluations. Second,
+we randomly sample 100 steps for manual evaluation by five independent annotators. We measure
+Judge-human agreement as the proportion of comparisons in which the judge-assigned and human-
+assigned credits differ by at most </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.1. The resulting agreement reaches 91.8% across 500 comparisons,
+further supporting the reliability of our rubric-based scoring scheme.
+Overall, these results suggest that the RBC Judge provides stable and reasonably accurate step-level
+supervision, with limited sensitivity to repeated judgments.</blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Human preference.We conducted a side-by-side human evaluation on 300 randomly sampled,
+prompt-matched video pairs across all seven categories. For each backbone (MiniMax-H3, Wan 3.0,
+and Seedance 2.0), we evaluated 100 pairs comparing direct generation with Loupe-augmented
+generation. Five raters independently assessed each pair, with model identities hidden and the left-
+right order randomized. For each pair, raters selected their preferred video separately for Faithfulness,
+Visual Correctness, Temporal Dynamics, Aesthetics, and Overall quality, without a tie option. This
+protocol yielded 500 rater-pair assessments per backbone and 1,500 assessments in total, each
+comprising five dimension-specific choices.
+20
+For each dimension, the Loupe preference rate was computed as the fraction of individual rater choices
+favoring Loupe (500 choices per backbone; 1,500 pooled). As shown in Tab.S5, </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Loupe was preferred
+across all five dimensions for every backbone. The pooled Overall preference rate was 82.33%, with
+backbone-specific rates of 89.00% for MiniMax-H3, 85.00% for Wan 3.0, and 73.00% for Seedance 2.0.
+Preference rates were highest for Visual Correctness (89.00%) and Faithfulness (83.33%), followed
+by Temporal Dynamics (75.33%) and Aesthetics (68.33%).
+Table S5.Human preference for Loupe-augmented generation (%).𝐹,𝑉,𝑇, and𝐴 denote Faithfulness, Visual
+Correctness, Temporal Dynamics, and Aesthetics, respectively. Overall is a separate holistic preference judgment.
+Paired generator 𝐹 𝑉 𝑇 𝐴 Overall
+MiniMax-H3 92.00 94.00 80.00 71.00 89.00
+Wan 3.0 86.00 91.00 79.00 72.00 85.00
+Seedance 2.0 72.00 82.00 67.00 62.00 73.00
+All comparisons 83.33 89.00 75.33 68.33 82.33
+Judge–human agreement.We used the same 300 video pairs to evaluate the agreement between
+Gemini 3.1 Pro and </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>human preferences. For each dimension, the majority vote of the five raters
+served as the human reference. The automatic preference was determined by comparing the two
+videos&#x27; scores for the corresponding dimension; for Overall quality, we compared their automatically
+aggregated scores. When the scores were tied, we made an additional pairwise Gemini call with both
+videos and the corresponding rubric, requiring a preference without a tie option. For dimension𝑑, we
+computed agreement as
+Agreement𝑑 = 100300 300∑︁𝑗=1 1[ˆ𝑦𝑗,𝑑 =𝑦 majority𝑗,𝑑 ],(S3)
+whereˆ𝑦𝑗,𝑑 is the automatic preference and𝑦majority𝑗,𝑑 is the human majority preference for pair𝑗.
+Table S6.Gemini–human preference agreement (%).𝐹,𝑉,𝑇, and𝐴denote the same dimensions as in Tab.S5.
+Scope 𝐹 𝑉 𝑇 𝐴 Overall
+Long-tail entity motion 88.89 91.11 86.67 82.22 86.67
+Multi-hop entity discovery 88.89 88.89 84.44 80.00 88.89
+Knowledge dynamic </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>visualization 85.71 90.48 85.71 78.57 88.10
+Latest event news 88.10 90.48 85.71 80.95 88.10
+Temporal event grounding 85.71 88.10 83.33 78.57 85.71
+Cultural ritual and sport motion 88.10 90.48 85.71 80.95 88.10
+Procedural how-to 88.10 90.48 88.10 80.95 88.10
+All categories 87.67 90.00 85.67 80.33 87.67
+Tab.S6 reports category-specific agreement. Across all categories, Gemini achieved 87.67% agreement
+with human majority preferences on Overall quality. Dimension-specific agreement ranged from
+80.33% for Aesthetics to 90.00% for Visual Correctness. Overall agreement was also consistent across
+categories, ranging from 85.71% to 88.89%. These results support the use of Gemini 3.1 Pro as an
+automatic judge under this evaluation protocol.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Loupe depends on the availability and reliability of retrieved evidence, and well-grounded plans do
+not guarantee faithful rendering by downstream video generators. RBC uses rubric-based model
+judgments to assess individual decisions; these judgments provide scalable supervision but may
+not capture every aspect of decision quality. Future work could improve evidence verification and
+investigate human-guided calibration of process feedback.
+22</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +389,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

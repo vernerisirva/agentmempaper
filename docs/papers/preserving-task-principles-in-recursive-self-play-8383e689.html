@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Preserving Task Principles in Recursive Self-Play</h1>
           <p class="hero-copy">Runsheng Yu, Shuxin Zhuang, Zhuoyang Song, Yanchen Deng, Tao Li</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,289 @@
             <p>Task-generating recursive self-play enables language models to improve through iterative task generation and learning. However, its learning objective primarily focuses on performance over evolving curricula, without explicitly accounting for continued adherence to the principles governing valid reasoning and behavi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper provides a well-motivated problem formulation, technically sound optimization derivations, extensive empirical results across multiple model architectures and domains, and detailed ablations confirming the necessity of both gradient projection and reference refresh mechanisms.</p>
+      <p>The work explicitly documents the computational cost and setup constraints, the scope of domain-specific checkable predicates, and analyzes cases of gradient conflicts and regression dynamics across self-play rounds.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:22:18.613292+00:00.</p>
+        <p>Coverage: 73325 of 73325 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task-generating recursive self-play enables language models to improve through iterative task generation and learning.
+However, its learning objective primarily focuses on performance over evolving curricula, without explicitly accounting
+for continued adherence to the principles governing valid reasoning and behavior. Models can improve overall task
+performance while becoming less reliable at following task principles they previously followed, a phenomenon we call
+principle forgetting. We operationalize adherence to these principles asConstraint Fidelity, covering Protocol, Grounding,
+and Representation. We propose Retention-Guided Self-Play (RGSP), a framework in which a Questioner generates
+reference tasks, a verification step validates candidate task-response pairs, and only tasks solvable by the current Solver
+are admitted into a dynamically refreshed reference bank. RGSP combines </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference negative log-likelihood (NLL) with
+gradient projection to constrain learning updates that conflict with retained references. We evaluate RGSP on API-Bank,
+ZebraLogic, MATH, and DeepMath using Qwen and Gemma models. Results show improvements over Skill Self-Play
+across the evaluated domains. RGSP gains 4.61 percentage points on Qwen API-Bank and improves call-stage protocol
+adherence on BFCL. These findings highlight the importance of accounting for principle adherence alongside capability
+acquisition in recursive self-improvement. Code is available athttps://github.com/yurunsheng1/RGSP.
+Skill Self-Play
+Skill LibraryS r
+Tool use
+Logic
+Mathematics
+Questionerq ϕ
+Generates tasks
+&amp; reference pairs
+CurriculumD r
+Verify &amp; select
+Solverπ θt
+Samples responses
+Verifier / Reward
+Correctness reward
+Exploration
+Solver feedback updates skill library &amp; next curriculum
+RGSP Retention </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>principles as the Solver improves. This calls for constructing and refreshing
+references within the self-play loop and using them to constrain subsequent learning.
+We introduceRetention-Guided Self-Play(RGSP), a Questioner-driven framework that turns evolving references into
+adaptive learning constraints. The Questioner generates reference tasks that test Constraint Fidelity requirements.
+Validated tasks that the current Solver can solve replace a scheduled fraction of the reference bank along with their
+reference answers as the Solver and curriculum evolve. RGSP uses the negative log-likelihood (NLL) of banked
+reference answers to provide token-level supervision when correctness rewards are sparse, with its gradient defining
+a first-order constraint on learning updates. Under this constraint, compatible gradients pass unchanged while
+conflicting gradients receive the minimum projection </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correction. Correction strength adapts automatically to the
+current gradients so the Solver preserves prior constraints while improving across rounds.
+Our contributions are threefold: (1) identifying principle forgetting during task-generating recursive self-play
+through violations on previously reliable tasks; (2) developing a Questioner-driven framework that couples refreshed
+fidelity references with adaptive gradient constraints; and (3) evaluating task performance and fidelity across two
+model families on API-Bank, ZebraLogic, and mathematics. For Qwen, RGSP improves accuracy over Skill
+Self-Play by 4.61 percentage points on API-Bank and 8.38 points on extra-large ZebraLogic puzzles (Tables 2
+and 3). It also raises call-stage protocol adherence by 8.12 points in the external BFCL evaluation (Table 6).
+Ablations show that combining a refreshed bank with gradient projection </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task-generating recursive self-play evolves a curriculum alongside a solving policy (Zhao et al., 2025; Huang et al.,
+2025). Following Huang et al. (2026), we use a Questioner qϕ, a Solver πθ, and a round-r skill library Sr. We index
+self-play rounds by r, Solver updates by t, and response tokens by j; θ(r) denotes the Solver parameters at the start
+of round r. A task (x, c)contains a prompt x and verification information c, which is withheld from the Solver. The
+Solver observesxand producesy; an evaluator returnsR(x, y, c)∈[0,1].
+The Questioner receives rules, generation hints, and examples from a selected skill. A parallel exploration stream
+generates tasks without skill guidance. We verify candidate tasks and select those of suitable difficulty for the
+current Solver to form curriculum Dr. Feedback from solving these tasks guides the revision, addition, and removal
+of skills (Huang </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use J for expected-reward objectives to be maximized and L for training losses to be minimized. With the
+round-rSolver fixed, define its expected task reward as
+vr(x, c) =Ey∼πθ(r) (·|x)[R(x, y, c)].(1)
+The core Questioner reward favors admitted tasks of intermediate difficulty (Huang et al., 2026):
+RQ(x, c;θ(r)) =a r(x, c)(︁1−2 ⃓⃓vr(x, c)− 12 ⃓⃓)︁ ,(2)
+wherea r(x, c) = 1if the task passes admission checks and0otherwise. The Questioner maximizes
+JQ(ϕ) =E s,(x,c)∼q ϕ(·|s)[RQ(x, c;θ(r))].(3)
+The expectation covers skill-guided and exploratory generation. We estimate vr from sampled Solver responses; the
+Questioner reward is highest whenv r = 1/2.
+On the admitted curriculum, the Solver seeks higher expected reward:
+JS(θ) =E (x,c)∼Dr, y∼πθ(·|x)[R(x, y, c)].(4)
+Training alternates between generating tasks of intermediate difficulty for the current Solver and improving the
+Solver on those </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks.
+Maximizing JS is equivalent to minimizing −JS. In training, we optimize a sampled surrogate using Group Relative
+Policy Optimization (GRPO) (Shao et al., 2024), which constructs advantages from rewards standardized within
+each response group. Let LGRPO denote the negative clipped policy surrogate. Including the reference-policy KL
+penalty gives the learning loss
+Llearn(θ;D r) =L GRPO(θ;D r) +β ˆ︁DKL(πθ∥πref ).(5)
+Here Dr identifies the curriculum supplying the sampled rollout groups, ˆ︁DKL is the sampled KL penalty, and β is
+its weight. The rollout policy and samples are held fixed when differentiating the surrogate.
+Preservation gap.The Questioner selects tasks based on the current Solver, and the Solver objective rewards
+average performance on those tasks. A decline in constraint adherence on tasks outside that curriculum contributes
+no direct reward penalty. This gap is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Why must the reference evolve?As the Solver improves through recursive self-play, the set of tasks it can
+solve changes. A fixed reference bank remains tied to an earlier Solver and a fixed set of task instances. We
+therefore refresh references with new Questioner-generated tasks that the current Solver can solve while satisfying
+the prescribed constraints. New tasks test the same requirements in different contexts and add behaviors acquired
+during self-play to the preservation objective. The bank changes between rounds; its gradient is recomputed at each
+Solver update.
+Questioner-generated references.We specify the requirements to preserve (Protocol, Grounding, and Representa-
+tion) and ask the current Questioner to generate new tasks and reference answers that exercise them. We validate the
+proposed answers and check whether the current Solver can solve each task before training on </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The constraint in Eq. (6) needs a differentiable measure of how well the Solver retains validated responses that
+satisfy the task requirements. Correctness rewards provide sparse, response-level feedback and require sampling
+new completions. Negative log-likelihood (NLL) instead evaluates the reference responses directly, supplying
+token-level supervision and a reference gradient at each update. It captures decreases in their probability even before
+decoded correctness changes. We therefore use reference NLL as the retention surrogate.
+The current bank Br contains validated task–response pairs (x, y⋆), where x is the prompt and y⋆ is the reference
+response. Let Nr = ∑︁(x,y⋆)∈Br |y⋆| denote the number of target tokens in the bank. We define the retention loss as
+Lretain(θ;B r) =− 1Nr ∑︂(x,y⋆)∈Br |y⋆|∑︂j=1 logπ θ(y⋆j |x, y⋆&lt;j).(8)
+Teacher forcing conditions each prediction on the </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following GEM and A-GEM (Lopez-Paz and Ranzato, 2017; Chaudhry et al., 2019), we approximate the retention-
+loss constraint to first order and correct learning gradients that violate it. Let gt and ht denote the learning
+and retention gradients sampled from Dr and Br, respectively, and evaluated at θt. Under the descent update
+θt+1 =θ t −ηd , the first-order change in retention loss is −ηh⊤t d, so preservation requires h⊤t d≥0 . We obtain the
+closest feasible direction tog t using the A-GEM half-space projection:
+d∗t =g t +λ ∗t ht,
+λ∗t = max
+{︃
+0,− g⊤t ht
+∥ht∥22
+}︃
+.
+(9)
+6
+RGSPPreserving T ask Principles in Recursive Self-Play
+For ht = 0, we set λ∗t = 0. Compatible learning gradients pass through unchanged; conflicting gradients receive
+only the correction needed to reach the constraint boundary. Recomputing ht and λ∗t at each update adapts both the
+constraint direction and correction </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare task accuracy and constraint violations, then test how bank refresh and gradient projection affect
+learning across self-play rounds.
+Table 2. Tool use: API-Bank accuracy (%, avg@8).Values are mean ± sampling SD across eight accuracies, each using one
+response per task. Bold marks the better trained model for each backbone.
+Backbone Method Level 1 Level 2 Level 3 Overall
+Qwen Base 58.33±1.5841.79±3.9935.31±2.2651.42±0.88
+Skill Self-Play 61.90±0.8753.54±4.0241.79±1.5756.55±0.65
+RGSP (Ours) 67.70±1.6054.66±2.9844.56±1.0761.16±1.22
+Gemma Base 70.43±0.5759.33±1.3245.80±1.5363.78±0.66
+Skill Self-Play 70.83±0.5361.01±0.9648.85±1.1564.91±0.46
+RGSP (Ours) 71.05±0.5260.82±1.3250.57±0.8965.41±0.51
+Task families.We evaluate tool use on API-Bank (Li et al., 2023), complete-grid reasoning on ZebraLogic (Lin
+et al., 2025), and mathematics on MATH (Hendrycks et al., 2021) and DeepMath (He et </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2025). Dataset sizes
+and splits appear in Appendix C.5.
+Models and methods.We compare Base (the initial model), Skill Self-Play without retention, and RGSP on
+Qwen3-4B-Instruct-2507 (Qwen Team, 2025) and Gemma-4-E4B-it (Gemma Team, 2026). Appendix C.3 provides
+published reference-model comparisons; Section 5.3 evaluates RGSP without projection.
+Evaluation protocol.We evaluate the final models after five self-play rounds, using eight responses per problem at
+temperature 1 (avg@8). We report the mean and sample SD of eight accuracies, each taking response j for every
+7
+RGSPPreserving T ask Principles in Recursive Self-Play
+Table 3. Logical reasoning: ZebraLogic accuracy (%, avg@8).Following Huang et al. (2026), puzzles are grouped by
+search-space sizeS= (H!) A, withHhouses andAattributes. Our evaluations report mean±sampling SD; a response is
+correct only if the entire grid matches </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>S &lt;103 103 ≤S &lt;10 6 106 ≤S &lt;10 9 S≥10 9
+Qwen Base 73.53±1.1397.30±0.8289.11±1.1564.88±2.6622.31±3.31
+Skill Self-Play 76.91±0.8498.09±0.4992.86±0.7670.62±3.6027.00±2.70
+RGSP (Ours) 79.76±0.6198.55±0.4493.17±1.1775.31±1.2235.38±0.95
+Gemma Base 46.86±1.1089.30±1.5551.34±3.0517.44±1.322.13±0.79
+Skill Self-Play 62.66±0.7996.95±0.4979.02±1.7038.63±2.528.94±1.50
+RGSP (Ours) 63.78±0.8897.15±0.7079.78±2.4741.44±2.8310.31±1.71
+Table 4. Mathematical reasoning: final accuracy (%, avg@8).Values are mean±sampling SD
+across eight accuracies, each using one response per task. SD measures decoding variability. Bold
+marks the better trained model for each backbone.
+Backbone Method MATH DeepMath
+Qwen Base 97.39±0.3683.40±2.95
+Skill Self-Play 97.58±0.4984.47±2.30
+RGSP (Ours) 97.66±0.3984.86±2.50
+Gemma Base 66.60±1.0946.78±6.07
+Skill Self-Play 96.09±0.8481.93±2.38
+RGSP (Ours) 96.78±0.6084.08±1.10
+task. Each </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>configuration has one training run, so SD measures decoding variability. Published scores retain their
+original protocols. Appendix D.7 gives decoding settings.
+Training configuration.Both the Questioner and Solver are trained with GRPO (Shao et al., 2024). For each
+backbone and domain, Skill Self-Play follows RGSP in initialization, reward, optimizer, learning-rate schedule, and
+task-generation rules, replacing retention examples with main-task groups. Update schedules and allocations appear
+in Appendix D.9; reference construction and sampling appear in Appendix D. All experiments use eight NVIDIA
+H200 GPUs.</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Representation comparisons use response
+positions assessable for both models; Appendix B.2 describes the scoring procedure.
+Call-stage protocol on BFCL.We evaluate Qwen3-4B-Instruct-2507 and the final models trained on API-
+Bank on 100 questions each from the Berkeley Function Calling Leaderboard (BFCL) v4&#x27;s multiple and
+9
+RGSPPreserving T ask Principles in Recursive Self-Play
+Table 5. Qwen ZebraLogic constraint violations (%, ↓).Protocol uses all 8,000 responses per
+model. Grounding and Representation use the common assessable question–sample positions
+(6,915 and 7,312, respectively); Grounding covers executable clue checks.
+Requirement Skill Self-Play RGSP
+Protocol 8.265.99
+Grounding 8.236.19
+Representation 14.31 14.15
+live_multiple subsets (Patil et al., 2025). Each prompt asks for one call from 2–10 candidate tools, with no
+final answer. We sample eight responses per question at </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>temperature 1. The call scorer compares one parsed tool
+name and its arguments with the reference and can give credit to a correct call that also includes a final answer.
+Table 6. Call-stage protocol and accuracy on BFCL.Each Qwen model produces 1,600 responses. Error counts are per
+response. Argument errors are counted among the 1,374, 1,539, and 1,545 responses with exactly one parsed call to the correct
+tool for Base, Skill Self-Play, and RGSP, respectively.
+Measure Base
+Skill
+Self-Play RGSP
+Call-stage protocol pass (%)↑78.44 88.1396.25
+Extra&lt;response&gt;↓120 19060
+Argument errors (correct tool)↓127168 165
+Multiple parsed calls↓413 7
+Original call accuracy (%)↑77.94 85.6986.25
+A response passes the call-stage protocol if it contains exactly one &lt;tool_call&gt; block enclosing a valid JSON
+object with a string name and an object parameters, and contains no &lt;response&gt; tag. Relative to </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RGSP without projectionretains reference generation, bank maintenance, and retention NLL, but directly adds the
+learning and retention losses:
+Ladd(θ) =L learn(θ;D r) +αL retain(θ;B r),
+daddt =g t +αh t. (10)
+Bank refresh and update rule on API-Bank.We compare fixed and dynamic 256-reference banks under NLL
+addition (α= 0.5) and projection (Eq. (9)) on Qwen API-Bank. Training settings appear in Appendix D.6.
+Table 7. Reference maintenance and update rules on Qwen API-Bank.Final accuracy (%,
+avg@8), mean±sampling SD. NLL addition usesα= 0.5. Dynamic bank with projection is
+RGSP.
+Reference bank NLL addition Projection
+Fixed 59.63±0.8257.64±0.81
+Dynamic 59.74±1.2861.16±1.22
+10
+RGSPPreserving T ask Principles in Recursive Self-Play
+Bank refresh yields a larger accuracy gain under projection than under NLL addition. Combining a dynamic bank
+with projection achieves the highest final accuracy </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Table 7).
+For Gemma ZebraLogic, we use α= 0.05 and Questioner-generated references with 2–6 houses and attributes,
+without fixed family quotas. Each round has ten Solver updates (Appendix D.3).
+Table 8. Projection ablation on ZebraLogic.Gemma accuracy (%, avg@8) with
+Questioner-generated references without family quotas. Values are mean ± sampling SD. Base
+accuracy is46.86±1.10%.
+Method Round 1 Round 5
+Without projection (α= 0.05) 22.63±1.2754.53±0.54
+RGSP53.38±0.9965.29±1.09
+Projection outperforms NLL addition after both the first and final rounds on Gemma ZebraLogic (Table 8).
+Dynamic reference maintenance.We compare projection with a fixed bank of 256 references against RGSP&#x27;s
+refreshed bank, using Questioner-generated references without family quotas.
+Table 9. Reference maintenance on ZebraLogic.Final Gemma accuracy (%, avg@8), mean
+± sampling SD. Projection variants use </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Questioner-generated references without family quotas.
+Method Final accuracy
+Skill Self-Play 62.66±0.79
+Fixed bank + projection 52.29±1.27
+RGSP: dynamic bank + projection65.29±1.09
+Refreshing the bank substantially improves final Gemma ZebraLogic accuracy over the fixed-bank projection variant
+(Table 9). Figure 3 shows trajectories; Appendix D.3 gives configurations.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Within each domain, all methods use the same held-out test problems. Aggregate scores are computed from
+per-problem correctness. API-Bank has 399 Level 1 items, 67 Level 2 items, and 131 Level 3 items. MATH and
+DeepMath use fixed evaluation sets of 512 and 128 problems, respectively.
+ZebraLogic&#x27;s main results use the original complete-grid scorer. A separate scoring check normalizes case and
+alphanumeric punctuation, with month aliases for birthday attributes. Under this normalization rule, correct
+responses decrease relative to Base on 34 puzzles after Skill Self-Play and 29 after RGSP. These counts use eight
+samples per puzzle; the main tables retain the original scorer. Selected reasoning regressions are additionally
+checked against the puzzle clues to distinguish invalid grids from label mismatches.
+D Retention Data and Training Settings
+Representative reference-generation and </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The bank Br contains task–target pairs (x, y⋆) for teacher-forced NLL. Reference admission uses the current Solver
+before its training updates in that round. Candidates must pass task-specific validation and be solved correctly by the
+current Solver to enter the bank. For API-Bank and ZebraLogic, the NLL target is the verified Questioner answer in
+the required output format. For mathematics, it is the validated response from the current Solver.
+Table 20 summarizes Gemma; Appendix D.7 gives Qwen settings. All banks are maintained across rounds.
+20
+RGSPPreserving T ask Principles in Recursive Self-Play
+Table 20.Retention settings for Gemma. Batch entries count retention groups per Solver update. All three domains use
+raw-gradient projection.
+Setting API-Bank ZebraLogic Mathematics
+Task source Current round&#x27;s Questioner Current round&#x27;s Questioner Current round&#x27;s Questioner
+Bank capacity 256 </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Generation and validation.The Questioner generates a synthetic tool specification, request, observation, and
+answer. Validation checks schema, operation uniqueness, required arguments, scalar types, and agreement between
+argument values and the request or specified observation fields. Candidates needing answer correction are rejected;
+prompts request fresh synthetic content.
+Three prescribed families guide generation: Protocol enforces the interface and omission of unrequested optional
+arguments; Grounding binds arguments to observations amid distractors; Representation preserves strings such as
+03 and false without converting them to numbers or booleans. The Questioner supplies instances within these
+families.
+Admission and refresh.Previously admitted examples that the current Solver now fails receive priority when
+selecting entries to retain.
+Target and sampling.The NLL target is the </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Questioner authors both a hidden grid and the constraints describing it. A constraint-satisfaction checker tests
+validity and uniqueness, and rejects proposals if normalization would alter the supplied solution or constraints.
+Prompts render the checked constraints for the Solver. Generation instructions request small synthetic puzzles that
+test the three requirements: following the output schema, assigning values to the specified attributes and houses, and
+preserving labels exactly.
+21
+RGSPPreserving T ask Principles in Recursive Self-Play
+New entries must be solved exactly by the current Solver under greedy decoding. The bank uses the same family-
+balanced maintenance rule, with 25% per-family refresh and priority for previously admitted examples that now
+fail. Benchmark and prompt identifiers from the current training tasks are excluded during admission. The NLL
+target is the </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both mathematical backbones use 64 references per family: solution validity, condition grounding, counting, exact
+representation, and existence/determinacy. Questioner tasks and answers undergo exact mathematical and property
+checks; new entries also require a correct response from the current Solver under greedy decoding. This validated
+response supplies the NLL target. Refresh and prompts appear in Appendices D.8 and E.3.
+Each Solver update uses 32 main groups with five sampled responses each and eight retention groups. Retention
+batches cover all five families plus three rotating slots. Reference sampling restarts when the bank is updated for a
+new round. Each round has one Questioner update with 64 prompts and four responses, followed by ten Solver
+updates. Main-task admission checks Questioner references against ten responses from the current Solver, accepting
+agreement rates from </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Within each backbone and domain, Skill Self-Play and RGSP share initialization, training rounds, Questioner updates
+and batches, main-task rollout count, reward, KL coefficient, optimizer, learning-rate schedule, generation/admission
+rules, skill-library maintenance, response limits, and evaluation settings. Skill Self-Play disables retention data,
+NLL, and projection.
+The baseline replaces the retention allocation with additional main-task groups. Let Gmain denote the number of
+main-task groups andB retain the number of reference examples used per update. The allocation satisfies
+GSkill-SPmain =G RGSPmain +B RGSPretain .(16)
+Each main-task group supplies five sampled responses for GRPO, whereas a retention example supplies its reference
+target for NLL. The two methods therefore receive the same total number of task and reference inputs per update.
+Training schedules are given in </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +355,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +371,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-09</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-10 19:22:48</li><li>Last seen by Paper Scout: 2026-12-12 20:19:42</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-09</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-10 19:22:48</li><li>Last seen by Paper Scout: 2026-12-13 01:39:02</li></ul>
             <ul><li>arXiv: 2612.14114</li><li>arXiv IDs: 2612.14114</li><li>Hugging Face Daily Papers IDs: 2612.14114</li></ul>
           </section>
           <section class="detail-panel">

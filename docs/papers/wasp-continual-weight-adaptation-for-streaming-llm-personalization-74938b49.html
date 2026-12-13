@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>WASP: Continual Weight Adaptation for Streaming LLM Personalization</h1>
           <p class="hero-copy">Linxi Xie, Chonghua Liao, Mengxuan Wu, Guandao Yang, Zhangyang Wang, Kai Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,427 @@
             <p>Personalized large language models (LLMs) should continually adapt to users&#x27; evolving preferences. Yet extracting preference changes from noisy interaction histories while supporting inexpensive updates remains challenging. We introduce WASP (Weight Adaptation for Streaming Personalization), a recurrent framework th...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a complete, well-motivated technical solution with thorough empirical backing across diverse datasets, meaningful ablation studies, and clear efficiency profiling.</p>
+      <p>The authors clearly state scope boundaries, noting that the primary focus is on implicit preferences rather than sparse explicit cues in unrelated dialogues, and that the architecture specifically targets fixed-rank LoRA rather than alternative PEFT formulations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:29:28.416628+00:00.</p>
+        <p>Coverage: 61999 of 61999 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Personalized large language models (LLMs)
+should continually adapt to users&#x27; evolving
+preferences. Yet extracting preference changes
+from noisy interaction histories while support-
+ing inexpensive updates remains challenging.
+We introduce WASP (WeightAdaptation for
+StreamingPersonalization), a recurrent frame-
+work that captures fine-grained preferences di-
+rectly from raw user interactions and generates
+personalized LoRA adapters without expen-
+sive per-user optimization. Specifically, WASP
+achieves this by training a shared hypernetwork
+that maintains a compact user representation
+and outputs adapter weights in a single for-
+ward pass. As new interactions arrive, WASP
+updates this representation without reprocess-
+ing full interaction history, enabling continual
+adaptation with per-update costs independent
+of history length. Experiments on personaliza-
+tion benchmarks and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it to the cloud raises concerns
+about exposing sensitive user data (Wang et al.,
+2025). Together, these limitations expose a central
+challenge: how can a personalized model incorpo-
+rate new user evidence while retaining useful past
+information without repeatedly reprocessing the
+full interaction history?
+To address this challenge, we propose WASP, a
+recurrent framework that represents each user with
+a fixed-size set of parameter-structured latent to-
+kens. These tokens persist across updates and serve
+as a compact user state that captures the user&#x27;s
+evolving preferences. At each update step, a hyper-
+network uses the current user state to attend directly
+to token-level representations of newly arrived in-
+teractions. This allows the framework to extract
+new evidence about the user and incorporate it into
+the state. The updated tokens then form the user
+state for the next step and are </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decoded into per-
+sonalized LoRA adapter weights (Hu et al., 2022)
+in a single forward pass. In this way, the latent
+tokens retain useful information from past interac-
+tions, incorporate new evidence, and generate an
+updated personalized adapter without reprocessing
+the entire interaction history. This recurrent de-
+sign supports effective personalization over a long
+interaction horizon under fixed compute and stor-
+age budgets, facilitating on-device deployment that
+keeps sensitive user histories local.
+We evaluate WASP on LaMP (Salemi et al.,
+2024b), LongLaMP (Kumar et al., 2024), and
+chronological user interaction streams (Hou et al.,
+2026; Tang et al., 2008). Across these settings,
+WASP achieves the strongest average classification
+performance, remains competitive on long-form
+generation, and generalizes to unseen users. More
+importantly, WASP adapts effectively to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inspired by HY-WU (Tencent HY Team, 2026), we
+represent each user with latentLoRA tokens Z∈
+RL×2M×R×d , where L is the number of backbone
+layers, M is the number of adapted modules per
+layer (e.g., query and value projections), R is the
+LoRA rank, and d is the token dimension. Each
+module has two sets of R tokens, corresponding
+to its LoRA factors A and B. The token count is
+independent of history length.
+We initialize the tokens as learnable structural
+embeddings that encode their positions in the
+adapter (Figure 2). Let S= 2M R denote the
+number of token slots within each layer. The initial
+token at layerland slotsis:
+Z(0)l,s =e layerl +e slots ,fors= 1, . . . , S.(1)
+The layer embedding identifies the backbone layer,
+while the slot embedding identifies a token&#x27;s posi-
+tion within that layer. Both embedding tables are
+initialized from a standard Gaussian distribution
+and learned </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use a Transformer-based hypernetwork to map
+user interaction histories to personalized LoRA pa-
+rameters. Each block comprises inter-layer self-
+attention, cross-attention for history conditioning,
+and a feed-forward network. Module-specific de-
+coding heads then map the refined tokens to LoRA
+parameters (Figure 2).
+Inter-layer self-attention.To enable informa-
+tion flow across backbone layers, we apply bidi-
+rectional self-attention along the layer dimension.
+We view theLoRA tokensas Z∈R L×S×d, where
+each slot s identifies the same adapter components
+(module, factor, rank) across layers. At block i,
+each slot is updated as:
+eZ(i):,s =Z (i):,s + SelfAttnNorm(Z (i):,s ) (2)
+This requires O(SL 2) pairwise attention interac-
+tions, compared with O(L2S2) for full attention
+over allLoRA tokens(Tencent HY Team, 2026).
+We also examine other attention groupings (Sec-
+tion 7).
+User history </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conditioning.We encode the user
+interaction histories at the token level with the task-
+adapted backbone to retain fine-grained signals of
+implicit user preferences. We average each token&#x27;s
+representations across backbone layers and project
+them to the hypernetwork dimension, yielding the
+conditioning sequence C. Each block then ap-
+plies cross-attention followed by a feed-forward
+network:
+bZ(i) = eZ(i) + CrossAttnNorm( eZ(i)), C ,
+Z(i+1) = bZ(i) + FFNNorm( bZ(i)) .
+(3)
+Per-module decoding.After the final generator
+block, we map the refined user tokens to adapter
+parameters using linear decoding heads. Specif-
+ically, we define a separate head Linearm,f for
+each adapted module type m and LoRA factor
+f∈ {A, B}:
+Wm,f = Linearm,f (Norm(Zm,f ))(4)
+Each head is applied across backbone layers and
+rank components, with its output width matched to
+the corresponding backbone dimension. We </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>zero-
+initialize the B heads so that the generated adapter
+initially produces no update to the backbone.
+End-to-end training.We train the hypernetwork
+end-to-end using the downstream task loss, with-
+out requiring pre-optimized user adapters as su-
+pervision. Given a history H, the hypernetwork
+produces ∆W=WASP ϕ(H). Let ℓp denote the
+response loss under W⊕∆W and ℓW the loss
+under the frozen task-adapted base model W . We
+optimize:
+L(ϕ) =E
 
-        <ul></ul>
+ℓp +λ gap softplusβ(ℓp −ℓ W )
+
+(5)
+The gap term encourages the generated adapter to
+improve over the task-adapted base model. Gra-
+dients update only the hypernetwork parameters
+ϕ.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Static generation reconstructs an adapter from the
+available history at every update. To avoid repeat-
+edly encoding the accumulated history, we instead
+carry the latent preference tokens across successive
+interactions.
+Recurrent generation.Let Ct denote the interac-
+tion chunk received at time step t, and let Zt−1 be
+the latent preference state retained from the previ-
+ous update. We initialize the latent tokens as:
+Zt =
+(
+Z(0), t= 1,
+(1−Λ)Z (0) + ΛZt−1, t &gt;1, (6)
+4
+where Λ is a learned gate that balances the struc-
+tural embedding and the previous preference state
+at each token slot. Starting from this initialization,
+Zt attends to the token-level representations of Ct,
+allowing the latent state to read and incorporate
+new preference evidence. The updated state is then
+decoded into ∆Wt and carried forward to the next
+time step.
+Surprise-based update.Updating after every
+chunk is </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unnecessary when the user&#x27;s preferences
+remain consistent with the current adapter. For
+each incoming chunk Ct, we measure surprise as
+the difference between its response loss under the
+current personalized model W⊕∆W and under
+the task-adapted base model W , averaged over the
+chunk&#x27;s query–response pairs and normalized to
+obtain ut. We then accumulate the resulting sur-
+prise:
+St = max(0, St−1 +u t),update ifS t ≥h.(7)
+When an update is triggered, all pending interac-
+tions are processed together and St is reset. The
+threshold h controls the trade-off between update
+frequency and personalization quality.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We study WASP in two settings.Static person-
+alizationtests whether our hypernetwork can ef-
+fectively map interaction histories to personalized
+adapters; we therefore evaluate WASPstat on fixed,
+non-chronological interaction histories.Continual
+personalizationtests whether the recurrent user
+state can incorporate new evidence while retaining
+useful past information; we evaluate WASPcont on
+chronologically ordered interactions.
+Datasets.For static personalization, following
+P2P (Tan et al., 2026), we deploy LaMP (Salemi
+et al., 2024b) and LongLaMP (Kumar et al., 2024).
+LaMP comprises three classification tasks, one
+rating-prediction task, and three text-generation
+tasks, while LongLaMP comprises three long-form
+generation tasks. Each instance contains a user
+interaction history, a query, and a ground-truth re-
+sponse.
+For continual personalization, we study two
+long-form text-generation </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>represen-
+tations of user history. In the efficiency study 6.3,
+we additionally consider their continual variants,
+P2P reappend and SHINE-R. All methods use the
+same task-adapted Qwen2.5-7B-Instruct backbone.
+Baseline details are provided in Appendix E.
+Evaluation Settings.For static personalization,
+we follow P2P (Tan et al., 2026) and evaluate on
+bothrandomandout-of-distribution(OOD) user
+splits. The random split samples test users to reflect
+the overall user distribution, while the OOD split
+selects users whose profiles differ most from those
+of the training users. The latter provides a more
+challenging test of generalization to unseen users.
+For continual personalization, we partition each
+user&#x27;s interactions into chronologically ordered
+chunks Cu,1, . . . ,Cu,T , each containing a sequence
+of query–response pairs. When evaluating on
+Cu,t+1, methods may access only preceding </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task Metric Context-based PEFT-based Hypernetwork-based
+Base Model Full hist. RAG PAG MT-LoRA OPPU SHINE P2P Ours
+LaMP-1 Citation ID Acc .524 .622 .516 .543 .594 .579 .610 .689 .728F1 .507 .617 .495 .530 .591 .566 .606 .689 .728
+LaMP-2N News Cat. Acc .688 .796 .616 .752 .712.860.842 .706 .829F1 .477 .627 .480 .581 .527.676.661 .455 .672
+LaMP-2M Movie Tagging Acc .459 .456 .446 .425 .519 .506 .537 .485.668F1 .416 .406 .399 .394 .486 .471 .504 .429.638
+LaMP-3 Product Rating MAE↓.294 .258 .385 .303 .285 .244 .235 .258.217RMSE↓.613 .583 .810 .696 .620 .563 .538.590.538
+LaMP-4 Headline Gen. R-1 .174 .182 .169 .164 .183 .179.187.182 .180R-L .155 .163 .153 .148 .162 .162.167.163 .162
+LaMP-5 Title Gen. R-1 .491 .503 .517.499 .490 .486 .493 .492 .497R-L .432 .443 .457.440 .433 .432 .433 .436 .438
+LaMP-7 Tweet Paraphrase R-1 .512 .521 .504 .505 .521 .522 .523 .528.518R-L .450 .459 .446 .449 .456 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Effective personalization across users.Tables 1
+and 2 show that WASP achieves the strongest
+average classification performance across both
+user splits while remaining competitive on long-
+form generation. The gains over the task-adapted
+base model show that the generated adapters
+capture user-specific information beyond shared
+task knowledge. Compared with FULL-HISTORY,
+WASP improves average classification accuracy/F1
+by 11.7/12.9 points on the random split and
+8.1/10.4 points on the OOD split, suggesting that
+more history is not always beneficial. On gen-
+eration, WASP ranks first or second on every
+LongLaMP metric across both splits and ties for
+the highest average ROUGE-1 on the random split.
+WASP generalizes across history lengths.
+Within the static setting, we independently gener-
+ate adapters for 200 users from non-chronological
+histories of varying lengths (Figure 3). WASP </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task Metric Context-based PEFT-based Hypernetwork-based
+Base Model Full hist. RAG PAG MT-LoRA OPPU SHINE P2P Ours
+LaMP-1 Citation ID Acc .533 .624 .498 .600 .573 .537 .514 .600.733F1 .493 .610 .495 .600 .570 .493 .475 .599.731
+LaMP-2N News Cat. Acc .637 .671 .589 .578 .656 .602.696.589 .662F1 .507 .541 .491 .495 .537 .522.552.414 .542
+LaMP-2M Movie Tagging Acc .513 .567 .543 .533 .587 .648 .614 .516.712F1 .359 .374 .353 .328 .446 .396 .404 .375.564
+LaMP-3 Product Rating MAE↓.217 .244 .272 .240 .221 .221.194.249 .217RMSE↓.611 .640 .696 .630 .615 .615.517.615 .547
+LaMP-4 Headline Gen. R-1 .220.241.221 .220 .215 .233 .241.225 .221R-L .199.221.205 .201 .196 .209 .217 .204 .200
+LaMP-5 Title Gen. R-1 .482 .499 .490.501.474 .484 .482 .483 .465R-L .432.452.440 .447 .424 .432 .425 .434 .412
+LaMP-7 Tweet Paraphrase R-1 .511.608.563 .570 .518 .511 .555 .541 .528R-L .438.550.501 .507 .449 .441 .485 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.469 .456
+LongLaMP-1 Abstract R-1 .367 .343 .354 .363 .371 .351 .367 .309.383R-L .218 .199 .209 .214 .220 .211 .219 .181.229
+LongLaMP-2 Topic R-1 .291 .278 .276 .268 .292 .289.299.282 .292R-L .143 .141 .142 .137 .143 .144 .145.142 .144
+LongLaMP-3 Review R-1 .293 .298 .270 .275 .291 .306.330.288 .326R-L .144 .148 .137 .139 .144 .149.159.145 .157
+Avg. classification Acc .561 .621 .543 .570 .605 .596 .608 .568.702F1 .453 .508 .446 .474 .518 .470 .477 .463.612
+Avg. generation R-1 .361 .378 .362 .366 .360 .362.379.355 .369R-L .262.285.272 .274 .263 .264 .275 .262 .266
+Table 2: On the OOD split of LaMP and LongLaMP, WASPstat leads in average classification accuracy and F1 and
+ranks in the top two on every LongLaMP metric. Column groups follow Table 1.
+Dataset Metric Base Model Full hist. OPPU SHINE P2P WASP stat WASPcont (Ours)
+Amazon23
+R-1↑.2789 †±.0059 .2866†±.0054 .3263†±.0060 .3351±.0053 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.3099†±.0061 .3292†±.0051 .3357±.0053
+R-L↑.1437 †±.0030 .1494†±.0027 .1617†±.0033 .1576†±.0027 .1542†±.0028 .1617†±.0029 .1659±.0030
+METEOR↑.1449 †±.0045 .1511†±.0043 .1798†±.0051 .1880±.0045 .1673†±.0047 .1822†±.0044 .1873±.0045
+BLEU↑.0097 †±.0008 .0119†±.0011 .0180†±.0019 .0172†±.0016 .0141†±.0012 .0180†±.0014 .0195±.0017
+AbsGen
+R-1↑.3985 †±.0030 .4029±.0038 .3924†±.0028 .3940†±.0031 .3981†±.0032 .4013†±.0034 .4052±.0032
+R-L↑.2344 †±.0029 .2421†±.0037 .2246†±.0027 .2341†±.0032 .2418†±.0032 .2419†±.0032 .2451±.0033
+METEOR↑.2633 ‡±.0033 .2688‡±.0041 .2639‡±.0029 .2546†±.0037 .2531†±.0036 .2564†±.0036 .2599±.0036
+BLEU↑.0595 †±.0021 .0714‡±.0029 .0553†±.0018 .0557†±.0021 .0574†±.0021 .0580†±.0021 .0609±.0023
+Table 3: Recurrent updates significantly improve WASP over its static variant on all four metrics across both
+datasets. Scores are averaged over chunks per user, then across users, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with 95% user-bootstrap confidence intervals.
+†and‡mark baseline scores significantly below and above WASP cont, respectively (p &lt;0.05).
+history to the model input (FULL-HISTORY) or
+by fine-tuning a new LoRA on it at each update
+(OPPU)—WASP cont achieves higher ROUGE
+scores on both tasks while retaining only a fixed-
+size latent state. It also outperforms methods with
+a static user representation on seven of eight met-
+rics, demonstrating the importance of updating the
+preference state as user preferences evolve.
+Performance remains stable over long horizons.
+Figure 4 further examines performance as the accu-
+mulated history grows. WASP cont remains stable
+across successive updates, while its advantage over
+the static variant generally widens over time. This
+trend indicates that the recurrent state continues
+to incorporate new evidence without progressively
+forgetting previously </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>observed preferences. On a
+semi-synthetic MovieLens benchmark, W ASPcont
+achieves higher accuracy than an RPMem-style up-
+date on both revised preferences (1.000 vs. .329)
+and retained preferences for genres omitted from
+the update (.997 vs. .898) (Appendix A.3).</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Efficient updates and compact storage.The
+update computation and per-user storage costs of
+7
+Figure 4: WASP cont maintains stable personalization
+quality as history grows, and its lead over the static
+variant generally widens. The curves show average
+ROUGE-1 and ROUGE-L gains over the unpersonalized
+base model.
+WASPcont remain independent of accumulated his-
+tory length (Figure 5a–b). By processing only the
+incoming chunk and maintaining a fixed-size la-
+tent state, our method bounds its update cost by
+the chunk size and keeps storage fixed at 8.7MB
+per user. In contrast, methods that reprocess accu-
+mulated history become increasingly expensive: at
+20K tokens, P2P&#x27;s profile regeneration requires ap-
+proximately 3.5× as many update FLOPs as ours,
+while OPPU requires over 100× as many. Storage
+also grows for FULL-HISTORY, which retains the
+history&#x27;s KV cache, and for SHINE-R, which </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>source requirements make WASPcont well suited
+to on-device streaming personalization.
+Bounded serving cost.WASP cont keeps both
+generation cost and peak memory independent
+of accumulated history length (Figure 5c–d). Its
+fixed-rank adapter matches NAIVE&#x27;s generation
+cost while requiring only 2.2 GB of additional peak
+memory. In contrast, FULL-HISTORY&#x27;s generation
+Figure 5: WASP cont keeps computation, storage, and
+peak memory bounded as user histories grow. Full-
+History reuses a KV cache of prior interactions.
+Intra-layer attn.Acc. F1 R-1 R-L
+Base Model .5590 .4600 .3605 .2610
+Intra-full .7090 .6140 .3590 .2650
+Intra-rank .6905 .5985 .3655 .2660
+No intra (ours).7220 .6455 .3695 .2660
+Surprise thr.R-1 R-L METEOR BLEU
+Base Model .3387 .1891 .2041 .0346
+h= 0.3705 .2055 .2236.0402
+h= 0.25.3701.2055.2229.0405
+h= 1.3687 .2050 .2218 .0398
+Table 4: Top: Inter-layer attention alone matches </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Intra-layer attention is unnecessary.Table 4
+(top) compares our inter-layer self-attention design
+(No intra) with two variants that add intra-layer
+attention:Intra-rankmixes the R rank components
+8
+whileIntra-fullmixes all S= 2M RLoRA-token
+slots within a layer. Averaged across the random
+and OOD splits,No intraperforms best, suggest-
+ing that within-layer mixing may blur component
+specialization. We therefore adopt the simpler and
+more efficient inter-layer-only design.
+Surprise threshold.Table 4 (bottom) compares
+update thresholds h. Lower thresholds trigger more
+frequent updates and outperform h= 1 on all four
+metrics, demonstrating a trade-off between update
+cost and personalization quality.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We identify two limitations of WASP. First, our
+evaluation focuses on implicit preferences and in-
+cludes a preliminary experiment on explicit pref-
+erence revision (Appendix A.3). Preference fol-
+lowing when relevant cues are sparse amid unre-
+lated dialogue is a direction for future study (Jiang
+et al., 2025). Second, we focus on fixed-rank
+LoRA adapters in this work. Although the frame-
+work could be extended to other parameter-efficient
+methods, such as adapter modules and prefix tun-
+ing, their effectiveness and efficiency in recurrent
+personalization remain to be evaluated.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Strong task performance alone does not neces-
+sarily imply effective personalization: a method
+may learn a population-level adapter without cap-
+turing meaningful differences among users (Qiu
+et al., 2025). We therefore compare performance
+when conditioning on the target user&#x27;s history (self)
+against both a shuffled history from another user
+(shuffle) and the task-adapted base model. We
+define the personalization rate as win_both=
+Pr(self⪰shuffle∧self⪰base) , which measures
+how often the correct user history improves over
+both controls.
+Table 5 reports the user-specific personalization
+results on the random split. WASP achieves the
+highest aggregate personalization rate across all ten
+tasks, with the strongest F1, ROUGE, and MAE
+results. To further assess inter-user variation, we
+measure the cosine similarity between adapters gen-
+erated for different users. WASP yields the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lowest
+inter-user cosine similarity (0.572), while P2P&#x27;s
+near-unity similarity (0.998) indicates that its gen-
+erated adapters are almost identical across users.
+Together, these results suggest that WASP trans-
+forms fine-grained history signals into distinct and
+useful user adaptations rather than a largely shared
+adapter encoding population-level preferences.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our continual personalization experiments show
+that W ASPcont maintains stable performance over
+long streams of real-world interactions. Because
+these interactions reveal preferences only indirectly,
+it is difficult to determine which preferences the
+model revises after an update. We therefore use a
+semi-synthetic MovieLens benchmark with explicit
+genre preferences and controlled changes between
+two chunks (Appendix D.4).
+We compare W ASPcont with the base model,
+Full-History, OPPU, and W ASPstat. We also eval-
+uate an RPMem-style update (Zhao et al., 2026),
+which encodes each new chunk independently and
+merges it with the previous state through a learned
+gate. After the second chunk, we measure accuracy
+on held-out movies according to whether the up-
+date confirms the user&#x27;s preference for that genre
+(restate), reverses it (revise), or leaves it unmen-
+tioned (retention).
+In W ASPcont, </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the previous user state attends
+directly to the new chunk, allowing the network
+to decide which preferences to revise and which
+to retain. As Table 6 shows, W ASPcont follows
+explicit reversals (1.000 revision accuracy) while
+retaining preferences for genres absent from the
+update (0.997 retention accuracy).
+11
+Figure 6: WASP stat leads on classification and remains competitive on generation across history lengths on both
+the random and OOD splits. The top row shows the random split, and the bottom row shows the OOD split. The
+panels report gains in accuracy, macro-F1, ROUGE-1, and ROUGE-L over the task-adapted base model.
+Metric Full hist. RAG PAG SHINE P2P WASP (Ours)
+Acc↑.732 .631 .635.893.798 .846
+F1↑.648 .547 .533 .697 .735 .786
+R-1↑.339 .294 .306 .376 .194.407
+R-L↑.300 .283 .320 .361 .187.383
+MAE↑.915 .850 .910 .928 .905.965
+Cos. Sim.↓– – – .771 .998.572
+All 10 tasks↑.491 .444 .474 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +493,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

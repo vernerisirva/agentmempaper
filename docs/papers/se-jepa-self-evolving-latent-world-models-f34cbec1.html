@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>SE-JEPA: Self-Evolving Latent World Models</h1>
           <p class="hero-copy">Chen Lin, Tu Yiyang, Jiacheng Zhou, Haotian Pu, Bin Li, Longtai Zhang, Shuangkang Fang, Hongwei Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,442 @@
             <p>We propose SE-JEPA, a framework that turns deployment experience into reusable predictive knowledge, enabling world models to learn continually under recurring environmental changes. The method decouples fast within-episode adaptation from cross-episode learning, building predictive capabilities by replaying observe...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a well-motivated architectural solution to catastrophic forgetting and negative transfer during test-time adaptation for world models. The experimental designs, comparative baselines, paired tests, runtime profiling, and ablations provide convincing and robust evidence.</p>
+      <p>The authors identify that maturity gating could benefit from predictive uncertainty and planning outcomes, note planner-dependent sensitivity in some memory ablations, and acknowledge the necessity for compressed replay buffers to manage storage during extended deployment.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:39:05.878150+00:00.</p>
+        <p>Coverage: 80317 of 80317 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We propose SE-JEPA, a framework that turns deployment experience into reusable
+predictive knowledge, enabling world models to learn continually under recurring
+environmental changes. The method decouples fast within-episode adaptation
+from cross-episode learning, building predictive capabilities by replaying observed
+interaction trajectories rather than directly inheriting episode-specific weight updates.
+SE-JEPA automatically groups predictively compatible trajectories into predictive
+domains and trains a separate slow predictor for each domain in a fixed representation
+space. Prediction errors guide experience selection and predictor validation, while
+current interactions determine which predictor to use for planning. The framework
+requires neither predefined domain labels nor domain-switch signals and supports both
+gradient-based and sampling-based planners. Experiments show that </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SE-JEPA improves
+test success over AdaJEPA by 15.4–17.1 percentage points on unseen PushObj shapes
+during pretraining and 15.9–18.7 points on PushT visual shifts. In a repeated-goal
+stream spanning 14 shape and visual conditions, online success increases from 65.3% to
+75.5% over five deployment rounds. Furthermore, with DINO-WM as the backbone, a
+predictor trained through a single consolidation pass reduces Chamfer distance by 47%
+on rope instances excluded from learning, without within-episode adaptation. These
+results demonstrate that SE-JEPA not only corrects current predictions but also enables
+world models to continually improve subsequent planning.
+Website: https://celveen.github.io/SE-JEPA-Page/
+Code: https://github.com/Celveen/SE-JEPA
+Keywords:Latent world models, Joint-embedding predictive architecture, Test-time adaptation, Continual learning,
+Model predictive control</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PushObj, inheriting adapted weights
+reduces success from 62% to 48%. In a separate deployment stream, consecutive fast-update
+fingerprints show weak directional alignment (cosine similarity: 0.018). These observations
+suggest that parameter corrections fitted to individual interaction segments need not benefit
+subsequent trajectories. Under recurring conditions, deciding which experiences should be
+learned jointly and when a learned predictor should be reused therefore remains a central
+challenge for test-time adaptation.
+Building on the above insight, we introduce SE-JEPA, a latent world model framework
+that enables continual learning across episodes through persistent predictive memory. Inspired
+by complementary learning systems [ 25], SE-JEPA separates fast within-episode adaptation
+from slow cross-episode consolidation. The fast system adapts a temporary copy of the model
+to the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>current environment, maintaining responsiveness to local changes. The slow system
+replays historical interaction trajectories to progressively learn dynamics predictors that can be
+reused for future goals. Accumulating experience over time, however, also requires addressing
+compatibility: trajectories collected under different conditions may not be well modeled by
+a single predictor. To this end, SE-JEPA organizes past experience into self-discoveredpredictive
+domains. Predictively compatible trajectories are grouped into the same domain, each with
+its own replay buffer and slow predictor. This allows dynamics knowledge from different
+environments to accumulate separately, rather than forcing it into a single set of parameters.
+Furthermore, SE-JEPA uses its own prediction errors to select which experiences to retain
+and when to reuse learned predictors. Trajectories that the pretrained </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interactions determine
+whether that knowledge is relevant to the present planning problem. This mechanism links ex-
+perience accumulation to selective reuse, rather than unconditionally applying past adaptations
+to new interactions.
+Our main contributions are summarized as follows:
+• We introduce SE-JEPA, which separates fast within-episode adaptation from slow cross-
+episode consolidation, learning reusable predictors from deployment trajectories rather than
+accumulating episode-specific weight updates.
+• We develop a label-free memory that organizes compatible trajectories into predictive
+domains. Prediction errors guide experience selection, validate predictors on new trajectories
+before learning from them, and determine which predictor to reuse for current planning.
+• Extensive experiments demonstrate the effectiveness of SE-JEPA in cross-episode knowledge
+reuse, improved planning </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Observed trajectories record how the environment responds to actions, even when a task
+fails. Replaying these trajectories allows a predictor to learn from varied contacts and motions
+across episodes, rather than only recent interactions. As shown in Fig. 2, SE-JEPA turns this
+experience into persistent predictive memory while retaining fast within-episode adaptation.
+Each episode starts from working copies of the frozen pretrained encoder–predictor pair(𝐸 0,𝑃0)
+and alternates MPC planning with fast adaptation on observed transitions. During early replans,
+the frozen reference assesses familiarity through prediction errors. Familiar episodes retain
+𝑃0 as their adaptation base; otherwise, the lowest-error predictor among 𝑃0 and eligible slow
+predictors becomes the new base. At episode end, the trajectory is re-encoded with 𝐸0 to keep
+cross-episode learning in a fixed latent space. For </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unfamiliar trajectories, retrieval results or
+fast-update fingerprints propose candidate domains, and prediction errors determine whether to
+4
+SE-JEPA arXiv preprint 2026-12-01
+accept the trajectory. Unmatched experience remains pending until sufficient evidence supports
+a new domain. Each domain maintains a separate replay buffer and a slow predictor initialized
+from𝑃0. The predictor learns from accumulated trajectories through replay. Before training on a
+new trajectory, it is evaluated against𝑃0; consistent predictive improvement makes it eligible
+for future retrieval. Fast-adaptation parameters reset between episodes, while slow predictors,
+replay buffers, and validation records persist. This separation allows experience to accumulate
+without directly carrying episode-specific updates into subsequent tasks.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Within each episode, MPC optimizes an action sequence to minimize the latent goal cost and
+executes its first block. After observing the outcome, the model adapts using prediction errors
+on recent transitions. Following AdaJEPA [37], we take one Adam step to update the predictor&#x27;s
+last block and the encoder head before replanning. These updates affect only the episode-local
+working copies.
+For cross-episode learning, each predictive domain 𝑘 maintains a replay bufferR𝑘 and a
+slow predictor𝑃𝜙𝑘, where𝜙𝑘 denotes its parameters. Accepted trajectories are re-encoded with
+the frozen encoder𝐸0, so replay does not mix representations from different fast encoder states.
+Each slow predictor is initialized from𝑃 0 and trained on sampled replay windows:
+L𝑘(𝜙𝑘)=E (𝑥,𝑧+)∼R𝑘
 
-        <ul></ul>
+
+𝑃𝜙𝑘(𝑥)−𝑧 +
+
+22, (1)
+where 𝑥 contains a short history of observation embeddings and actions, and 𝑧+ is the next
+observation </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first assess whether the frozen reference already predicts an episode accurately. Letℓ(0)𝑒,𝑡 de-
+note its next-observation prediction error at transition𝑡 of episode𝑒. We compute the geometric
+mean over up to the first three observed transitions, indexed byI𝑒:
+𝐹𝑒 =exp
+
+1
+|I𝑒|
+∑︁
+𝑡∈I𝑒
+logℓ(0)𝑒,𝑡
+!
+. (2)
+An episode is considered familiar if𝐹𝑒 &lt; 𝜏𝑓 , where𝜏𝑓 is a calibrated familiarity threshold. Such
+episodes retain𝑃 0 as their adaptation base and skip direct memory writing.
+For an unfamiliar episode, we concatenate the fast predictor and encoder-head updates into
+Δ𝑒. Its normalized direction serves as an update fingerprint:
+𝑢𝑒 = Δ𝑒∥Δ𝑒∥2 ,𝑠(𝑒,𝑘)=𝑢 ⊤𝑒 𝑐𝑘, (3)
+where𝑐𝑘 is the unit-length fingerprint prototype of domain𝑘, and𝑠(𝑒,𝑘) measures their cosine
+similarity. If a slow predictor was retrieved during the episode, its domain is considered first;
+otherwise, candidates are ranked </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by𝑠(𝑒,𝑘).
+Candidate domains are checked against the observed trajectory𝜏𝑒 before any replay update.
+We roll out each candidate predictor and𝑃0 under the same recorded actions and compare their
+errors:
+𝑟𝑒,𝑘 =Lroll(𝜙𝑘;𝜏𝑒)Lroll(𝜃0;𝜏𝑒) . (4)
+5
+SE-JEPA arXiv preprint 2026-12-01
+Table 1| Comparison with baselines on goal-conditioned planning with CEM.Success rates
+(%) cover seven PushObj shapes (All-7), including three unseen during pretraining (Unseen),
+and six PushT visual shifts (All-6), including three recolorings (Color-3).Replansdenotes the
+mean number of MPC replans, with five actions per replan and failed episodes assigned the
+maximum of 30 replans. CD is the final Chamfer distance to the goal.
+PushObj PushT visual shifts Rope Granular
+Method All-7↑Unseen↑Replans↓All-6↑Color-3↑Replans↓CD↓CD↓
+DreamerV3 [14] 7.1 5.3 28.36 5.7 0.0 28.91 2.49 1.05
+IRIS [26] 2.9 2.7 29.37 6.0 6.7 28.85 1.11 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.37
+R3M [27] 18.9 18.0 25.49 21.7 27.3 25.00 1.13 0.95
+DINO CLS [28] 14.9 10.0 26.77 34.7 35.3 22.38 0.84 0.79
+DINO-WM [44] 62.0 46.0 16.15 33.0 37.3 22.05 0.491 0.301
+LeWM [24] 64.0 50.0 16.28 40.3 16.0 21.45 0.786 0.322
+DDP-WM [41] 57.7 43.3 17.59 52.7 57.3 18.39 0.677 0.259
+Frozen (pretrained) 43.8 36.2 21.08 48.3 33.6 20.10 0.491 0.301
+AdaJEPA [37] 70.4 54.4 16.02 60.2 42.2 18.46 0.629 0.304
+SE-JEPA80.4 73.1 12.99 76.1 65.2 14.46 0.252 0.220
+Here𝜃0 denotes the parameters of 𝑃0, andLroll measures open-loop prediction error in the fixed
+latent space defined by𝐸0. In the rigid-object experiments, a candidate accepts the trajectory if
+𝑟𝑒,𝑘≤1.2.
+Unmatched trajectories enter a pending pool. When an incoming fingerprint aligns with two
+pending fingerprints, the three trajectories form a new domain. Existing domains merge when
+their predictors pass compatibility checks on each other&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each existing slow predictor, we record the pre-update ratios𝑟𝑒,𝑘 from accepted trajectories.
+The predictor becomes eligible for retrieval when the arithmetic mean of its last three validation
+ratios is at most 0.9. This stricter threshold requires improvement over𝑃0 on new trajectories
+before the predictor can guide planning.
+During the first three replans of an unfamiliar episode, we compare eligible slow predictors
+with 𝑃0 on the transitions observed so far, denoted by B𝑒,𝑡. We select the predictor with the
+lowest error:
+𝑘★ =arg min
+𝑘∈{0}∪K eligible
+Lpred(𝜙𝑘;B𝑒,𝑡),𝜙 0 =𝜃 0. (5)
+HereKeligible contains the eligible domain indices, andLpred measures prediction error on the
+observed transitions. The selected weights become the fast predictor&#x27;s adaptation base, while
+the fast corrections already accumulated within the current episode are retained.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks and backbones.For rigid-object manipulation, We use the same task-trained ResNet
+world models as AdaJEPA [17, 37].PushObjtests shape shifts: pretraining covers T, L, Z, and
+plus shapes, while deployment additionally includes I, square, and small tee.PushTtests visual
+shifts: it keeps the T shape and introduces blur, noise, darkness, or recoloring of the agent, object,
+or goal. For deformable manipulation, we evaluateropeandgranularusing DINO-WM with
+pretrained DINOv2 features [22, 28, 44].
+Deployment and evaluation.The separate-task PushObj and PushT comparisons use three
+learned states per planner and five rounds, resampling 50 targets per condition per round. We
+also evaluate each learned memory on separate test-seed streams with memory writes disabled
+and retrieval and fast adaptation active. We report success and mean replans, counting the full
+budget for failures. Rope and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>replans
+0
+50
+100
+Success (%)
+PushT: seven visual conditions
+Frozen AdaJEPA SE-JEPA
+0
+50
+100
+Success (%)
+PushObj: seven shapes
+1 5 10 15 20 25 30
+MPC replans
+0
+50
+100
+Success (%)
+PushT: seven visual conditions
+Frozen AdaJEPA SE-JEPA
+Figure 6| Planning efficiency versus baselines (GD).Curves show success rates (%) within
+each replan budget on all PushObj shapes (left) and PushT visual conditions (right). Test goals
+are excluded from memory learning; each replan executes five actions.
+share a 150-action budget. The paired held-out comparisons evaluate Frozen, AdaJEPA, and
+SE-JEPA on the same targets. More details can be found in the Appendix .</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Quantitative comparison.Table 1 summarizes goal-conditioned planning performance with
+CEM. On PushObj, SE-JEPA achieves fifth-round online success rates of 80.4% across all seven
+shapes and 73.1% on the three shapes absent from pretraining. On PushT, success across 6 visual
+shifts increases from 60.2% with AdaJEPA to 76.1% withSE-JEPA. The gain is larger on the three
+recoloring conditions, where success increases from 42.2% to 65.2%, an improvement of 23.0
+percentage points.
+To assess memory reuse on new goals, we compare both methods on identical test goals
+excluded from memory learning (Fig. 4). During evaluation, SE-JEPA keeps its persistent
+memory fixed while retaining predictor retrieval and within-episode adaptation. Under both
+GD and CEM, the largest gains occur on I and square shapes and on object and goal recoloring.
+These results show that learned memory improves planning on </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We examine whether deployment experience improves subsequent planning. For ResNet-based
+world models, Fig. 7(a,b) tracks online success on unseen PushObj shapes and PushT color
+shifts. Both GD and CEM achieve higher success in the fifth round than in the first, despite goals
+being resampled each round. The gains therefore emerge across changing goals rather than
+repeated evaluation of fixed targets. To isolate slow consolidation, we disable fast adaptation in
+DINO-WM-based SE-JEPA and revisit 50 fixed instances per task over four passes (Fig. 7(c,d)).
+Mean final CD decreases across passes, reaching 0.252 on rope and 0.220 on granular material in
+the fourth pass, compared with 0.491 and 0.301 for frozen DINO-WM (Table 1). These results
+show that cross-episode consolidation improves planning without within-episode parameter
+9</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SE-JEPA arXiv preprint 2026-12-01
+1 2 3 4 5
+20
+40
+60
+80
+100Success (%) ↑
+All 14 conditions
+1 2 3 4 5
+Seven shape conditions
+1 2 3 4 5
+Seven visual conditions
+T
+ L
+ Z
+ Plus
+ I
+ Square
+ Small T
+ Original
+ Blur
+ Noise
+ Dark
+ Red agent
+ Red object
+ Red goal
+PushObj shapes PushT appearances
+Continual-adaptation round
+Frozen AdaJEPA SE-JEPA
+Figure 8| Learning across recurring conditions with a shared memory.The curves show
+online success over five deployment rounds, with repeated initial–goal pairs and one persistent
+memory per stream. The bottom row illustrates the 14 shape and visual conditions.
+updates. To assess generalization, we compare the predictor after one consolidation pass with
+pretrained DINO-WM on 91 rope instances excluded from learning. With both predictors fixed
+throughout evaluation, SE-JEPA reduces mean final CD from 0.664 to 0.349, a 47% reduction.
+Thus, consolidation </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We combine seven PushObj shapes and seven PushT visual conditions within each deployment
+stream to evaluate learning as conditions recur. Each planner uses three learning streams, each
+spanning five rounds of 50 episodes per condition, with one memory retained throughout.
+Initial/goal pairs repeat across rounds, while fast adaptation and memory updates remain
+active. Averaged equally over GD and CEM, online success rises from 65.3% to 75.5% (Fig. 8).
+Both task families improve: shapes from 73.4% to 82.0%, and visual conditions from 57.2% to
+68.9%. These gains show that cross-episode learning remains effective when shape and visual
+conditions recur within the same stream.
+We further examine memory organization and retrieval across material changes. A separate
+CEM stream alternates rope and granular tasks over three rounds, using a shared rope-pretrained
+DINO-WM and 50 new goals per </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>material per round. Fast adaptation and an additional absolute-
+error check for memory writes remain enabled. Without material labels, SE-JEPA forms two
+predictive domains with 100% purity among stored trajectories at each round endpoint (Table 2).
+Among slow-predictor selections, 98.9% match the current material, reaching 100% in the final
+two rounds. Mean final CD decreases from 0.598 to 0.412 on rope and from 0.471 to 0.355 on
+granular material. These results support label-free organization and selective reuse of material-
+specific experience, improving planning across recurring material changes.</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Parameter inheritance.We first examine whether directly retaining episode-specific parameter
+updates can improve subsequent planning. We accumulate fast updates as 𝑠𝑒+1 =𝑠 𝑒+𝑤Δ 𝑒,
+where𝑠𝑒 is the parameter offset from the pretrained model, Δ𝑒 is the fast update from episode𝑒,
+10
+SE-JEPA arXiv preprint 2026-12-01
+Table 2| Learning across mixed rope and granular tasks (CEM).Purity measures whether each
+learned domain contains trajectories from the same material. Retrieval accuracy measures how
+often the selected slow predictor matches the current material.
+Round Rope CD↓Granular CD↓Purity (%)↑Retrieval (%)↑
+1 0.598 0.471 100 96.6
+2 0.452 0.369 100 100.0
+3 0.412 0.355 100 100.0
+Table 3| Fast-update inheritance versus episodic reset.We evaluate planning success on 100
+matched PushObj goals under different retention factors𝑤. Wins and losses count goals gained
+and lost relative to episodic </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reset (𝑤=0), respectively.
+Accumulation𝑤Success (%) Wins / losses
+0 (episodic reset) 62.0 —
+0.003 64.0 7 / 5
+0.01 59.0 5 / 8
+0.03 54.0 4 / 12
+1 (naive inheritance) 48.0 11 / 25
+and𝑤 controls the retained fraction. On 100 matched PushObj goals (Table 3), full inheritance
+(𝑤= 1) reduces success from 62% with episodic reset ( 𝑤= 0) to 48%, losing 25 previously
+successful goals while recovering only 11. Although a small retention factor (𝑤= 0.003) slightly
+improves success to 64%, larger values consistently degrade performance. These results suggest
+that directly accumulating episode-specific corrections is unreliable for transferring knowledge
+across goals, motivating our trajectory-based consolidation.
+Memory gates and slow learning rate.Table 4 evaluates each variant after five learning rounds
+on 1,050 held-out goals, using one learning stream per task and planner. All variants share </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+same task-specific initialization. Removing familiarity protection improves PushObj success but
+reduces PushT success with both planners. Removing maturity screening lowers PushT success
+with CEM but raises it with GD, indicating a planner-dependent effect. Slow learning rates from
+5× 10−5 to 3× 10−4 stay within 1.81 percentage points of the 10−4 default on PushObj and 3.52
+on PushT. The largest rate, 5×10−4, reduces success in all four task–planner combinations.
+Table 4| Ablation of memory gates and slow learning rates.We report held-out success after
+five learning rounds on 1,050 goals across seven conditions per task.
+PushObj PushT
+Variant GD CEM GD CEM
+Full SE-JEPA 81.43 78.57 76.57 77.90
+No maturity screening 80.86 79.24 78.10 75.05
+No familiarity protection 83.14 79.62 73.14 75.14
+Full SE-JEPA: fixed slow learning rate
+5×10 −5 79.62 79.14 73.05 75.81
+10−4 (default) 81.43 78.57 </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>76.57 77.90
+2×10 −4 82.38 78.10 76.86 76.76
+3×10 −4 80.57 77.14 78.10 75.05
+5×10 −4 78.38 74.38 74.38 73.52
+11
+SE-JEPA arXiv preprint 2026-12-01
+Table 5| Error-guided predictor selection on unseen trajectories.We report future one-step and
+five-step latent MSE (×10−3) across seven PushT visual conditions. The oracle selects predictors
+using future prediction errors.
+Predictor selection One-step↓Five-step↓
+Pretrained predictor 58.15 88.94
+Fixed domain + pretrained 22.12 47.47
+Random eligible predictor 46.74 81.22
+Error-based selection (ours) 13.03 31.54
+Future-error oracle 11.79 27.83
+Table 6| Shape-specific learning and retention (GD).We evaluate success rates (%) across all
+seven shapes and mean replans. Each shape has 150 test goals, with failures assigned 30 replans.
+Method I success↑other success↑I replans↓
+Episodic reset 47.33 81.89 20.18
+Fast-weight inheritance 38.00 33.78 </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>22.19
+SE-JEPA 76.67 81.78 12.04
+Prediction-guided retrieval.We further evaluate predictor selection on common CEM trajecto-
+ries from 50 new PushT start–goal pairs under seven visual conditions. The deployed rule uses
+the first three transitions to select among the pretrained reference and three mature predictors.
+Prediction errors are measured only on subsequent observations, with all predictor weights
+fixed. In Table 5, selection reduces one-step MSE by 77.6% relative to the pretrained model and
+by 41.1% relative to a calibrated fixed-domain baseline that also retains access to the pretrained
+model. Five-step rollout error also decreases, showing that the selected predictors remain useful
+beyond the transitions used for selection.
+Specialization and retention.Finally, we examine whether SE-JEPA can learn a recurring shape
+without degrading performance on others. After seven rounds of </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm I summarizes a deployment episode. During the first three replans, observed transi-
+tions guide familiarity testing and predictor retrieval. Familiarity is measured by the geometric
+mean of the reference predictor&#x27;s newest-frame errors over up to the first three transitions; its
+threshold is calibrated on the PushObj backbone and reused unchanged for PushT. Retrieval
+replaces the predictor base while preserving the accumulated fast offset. Validation always
+precedes replay on the current trajectory. During held-out evaluation on PushObj and PushT,
+all persistent memory state, including validation histories, remains fixed; retrieval and fast
+adaptation remain active.
+16
+SE-JEPA arXiv preprint 2026-12-01
+Table I| Hyperparameter settings for PushObj and PushT datasets.The seven-round shape
+stream in Appendix D uses a slow learning rate of 2×10 −4.
+Setting Value
+Fast predictor </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SE-JEPA arXiv preprint 2026-12-01
+Table II| Planning performance and deployment cost on a single RTX 4090.We report success
+(%), mean MPC replans and episode time (s), and peak allocated and reserved GPU memory
+(MB) on matched PushT tasks.
+Planner Method Success↑Replans↓Mean time↓Allocated Reserved
+GD Frozen 21.43 24.94 17.88225 322
+GD AdaJEPA 32.86 23.56 18.30 322 387
+GDSE-JEPA 67.14 15.91 13.42999 1,095
+CEM Frozen 22.86 24.71 21.262,856 3,221
+CEM AdaJEPA 35.71 23.09 21.35 2,888 3,232
+CEMSE-JEPA 71.43 15.69 15.453,361 4,198
+Table III| Episode runtime breakdown (s).Adaptation includes prediction diagnostics, and
+simulator time includes evaluation. Total runtimes in Table II also include reset and bookkeep-
+ing.
+Planner Method Planning Adaptation Retrieval Simulator/evaluation
+GD Frozen 7.5680.000 0.00010.267
+GD AdaJEPA 7.140 1.7220.0009.401
+GDSE-JEPA 4.7823.188 0.0945.329
+CEM Frozen </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PushObj covers seven shapes: T, L, Z, and plus are seen during pretraining, whereas I, square,
+and small tee are unseen. Each learning stream runs five rounds with 50 episodes per shape
+19
+SE-JEPA arXiv preprint 2026-12-01
+Table IV| Persistent memory after five deployment rounds.For each stream, we report
+active/mature predictor counts, retained trajectories, replay and full saved-state sizes (MB), and
+cumulative slow optimization steps.
+Planner Stream Active/mature Trajectories Replay MB State MB Slow steps
+GD 1 4 / 1 766 24.0 550.9 13,455
+GD 2 2 / 1 747 23.6 346.4 13,155
+GD 3 5 / 2 742 21.5 604.0 15,180
+CEM 1 3 / 3 733 22.5 476.9 11,280
+CEM 2 5 / 3 750 22.9 606.0 13,080
+CEM 3 4 / 2 740 21.8 548.0 12,960
+and round. Held-out testing uses target seeds 2000, 2100, and 2200, each with 350 episodes, and
+disables memory writes. Single-seed baseline runs use seed 2000.
+For the paired </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table V lists the rope and granular settings. In single-material consolidation, every pass revisits
+the same targets in the same order with the same planning seeds. For the unseen-rope test, we
+freeze the predictor saved after the first pass and compare it with the frozen reference on 91
+instances absent from the learning stream. The one-pass predictor lowers CD on 56 of the 91
+instances. A paired percentile bootstrap over instances (20,000 resamples) gives a 95% interval
+of [0.162, 0.470] for the mean CD reduction of 0.314.
+C. Baseline Implementations and Sources
+Model initialization.Frozen and AdaJEPA use the official task-specific checkpoints on PushObj
+and PushT. The DINO-WM shape baseline uses the same trajectory count and epoch budget,
+and its PushT CEM checkpoint is trained for three epochs on 16,000 newly generated random
+T-shape trajectories. DreamerV3, IRIS, DINO CLS, and R3M </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>use T-only checkpoints. DreamerV3
+and IRIS serve as frozen offline world models for continuous-action CEM planning, without
+reward or policy learning. Configurations and source records are archived with the paper.
+21
+SE-JEPA arXiv preprint 2026-12-01
+Table VI| Held-out results with both planners.Success (%) and mean MPC replans (Steps) on
+the paired test sets after five learning rounds. PushObj All averages seven shapes and Unseen
+averages I, square, and small tee. PushT All averages seven conditions, Shift excludes Original,
+and Steps averages all seven conditions.
+PushObj PushT
+Planner Method All↑Unseen↑Steps↓All↑Shift↑Steps↓
+GD Frozen 42.48 32.44 20.02 44.10 41.56 19.94
+GD AdaJEPA 72.19 55.33 14.52 58.67 54.89 17.96
+GDSE-JEPA 81.59 72.44 11.30 75.68 73.63 13.21
+CEM Frozen 43.81 36.22 21.08 50.86 48.33 19.56
+CEM AdaJEPA 70.38 54.44 16.02 62.95 60.22 17.87
+CEMSE-JEPA 79.08 69.85 13.53 </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>77.05 76.11 14.15
+Table VII| Held-out success (%) per PushObj shape.I, square, and small tee are unseen during
+pretraining; All averages the seven shapes.
+Planner Method I L Square Z Small tee Plus T All
+CEM Frozen 32.7 52.7 23.3 41.3 52.7 43.3 60.7 43.8
+CEM AdaJEPA 49.3 82.0 44.7 82.0 69.3 79.3 86.0 70.4
+CEMSE-JEPA 72.7 84.2 58.4 86.2 78.4 85.6 88.0 79.1
+GD Frozen 24.0 52.7 28.0 40.0 45.3 48.7 58.7 42.5
+GD AdaJEPA 44.790.046.7 82.0 74.7 82.0 85.3 72.2
+GDSE-JEPA 77.688.461.1 88.0 78.7 87.6 89.8 81.6
+Evaluation groups.Frozen, AdaJEPA, and SE-JEPA use the paired held-out targets in
+Appendix B. PushT Shift averages the six shifted conditions, and Color averages the three
+recolorings; the original condition enters only the seven-condition results. DreamerV3 and
+IRIS PushObj results use 50 targets per shape at seed 2000. For all methods, Unseen averages I,
+square, and small tee. Methods </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>66.0 56.0 62.7 70.7 50.0 14.0 36.7 50.9 48.3
+CEM AdaJEPA 79.3 78.0 76.7 80.0 71.3 14.0 41.3 63.0 60.2
+CEMSE-JEPA 82.7 86.4 86.7 88.0 79.6 47.1 68.9 77.0 76.1
+GD Frozen 59.3 48.7 55.3 58.7 50.7 6.7 29.3 44.1 41.6
+GD AdaJEPA 81.3 77.3 73.3 73.3 58.0 10.7 36.7 58.7 54.9
+GDSE-JEPA 88.0 88.7 84.9 87.3 74.7 44.4 61.8 75.7 73.6
+Table IX| Deformable manipulation with standard errors.Mean final CD ± standard error
+over 50 instances. SE-JEPA uses its slow predictor after four passes.
+Method Rope CD↓Granular CD↓
+DINO-WM 0.491±0.059 0.301±0.020
+LeWM 0.786±0.112 0.322±0.018
+DDP-WM 0.677±0.086 0.259±0.012
+AdaJEPA 0.629±0.096 0.304±0.019
+SE-JEPA 0.252±0.045 0.220±0.012</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +508,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Filesystem-Based Memory for LLM Agents: Organization, Evolution, and Sustainability</h1>
           <p class="hero-copy">Sizhe Zhou, Shuying Yu, Hui Wei, Junda Wu, Siru Ouyang, Yizhu Jiao, Shijia Pan, Julian McAuley, Yu Zhang, Tong Yu, Jiawei Han</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,418 @@
             <p>Deployed LLM agents increasingly keep their long-term memory as a filesystem: a directory tree of markdown files that the agent itself reads, writes, and reorganizes through generic file tools. Yet research has largely passed over this medium: prior systems design bespoke memory representations and study retrieval o...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>This paper presents an exceptionally rigorous, comprehensive, and scientifically transparent empirical investigation into an industry-standard mechanism that previously lacked systematic academic analysis. The extensive ablation studies, lifecycle tracking, and candid characterization of negative or non-monotone findings warrant inclusion.</p>
+      <p>The study explicitly acknowledges key limitations, including the sensitivity of file structures to single-run reasoning variance, the restricted conversational benchmark length (at most 20 sessions / single conversations rather than months-long horizons), and gold-label defects in benchmark datasets.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: partial_full_text.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-05T09:09:02+00:00.</p>
-
-        <ul><li>The contribution is stated explicitly. — page 1</li><li>Comparative claims were detected without a suitable baseline in the available text.</li></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:55:28.815111+00:00.</p>
+        <p>Coverage: 227890 of 227890 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Deployed LLM agents increasingly keep their long-term memory as a filesys-
+tem: a directory tree of markdown files that the agent itself reads, writes, and
+reorganizes through generic file tools. Yet research has largely passed over this
+medium: prior systems design bespoke memory representations and study re-
+trieval over them, leaving the default&#x27;s two working assumptions untested: that
+an agent can keep a growing store organized as memories accumulate, conflict,
+and go stale, and that this organization pays. We present the first systematic ex-
+ploration of filesystem-based memory for LLM agents. We formalize the setting
+as three roles around one memory filesystem: a management agent integrates and
+organizes incoming content, a search agent answers queries with cited sources,
+and an execution agent supplies task trajectories that are distilled into skills, uni-
+fying declarative </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory and skills in a single store. Across long-conversation
+benchmarks and embodied tasks, we vary memory shape (agent-organized hierar-
+chy, verbatim dump, chunk retrieval), stream scale, tool harness (sandboxed shell,
+memory-tool-style functions, varied search tooling), and the strengths of the man-
+agement and search agents, tracking answer quality, cost, and store health as mem-
+ory grows. What organization reliably buys is search economy: organized stores
+roughly halve retrieval cost where material is large. Today&#x27;s agents, however, fall
+short of the default&#x27;s promise: in our growth study, organization erodes for all but
+the strongest management agent, and no agent we measure converts organization
+itself into better answers. And the model is not the only lever over a store&#x27;s shape:
+changing the tool set alone reshapes the store as strongly as swapping the model.
+The study turns </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>first systematic exploration of filesystem-based memory
+for LLM agents. Section 2 formalizes the setting as three roles around a single store (Figure 1):
+amanagement agentthat integrates each incoming chunk and keeps the store organized, asearch
+agentthat answers queries over it with cited sources, and, in the skill setting, a fixedexecution agent
+whose task attempts supply the chunks and consume the retrieved skills. The contracts are minimal
+by design, so the roles map onto deployed harnesses; in a coding agent, all three may be one model.
+We instantiate the setting for conversational memory (question answering with source attributions
+over long dialogues: LoCoMo, PersonaMem, REALTALK; Maharana et al., 2024; Jiang et al., 2025;
+Lee et al., 2025) and for procedural memory (task success of a fixed execution agent: ALFWorld;
+Shridhar et al., 2021), and we vary four components: how the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>store is built (an organizing agent, a
+verbatim dump, or the raw stream chunked and indexed for retrieval (Lewis et al., 2020)), the scale
+of the stream, the harness through which agents touch the store, and the strengths of the models
+that build and search. Throughout, we measure answer quality together with cost (rounds, tokens,
+content read) and store health over time (whether early memories survive later evolution and whether
+updates land correctly): growth curves, not endpoints.
+Our study yields an empirical characterization of filesystem memory along five questions, each
+answered in both settings.
+•RQ1 (organization).Left to organize, management agents grow subject-based trees, but
+the shape is a signature of the model more than a response to scale: given more material the
+store consolidates rather than shards, hierarchy relocating between folders, files, and in-file
+headings; the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Conversational memory.The streamx 1, . . . , xT consists of contiguous slices of a long multi-
+session dialogue, each turn tagged with an inline source locator, and the management agent builds
+(Mt)by Equation (1). Evaluation asks questions about the conversation, posed against the final
+store or against intermediateM t at checkpoints along the stream: an answer is graded for correct-
+ness against gold, and its citationsΓfor whether the cited memory supports it. We instantiate this
+setting on LoCoMo, PersonaMem, and REALTALK (Maharana et al., 2024; Jiang et al., 2025; Lee
+et al., 2025).
+Procedural memory (skills).A group ofKtasks, not necessarily related, is attempted in se-
+quence, and the store holdsskills, files describing reusable procedures, and may also holdnotes:
+lessons, observations, and warnings distilled from attempts; each file&#x27;s description states what it
+contains and when </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to apply it. For taskτ i the retrieval, attempt, and curation steps are
+Γi = sHrπ′ (ιr, τi,M i−1),(ξ i, zi) = e(τi,Γ i),M i = mHπ (ιc,render(ξ i),M i−1),(3)
+where the search agent acts as the retriever, its citation set being its output (we writesfor that
+component),ι r andι c are fixed role instructions, andrender(ξ i)serializes the trajectory into a
+chunk. The protocol is leak-free by construction:τ i is attempted with a store built only from earlier
+tasks, so performance on later tasks measures what the store transfers. We instantiate this setting on
+ALFWorld (Shridhar et al., 2021).
+Both instantiations share the store class, the contracts of Equations (1) and (2), and the harnesses;
+they differ only in what a chunk is (a dialogue slice or a rendered trajectory) and what a query is (a
+question or a task). One system thus serves declarative and procedural memory.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.LoCoMo (Maharana et al., 2024) pairs long multi-session dialogues with questions
+about them and is the field&#x27;s default long-memory testbed; we evaluate on a held-out test conver-
+sation, 158 questions spanning four categories: multi-hop, temporal reasoning, open-domain, and
+single-hop (the adversarial category excluded). Four questions whose gold answers contradict the
+transcript are cataloged in Section D.2; excluding them changes no conclusion. PersonaMem (Jiang
+et al., 2025) poses multiple-choice questions at checkpoints along a persona-rich stream in two con-
+text tiers, 32k and 128k tokens; answers are graded by exact match, with no judge model involved.
+Comparing across the tiers is only a rough scale test, since the tiers differ in which conversations
+they contain, not only in length. Both tiers are evaluated at each conversation&#x27;s terminal checkpoint
+(32k: three </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conversations, 32 questions; 128k: one conversation, 42 questions). REALTALK (Lee
+et al., 2025) contributes 21 days of authentic human-to-human messaging (one test conversation, 85
+questions), testing whether conclusions survive naturalistic dialogue.
+Memory variants.Six memory variants span the space from no store to an agent-curated one.
+Only Closed-book keeps no store; every other variant builds one from the same conversation, and
+the four filesystem variants are searched under the contract of Equation (2).Closed-bookanswers
+each question directly, with no store and no retrieval, measuring the floor the model reaches on
+its own knowledge.Chunk retrievalstores the stream itself: the conversation is split into chunks
+(chunking rule in Section C.1), one file per chunk, indexed for ranked keyword search (BM25),
+and its search agent has a single tool that returns the top 3 chunks in full </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we
+observed that without an explicit rule the store shrinks markedly across the reorganization pass, the
+model dropping detail as it rewrites. We label this default the Reorg. (condense) version; adding one
+&quot;keep every fact&quot; rule gives the Reorg. (preserve) version, which holds content roughly fixed. The
+condensing version therefore captures not an instruction to compress but the backbone model&#x27;s own
+tendency when it reorganizes freely, and the preserving version is the intervention that counteracts it.
+Agent-curated storeis built from empty over the stream by the management agent of Equation (1),
+which decides both what to write and how to organize it; unlike the constrained variants above, it
+varies content and organization together.
+Models and judge.The management agent and search agent roles rungpt-5.4-miniat high
+reasoning effort, the center of agpt-5.4-nanotogpt-5.4strength </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ladder; the other two
+models appear in the strength studies below. The foldering and reorganization passes also run
+gpt-5.4-miniat high effort. Grading uses one judge model with one fixed prompt through-
+out:gpt-5.4-miniat low reasoning effort and temperature 0. Before any experiment ran, we
+calibrated the judge on held-out validation answers and froze its configuration for every judged cell.
+Search agent prompts.Pilot runs showed the search prompt alone can reorder memory variants,
+so all variants run one prompt family built from the same shared blocks, adapted only where the store
+form requires it (a raw-session reading note for flat stores, for example). Every prompt requires the
+answer to be drawn from what the store contains and cited to it, never from the search agent&#x27;s own
+knowledge, and is fixed across all experiments; the full texts appear in Section A. Filesystem variants
+cite </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with a bash shell over the same
+store.Scaleis compared through PersonaMem&#x27;s 32k and 128k tiers. The skill setting repeats the
+strength axes: its curator ladder swaps the management agent&#x27;s model while the execution agent and
+search agent stay the same, and its two execution agent tiers vary execution strength; and its two
+protocols give the scale contrast, the same tasks run with stores that accumulate over one 140-task
+chain against three shorter chains (Section 4.4). Every study records its configuration like the main
+runs; the remaining details and the numbers appear with the results (Sections 4.3 and 4.5).
+Metrics.Outcome quality is measured per setting. On the conversational benchmarks each an-
+swer is graded forcorrectnessagainst gold and forattribution, whether the cited memory actually
+supports it, both by the judge; on PersonaMem correctness is exact match over the options. On </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+skill setting the environment itself reports tasksuccess, read as overall and per-family rates. Cost
+and effort are counted per model call in token categories (uncached input, provider-cached input,
+output with reasoning as a sub-count) together with tool rounds and calls, aggregated per query, per
+chunk, or per task; every input token is tallied whether or not the provider served it from cache, and
+Tables 2 and 3 price the totals at stated rates. From the same per-call records we compute each cell&#x27;s
+intrinsic compute bounds, the perfect-cache floor and the no-cache ceiling that bracket its measured
+spend (Section C.5). Stores are measured directly: file, folder, and section counts, sizes, and cross-
+references; the tree-shape and taxonomy-adherence metrics of Table 4; and, under the full-chain
+protocol, the per-task store trajectory. Definitions and equations for the compute bounds </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and the
+shape metrics are in Sections C.5 and D.4. Where two variants are compared on the same items we
+report paired differences with sign tests.
+Skill setting.The skill setting of Section 2.3 runs on ALFWorld (Shridhar et al., 2021): 140 held-
+out household tasks spanning six goal families, attempted in sequence under the leak-free protocol
+of Equation (3), each task retrieving from a store built only from earlier attempts. Two evaluation
+protocols are used: athree-chainprotocol runs three independent chains, each interleaving tasks
+from all six families, with stores reset between chains, and afull-chainprotocol runs all 140 tasks
+as one family-interleaved chain in a fixed order, so the store accumulates end-to-end and every store
+trajectory is snapshotted per task. Five memory variants span the design space.No storeattempts
+every task without memory, the execution agent&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1: Main comparison of memory variants (Section 3): answer quality per benchmark.Corr:
+answer correctness (judged, %; on PersonaMem exact match over options).Attr: citation support
+(judged, %). Search and build costs are reported in Tables 2 and 3; benchmark evaluation scopes and
+the two reorganizer versions are defined in Section 3. Judge noise floor: PersonaMem correctness
+is exact match (no judge); on LoCoMo, five-fold repeat judging of a fixed cell&#x27;s answers moved
+about two questions (±1.3points), the scale against which single-question gaps should be read;
+REALTALK was not repeat-judged.
+LoCoMo PersonaMem 32k PersonaMem 128k REALTALK
+MemoryCorr Attr Corr Attr Corr Attr Corr Attr
+Baselines
+Closed-book 18.4 10.1 34.4 2.1 47.6 1.6 10.6 12.9
+Chunk retrieval 81.6 96.0 71.9 93.8 66.7 97.2 71.8 89.4
+Filesystem stores
+Verbatim dump 84.2 91.2 78.1 95.8 69.0 89.7 77.6 89.8
+Foldered </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sessions 86.1 91.1 62.5 96.9 76.2 94.8 77.6 84.3
+Reorg. (preserve) 82.9 92.8 56.2 93.2 59.5 92.5 77.6 88.6
+Reorg. (condense) 79.1 90.2 68.8 89.6 54.8 88.9 41.2 82.0
+Agent-curated store 86.1 94.4 37.5 97.9 66.7 93.7 75.3 85.1
+the store and writes task-specific guidance (guidance synthesis, GS), so the execution agent sees syn-
+thesized text rather than raw entries. The management agent and search agent rungpt-5.4-mini
+at high effort throughout, matching the conversational roles; the execution agent, held fixed within
+each cell, runs at temperature 0 with a 50-step cap and the environment&#x27;s own success signal asz,
+and we report two execution agent tiers,gpt-4.1andgpt-4.1-mini, so execution strength
+is varied explicitly. Grading needs no judge (the environment itself reports success); cost uses the
+same token framework, split into deployment (retrieval plus execution) and build (curation).</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Does the store&#x27;s shape change what the search agent answers, and at what cost? Table 1 compares all
+six memory variants across the four benchmarks. Closed-book scores below every store, far below
+on the conversational benchmarks (18.4 on LoCoMo, 10.6 on REALTALK), and higher only on
+PersonaMem&#x27;s multiple-choice tiers (34.4 and 47.6), where guessing over options lifts the floor: the
+questions need the stored conversation, not parametric knowledge. Attribution is uniformly high, 82
+to 98 percent, so any filesystem store supplies verifiable support regardless of its shape.
+Correctness has no shape that wins everywhere, and the ordering is not the one a &quot;more organi-
+zation is better&quot; prior would predict. The cheapest structured store, Foldered sessions, is the most
+consistent leader: it ties or tops LoCoMo (86.1), REALTALK (77.6), and PersonaMem 128k (76.2),
+whereas the Agent-curated store </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>leads only LoCoMo and is the weakest store of all on PersonaMem
+32k (37.5, against the Verbatim dump&#x27;s 78.1; the representation-level analysis of this failure is in
+Section D.1). On that 32k tier the Verbatim dump leads outright, and even Chunk retrieval (71.9)
+beats every reorganized or curated store there, while on the conversational benchmarks Chunk re-
+trieval trails every variant except the condensing reorganizer: one more sign that no single form
+dominates.2
+Where organization pays off unambiguously is retrieval cost, and the payoff tracks the size of
+the raw material. On the two PersonaMem tiers, whose content is the largest and densest (137 and
+612 kilobytes when dumped verbatim, against 102 and 105 for the conversational benchmarks),
+the reorganized and curated stores cut the Verbatim dump&#x27;s per-query search price by half or more
+(PersonaMem 32k: 1.4 cents for either </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reorganizer against 4.0 for the Verbatim dump; 128k: 1.6
+against 3.9). On the smaller conversational benchmarks the stores and the Verbatim dump search at
+near parity (2.1 to 2.5 cents on LoCoMo).
+The mechanism, visible in Table 2, is an effort trade: on the PersonaMem tiers the reorganized and
+curated stores spend more search rounds and tool calls than the Verbatim dump (seven to nine calls
+against its four to five), because the search agent navigates structure rather than scanning, yet each
+2Read the per-tier orderings with care: columns rest on 32 to 158 questions, and re-judging a fixed cell
+moved about two questions (±1.3points; Table 1), so gaps of a few questions on the small tiers are suggestive
+rather than settled.
+13
+Table 5: Skill setting (Section 4.2), three-chain protocol: task success and deployment cost under
+two execution agent tiers.Succ: fraction of the 140 tasks solved </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>points (76.4 against 66.4; Table 5). Task-
+paired comparisons give the two sides of the inversion different statistical support: atgpt-4.1the
+Episode log&#x27;s edge over GS is suggestive at best (net+7of 140 tasks, two-sided sign testp≈0.23),
+while atgpt-4.1-miniGS beats both the Episode log (net+14,p≈0.02) and the Curated skills
+store (net+15,p≈0.01).
+The slopes tell the mechanism: dropping the execution agent tier costs the Episode log 21 points but
+GS only 6, and the execution agent&#x27;s invalid-action rate, measured from the run records, rises under
+the Episode log from 19 to 36 percent while GS rises only from 12 to 22, soraw episode transcripts
+demand an execution agent strong enough to digest them, whereas guidance written for the
+task degrades gracefully.
+Two corollaries follow. Memory is worth more to the weaker execution agent (best lift over No store:
++23.5points against the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Does memory management improve with the management agent&#x27;s backbone strength? We compare
+three management agent backbones on the PersonaMem 128k store, adding gpt-5.4-nano and gpt-5.4
+rebuilds beside the main gpt-5.4-mini build while holding the stream, the instruction, and the gpt-
+5.4-mini search agent fixed (Table 6).The management agent&#x27;s strength expressed itself almost
+entirely as organizational style and almost not at all as answer quality.
+Structurally the three stores share nothing: nano fragments into 122 files across twelve folders, mini
+consolidates into two files that nest 210 heading sections, and gpt-5.4 shards into 105 files nested
+seven levels deep and stitched by 233 cross-references, thirty times mini&#x27;s linking. Yet correctness
+sits in a seven-point band that is not even monotone in model strength (73.8 for nano, 66.7 for mini,
+71.4 for gpt-5.4), a spread of three </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>questions out of 42, comparable to the one-to-two questions that
+re-runs move on this same conversation (Section 4.5). The fixed search agent, in effect, absorbed an
+order-of-magnitude difference in store shape into a null difference in answers.
+Build effort tells the same non-monotone story: the strongest model works the hardest (3,921 tool
+calls against mini&#x27;s 1,986) and builds the store that is dearest to search (3.8 against 2.6 cents),
+without out-answering the weakest. On this one conversation, then, a stronger management agent
+buys a more elaborate store, not a more useful one, once the search agent is held fixed and the
+instruction says what structure is for.
+The search agent&#x27;s side of the same probe answers what the builder ladder left open: varied over the
+same three fixed stores (Table 7), the search agent is monotone where the management agent was
+flat, mean correctness </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rising from about 62 under the nano search agent through 71 under mini to 79
+under gpt-5.4.Reading, not writing, is where backbone strength pays on this benchmark.And
+the stronger search agent does not rescue the elaborate store: gpt-5.4 reads the nano-built sprawl
+best (83.3) and the ornate gpt-5.4-built store worst (71.4), so the 105-file, 233-pointer construction
+stays unrewarded under every search agent we tried. Under the weak search agent the three stores&#x27;
+scores compress into a low band (59.5 to 64.3), differences flattening exactly where capability is
+scarcest.
+The grid&#x27;s cost columns locate the price of that capability. The search agent&#x27;s strength, not store
+shape, is the dominant cost axis: a query costs under a cent at nano, two to four cents at mini, and
+ten to nineteen at gpt-5.4, while within any one search agent the store moves the bill by at most
+a factor of two. That </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>factor is still informative:the consolidated two-file store nearly halves the
+strong search agent&#x27;s per-query price against the sprawl (10.0 against 18.5 cents) at statistically
+close correctness (81.0 against 83.3), and it draws the fewest tool calls from that search agent (7.6
+per query against 9.9). Organization pays the strongest search agent in the same currency, search
+cost, that Section 4.2 found on the conversational benchmarks&#x27; variants.
+All of this remains one 42-question conversation, so gaps of a few points are suggestive; but the
+asymmetry,the management agent&#x27;s capability decoupled from quality, the search agent&#x27;s
+strongly coupled, is the cleanest single fact this study has produced about the conversational setting.
+The asymmetry also has a measured boundary: on the 32k conversations where curation collapses
+through build-time defects, the same management agent upgrade </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>does move the fixed search agent,
+from 12 of 32 questions to 18 of 32 (Section D.1). The management agent&#x27;s strength lies unused
+where the store already serves its search agent, and pays exactly where building is the failing step.
+15
+Table 7: The search agent grid: three search agent backbones read the same three fixed
+stores of Table 6 (the gpt-5.4-mini row restates that table&#x27;s cells). Per store,Corr= answer
+correctness (%),¢= search cents per query priced at each search agent&#x27;s own rates (per mil-
+lion uncached-input / cached-input / output tokens: gpt-5.4-nano $0.20 / $0.02 / $1.25, gpt-5.4-mini
+$0.75 / $0.075 / $4.50, gpt-5.4 $2.50 / $0.25 / $15.00),Calls= mean tool calls per query.
+nano-built store mini-built store gpt-5.4-built store
+Search agentCorr ¢ Calls Corr ¢ Calls Corr ¢ Calls
+gpt-5.4-nano 64.3 0.9 5.6 59.5 0.7 5.7 61.9 0.8 6.5
+gpt-5.4-mini 73.8 3.2 7.3 66.7 2.6 8.2 71.4 </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.8 8.0
+gpt-5.483.318.5 9.9 81.0 10.0 7.6 71.4 15.3 10.0
+Table 8: Skill setting, full-chain protocol. Success (%) by goal family (family sizes as in Table 15);
+All: the 140-task micro average.Store,KB: final file count and size.$: full cell cost (build plus
+deployment). Upper blocks: memory variants at each execution agent tier. Third block: the harness
+axis, varying both roles&#x27; tool set. Lower block: the curator ladder, varying only the management
+agent&#x27;s backbone. The harness block&#x27;s Center row and the ladder&#x27;sgpt-5.4-minirow are the
+same cell as Curated skills+mem (GS) at thegpt-4.1-minitier above.
+Place Two Look Clean Heat Cool All Store KB $
+Execution agentgpt-4.1
+No store 100.0 95.8 92.3 37.0 50.0 60.0 73.6 0· ·
+Episode log 100.0 100.0 84.6 92.6 25.0100.0 88.6140 220 18.9
+Curated skills+mem (GS) 100.0 95.8 92.3 70.4 68.8 72.0 84.3 137 120 23.8
+Execution agentgpt-4.1-mini
+No store </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>97.1 75.0 46.2 33.3 12.5 20.0 52.9 0· ·
+Episode log 97.1 83.3 61.5 88.9 12.5 60.0 73.6 140 270 12.2
+Curated skills+mem (GS) 97.1 87.5 92.3 77.8 43.8 48.0 76.4 45 70 17.5
+Harness (Curated skills+mem (GS), execution agentgpt-4.1-mini)
+Center 97.1 87.5 92.3 77.8 43.8 48.0 76.4 45 70 17.5
+Center+BM25 97.1 91.7 92.3 55.6 43.8 60.0 75.0 76 92 15.0
+Shell 97.1 91.7 84.6 81.581.256.082.9 3678 14.9
+Curator ladder (Curated skills+mem (GS), execution agentgpt-4.1-mini)
+gpt-5.4-nano-built 94.3 91.7 84.6 77.8 6.2 68.0 75.0 114 203 10.3
+gpt-5.4-mini-built 97.1 87.5 92.3 77.8 43.8 48.0 76.4 45 70 17.5
+gpt-5.4-built 100.0 87.5100.085.2 75.0 84.089.3 16101 34.6
+The same probe on the skill management agent finds a threshold, and it shows in the store.
+Varying only the management agent&#x27;s backbone under a fixed execution agent and search agent
+(Table 8, lower block) leaves the bottom of the ladder </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>flat,gpt-5.4-nanostatistically tied with
+gpt-5.4-mini(net−2,p≈0.85) at a seventh of the curation cost ($1.59 against $10.82 for the
+management agent role), while the top of the ladder jumps:gpt-5.4adds 13 points (net+18,
+p≈0.001), concentrated in the two families that need genuinely transferred procedures (cool+9,
+heat+5; the easy families are saturated at every management agent model).
+The store explains it. Store size runs inversely with capability (Figure 4): nano writes 114 small files
+and links them, mini consolidates to 45, and gpt-5.4 distills 16 dense, self-contained entries whose
+growth plateaus a quarter of the way into the chain, editing and merging thereafter. Schema and gat-
+ing discipline held at every management agent model, so what capability buys is distillation quality,
+not format compliance: nano dutifully filed twelve heating-related entries yet scored 6 percent </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transferable procedures, capability couples sharply,
+as a threshold:every management agent model meets the format; only gpt-5.4 masters the
+distillation.
+Notably, in neither setting does shape alone explain value: the conversational ladder varies shape
+wildly at flat quality, and the skill ladder&#x27;s bottom two models tie across a 114-against-45-file gap,
+gpt-5.4 winning on what its entries say, not how many there are.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>12). The compounding is steepest where the
+execution agent is weakest: the mini-tier Episode log starts at its no-store floor (51.4 over the first
+35 tasks) and ends above the stronger tier&#x27;s three-chain average (91.4 over the last 35), its invalid-
+action rate falling from 40 to 24 percent along the way:accumulated experience substitutes for
+execution agent capability.
+The RQ2 inversion is order-robust, reproducing under end-to-end accumulation (Episode log over
+GS atgpt-4.1, GS over Episode log at mini), and the curator ladder climbs the same way, the
+nano chain rising from 63 percent over its first 35 tasks to 89 over its last.
+Accumulation itself is worth points, most where the execution agent is weak.The same vari-
+ants run in both protocols, so the full-chain minus three-chain gap prices end-to-end accumulation
+against three shorter independent chains. The no-store control does </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>maturity phase. Right: the fate at chain&#x27;s end of files
+already present at task 35: early memories overwhelmingly survive (deletions and rewrites are the
+thin top slivers), and stronger curation shows as broader in-place editing rather than replacement.
+Table 9: Harness axis (Section 4.5): answer quality under three tool sets, holding the store variant
+(Agent-curated store) and backbone fixed.Corr: answer correctness (judged, %; on PersonaMem
+exact match over options).Attr: citation support (judged, %). The three tool sets are defined in
+Section 3; Center is the agent-curated run of Table 1, reused. Center+BM25 and Shell report clean
+re-runs after two prompt-wording fixes (Section D.3); the per-benchmark orderings sit within the
+single-run variation measured there.
+LoCoMo PersonaMem 128k
+HarnessCorr Attr Corr Attr
+Center (default tools) 86.1 94.4 66.7 93.7
+Center+BM25 86.7 94.9 64.3 </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from a corrected
+tool description, produced 2 files in one run and 29 in another (the reasoning management agent
+samples at provider-set effort, so store shape carries run-to-run variation), against Shell&#x27;s 39. The
+reliable signature is therefore not a universal file count per tool set but a directional one: given long,
+dense material, a shell agent, fluent in files and directories, partitions it, while file-native editing
+tends toward fewer, larger files, with single-run shapes on smaller material varying as much across
+draws as across tool sets.
+Radically different organizations answer about equally well.These stores diverge in shape
+but stay close in quality (Table 9). On LoCoMo the three tool sets are essentially tied (86.1 to
+86.7% correctness) despite the gap in file count. On PersonaMem 128k correctness spans 61.9 to
+66.7% with the consolidated stores ahead of the 147-file shard, </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agent). The store explains part of it: the same
+mini management agent, working through bash, produced the most consolidated store of any mini-
+curated chain at the file level (36 files against the default&#x27;s 45) while keeping its internal structure
+(107 sections against the default&#x27;s 99; Table 4), and its schema held without any tool-side validation.
+Across both settings.Adding a tool changed behavior but not outcomes, and replacing the tool
+set reshaped the store; what flips between settings is the direction and the payoff. On long dialogue
+Shell shards memory and ties on quality; on skills it consolidates memory and wins.
+The harness is therefore not a neutral wrapper but a lever whose effect is mediated by what
+the setting rewards: fine shards for browsing long dialogue, dense procedures for guiding execu-
+tion. On the conversational side it is also a lever our quality benchmarks are </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>largely blind to. That
+sharpens the paper&#x27;s central question rather than settling it: if a store&#x27;s shape can vary this much with
+so little effect on conversational answer quality,whendoes organization matter: at a scale beyond
+one conversation, over the long horizons a persistent memory is meant to serve, or for sustainability,
+keeping a growing store navigable instead of letting it sprawl? And if the harness controls orga-
+nization this directly, it becomes a natural knob forinducinga target structure rather than merely
+observing one.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We formalized filesystem-based agent memory as one store class operated by three agent roles, and
+asked, across a conversational and a procedural instantiation, when its organization matters. The
+experiments return a conditional answer. Organization&#x27;s value depends on the material: structure
+buys search economy where content is large, while no single shape wins answer quality everywhere.
+It depends equally on the consumer: the verbatim Episode log leads under a strong execution agent
+and inverts under a weak one, where only Curated skills+mem (GS) survives the capability drop.
+Management capability couples to outcomes only where writing means transforming: builder lad-
+ders leave conversational answer quality flat while the skill management agent crosses a threshold
+whose payoff is distillation quality, not structure. The harness splits the same way in both settings:
+adding a tool </blockquote></details></li><li><strong>Contribution clarity — page 38</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every memory variant&#x27;s answers are graded by the same frozen judge prompts, instantiated
+per question by substituting the curly-brace placeholders ({question},{ground truth},
+{agent response},{cited file contents}); the JSON braces appear exactly as the judge
+model receives them. Prompt 10 grades correctness against the gold answer. Prompt 11 grades
+attribution: each citation in the answer is resolved and the cited files&#x27; contents are placed in
+{cited file contents}(an unresolvable citation appears as[FILE NOT FOUND]), and the
+judge scores citation correctness, citation relevance, and coherent aggregation.
+Prompt 10: Answer-correctness judge prompt
+You are evaluating whether a memory search agent&#x27;s response correctly answers a question
+, given the ground truth </blockquote></details></li><li><strong>Contribution clarity — page 38</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answer.
+&lt;question&gt;
+{question}
+&lt;/question&gt;
+&lt;ground_truth_answer&gt;
+{ground_truth}
+&lt;/ground_truth_answer&gt;
+&lt;agent_response&gt;
+{agent_response}
+&lt;/agent_response&gt;
+&lt;scoring_instructions&gt;
+The agent&#x27;s response may be longer and more detailed than the ground truth answer. This
+is expected—the agent aggregates memory content with source citations. Your job is to
+determine whether the response contains information that correctly answers the question
+.
+First, in &#x27;reasoning&#x27;, briefly state whether the response answers the question and how
+it compares to the ground truth. Then assign the score:
+- 1: The response contains information sufficient to correctly answer the question,
+consistent with the ground truth answer.
+- 0: The response does not contain the correct answer, contains a contradictory answer,
+or fails to address the question.
+Return JSON: {&quot;reasoning&quot;: &quot;...&quot;, &quot;score&quot;: </blockquote></details></li><li><strong>Contribution clarity — page 47</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 11 pins the configuration behind every reported cell of the main comparison (Tables 1 to 3); the
+scale, harness, and model-strength studies reuse it and state only their deltas (Section 3). Every role
+in the main grid runsgpt-5.4-mini: the search agent, every store-building management agent
+(curation, foldering, and reorganization), and the judge. Calibration and pilots ran on validation
+splits; every reported number comes from test splits. A mid-run API failure aborts the whole cell
+rather than shipping a partial result; every reported cell completed in full.
+Stream units.The build stream delivers the conversation as chunks of consecutive dialogue turns,
+at most eight per chunk and closed early once a chunk reaches 3,000 characters (Table 11). The
+management agent integrates one chunk per build episode, and Chunk retrieval indexes these same
+chunks as its retrieval units; the </blockquote></details></li><li><strong>Contribution clarity — page 51</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The most striking entry in Table 1 is that agent curation, the most effortful store to build on every
+benchmark (highest curation tool calls; Table 3), is the weakest store on PersonaMem 32k (37.5%
+correctness, against 78.1 for the verbatim dump on identical questions). We traced every wrong
+answer across the three conversations to understand it.
+The failure is one of representation, not of coverage or reliability. The cells are mechanically clean
+(no API errors, no failed episodes, no truncation; searches use at most 12 of their 40 tool rounds),
+and the search agent&#x27;s grounding and attribution scores stay near-perfect (0.94 to 0.98 and 0.97 to 1.0
+on the judge&#x27;s 0-to-1 scales) even as correctness collapses: the search agent finds and cites the right
+sections, then selects the wrong option. Nor did curation drop content; of the thirteen questions
+the Verbatim dump answers and curation </blockquote></details></li><li><strong>Contribution clarity — page 52</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>direction (2/10 to
+5/10, 5/10 to 6/10, 5/12 to 7/12), and the three rebuilds again share no shape (8, 21, and 7 files).
+This is directional support for the build-side half: management agent capability moves read out-
+comes on precisely the benchmark where curation collapses, while the same upgrade is flat on the
+128k conversation whose store already serves its search agent (Section 4.3). It is support with a
+remainder: 56.3 still sits far below the Verbatim dump&#x27;s 78.1 on the same questions, so either the
+search agent&#x27;s half of the hypothesis or an irreducible cost of the curated form carries the rest of the
+gap; that search-side test remains outstanding.</blockquote></details></li><li><strong>Contribution clarity — page 53</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trap, both benign probes). We nonetheless corrected both prompts and cleanly re-ran every
+affected cell from scratch, reusing no model responses from earlier runs: both Center+BM25 builds
+and all four harness searches, the searches over the rebuilt or original verified stores as appropriate.
+Tables 9 and 10 report the re-runs. The paired original-versus-re-run cells also bound run-to-run
+variation for this apparatus: a weighted composite of the three search scores (grounding 0.1, cor-
+rectness 0.6, attribution 0.3) moved by+4.0,−2.7,+0.6, and+2.8points across the four cells,
+and one build repeated after only that wording correction produced 2 files in the original and 29 in
+the re-run, which is why Section 4.5 treats per-benchmark orderings and single-run store shapes as
+suggestive rather than settled.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

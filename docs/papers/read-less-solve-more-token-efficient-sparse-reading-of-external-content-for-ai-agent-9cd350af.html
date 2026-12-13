@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Read Less, Solve More: Token-Efficient Sparse Reading of External Content for AI Agents</h1>
           <p class="hero-copy">Zedong Liu, Jiaan Wu, Xinyang Ma, Le Xu, Kai Wang, Yuanchao Hu, Dingwen Tao, Guangming Tan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,427 @@
             <p>Web-facing AI agents repeatedly access webpages, documents, repositories, and tool responses, yet reading interfaces often expose entire objects when only sparse evidence is needed. This over-reading increases token and latency costs and can dilute relevant evidence. We present SparseRead, a reusable reading control...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study addresses an important practical bottleneck in LLM agent execution with rigorous design, formal analysis, clear ablations of each component, and extensive cross-model/cross-framework empirical evaluation without ungrounded overclaims.</p>
+      <p>The manuscript transparently notes the limitations of the exposure guarantee (applies per episode to unweighted characters rather than replay-weighted context or billed tokens) and documents regimes where sparse reading adds overhead, necessitating gate bypass.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:56:42.532947+00:00.</p>
+        <p>Coverage: 71165 of 71165 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Web-facing AI agents repeatedly access webpages, documents,
+repositories, and tool responses, yet reading interfaces often expose
+entire objects when only sparse evidence is needed. This over-
+reading increases token and latency costs and can dilute relevant
+evidence. We present SparseRead, a reusable reading control layer
+that governs content admission without modifying the agent model.
+ItsRead Intent Protocoltracks evolving needs and source coverage;
+Adaptive Reader Backendsselect how evidence is located and ex-
+posed; and theBudgeted Read Gatebounds cumulative raw exposure
+per episode with faithful full-view fallback. A unified Reader inter-
+face supports interchangeable evidence acquisition across heteroge-
+neous resources. Across six models, including Claude Opus 5, and
+five scenarios, SparseRead reduces total tokens by up to 92.9% and
+wall time by up to 89.0%, preserving or </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>improving task quality in
+97% settings. On Web deep-search tasks, it reduces tokens by 31.0–
+43.0% and task completion time by 23.0–37.0%. Ablations validate
+the three designs, while integration with three agent frameworks
+demonstrates portability.
+CCS Concepts
+•Computing methodologies→Intelligent agents.
+Keywords
+LLM agents, sparse reading, reading control, evidence acquisition,
+token efficiency</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>continue reading or
+fall back to a full view.
+We presentSparseRead, a framework that controls artifact
+admission before broad content enters the model context. The
+agent states its per-access needs through a Read Intent, and
+the reading layer returns an EvidencePack containing bounded,
+source-anchored evidence and explicit coverage; the agent decides
+whether the evidence is sufficient. SparseRead combines a Read
+Intent Protocol, Adaptive Reader Backends, and a Budgeted Read
+Gate. SparseRead can be integrated into existing agent frameworks
+and used with existing LLMs, without changes to model parameters
+or a separate generative compression model.
+This paper makes the following contributions:
+• Read Intent Protocol.We introduce a cooperative pro-
+tocol that turns broad artifact access into a bounded and
+stateful reading process. It makes per-access evidence needs
+and source coverage </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>explicit, while leaving sufficiency and
+stopping decisions to the agent.
+• Adaptive Reader Backends.We separate reading con-
+trol from evidence acquisition through a unified Reader
+interface. Reader configurations combine artifact-specific
+location or processing methods with exposure forms, se-
+lected using calibrated evidence reliability and estimated
+reading costs.
+• Budgeted Read Gate.We introduce an inference-time
+controller that regulates when sparse reading is attempted
+and when a full view is preferable. An episode-level expo-
+sure budget bounds cumulative raw artifact exposure while
+retaining an explicit full-view fallback.
+• Evaluation.We compare SparseRead with strong native
+agents and static and agentic RAG across five scenarios,
+0.0 0.2 0.4 0.6 0.8 1.0
+Task score
+Long-doc QA
+Multi-file audit
+Security audit
+Multi-file audit
+Security audit
+Multi-file audit
+Security </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>artifact type, so adding Readers
+does not expand the agent&#x27;s action set. Areading episodeis a
+sequence of accesses to one artifact version under a single read-
+ing objective. Refinement and verification within an episode share
+its evidence record and exposure budget, even as the access intent
+changes. A distinct objective starts a new episode. Algorithm 1 sum-
+marizes one access; the agent, not the protocol, decides whether to
+make another.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>request group andR𝑜,ℎ the compatible
+configurations for artifact𝑜 and intentℎ. The reading layer selects
+𝑟∗ =arg min
+𝑟∈R𝑜,ℎ
+b𝐶(𝑟|𝑔)s.t. b𝑝valid(𝑟|𝑔)≥𝜏,
+where b𝐶 estimates evidence exposure, Reader execution, and
+likely follow-up reads under a consistent cost measure. The reliabil-
+ity estimate b𝑝valid is calibrated on annotated development requests
+using an explicit per-request evidence success criterion. Average
+evidence recall alone is not a probability of valid evidence. When
+no configuration meets the reliability requirement, the system falls
+back to a full view rather than silently relaxing the threshold.
+Read outcomes can further inform cost estimates: repeated access
+or escalation indicates extra reading work, whereas a verification
+request is not itself a failure. Such behavioral signals do not estab-
+lish evidence correctness. Likewise, source anchors and fingerprints
+establish </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bound).Consider
+a reading episode on a fixed artifact version with a fixed full view𝑓(𝑜)
+of length𝐿. If the Gate admits at most 𝐿 of cumulative unweighted
+sparse payload and delivers at most one full view on fallback, the
+episode&#x27;s total unweighted artifact exposure is at most2 𝐿, excluding
+separately bounded preview and protocol metadata.
+The argument is immediate: sparse batches contribute at most
+𝐿 and a full view adds at most𝐿 (proof in Appendix A). When an
+ordinary native full read is among the admissible representations,
+𝐿 is no greater than its length, so the bound is also at most twice
+the exposure of that native read. The bound limits the downside
+of selective reading; savings arise when the agent can finish with
+much less than𝐿 evidence. It is not a bound on replay-weighted
+context, billed tokens, task latency, or performance against an ora-
+cle that already knows where the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The evaluation addresses four research questions.RQ1examines
+whether SparseRead improves reading efficiency across models
+and scenarios without sacrificing task quality.RQ2compares
+SparseRead with retrieval and context compression in both token
+cost and end-to-end latency.RQ3examines the effects of intent
+handling, Reader location methods, and Gate budget checks on
+evidence quality and reading efficiency.RQ4evaluates whether
+the same SparseRead design transfers across agent frameworks.
+Tasks and scenarios.We organize the main evaluation around
+five scenarios, with task sources specified separately for each.Long-
+context readinguses document-comprehension tasks from LooGLE
+and PinchBench, together with a fact-extraction task adapted from
+Workspace-Bench-Lite [18, 23, 37].Multi-file audit and diagno-
+sisuses QwenClawBench tasks that require locating and recon-
+ciling evidence across </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>under SparseRead&#x27;s iteration and timeout limits.ACON
+compresses both environment observations and interaction his-
+tory during agent execution [17].Obs. maskingfollows the fixed
+positional policy fromComplexity Trap, retaining the latest ten
+observations while masking older ones [26]. Configuration details
+appear in Appendix D.
+Metrics.All costs are measured end to end, including retrieval and
+reranking for the RAG baselines and auxiliary model calls for ACON.
+We report total token reduction, task-score change, and wall-time
+saving relative to Naive; a positive delta indicates an improvement.
+Figure score strips express score changes in percentage points.
+Component ablations additionally examine protocol diagnostics,
+evidence hit rate, and raw artifact exposure.
+Read Less, Solve More: Token-Efficient Sparse Reading of External Content for AI Agents
+0
+100
+200
+300
+400Total tokens </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(K)
+ScoreLong-context reading
+DeepSeek-V4-Flash
+0 +4 +1 +3 +6 +21
+0
+100
+200
+300
+400
+DeepSeek-V4-Pro
+0 −4 −8 0 −4 0
+0
+100
+200
+300
+400
+Qwen3.6-Plus
+0 −2 −11 0 0 0
+0
+100
+200
+300
+400
+Kimi-K2.5
+0 +14 +9 +5 +10 +80
+0
+100
+200
+300
+400
+Opus 5
+0 −3 −9 −2 −5 0
+0
+200
+400Total tokens (K)
+ScoreMulti-file diagnosis
+0 −19 +2 +9 +16 +34
+0
+200
+400
+0 −22 −3 +24 +14 +27
+0
+200
+400
+0 −31 −11 −35 +3 +18
+0
+200
+400
+0 −24 −5 +8 +9 +21
+0
+200
+400
+0 −35 −2 +4 +7 +19
+Naive Static
+RAG
+RAG
+agent
+ACON Obs.
+mask
+Sparse
+Read
+0
+200
+400Total tokens (K)
+ScoreWeb deep search
+0 +3 +4 −5 −2 +10
+Naive Static
+RAG
+RAG
+agent
+ACON Obs.
+mask
+Sparse
+Read
+0
+200
+400
+0 +6 +2 +2 −6 +8
+Naive Static
+RAG
+RAG
+agent
+ACON Obs.
+mask
+Sparse
+Read
+0
+200
+400
+0 −2 −3 −8 +1 +7
+Naive Static
+RAG
+RAG
+agent
+ACON Obs.
+mask
+Sparse
+Read
+0
+200
+400
+0 +10 +9 +5 +3 +14
+Naive Static
+RAG
+RAG
+agent
+ACON Obs.
+mask
+Sparse
+Read
+0
+200
+400
+0 +4 +3 −3 −1 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1: End-to-end SparseRead results across three agent
+frameworks and six models.
+Framework Model Token red. ScoreΔTime save
+NanoBotQwen3.6-Plus 69.0% +0.039 64.4%
+DeepSeek-Flash 22.4% +0.140 25.6%
+DeepSeek-Pro 71.3%−0.01573.1%
+GLM-5.1 61.0% +0.012 52.6%
+Kimi-K2.5 92.9% +0.598 85.4%
+Opus 5 58.6% +0.024 54.2%
+OpenCodeQwen3.6-Plus 25.2% +0.333 22.8%
+DeepSeek-Flash 71.8% +0.143 64.9%
+DeepSeek-Pro 58.5%−0.01362.9%
+GLM-5.1 75.4% +0.033 68.9%
+Kimi-K2.5 83.7%−0.03173.7%
+Opus 5 46.8% +0.018 42.7%
+OpenClawQwen3.6-Plus 46.7% +0.032 56.8%
+DeepSeek-Flash 28.7% +0.062 26.5%
+DeepSeek-Pro 14.5% +0.151 28.2%
+GLM-5.1 28.7% +0.118 38.6%
+Kimi-K2.5 42.8% +0.032 24.6%
+Opus 5 32.5% +0.011 29.4%</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 6 covers 30 settings across six models and five scenarios.
+SparseRead reduces tokens by 15.7–92.9% and wall time by 23.0–
+89.0%, with median reductions of 61.4% and 53.7%. Score is preserved
+or improved in 29 settings; regressions occur for GLM-5.1 on AI for
+Science.
+Long-context tasks save 76.5–92.9% of tokens and 67.1–89.0%
+of time. Multi-file diagnosis and structured analysis preserve or
+improve score for every model, with token reductions of 26.8–74.5%
+and 15.7–64.1%, respectively.
+On Web deep search, all six models gain 5–14 percentage points
+while saving 31.0–43.0% of tokens and 23.0–37.0% of time. AI for
+Science saves 82.7–89.1% of tokens and 28.3–63.0% of time, with
+score preserved or improved for five models. Opus 5 saves 41.0–
+89.0% of tokens and 35.0–78.1% of time across all five scenarios,
+showing that stronger models still benefit from reading less.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 shows lower token use and wall time in all 18 settings, with
+score preserved or improved in 15. For NanoBot, OpenCode, and
+OpenClaw, median token reductions are 65.0%, 65.2%, and 30.6%;
+time savings are 59.3%, 63.9%, and 28.8%. Three score decreases
+range from 0.013 to 0.031. Opus 5 saves 32.5–58.6% of tokens and
+29.4–54.2% of time, with score gains of 0.011–0.024. Reusing the pro-
+tocol, Readers, and Gate through thin adapters supports portability
+without model retraining.
+Zedong Liu et al.
+None Sess. Acc. Both
+0
+2
+4Reads / task
+4.8
+3.1
+1.9 1.5
+Repeated reads ↓
+None Sess. Acc. Both
+0
+10
+20
+30Evidence (%)
+28
+19
+12
+8
+Untraceable evidence ↓
+None Sess. Acc. Both
+0
+50
+100Useful checks (%)
+37
+52
+82 89
+Effective verification ↑
+None Sess. Acc. Both
+0
+10
+20
+30Answers (%)
+25
+17
+9
+5
+Evidence failures ↓
+0 40 80
+Hit rate (%)
+Lexical
+BM25
+Hybrid
+BM25
++ ctx
+39.5
+60.1
+65.3
+56.7
+Evidence hit ↑
+0 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Read Intent Protocol.Figure 8(a) compares no intent, session
+intent, access intent, and both. Combining intents reduces repeated
+reads from 4.8 to 1.5 per task (68.8%) and untraceable evidence
+from 28% to 8%. The share of verification checks that resolve an
+evidence gap rises from 37% to 89%, while answers failing from
+missing evidence fall from 25% to 5%. Access intent improves every
+diagnostic more than session intent alone. Adding session intent
+further lowers repeated reads from 1.9 to 1.5 and raises effective
+verification from 82% to 89%, giving the best result on all four
+diagnostics. This supports combining the broader session objective
+with the current evidence need to reduce redundant access and
+improve verification.
+Adaptive Reader Backends.Figure 8(b) compares four text Reader
+location methods on 47 LooGLE documents and 741 questions. A
+hit requires at least 80% annotated </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evidence coverage; exposure is
+median returned characters per collect over five questions. Lexical
+matching achieves 39.5% hit rate at 780 characters, BM25 60.1% at
+1,497, and Hybrid 65.3% at 1,490. Hybrid thus gains 5.2 percentage
+points over BM25 at essentially the same exposure. Expanding
+BM25&#x27;s windows instead increases exposure to 2,106 characters
+while lowering hit rate to 56.7%. This comparison quantifies location
+method quality. It does not isolate the incremental benefit of the
+configuration selector in Section 4.2 over fixed configurations.
+Budgeted Read Gate.Figure 8(c) compares checks after and before
+delivery in separate cohorts, each using five tasks and three repeats
+on DeepSeek-V4-Flash. Bars normalize cumulative raw exposure by
+the full view as(𝐸+𝐿)/𝐿 , using character counts. Checking after
+delivery allows overshoot: three upgrades reach 2.10–2.33 times
+the full view. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Checking before delivery keeps all six exposure ratios
+within 1.62–1.93, with upgrades in five of 15 runs.
+For tasks unsuited to sparse reading, the Gate bypasses the sparse
+path and retains native tool use to avoid unnecessary protocol
+overhead; Appendix C reports the corresponding token-cost and
+task-score comparison with forced sparse reading.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>acquisi-
+tion and native-tool access, rather than comparing a multi-step
+SparseRead agent only with a single retrieval call. The identical
+retrieval configuration and evidence format apply to the two RAG
+baselines; SparseRead retains its registered Readers and Eviden-
+cePack contract. Figure 7 therefore compares complete systems,
+while Section 6.5 examines individual design choices.
+Context compression.The ACON condition enables both obser-
+vation compression and history compression [17]. Compressor calls
+contribute to the reported total-token and wall-time costs. Observa-
+tion masking instead retains the latest ten observations and masks
+older observation content, as specified in Section 6.1.
+E Reader Calibration
+Independent calibration requests.Reliability calibration uses
+manually designed requests, not requests drawn from the evaluation
+tasks. They specify the evidence to recover or </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the source operation
+to perform. This separates calibration of Reader configurations
+from the task outcomes used to evaluate SparseRead. Requests are
+grouped by artifact type (text or PDF, structured data, collection,
+script library), size band of the full view (at most 8K, 8K to 32K,
+and above 32K characters), and intent type (selective fact, cross-file
+evidence, exact computation, verbatim text). This product is the
+request group𝑔.
+Evidence success.Each calibration request specifies required sup-
+port or an expected source-operation result. Evidence acquisition
+succeeds when the returned content supplies that support within
+the requested scope and retains valid provenance; an exact opera-
+tion succeeds when its output matches the specified result for that
+scope. These binary request-level outcomes inform b𝑝valid. For each
+configuration and group, b𝑝valid is the lower end of a 95% </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Wilson
+interval over these outcomes, and the threshold is 𝜏= 0.6, fixed
+before evaluation. A group with fewer than 20 calibration requests
+is not adaptive: it uses the default configuration for its artifact type,
+and falls back to a full view if that configuration does not meet
+the threshold. Cost profiles account for evidence exposure and fur-
+ther Reader work, while evaluation reports total tokens and wall
+time separately. The estimate b𝐶 is measured in characters: exposed
+characters, a fixed per-call overhead for Reader execution, and the
+mean follow-up exposure observed for the group during calibra-
+tion. Reliability is calibrated once; evaluation updates only cost
+estimates.
+The location-method experiment in Figure 8(b) is a separate of-
+fline evaluation: its 80% gold-evidence coverage criterion defines
+an evidence hit, not the selector&#x27;s reliability threshold 𝜏. Its re-
+sults </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +493,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

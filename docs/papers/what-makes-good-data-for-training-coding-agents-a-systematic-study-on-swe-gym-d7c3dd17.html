@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym</h1>
           <p class="hero-copy">Yikai Zhang, Mai Xu, Yunbei Zhang, Qirui Jin, Kenan Li, Yuwen Jia, Jinwei Yao, Xiangyu Zhang, Jielun Tan, Jin Pan, Zijian Jin, Xiao Sun</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,415 @@
             <p>Reinforcement learning (RL) trains coding agents on software tasks whose hidden tests decide the reward, yet task collections check these tests only against the reference fix. We ask what makes a task good training data, focusing on the correctness of its reward labels. We audit SWE-Gym with two LLM families, and a...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript provides a sound and substantial contribution to the training of coding agents using RL. The empirical setup is thoroughly controlled, artifacts and code are made available, and the execution-backed audit methodology sets a high standard for verification data curation.</p>
+      <p>The authors clearly state key limitations: evaluation is conducted with a single base model (Qwen3.5-9B), scaffold, and RL recipe; only regressions were checked for false positives; and held-out benchmarks themselves may still contain latent label errors.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:38:21.941825+00:00.</p>
+        <p>Coverage: 79959 of 79959 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning (RL) trains coding agents
+on software tasks whose hidden tests decide the
+reward, yet task collections check these tests only
+against the reference fix. We ask what makes a
+task good training data, focusing on the correct-
+ness of its reward labels. We audit SWE-Gym
+with two LLM families, and a suspected error
+counts only if execution reproduces it. We find
+that unsolved often means mislabelled: 74% of
+the tasks that a 9B base model never solves have
+a test that rejects correct fixes (a false negative),
+versus 20% of those it sometimes solves. We re-
+pair or remove such tasks, and the audited tasks
+that remain train better policies. At equal size
+and matched difficulty, models trained on them
+score 2.4 and 2.7 points higher on held-out tasks
+from SWE-bench Verified and SWE-bench Pro
+than models trained on the original tasks, whereas
+simply dropping the </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>execution-backed measurement of both error types in a
+real training set and a controlled test of their effect on RL.
+We ask what makes a task good training data for a coding
+agent, and answer in two steps (Fig. 2). First, we audit
+SWE-Gym (Pan et al., 2025) one fail-to-pass assertion at a
+time. Claude Opus 5.5 and GPT-6.1 Sol judge each assertion
+against the issue. A flagged assertion counts as an error only
+if the tests reject an executed alternative fix that follows the
+issue, and a passing patch counts as a false positive only if
+1
+arXiv:2611.30207v1  [cs.CL]  23 Nov 2026
+What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym
+(c) Where the errors occur(a) False negative: a correct fix is rejected
+Issue Make collecting every stage before an operation optional.
+Hidden test mocker.patch(&quot;dvc.repo.Repo._collect_graph&quot;)
+dvc._skip_graph_checks = True
+assert not </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ignores into=, which a counterexample exposes. (c) Share of Orig
+tasks that are FN-flawed and share of passing patches on Clean tasks that are false positives, by the number k of eight base-model samples
+that pass. For false positives,kcounts passes among the eight samples drawn for that measurement.
+an executed counterexample exposes it. Tasks with a false
+negative are repaired by adding the missing requirement
+to the issue, or removed. The 1,087 remaining tasks form
+SWE-Gym-Verified. Second, we train a 9B base model with
+GRPO on three sets of 512 tasks with matched difficulty:
+original tasks (Orig), audited tasks (Clean), and audited
+tasks with added tests against false positives (Clean+FP).
+A fourth set, Orig+Filter, applies a pass-rate filter to the
+original tasks, dropping the never-solved ones. We evaluate
+every run on held-out tasks from SWE-bench Verified and
+SWE-bench Pro (Deng </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>et al., 2026). We organize the study
+around four research questions:
+• RQ1: Where do label errors occur?Unsolved often
+means mislabelled(§5.2). In Orig, 74% of the never-
+solved tasks have a test that rejects correct fixes, versus
+20% of the sometimes-solved ones. False positives make
+up about a quarter of all passing patches and are common
+at every difficulty level (Fig. 1c).
+• RQ2: Which label errors reach the training signal?
+Pass-rate filters keep the label errors that train the pol-
+icy(§5.3). GRPO learns from a task only if its sam-
+ples&#x27; rewards differ. Never-solved flawed tasks almost
+never carry gradient, so dropping them changes little.
+Sometimes-solved flawed tasks contribute a fifth of the
+gradient-carrying groups, with or without the filter.
+• RQ3: Do audited tasks train better policies?Yes, and
+a pass-rate filter does not substitute for the audit(§5.4).
+At equal size and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matched difficulty, Clean scores 2.4
+points above Orig on SWE-bench Verified and 2.7 on
+SWE-bench Pro over three seeds. Averaged over both
+benchmarks, Orig+Filter scores no higher than Orig.
+• RQ4: Does hardening against false positives change
+the policy?Not detectably(§5.5). New tests that catch a
+quarter of the false positives lower the training reward on
+the hardened tasks by 13 points, but re-grading Clean&#x27;s
+own patches with the same tests lowers its reward by
+about as much. Held-out pass@1 does not change de-
+tectably.
+These answers indicate that a good training task is one
+whose tests reward exactly the correct fixes. Neither pass
+rate nor training reward can certify this. Of the factors
+that make data good, we study only the correctness of the
+reward labels, and control for size and difficulty. We release
+SWE-Gym-Verified, every audit verdict with its evidence,
+the training sets, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Audit of SWE-Gym
+We audit the 2,265 usable, de-duplicated tasks among SWE-
+Gym&#x27;s 2,438 with Claude Opus 5.5 and GPT-6.1 Sol (Fig. 2).
+Each model and its coding agent form afamily, Claude or
+GPT (Appendix B). After screening each task&#x27;s environment
+and statement, the audit follows one principle: no error
+verdict rests on judgment alone. Every suspected error must
+be reproduced by execution. The tests must reject a concrete
+alternative fix, or a counterexample must expose a concrete
+patch. Whether the alternative is reasonable remains an
+LLM judgment, made by the family that wrote it and, when
+the two families disagree, by both.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Execute a Witness
+Both families rate every F2P assertion against the statement.
+They see the test code, the gold patch, and the relevant
+repository code, but never a task&#x27;s pass rate or difficulty
+(Appendix B). An assertion isflaggedif either family judges
+that it may reject a correct patch, and unflagged assertions
+are cleared without execution. For every flagged assertion,
+each family&#x27;s coding agent writes awitness, a patch that
+follows the statement but differs from the gold patch in the
+flagged detail. The agent then runs the tests on the witness
+in the task container. A task receives anFN verdictwhen
+one of its flagged assertions rejects a witness that the author-
+ing family considers a reasonable reading of the statement.
+On 374 tasks, in most cases because the families&#x27; ratings
+disagree or are unsure, each family reviews the other&#x27;s wit-
+ness and the two debate, which clears 171 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of them. Of the
+1,091 tasks with an FN verdict, 963 areconfirmedby both
+families and 128 arecontested, upheld by only one. In 810
+of the confirmed verdicts, witnesses from both families fail
+the same test (Table 5, Appendix C).
+Repair.We repair a task with an FN verdict rather than
+drop it, unless no change of the statement can repair it or the
+base model always solves it. As in SWE-bench Pro (Deng
+et al., 2026), a repair appends aRequirementsblock that
+states the missing requirement without revealing the solu-
+tion. The F2P tests stay unchanged (one task has a relaxed
+test instead). A repair is accepted only if Claude Opus 5.5
+and GPT-5.6 Sol, a second GPT model, find no leak (Ap-
+pendix B) and the repaired task passes the audit again (184
+of 588 attempts). Otherwise the task is removed as FN-
+flawed.
+4.2. False Positives: Confirm by Counterexample,
+Then Harden
+On Clean&#x27;s tasks, we </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>collect the distinct passing patches
+among eight base-model samples. Both families label each
+patch without seeing the gold patch or the tests, and we
+count false positives as defined in §3. For Clean+FP, we
+hardenthe tests by turning the confirming counterexamples
+into new tests. A test is kept only if it passes with the gold
+patch and with every patch not labelled a false positive,
+which leaves 493 tests on 143 tasks (Appendix B).</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SWE-Gym-Verified contains 1,087 tasks, 184 of them with
+a repaired statement.Verifiedmeans that two LLM families
+rated every F2P assertion and that flagged assertions were
+tested by execution. Humans checked a sample of the ver-
+dicts, not every task as in SWE-bench Verified. Each task
+records its pass count on its final statement and tests: 138
+released tasks are never solved, 570 sometimes solved, and
+379 always solved.
+4
+What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym
+Table 1.Checks of the audit verdicts.Humans: two of the au-
+thors, blind to the verdicts (&quot;3, 1&quot;: one count per annotator). Open:
+not determined by the statement or the repository. PAIChecker-
+marked: its annotators mark tests or patches that go beyond the
+issue (Wang et al., 2026b).
+Check Items Result
+Claude and GPT flag the same tasks 2,001κ=0.80
+Both humans: flagged assertion open 45 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>33
+never / sometimes solved 8 / 37 8 / 25
+Each human: unflagged control open 30 3, 1
+Each human: false positive incorrect 15 10, 12
+FN verdict, PAIChecker-marked tasks 726 82%
+FN verdict, other tasks 1,149 37%
+FN in a random sample of cleared tasks 79 2
+Verdict quality.Table 1 summarizes four checks of the
+verdicts (Appendix C).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training sets.We compare three matched training sets of
+512 tasks (Fig. 2c). Orig is a sample of screened SWE-Gym
+tasks with their original statements and tests, stratified by
+difficulty. Clean is drawn from SWE-Gym-Verified with
+the same random ranking of tasks as Orig and Orig&#x27;s quota
+of tasks in each difficulty range. Clean and Orig there-
+fore match in size and in base-model pass rate (49.8% and
+48.3%). They share 314 tasks. Clean+FP is Clean plus
+the new tests. Orig is a strong baseline. Its sampling pool
+already excludes unusable and duplicate tasks, pull requests
+labelled defective, and statements rated underspecified. In
+addition, Orig&#x27;s share of never-solved tasks is fixed at 15%,
+versus 54% in the pool. Only 42 Clean tasks have a repaired
+statement, so comparing Clean with Orig mainly tests the
+removal and replacement of flawed tasks (Appendix D). A
+fourth set, Orig+Filter, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>applies a pass-rate filter to Orig: it re-
+places Orig&#x27;s 77 never-solved tasks with further sometimes-
+solved tasks from the same pool. It is easier than the other
+sets (base-model pass rate 56.8%), and 97 of its tasks are
+FN-flawed.
+Training and evaluation.We train the base model,
+Qwen3.5-9B (Qwen Team, 2026), with GRPO (Shao et al.,
+2024) in the SWE-agent scaffold (Yang et al., 2024). Each
+run consists of 80 steps of 16 tasks with 8 samples each (2.5
+passes over a set), and every set uses the same three seeds
+(Table 7, Appendix E). We report pass@1, the fraction of at-
+tempts that resolve a task, on two held-out benchmarks that
+share no repository with the training tasks. Verified-397
+consists of the 397 scored tasks of SWE-bench Verified
+outside our 100-task development split,dev-100. ForSWE-
+bench Pro, we use the public set of version 2 (Dan et al.,
+2026), which also differs from </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training in languages, scaf-
+fold, and budget. For each run we report the checkpoint
+with the best dev-100 pass@1. Results are means over three
+seeds, with differences in percentage points (pp).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>False negatives are common and concentrate on never-
+solved tasks.Of the 2,001 audited tasks whose assertions
+were judged, 1,091 (55%) receive an FN verdict. About
+half of these verdicts involve behaviour that the issue does
+not ask for. Interfaces that the statement does not specify,
+exact strings, and arbitrary design choices each appear in
+about a fifth (a verdict can have several causes). The er-
+rors are far from uniform across difficulty. In Orig, 74%
+of the never-solved tasks are FN-flawed, versus 20% of the
+sometimes-solved ones, and the share falls as the pass count
+rises (Fig. 1c). The contrast does not hinge on the LLM ver-
+dicts being exact. It holds with only the verdicts confirmed
+by both families (68% versus 13%) and under PAIChecker&#x27;s
+human labels of Orig&#x27;s pool (61% versus 21%; Wang et al.,
+2026b). It also holds when the tasks that we repair later
+count as flawed (83% </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>versus 28%), with a larger sampling
+budget, and among tasks with the same number of F2P tests
+(Table 4, Appendix C). Repairs test the verdicts directly.
+Once the missing requirement is stated, the base model&#x27;s
+pass count on the repaired tasks rises by 2.1 out of eight on
+average, versus 0.0 on unchanged tasks that are re-measured.
+One appended sentence takesgetmoto/moto-4846from zero
+to seven of eight (Appendix G).
+False positives are common at every difficulty level.Of
+the 1,854 distinct patches that pass on Clean&#x27;s tasks, 26.1%
+are false positives under our conservative rule, and another
+37.3% are undetermined (not labelled correct by both fami-
+lies). At every pass count, false positives are 19–36% of the
+passing patches (Fig. 1c), and they are spread across tasks:
+224 of the 432 tasks with a passing patch have at least one.
+Takeaway 1: Unsolved often means mislabelled.
+A </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the Training Signal?
+We trace Orig&#x27;s FN-flawed tasks through its three GRPO
+runs: 3,840 groups of eight samples, 2,365 of which carry
+gradient (Fig. 3, Appendix F).
+Never-solved flawed tasks are silent.The 57 never-
+solved FN-flawed tasks make up 11.1% of Orig&#x27;s groups
+5
+What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym
+(a) Never-solved tasks: reward during RL
+Orig tasks with flawed tests
+57 removed by the audit 0.8%
+7 repaired later 2.5%
+Tasks that the audit keeps
+8 in Orig 13.0%
+77 in Clean 7.6%
+(b) A never-solved filter on Orig&#x27;s FN-flawed tasks
+142 FN-flawed tasks 40% removed
+their 482 gradient groups 4% removed
+(c) One GRPO group on a flawed task: 8 samples
+Issue deprecate literal JSON input; gives no warning text
+Hidden test requires the upstream warning text verbatim
+2 samples reproduce the upstream sentence
+To read from a literal string, wrap it in a </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Appendix G).
+Sometimes-solved flawed tasks train the policy.The
+85 sometimes-solved FN-flawed tasks make up 16.6% of
+Orig&#x27;s tasks and contribute 19.5% of its gradient-carrying
+groups (12.2% counting only verdicts confirmed by both
+families). To see what the flagged assertions do in these
+groups, we mask them in the tests and re-run the tests on the
+zero-reward samples of the two runs with test-level records.
+On the 20 of these tasks where every flagged assertion can
+be masked, 30% of the zero-reward samples then pass, and
+26 of the 49 gradient-carrying groups contain such a sample
+(Appendix F).
+A pass-rate filter removes only the silent errors.Drop-
+ping never-solved tasks (Yang et al., 2026) would discard
+40% of Orig&#x27;s FN-flawed tasks, which looks effective. But it
+removes none of the sometimes-solved ones, and so only 4%
+of the gradient-carrying groups on FN-flawed tasks (Fig. </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Audited data scores higher on both held-out benchmarks.
+Clean outperforms Orig by 2.4 pp on Verified-397 and by
+2.7 pp on SWE-bench Pro (Table 2, Fig. 4a). On Pro, Orig
+does not improve over the base model (−0.2 pp). The runs
+of Clean and Orig overlap on each benchmark, but aver-
+aged over the two benchmarks every Clean run gains more
+than every Orig run (Appendix F). On each benchmark,
+Clean − Orig remains at least 1.4 pp when any single run
+is left out. A pass-rate filter yields no such gain, although
+Orig+Filter&#x27;s tasks are easier. Orig+Filter is 1.1 pp above
+Orig on Verified-397 and 2.1 pp below it on Pro. On average
+over both, Orig+Filter gains +0.9 pp over the base model,
+versus+1.4pp for Orig and+3.9pp for Clean.
+6
+What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym
+(a) Held-out gain over the base model (b) dev-100 pass@1 during </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>step
+30
+40
+50
+60
+70training reward (%) same scale as (a)
+0 20 40 60 80
+training step
+0
+10
+20
+30
+40rejected by new tests (%)
+dashed: pooled, 18.9%
+seed 1 seed 2
+Figure 5.Hardening lowers the reward where tests were added, about as much as re-grading predicts.(a) Training reward on the
+143 hardened tasks in 20-step bins (mean ± one standard deviation over seeds). Re-graded: Clean&#x27;s patches under the new tests (two
+seeds). (b) The same for the 369 other tasks. (c) Share of Clean&#x27;s passing patches on the hardened tasks that the new tests reject, by the
+ten-step bin in which a patch first appears.
+Table 2.Held-out pass@1 (%)at each run&#x27;s selected checkpoint:
+mean ± standard deviation over three seeds. Gain: each run&#x27;s gain
+over the base model, averaged over the two benchmarks (pp).
+Training set Verified-397 SWE-bench Pro Gain
+Base model 57.2 53.8 –
+Orig 60.2±2.153.5±2.1+1.4±0.9
+Orig+Filter </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>61.3±2.151.4±3.0+0.9±2.5
+Clean 62.6±1.156.2±1.3+3.9±1.2
+Clean+FP 62.6±1.057.3±3.7+4.5±2.2
+The gap emerges late in training.On dev-100, where
+every run is evaluated at the same steps, the sets stay close
+through step 40 (Fig. 4b). Orig peaks at step 30 (52.5%)
+and falls to 48.0% by step 80, while Clean ends at 53.0%
+and Orig+Filter at 49.3%. At step 80, every Clean run
+scores higher than every Orig run (Appendix F). Checkpoint
+selection therefore picks Orig at steps 20–30, near its peak,
+and Clean at 60–70 (Table 8).
+What explains the gain.The gain does not come from
+more gradient-carrying groups. Orig+Filter has the most
+(70.8%, versus 65.9% for Clean and 61.6% for Orig), yet it
+gains no more than Orig. Among the remaining differences
+(Table 6), two follow from the audit. First, a fifth of Orig&#x27;s
+and of Orig+Filter&#x27;s gradient-carrying groups fall on tasks
+whose tests reject correct </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixes (§5.3). Second, Clean&#x27;s
+never-solved tasks are audited tasks with attainable reward.
+They contribute 6.9% of its gradient-carrying groups, versus
+2.6% for Orig&#x27;s never-solved tasks and none in Orig+Filter.
+Our runs cannot disentangle the two.
+Takeaway 3: Audited tasks train better policies.
+At equal size and matched difficulty, audited tasks score
+higher on both held-out benchmarks. A pass-rate filter
+shows no such gain, so in our runs it does not substitute
+for auditing the labels.
+7
+What Makes Good Data for Training Coding Agents? A Systematic Study on SWE-Gym</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Change the Policy?
+We train on Clean+FP with Clean&#x27;s seeds and task order.
+The new tests target regressions, cover 143 of the 512 tasks,
+and catch 25% of the false positives in a sample of passing
+training patches (Appendix F).
+The policy barely adapts to the new tests.On the hard-
+ened tasks, Clean+FP&#x27;s training reward is about 13 pp below
+Clean&#x27;s throughout training, while the reward on other tasks
+stays close to Clean&#x27;s (Fig. 5a, b). A drop is expected even if
+the policy does not change, since the new tests reject patches
+that the old ones accept. We therefore re-grade the passing
+patches of the Clean runs, which never saw the new tests.
+Re-grading lowers Clean&#x27;s reward by about as much, so
+averaged over training the Clean+FP policy passes the new
+tests only 0.4 and 1.8 pp more often than the Clean policy
+would (two seeds). Nor do false positives fade. The new
+tests reject about 19% </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of Clean&#x27;s passing patches on the
+hardened tasks throughout training (Fig. 5c).
+Held-out pass@1 does not change detectably, and can-
+not show fewer false positives.Clean+FP − Clean is
+−0.1 pp on Verified-397 and +1.1 pp on Pro (Table 2), well
+within seed-to-seed variation, but three seeds cannot es-
+tablish that the two sets are equivalent. Held-out pass@1
+is graded by the benchmarks&#x27; original tests, which accept
+false positives, so it cannot reveal whether the policy writes
+fewer wrong patches that pass. The concurrent Arctic-SWE
+reports a held-out gain from strengthening tests, in single
+runs on 4,889 tasks whose tests it had found too loose (Liu
+et al., 2026), whereas our new tests cover about a quarter of
+Clean+FP&#x27;s tasks.
+Takeaway 4: Training reward cannot rank datasets.
+New tests that catch a quarter of the false positives lower
+the training reward, but the Clean+FP policy </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>difference.
+Two questions stand out. The first is how to remove false
+positives. Counterexample tests catch a quarter of them, and
+our 484 false positives with executed counterexamples can
+serve as a benchmark for verifiers that go beyond tests. The
+second is how cheap an audit can be. Without execution,
+Claude&#x27;s rating alone matches the final verdict on 91% of
+the tasks and GPT&#x27;s on 95% (Appendix C), but whether one
+such pass suffices for RL is untested.
+Limitations.We study one base model, scaffold, RL
+recipe, and task source, with three seeds per set and an
+80-step budget. A task&#x27;s difficulty is relative to this model
+and its sampling budget. Clean and Orig differ in the tasks
+that the audit removes, repairs, and replaces, so RQ3 mea-
+sures these effects jointly. The verdicts are LLM judgments
+backed by execution and checked on 105 items by two of
+the authors (Appendix C). FN </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the base model&#x27;s failing patches fail
+most often. An FP item shows a passing patch and asks whether it is correct. Both annotators judged 33 of the 45 flagged
+assertions left open: all 8 from never-solved tasks and 25 of the 37 from sometimes-solved ones (68%). The two annotators
+judged 3 and 1 of the 30 controls left open and 10 and 12 of the 15 false positives incorrect. Each judged 1 of the 15 patches
+labelled correct to be incorrect. Cohen&#x27;sκbetween them is 0.89 on FN items and 0.86 on FP items.
+Agreement with PAIChecker.Three of the patterns that PAIChecker&#x27;s two annotators label (Wang et al., 2026b) describe
+tests or patches that go beyond the issue: unspecified literal, scope creep, and incomplete specification. Table 1 compares
+our verdicts with these labels on the 1,875 tasks that have both. On sometimes-solved tasks, the verdicts and the labels agree
+less: the audit gives an </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>864 samples pass (31.0%); 28 of the 52 gradient-carrying groups and 35 of the 76 all-zero groups contain such a
+sample. On its 20 sometimes-solved tasks, 153 of 515 samples pass; 26 of the 49 gradient-carrying groups and 16 of the 36
+all-zero groups contain one. Seed 3 stored no patch for 65 zero-reward samples of these tasks. They are not counted, and
+neither are the 11 groups that contain them. Over all 142 FN-flawed tasks, 19.5% of the samples pass (706 of 3,613). This
+share is a lower bound, because 104 of the 221 flagged assertions cannot be masked mechanically.
+Comparisons across seeds.Averaged over the two benchmarks, the three Clean runs gain +5.1, +2.8, and +4.0 pp over
+the base model and the three Orig runs +0.4, +2.3, and +1.5 pp, so every Clean run gains more than every Orig run. On
+each benchmark alone, the runs of the two sets overlap, but the difference between the seed </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>means of Clean and Orig remains
+at least 1.4 pp when any single run is left out. Clean outperforms Orig+Filter by 1.3 pp on Verified-397, by 4.8 pp on Pro,
+and by 3.1 pp on their mean. Clean&#x27;s lead on the mean remains at least 1.6 pp when any single run is left out. Whether
+Orig+Filter gains more than Orig depends on one run. Without Orig+Filter&#x27;s seed 1, which is 5.7 pp below the base model
+on Pro, Orig+Filter&#x27;s average gain is+2.3pp instead of+0.9pp, above Orig&#x27;s+1.4pp. On dev-100 at the last checkpoint
+(step 80), the Clean runs score 54.8, 50.2, and 54.0% and the Orig runs 49.5, 45.2, and 49.2%.
+False positives during RL.In a random sample of 300 passing patches from the analysis half (Appendix B; Clean seeds 1
+and 2), 87 (29.0%) are false positives, 97 are labelled correct by both families, and 116 are undetermined. The new tests
+reject 25.3% of the sampled false positives; another </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +481,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

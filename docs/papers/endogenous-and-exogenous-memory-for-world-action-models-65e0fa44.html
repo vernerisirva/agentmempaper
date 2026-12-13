@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Endogenous and Exogenous Memory for World Action Models</h1>
           <p class="hero-copy">Zerui Gong, Marina Barannikov, Zhonghua Wu, Shanshan Lu, Junjie Gao, Zhe Yang, Jinglin He, Quanzhou Li, Weijie Qiao, Qinyue Li, Qingyi Tao, Chen Change Loy</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,322 @@
             <p>World action models (WAMs) are effective at short-horizon manipulation skills, but extending them to long-horizon tasks requires remembering earlier information that is no longer visible. Existing methods typically either retain all past frames, or compress frames by their position in the episode rather than by thei...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript provides a clear, technically sound architectural solution to long-horizon memory and sudden environmental disruptions in world action models. The extensive empirical evaluation, detailed ablations, and real-robot hardware verification firmly meet the standard for archival inclusion.</p>
+      <p>The authors explicitly note that EM-WAM operates purely as a low-level System 1 execution policy without integration into a high-level System 2 planner, which remains open for future research.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:53:07.190451+00:00.</p>
+        <p>Coverage: 69728 of 69728 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>show that EM-WAM achieves
+state-of-the-art performance on both RMBench (81.7%) and RMBench-Dynamic (58.8%), and succeeds in
+57 of 60 real-robot trials.
+Project Page:https://pawteam-eai.github.io/em-wam/</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmarks, task-relevant information mostly stays valid once observed. To evaluate whether
+a policy can handle unexpected events, we introduceRMBench-Dynamic, a benchmark of eight dual-arm
+manipulation tasks (Fig. 3). Each task is built around an unexpected event, such as a revised goal, a moved object,
+an action with no effect, or brief feedback from an exploratory action. To complete a task, the model must keep
+the past information that is still valid and update its information about the current scene, so that it generates the
+correct actions.
+In summary, ourmain contributionis EM-WAM, a world action model with two memories: an endogenous
+memory that keeps informative past frames in full and compresses the rest, reducing visual tokens by 38.8%
+compared with keeping the full history on RMBench-Dynamic, and an exogenous memory that records unexpected
+events and modulates the generation </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of actions, improving the average success rate on RMBench-Dynamic by 8.0
+points over the model without the exogenous memory. We also introduce RMBench-Dynamic, a benchmark of eight
+dual-arm manipulation tasks that evaluates whether a policy can handle unexpected events. EM-WAM achieves
+state-of-the-art performance on RMBench-Dynamic (58.8%, 14.2 points above the previous state-of-the-art method,
+LingBot-VA [26]) and RMBench [ 8] (81.7%). We also validate our method on a real dual-arm robot, where it
+succeeds in 57 of 60 trials over two tasks, compared with 27 of 60 for LingBot-VA.
+2
+Instruction: &quot;… Keep the successful counts already
+made, follow the current visible targets … and confirm
+once with the right arm when both counts are correct.&quot;
+Text
+Encoder Video Expert Action Expert
+KV
+t−15
+ t−14
+ t−13
+ t−12
+ t−3
+ t−2
+ t−1
+ t
+…
+ε
+ẑt+1
+Actions
+ε
+Event Bank
+adaLN
+Endogenous Memory Summary </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our video expert builds on the Kairos backbone [ 24], where every fourth layer is a gated linear-attention layer of
+the GatedDeltaNet type [ 57] and the other layers are attention layers. Both experts condition on the history of
+observations through the attention layers. Retaining every observation in full makes the cost grow with the length
+of the episode, so the endogenous memory retains in full the recent observations and the informative earlier ones.
+The endogenous memory keeps the history in a hybrid token cache Ct read by the attention layers of the video
+expert, where an observation is stored either as its full visual tokens or as a few summary tokens. Astate-refresh
+scoreρt decides between the two. The score is read from the decay gates of the gated layers, so the selection needs
+no additional supervision.
+Hybrid Token Cache.Each observation is encoded by the VAE into a latent </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>informative.
+State-Refresh Score.Each gated layer compresses the whole history into a recurrent state S per head, and its
+decay gate indicates whether a token brings new content. Before writing each token xj, the layer multiplies S by
+this gate. The decay gate is αj = exp(−eA∆j)∈ (0, 1), controlled by the step size ∆j = softplus(w⊤axj +b∆), where
+wa, b∆ and A are learned parameters [ 12, 18]. The step size depends on the input, so the layer learns a large ∆ j,
+which drivesα j toward zero and letsSdecay, whenx j brings content thatSdoes not hold.
+The state-refresh score aggregates these decays over the visual tokens of an observation. The decay gates of an
+observation&#x27;s tokens multiply within each head, so the sum of their step sizes in that head sets how much of its
+state carried from earlier observations survives. The larger this sum, the more of the earlier state the </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>observation
+replaces, and the more new information it brings. We compute the score ρt of observation t at the last gated layer
+when the observation is encoded:
+ρt =
+‖‖‖ 1L ∑j∈Vt ∆j‖‖‖2,(1)
+whereVt indexes the L visual tokens of observation t and ∆j stacks the step sizes of all heads. Since A is fixed per
+head, a larger mean step size means that more of the head&#x27;s state is refreshed, and the norm combines all heads into
+one score.
+4
+Retention Decision.The R most recent observations stay in full, since predicting the next observation and the
+next actions requires the precise current state of the scene, such as the pose of the arms and the positions of objects.
+When observation i leaves this window, it is kept in full if ρi≥τ ρ for a fixed threshold τρ; otherwise its visual
+tokens are discarded and only itsMsummary tokens remain. The cache at steptis therefore
+Ct =
+
+
+
+Zi, t−R&lt;i≤t,
+Zi, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The endogenous memory decides which observations to retain, but it does not ensure that the policy uses an
+unexpected event. Such an event is often visible in a small region for a few observations. Even when the endogenous
+memory retains such an observation in full, the changed tokens are a small part of a long cache, and the attention of
+the action expert can miss them. Since this event cannot be predicted from the history, it appears as a discrepancy
+between the prediction of the video expert and the observation. The exogenous memory therefore writes the regions
+with the largest discrepancy into a separate event bank of Nm slots, which is reset at the start of each episode, and
+uses the bank to modulate the action expert directly.
+Discrepancy as Surprise.At step t− 1, the video expert predicts the next latent ˆzt fromCt−1 with K denoising
+steps. Once zt is observed, we measure the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>discrepancy by the surprise st, the root mean square (RMS) of the
+prediction error,
+st = RMS
+(
+ˆzt−zt
+)
+,(3)
+computed over all latent coordinates. The surprise of an observation does not show where the change occurs.
+We therefore also compute the surprise of local regions. The L visual tokens of an observation (Sec. 3.1) are
+arranged on a spatial grid, and we group every 2 × 2 neighboring tokens into one region, which gives Nr regions per
+observation. The regional surprise st,r is the RMS of the prediction error within region r. The observation-level
+surprise decides whether an observation is written into the bank, and the regional surprise selects which of its
+regions are stored (Fig. 4b).
+Write Decision.The bank has only Nm slots, while most observations follow the history and differ from the
+prediction only by small errors. The write decision therefore reserves the bank for the most </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train EM-WAM in two stages, one for each memory. The exogenous memory relies on the predictions of the
+video expert, so Stage 1 first trains both experts with the endogenous memory, and Stage 2 then adds the exogenous
+memory.
+Stage 1: Endogenous Memory.We initialize the video expert from the pretrained Kairos [ 24]. Each training
+iteration runs two passes over the episode. (1) A gradient-free pass computes the state-refresh score ρi of every
+observation and fixes its retention decision, which determines the cache Ct of each step. (2) The training pass
+processes the whole episode at once, with the attention of each step masked to its cache Ct, so that each step sees
+the same cache as at inference. It trains both experts with a video loss and an action loss,
+L1 =∑t(ℓ(zt+1|C t) +ℓ(at|C t)),(6)
+where ℓ is the flow-matching loss [ 28, 30], the ground truth of the video loss is the VAE </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>latent zt+1 of the next
+observation, and the ground truth of the action loss is the action chunka t of the demonstration.
+Stage 2: Exogenous Memory.Stage 2 starts from the Stage-1 weights and adds the event bank. Its gradient-free
+pass additionally predicts each next latent with K denoising steps and computes the surprise, which selects the
+written observations and their regions (Sec. 3.2) and thus determines the event tokens Et of each step. The training
+pass then optimizes
+L2 =∑t(ℓ(zt+1|C t) +ℓ(at|C t,Et)).(7)</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RMBench-Dynamic extends the memory evaluation of RMBench [ 8] to unpredictable in-episode events, such as
+temporary signals in the environment or a perturbed scene. Such an event cannot be predicted from the history, so
+the policy must notice it and update its memory. Every task is built around such an event, and the manipulation is
+kept simple so that the tasks stress memory. Five of the RMBench-Dynamic tasks extend RMBench tasks with such
+an event; the other three are new.
+Event Types.We group the tasks by their primary event type (Fig. 3). Ingoal revision(Press Button Update,
+Put Back Block Relocate, Rearrange Blocks Interrupt, Switch Panel Revision), the target changes during execution,
+so the policy must revise previously observed information. Inineffective action(Press Button No-op), an action
+sometimes has no effect, and the policy must notice this and repeat it. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>show the cue, the moment it changes (outlined in
+the color of its event type), and a later moment when the policy must act on it from memory. Tasks are grouped by the type
+of in-episode event (Sec. 4); Sec. A of the supplement gives the details of each task.
+Execution and Data.RMBench-Dynamic runs in Isaac Sim with two ARX X5 arms, observed by a head camera
+and one camera on each wrist. RMBench-Dynamic executes actions and renders observations at the same fixed rate
+during both data collection and evaluation, so a brief signal spans the same number of observations in both. Each
+task comes with 50 demonstrations recorded at 25 Hz. Evaluation uses 100 held-out seeds per task, and the event
+schedule of every seed is fixed in advance. Details of the executor are in Sec. A.1 of the supplementary material,
+and per-task statistics are in Tab. A.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RMBench-Dynamic.Tab. 1 reports the per-task success rates on RMBench-Dynamic. EM-WAM reaches the
+highest average success rate of 58.8%, 14.2 points above the strongest baseline, LingBot-VA [ 26] (44.6%). The
+endogenous memory alone (EM-WAM w/o exogenous) compresses the observations with a low state-refresh score
+into summary tokens, yet it reaches 50.8%, 6.2 points above LingBot-VA, which retains every past observation in full.
+Its gain over LingBot-VA is largest on the three tasks where more than half of the visual tokens are summarized:
+selecting what to keep in full helps most when few observations are decisive. Adding the exogenous memory improves
+all eight tasks. The gain is large when an event leaves no visible trace but a later action depends on it, as inRestore
+Layout(54% to 81%) andPut Back Block Relocate(86% to 98%). It is small when the change stays in view or the
+action </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>depends on a count or an order built over the episode. Policies without long-horizon memory ( π0.5 [4] and
+Fast-WAM [60]) and the generalist VLA DM0.5 [13] fail on most tasks that require tracking state updates.
+7
+Table 1Results on RMBench-Dynamic.Success rate (%) per task. Best results are inbold. The last two rows give, for
+EM-WAM, the average numbers of summarized and full chunks per episode, and the reduction of visual tokens relative to
+keeping every chunk in full (higher is better).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Press
+Button
+Update
+Put Back
+Block
+Relocate
+Rearrange
+Blocks
+Interrupt
+Switch
+Panel
+Revision
+Press
+Button
+No-op
+Restore
+Layout
+Cover
+Blocks
+Shuffle
+Ordered
+Card
+Memory Avg.
+π0.5 [4] 1 47 31 1 3 26 0 49 19.8
+Fast-WAM [60] 5 32 55 17 4 9 0 49 21.4
+DM0.5 [13] 2 40663 1 26 16 52 25.8
+LingBot-VA [26] 40 71 17 37 14 48 547644.6
+EM-WAM w/o exogenous 48 86 46 41 13 54 66 52 50.8
+EM-WAM 49 98 53 50 15 81 70 54 58.8
+Summarized / full chunks9.1/22.9 16.2/10.2 14.5/11.5 9.2/66.6 5.2/26.9 12.9/22.1 39.6/25.4 17.4/17.3 15.5/25.4
+Token reduction (%)↑28.1 59.2 53.9 10.1 16.1 35.6 58.9 48.6 38.8
+Table 2Results on RMBench.Average success rate (%) over the five M(1) tasks, the four M( n) tasks, and all nine tasks;
+tasks are grouped by memory complexity as in RMBench [ 8]. Per-task results are in Tab. B of the supplementary material.
+Results of the other methods are taken from MemoryWAM [58]. Best results </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are inbold.
+Method M(1) M(n) Avg.
+π0.5 [4] 14.4 5.5 10.4
+Fast-WAM [60] 1.4 11.5 5.9
+LingBot-VA [26] 78.0 76.0 77.1
+MemoryWAM [58] 79.8 81.5 80.6
+EM-WAM w/o exogenous 78.683.880.9
+EM-WAM 80.0 83.8 81.7
+RMBench.Following RMBench, Tab. 2 reports the average success rates by memory-complexity group, and
+Tab. B in the supplement lists the per-task results. Policies without long-horizon memory, such as π0.5 [4] and
+Fast-WAM [60], fail on most tasks. Among WAMs with long-horizon memory, EM-WAM w/o exogenous already
+outperforms LingBot-VA [26] and MemoryWAM [58]. The gain is largest on tasks whose key cues appear at variable
+moments, such asPress Button(91% vs. 87% for MemoryWAM and 84% for LingBot-VA), which shows the benefit
+of selecting observations by an internal signal from the model rather than by their position. Full EM-WAM reaches
+the highest average success rate of 81.7%.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We ablate the endogenous memory (Tab. 3) and the exogenous memory (Tab. 4) separately.
+Endogenous Memory.Tab. 3 compares EM-WAM w/o exogenous with three variants of the hybrid token cache
+onPress Button(RMBench) andPut Back Block Relocate(RMBench-Dynamic), all trained without the exogenous
+memory. EM-WAM w/o exogenous keeps the R=4 most recent observations in full and, among the older ones, only
+those whose state-refresh score reaches τρ (Sec. 3.1); all others are compressed into M=4 summary tokens.Summary
+onlycompresses every observation ( R=0),Recent + summarykeeps only the R=4 most recent observations in full,
+andFull historykeeps every observation in full. EM-WAM w/o exogenous performs on par withFull historyand
+clearly better thanRecent + summary, while reducing visual tokens by 32.2% compared withFull historyonPut
+Back Block Relocate. The state-refresh score therefore selects the </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>observations that need to be kept in full (Fig. 4a).
+Exogenous Memory.Tab. 4 ablates the components of the exogenous memory described in Sec. 3.2 onPut Back
+Block RelocateandRestore Layout. We change one parameter of the surprise or the memory write at a time.
+• Write selection.At test time, the bank of the trained EM-WAM stores the same number of observations and
+regions, but they are taken at random from the same episode instead of being selected by the surprise. This
+variant still improves over EM-WAM w/o exogenous, because some random observations also contain useful
+information. EM-WAM clearly outperforms this variant, which shows that the regions selected by the surprise
+are more useful for the action expert (Fig. 4b).
+8
+Table 3Ablation on the endogenous memory .Success rate and token reduction (%) when recent and older observations
+are stored in full or as summary tokens, all </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trained without the exogenous memory. Rec.: the R=4 most recent observations.
+Old.: the older observations. F: full visual tokens. S: summary tokens. Sel.: selected by the state-refresh score. Token
+reduction is the reduction of visual tokens relative to keeping every observation in full, averaged over the successful episodes.
+Stored as
+Press
+Button
+Put Back
+Block
+Relocate
+Variant Rec. Old.
+Succ.
+(%)↑
+Token red.
+(%)↑
+Succ.
+(%)↑
+Token red.
+(%)↑
+Summary only S S 77 96.7 67 96.7
+Recent + summary F S 78 84.9 71 81.8
+Full history F F 90 0.0 86 0.0
+EM-WAM w/o exo. F Sel. 91 46.9 86 32.2
+Table 4Ablation on the exogenous memory .Success rate (%) when one component of EM-WAM is changed.
+Success (%)↑
+Variant
+Put Back
+Block Relocate
+Restore
+Layout
+EM-WAM w/o exogenous 86 54
+Write selection random 92 73
+Denoising steps K=1 93 53
+Denoising steps K=2 96 71
+Discrepancy measure cosine 90 42
+Write </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>quantile q=0.7 90 58
+EM-WAM( surprise, K=4, RMS, q=0.9) 98 81
+• Denoising steps. K=1 and K=2 instead of 4 give a noisier prediction of the next latent, so the prediction error
+in this case is not a reliable indicator of surprise. The surprise no longer separates scene changes from model
+uncertainty, so the bank stores observations without a scene change.
+• Discrepancy measure.The cosine distance replaces the RMS of Eq. (3). It compares only the directions of the
+two latents, so a small local change barely affects it. The RMS therefore better captures changes that cover only
+a few regions.
+• Write quantile.A lower quantile q=0.7 instead of 0.9 writes more observations. Most of these observations contain
+no scene change, and they interfere with the scene changes stored in the bank. A high quantile therefore keeps
+the bank for the real scene changes.
+(a) Endogenous memoryonPress </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We deploy EM-WAM on two AgileX Nero arms with a head camera and two wrist cameras (Fig. 5). We consider
+two tasks, one for each memory. InCover Blocks, adapted from RMBench [ 8], the robot covers three colored blocks
+with cups and then uncovers them in the order red, green, blue, so it must remember the layout it saw before the
+cups hid it. InRestore Layout, adapted from RMBench-Dynamic, a person rearranges the three blocks among their
+slots during the episode, and the robot must restore the original order. For each task, we collect 300 demonstrations.
+All methods are trained on the same demonstrations and evaluated over the same 30 trials.
+Start
+ Covered
+ Red
+ Green
+ Blue
+Start
+ Shuffle
+ Move Blue
+ Move Green
+ Restored
+Figure 5Real-world deployment.The setup on two AgileX Nero arms and example rollouts of EM-WAM onCover Blocks
+andRestore Layout.
+Table 5Real-world results.Number of </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trials, out of 30 per task, that end in each type of failure or in success.
+Cover Blocks Restore Layout</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Wrong
+covering
+Wrong
+uncovering Success
+No motion
+after shuffle
+Restored,
+then moved
+Never
+restored Success
+LingBot-VA [26] 1 13 16 3 8 8 11
+EM-WAM w/o exogenous 0 0300 1 7 22</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EM-WAM 0 0 30 1 0 2 27
+Tab. 5 reports the results. EM-WAM has the highest success on both tasks, and removing its exogenous memory
+lowersRestore Layoutto 22/30. Tab. 5 also lists how each trial ends, and we explain each type of failure below.
+Cover Blocks.A trial fails as soon as the robot covers or uncovers a cup out of order. EM-WAM succeeds in all
+30 trials, and LingBot-VA fails in 14 trials.
+•Wrong covering order.The robot covers the blocks in a wrong order. This happens in 1 trial of LingBot-VA.
+• Wrong uncovering order.The robot does not uncover the blocks in the order red, green, blue. This happens in 13
+trials of LingBot-VA. In 12 of them, it uncovers the red block correctly, and then uncovers the blue block instead
+of the green one. Its second choice follows a fixed rule based on position: it uncovers the middle cup if the red
+block was at either side, and the left cup </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We have presented EM-WAM, a world action model that equips its video and action experts with two complementary
+memories. Guided by a state-refresh score read from the decay gates of the video expert, the endogenous memory
+keeps in full the informative past frames and summarizes the rest with a few tokens. The exogenous memory writes
+unexpected events into an event bank, so that they keep guiding the action expert after they leave the view. To
+measure how a policy maintains and updates its memory, we introduced RMBench-Dynamic, eight dual-arm tasks
+in which unexpected events occur during the episode. EM-WAM sets a new state of the art on RMBench-Dynamic
+and on RMBench, and completes 57 of 60 trials on a real dual-arm robot.
+Limitations and Future Work.Currently, our EM-WAM serves as a System 1 policy and is not yet connected
+to a System 2 planner. In the future, we will combine EM-WAM </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with a System 2 planner, design the interface
+between the planner and the memories of EM-WAM, and validate the combined system on long-horizon tasks.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scripted expert.Demonstrations are generated by a scripted expert that plans motions with privileged simulator
+state. It never reads the per-seed event schedule: it reads each cue only while it is shown,e.g., an indicator or signal
+while the button is pressed or a card value while the card is open, and it reacts to each event only after it occurs. It
+does use privileged state that a learned policy has to remember, such as the registered press counts and the block
+under each cup. It succeeds on all 50 training seeds (1–50) of every task, and each demonstration ends at the first
+action at which the task is complete.
+Evaluation.Each task is evaluated on 100 held-out seeds (100001–100100), whose event schedules are fixed in
+advance. An episode ends when the task succeeds, when the policy breaks a task rule (Sec. A.3), or after 3,000
+actions (120 s). We report the success rate over the 100 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>seeds.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +400,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

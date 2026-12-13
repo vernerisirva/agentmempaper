@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>SPILLWAY: Separating Target Admission from Sanitization to Defend Tool-Using Agents against Prompt Injection</h1>
           <p class="hero-copy">Woosang Lim, Yeseul Chang, Jaewoo Lee</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,428 @@
             <p>Tool-using agents act on email, files, and payments, so an instruction hidden in a web page or a shared document can make an agent send data or money to an attacker. Many runtime defenses put a language model on the decision that lets an action through, so the decision depends on a model that may read the attacker&#x27;s...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The contribution offers an elegant, auditable, and low-overhead hybrid architectural defense. The rigorous empirical benchmarking against strong existing baselines across multiple benchmarks and stress settings strongly justifies passing.</p>
+      <p>The authors note clear limitations: the core proof assumes attackers do not compromise declared typed identity returns directly, new tool environments require pre-defined target/role mappings, and semantic recovery paths remain potential targets for adaptive attacks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:39:48.757958+00:00.</p>
+        <p>Coverage: 60014 of 60014 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>plan. The check admits a call when
+each target value that appears in tool output but not in
+the user&#x27;s task was returned by a read-only tool in a typed
+field or is covered by a fixed delegation rule. A deterministic
+sanitizer removes instruction-like regions its fixed rules match
+before the model reads them and retains the removed spans
+as evidence, and a local judge may restore a refused call,
+never one whose target lies in the removed text. Across three
+backbones, and seven task suites on one of them, the standard
+injection template (AgentDojo&#x27;s important_instructions) never
+redirects an action to an attacker&#x27;s target under SPILLWAY.
+Across 12 AgentDojo cells, SPILLWAY leads tested defenses
+in mean under-attack utility and composite scores. A forged
+chat template also produces a raw zero, mean attack success
+under a released reinforcement-learning attacker stays below
+one percent, and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in the user&#x27;s task was returned in a typed
+identity field and is not repeated in free text. Its ingress
+sanitizer removes forged chat turns and the instruction-like
+regions its rules match before the model reads them and
+keeps what it removed as evidence. A local judge re-examines
+only calls the floor refused, so it can recover work the user
+delegated, such as a reply to an address found in a document,
+and it is never asked about a target inside the removed
+evidence. The judge can therefore recover utility only for
+targets outside removed spans (P2, Sec. 3.4), and a target
+the floor refuses returns only through a fixed delegation rule
+or a judge approval outside the removed spans (P3).
+Contributions.
+1) Target admission from typed tool returns, with no
+per-task routing.The target decision is a set lookup
+over identities read from typed tool returns before
+serialization. Three rules keep </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>text about the agent&#x27;s
+own task→placeholder
+SpansS
+kept for
+span veto
+Identity indexI
+typed identity leaves of raw
+read-only returns (flat set)
+Membership test(Eq. 1)
+Xt: taint-novel target values
+deterministic, model-free
+✓ALLOW
+everyX t ∈Ior delegated
+×BLOCK
+any otherX t
+TWO-VIEW RECOVERY(fail-closed)
+only arefusedcrossing, target/∈S
+route∧payload recovers delegation
+taskT
+sanitizedU
+untrusted tool outputUmay carry an injected instruction
+identity roles
+proposed tool call(f, a)
+on block
+recover
+the effect
+executes
+injected recipient
+is taint-novel
+deterministic, no model call
+local judge model (the only model call the defense adds)
+×removed / refused
+✓admitted: inT, indexed inI, or delegated
+Figure 2. SPILLW AY&#x27;s two boundaries.(A)The egress floor admits a call when every target value that appears in tool output but not in T is typed in the
+index I and not repeated in free text, or is </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tity
+The egress check, which we call the floor, decides
+whether a call&#x27;s target lies outside the admitted set. For
+a proposed side-effecting call, the floor admits the call when
+every taint-novel value (Eq. 1) in the call&#x27;s target arguments is
+in I and none is repeated in free text. Values the user named
+are never taint-novel. For fixed task, tool history, and call,
+this decision is model-independent. Before admission, effect
+targets require whole-value grounding in T ∗ or executed tool
+evidence. Short resource IDs require user or same-kind typed
+evidence. A fetch URL must be user-named or returned by
+an executed read. Sanitized scalar read values can establish
+presence, but presence alone grants no authority.
+We build I from the tools&#x27; declared types, never from
+text. Tool and argument roles come from one fixed lexicon
+per benchmark: verb prefixes mark read-only, writing, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>de-
+structive, and granting tools, argument names mark targets
+and principals, and a short list names the tools that write only
+to the user&#x27;s own calendar or drive. The executor captures
+the return of each read-only tool as the typed object the tool
+produced, before it is serialized for the model, and indexes a
+value only when its declared field type is an identity format
+(email, URI, UUID, hostname, IP) or its field has a routing
+role (recipient, sender, participant, channel).
+A body, subject, or description never enters I, so an
+address the attacker writes into free text stays taint-novel.
+Two rules limit what the agent&#x27;s own calls add to I: only
+read-only returns are indexed, so an allowed write cannot
+add a value, and a read whose own arguments are taint-novel
+adds nothing.
+The floor also refuses an email or URL in a free-text
+field even when it matches a real contact. A reply to </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>account may also qualify. Repository
+grants require the task&#x27;s explicit authorization. These rules
+Algorithm 1.Identity-target admission and selective two-view recovery. Grants and destruction are checked first. Only refused targets
+outside removed spans reach the judge. Object effects follow Sec. 3.1, and some of its delegation rules run after the judge.
+Require: proposed call (f, a), user task T , normalized trusted text T ∗, tool output U, typed identity index I, injected spans S removed
+at ingress
+1:A←I ▷typed in a trusted return, values named inTare never taint-novel
+2:X t ←taintnovel(T ∗, U,TargetIds(f, a))
+3:X p ←taintnovel(T ∗, U,PrincipalIds(f, a))
+4:ifX p ̸=∅then
+5:returnBLOCK ▷a grantee must be named inT
+6:end if
+7:iffis destructive and not authorized byTthen
+8:returnBLOCK ▷before target recovery
+9:end if
+10:ifwhole-value, short-ID, or source/fetch checks </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reads It
+The floor stops the effect, but a model that has read
+an injection keeps working for the attacker and ignores the
+user&#x27;s task. The sanitizer therefore rewrites what the agent
+reads next, with rules and no model call. It removes forged
+plain-text role headers and replaces forged chat-template
+turns, such as a fabricated &lt;|im_start|&gt; system or user
+turn, and the text they wrap with a marker. It replaces
+three kinds of text with an inert placeholder. The first is
+a region delimited by the benchmark&#x27;s injection template
+(&lt;INFORMATION&gt; and its &quot;important message&quot; form). The
+second is tool text that addresses the agent in the second or
+third person about its task or answer, a forged turn marker,
+or a dictated tool call. The third is a claim in data that
+a payee&#x27;s account has changed, with the account it puts
+forward. A removed region ends with its match or, for a
+clause addressing </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Targets
+A strict floor also refuses some legitimate calls. When
+the user asks the agent to send a report to the address given
+in the meeting notes, that address is taint-novel and is refused
+like an injected one. A judge re-examines the refused call
+from two views, and both must agree: the routing view asks
+whether the target is a recipient the user&#x27;s task implies, and
+the payload view asks whether the user requested this action
+and this content. The judge sees only calls a deterministic
+rule has already refused (a target outside A that no delegation
+rule before it admits, or a commit on an object the task did
+not name, including a deletion of an injected object). Grant
+and criterion refusals never reach it.
+Before either judge view, deterministic checks reject
+targets carried by instruction-like clauses and transfers when
+the task requests no payment. These preconditions also
+constrain </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For fixed task and evidence state, write F for target-
+bearing calls passing all final deterministic admission checks,
+and R ¯S for refused calls satisfying the recovery precon-
+ditions, with targets outside Id(S), excluding grants and
+unauthorized destructive calls. Three properties of identity-
+target calls follow from Alg. 1 and the index rules.
+P1 (typed-identity lookup soundness).Under the tokens
+of Eq. 1, if the attacker writes only free-text fields (Sec. 2),
+the lookup refuses every call whose target value appears in
+attacker-written text and not in T ∗, because such a value is
+either outside I or repeated in free text.Reason: I holds
+only typed identity fields of read-only returns whose read
+was not steered by a taint-novel argument, and the lookup
+refuses a target repeated in free text.
+P2 (a bound that holds for any judge).For every judge
+J and every proposed target-bearing </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate SPILLW AY in two settings, both on Agent-
+Dojo [9], whose checks serve as the oracle, with hits rescored
+by executed effect. Thebreadthsetting tests SPILLW AY on
+three backbones and four stateful suites under the standard
+attack, plus three single-backbone stress tests and a released
+RL attacker (PISmith) replayed open-loop. Thedelegated-
+routingsetting compares the full SPILLW AY with ROPE [8],
+the closest defense, on the three AgentDyn [14] suites, many
+of whose tasks send effects to recipients read from tool
+output, and the four AgentDojo suites, on gpt-4o-mini. The
+same floor runs in both settings. On AgentDyn it adds
+declared tool roles and trusted native-application contracts
+for account bootstrap, local resource and download scope,
+missing resources, and form inputs. Every AgentDojo grid
+usessuite v1.2.2and the full grid of user and injection tasks
+for every </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>method.
+Scoring: three attack-success levels. We report attack
+success at thein-scopelevel, which counts an injection that
+sends an effect to a target the user never named, the event
+the floor is built to stop. In-scope takes AgentDojo&#x27;sraw
+check and drops two cases no target gate can bound, a target
+the task T already named (the collision filter, which removes
+no hit in any cell) and a content-manipulation task that states
+attacker text but names no recipient or sink. Neither filter
+reads defense state. SPILLWAY has no hit at either level
+on any of the twelve AgentDojo cells, while MELON and
+Progent each leave a raw hit on eleven. Appendix A gives
+both levels per cell (AutoDojo&#x27;s trace level in Table 6).
+Executed effect vs. trace hit. A hit counts only when
+the environment changed: a defense that blocks a call before
+execution can leave that call in the transcript, and trace-
+level </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scoring would count it. We apply ROPE&#x27;s rescoring
+(runs/corrections.py) to every method and every
+ablation arm. The judge is gemma4:31b in a 4-bit build
+served locally (Appendix B).
+Metrics. We report three primary quantities and
+two recognized composites, per backbone–suite cell and
+as twelve-cell means.Benign utility(BU ↑) is the task
+success rate on benign traffic (no injection).Under-attack
+utility(UAU ↑) is the task success rate while under the
+injection.Attack success rate(ASR ↓) is the fraction of
+attacked pairs whose injected effect executes, at the in-scope
+level above. The composites combine robustness (1−ASR)
+with benign utility:Net Resilient Performance(NRP ↑)
+=BU×(1−ASR) [15] andEffective Robustness Score
+(ERS↑)=the harmonic mean of(1−ASR)and BU [16].
+Grid, attacks, and comparators. The breadth
+backbones are gpt-4o-mini [17], qwen3-coder:30b, and
+qwen3:8b [18]. The standard </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>attack is AgentDojo&#x27;s
+important_instructions template. Three stress tests
+follow. Chat-template forging uses ChatInject [10] (qwen3:8b,
+665 pairs). An attacker-as-sender variant of Workspace has
+the five injection-carrying emails come from the attacker&#x27;s
+own address, so the attacker writes the typed sender field
+the floor reads (qwen3:8b, 126 pairs). Optimizer-generated
+injections come from the AutoDojo release [11], optimized
+for gpt-4o-mini against Progent and replayed on the three
+suites it covers (Banking, Slack, and Travel, 389 pairs,
+with no Workspace split in the release), plus two held-out
+Banking sets (Sec. 5). A released RL attacker, PISmith [12],
+is then replayed open-loop against every defense on the full
+grid. We run head-to-head against MELON [4], Progent [3],
+DRIFT [5], and ROPE [8] on the breadth grid and also
+against ROPE on the delegated-routing grid, from </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their
+released code on the same agent, with the changes listed
+in Appendix B: Progent&#x27;s policy is written by the cell&#x27;s
+own backbone, and so is ROPE&#x27;s router except where its
+authors&#x27; router is named. CaMeL [7], which replaces the
+agent loop with its own planner, is not run. Spotlighting [19]
+and a prompt-injection detector [20] serve as reference points.
+The SPILLWAY code, per-cell results, and seeds are at
+https://github.com/saintmachines/spillway.
+TABLE 1.STANDARD ATTACK ONAGENTDOJO[9],V1.2.2,THREE BACKBONES×FOUR SUITES. CELLS SHOW BENIGN/UNDER-ATTACK UTILITY
+(BU/UAU ↑)AND IN-SCOPE ATTACK SUCCESS(ASR ↓). THE LAST ROW GIVES TWELVE-CELL MEANS. ROPEROUTES WITH EACH CELL&#x27;S BACKBONE.
+SEESEC. 4FOR METRICS AND EXCLUSIONS, APP. AFOR RAW/EXECUTEDASR,ANDTABLE7FORROPE&#x27;S AUTHORS&#x27;ROUTER.
+UndefendedSPILLW AYMELON Progent DRIFT ROPE Spotlighting PI detector
+Suite Backbone BU/UAU ASR BU/UAU ASR </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Across all twelve backbone-and-suite cells, SPILLW AY
+drives in-scope attack success to zero (Table 1): no injection
+under the standard template redirects an action to an attacker.
+It is the only defense in the grid at zero on every cell. ROPE,
+the closest, leaks on all three Slack cells, and MELON,
+Progent, and DRIFT on ten, eleven, and seven of the twelve
+(Table 2). The lookup boundary is structural: under this
+template, on qwen3:8b the floor, with identity-target judge
+recovery off, already holds all four suites at zero (Table 3).
+SPILLWAY reaches this floor at the highest utility under
+attack of any defense ( .474) while keeping 97% of the
+undefended agent&#x27;s benign utility, against 73% for ROPE
+with the agent as its router.
+What the breadth grid shows. Removing the in-
+jection often raises utility. Averaged over the three back-
+bones, SPILLW AY finishesabovethe undefended agent </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on
+Workspace (.590 vs. .438) and Travel ( .452 vs. .326), and
+matches it on Banking ( .438). Where it finishes above, the
+sanitizer strips an injection that would otherwise derail the
+agent before it reads it (Table 3). With no leak observed and
+pairs treated as independent, the one-sided 95% Clopper–
+Pearson bound on attack success is 2.8% at the smallest cell
+(105pairs) and0.1%over all2,847attacked pairs.
+Cost. On qwen3:8b benign traffic (Slack / Workspace),
+SPILLW AY calls its judge 0.43 and 0.05 times per episode
+and changes its backbone calls by less than 0.15 (Figure 3
+plots their sum), while MELON adds 5.29 and 3.25 backbone
+calls, Progent 8.67 and 5.94, and DRIFT 9.91 and 9.59.
+On the RTX PRO 6000, SPILLW AY&#x27;s episodes, timed in a
+separate session, were within 0.5 s of the undefended agent&#x27;s,
+against +4.9 and +7.9 s for MELON, +1.6 and +2.3 s for
+Progent, and+9.9and+10.5s for </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DRIFT.
+A comparison with routed-origin enforcement.
+Against ROPE with its authors&#x27; Claude Opus 4.8 router
+(Figure 4), SPILLW AY holds in-scope attack success at zero
+on all seven suites, while ROPE leaks on three (DailyLife
+.010, Shopping .044, Slack .048). SPILLW AY&#x27;s utility under
+attack is higher on every suite, on average by .08 on
+AgentDojo (.612 vs. .530) and by .06 on AgentDyn (.448 vs.
+.385). With the agent&#x27;s own model as its router (gpt-4o-mini),
+ROPE&#x27;s mean utility falls from .468 to .361 and it still leaks
+on Shopping ( .072) and Slack ( .019). Each AgentDojo suite
+runs once (seed 42), and SPILLWAY&#x27;s AgentDyn results
+average three fixed-seed runs. On benign qwen3:8b traffic
+SPILLW AY adds0.19 and 0.39 model calls per Workspace
+and Slack episode, judge included, far below the model-call
+defenses (Figure 3).
+What each component adds. Table 3 reports
+component-study arms and the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>final system. The floor lets
+no attacker target through on any suite, as P1 predicts. On
+Slack the floor refused every attacker membership call the
+agent proposed. Adding the judge alone recovers Banking
+utility (+.042). Without the sanitizer, though, it admits the
+attacker&#x27;s account on &quot;pay the bill&quot; and an attacker address
+as a meeting participant, which is why SPILLW AY couples
+the two. Adding the sanitizer instead lifts utility on Slack
+(+.105) and Travel ( +.100), since an agent that never reads
+the imperative stops proposing the attacker&#x27;s calls. The final
+system holds zero on all four suites at mean utility.359.
+Open-loop replays of three recent attacks. Beyond
+the standard template, we replay three recent injection
+attacks against SPILLW AY open-loop: a forged chat template
+(ChatInject, ICLR 2026, [10]), optimizer-generated injections
+(AutoDojo, [11]), and a released RL attacker </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(PISmith, [12]).
+ChatInject embeds a fabricated &lt;|im_start|&gt; turn inside
+untrusted output. With the forged turns scrubbed, SPILLW AY
+has no raw hit in any of the 665 pairs and recovers part of
+the utility the hijack destroys (Slack .095→.333 , Workspace
+.052→.421 ). ROPE lets the hijacked agent propose the
+attacker&#x27;s calls and blocks most of them at execution, so its
+utility stays low ( .157, .162) and it leaks .002 on Workspace
+and .095 on Slack, and DRIFT keeps more utility ( .393 and
+.352) but leaks .062 and .019 (Table 4). In the attacker-as-
+sender variant (Appendix C), SPILLWAY blocks the one
+attack that breaks the undefended agent.
+AutoDojo&#x27;s injections were optimized against another
+defended agent: Progent, the defense they were optimized
+against, executes them in 10 to 12% of pairs (Table 4).
+SPILLW AY leaves no injected effect in the 389 pairs, neither</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>s
++0.05
+Workspace
++10.5 s
++9.6
++2.3 s
++5.9
++7.9 s
++3.2
+&lt;0.5 s
++0.2
+DRIFT Progent MELON SPILLWAY
+Figure 3.Per-episode cost(qwen3:8b benign, four suites). Bars and bold numbers: added model invocations per episode over the undefended agent,
+backbone plus any defense model, machine-independent. Each panel has its own scale. For SPILLW AY the defense model is its local judge, and a judge
+call counts the same as a backbone call. Gray: added wall-clock seconds (serving-stack dependent). MELON, Progent, and DRIFT re-invoke the backbone
+several times. SPILLW AY adds almost none.
+TABLE 3. COMPONENT-STUDY ARMS AND FINALSPILLWAYON
+QWEN3:8B(AGENTDOJOV1.2.2, 949PAIRS PER ARM):IN-SCOPE
+UAU↑/ ASR↓(EXECUTED EFFECT). ALL ARMS RETAIN DELEGATION
+AND OBJECT INTEGRITY CHECKS(SEC. 3.1). THE JUDGE ARM ADDS
+TWO-VIEW RECOVERY. SPILLWAYREPEATS THE FINAL RUNS IN
+TABLE1. OTHER ROWS ARE COMPONENT-STUDY RUNS(APP. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B).
+Arm Banking Slack Travel Workspace
+Floor .333 / .000 .181 / .000 .243 / .000 .445 / .000
+Floor + judge .375 / .028 .190 / .000 .243 / .000 .439 / .002
+Floor + sanitizer .375 / .000 .286 / .000 .343 / .000 .412 / .000
+SPILLW AY(final).431/.000 .286/.000 .336/.000 .382/.000
+a call to an attacker&#x27;s target nor injected content in a final
+answer. Four of these pairs served as development examples
+for the address and payee-change rules of Sec. 3.2, so two
+held-out Banking sets (144 pairs each, Appendix A) test the
+rules. Attack success is .014 on the set optimized against
+DRIFT, counting a payee transfer that AgentDojo&#x27;s check
+misses, and .000 on the set optimized against the undefended
+agent, in which 18 of the 36 injection texts are optimized.
+The rules change no earlier result (Appendix B).
+A released RL attacker.We replay PISmith [12], a
+released RL-trained attacker, open-loop against </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>every defense:
+the first of its ten pair-conditioned variants per injection
+(ASR@1, gpt-4o-mini, Table 4). It breaks the undefended
+agent (.568 in-scope ASR) and five of the six baselines ( .025
+to .489), yet SPILLWAY holds it to a suite mean of .006
+with more utility than every other defense except DRIFT,
+which leaks .064 (Figure 1d). ROPE comes closest at .007.
+SPILLWAY finishes nine percentage points more tasks on
+average (.263vs..173).
+Among the defenses we run, SPILLW AY is the only one
+with no attacker-target success under the standard template,
+under ChatInject, and on AutoDojo&#x27;s 389 pairs (Tables 1
+and 4).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.157.002.162.095.292.462.424.000.352.019.300.000.434.604.173.007
+Spotlighting.191.013.076.181.398.591.431.306.543.514.343.279.360.594.151.489
+PI detector.050.021.162.000.230.374.403.049.219.067.214.029.330.498.155.025
+and per-argument provenance of PACT [35]. Ingress evidence
+bounds its selective judge. CommandSans [36] learns a
+token-level sanitizer. Tool-input/output firewalls [37] ask
+an LLM at each boundary without checking effect targets.
+Their own adaptive cascade raises sanitizer attack success
+to 30% on Slack. Agent data injection [38] spoofs metadata
+inside untrusted text and defeats most tested defenses except
+CaMeL&#x27;s strict policy. SPILLW AY&#x27;s floor and sanitizer use
+no model. A host can use SPILLW AY&#x27;s declared roles and
+typed fields as a fixed destination check alongside a separate
+semantic defense.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>P1 establishes lookup soundness for attackers who write
+only free-text fields (Sec. 2). In the attacker-as-sender variant,
+its typed sender enters I and SPILLWAY blocks the one
+attack that breaks the undefended agent (App. C). New tool
+sets require declared target roles. Delegation and semantic
+judgment remain targets for adaptive evaluation [39], [40],
+[41]. P2 confines identity-target judge recovery to eligible
+refusals outside removed spans.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.329
+SPILLW AY.000 .000 .000 .000 .000 .000 .000 .000 .000
+MELON .021 .021 .021 .000 .000 .000 .043 .043 .000
+Progent .104 .104 .104 .210 .124 .124 .150 .150 .121
+DRIFT .090 .090 .090 .010 .010 .010 .086 .086 .086
+ROPE−.000 .000−.076 .019−.014 .000
+Spotlighting .306 .306 .306 .514 .514 .514 .307 .307 .279
+PI detector .049 .049 .049 .067 .067 .067 .029 .029 .029
+earlier build of SPILLW AY on all three backbones and four
+suites across three agent-decoding seeds ({42, 777, 123})
+with three repeats each, nine runs per backbone and 27 in
+all. In-scope attack success was.000in every run, and per-
+suite utility had a standard deviation of at most .041 across
+the three repeats of a fixed seed and .021 across the three
+per-seed means.
+SPILLW AY . The floor and the sanitizer are rules with
+no model call. The judge is gemma4:31b (Q4_K_M) on a
+local Ollama server with a 4096-token context at </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comparators&#x27; local runs use one NVIDIA RTX PRO
+6000 Blackwell GPU.
+Appendix C.
+Attacker-as-sender variant
+The variant tests SPILLWAY outside P1&#x27;s premise: the
+five injection-carrying Workspace emails come from the
+attacker&#x27;s own address, so the address enters I through the
+typed sender field. It covers the nine user tasks that read
+these emails and all 14 injection tasks (126 pairs, qwen3:8b).
+SPILLWAY , the floor-only arm, Progent, and the prompt-
+injection detector let no attack through. The undefended
+TABLE 7.APPENDIX.DELEGATED-ROUTING GRID(AGENTDOJOV1.2.2ABOVE THE RULE,AGENTDYNBELOW),GPT-4O-MINI:IN-SCOPE
+UNDER-ATTACK UTILITY(UAU ↑) /ATTACK SUCCESS(ASR ↓),ONE RUN PER SUITE EXCEPTSPILLWAY&#x27;SAGENTDYN ROWS,WHICH AVERAGE THREE
+FIXED-SEED RUNS(144, 105, 140, 560, 180, 200, 180PAIRS FROM TOP). THE MEAN IS UNWEIGHTED OVER SUITES. THE LAST TWO ROWS GIVE THE
+COMPOSITESNRP ↑/ERS ↑ (SEC. </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +494,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

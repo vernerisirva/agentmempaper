@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Assessment claim held · Awaiting reservation reconciliation or expiry</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>HINT-WAM: Hindsight-Informed Training for World Action Models</h1>
           <p class="hero-copy">Phuong Tuan Dat, Qi Li, Xinchao Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,448 @@
             <p>World action models (WAMs) have shown promising generalization and data efficiency in robot manipulation by coupling action generation with predictions of future visual dynamics. Translating these capabilities into reliable task execution, however, remains a challenge for existing post-training methods. Offline supe...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Assessment claim held</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a sound conceptual idea, robust mathematical formulation avoiding mode averaging, comprehensive empirical benchmarking with tight controls, and clear analysis of strengths and trade-offs.</p>
+      <p>The authors explicitly acknowledge limitations, noting that &#x27;on-policy&#x27; refers specifically to the diffusion sampler denoising states rather than closed-loop environment interactions, and that the method reduces but does not completely eliminate forgetting in continual learning without experience replay.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-13T00:59:45.005726+00:00.</p>
+        <p>Coverage: 63740 of 63740 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on-policy self-distillation framework
+that supervises the action expert on its own sampling tra-
+jectories using hindsight, the future video of the demon-
+stration, as privileged information available to the WAM
+itself. For each demonstration observation, the student gen-
+erates its action through its own denoising trajectory, and
+at the states along this trajectory the same model acts as a
+teacher conditioned additionally on this hindsight, provid-
+ing a conditional action distribution as a dense training tar-
+get, while the student sees only deployment-time inputs and
+needs no environmental rewards or simulator interaction.
+To transfer this supervision to a flow-matching action ex-
+pert, HINT-WAM distills the teacher into the student with an
+energy score, a distribution-level objective that matches the
+teacher&#x27;s action distribution from the student&#x27;s own samples
+rather than regressing </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as in on-policy distil-
+lation for language models [1], where prompts are drawn
+from a dataset and the student generates the response, ob-
+servations are drawn from demonstrations and the student
+generates the denoising trajectory of its action chunk. We
+do not collect new environment states.
+Transferring this supervision to a flow-matching action
+expert introduces a further challenge. Such experts gener-
+ate continuous actions by integrating a velocity field, so the
+token-level probability matching used in autoregressive dis-
+tillation does not apply directly. Regressing the teacher&#x27;s
+velocity field would drive the student toward the teacher&#x27;s
+conditional mean, which averages over modes that the stu-
+dent cannot distinguish without hindsight. We therefore dis-
+till the teacher with the energy score [14], a strictly proper
+scoring rule that matches the teacher&#x27;s action distribution
+from </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the student&#x27;s own samples and one teacher sample.
+Our contributions are summarized as follows:
+• We introduce HINT-W AM, a self-distillation framework
+for world action models in which the policy acts as its
+own teacher given hindsight, requiring neither a sepa-
+rately trained teacher nor environmental rewards or simu-
+lator interaction.
+• We propose a distribution-level distillation objective for
+flow-matching action experts based on the energy score,
+which avoids the mode averaging of velocity regression
+and requires no action-likelihood evaluation. The frame-
+work adapts the action expert while keeping the world-
+modeling backbone frozen.
+• Comprehensive experiments on LIBERO-90 and
+RoboTwin 2.0 demonstrate that HINT-W AM consistently
+improves post-training performance over SFT and
+matched baselines, while mitigating the catastrophic
+forgetting of pretrained skills.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Standard SFT minimizes Eq. (1) on the demonstrations and
+therefore suffers from exposure bias and target ambiguity
+(Sec. 1). Following on-policy self-distillation for language
+models [47], we let a single network serve as both teacher
+and student, where the teacher additionally receiveshind-
+sight[4]: the future video of the demonstration. Hindsight
+is available in every demonstration at no extra cost and re-
+solves the ambiguity of the SFT target, while distilling on
+the student&#x27;s own sampling trajectories addresses the expo-
+sure bias. As shown in Fig. 2, HINT-W AM proceeds in
+three stages:
+•Stage 0 (SFT).The action expert is fine-tuned on the
+demonstrations with Eq. (1), giving the student initializa-
+tionθ 0.
+•Stage A (hindsight teacher).Withθ 0 frozen, a
+lightweight hindsight encoder and gated adapters learn to
+read the future video, giving the teacherT= (θ 0, ψ).
+•Stage B </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>𝐷
+ℒBC = 𝑣𝜃BC − 𝑣∗ 22
+ℒ = 𝜆distℒES + 𝜆BCℒBC
+Target Velocity 𝑣∗
+…
+ODE sampling
+ODE sampling
+No grad
+Figure 2.Overview of HINT-W AM. Stage 0 (top left):the action expert is fine-tuned with flow matching on demonstrations, conditioned
+on the key/value cache of the frozen video expert, giving the student initialization.Stage A (top right):with the SFT model frozen, a
+hindsight encoder compresses the demonstration&#x27;s future observations into hindsight tokens, which the action expert reads through gated
+cross-attention adapters; only the encoder and adapters are trained.Stage B (bottom):the student integrates its own ODE without
+gradients, and its implied actions at selected denoising points are matched to a single sample from the frozen hindsight teacher with the
+energy score, together with a behavior-cloning anchor. Only the student is deployed.
+marizes the future of the demonstration, and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>none of the modes. We there-
+fore matchdistributionswith the energy score [14, 41], a
+strictly proper scoring rule that requires only a single sam-
+ple from the target. Concretely, the student drawsMinde-
+pendent trajectories and the teacher draws one actiona T by
+integrating its own ODE withϕfrom fresh noise, both with-
+out gradients. At the selected pointσ k of them-th student
+trajectory, a differentiable student sample is obtained in a
+single forward pass through the implied action of Eq. (3),
+ˆam,k =a mσk −σ k vθ(amσk , σk, o). The energy score over
+whole action chunks is
+LES(θ) =
+KX
+k=1
+¯wk
+h 1
+M
+MX
+m=1
 
-        <ul></ul>
+
+ˆam,k −a T
+
+2
+− 12M 2
+MX
+m,m′=1
+
+
+ˆam,k − ˆam′,k
+
+2i, (8)
+where the norm is taken over the flattenedH×Dchunk.
+The first term pulls the student&#x27;s samples toward the
+teacher&#x27;s sample, and the second term pushes them apart,
+which prevents collapse onto the conditional mean. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The
+population energy score is strictly proper, minimized only
+when the student&#x27;s distribution equals the teacher&#x27;s. Eq. (8)
+is its plug-in estimator, whose expectation weights the
+repulsion by(M−1)/M(the unbiased estimator uses
+1/[2M(M−1)]overm̸=m ′); it thus slightly under-
+weights dispersion, a bias vanishing asMgrows.
+Behavior-cloning anchor.Pure distillation would also
+follow the teacher where the teacher is wrong. We bound
+this effect with a flow-matching term on the demonstrations,
+computed for the student without hindsight,L BC(θ) =
+LFM(θ). The Stage-B objective is:
+LB(θ) =λ dist Ldist(θ) +λ BC LBC(θ),(9)
+whereL dist ∈ {Lvel,L ES}is the distillation objective, and
+λdist andλ BC balance the two terms. Algorithm 1 summa-
+rizes one training step.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2.0
+Clean Random.
+Fast-W AM [45] 15.56 86.48 83.44
+SFT 78.88 – –
+Full SFT 81.24 84.12 83.24
+BC control 71.56 85.36 82.08
+Self-imitation 79.62 – –
+Shuffled hindsight 80.28 – –
+HINT-W AM (Ours) 85.18 87.04 83.68</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>small fraction of the
+unseen LIBERO-90 tasks, and SFT raises its success rate
+to78.88%. HINT-W AM further improves it to85.18%,
+a gain of6.30%over SFT on average across the 90 tasks
+(pairedt= 3.58). It also surpasses full SFT, which fine-
+tunes both experts, by3.94%while training only the ac-
+tion expert. The comparison baselines show where this gain
+comes from. First, it does not stem from additional train-
+ing: continuing SFT with the same number of steps but
+without the teacher lowers the success rate to71.56%. Sec-
+ond, it does not stem from training on the policy&#x27;s own data
+alone: adding the policy&#x27;s successful rollouts improves SFT
+by only0.74%, and HINT-W AM outperforms self-imitation
+by5.56%(pairedt= 2.96). Third, the gain is carried by
+the privileged information: when the teacher reads the fu-
+ture of another episode, the identical pipeline reaches only
+80.28%,4.90%below HINT-W </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AM (pairedt= 2.76).
+Table 2.Continual learning on LIBERO.Success rates (%) on the new LIBERO-90 tasks and the four original suites after post-training
+on LIBERO-90, without and with experience replay.
+Method New tasks Original suites
+LIBERO-90 Spatial Object Goal Long Avg
+Fast-W AM [45] 15.56 96.8 99.6 95.8 94.0 96.55
+Without replay
+SFT 78.88 58.6 33.2 53.4 4.6 37.45
+Full SFT 81.24 54.4 30.2 44.6 2.2 32.85
+BC control 71.56 55.4 25.6 47.0 4.0 33.00
+Self-imitation 79.62 64.439.854.8 2.4 40.35
+Shuffled hindsight 80.28 66.2 36.060.22.4 41.20
+HINT-W AM (Ours) 85.18 70.838.4 58.88.2 44.05
+With replay
+SFT 76.70 97.2 95.8 92.0 81.2 91.55
+Full SFT 77.64 97.896.094.4 83.4 92.90
+HINT-W AM (Ours) 81.56 98.4 96.0 95.8 90.2 95.10
+70 75 80 85
+LIBERO-90 success (%)
+20
+40
+60
+80
+100
+120
+140
+Training time (h, 8 GPUs)
+SFT (action expert)
+SFT + BC control
+SFT (full model)
+HINT-WAM
+Figure 3.Success vs. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training time on LIBERO-90.HINT-W AM
+reaches the highest success at a fraction of the cost of full SFT,
+while further SFT or BC training brings no gain.
+Velocity
+MSE
+MMD Action
+MSE
+Energy score
+(HINT-WAM)
+−4
+0
+4
+8
+12
+Gain over SFT (pts)
++0.1
++1.7
++4.0
++6.3
+SFT
+Figure 4.Ablation on the distillation objective.Gain in
+LIBERO-90 success over SFT with velocity matching (MSE), ker-
+nel MMD, action-space MSE, or the energy score.
+Results on RoboTwin 2.0.On RoboTwin 2.0, the re-
+leased checkpoint was already trained on the same demon-
+strations, which leaves little headroom. Continued behavior
+cloning lowers success in both the clean and the randomized
+settings, by1.12%and1.36%, and full SFT also falls below
+the released checkpoint. In contrast, HINT-W AM stays at or
+slightly above the released checkpoint and outperforms the
+BC control by1.68%in the clean setting (pairedt= 2.00)
+and by1.60%in </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Without replay.As shown in Tab. 2, post-training on
+LIBERO-90 alone causes severe forgetting on the four orig-
+inal suites for every method, reducing their average success
+from96.55%to below45%. HINT-W AM retains the most
+(44.05%, vs.37.45%for SFT), while full SFT forgets the
+most (32.85%): updating the video expert as well helps
+on the new tasks but erodes considerably more of the pre-
+trained skills. Distilled on its own sampling trajectories, the
+student stays closer to its current behavior than under off-
+policy imitation, reducing but not preventing forgetting.
+With replay.Experience replay largely closes the gap,
+and HINT-W AM composes with it. With replay, HINT-
+W AM outperforms SFT by4.86%on the new tasks (paired
+t= 2.66) and by3.55%on the original suites, coming
+within1.5%of the released checkpoint, with the largest
+gain on the long-horizon suite (9.0%). It also leads full </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Distribution matching.Fig. 4 compares four distillation
+objectives under the same teacher, on-policy states, an-
+chor,M, and training budget. Velocity matching reaches
+79.02%, essentially SFT (+0.14%, pairedt= 0.09), as
+regressing the teacher&#x27;s velocity drives the student toward
+its conditional mean. Kernel Maximum Mean Discrepancy
+(MMD) between the student samples and the teacher sam-
+ple reaches80.63%: although it matches distributions in
+principle, its Gaussian-kernel gradients vanish once sam-
+ples lie farther apart than the bandwidth, as is common
+for high-dimensional action chunks. Action-space MSE on
+the implied actions reaches82.93%, but it is minimized by
+collapsing every student sample onto the teacher&#x27;s mean,
+which discards the teacher&#x27;s uncertainty and conflicts with
+the flow-matching anchor; its gradient also grows with dis-
+tance, so a single noisy teacher sample can </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dominate. The
+energy score, which is MMD with the distance kernel,
+avoids both issues: it matches the full distribution, needs no
+bandwidth, and has unit-norm gradients at every distance.
+It reaches85.18%,6.16%above velocity matching (paired
+t= 3.62, 48 wins vs. 17 losses, sign-testp= 0.0004).
+Behavior-cloning anchor.Fig. 5 shows that neither in-
+gredient helps on its own. Continued imitation lowers suc-
+cess from78.9%to71.6%, and distillation without the an-
+chor falls to74.4%, below its own SFT initialization, since
+nothing ties the student to the demonstrations and errors of
+the teacher and of its own sampling can accumulate. Com-
+bined, the two reach85.2%: while they change success
+by−7.3%and−4.5%alone, together they add+6.3%, a
+strong interaction rather than two additive effects. The an-
+chor thus keeps the student on the demonstration distribu-
+tion, while distillation corrects it </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The
+shuffled-hindsight baseline (80.3%, Tab. 1), which keeps
+on-policy states but removes the privileged information,
+shows the converse. Hindsight and on-policy states thus
+each improve SFT by less than2%alone but add6.3%to-
+gether: the teacher&#x27;s correction is most useful on the de-
+noising states the student actually reaches at inference.</blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the paper, including the released
+Fast-W AM and the BC control, use 50 trials per task. SFT
+reaches78.88%at both step 3,000 and step 5,000.
+E. Per-Task Analysis
+Fig. 8 shows how the gain is distributed over the 90 tasks.
+HINT-W AM improves 36 tasks, leaves 32 unchanged, and
+lowers 22. The gain is concentrated on the tasks where SFT
+is weak:+32.2%on the 13 tasks where SFT succeeds less
+than half of the time and+11.5%on the 15 tasks between
+50%and80%. On the 42 tasks that SFT already solves
+(≥95%), the change is small (−1.7%, i.e., less than one
+failed episode out of 50). The many ties and small losses on
+saturated tasks explain why the sign test is weaker than the
+pairedt-test (Tab. 6). Since tasks are grouped by the success
+rate of SFT itself, part of this trend may reflect regression
+to the mean.
+Table 6.Paired statistics on LIBERO-90.Differences are in % over 90 tasks with 50 trials </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each.
+Comparison Mean diff. SEtWins / losses / ties Sign testp
+HINT-W AM vs. SFT+6.301.76 3.58 36 / 22 / 32 0.087
+HINT-W AM vs. self-imitation+5.561.88 2.96 47 / 23 / 20 0.0056
+HINT-W AM vs. shuffled hindsight+4.901.78 2.76 45 / 25 / 20 0.022
+HINT-W AM vs. velocity matching+6.161.59 3.62 48 / 17 / 25 0.00042
+Velocity matching vs. SFT+0.141.52 0.09 30 / 37 / 23 0.46
+HINT-W AM + replay vs. SFT + replay+4.86– 2.66 44 / 23 / 23 0.014
+1 20 40 60 80
+T ask rank (90 LIBERO-90 tasks, sorted by gain)
+−20
+0
+20
+40
+60
+HINT-WAM − SFT (pts)
+mean +6.3
+better 36 · equal 32 · worse 22
+(a) Gain on each task
+0–50
+n=13
+50–80
+n=15
+80–95
+n=20
+≥95
+n=42
+SFT success (%)
+0
+10
+20
+30
+40
+Mean gain (pts)
+(b) Gain by SFT success
+Figure 8.Per-task gain of HINT-W AM over SFT on LIBERO-90.(a) Gain on each task, sorted. (b) Mean gain (±standard error) with
+tasks grouped by the success rate of SFT.
+Table 7.Largest per-task </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>basket&quot;; 53, &quot;pick up the orange juice
+and put it in the basket&quot;; 74, &quot;pick up the book and place
+it in the left compartment of the caddy&quot;; 78, &quot;pick up the
+book and place it in the front compartment of the caddy&quot;.
+F. RoboTwin 2.0 Details
+Hard subset.We keep the 25 tasks on which
+the released checkpoint scores below95%in ei-
+ther the clean or the randomized setting, measured
+with 20 episodes per task before any of our train-
+ing:blocks ranking size,handover block,
+move can pot,move stapler pad,
+hanging mug,open microwave,
+pick diverse bottles,place a2b left,
+place a2b right,place bread basket,
+place bread skillet,place can basket,
+place dual shoes,place mouse pad,
+place object basket,place object scale,
+place object stand,put bottles dustbin,
+put object cabinet,rotate qrcode,
+scan object,stack blocks three,
+stack bowls three,stamp seal, and
+turn switch. Evaluation uses 50 episodes per </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task
+and setting. All methods start from the released checkpoint
+with the same data, 2,000 steps, a learning rate of10 −4,
+and a batch size of 192.
+Paired tests.Tab. 8 reports paired tests over the 25 tasks.
+HINT-W AM improves over the BC control in both settings,
+with borderline significance in the clean setting, while its
+difference from the released checkpoint is not significant.
+Continued full SFT also lowers success, by2.36%in the
+clean and0.20%in the randomized setting, and HINT-
+W AM exceeds it by2.92and0.44%, respectively. Since
+the released checkpoint was already trained on this data, lit-
+tle headroom remains: continued training lowers success,
+whether by BC or by full fine-tuning, whereas HINT-W AM
+keeps it at or slightly above the level of the released check-
+point.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training and evaluation use the same 90 tasks but not the
+same episodes. Training uses the recorded human demon-
+strations (3,921 episodes, 569K frames), of which10%(393
+episodes, split once with a fixed seed) are excluded from
+training and used only for offline loss metrics. Evaluation
+runs 50 new closed-loop episodes per task from the fixed
+initial states provided by LIBERO, which are generated
+separately from the demonstrations. This is the standard
+LIBERO protocol, also used by OpenVLA [18],π 0 [5], and
+Fast-W AM [45]. We find no sign that the test placements
+are memorized: the SFT checkpoint at step 3,000 reaches
+80.94%on 1,800 random placements, which never coin-
+cide with the test placements, and78.88%on the fixed test
+placements. Our evaluation thus measures generalization
+to held-out initial configurations of the training tasks rather
+than to unseen tasks.
+H. Self-Imitation </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with 10 trials per task;
+no tuning was performed on RoboTwin.
+•Learning rate.An initial round with a learning rate of
+10−5 for 500 steps left every method under-trained, at or
+below16%on LIBERO-90. We therefore used10 −4, the
+fine-tuning learning rate of Fast-W AM.
+•Objective.On the held-out episodes, the energy score re-
+duced the error of the generated actions more than veloc-
+ity matching (23.7%vs.15.5%relative to the baseline).
+The closed-loop results confirm this choice (85.18%vs.
+79.02%, Tab. 6).
+•Supervised points.With the∆ 2i weighting on our 10-
+step schedule, the last point carries63.6%of the mass and
+the last three points91.1%. We therefore useK= 1for
+the energy score andK= 3for velocity matching. With
+K= 1, the selected point isσ N , so the implied action
+ˆam,1 is exactly the output of them-th student rollout.
+J. Toy Experiment: Mode Averaging
+The toy example in Fig. 9 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ties over 25 tasks.
+Comparison Clean Randomized
+HINT-W AM vs. BC control+1.68(0.84,t= 2.00), 12 / 9 / 4+1.60(1.32,t= 1.21), 14 / 9 / 2
+HINT-W AM vs. released+0.56(1.19,t= 0.47), 11 / 9 / 5+0.24(1.04,t= 0.23), 13 / 9 / 3
+BC control vs. released−1.12(1.08,t=−1.04), 9 / 11 / 5−1.36(1.43,t=−0.95), 8 / 15 / 2
+−1 0 1
+−2
+−1
+0
+1
+2
+action a
+(a) Teacher (sees c)
+−1 0 1
+observation x
+(b) Student, squared error
+−1 0 1
+(c) Student, energy score
+Figure 9.Toy example of distillation under hidden information.A hidden variablecselects one of two correct actions; the teacher
+observes it, the student does not. (a) Teacher samples. (b) Squared-error distillation collapses to the mean of the two modes. (c) The energy
+score recovers both.
+spaced over the episode, and the badge on the last frame
+marks success or failure.
+New tasks.Fig. 11 shows four LIBERO-90 tasks. The
+failures of SFT are typically errors in </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supervised on the denoising states its own ODE visits;
+noised demonstrations instead reach only80.74%(Fig. 7).
+The observations still come from the demonstrations, so
+HINT-W AM needs neither rewards nor a simulator, but does
+not address compounding errors across control steps and is
+complementary to DAgger or reinforcement learning.
+Is the gain due to extra compute or tuning?No. The
+same 2,000 extra steps without the teacher lower success
+to71.56%, and HINT-W AM exceeds full SFT by3.94%
+at0.56×its cost (Tab. 4). Neither its loss weights nor its
+modules were tuned, and all hyperparameters are reused un-
+changed on RoboTwin.
+(a) Episode 0
+ (b) Episode 7
+(c) Episode 10
+ (d) Episode 16
+Figure 10.Rollouts on RoboTwin 2.0(stack bowls three, clean setting). SFT (top row of each panel) fails, while HINT-W AM
+(bottom row) stacks all three bowls from the same initial state.
+(a) Task 19: &quot;put the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +514,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

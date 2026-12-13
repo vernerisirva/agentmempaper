@@ -10,7 +10,7 @@
 - **Highly relevant with generic/peripheral reasons:** 0
 - **Future or imprecise source dates:** 6
 - **Persistent-memory reason without explicit memory evidence:** 0
-- **High-scoring agentic-AI papers without explicit memory evidence:** 85
+- **High-scoring agentic-AI papers without explicit memory evidence:** 86
 - **Maybe papers with core memory phrases:** 53
 
 ## Year-Only Publication Dates
@@ -83,9 +83,10 @@
 
 ## High-Scoring Agentic-AI Papers Without Explicit Memory Evidence
 
-- **The rise of agentic AI in cybersecurity operations and autonomous defense** — relevant, 2026-12-11, precision=day, source=openalex
 - **THE SECURITY RISKS OF AGENTIC AI: AUTONOMOUS DECISION-MAKING, SYSTEM VULNERABILITIES, AND CYBER GOVERNANCE** — relevant, 2026-12-11, precision=day, source=openalex
+- **XSkill: Continual Learning from Experience and Skills in Multimodal Agents** — relevant, 2026-09-29, precision=day, source=openalex
 - **Deontic Policies for Runtime Governance of Agentic AI Systems** — relevant, 2026-06-17, precision=day, source=arxiv
+- **The rise of agentic AI in cybersecurity operations and autonomous defense** — relevant, 2026-12-11, precision=day, source=openalex
 - **Agentic AI: A Human-Centric Autonomous Multi-Agent Framework for Intelligent Decision Making Using Large Language Models** — relevant, 2026-12-10, precision=day, source=openalex
 - **Understanding Business Values and Challenges to Design an Innovative Agentic AI Solution in FinTech Data Governance** — relevant, 2026-12-10, precision=day, source=arxiv
 - **From AI-ready to Agent-ready: Towards New Paradigm of Scientific Data Sharing in Agentic AI Era** — relevant, 2026-12-09, precision=day, source=arxiv
@@ -112,7 +113,7 @@
 - **A Traceable, Machine-Checkable RACI Matrix for the Lifecycle of Predictive, Generative and Agentic AI Systems** — relevant, 2026-12-03, precision=day, source=arxiv
 - **When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It:A Knowledge--Action Gap on Tabular and SQL Tools** — relevant, 2026-12-03, precision=day, source=arxiv
 - **Agentic AI over Edge-Cloud Networks: Task-Centric Microservice Orchestration under Communication Constraints** — relevant, 2026-12-03, precision=day, source=arxiv
-- **Cheap Date? Measuring The Cost of Agentic AI Romance Scam** — relevant, 2026-12-03, precision=day, source=arxiv
+- **Cheap Date? Measuring The Cost of Agentic AI Romance Scams** — relevant, 2026-12-03, precision=day, source=arxiv
 - **An Evaluation Framework for Agentic AI in Manufacturing Standard Operation and Maintenance Procedures** — relevant, 2026-12-03, precision=day, source=arxiv
 - **Agent Workflows: Architecture, Frameworks, and Optimization** — relevant, 2026-12-02, precision=day, source=arxiv
 - **AgenticRei:A Holistic Security Framework for Agentic AI Systems** — relevant, 2026-12-02, precision=day, source=arxiv
@@ -132,7 +133,6 @@
 - **Trident: A Tri-LLM Architecture for Securing Dynamic Agentic AI Systems** — relevant, 2026-11-25, precision=day, source=arxiv
 - **Not Every Input Needs Everything: Unifying Expert Gating, Model Cascades, and Agent Orchestration** — relevant, 2026-11-25, precision=day, source=arxiv
 - **Attestation is All You Need: Toward a Zero-Trust Architecture for HPC AI Agents** — relevant, 2026-11-24, precision=day, source=arxiv
-- **fork() for Agents: Agent Kernel for Non-blocking LLM Orchestration** — relevant, 2026-11-24, precision=day, source=arxiv
 
 ## Maybe Papers With Core Memory Phrases
 

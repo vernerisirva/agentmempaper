@@ -10,7 +10,7 @@
 - **Highly relevant with generic/peripheral reasons:** 0
 - **Future or imprecise source dates:** 6
 - **Persistent-memory reason without explicit memory evidence:** 0
-- **High-scoring agentic-AI papers without explicit memory evidence:** 84
+- **High-scoring agentic-AI papers without explicit memory evidence:** 85
 - **Maybe papers with core memory phrases:** 53
 
 ## Year-Only Publication Dates
@@ -84,6 +84,7 @@
 ## High-Scoring Agentic-AI Papers Without Explicit Memory Evidence
 
 - **The rise of agentic AI in cybersecurity operations and autonomous defense** — relevant, 2026-12-11, precision=day, source=openalex
+- **THE SECURITY RISKS OF AGENTIC AI: AUTONOMOUS DECISION-MAKING, SYSTEM VULNERABILITIES, AND CYBER GOVERNANCE** — relevant, 2026-12-11, precision=day, source=openalex
 - **Deontic Policies for Runtime Governance of Agentic AI Systems** — relevant, 2026-06-17, precision=day, source=arxiv
 - **Agentic AI: A Human-Centric Autonomous Multi-Agent Framework for Intelligent Decision Making Using Large Language Models** — relevant, 2026-12-10, precision=day, source=openalex
 - **Understanding Business Values and Challenges to Design an Innovative Agentic AI Solution in FinTech Data Governance** — relevant, 2026-12-10, precision=day, source=arxiv
@@ -132,7 +133,6 @@
 - **Not Every Input Needs Everything: Unifying Expert Gating, Model Cascades, and Agent Orchestration** — relevant, 2026-11-25, precision=day, source=arxiv
 - **Attestation is All You Need: Toward a Zero-Trust Architecture for HPC AI Agents** — relevant, 2026-11-24, precision=day, source=arxiv
 - **fork() for Agents: Agent Kernel for Non-blocking LLM Orchestration** — relevant, 2026-11-24, precision=day, source=arxiv
-- **SpatialCraft: Evolving Procedural Intelligence from Experience and Skills for Spatial Reasoning Agents** — relevant, 2026-11-23, precision=day, source=arxiv
 
 ## Maybe Papers With Core Memory Phrases
 

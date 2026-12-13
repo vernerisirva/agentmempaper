@@ -714,7 +714,9 @@ Manual dashboard curation is optional. The agent-memory track uses `config/curat
 
 GitHub Pages setup is intentionally simple: in repository settings, open **Pages**, then set **Build and deployment → Source** to **GitHub Actions**. This is preferred over branch-based `main` / `/docs` deployment because daily `docs/` updates are committed by GitHub Actions, and those commits may not reliably trigger a separate branch-based Pages rebuild.
 
-The Paper Scout workflow still commits `docs/` to `main` as a useful artifact, then deploys the same static `docs/` directory with the official Pages Actions: `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages`.
+Both Paper Scout workflows commit the site to `main` and restore complete downloads before uploading Pages. GitHub may finalize an upload before listing it. Each workflow waits up to two minutes for two consecutive sightings of the exact, nonempty `github-pages` artifact for that run, then requests one deployment.
+
+If publication alone fails after the generated commit reaches `main`, use the daily workflow's **Deploy only** option with assessment disabled. It restores the complete public downloads from Git, validates them, and republishes without discovery, private state access or model calls.
 
 ## GitHub Actions
 

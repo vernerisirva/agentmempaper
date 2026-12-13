@@ -48,6 +48,7 @@ on:
         default: false
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -382,9 +383,17 @@ jobs:
 
       - name: Upload Pages artifact
         if: success()
+        id: pages-upload
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+
+      - name: Wait for the uploaded Pages artifact
+        timeout-minutes: 2
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.pages-upload.outputs.artifact_id }}
+        run: python .github/scripts/wait_for_pages_artifact.py
 
       - name: Deploy to GitHub Pages
         if: success()

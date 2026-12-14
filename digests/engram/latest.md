@@ -1,18 +1,18 @@
 # Latest Paper Scout Digest
 
-Latest daily digest: [2026-12-13](2026-12-13.md).
+Latest daily digest: [2026-12-14](2026-12-14.md).
 
-# Paper Scout Digest - 2026-12-13
+# Paper Scout Digest - 2026-12-14
 
 ## Run Summary
 
-- **Run ID:** 111
-- **Candidates fetched:** 88
-- **New unique papers:** 79
+- **Run ID:** 113
+- **Candidates fetched:** 89
+- **New unique papers:** 80
 - **Relevant:** 7
 - **Maybe relevant:** 0
-- **Irrelevant:** 81
-- **Source summary:** arxiv: 3, openalex: 84, semantic_scholar: 1
+- **Irrelevant:** 82
+- **Source summary:** arxiv: 3, openalex: 85, semantic_scholar: 1
 
 ## Source Warnings
 

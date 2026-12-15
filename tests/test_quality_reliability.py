@@ -305,6 +305,16 @@ class ProviderContractTest(unittest.TestCase):
         # Discovery must not be able to enter the scientific gate: it neither receives a
         # scientific credential nor runs the assessment queue.
         discovery = by_name["Run discovery and metadata update"]
+        targeted = by_name["Screen one requested arXiv paper"]
+        self.assertEqual(workflow["on"]["workflow_dispatch"]["inputs"]["import_arxiv"]["default"], "false")
+        self.assertEqual(targeted["if"], "${{ !inputs.deploy_only && inputs.import_arxiv }}")
+        self.assertEqual(targeted["env"], {"PAPER_ID": "${{ inputs.assessment_paper_ids }}"})
+        self.assertIn('monitor --paper-id="$PAPER_ID"', targeted["run"])
+        self.assertIn("set -o pipefail", targeted["run"])
+        self.assertLess(steps.index(targeted), steps.index(by_name["Plan the bounded manuscript batch"]))
+        for name in ("Screen broad research listings", "Collect public research attention",
+                     "Run discovery and metadata update"):
+            self.assertIn("!inputs.import_arxiv", by_name[name]["if"])
         self.assertNotIn("GEMINI_API_KEY", discovery.get("env", {}))
         self.assertNotIn("OPENROUTER_API_KEY", discovery.get("env", {}))
         from paper_scout.config import ACTIVE_TRACKS

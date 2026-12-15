@@ -87,6 +87,7 @@ STATUS = {
     "unavailable": "Assessment unavailable",
     "held": "Assessment claim held",
     "historical": "Earlier assessment standard",
+    "revised": "Earlier version assessed",
     "insufficient": "Scientifically insufficient",
 }
 
@@ -152,6 +153,8 @@ def feed_entries(groups, trends, publication=None, broad_keys=(), attention_keys
             pair[1]["library_admission"] == "main", pair[1]["relevance_score"]))
         quality = chosen["scholarly_quality"]
         status, reason = assessment_status(quality, states)
+        if chosen.get("assessment_earlier_revision"):
+            status, reason = "revised", "Current revision unreviewed"
         topics = {tag for s in states for tag in s.get("topics", ())}
         for source, row in specialist:
             topics.update(row.get("research_topics") or publication.get((source, row["canonical_id"]), {}).get("topics")

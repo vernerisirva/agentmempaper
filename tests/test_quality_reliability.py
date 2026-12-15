@@ -418,8 +418,14 @@ class ProviderContractTest(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         workflow = yaml.load((root / ".github/workflows/paper-scout-backfill.yml").read_text(),
                              Loader=yaml.BaseLoader)
-        self.assertEqual(workflow["on"]["schedule"], [{"cron": "40 5 * * 0"}])
+        self.assertEqual(workflow["on"]["schedule"], [{"cron": "40 5 * * 0"}, {"cron": "37 14 * * 1-6"}])
         job = workflow["jobs"]["backfill"]
+        history = next(s for s in job["steps"] if "paper_scout.history" in s.get("run", ""))
+        self.assertEqual(history["if"], "env.HISTORY_ONLY == 'true'")
+        self.assertIn("37 14 * * 1-6", job["env"]["HISTORY_ONLY"])
+        self.assertNotIn("GEMINI_API_KEY", str(job))
+        self.assertNotIn("OPENROUTER_API_KEY", str(job))
+        self.assertNotIn("operational-assess", str(job))
         self.assertNotIn("PAPER_SCOUT_STATE_TOKEN", (workflow.get("env") or {}))
         self.assertNotIn("PAPER_SCOUT_STATE_TOKEN", (job.get("env") or {}))
         carrying = [s["name"] for s in job["steps"]

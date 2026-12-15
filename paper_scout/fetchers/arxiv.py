@@ -13,6 +13,7 @@ from paper_scout.query_planner import PlannedQuery
 LOGGER = logging.getLogger(__name__)
 ATOM = "{http://www.w3.org/2005/Atom}"
 ARXIV = "{http://arxiv.org/schemas/atom}"
+CATEGORIES = "(cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.MA)"
 
 
 class ArxivFetcher:
@@ -35,7 +36,7 @@ class ArxivFetcher:
 
     def submission_day(self, day, page_size, max_pages):
         """One union query counts cross-lists once; stable day bounds prevent page overlap across dates."""
-        query = (f"(cat:cs.AI OR cat:cs.LG OR cat:cs.CL OR cat:cs.MA) AND "
+        query = (f"{CATEGORIES} AND "
                  f"submittedDate:[{day:%Y%m%d}0000 TO {day:%Y%m%d}2359]")
         papers = {}
         raw = pages = 0
@@ -72,6 +73,35 @@ class ArxivFetcher:
         return SourceFetchResult(raw, list(papers.values()), pages, not complete,
                                  available=available, page_error=error,
                                  page_limit_reached=pages == max_pages and not complete and error is None)
+
+    def revisions(self, through: date, since: date, *, page_size=250, max_pages=4):
+        """Bounded, overlapping update feed. Restrict original dates before sorting."""
+        query = f"{CATEGORIES} AND submittedDate:[199101010000 TO {through:%Y%m%d}2359]"
+        papers = {}
+        raw = pages = 0
+        for _ in range(max_pages):
+            payload = self.http.get_text("https://export.arxiv.org/api/query", params={
+                "search_query": query, "start": raw, "max_results": page_size,
+                "sortBy": "lastUpdatedDate", "sortOrder": "descending"})
+            root = ET.fromstring(payload)
+            if root.tag != f"{ATOM}feed":
+                raise ValueError("unexpected revision feed")
+            batch = parse_arxiv_feed(payload)
+            pages += 1
+            raw += len(batch)
+            boundary = False
+            for paper in batch:
+                if not paper.arxiv_id or not paper.updated_date or not paper.published_date:
+                    raise ValueError("missing revision identity or dates")
+                updated = date.fromisoformat(paper.updated_date)
+                submitted = date.fromisoformat(paper.published_date)
+                if updated < since:
+                    boundary = True
+                elif submitted <= through and updated > submitted:
+                    papers[paper.arxiv_id] = paper
+            if boundary or len(batch) < page_size:
+                return SourceFetchResult(raw, list(papers.values()), pages)
+        return SourceFetchResult(raw, list(papers.values()), pages, incomplete=True, page_limit_reached=True)
 
     def fetch_by_id(self, arxiv_id: str) -> PaperCandidate | None:
         payload = self.http.get_text(

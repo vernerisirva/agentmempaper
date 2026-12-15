@@ -769,3 +769,13 @@ Run all repository tests:
 ```bash
 python3 -m unittest discover -s tests -p '*.py'
 ```
+
+### Historical discovery and revisions
+
+The Paper Scout Backfill workflow runs a separate unpaid recovery on Monday through Saturday. It shares the private-state writer lock with the weekly and daily runs and receives no scientific credentials. To pilot one date, dispatch the backfill workflow with `history_only=true` and `historical_days=1`. The usual Sunday recovery still scans 30 days of broad listings and 45 days of specialist searches.
+
+Recovery starts immediately before the 30-day window and works back to January 1, 2026. A calendar in private SQLite tracks each date through December 31 as it ages out of the window. Two dates per run are the default, with a hard maximum of three. Missing dates take priority over dates that have just aged out. One slot retries a previous incomplete date. Each date starts at four pages of 250 records. Retries can grow to 16 pages. A day closes only when the reported total, raw count, unique IDs and complete metadata agree. A permanently capped or malformed date remains visible for investigation. The monitor covers the union of cs.AI, cs.CL, cs.LG and cs.MA, using the existing topical classifier.
+
+An overlapping [arXiv API](https://info.arxiv.org/help/api/user-manual.html) lookup sorts older submissions by last update. It checks up to four pages of 250 for updates since three UTC dates ago. Coverage can be incomplete after outages or a busy interval. Queries are serial and spaced at least three seconds apart. A provider failure stops further history queries for that run. New relevant papers follow normal selection, suppression and budget controls. Recovery discoveries do not displace current digest items unless separately sighted by the ordinary monitor.
+
+**Revision policy.** Keep first publication, the observed version history, immutable content hashes, receipts and spending. Match strong identifiers across all libraries before updating metadata. A title alone cannot authorize an overwrite. Record changes to normalized title or abstract as possible material revisions. A later version does not inherit the previous manuscript's verified promotion. Preserve the earlier assessment and show that the revision is unreviewed. A metadata edit, citation change or version increment alone never triggers another paid review. Reassessment of a completed manuscript requires a separate decision after verifying a changed manuscript hash and substantive changes to claims, methods, results or limitations. No automatic re-review is enabled.

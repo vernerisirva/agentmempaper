@@ -127,6 +127,7 @@ class LibraryPaper:
     quality_assessment_version: str | None = None
     quality_rubric_version: str | None = None
     quality_assessed_at: str | None = None
+    quality_earlier_revision: bool = False
     quality_assessor_type: str | None = None
     quality_assessor_model: str | None = None
     quality_paper_type: str | None = None
@@ -886,7 +887,8 @@ def _apply_quality_presentation(papers: list[LibraryPaper], config: QualityConfi
 
 
 def _main_library(paper: LibraryPaper) -> bool:
-    return paper.decision == "relevant" and paper.quality_status == "pass" and not paper.quality_suppressed
+    return (paper.decision == "relevant" and paper.quality_status == "pass"
+            and not paper.quality_suppressed and not paper.quality_earlier_revision)
 
 
 def _review_candidate(paper: LibraryPaper) -> bool:
@@ -1318,6 +1320,8 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
             }
         # A newer transport failure cannot supersede a completed manuscript judgment.
         quality_history = {}
+        from paper_scout.revisions import previous_manuscripts
+        previous_versions = previous_manuscripts(db) if has_quality else set()
         if has_quality:
             for qrow in db.execute("SELECT canonical_id,payload_json FROM paper_quality_assessments ORDER BY assessed_at,id"):
                 quality = _site_quality_assessment(qrow["payload_json"])
@@ -1444,6 +1448,8 @@ def _load_library_papers(state_path: Path) -> list[LibraryPaper]:
                 quality_assessment_version=quality.assessment_version if quality else None,
                 quality_rubric_version=quality.rubric_version if quality else None,
                 quality_assessed_at=quality.assessed_at if quality else None,
+                quality_earlier_revision=bool(quality and is_completed_scientific_assessment(quality)
+                                              and (canonical_id, quality.source_content_hash) in previous_versions),
                 quality_assessor_type=quality.assessor_type if quality else None,
                 quality_assessor_model=quality.assessor_model if quality else None,
                 quality_paper_type=quality.paper_type if quality else None,
@@ -1756,6 +1762,8 @@ def _library_paper_to_json(paper: LibraryPaper) -> dict[str, object]:
     data["publication_status_evidence"] = paper.publication_status_evidence
     data["library_admission"] = "main" if _main_library(paper) else "review" if _review_candidate(paper) else "not_surfaced"
     data["assessment_label"] = _assessment_label(paper)
+    if paper.quality_earlier_revision:
+        data["assessment_earlier_revision"] = True
     data["scholarly_quality"] = _quality_to_json(paper)
     return data
 
@@ -2737,6 +2745,8 @@ def _library_paper_card(
 
 
 def _assessment_label(paper: LibraryPaper) -> str:
+    if getattr(paper, "quality_earlier_revision", False):
+        return "Earlier version assessed. Current revision unreviewed."
     if paper.quality_status == "pass":
         # A pass is two language models reading the manuscript, not peer review. Passes
         # from a superseded gate keep their decision but say which standard they met.

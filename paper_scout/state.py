@@ -12,6 +12,7 @@ from paper_scout.deduplication import canonical_key, normalize_arxiv_id, normali
 from paper_scout.dates import earliest_publication, publication_date, reliable_publication
 from paper_scout.models import ClassificationResult, DigestPaper, PaperCandidate
 from paper_scout.quality_models import QualityAssessment
+from paper_scout.revisions import observe_revision
 
 
 @dataclass(frozen=True)
@@ -58,12 +59,23 @@ class PaperStore:
         key = self.existing_key(candidate) or canonical_key(candidate)
         with self._connect() as db:
             db.execute("BEGIN IMMEDIATE")
-            prior = db.execute("""SELECT original_publication, published_date, publication_date_source,
-                               publication_date_confidence FROM papers WHERE canonical_key=?""", (key,)).fetchone()
+            prior = db.execute("SELECT * FROM papers WHERE canonical_key=?", (key,)).fetchone()
+            if prior and candidate.source == "arxiv" and candidate.arxiv_id and candidate.updated_date:
+                if observe_revision(db, prior, candidate, datetime.now(UTC).isoformat()) == "stale":
+                    return key
+            elif (prior and prior["arxiv_id"] and "arxiv.org/" in (prior["url"] or "")
+                  and prior["updated_date"] and candidate.source != "arxiv"):
+                # Bibliographic aliases may lag the canonical revision. Keep their new
+                # identifiers without replacing the manuscript with an older abstract.
+                candidate = replace(candidate, title=prior["title"], authors=json.loads(prior["authors_json"]),
+                                    abstract=prior["abstract"], url=prior["url"], updated_date=prior["updated_date"])
+                classification = replace(classification, abstract_summary=prior["abstract_summary"])
             original = earliest_publication(
                 reliable_publication(candidate.published_date, candidate.publication_date_source,
                                      candidate.publication_date_confidence),
-                prior[0] if prior else None, reliable_publication(*prior[1:]) if prior else None)
+                prior["original_publication"] if prior else None,
+                reliable_publication(prior["published_date"], prior["publication_date_source"],
+                                     prior["publication_date_confidence"]) if prior else None)
             db.execute(
                 """
                 INSERT INTO papers(
@@ -215,6 +227,7 @@ class PaperStore:
                 LEFT JOIN quality_suppressions qs ON qs.canonical_key = p.canonical_key AND qs.active = 1
                 WHERE n.canonical_key IS NULL
                   AND p.relevance_decision IN ('relevant', 'maybe')
+                  AND (p.recovery_source IS NULL OR p.canonical_key IN (SELECT canonical_key FROM sightings))
                   {suppression_clause}
                 ORDER BY p.relevance_decision = 'maybe', p.relevance_score DESC, p.published_date DESC
                 """
@@ -629,6 +642,7 @@ class PaperStore:
             _ensure_column(db, "papers", "original_publication", "TEXT")
             _ensure_column(db, "papers", "research_topics", "TEXT")
             _ensure_column(db, "papers", "research_score", "INTEGER")
+            _ensure_column(db, "papers", "recovery_source", "TEXT")
             _ensure_column(db, "papers", "broad_ai", "INTEGER NOT NULL DEFAULT 0")
             _ensure_column(db, "papers", "publication_year", "TEXT")
             _ensure_column(db, "papers", "publication_date_precision", "TEXT")

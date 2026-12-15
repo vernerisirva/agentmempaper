@@ -12,35 +12,69 @@ from paper_scout.config import ACTIVE_TRACKS, TRACK_SITES
 
 
 INDEX_THRESHOLD = 64 * 1024 * 1024
+ROW_THRESHOLD = 80 * 1024 * 1024
 DETAIL_FIELDS = ("coverage", "evidence")
 MARKER = "detail_quality_sha256"
+ROW_MARKER = "public_row_sha256"
 
 
 def _fingerprint(quality):
     return hashlib.sha256(json.dumps(quality, sort_keys=True).encode()).hexdigest()
 
 
-def _restore(row, track):
-    quality = row["scholarly_quality"]
-    expected = quality.pop(MARKER)
+def _card(row, track):
     path = (track / row["detail_json"]).resolve()
     if path.parent != track.resolve() / "papers" or path.suffix != ".json":
         raise ValueError("Invalid public paper detail path")
     card = json.loads(path.read_bytes())
     if card["canonical_id"] != row["canonical_id"] or card["detail_json"] != row["detail_json"]:
         raise ValueError("Mismatched public paper identity")
+    return card
+
+
+def _restore(row, track):
+    quality = row["scholarly_quality"]
+    expected = quality.pop(MARKER)
+    card = _card(row, track)
     for field in DETAIL_FIELDS:
         quality[field] = card["scholarly_quality"][field]
     if quality != card["scholarly_quality"] or _fingerprint(quality) != expected:
         raise ValueError("Public assessment differs from the original export")
 
 
-def convert(path: Path, *, for_git: bool, threshold=INDEX_THRESHOLD):
+def expand_reference(row, track):
+    if ROW_MARKER not in row:
+        return row
+    card = _card(row, track)
+    restored = {k: v for k, v in card.items() if k not in row["omit"]}
+    if _fingerprint(restored) != row[ROW_MARKER]:
+        raise ValueError("Public card differs from the original export")
+    return restored
+
+
+def _reference(row, track):
+    if MARKER in row["scholarly_quality"]:
+        _restore(row, track)
+    card = _card(row, track)
+    fingerprint = _fingerprint(row)
+    if _fingerprint({k: card[k] for k in row if k in card}) != fingerprint:
+        raise ValueError("Public card differs from the original export")
+    return {"canonical_id": row["canonical_id"], "detail_json": row["detail_json"],
+            "omit": sorted(card.keys() - row.keys()), ROW_MARKER: fingerprint}
+
+
+def convert(path: Path, *, for_git: bool, threshold=INDEX_THRESHOLD, row_threshold=ROW_THRESHOLD):
     if for_git and path.stat().st_size < threshold:
         return
     rows = json.loads(path.read_bytes())
     changed = 0
-    for row in rows:
+    for i, row in enumerate(rows):
+        if ROW_MARKER in row:
+            restored = expand_reference(row, path.parent.parent)
+            if not for_git:
+                rows[i] = restored
+                changed += 1
+            continue
         quality = row["scholarly_quality"]
         if for_git:
             if MARKER in quality or not any(quality.get(k) for k in DETAIL_FIELDS):
@@ -55,11 +89,17 @@ def convert(path: Path, *, for_git: bool, threshold=INDEX_THRESHOLD):
         else:
             continue
         changed += 1
-    if changed:
+    if changed or (for_git and path.stat().st_size >= row_threshold):
         # One paper per line keeps the Git index diffable. Pages retains the
         # builder's exact serialization, including the original record order.
         if for_git:
             data = "[\n" + ",\n".join(json.dumps(r, sort_keys=True) for r in rows) + "\n]"
+            if len(data) >= row_threshold or not changed:
+                # Even the metadata-only array eventually outgrows Git. The detail
+                # cards are public supersets of the rows, in the same track.
+                refs = [r if ROW_MARKER in r else _reference(r, path.parent.parent) for r in rows]
+                data = "[\n" + ",\n".join(json.dumps(r, sort_keys=True) for r in refs) + "\n]"
+                changed = len(refs)
         else:
             data = json.dumps(rows, indent=2, sort_keys=True)
         temp = path.with_suffix(".json.tmp")
@@ -68,9 +108,23 @@ def convert(path: Path, *, for_git: bool, threshold=INDEX_THRESHOLD):
         print(f"{path} {'indexed' if for_git else 'restored'} {changed} public assessments")
 
 
+def check_pages_size(root):
+    """Measure the complete Pages download, before any Git-only indexing."""
+    used = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
+    print(f"Expanded public site: {used:,} bytes")
+    if used >= 1_000_000_000:
+        raise ValueError("The expanded site exceeds GitHub Pages capacity")
+    if used >= 750_000_000:
+        print("::warning::Expanded site is above 75% of Pages capacity. Plan additional hosting capacity.")
+    return used
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("git", "pages"))
+    parser.add_argument("mode", choices=("git", "pages", "measure"))
     args = parser.parse_args()
+    if args.mode == "measure":
+        check_pages_size(Path("docs"))
+        raise SystemExit(0)
     for track in ACTIVE_TRACKS:
         convert(Path("docs") / TRACK_SITES[track][1] / "data/papers.json", for_git=args.mode == "git")

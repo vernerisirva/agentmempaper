@@ -157,6 +157,13 @@ jobs:
       - name: Validate generated schemas, links, and runtime exclusion
         run: python .github/scripts/check_paper_scout_site.py
 
+      # Prove these unpaid additions are publishable before advancing private progress.
+      - name: Check expanded site capacity and Git export sizes
+        run: |
+          python -m paper_scout.export_index measure
+          python -m paper_scout.export_index git
+          python .github/scripts/check_generated_file_sizes.py digests docs reports/paper_scout
+
       - name: Write run summary
         if: always()
         run: |
@@ -174,7 +181,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload reports and logs
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: paper-scout-backfill-reports
@@ -205,8 +212,6 @@ jobs:
         id: commit-backfill-updates
         if: success()
         run: |
-          python -m paper_scout.export_index git
-          python .github/scripts/check_generated_file_sizes.py digests docs reports/paper_scout
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- digests docs reports/paper_scout

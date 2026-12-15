@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS arxiv_revision_runs (
 """
 
 
-def plan_days(db, today, limit):
+def plan_days(db, today, limit, verified=()):
     """Continue below the oldest attempt. Reserve a slot for the least recent failure."""
     if not 1 <= limit <= MAX_DAYS:
         raise ValueError(f"history requires 1 to {MAX_DAYS} days")
@@ -41,7 +41,8 @@ def plan_days(db, today, limit):
     rows = db.execute("SELECT day,complete FROM arxiv_scan_days ORDER BY checked_at,day").fetchall()
     attempted = {date.fromisoformat(d) for d, _ in rows}
     retry = [date.fromisoformat(d) for d, done in rows if not done and date.fromisoformat(d) <= last]
-    missing = [last - i*DAY for i in range((last-START).days+1) if last-i*DAY not in attempted]
+    missing = [last - i*DAY for i in range((last-START).days+1)
+               if last-i*DAY not in attempted and last-i*DAY not in verified]
     # New dates age out of the rolling window while the initial sweep is in flight.
     # Do not let them push January indefinitely out of reach.
     cursor = min(attempted, default=last+DAY)
@@ -131,7 +132,7 @@ def usable(paper, today):
                 and paper.published_date <= paper.updated_date <= today.isoformat())
 
 
-def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None):
+def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None, verified=()):
     """Two dates by default. Failed days stay pending and never contribute partial counts."""
     observed = observed or datetime.now(UTC)
     today, now = observed.date(), observed.isoformat()
@@ -142,7 +143,7 @@ def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None):
     main = stores["agent_memory"]
     with main._connect() as db:
         db.executescript(SCHEMA)
-        planned = plan_days(db, today, limit)
+        planned = plan_days(db, today, limit, verified)
     catalog = Catalog(stores, screen or SemanticScreen())
     fetcher = fetcher or ArxivFetcher(HttpClient(timeout_seconds=15, retries=1, min_interval_seconds=3.1))
     report = {"days": []}
@@ -196,7 +197,13 @@ if __name__ == "__main__":
     parser.add_argument("--days", type=int, default=2, choices=range(1, MAX_DAYS+1))
     args = parser.parse_args()
     paths = {t: load_config(track_id=t).sqlite_path for t in TRACK_SITES}
-    result = recover(paths, args.days)
+    from paper_scout.coverage import flow_reports, observed_days
+    today = datetime.now(UTC).date()
+    rolling = observed_days(flow_reports(Path("reports/paper_scout"),today))
+    # A same-day response can predate indexing. Skip only verified, mature scans.
+    verified = {date.fromisoformat(d) for d,row in rolling.items()
+                if row["complete"] and date.fromisoformat(row["checked"]) >= date.fromisoformat(d)+7*DAY}
+    result = recover(paths, args.days, verified=verified)
     print(json.dumps(result, indent=2))
     if result["revisions"].get("error") or any(not d["complete"] for d in result["days"]):
         print("::warning::Incomplete arXiv recovery. Verified progress retained and unfinished dates will be retried.")

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coverage · Paper Scout</title>
+<style>
+:root{color-scheme:light;--ink:#172e2c;--muted:#48615b;--line:#cdd8cf;--paper:#fafaf6;--green:#204d40}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,main{max-width:72rem;margin:auto;padding:0 clamp(1rem,4vw,3rem)}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.2rem;border-bottom:1px solid var(--ink)}
+.brand{text-decoration:none;white-space:nowrap;font-weight:750;letter-spacing:-.03em}
+a{color:inherit;text-underline-offset:.2em}nav{display:flex;gap:1rem;flex-wrap:wrap;font-size:.88rem}
+nav a[href="coverage.html"]{font-weight:750;text-decoration-thickness:2px}
+h1,h2,.stats strong{font-family:"Source Serif 4",Georgia,serif;font-weight:500;line-height:1.12;letter-spacing:-.027em}
+h1{font-size:clamp(2.6rem,6vw,4.7rem);margin:.35rem 0 1rem}
+h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:0 0 .7rem}
+section{margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--ink)}
+p{max-width:54rem;margin:.75rem 0}.note,footer{font-size:.91rem;color:var(--muted)}
+.kicker{margin:2rem 0 0;color:var(--green);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:1.6rem 0;gap:1rem}
+.stats strong{display:block;font-size:clamp(2rem,4vw,3rem);margin-bottom:.2rem;color:var(--green)}
+.stats div{border-top:1px solid var(--line);padding-top:.75rem;font-size:.93rem}
+.legend{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;font-size:.85rem;margin:1.3rem 0 .8rem}
+.legend span{display:inline-flex;align-items:center;gap:.4rem}
+i{width:.9rem;height:.9rem;display:inline-block;border-radius:2px}
+.month{display:grid;grid-template-columns:3rem repeat(31,minmax(1.5rem,1fr));gap:3px;margin:3px 0}
+.month b{align-self:center;font-size:.82rem}
+button{color:inherit;border:none;border-radius:2px;padding:0;font:inherit;font-size:.68rem;min-height:1.65rem;cursor:pointer}
+.scanned{background:#246850;color:white}.unscanned{background:#e2e8e2;color:#43594f}
+.incomplete{background:repeating-linear-gradient(45deg,#f8cf82,#f8cf82 4px,#efbc63 4px,#efbc63 6px);color:#542b00}
+.future{background:transparent;border:1px dashed #bfccc5;color:#60716c}
+button:hover,button:focus-visible,button[aria-pressed=true]{outline:2px solid #142e2a;outline-offset:1px;z-index:1}
+#day{margin:.8rem 0 0;min-height:2.9rem;background:#edf2eb;padding:.7rem 1rem;color:var(--green);font-size:.9rem}
+.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;font-size:.9rem;width:100%;margin-top:.7rem}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:.53rem .65rem;white-space:nowrap}
+th:first-child{text-align:left;padding-left:0;background:var(--paper);position:sticky;left:0}
+thead th{font-weight:600;color:var(--muted);font-size:.8rem;border-bottom-color:var(--ink)}
+tbody tr:hover,tbody tr:hover th{background:#edf2eb}footer{margin:2rem 0}
+@media(max-width:61rem){.month{grid-template-columns:2.5rem repeat(16,minmax(0,1fr));margin:6px 0}.month b{grid-row:span 2}header{flex-wrap:wrap}}
+@media(max-width:38rem){header{flex-direction:column;align-items:start}nav{gap:.65rem}.stats{grid-template-columns:1fr 1fr}.month{grid-template-columns:2.2rem repeat(8,minmax(0,1fr));gap:2px;margin:6px 0}.month b{grid-row:span 4}button{font-size:.72rem;min-height:1.8rem}}
+</style></head>
+<body><header>$navigation</header><main>
+<p class="kicker">Paper Scout · $asof UTC</p>
+<h1>Discovery coverage</h1>
+<p>Which 2026 submission dates has Paper Scout checked? Each square represents one UTC day in arXiv’s cs.AI, cs.CL, cs.LG and cs.MA listings. A scan measures what arXiv returned at the time.</p>
+<div class="stats"><div><strong>$scanned</strong>Days scanned</div><div><strong>$incomplete</strong>Incomplete days</div><div><strong>$unscanned</strong>Unscanned days</div><div><strong>$queued</strong>Papers queued</div></div>
+<div class="legend"><span><i class="scanned"></i>Scanned</span><span><i class="incomplete"></i>Incomplete</span><span><i class="unscanned"></i>Unscanned</span><span><i class="future"></i>Future ($future)</span></div>
+<div aria-label="2026 submission dates">$grids</div>
+<div id="day" role="status">Select a day to see its scan date, source and measured counts.</div>
+<p class="note">Recent submissions can appear after indexing delays. Unscanned means no recorded scan. Incomplete dates lack a verified total, a full retrieval or complete screening. Neither state implies zero papers.</p>
+<section><h2>Monthly discovery</h2>
+<p>Counts cover the scanned days only. No monthly totals are extrapolated. A paper is eligible here when it passes topical screening. Scientific assessment comes later.</p>
+<div class="scroll" tabindex="0"><table aria-label="Measured discovery by submission month"><thead><tr>
+<th>2026</th><th>Scanned</th><th>Incomplete</th><th>Unscanned</th><th>Retrieved</th><th>Eligible</th><th>Recovery days</th><th>New</th><th>Known</th></tr></thead><tbody>$rows</tbody></table></div>
+<p class="note">Each day is counted once. Recovery days are the subset with a cross-library identity check. New and known refer only to eligible papers on those days. A dash means no measurement.</p></section>
+<section><h2>Scientific assessment</h2>
+<p>Across the current public feed, $completed papers have a completed scientific outcome, including $promoted that passed the AI screen. There are $held held papers and $revised with an earlier version assessed.</p>
+<div class="stats"><div><strong>$recent</strong>Recent and trending</div><div><strong>$historical</strong>Historical queue</div><div style="grid-column:span 2"><strong>$eta</strong>Estimated time to clear the queue</div></div>
+<p class="note">$reason. The estimate uses the slower of observed queue decline and completions minus arrivals, with a variability check. Held and unavailable papers sit outside the eligible queue.</p></section>
+<section><h2>Daily throughput</h2>
+<p>Up to 30 reported UTC days, newest first. Attempts consume model capacity. Completed includes inconclusive scientific decisions. Net change compares the last queue observations on consecutive dates, so holds, retries and expiry also affect it.</p>
+<div class="scroll" tabindex="0"><table aria-label="Daily scientific throughput"><thead><tr><th>UTC date</th><th>Queue arrivals</th><th>Attempts</th><th>Budget debits</th><th>Completed</th><th>Queued</th><th>Net change</th></tr></thead><tbody>$daily</tbody></table></div>
+<p class="note">* Reported attempts and the budget counter differ or could not be reconciled. A midnight hold can debit two dates. Only documented completions count. Today’s figures are provisional.</p></section>
+<section><h2>Older revisions</h2><p>$update</p>
+<p class="note">Revision checks use a bounded, overlapping update feed. They do not establish submission-day coverage. Earlier decisions remain tied to the manuscript reviewed.</p></section>
+<footer><a href="data/coverage.json">Download aggregate data</a> · <a href="about.html">Assessment methods</a> · <a href="index.html">Research feed</a></footer>
+</main><script>
+const day = document.querySelector('#day');
+for (const cell of document.querySelectorAll('.month button')) {
+  cell.addEventListener('click', () => {
+    document.querySelector('[aria-pressed="true"]')?.removeAttribute('aria-pressed');
+    cell.setAttribute('aria-pressed','true');
+    day.textContent = cell.title;
+  });
+}
+</script></body></html>

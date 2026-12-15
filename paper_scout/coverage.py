@@ -1,0 +1,234 @@
+"""Public, aggregate-only coverage from dated observations and the current feed."""
+from __future__ import annotations
+
+from calendar import month_name, monthrange
+from collections import Counter
+from contextlib import closing
+from datetime import date, timedelta
+from html import escape
+import json
+from math import ceil, sqrt
+from pathlib import Path
+import sqlite3
+from statistics import mean, stdev
+from string import Template
+
+YEAR = 2026
+DAY = timedelta(days=1)
+WINDOW = 14
+COMPLETED = {"screened", "inconclusive", "insufficient"}
+
+
+def count(value):
+    return value if type(value) is int and value >= 0 else None
+
+
+def flow_reports(folder, today):
+    reports = []
+    for path in folder.glob("discovery-flow-*.json"):
+        try:
+            row = json.loads(path.read_text())
+            stamp = row["as_of_utc"]
+            if date.fromisoformat(stamp[:10]) <= today:
+                reports.append(row)
+        except (ValueError, KeyError, TypeError):
+            continue
+    return sorted(reports, key=lambda x:x["as_of_utc"])
+
+
+def observed_days(reports):
+    """Use one observation per date. Never sum overlapping seven- and thirty-day windows."""
+    days = {}
+    for flow in reports:
+        scans = flow.get("arxiv_days")
+        if not isinstance(scans, list):
+            continue
+        for query in scans:
+            if not isinstance(query,dict):
+                continue
+            key = query.get("route", "")
+            try:
+                submitted = date.fromisoformat(key)
+            except (TypeError, ValueError):
+                continue
+            if submitted.year != YEAR or key > flow["as_of_utc"][:10]:
+                continue
+            n = count(query.get("retrieved_unique"))
+            eligible = count(query.get("relevant_unique"))
+            complete = (n is not None and n == count(query.get("available")) == count(query.get("screened"))
+                        and count(query.get("raw")) == n
+                        and eligible is not None and eligible <= n and not query.get("error")
+                        and not query.get("incomplete", True) and not query.get("capped"))
+            days[key] = dict(complete=complete, retrieved=n, eligible=eligible if complete else None,
+                             added=None, known=None, origin="rolling", checked=flow["as_of_utc"][:10])
+    return days
+
+
+def read_private(path, observations):
+    """Only numeric aggregates and calendar dates cross the publication boundary."""
+    attempts = {}
+    revision = None
+    if not Path(path).is_file():
+        return attempts, revision
+    with closing(sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if "arxiv_scan_days" in tables:
+            for day,stamp,ok,n,eligible,added in db.execute(
+                    "SELECT day,checked_at,complete,retrieved,eligible,added FROM arxiv_scan_days"):
+                observations[day] = dict(complete=bool(ok), retrieved=n, eligible=eligible, added=added,
+                    known=eligible-added if ok else None, origin="recovery", checked=stamp[:10])
+        if "attempts" in {r[1] for r in db.execute("PRAGMA table_info(operational_daily_budget)")}:
+            attempts = dict(db.execute("SELECT day,attempts FROM operational_daily_budget"))
+        if "arxiv_revision_runs" in tables:
+            row = db.execute("""SELECT substr(checked_at,1,10),examined,eligible,added,refreshed,capped,error IS NOT NULL
+                              FROM arxiv_revision_runs ORDER BY checked_at DESC LIMIT 1""").fetchone()
+            if row:
+                revision = dict(zip(("day","examined","eligible","added","refreshed","capped","error"), row))
+    return attempts, revision
+
+
+def calendar(observations, today):
+    months = []
+    for month in range(1,13):
+        days = []
+        for number in range(1, monthrange(YEAR,month)[1]+1):
+            d = date(YEAR,month,number)
+            obs = observations.get(d.isoformat()) if d <= today else None
+            if obs:
+                state = "scanned" if obs["complete"] else "incomplete"
+            else:
+                state = "future" if d > today else "unscanned"
+            days.append(dict(day=d.isoformat(), state=state, **(obs or {})))
+        ok = [d for d in days if d["state"] == "scanned"]
+        recovery = [d for d in ok if d["origin"] == "recovery"]
+        totals = {s:sum(d["state"] == s for d in days) for s in ("scanned","incomplete","unscanned","future")}
+        for source, keys in ((ok, ("retrieved","eligible")), (recovery, ("added","known"))):
+            for key in keys:
+                totals[key] = sum(d[key] for d in source) if source else None
+        months.append(dict(month=month, days=days, recovery_days=len(recovery), **totals))
+    return months
+
+
+def daily(reports, ledger):
+    """Sum unique run attempts. Compare consecutive closing observations, including expiry."""
+    latest, arrivals, completions, attempts = {}, Counter(), Counter(), Counter()
+    seen = set()
+    for flow in reports:
+        day = flow["as_of_utc"][:10]
+        key = (flow.get("run_id",flow["as_of_utc"]), flow.get("attempt"))
+        if key in seen:
+            continue
+        seen.add(key)
+        latest[day] = count(flow.get("backlog_after"))
+        for counts, field in ((arrivals,"new_assessment_eligible"), (completions,"completed_assessments"),
+                              (attempts,"attempted_assessments")):
+            n = count(flow.get(field))
+            if n is None or counts.get(day,0) is None:
+                counts[day] = None
+            else:
+                counts[day] += n
+    result = []
+    for day, end in sorted(latest.items()):
+        prior = latest.get((date.fromisoformat(day)-DAY).isoformat())
+        net = end-prior if prior is not None and end is not None else None
+        used = count(ledger.get(day))
+        reconciled = (used is not None and used == attempts[day] and completions[day] is not None
+                      and completions[day] <= used)
+        result.append(dict(day=day, queued=end, growth=net, arrivals=arrivals[day],
+                           attempts=attempts[day], budget_debits=used, completed=completions[day], reconciled=reconciled))
+    return result
+
+
+def estimate(series, today, queued):
+    """Require consecutive closed UTC days and sustained evidence of net scientific progress."""
+    if queued is None:
+        return None, "Current queue unavailable"
+    closed = {r["day"]:r for r in series}
+    rates = []
+    for offset in range(1, WINDOW+1):
+        row = closed.get((today-offset*DAY).isoformat())
+        if not row or not row["reconciled"] or any(row[k] is None for k in ("growth","arrivals","completed")):
+            return None, "Need 14 consecutive complete UTC days with reconciled attempts"
+        # Cooldowns and holds can shrink the queue without any scientific completions.
+        rates.append(min(-row["growth"], row["completed"]-row["arrivals"]))
+    rate = mean(rates)
+    if rate <= 0:
+        return None, "No sustained net decrease"
+    if rate <= 2.16 * stdev(rates) / sqrt(WINDOW):
+        return None, "Daily changes are too variable"
+    return ceil(queued/rate), "At the trailing 14-day pace, if arrivals and throughput stay similar"
+
+
+def measure(entries, path, today, reports, queue_available):
+    observations = observed_days(reports)
+    ledger, revision = read_private(path, observations)
+    history = daily(reports,ledger)
+    statuses = Counter(e["status_key"] for e in entries)
+    lanes = Counter(e.get("queue") for e in entries if e["status_key"] == "queued")
+    available = queue_available and not lanes[None]
+    queue = statuses["queued"] if available else None
+    eta, reason = estimate(history, today, queue)
+    return dict(as_of_utc=today.isoformat(), year=YEAR, months=calendar(observations,today),
+                daily=history, revisions=revision, papers=len(entries), promoted=statuses["screened"],
+                completed=sum(statuses[k] for k in COMPLETED), held=statuses["held"] if available else None,
+                revised=statuses["revised"],
+                queued=queue, recent=lanes["recent"] if available else None,
+                historical=lanes["backlog"] if available else None, clearance_days=eta, estimate_note=reason)
+
+
+def number(n):
+    return "—" if n is None else f"{n:,}"
+
+
+def render(data, navigation):
+    months = data["months"]
+    grids, rows = [], []
+    for m in months:
+        label = month_name[m["month"]]
+        cells = []
+        for d in m["days"]:
+            caption = f'{d["day"]} · {d["state"]}'
+            if "checked" in d:
+                caption += f' · {d["origin"]} · checked {d["checked"]} · {number(d["retrieved"])} retrieved'
+                if d["complete"]:
+                    caption += f' · {number(d["eligible"])} eligible'
+                    if d["added"] is not None:
+                        caption += f' · {d["added"]} new · {d["known"]} known'
+            cells.append(f'<button class="{d["state"]}" aria-label="{escape(caption)}" title="{escape(caption)}">{int(d["day"][-2:])}</button>')
+        grids.append(f'<div class="month"><b>{label[:3]}</b>{"".join(cells)}</div>')
+        values = "".join(f"<td>{number(m[k])}</td>" for k in (
+            "scanned","incomplete","unscanned","retrieved","eligible","recovery_days","added","known"))
+        rows.append(f'<tr><th scope="row">{label}</th>{values}</tr>')
+    daily_rows = []
+    for r in reversed(data["daily"][-30:]):
+        used = number(r["attempts"]) + ("*" if not r["reconciled"] else "")
+        growth = "—" if r["growth"] is None else f'{r["growth"]:+,}'
+        daily_rows.append(f'<tr><th scope="row">{r["day"]}</th><td>{number(r["arrivals"])}</td>'
+                          f'<td>{used}</td><td>{number(r["budget_debits"])}</td><td>{number(r["completed"])}</td>'
+                          f'<td>{number(r["queued"])}</td><td>{growth}</td></tr>')
+    revision = data["revisions"]
+    update = "No revision sweep recorded."
+    if revision:
+        update = f'Latest sweep on {revision["day"]} UTC. '
+        if revision["error"]:
+            update += "No verified result. An overlapping lookup will run on the next recovery."
+        else:
+            update += (f'{revision["examined"]:,} older updates checked, {revision["eligible"]:,} eligible, '
+                       f'{revision["added"]:,} new papers and {revision["refreshed"]:,} metadata records refreshed.')
+            if revision["capped"]:
+                update += " The page limit was reached. Additional revisions may exist."
+    metrics = {k:number(data[k]) for k in ("recent","historical","queued","completed","promoted","held","revised")}
+    totals = {k:sum(m[k] for m in months) for k in ("scanned","incomplete","unscanned","future")}
+    eta = "No estimate" if data["clearance_days"] is None else f'About {data["clearance_days"]:,} days'
+    template = Template((Path(__file__).parent/"templates/coverage.html").read_text())
+    return template.substitute(navigation=navigation, asof=data["as_of_utc"], grids="".join(grids),
+        rows="".join(rows), daily="".join(daily_rows) or '<tr><td colspan="7">No daily reports available</td></tr>',
+        update=escape(update), eta=eta, reason=escape(data["estimate_note"]), **metrics, **totals)
+
+
+def publish(root, entries, state_path, today, navigation, queue_available):
+    reports = flow_reports(Path("reports/paper_scout"),today)
+    data = measure(entries,state_path,today,reports,queue_available)
+    (root/"data").mkdir(parents=True, exist_ok=True)
+    (root/"data/coverage.json").write_text(json.dumps(data,indent=2)+"\n")
+    (root/"coverage.html").write_text(render(data,navigation), encoding="utf-8")

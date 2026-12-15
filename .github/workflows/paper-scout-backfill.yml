@@ -130,8 +130,6 @@ jobs:
           python -m paper_scout backfill --track engram --days 45 --no-notify --no-llm | tee paper-scout-backfill-engram.log
           python -m paper_scout build-site --track engram | tee paper-scout-build-site-engram.log
 
-          python -m paper_scout build-feed
-
       - name: Recover historical submissions and arXiv revisions
         if: env.HISTORY_ONLY == 'true'
         timeout-minutes: 20
@@ -144,7 +142,6 @@ jobs:
           for track in agent_memory deep_research engram; do
             python -m paper_scout build-site --track "$track" --offline
           done
-          python -m paper_scout build-feed
 
       - name: Measure discovery arrivals
         continue-on-error: true
@@ -153,6 +150,9 @@ jobs:
       - name: Report discovery and assessment flow
         continue-on-error: true
         run: python -m paper_scout.discovery_metrics report
+
+      - name: Build research feed and coverage with current measurements
+        run: python -m paper_scout build-feed
 
       - name: Validate generated schemas, links, and runtime exclusion
         run: python .github/scripts/check_paper_scout_site.py

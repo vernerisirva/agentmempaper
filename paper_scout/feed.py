@@ -173,7 +173,10 @@ def feed_entries(groups, trends, publication=None, broad_keys=(), attention_keys
             if url and reference(url):
                 manuscript = url
                 break
-        entries.append(dict(attention_keys=keys, attention_eligible=leaderboard_candidate,
+        lanes = {s.get("queue") for s in states if s.get("queued")}
+        lane = ("recent" if lanes.intersection({"recent","trending"}) else
+                "backlog" if "backlog" in lanes else None)
+        entries.append(dict(attention_keys=keys, attention_eligible=leaderboard_candidate, queue=lane,
             original_publication=leaderboard_publication([r.get("original_publication") for _, r in group], keys),
             manuscript=manuscript, publication_date=chosen.get("publication_date") or chosen.get("publication_year"),
             alternate_details=alternate_details, title=chosen["title"], authors=chosen["authors"], topics=sorted(topics), status=STATUS[status],
@@ -207,7 +210,8 @@ def card(row):
 
 def navigation(prefix):
     links = (("Research feed", "index.html"), ("Most cited", "most-cited.html"), ("Trending AI &amp; LLM", "trending.html"),
-             ("Popularity leaderboard", "leaderboard.html"), ("Archive", "archive.html"), ("Assessment methods", "about.html"))
+             ("Popularity leaderboard", "leaderboard.html"), ("Coverage", "coverage.html"),
+             ("Archive", "archive.html"), ("Assessment methods", "about.html"))
     return (f'<a class="brand" href="{prefix}index.html">Paper Scout</a><nav aria-label="Research resources">'
             + " ".join(f'<a href="{prefix}{url}">{label}</a>' for label, url in links) + '</nav>')
 
@@ -242,7 +246,7 @@ def consolidate(root, entries):
             nav = navigation(("../" if paper else "") + prefix)
             new = re.sub(r'<nav class="top-nav".*?</nav>', lambda _: '<div class="top-nav">' + nav + '</div>',
                          old, count=1, flags=re.DOTALL)
-            if '<nav aria-label="Research resources">' in new and 'Most cited</a>' not in new:
+            if '<nav aria-label="Research resources">' in new and 'Coverage</a>' not in new:
                 new = re.sub(r'<nav aria-label="Research resources">.*?</nav>', lambda _: nav[nav.index("<nav "):],
                              new, count=1, flags=re.DOTALL)
             row = statuses.get(path.relative_to(root).as_posix())
@@ -270,6 +274,7 @@ def build_feed(root, state_path, as_of=None, *, allow_partial=False):
     today = end.date()
     evidence = load_evidence(None, end)
     trends, broad, publication = {}, set(), {}
+    queue_available = False
     if Path(state_path).is_file():
         with closing(sqlite3.connect(Path(state_path).resolve().as_uri() + "?mode=ro", uri=True)) as db:
             evidence = load_evidence(db, end)
@@ -282,6 +287,7 @@ def build_feed(root, state_path, as_of=None, *, allow_partial=False):
                 select_operational_candidates({t:configs[t] for t in ACTIVE_TRACKS}, today.isoformat(),
                     assessment_sources={t:c.sqlite_path for t,c in configs.items()}, publication=publication,
                     screen_automatic=True)
+                queue_available = True
             except ResearchScreenUnavailable:
                 # Never publish a partial queue if the local encoder was unavailable.
                 publication.clear()
@@ -312,6 +318,8 @@ def build_feed(root, state_path, as_of=None, *, allow_partial=False):
             statuses="".join(f'<option value="{key}">{label} ({counts[key]})</option>' for key,label in STATUS.items()),
             cards="\n".join(card(row) for row in papers))
         (root / file).write_text(html, encoding="utf-8")
+    from paper_scout.coverage import publish
+    publish(root, entries, state_path, today, navigation(""), queue_available)
     if not allow_partial:
         consolidate(root, entries)
         summary = {"as_of_utc": today.isoformat(), "papers": len(entries),

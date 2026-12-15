@@ -75,6 +75,12 @@ class HistoryTest(unittest.TestCase):
             self.assertEqual(db.execute("SELECT COUNT(*) FROM notifications").fetchone()[0],0)
             self.assertEqual(plan_days(db, date(2026,12,25), 1)[0].isoformat(),"2026-11-13")
 
+    def test_verified_rolling_window_is_not_repeated(self):
+        verified = {date(2026,11,d) for d in range(10,16)}
+        with self.main._connect() as db:
+            db.executescript(SCHEMA)
+            self.assertEqual(plan_days(db,NOW.date(),2,verified), [date(2026,11,9),date(2026,11,8)])
+
     def test_malformed_day_does_not_stop_revisions_and_provider_error_stops_requests(self):
         self.fetch.submission_day.return_value = SourceFetchResult(0, [], incomplete=True,page_error="ParseError")
         self.assertEqual(len(self.scan(2)["days"]),2)

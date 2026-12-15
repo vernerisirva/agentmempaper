@@ -77,6 +77,43 @@ class AutomaticSelection(unittest.TestCase):
         self.assertEqual(summaries["agent_memory"].eligible, 5)
         self.assertEqual(summaries["agent_memory"].backlog_eligible, 3)
 
+    def test_import_age_affects_lane_without_jumping_the_waiting_line(self):
+        waiting = paper("waiting", "2026-10-01")
+        low = paper("old", "2026-10-16")
+        low.published_date = "2026-02-10"
+        high = paper("revised", "2026-10-16")
+        high.published_date = "2026-10-15"
+        high.original_publication = "2026-01-05"
+        high.score = 96
+        fresh = paper("fresh", "2026-10-16")
+        publication = {}
+        selected, summaries = self.select({"t": [low, fresh, waiting, high]}, publication=publication)
+        self.assertEqual([(c.canonical_id, c.queue) for c in selected],
+                         [("waiting","backlog"), ("revised","backlog"), ("old","backlog"), ("fresh","recent")])
+        self.assertEqual(summaries["t"].backlog_eligible, 3)
+        self.assertEqual(publication["t","old"]["queue"], "backlog")
+        self.assertEqual(publication["t","fresh"]["queue"], "recent")
+
+    def test_public_queue_counts_include_non_nominees(self):
+        publication = {}
+        papers = [paper(f"old{i}", "2026-08-01") for i in range(10)] + [
+            paper(f"new{i}", "2026-10-11") for i in range(10)]
+        selected, _ = self.select({"t":papers}, walk_limit=4, publication=publication)
+        self.assertEqual(len(selected),4)
+        self.assertEqual(sum(r["queue"] == "backlog" for r in publication.values()),10)
+        self.assertEqual(sum(r["queue"] == "recent" for r in publication.values()),10)
+
+    def test_partial_original_dates_and_missing_discovery_cannot_jump_the_line(self):
+        docs = [paper("waiting", "2026-09-01")]
+        for value in ("2026-02", "2025", "2026-10", "2026", "2026-99"):
+            p = paper(value, None)
+            p.original_publication = value
+            p.published_date = "2026-10-14"
+            docs.append(p)
+        selected, _ = self.select({"t":docs})
+        self.assertEqual([c.canonical_id for c in selected if c.queue == "backlog"],
+                         ["waiting","2026-02","2025"])
+
     def test_completed_suppressed_and_cooling_papers_do_not_block_the_oldest(self):
         selected, summaries = self.select({"t": [
             paper("done", "2026-09-01"), paper("blocked", "2026-09-01"),
@@ -182,6 +219,26 @@ class AutomaticWalk(unittest.TestCase):
         self.assertEqual(seen, ["0", "2", "3", "1"])
         self.assertEqual(budget.total_assessed, 4)
         self.assertEqual(metrics.papers_walked + metrics.nominees_not_walked, 4)
+
+    def test_paid_turns_across_reruns_and_free_failures(self):
+        queues = ["backlog"]*8 + ["trending"]*3 + ["recent"]*12
+        nominees = [replace(self.h.nominee("t",i,str(i)),queue=q) for i,q in enumerate(queues)]
+        outcomes = {n.canonical_id:self.success() for n in nominees}
+        outcomes["0"] = self.h.fake_assessment("manuscript_unavailable")
+        metrics, budget, seen, _ = self.h.walk(nominees, outcomes,
+                                               budget=RunBudget(max_per_run=12, prior_daily_attempts=1))
+        self.assertEqual(seen[:5],["8","9","10","0","1"])
+        self.assertEqual(budget.total_assessed,12)
+        self.assertEqual(metrics.to_dict()["assessment"]["attempts_by_queue"],
+                         {"backlog":3, "trending":3, "recent":6})
+        self.assertEqual(sum(metrics.queue_attempts.values()),metrics.papers_attempted)
+
+    def test_historical_lane_can_take_all_unused_turns(self):
+        nominees = [replace(self.h.nominee("t",i,str(i)),queue="backlog") for i in range(8)]
+        metrics, budget, _, _ = self.h.walk(nominees, {n.canonical_id:self.success() for n in nominees},
+                                            budget=RunBudget(max_per_run=8))
+        self.assertEqual(budget.total_assessed,8)
+        self.assertEqual(metrics.queue_attempts["backlog"],8)
 
     def test_failed_acquisition_preserves_the_backlog_slot(self):
         nominees = [replace(self.h.nominee("t", i, str(i)), queue=q)

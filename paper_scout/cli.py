@@ -626,6 +626,7 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
     attempted_identities: set[str] = set()
 
     def consume_slot(candidate) -> None:
+        metrics.queue_attempts[candidate.queue] += 1
         if budget.assessed_per_track.get(candidate.track, 0) >= budget.max_per_track:
             consumed[candidate.track] = "track_slot_consumed"
 

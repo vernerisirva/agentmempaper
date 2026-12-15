@@ -29,6 +29,7 @@ from __future__ import annotations
 
 from contextlib import closing
 from dataclasses import dataclass, field, replace
+from calendar import monthrange
 from datetime import UTC, date, datetime, timedelta
 import json
 import os
@@ -53,7 +54,7 @@ from paper_scout.operational_preflight import (
 #: v4 adds the conditional-adjudication counts and the estimated adjudication saving.
 #: v5 separates spend on completed reviews and distinguishes exhausted retries.
 OPERATIONAL_RUN_VERSION = "operational-run-v5"
-SELECTION_POLICY_VERSION = "research-scope-backlog-and-trending-v6"
+SELECTION_POLICY_VERSION = "research-scope-backlog-and-trending-v7"
 BACKLOG_AFTER_DAYS = 7
 ELIGIBLE_RELEVANCE = "relevant"
 PRIORITY_TOPICS = {"Agentic AI", "Agentic memory", "Self-improving AI", "Reinforcement learning", "LLM training and reasoning"}
@@ -247,12 +248,17 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                 not PRIORITY_TOPICS.intersection(candidate.topics), -int(candidate.relevance // 10),
                 -candidate.trend, -candidate.relevance, candidate.rank)
 
-    def first_seen(paper) -> date:
+    def calendar_day(value):
+        # A partial date proves age only once its latest possible day is old.
         try:
-            return date.fromisoformat((paper.first_seen_at or "")[:10])
+            if value and len(value) == 4:
+                return date(int(value), 12, 31)
+            if value and len(value) == 7:
+                first = date.fromisoformat(value + "-01")
+                return first.replace(day=monthrange(first.year, first.month)[1])
+            return date.fromisoformat((value or "")[:10])
         except ValueError:
-            # Missing discovery dates must not manufacture queue age.
-            return day
+            return None
 
     for track in track_order:
         summary = TrackSelection(track)
@@ -298,9 +304,14 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                 continue
             if claimed is not None and not claimed.intersection(aliases):
                 continue
-            seen = first_seen(paper)
+            published = min(calendar_day(getattr(paper, "original_publication", None)) or day,
+                            calendar_day(getattr(paper, "published_date", None)) or day)
+            seen = calendar_day(paper.first_seen_at) or day
+            # A February manuscript first retrieved in December belongs to history.
+            # Its seniority starts at discovery so new imports cannot jump the line.
+            historical = min(seen, published) <= cutoff and state.reason != "adjudication_deferred"
             summary.eligible += 1
-            summary.backlog_eligible += seen <= cutoff
+            summary.backlog_eligible += historical
             if reviewed_ids is not None and paper.canonical_id not in reviewed_ids:
                 summary.outside_reviewed_ids += 1
                 continue
@@ -325,13 +336,14 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
             if publication is not None:
                 publication[key].update(queued=True, topics=topics)
             candidate = OperationalCandidate(paper.canonical_id, track, rank, paper.title, state,
-                                             identities=aliases, relevance=relevance, topics=topics)
+                                             identities=aliases, relevance=relevance, topics=topics,
+                                             queue="backlog" if historical else "recent")
             eligible.append((seen, candidate))
         # Give pending second reviews a turn in the priority lane. A long deferred
         # manuscript at the tail could otherwise always encounter a depleted budget.
-        backlog = sorted((item for item in eligible if item[0] <= cutoff and item[1].retry.reason != "adjudication_deferred"),
-                         key=lambda item: (item[0], item[1].rank, item[1].canonical_id))
-        recent = [c for seen, c in eligible if seen > cutoff or c.retry.reason == "adjudication_deferred"]
+        backlog = sorted((item for item in eligible if item[1].queue == "backlog"),
+                         key=lambda item: (item[0], priority(item[1]), item[1].canonical_id))
+        recent = [c for _, c in eligible if c.queue == "recent"]
         path = Path(configs[track].sqlite_path)
         trends = {}
         if path.exists() and eligible:
@@ -344,11 +356,20 @@ def select_operational_candidates(configs: dict[str, ScoutConfig], build_time: s
                                   if trends.get(c.canonical_id, {}).get("score", 0) > 0]
         priority_pool = [replace(c, trend=trends.get(c.canonical_id, {}).get("score", 0)) for c in priority_pool]
         priority_pool.sort(key=priority)
+        if publication is not None:
+            # Publish the entire eligible population, including those outside the walk.
+            for _, c in backlog:
+                publication[track, c.canonical_id]["queue"] = "backlog"
+            for c in priority_pool:
+                publication[track, c.canonical_id]["queue"] = c.queue
         take_priority = max(3 * limit // 4, limit - len(backlog))
         nominees = priority_pool[:take_priority]
         nominated = {c.canonical_id for c in nominees}
-        oldest = [replace(c, queue="backlog") for _, c in backlog if c.canonical_id not in nominated]
+        oldest = [c for _, c in backlog if c.canonical_id not in nominated]
         oldest = oldest[:limit - len(nominees)]
+        if publication is not None:
+            for c in oldest:
+                publication[track, c.canonical_id]["queue"] = "backlog"
         # Old trending nominees overlap the backlog. Use any spare acquisition
         # capacity for further recent discoveries, without duplicating a paper.
         nominated.update(c.canonical_id for c in oldest)
@@ -431,6 +452,7 @@ class OperationalMetrics:
     high_relevance_candidates: int = 0
     assessment_candidates: int = 0
     papers_attempted: int = 0
+    queue_attempts: dict[str, int] = field(default_factory=lambda: {"recent": 0, "trending": 0, "backlog": 0})
     papers_walked: int = 0
     skipped_before_model: int = 0
     nominees_missing_from_store: int = 0
@@ -534,6 +556,7 @@ class OperationalMetrics:
             "assessment": {
                 "papers_walked": self.papers_walked,
                 "papers_attempted": self.papers_attempted,
+                "attempts_by_queue": dict(self.queue_attempts),
                 "skipped_before_model": self.skipped_before_model,
                 "nominees_missing_from_store": self.nominees_missing_from_store,
                 "nominees_not_walked": self.nominees_not_walked,

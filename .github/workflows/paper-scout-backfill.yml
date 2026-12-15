@@ -8,8 +8,17 @@ name: Paper Scout Backfill
 on:
   schedule:
     - cron: "40 5 * * 0"
+    - cron: "37 14 * * 1-6"
   workflow_dispatch:
     inputs:
+      history_only:
+        description: "Only recover missing 2026 submission dates and recent revisions"
+        type: boolean
+        default: false
+      historical_days:
+        description: "Historical submission dates per recovery (1–3)"
+        type: number
+        default: 2
       allow_state_initialize:
         description: "FIRST RUN ONLY: create empty state when no private snapshot exists"
         type: boolean
@@ -30,6 +39,8 @@ jobs:
   backfill:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      HISTORY_ONLY: ${{ github.event.schedule == '37 14 * * 1-6' || inputs.history_only }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -75,6 +86,7 @@ jobs:
         run: python -m paper_scout.discovery_metrics before
 
       - name: Recover broad research listings
+        if: env.HISTORY_ONLY != 'true'
         env:
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
         run: |
@@ -84,12 +96,14 @@ jobs:
           }
 
       - name: Collect public research attention
+        if: env.HISTORY_ONLY != 'true'
         continue-on-error: true
         run: |
           set -o pipefail
           python -m paper_scout collect-attention | tee research-attention.log
 
       - name: Collect weekly citation snapshots
+        if: env.HISTORY_ONLY != 'true'
         # OpenAlex only, bounded by request and cost caps in config/research.toml. No model
         # inference. Runs before the backfill so newly found current-year papers are exported.
         continue-on-error: true
@@ -101,6 +115,7 @@ jobs:
           python -m paper_scout collect-citations | tee citation-collection.log
 
       - name: Run bounded 45-day backfill
+        if: env.HISTORY_ONLY != 'true'
         env:
           SEMANTIC_SCHOLAR_API_KEY: ${{ secrets.SEMANTIC_SCHOLAR_API_KEY }}
           OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
@@ -115,6 +130,20 @@ jobs:
           python -m paper_scout backfill --track engram --days 45 --no-notify --no-llm | tee paper-scout-backfill-engram.log
           python -m paper_scout build-site --track engram | tee paper-scout-build-site-engram.log
 
+          python -m paper_scout build-feed
+
+      - name: Recover historical submissions and arXiv revisions
+        if: env.HISTORY_ONLY == 'true'
+        timeout-minutes: 20
+        env:
+          DAYS: ${{ github.event_name == 'schedule' && '2' || inputs.historical_days }}
+        run: |
+          set -o pipefail
+          python -m paper_scout.history --days "$DAYS" | tee arxiv-history.log
+          python .github/scripts/check_stored_assessments.py
+          for track in agent_memory deep_research engram; do
+            python -m paper_scout build-site --track "$track" --offline
+          done
           python -m paper_scout build-feed
 
       - name: Measure discovery arrivals
@@ -136,7 +165,7 @@ jobs:
             echo
             echo '```text'
             # Each log is bounded: GitHub drops a step summary over 1 MiB.
-            for log in citation-collection.log discovery-eval-agent-memory.log paper-scout-backfill-agent-memory.log paper-scout-build-site-agent-memory.log *engram.log; do
+            for log in arxiv-history.log citation-collection.log discovery-eval-agent-memory.log paper-scout-backfill-agent-memory.log paper-scout-build-site-agent-memory.log *engram.log; do
               [ -f "$log" ] || continue
               echo "==> $log (last 100 KB) <=="
               tail -c 100000 "$log"

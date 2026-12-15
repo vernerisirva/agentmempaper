@@ -1,0 +1,202 @@
+"""Unpaid arXiv recovery. Only verified submission days advance the calendar."""
+from __future__ import annotations
+
+import argparse
+from collections import defaultdict
+from datetime import UTC, date, datetime, timedelta
+import json
+from pathlib import Path
+from xml.etree.ElementTree import ParseError
+
+from paper_scout.batch_population import identities, _row_identities
+from paper_scout.config import TRACK_SITES, load_config
+from paper_scout.deduplication import canonical_key, normalize_doi
+from paper_scout.fetchers import ArxivFetcher
+from paper_scout.http import HttpClient, HttpRequestError
+from paper_scout.research import SemanticScreen, settings
+from paper_scout.revisions import observe_revision
+from paper_scout.state import PaperStore
+
+START = date(2026, 1, 1)
+END = date(2026, 12, 31)
+MAX_DAYS = 3
+DAY = timedelta(days=1)
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS arxiv_scan_days (
+ day TEXT PRIMARY KEY, checked_at TEXT NOT NULL, attempts INTEGER NOT NULL,
+ complete INTEGER NOT NULL, available INTEGER, retrieved INTEGER NOT NULL,
+ eligible INTEGER, added INTEGER, issue TEXT);
+CREATE TABLE IF NOT EXISTS arxiv_revision_runs (
+ checked_at TEXT PRIMARY KEY, examined INTEGER, eligible INTEGER, added INTEGER,
+ refreshed INTEGER, capped INTEGER, error TEXT);
+"""
+
+
+def plan_days(db, today, limit):
+    """Continue below the oldest attempt. Reserve a slot for the least recent failure."""
+    if not 1 <= limit <= MAX_DAYS:
+        raise ValueError(f"history requires 1 to {MAX_DAYS} days")
+    last = min(END, today - timedelta(days=settings()["discovery"]["recovery_days"]))
+    rows = db.execute("SELECT day,complete FROM arxiv_scan_days ORDER BY checked_at,day").fetchall()
+    attempted = {date.fromisoformat(d) for d, _ in rows}
+    retry = [date.fromisoformat(d) for d, done in rows if not done and date.fromisoformat(d) <= last]
+    missing = [last - i*DAY for i in range((last-START).days+1) if last-i*DAY not in attempted]
+    # New dates age out of the rolling window while the initial sweep is in flight.
+    # Do not let them push January indefinitely out of reach.
+    cursor = min(attempted, default=last+DAY)
+    missing.sort(key=lambda d: d >= cursor)
+    if limit == 1 and rows and rows[-1][1] and retry:
+        return retry[:1]
+    return (missing[:1] + retry[:1] + missing[1:] + retry[1:])[:limit]
+
+
+def _refresh(store, key, paper, match, now):
+    """Update an unambiguous owner in place. Never replace a verdict or infer its version."""
+    with store._connect() as db:
+        row = db.execute("SELECT * FROM papers WHERE canonical_key=?", (key,)).fetchone()
+        if any(a.startswith("arxiv:") and a != "arxiv:" + paper.arxiv_id for a in _row_identities(row)):
+            return None
+        change = observe_revision(db, row, paper, now)
+        if change == "stale":
+            return None
+        topics = set(json.loads(row["research_topics"] or "[]"))
+        if match.decision == "relevant":
+            topics.update(match.tags)
+            db.execute("""UPDATE papers SET research_topics=?,research_score=MAX(COALESCE(research_score,0),?),
+                       relevance_decision='relevant' WHERE canonical_key=?""",
+                       (json.dumps(sorted(topics)), match.score, key))
+        if change == "same":
+            return False
+        db.execute("""UPDATE papers SET title=?,abstract=?,abstract_summary=NULL,authors_json=?,
+                   arxiv_id=?,doi=COALESCE(doi,?),url=?,updated_date=?,last_seen_at=datetime('now')
+                   WHERE canonical_key=?""",
+                   (paper.title, paper.abstract, json.dumps(paper.authors), paper.arxiv_id,
+                    normalize_doi(paper.doi), paper.url, paper.updated_date, key))
+        return True
+
+
+class Catalog:
+    """Resolve all four libraries before writing. A weak title match cannot authorize an edit."""
+
+    def __init__(self, stores, screen):
+        self.stores = stores
+        self.screen = screen
+        self.index = defaultdict(set)
+        for track, store in stores.items():
+            with store._connect() as db:
+                for row in db.execute("""SELECT canonical_key,title,arxiv_id,doi,openalex_id,
+                                      semantic_scholar_id,url FROM papers"""):
+                    for alias in _row_identities(row):
+                        self.index[alias].add((track, row["canonical_key"]))
+
+    def ingest(self, papers, now, source="history"):
+        eligible = added = refreshed = 0
+        for paper in papers:
+            match = self.screen.classify(paper)
+            relevant = match.decision == "relevant"
+            eligible += int(relevant)
+            aliases = identities(canonical_key(paper), title=paper.title, doi=paper.doi,
+                                 arxiv_id=paper.arxiv_id, url=paper.url)
+            strong = set()
+            known = False
+            for alias in aliases:
+                owners = self.index.get(alias, ())
+                known |= bool(owners)
+                if not alias.startswith("title:"):
+                    strong.update(owners)
+            matched = set()
+            if not known and relevant:
+                key = self.stores["agent_memory"].upsert_paper(paper, match)
+                with self.stores["agent_memory"]._connect() as db:
+                    db.execute("UPDATE papers SET recovery_source=? WHERE canonical_key=?", (source, key))
+                matched.add(("agent_memory", key))
+                added += 1
+            elif strong:
+                for track, key in strong:
+                    if track != "computer_vision":
+                        changed = _refresh(self.stores[track], key, paper, match, now)
+                        if changed is not None:
+                            matched.add((track, key))
+                            refreshed += int(changed)
+            if matched:
+                for alias in aliases:
+                    self.index[alias].update(matched)
+        return eligible, added, refreshed
+
+
+def usable(paper, today):
+    return bool(paper.arxiv_id and paper.title.strip() and paper.authors and paper.abstract.strip()
+                and paper.published_date and paper.updated_date
+                and paper.published_date <= paper.updated_date <= today.isoformat())
+
+
+def recover(paths, limit=2, *, observed=None, fetcher=None, screen=None):
+    """Two dates by default. Failed days stay pending and never contribute partial counts."""
+    observed = observed or datetime.now(UTC)
+    today, now = observed.date(), observed.isoformat()
+    # Do not silently deduplicate against an empty replacement store.
+    if set(paths) != set(TRACK_SITES) or not all(Path(p).is_file() for p in paths.values()):
+        raise ValueError("all four restored databases required")
+    stores = {t: PaperStore(p) for t, p in paths.items()}
+    main = stores["agent_memory"]
+    with main._connect() as db:
+        db.executescript(SCHEMA)
+        planned = plan_days(db, today, limit)
+    catalog = Catalog(stores, screen or SemanticScreen())
+    fetcher = fetcher or ArxivFetcher(HttpClient(timeout_seconds=15, retries=1, min_interval_seconds=3.1))
+    report = {"days": []}
+    provider_error = False
+    for day in planned:
+        with main._connect() as db:
+            row = db.execute("SELECT attempts FROM arxiv_scan_days WHERE day=?", (day.isoformat(),)).fetchone()
+        attempt = 1 + (row[0] if row else 0)
+        result = fetcher.submission_day(day, 250, min(16, 4 * attempt))
+        retrieved = len(result.candidates)
+        complete = (not result.incomplete and not result.page_error and result.available == retrieved
+                    and result.raw_count == retrieved and len({p.arxiv_id for p in result.candidates}) == retrieved
+                    and all(usable(p, today) and p.published_date == day.isoformat() for p in result.candidates))
+        eligible = added = None
+        issue = None
+        if complete:
+            eligible, added, _ = catalog.ingest(result.candidates, now)
+        else:
+            issue = result.page_error or ("page_limit" if result.page_limit_reached else "unverified_count_or_metadata")
+        with main._connect() as db:
+            db.execute("INSERT OR REPLACE INTO arxiv_scan_days VALUES(?,?,?,?,?,?,?,?,?)",
+                       (day.isoformat(), now, attempt, complete, result.available, retrieved, eligible, added, issue))
+        report["days"].append(dict(day=day.isoformat(), complete=complete, available=result.available,
+                                  retrieved=retrieved, eligible=eligible, added=added, issue=issue))
+        if result.page_error and result.page_error not in ("ValueError", "ParseError"):
+            provider_error = True
+            break
+
+    if provider_error:
+        revision = dict(error="skipped_after_provider_error")
+    else:
+        try:
+            # Overlap the last three update dates, including old and cross-year work.
+            result = fetcher.revisions(today - 7*DAY, today - 3*DAY)
+        except (HttpRequestError, ValueError, ParseError) as exc:
+            revision = dict(error=type(exc).__name__)
+        else:
+            candidates = [p for p in result.candidates if usable(p, today)]
+            eligible, added, refreshed = catalog.ingest(candidates, now, "revision")
+            revision = dict(examined=len(candidates), eligible=eligible, added=added,
+                            refreshed=refreshed, capped=result.incomplete)
+    with main._connect() as db:
+        db.execute("INSERT OR REPLACE INTO arxiv_revision_runs VALUES(?,?,?,?,?,?,?)",
+                   (now, *(revision.get(k) for k in ("examined","eligible","added","refreshed","capped","error"))))
+    report["revisions"] = revision
+    return report
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--days", type=int, default=2, choices=range(1, MAX_DAYS+1))
+    args = parser.parse_args()
+    paths = {t: load_config(track_id=t).sqlite_path for t in TRACK_SITES}
+    result = recover(paths, args.days)
+    print(json.dumps(result, indent=2))
+    if result["revisions"].get("error") or any(not d["complete"] for d in result["days"]):
+        print("::warning::Incomplete arXiv recovery. Verified progress retained and unfinished dates will be retried.")

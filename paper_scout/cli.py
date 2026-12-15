@@ -6,6 +6,7 @@ import logging
 import os
 import re
 import sys
+from collections.abc import Iterable
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
@@ -18,6 +19,7 @@ from paper_scout.config import ACTIVE_TRACKS, TRACK_CONFIG_PATHS, load_config
 from paper_scout.discovery_evaluation import evaluate_discovery, write_discovery_report
 from paper_scout.digest import write_digest
 from paper_scout.evaluation import evaluate_relevance_examples, relevance_fixture_examples, write_relevance_report
+from paper_scout.export_index import expand_reference
 from paper_scout.fetchers import ArxivFetcher, OpenAlexFetcher, SemanticScholarFetcher
 from paper_scout.models import ClassificationResult, PaperCandidate
 from paper_scout.relevance import classify_with_rules, explain_rule_matches
@@ -904,7 +906,8 @@ def _explain_paper(args: argparse.Namespace, config) -> int:
     if not data_path.exists():
         print(f"papers data not found: {data_path}")
         return 1
-    papers = json.loads(data_path.read_text(encoding="utf-8"))
+    papers = (expand_reference(row, data_path.parent.parent)
+              for row in json.loads(data_path.read_text(encoding="utf-8")))
     paper = _find_generated_paper(papers, arxiv_id=args.arxiv_id, doi=args.doi, title=args.title)
     if paper is None:
         print("paper not found")
@@ -929,7 +932,7 @@ def _explain_paper(args: argparse.Namespace, config) -> int:
     return 0
 
 
-def _find_generated_paper(papers: list[dict[str, object]], arxiv_id: str | None, doi: str | None, title: str | None) -> dict[str, object] | None:
+def _find_generated_paper(papers: Iterable[dict[str, object]], arxiv_id: str | None, doi: str | None, title: str | None) -> dict[str, object] | None:
     title_query = title.lower() if title else None
     doi_query = doi.lower() if doi else None
     for paper in papers:

@@ -321,7 +321,9 @@ jobs:
         run: python -m paper_scout.export_index pages
 
       - name: Validate generated schemas, links, and runtime exclusion
-        run: python .github/scripts/check_paper_scout_site.py
+        run: |
+          python .github/scripts/check_paper_scout_site.py
+          python -m paper_scout.export_index measure
 
       # A published site or report must never carry state. This is the last line of
       # defence before anything becomes public.
@@ -349,7 +351,7 @@ jobs:
         run: python .github/scripts/write_run_summary.py
 
       - name: Upload reports and logs
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: paper-scout-reports

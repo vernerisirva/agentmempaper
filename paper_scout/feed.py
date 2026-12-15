@@ -14,6 +14,7 @@ from string import Template
 
 from paper_scout.batch_population import identities
 from paper_scout.dates import leaderboard_publication
+from paper_scout.export_index import expand_reference
 from paper_scout.config import ACTIVE_TRACKS, TRACK_SITES, load_config
 from paper_scout.operational_eligibility import TECHNICAL_OUTCOMES
 from paper_scout.operational_run import select_operational_candidates, ResearchScreenUnavailable
@@ -47,6 +48,7 @@ def grouped_exports(root, allow_partial=False):
         if allow_partial and track != "agent_memory" and not path.exists():
             continue
         for row in json.loads(path.read_bytes()):
+            row = expand_reference(row, path.parent.parent)
             # Fresh exports carry only identifiers bound before any title-only
             # dashboard merge. Historical exports can vouch for their own key.
             aliases = row.get("feed_identities") or identities(row["canonical_id"])

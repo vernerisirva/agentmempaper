@@ -37,7 +37,8 @@ class UnifiedLibraryTests(unittest.TestCase):
         self.assertEqual(assessment_status(dict(scientific, status="pass"), [])[0], "historical")
         self.assertEqual(assessment_status(blank, [{"queued": True, "retry": "adjudication_deferred"}]),
                          ("queued", "Awaiting second AI review"))
-        self.assertEqual(len(STATUS), 8)
+        self.assertEqual(set(STATUS), {"queued", "discovered", "inconclusive", "insufficient",
+                                       "historical", "screened", "unavailable", "held", "revised"})
 
     def test_redirects_keep_detail_and_archive_urls(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -2745,7 +2745,7 @@ def _library_paper_card(
 
 
 def _assessment_label(paper: LibraryPaper) -> str:
-    if paper.quality_earlier_revision:
+    if getattr(paper, "quality_earlier_revision", False):
         return "Earlier version assessed. Current revision unreviewed."
     if paper.quality_status == "pass":
         # A pass is two language models reading the manuscript, not peer review. Passes

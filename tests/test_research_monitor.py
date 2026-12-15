@@ -364,6 +364,10 @@ class ResearchMonitoringTests(unittest.TestCase):
         self.assertTrue(entry["passed"])
         self.assertEqual(entry["detail"], "deep-research/papers/result.html")
         self.assertEqual(entry["trend"], {})
+        revised = dict(assessed, assessment_earlier_revision=True)
+        [updated] = feed_entries([[("agent_memory", row), ("deep_research", revised)]], {})
+        self.assertEqual(updated["status_key"], "revised")
+        self.assertFalse(updated["passed"])
         baseline = assessed["scholarly_quality"]
         for change in ({"verified_promotion": False}, {"verified_promotion": "true"}, {"gate_version": "scientific-gate-v1"},
                        {"assessment_version": None}, {"assessment_scope": "metadata_only"}, {"full_text_assessed": False},

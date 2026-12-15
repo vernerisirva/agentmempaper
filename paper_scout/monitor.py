@@ -52,7 +52,8 @@ def expand_related(ids):
     return len(papers), papers
 
 
-def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, observed=None):
+def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, observed=None,
+                paper_id=None):
     config = settings()["discovery"]
     days = config["daily_days"] if days is None else days
     if not 1 <= days <= config["recovery_days"]:
@@ -60,10 +61,22 @@ def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, o
     observed = observed or datetime.now(UTC)
     end = observed.date()
     start = end - timedelta(days=days - 1)
+    if paper_id is not None:
+        # A manual lookup replaces the window, never expands it for other routes.
+        if routes is not None or not re.fullmatch(r"arxiv:[0-9]{4}\.[0-9]{4,5}", paper_id):
+            raise ValueError("Specify exactly one unversioned arxiv:YYMM.NNNNN identifier")
+        identity = paper_id.removeprefix("arxiv:")
+        paper = ArxivFetcher().fetch_by_id(identity)
+        if (not paper or paper.arxiv_id != identity or not paper.title.strip() or not paper.authors
+                or not paper.abstract.strip() or paper.publication_date_precision != "day"
+                or not paper.published_date or not paper.updated_date
+                or not paper.published_date <= paper.updated_date <= end.isoformat()):
+            raise ValueError("Missing, mismatched or incomplete arXiv metadata")
+        routes = [("arxiv-id", paper_id, lambda: (1, [paper]))]
     cache_enabled = screen is None
     screen = screen or SemanticScreen()
     store = PaperStore(path)
-    run = store.start_run(days)
+    run = store.start_run(days if paper_id is None else 0)
     with store._connect() as db:
         # Attention recorded earlier counts as well, as it does at the assessment re-screen.
         attended = attended_keys(db)
@@ -113,8 +126,9 @@ def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, o
         for paper in papers:
             if not paper.title.strip():
                 continue
-            if provider != "huggingface" and not start.isoformat() <= (paper.published_date or "")[:10] <= end.isoformat():
-                continue
+            if paper_id is None and provider != "huggingface":
+                if not start.isoformat() <= (paper.published_date or "")[:10] <= end.isoformat():
+                    continue
             signature = (paper.title, paper.abstract)
             if signature not in by_text:
                 digest = sha256(version + json.dumps(signature).encode()).digest() if cache_enabled else None
@@ -176,13 +190,18 @@ def run_monitor(path, days=None, *, routes=None, screen=None, audit_path=None, o
                 db.executemany("INSERT OR REPLACE INTO monitor_screen_cache VALUES(?,?,?)",
                                [(key,value,end.isoformat()) for key,value in new_cache.items()])
         complete = any("error" not in q for q in queries)
+        if paper_id is not None:
+            # The downstream reviewed shortlist uses exact canonical keys. A different
+            # key (e.g. DOI) or a topical rejection must never start paid work.
+            complete = audit.get(paper_id, {}).get("decision") == "relevant"
         store.finish_run(run, sum(counts.values()), len(created), 0, "ok" if complete else "failed")
     except Exception:
         store.finish_run(run, sum(counts.values()), len(created), 0, "failed")
         raise
     if audit_path:
         Path(audit_path).write_text(json.dumps(list(audit.values()), ensure_ascii=False))
-    return {"start": start.isoformat(), "end": end.isoformat(), "observed_at": observed.isoformat(),
+    return {"start": start.isoformat() if paper_id is None else None, "end": end.isoformat(),
+            "requested_paper": paper_id, "observed_at": observed.isoformat(),
             "run_id": run, "source_counts": dict(counts), "unique": len(audit), "new_relevant": len(created),
             "new_library_papers":len(created), "screened_texts":len(by_text),
             "unchanged_screen_results_reused":cache_hits,

@@ -106,6 +106,60 @@ class ResearchMonitoringTests(unittest.TestCase):
                 self.assertEqual(label, day.isoformat())
                 self.assertEqual(fetch.args, (day, 250, 4))
 
+    def test_requested_arxiv_uses_normal_topical_screen_outside_window(self):
+        paper = PaperCandidate("Scaling and compression", ["A"], "Reconstruction fidelity",
+                               "arxiv", "2602.09789", arxiv_id="2602.09789",
+                               published_date="2026-02-10", publication_date_precision="day",
+                               updated_date="2026-10-30")
+        screen = Mock()
+        screen.classify.return_value = ClassificationResult(
+            97, "relevant", "Scaling", ["Foundational advances"], classifier="research")
+        with tempfile.TemporaryDirectory() as tmp, patch(
+                "paper_scout.monitor.ArxivFetcher.fetch_by_id", return_value=paper) as fetch:
+            path = Path(tmp) / "monitor.db"
+            daily = run_monitor(path, 30, screen=screen, observed=DAY,
+                                routes=[("arxiv", "listing", lambda: (1, [paper]))])
+            self.assertEqual(daily["unique"], 0)
+            screen.classify.assert_not_called()
+            for new in (1, 0):
+                result = run_monitor(path, paper_id="arxiv:2602.09789", observed=DAY, screen=screen)
+                self.assertTrue(result["ok"])
+                self.assertEqual(result["new_library_papers"], new)
+                fetch.assert_called_with("2602.09789")
+                screen.classify.assert_called_with(paper)
+            [saved] = _refresh_rule_classifications(_load_library_papers(path))
+            self.assertEqual((saved.published_date, saved.research_topics, saved.quality_status),
+                             ("2026-02-10", ["Foundational advances"], "not_assessed"))
+            with PaperStore(path)._connect() as db:
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM paper_quality_assessments").fetchone()[0], 0)
+                self.assertEqual(db.execute("SELECT DISTINCT search_term FROM sightings").fetchone()[0],
+                                 "arxiv:2602.09789")
+
+    def test_requested_arxiv_fails_closed_before_assessment(self):
+        paper = PaperCandidate("Example", ["A"], "Abstract", "arxiv", "2602.09789",
+                               arxiv_id="2602.09789", published_date="2026-02-10",
+                               publication_date_precision="day", updated_date="2026-10-30")
+        screen = Mock()
+        with tempfile.TemporaryDirectory() as tmp, patch("paper_scout.monitor.ArxivFetcher.fetch_by_id") as fetch:
+            path = Path(tmp) / "monitor.db"
+            for key in ("", "automatic", "arxiv:2602.09789 arxiv:2602.09790", "arxiv:2602.09789v4"):
+                with self.assertRaises(ValueError):
+                    run_monitor(path, paper_id=key, screen=screen)
+            fetch.assert_not_called()
+            for wrong in (None, replace(paper, arxiv_id="2602.11111"), replace(paper, abstract=""),
+                          replace(paper, updated_date="2027-01-01")):
+                fetch.return_value = wrong
+                with self.assertRaises(ValueError):
+                    run_monitor(path, paper_id="arxiv:2602.09789", screen=screen, observed=DAY)
+            screen.classify.assert_not_called()
+            fetch.return_value = paper
+            screen.classify.return_value = ClassificationResult(5, "irrelevant", "Outside scope")
+            self.assertFalse(run_monitor(path, paper_id="arxiv:2602.09789", screen=screen, observed=DAY)["ok"])
+            self.assertEqual(PaperStore(path).paper_count(), 0)
+            fetch.return_value = replace(paper, doi="10.1234/other")
+            screen.classify.return_value = ClassificationResult(91, "relevant", "Scaling")
+            self.assertFalse(run_monitor(path, paper_id="arxiv:2602.09789", screen=screen, observed=DAY)["ok"])
+
     def test_daily_route_discovers_self_edits_and_survives_another_provider_outage(self):
         http = Mock()
         item = {"id": "2611.21885v3", "title": FIXTURES[0]["title"], "summary": FIXTURES[0]["abstract"],

@@ -41,7 +41,9 @@ def main(argv: list[str] | None = None) -> int:
     subparsers.add_parser("collect-attention", help="Collect bounded public leaderboard observations")
     subparsers.add_parser("collect-citations", help="Collect weekly OpenAlex citation snapshots (no model inference)")
     monitor = subparsers.add_parser("monitor", help="Screen broad scholarly and Daily Papers listings locally")
-    monitor.add_argument("--days", type=int, help="Listing window, from 1 through 30 days (default 7)")
+    listings = monitor.add_mutually_exclusive_group()
+    listings.add_argument("--days", type=int, help="Listing window, from 1 through 30 days (default 7)")
+    listings.add_argument("--paper-id", help="Screen one exact arxiv:YYMM.NNNNN record outside the listing window")
     monitor.add_argument("--audit", type=Path, help="Write an isolated bibliographic evaluation sample")
     feed = subparsers.add_parser("build-feed", help="Build unified index from the active public libraries")
     feed.add_argument("--docs-dir", type=Path, default=Path("docs"))
@@ -196,7 +198,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if report["status"] != "failed" else 1
     if args.command == "monitor":
         from paper_scout.monitor import run_monitor
-        report = run_monitor(config.sqlite_path, args.days, audit_path=args.audit)
+        report = run_monitor(config.sqlite_path, args.days, audit_path=args.audit, paper_id=args.paper_id)
         print(json.dumps(report, indent=2))
         return 0 if report["ok"] else 1
     if args.command == "build-feed":

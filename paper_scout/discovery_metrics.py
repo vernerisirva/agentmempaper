@@ -139,6 +139,8 @@ def main(phase):
                 source_failures=dict(Counter(q["source"] for q in queries if q["status"] == "failed")))
         report["specialist_discovery"] = specialist
     if monitor:
+        if monitor.get("requested_paper"):
+            report["requested_paper"] = monitor["requested_paper"]
         report.update(arxiv_days=[q for q in monitor["queries"] if q["source"]=="arxiv"],
                       retrieved_unique=monitor["unique"], relevant_candidates=monitor["decisions"].get("relevant",0),
                       capped_queries=monitor["capped_queries"], source_failures=monitor["source_failures"],

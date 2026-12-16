@@ -2,11 +2,11 @@
 
 - **CI mode:** True
 - **Sources attempted:** 3
-- **Sources succeeded:** 2
-- **Sources failed:** 1
-- **Raw records:** 275
-- **Candidates fetched:** 126
-- **Unique papers:** 124
+- **Sources succeeded:** 3
+- **Sources failed:** 0
+- **Raw records:** 300
+- **Candidates fetched:** 153
+- **Unique papers:** 150
 - **State initialized:** True
 - **Idempotency passed:** True
 
@@ -17,7 +17,7 @@
 - Status: Success
 - Queries attempted: 4
 - Raw records: 100
-- Converted candidates: 50
+- Converted candidates: 52
 - Sample title: Connecting the Dots: Turning Video Collections into Illustrated Learning Reports
 - Sample source ID: 2612.21700
 - Sample URL: https://arxiv.org/abs/2612.21700v1
@@ -26,16 +26,15 @@
 
 ### openalex
 
-- Status: Failed
+- Status: Success
 - Queries attempted: 4
-- Raw records: 75
-- Converted candidates: 75
+- Raw records: 100
+- Converted candidates: 100
 - Sample title: Once Generated, Many Times Served: Characterizing and Exploiting Content Recycling in Deep Research Agent Inference
 - Sample source ID: W7248791526
 - Sample URL: https://arxiv.org/abs/2612.09298
 - Sample published date: 2026-12-06
 - Abstract: yes
-- Error: HTTP/API error: http error for https://api.openalex.org/works?search=automated+literature+review&filter=from_publication_date%3A2026-12-02&per-page=25: request failed after 3 attempts: HTTP Error 429: Too Many Requests
 
 ### semantic_scholar
 
@@ -52,9 +51,9 @@
 
 ## Decisions
 
-- relevant: 22
-- maybe: 11
-- irrelevant: 91
+- relevant: 25
+- maybe: 13
+- irrelevant: 112
 
 ## Top Relevant Or Maybe Papers
 
@@ -65,15 +64,15 @@
 - **The Development of AI Scientist Systems and the (Im)possibility of Automating Social Science Research** (relevant, 93/100): Studies AI-scientist or scientific-discovery agents. https://doi.org/10.5281/zenodo.25120122
 - **Statistical Guarantees for AI Scientists: Error Control for Hierarchical Claims Judged by Language Models** (relevant, 93/100): Studies AI-scientist or scientific-discovery agents. https://doi.org/10.5281/zenodo.25178122
 - **Scientific Research Automation and AI Scientists** (relevant, 93/100): Studies AI-scientist or scientific-discovery agents. https://doi.org/10.1007/979-8-8688-2909-3_12
-- **ResearchWorld: Evaluating and Improving AI Research Agents** (relevant, 93/100): Studies AI-scientist or scientific-discovery agents. https://arxiv.org/abs/2612.09905v3
+- **ResearchWorld: Evaluating and Improving AI Research Agents** (relevant, 93/100): Studies AI-scientist or scientific-discovery agents. https://arxiv.org/abs/2612.09905v4
 - **ResearchWorld: Evaluating and Improving AI Research Agents** (relevant, 93/100): Studies AI-scientist or scientific-discovery agents. http://hdl.handle.net/10754/712988
 - **R3Trace: Inspectable Long-Context Reasoning with Evidence Attribution** (relevant, 93/100): Studies autonomous or deep research agents. https://arxiv.org/abs/2612.18709v1
 
 ## Source Failures
 
-- openalex (HTTP/API error) for `automated literature review`: http error for https://api.openalex.org/works?search=automated+literature+review&filter=from_publication_date%3A2026-12-02&per-page=25: request failed after 3 attempts: HTTP Error 429: Too Many Requests
+- None
 
 ## Deduplication Examples
 
+- arxiv:2612.23943: arxiv:2612.23943, arxiv:2612.23943, arxiv:2612.23943
 - doi:10.48550/arxiv.2612.04936: openalex:W7242543179, openalex:W7242543179
-- doi:10.48550/arxiv.2612.09905: openalex:W7248864468, openalex:W7248864468

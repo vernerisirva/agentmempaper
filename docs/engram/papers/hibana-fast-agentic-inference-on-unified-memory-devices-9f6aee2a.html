@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/hibana-fast-agentic-inference-on-unified-memory-devices-9f6aee2a.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Hibana: Fast Agentic Inference on Unified-Memory Devices</h1>
           <p class="hero-copy">Yahya Emara, Chi-Chih Chang, Anthony Fei, Ahmed F. AbouElhamayed, Chong-Yan Chen, Hung-Yueh Chiang, Kai-Chiang Wu, Mohamed S. Abdelfattah</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,470 @@
             <p>Local AI promises capable personal assistants that run on users&#x27; own devices, keeping data and computation under their control. Open-weight models that fit on local devices can now handle practical tasks such as coding. Yet current inference engines fall short. Popular engines such as vLLM and SGLang target datacent...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a substantial, innovative systems contribution targeted at the hardware bottlenecks of unified-memory SoCs. The techniques are fully motivated, rigorously implemented, and evaluated with appropriate systems baselines and downstream quality checks.</p>
+      <p>The authors document the lossy nature of low-bit quantization, expert sharing, and relaxed verification, noting small score drops on downstream benchmarks. They also clarify that agentic replays measure serving throughput on recorded execution traces rather than autonomous problem-solving accuracy.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T15:24:55.075891+00:00.</p>
+        <p>Coverage: 75559 of 75559 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Local AI promises capable personal assistants that run on users&#x27; own devices, keeping data and computation under
+their control. Open-weight models that fit on local devices can now handle practical tasks such as coding. Yet
+current inference engines fall short. Popular engines such as vLLM and SGLang target datacenter GPUs with
+dedicated host memory, while local engines underuse the memory hierarchy of unified-memory devices. We
+present Hibana, an inference engine for unified-memory devices that co-optimizes model representation, memory
+management, and decoding strategy.Model surgery, the process of editing a trained model&#x27;s architecture to suit its
+hardware, changes how the model computes, shrinking its memory footprint and data movement.Unified-memory
+managementpreserves each agent&#x27;s state across turns, so long-running agents can resume instantly instead of
+recomputing their </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state.Adaptive speculationgenerates several tokens per step. Hibana codesigns these features
+around the shared memory capacity and limited bandwidth of unified-memory systems-on-chip to support local
+multi-agent workloads. On a single DGX Spark serving Qwen and Nemotron models of up to 125B parameters,
+Hibana completes up to 3.4× more agentic tasks per hour and delivers up to 3.9× higher decoding throughput
+than other established frameworks such as vLLM, NVIDIA Flare, llama.cpp, and TensorFold. Code is available at
+https://github.com/sharar-project/hibana.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with increasing batch size in our mea-
+surements. vLLM and SGLang (Kwon et al., 2023; Zheng
+et al., 2024) primarily target datacenter GPUs, while recent
+local systems such as NVIDIA Flare (NVIDIA, 2026a) and
+TensorFold (TensorFold Contributors, 2026) support agentic
+workloads but leave opportunities to improve expert-weight
+reuse and session management.
+We presentHibana, an inference engine designed for con-
+current agentic workloads on unified-memory devices. Hi-
+bana jointly optimizes model representation, memory man-
+agement, and decoding to reduce memory traffic per ac-
+cepted token. The contributions of Hibana are threefold:
+• Model surgery.We definemodel surgeryas edit-
+ing a trained model&#x27;s architecture to suit its hardware.
+Specifically, we introduce expert sharing, which se-
+lects a shared set of experts per layer for batched de-
+coding and verification, and a two-bit draft </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>head with
+FP8 rescoring, which cuts each draft step&#x27;s head read
+from about 640 MB to about 180 MB. We also reduce
+model-weight traffic by encoding routed experts and
+dense-layer decode copies as three-bit FP8-codebook
+indices for FP8 tensor-core execution.
+• Unified memory management.We design anSSD
+session cachethat preserves agents&#x27; KV , recurrent, and
+draft states across turns using a small, fixed staging
+buffer. INT8 recurrent states shrink every session Hi-
+bana keeps, andEngram offloadingserves large em-
+bedding tables from the SSD.
+• Adaptive speculation.We adapt MTP draft lengths
+using recent acceptance rates, subject to batch-level
+execution constraints (adaptive drafting), and adapt the
+number of diffusion-drafted tokens verified on dense
+models (adaptive verification). We also optionally ac-
+cept draft tokens that the target ranks near its top predic-
+tion (relaxed </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>verification), bounding the amplification
+of next-token probabilities.
+We evaluate Hibana on a single NVIDIA DGX Spark us-
+ing Qwen3.8-27B (Qwen Team, 2026a), Qwen3.8-Flash-
+Next (Qwen Team, 2026b), Nemotron-3.5-Bolt (NVIDIA,
+2026b), and Nemotron-3.5-Super (NVIDIA, 2026c). We
+measure agentic tasks completed per hour alongside de-
+coding throughput and time to first token. Compared with
+vLLM, Flare, llama.cpp, and TensorFold, Hibana completes
+up to 3.4× more agentic tasks per hour and achieves up to
+3.9×higher decoding throughput (Figure 2).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KV NVFP4
+SSM state INT8
+draft
+Unified Memory
+Unified memory CPU + GPU
+weights Engram KV + state staging
+NVMe SSD
+Engram tables sessionsKV + state + draft
+lookup save / restore
+Adaptive Speculation
+draft adaptive drafting
+MTP adaptive drafting
+DFlash2 adaptive verification
+verify
+6 experts 2 experts
+expert sharing
+accept ≈ relaxed verification
+llama.cpp vLLM Flare TensorFold Hibana (Ours)
+0
+40
+80
+120
+33 38 42 49
+103
+2.1×
+(a) Single-User Decode (tokens/s)
+0
+300
+600
+900
+66
+N=8 146
+N=16 205N=32 184N=16
+794
+N=64
+3.9×
+(b) Peak Decode Throughput (tokens/s)
+0
+50
+100
+150
+29
+49 37 34
+150
+3.1×
+(c) Agentic Tasks, 16 Agents (tasks/hour)
+Figure 2. Hibana serving Qwen3.8-Flash-Next on one DGX Spark. (Top.) Hibana&#x27;s model surgery, unified-memory management, and
+adaptive speculation (Section 3). (Bottom.) (a) decode speed for a single user, (b) peak decode throughput at each engine&#x27;s best batch </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>size,
+and (c) agentic tasks completed per hour with 16 agents. Speedups are over the strongest baseline.
+with expert sharing (§3.1.1).
+Challenge 3. Drafting cost and varying acceptance.Ac-
+ceptance varies across prompts and requests, so a fixed draft
+length either wastes drafting and verification or leaves ac-
+ceptable tokens undrafted. Drafting is also not free on a
+bandwidth-bound device, because even a small draft module
+reads a full-vocabulary output head at every step. Hibana
+addresses this with adaptive speculation (§3.3) and a two-bit
+draft head (§3.1.2).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A standard MoE router selects the top- k experts for each
+token independently, so a batch of R tokens can read up to
+min(E, kR)distinct experts from a layer with E experts,
+and large batches and speculative verification read many
+expert matrices with little reuse. Hibana instead selects one
+shared expert set during decode and verification. Each token
+is guaranteed its topg experts, and the rest of the budget goes
+to the experts with the most routing mass, the router weight
+summed over the tokens whose original top-k includes them.
+Each token then uses up to k of its own candidates that are
+in the shared set and renormalizes their weights (Figure 3),
+so it can use an expert selected for another token without
+adding another expert read. Expert sharing is separate from
+the model&#x27;s always-active shared expert.
+ForNrequests, the budget is
+B(N) = min(Bmax,max(B min, αN)),(1)
+where α is the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Accuracy is the paired change
+on GSM8K, HumanEval, GPQA, and RULER v2 32K relative to
+the first row. Hibana usesg= 2at these batch sizes.
+Tokens/s Accuracy
+Selectiong16 req. 64 req. (pp)
+Standard 10 330 702 –
+No cap 5 412 765−0.3
+Cap 64 3 488 818−0.5
+Cap 64 2 550 865 −0.8
+Cap 64 1 597 984−1.8
+(α= 12, Bmin = 16, and Bmax = 64on Flash-Next, where
+each token routes to k= 10 of E= 512 experts). The bud-
+get grows with the number of requests but not with the
+verification length, and g shrinks as the batch grows so that
+the guarantees alone do not fill the budget. If the guaranteed
+experts alone exceed B(N) , the layer keeps them, so the
+budget is a target rather than a hard cap. MoE-Spec (Mc-
+Danel et al., 2026) caps the experts each layer loads dur-
+ing speculative verification, and Lynx (Gupta et al., 2024)
+remaps low-affinity token-to-expert assignments within a
+batch. Unlike both, expert </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3.8-Flash-Next. Legend
+values are overall agreement.
+guarantee is faster still but loses 1.8 points on average. The
+minimum budget Bmin = 16comes from a single request.
+With 12 experts, GSM8K fell by 4.7 points, and with 16 by
+0.3 points, within noise. Appendix A gives model-specific
+details.
+Expert sharing also lowers the marginal cost of verifying
+more draft tokens, because they can reuse experts already
+read for the batch. This is codesigned with the adaptive
+speculation policies in §3.3.1.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hibana drafts with the model&#x27;s own multi-token prediction
+(MTP) head (Gloeckle et al., 2024), a small module trained
+with the target that predicts the next tokens autoregressively
+from the target&#x27;s hidden state, or, for Qwen3.8-27B, with
+DFlash2 (Inco AI, 2026), a diffusion draft model that pro-
+poses a block of tokens in one parallel step. Each MTP draft
+step projects a hidden state onto a vocabulary of about 249k
+tokens, and reading the FP8 output head for this projection
+costs about 640 MB per step in terms of memory footprint.
+Hibana instead ranks every token with a two-bit copy of the
+head (171 MiB), keeps the 16 highest-scoring candidates,
+and rescores only those with the matching rows of the tar-
+get&#x27;s FP8 head, about 40 KB. The draft emits the candidate
+with the best FP8 score. The two-bit copy uses the codebook
+format and kernels that Hibana uses for its three-bit </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hibana stores routed experts, and a decode copy of each
+dense projection, as three-bit indices into an eight-entry FP8
+(E4M3) codebook. Each group of 32 weights has an E4M3
+scale and each output row an FP32 scale, so the indices and
+group scales take 3.25 bits per weight, 72% of NVFP4&#x27;s 4.5.
+Hibana fits the indices and scales to calibration activations
+with GPTQ-style updates (Frantar et al., 2023), then recali-
+brates the dense decode copies against the original model
+to preserve quality. Codebook formats for LLM weights
+have been studied before (Park et al., 2022; Tseng et al.,
+2024; Guo et al., 2024), and Hibana executes this format
+on FP8 tensor cores. Its kernels store the packed bits in the
+order tensor-core instructions consume them, expand them
+in registers into FP8 operands without a separate dequan-
+tization pass, and multiply them by FP8 activations with
+FP32 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>accumulation.
+The precision depends on the layer and the batch. Three-bit
+experts replace the NVFP4 copies at every batch size, prefill
+included, which reduces both memory and weight traffic.
+Dense projections keep their FP8 or NVFP4 matrices for
+prefill and add a three-bit copy, at some memory cost, for
+calls of at most 128 tokens such as decode and verification.
+Table 2 compares our three-bit MoE kernel with FlashInfer&#x27;s
+CUTLASS NVFP4 fused-MoE kernel. It is 1.20–1.36 ×
+faster from 512 to 2k tokens, close to the 1.38 × ratio of
+their bits per weight, and 1.06× faster at our 4k-token prefill
+chunk.
+Table 2. Latency of one Flash-Next MoE layer, Hibana&#x27;s three-bit
+kernel vs. FlashInfer&#x27;s CUTLASS NVFP4 fused-MoE kernel.
+Tokens Three-bit (ms) CUTLASS NVFP4 (ms) Speedup
+512 4.90 6.681.36×
+1k 5.53 7.221.30×
+2k 6.84 8.241.20×
+4k 9.90 10.531.06×</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To resume an inactive agent, the inference engine needs its
+KV pages, its recurrent state, and the draft model&#x27;s state;
+we call this bundle asession. Inactive agent states occupy
+capacity that active requests need, yet evicting them forces
+repeated prefill, which is costly especially on local devices.
+Hibana stores its prefix cache in unified memory (L1) and
+uses the SSD as an L2 cache. We call the cache that keeps
+sessions on the SSD theSSD session cache.
+On a server or PC, the GPU has its own memory, and host
+DRAM is a separate, usually larger pool. Tiered KV caches
+therefore use host DRAM as a second tier that holds a copy
+of the GPU&#x27;s KV cache; SGLang&#x27;s HiCache, for example,
+sizes it at twice the GPU pool by default (SGLang Contribu-
+tors, 2026) (Figure 5a). On GB10, the CPU and GPU share
+one 128 GB memory, so Hibana uses the SSD directly as
+the second tier session cache.
+Hibana </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each recurrent layer of a hybrid model summarizes all ear-
+lier tokens in a fixed-size state matrix, which every decode
+step reads and updates. Hibana keeps a snapshot of this state
+for every saved session, for every subagent that branches
+from a shared prefix, and for every speculative candidate
+under verification, so at full precision these snapshots grow
+with the number of agents. Hibana therefore stores recurrent
+state in INT8 using LeapQuant (Pan et al., 2026b), which
+builds on earlier quantization of state-space models (Chi-
+ang et al., 2024; 2025); Nemotron 3 Ultra likewise caches
+its recurrent state in INT8 (NVIDIA, 2026d). Quantizing
+the state after every token would compound rounding er-
+ror, so LeapQuant quantizes it only once per window of
+tokens. At the start of a window, the state is stored as an
+INT8 matrix with its scales, and its largest outlier entries
+are kept </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hibana: Fast Agentic Inference on Unified-Memory Devices
+Adaptive drafting for AR draft models.Prior work
+adapts the draft length with a learned stopping predic-
+tor (Huang et al., 2024) or with dynamic draft trees (Li et al.,
+2024). Choosing the draft length before drafting avoids both
+the draft steps and their verification when acceptance is un-
+likely. For MTP, Hibana maintains a per-request acceptance
+rate q, an exponentially smoothed ratio of accepted draft
+tokens to tested positions, where a rejected round counts the
+accepted tokens and the first rejected position as tested. The
+desired draft length is
+d⋆ = arg max
+1≤d≤dmax
+Pd
+j=0 qj
+1 +c(d−1) ,(2)
+where dmax is a cap that depends on the batch size. The
+numerator is the expected number of emitted tokens, includ-
+ing the target&#x27;s additional token, assuming each position
+is accepted independently with probability q. The </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Using mea-
+sured latencies of the CUDA graphs that verify each prefix
+length and an estimate of the remaining round overhead, the
+policy selects the prefix length for each request that maxi-
+mizes expected emitted tokens per unit of time. Requests
+Table 3. Decode speedup of adaptive drafting over a fixed draft
+length (MTP on Qwen3.8-Flash-Next) and of adaptive verification
+over verifying the full draft (DFlash2 on Qwen3.8-27B).
+Policy Requests Speedup
+Adaptive drafting 11.16×
+41.05×
+Adaptive verification 81.13×
+161.28×
+with different prefix lengths are packed into one verification
+pass, so a confident request verifies more tokens than an
+uncertain one. Periodic rounds that verify the full block
+keep the estimates for later positions fresh.
+This policy applies to greedy batches without grammar
+constraints. Sampled batches choose a shared verification
+length before drafting, so the choice </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Exact speculative sampling can reject a draft token even
+when the target considers it plausible, reducing the number
+of tokens produced per round. Medusa&#x27;s typical accep-
+tance (Cai et al., 2024), Judge Decoding (Bachmann et al.,
+2025), and loosely speculative decoding (Li et al., 2025)
+accept such drafts beyond an exact match. We introduce a re-
+laxation parameter s≥0 to control this tradeoff. Let p and
+q denote the target and draft sampling distributions at the
+current history. For an eligible draft token y∼q , the accep-
+tance probability is as(y) = min (1, esp(y)/q(y)). Setting
+s= 0 recovers exact speculative sampling. Increasing s
+accepts more proposals, allowing more accepted tokens per
+round while changing the output distribution. Relaxation
+is restricted to tokens within the target&#x27;s top-k predictions</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hardware and targets.All experiments run on one DGX
+Spark, whose GB10 CPU and GPU share 128 GB of mem-
+ory (NVIDIA, 2026e). Appendix E reports Hibana on
+two DGX Sparks. We evaluate four targets, the dense
+Qwen3.8-27B (Qwen Team, 2026a) and three MoE models,
+Qwen3.8-Flash-Next (Qwen Team, 2026b), Nemotron-3.5-
+Bolt (NVIDIA, 2026b), and Nemotron-3.5-Super (NVIDIA,
+2026c). Hibana runs its fast profile, which enables all of its
+optimizations, unless stated otherwise, and its exact profile
+serves the original model with exact verification.
+Baselines.We compare against vLLM (Kwon et al., 2023),
+llama.cpp (llama.cpp Contributors, 2026a), Flare (NVIDIA,
+2026a), and TensorFold (TensorFold Contributors, 2026).
+Where supported, each baseline runs NVFP4 weights with
+the fastest drafter we could run for the target, DFlash2 (Inco
+AI, 2026) for Qwen3.8-27B and the model&#x27;s MTP head for
+the others, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unless stated otherwise. llama.cpp runs its own
+quantized weights.
+Benchmarks.We measure decoding throughput on
+SPEED-Bench (Abramovich et al., 2026) with reasoning
+enabled. We measure end-to-end agentic performance by re-
+playing recorded agent sessions from AgentPerf-Local (Ar-
+tificial Analysis, 2026a), and we open more agent sessions
+than GPU memory can hold to stress the cache (§4.3). We
+measure task accuracy on GPQA (Rein et al., 2023), Live-
+CodeBench (LCB) (Jain et al., 2024), IFBench (Pyatkin
+et al., 2025), and AIME 2025 and 2026 (Zhang &amp; Math-AI
+Team, 2026).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 6 sweeps concurrency on SPEED-Bench. On all four
+targets, Hibana reaches higher throughput than vLLM, Flare,
+TensorFold, and llama.cpp at every concurrency level. Hi-
+bana&#x27;s three-bit weights and compact KV cache leave mem-
+ory for up to 64 concurrent requests; we run each baseline
+up to the most it can serve, at most 32. The gain is largest
+on Qwen3.8-Flash-Next, where Hibana&#x27;s peak throughput
+(at 64 requests) is 3.9× that of the strongest baseline&#x27;s peak
+(Flare at 32 requests). At the same 32 requests the gap is
+3.1×.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task throughput.Figure 6b reports end-to-end agentic
+performance. At each system&#x27;s best concurrency, Hibana
+completes 1.5–3.4× more tasks per hour than the fastest
+baseline. Qwen3.8-Flash-Next gains the most: Hibana
+keeps rising to 168 tasks per hour at 32 agents, while every
+baseline stalls or slows past 16.
+Task throughput needs both decoding speed and cache
+reuse.TensorFold decodes faster than vLLM at low con-
+currency on most targets (Figure 6a), yet from 16 agents
+on, vLLM completes more tasks per hour on every target
+(Figure 6b). Some AgentPerf-Local traces rewrite the end
+of the previous prompt every turn. TensorFold reuses a
+cached prompt only when the new one extends it exactly,
+so on Qwen3.8-Flash-Next it serves 0% of these prompts
+from cache, against 44% for vLLM, which resumes from its
+last saved point; TensorFold also serves at most 16 streams.
+Flare would resume from the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hibana: Fast Agentic Inference on Unified-Memory Devices
+Figure 6. (a) SPEED-Bench throughput on one DGX Spark as concurrency grows. Each point is one concurrency level, labeled with its
+number of requests. Up and to the right is better. (b) Agentic task throughput on AgentPerf-Local replay as the number of concurrent
+agents grows. Missing points mark configurations the baseline could not run.
+most of its context. On these hybrid models they can keep
+the saved state of only 16 to 32 conversations, so their hit
+rates stay below 20%. For vLLM, the limit comes from its
+page layout: each saved recurrent state takes a KV-cache
+page enlarged to hold about 3,000 tokens, so few states fit,
+and a cached prefix is reused only in whole blocks of that
+size. Hibana without the SSD tier holds more, but its hit
+rate stays below about 35%, and once live session context
+passes about 2 M tokens it falls </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>below 10% and each turn
+recomputes about 11,000 tokens.
+The SSD tier removes this limit. Hibana writes each evicted
+conversation to the SSD and reads it back on the conversa-
+tion&#x27;s next turn (§3.2.1). Its hit rate climbs to 80–98%, and
+each turn recomputes about 600 tokens instead of 11,000.
+As a result, its median TTFT stays at a few seconds, while
+it rises to 15–35 s without SSD offloading. The baselines&#x27;
+TTFT exceeds 100 s, up to 42× Hibana&#x27;s. This larger gap
+also comes from Hibana&#x27;s higher throughput, so each turn
+waits less behind other agents&#x27; prefill and decoding. Even
+when every engine misses the cache, Hibana without the
+SSD tier has a median TTFT of 25 s, against 210–245 s for
+the baselines.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 8 adds Hibana&#x27;s optimizations one at a time on
+Qwen3.8-Flash-Next, from a baseline without speculation
+to the fast profile. Three steps account for most of the gain.
+MTP drafting with a draft length of 4 raises throughput by
+97%, three-bit weights add 43%, and expert sharing adds
+a further 32%. Adaptive drafting and the final step add 5%
+each, and the two-bit draft head and relaxed verification add
+3% and 1%. In total, throughput rises from 27.9 to 119.6
+tokens/s, a4.3×speedup.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4. Task accuracy (%) on Qwen3.8-Flash-Next as each lossy
+optimization is added. The last row is the full fast recipe. Paren-
+theses give the change from the exact baseline.
+GPQA LCB IFBench AIME25 AIME26
+Exact 90.7 87.7 85.3 100.0 100.0
++ 3-bit weights 90.4(−0.3)85.4(−2.3)83.3(−2.0)99.2(−0.8)99.2(−0.8)
++ Expert sharing 90.4(−0.3)85.4(−2.3)83.3(−2.0)99.2(−0.8)99.2(−0.8)
++ Relaxed verif. 89.1(−1.6)84.6(−3.1)81.7(−3.6)99.2(−0.8)99.2(−0.8)
+Exact speculative sampling preserves a fixed target&#x27;s output
+distribution (Leviathan et al., 2023), but three-bit weights,
+expert sharing, and relaxed verification can change it. Ta-
+ble 4 adds these optimizations one at a time on Qwen3.8-
+Flash-Next. Three-bit weights cost 2.3 points on LCB, 2.0
+on IFBench, 0.8 on AIME, and 0.3 on GPQA. Expert shar-
+ing leaves every score unchanged. Relaxed verification with
+s= 0.5 costs a further 1.3 points on </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GPQA, 0.8 on LCB,
+and 1.6 on IFBench, and leaves AIME26 unchanged. The
+last row is the complete fast recipe, which also enables the
+NVFP4 KV cache. It stays within 3.6 points of the exact
+baseline on every benchmark it was run on. Appendix D
+reports the same comparison on Nemotron-3.5-Super and
+Qwen3.8-27B.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hibana: Fast Agentic Inference on Unified-Memory Devices
+Accuracy (%) Accepted tokens per verify step
+Acceptance GPQA LCB v6 IFBench AIME26 Avg. † GPQA LCB v6 IFBench AIME26 Capped ‡
+Exact 87.4 83.7 82.0 99.6 84.4 2.25 2.15 2.34 2.30 7
+Relaxed,s=0.189.7 84.6 85.7 100.0 86.7 2.40 2.32 2.55 2.43 6
+Relaxed,s=0.2588.9 84.3 84.8 99.2 86.0 2.60 2.49 2.78 2.63 7
+Relaxed,s=0.589.1 84.6 81.7 99.2 85.1 2.86 2.76 3.35 2.89 26
+Relaxed,s=187.7 85.7 76.3 97.5 83.2 3.25 3.19 3.72 3.21 55
+Table 5. Qwen3.8-Flash-Next with its MTP drafter (3 drafted tokens per step), three-bit weights (§3.1.3) and expert sharing, under each
+acceptance rule. Under relaxed verification, an eligible draft y (in the target&#x27;s top 2 and within 1.0 logit of its top token) is accepted with
+probabilitymin(1, esp(y)); other drafts get the exact test. 248K-token cap, thinking on,T=1.0, top-p0.95, top-k20</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 5 sweeps s on Qwen3.8-Flash-Next with its MTP
+drafter, three-bit weights, and expert sharing. In short, s≤
+0.5 yields 6–43% more accepted tokens per verify step
+with no clear accuracy cost. The fast profile uses s= 0.5
+(Table 4), the most relaxed of these settings, while s= 1
+costs accuracy. The bound in §C.1 is a worst case: it caps
+the factor by which any token&#x27;s probability can rise at es,
+about 1.11, 1.28, 1.65, and 2.72 for the four settings, but it
+does not predict task accuracy, which we measure directly.
+Acceptance rises steadily with s. Relative to the exact rule,
+accepted tokens per verify step increase by 6–9% ats= 0.1,
+14–19% at s= 0.25 , 26–43% at s= 0.5 , and 40–59% at
+s= 1, with the largest gain on IFBench at every setting.
+Accuracy holds up to s= 0.5 . At s= 0.1 , s= 0.25 ,
+and s= 0.5 , every benchmark scores above the exact
+rule or within 0.4 points of it, and the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E TWODGX SPARKS
+Hibana can also serve one model across two DGX Sparks
+connected by a RoCE link, using tensor parallelism. Atten-
+tion, recurrent, and dense projection layers are split by head
+or by row, and the three-bit routed experts are split by ex-
+pert, so each Spark holds half of the experts whole. Table 7
+reports the resulting decode speedup on Qwen3.8-Flash-
+Table 6. Task accuracy (%) at a 248k-token budget. Fast is the full
+fast profile with relaxed verification. Avg. is over all five tasks,
+except for Flash-Next, where it leaves out the saturated AIME sets.
+GPQA LCB IFBench AIME25 AIME26 Avg.
+Nemotron-3.5-Super
+Exact 87.2 86.5 75.2 95.8 94.6 87.9
+3-bit 86.7 82.6 71.3 94.2 95.8 86.1
+Fast 87.7 79.7 70.2 97.1 94.6 85.8
+Qwen3.8-Flash-Next
+Exact 90.7 87.7 85.3 100.0 100.0 87.9
+3-bit 89.6 85.4 83.3 99.2 99.2 86.1
+Fast 87.0 86.0 81.7 97.5 97.5 84.9
+Qwen3.8-27B
+Exact 89.2 84.3 84.5 </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same work on token-identical prompts. We discard
+each engine&#x27;s reply, so a task here is a replayed task, not a
+solved one. Tasks per hour is tasks finished over wall time,
+and at eight or more agents the slowest task sets the wall
+time. On Flash-Next, vLLM and Flare serve NVIDIA&#x27;s FP4-
+Local checkpoint and Hibana serves RadixArk&#x27;s NVFP4
+build. The replay uses Hibana&#x27;s throughput profile, which
+keeps exact verification only on Nemotron-3.5-Bolt. At 32
+agents on Flash-Next, vLLM&#x27;s cache share falls to 29% and
+its 7.4M uncached prompt tokens take most of a 4,027 s
+run, against 0.8M for Hibana. The replay differs from Arti-
+ficial Analysis&#x27;s own setting, which leaves thinking at the
+server default. The burst study&#x27;s TTFT counts only replies
+streamed in more than three chunks over at least 50 ms,
+because Hibana returns tool-call replies in one piece.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +536,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

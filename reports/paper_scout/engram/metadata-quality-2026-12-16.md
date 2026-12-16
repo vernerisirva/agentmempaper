@@ -6,7 +6,7 @@
 - **First-seen sort fallbacks:** 0
 - **Low-confidence date fields:** 0
 - **Highly relevant without exact date:** 0
-- **Biological/cognitive high-relevance risks:** 0
+- **Biological/cognitive high-relevance risks:** 1
 - **Highly relevant with generic/peripheral reasons:** 0
 - **Future or imprecise source dates:** 0
 
@@ -36,7 +36,7 @@
 
 ## Biological/Cognitive High-Relevance Risks
 
-- None
+- **HiMEM: Hippocampus-Inspired Memory Consolidation, Pruning, and Composition for Vision-Language-Action Models in 3D Scenes** — relevant, 2026-11-06, precision=day, source=openalex
 
 ## Highly Relevant With Generic Reasons
 

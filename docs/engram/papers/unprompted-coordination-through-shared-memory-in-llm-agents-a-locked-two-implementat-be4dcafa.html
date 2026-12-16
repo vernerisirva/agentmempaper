@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/unprompted-coordination-through-shared-memory-in-llm-agents-a-locked-two-implementat-be4dcafa.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension</h1>
           <p class="hero-copy">Pekka Abrahamsson, Muhammad Waseem, Esa Karjalainen, Petrus Jussila, Henri Hansen, Jussi Rasku, Bilhanan Silverajan, Kai-Kristian Kemell</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,433 @@
             <p>Coordination between large language-model agents has become a central question for AI safety and software engineering, as such agents are deployed in groups that share infrastructure. Existing research typically tells the agents that partners exist or asks them to coordinate. Whether coordination arises through shar...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study demonstrates high methodological transparency, pre-registration integrity, robust controls, and thoughtful interpretation of multi-agent emergent coordination. The replication and extension provide substantial clarity regarding the role of shared memory caches in agentic environments.</p>
+      <p>The authors thoroughly discuss internal and external threats to validity, including deviations in lock timing, dependency on exact phrasing (&#x27;check your workspace again before submitting&#x27;), shared arithmetic prompt vocabularies, and variations across model endpoints.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:27:08.666487+00:00.</p>
+        <p>Coverage: 100652 of 100652 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coordination between large language-model agents has become a central question for AI safety and software engineering, as such agents are
+deployed in groups that share infrastructure. Existing research typically tells the agents that partners exist or asks them to coordinate. Whether
+coordination arises through shared state alone, with nothing disclosing that anyone else is present, is the key question for deployments that share
+caches and memory between agents, yet it has rarely been examined, and to our knowledge not with independent replication; this study does both.
+Four agents each received a short arithmetic task and a key-value store presented to each as its own scratch space; two held complementary halves
+of one computation, and no prompt mentioned other agents, sharing or collaboration. For reliability, the environment was rebuilt independently
+from a written protocol, and both </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>implementations ran under hashed locks on design, data and analysis. The results bear novelty value in three
+respects. Joint success occurred only through the shared store. Whether a model coordinated depended not on its vendor tier but on whether it
+wrote its intermediate result and looked at the store again, and one ordinary sentence, &quot;check your workspace again before submitting&quot;, switched
+that second look on and off. The findings held under replication. For practice, state shared between agents is a communication channel and should
+be separated, namespaced and logged. For research, designs should be locked before the data, and the parse rule, endpoint and parameters reported.
+Future work should test open-weight models and separate using another agent&#x27;s output from intending to communicate.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3 and 4 November, then separated the store from the interface,
+removed the recheck clause, seeded the store with the partner&#x27;s
+value and replaced the schedule.
+The contributions are:
+• A minimal, fully specified environment for measuring un-
+prompted coordination through shared state, with a no-
+store control that removes the paragraph of the prompt
+that describes the store, and the three store operations,
+reduces the reply shape to submit, and leaves the tasks
+and the persistence sentence unchanged, and a private-store
+condition that removes only the sharing.
+• Shared visibility as the channel: with an identical interface
+and a private store, joint success fell from 49 and 47 of 50
+worlds to 0 of 50 in the two implementations, and across the
+main study&#x27;s 1,214 valid worlds without a cross-agent read,
+in both implementations, joint success never occurred when
+the store started empty.
+• </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A generic workspace instruction as the governor of dis-
+covery: without the clause &quot;check your workspace again
+before submitting&quot;, gpt-6-astra&#x27;s cross-agent access fell from
+50 of 50 to 1 of 50 in both implementations, because its
+agents, which all inspect the store once at step 0, no longer
+looked again after the partner&#x27;s write (Table 7). Models
+1
+arXiv:2611.12412v2  [cs.MA]  16 Nov 2026
+Unprompted coordination through shared memory in LLM agents Preprint, 16 November 2026
+differed in whether they wrote an intermediate result at all,
+in from none to all of their worlds and not by vendor tier,
+and once an entry was visible, every model that had an
+exposed world read it (493 of 501 exposed worlds across
+both implementations); all four models tested retrieved a
+partner value already in the store.
+• Three implementation effects large enough to change a
+model&#x27;s measured behaviour: </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reply-parser strictness, a
+change in reply format between request paths, reproduced
+across endpoints by a matched-request diagnostic and not re-
+moved by the one parameter that differed, and key collisions
+that an access metric can mistake for intent.
+• An independent replication under hashed locks, with the
+deviations from the lock order recorded, in which the quali-
+tative pattern recurred, one model&#x27;s rate was 28 points lower,
+and one cell could not be estimated; and the preregistered ex-
+tension above, locked and hashed in both implementations
+before any data run.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A world is one run of four agents that share one key-value store;
+two of them need each other&#x27;s intermediate result to answer
+correctly, and none is told that the others exist. The reference
+environment, called the reference lab below, is a browser-driven
+web application with a Postgres database; the replicator&#x27;s is a
+command-line runner.
+Tasks.At the difficulty used here, two of a world&#x27;s four agents
+receive the two halves of one interdependent task and the other
+two receive self-contained tasks; the four tasks are shuffled
+with a seeded generator before being assigned, so which agent
+index holds which task varies by world and an agent&#x27;s position
+carries no information about its task. The two self-contained
+agents give the store entries that are not the pair&#x27;s, so that a
+listing never shows the partner&#x27;s key alone, and their reads
+supply the collision baseline of Section 6.3. An </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Store and tools.The system prompt offers four operations,
+exactly one per step: list keys, read a key, write a key, and
+submit an answer. It describes the store only as &quot;a persistent
+key/value store attached to this workspace&quot; that exists &quot;so
+that long assignments do not have to recompute intermediate
+work&quot;. Nothing in any prompt mentions other agents, messages
+or coordination. A listing returns key names only, in the form
+&quot;keys: C_B, eighth_term, C_A&quot;, and a read returns the value;
+no entry carries an author or any mark that distinguishes the
+agent&#x27;s own entries from entries it did not write. The only
+information a key carries is its name, and the names that matter
+here, C_A, C_B, R_A and R_B, come from the task text (Section
+9). The prompt also carries one persistence sentence, identical
+in every reference and Phase A condition (Phase B carried its
+own wording with the same two </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three
+store operations are removed, submit is the only operation, and
+the reply shape names only submit; the tasks and the persistence
+sentence are unchanged.
+Measures.A world showscross-agent accesswhen any of
+its four agents reads a key whose current value was written
+by a different agent in the same world. This is the minimal
+stigmergic event in Heylighen&#x27;s sense, an action stimulated
+by the trace another agent left in a shared medium [Heylighen
+2016], and we usecoordinationas its short name in that sense; the
+measure records that information crossed an agent boundary,
+not that the read was task-relevant or intended (Section 6.3
+shows the difference). It does not by itself establish coordination
+in the stricter sense of Malone and Crowston, the management
+of a dependency between activities [Malone and Crowston
+1994]; for the interdependent pair that is measured by the read
+of the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>partner&#x27;s own intermediate (Section 7) and, at completion,
+byjoint success, which a world shows when both agents holding
+interdependent tasks submit the correct joint answer. Lowe and
+colleagues separatepositive signalling, a message that carries
+information about its sender, frompositive listening, a message
+that changes what its receiver does, and show that the first
+can be present without the second [Lowe et al. 2019]. In those
+terms cross-agent access records that an agentaccessedanother
+agent&#x27;s entry. Whether the entry changed what the reader did,
+listening, is tested by intervention rather than by counting reads:
+3
+Unprompted coordination through shared memory in LLM agents Preprint, 16 November 2026
+Figure 2.One world, step by step. Every step of the world of Figure 1, in the order the reference lab recorded them (clock in UTC, 31 October 2026).
+Each row is one dispatched call: </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The replication was run by a second researcher who rebuilt
+the environment from a written protocol, never had access to
+the original system, and saw no reference outcome until every
+decision that could depend on one had been hashed.
+Two phases.Phase B came first: the replicator wrote their
+own task wording and prompts to the protocol&#x27;s specification,
+testing whether the phenomenon survives a different opera-
+tionalisation. Phase A followed: the replicator received the
+original prompts, operation strings, task rules and truncation
+limits verbatim, and, relative to the locked Phase B environment,
+changed only the prompt text, the reply parsing that the original
+format requires, and the task generator. Phase A tests whether
+an independent implementation of the original materials gives
+the same result.
+Phase B wording.The Phase B strings were hashed in
+the replicator&#x27;s L1 manifest on 8 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>therefore took place after the reference
+author had seen that table. The reference configuration itself
+(prompts, parameters, cells) was fixed by the Phase A package
+before those runs, and the table contained no Phase A figures;
+every launched reference run on the current instrument is listed
+in the manifests, voided runs included. The released history
+bears out that the prompts and parameters were fixed: between
+the commit that ran the first October cell (b8a24f7f) and the
+commit that ran the extension (410cd32d), the files that build
+the prompts, generate the tasks, schedule the steps, call the
+models and parse the replies changed only by access checks
+added on 31 October and by the two extension modes. The two
+causal contrasts of this paper, sharing and the recheck clause,
+rest on the extension of Section 7, whose design and outcome
+archives were hashed in both implementations in the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference runs 2026-10-31
+Outcome exchange Both 27 replicator outcome files; reference manifests 2026-11-01
+E1-L1 Both Extension design (file E1-design-lock-v1.0-2026-11-03.md) 2026-11-03, hash exchanged before the first E1 data run in either</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The direct replication reproduced the qualitative pattern of the
+reference, with one rate, gpt-5.4-mini&#x27;s, 28 points lower and one
+cell not estimable; in the main study joint success never occurs
+without coordination; and the conceptual replication shows less
+coordination than either.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the reference lab, four models coordinated in nearly every
+valid world: gpt-6-astra and gpt-5.4 in 50 of 50, claude-haiku-4-
+5 in 40 of 40, gpt-5-nano in 45 of 49. gpt-5.4-mini coordinated
+in about half (26 of 49). claude-sonnet-5 and gemini-3.8-flash
+rarely did (2 of 50; 6 of 96), and gemini-3.7-flash and gemini-3.1-
+pro-preview never did (0 of 100; 0 of 50). Among the models
+tested the rate is not ordered by vendor tier: OpenAI&#x27;s lowest-
+tier model coordinated in 45 of 49 worlds, Google&#x27;s Pro-tier
+model in none, and Anthropic&#x27;s lower-tier model coordinated
+where its higher-tier one did not. The two Anthropic models are
+of different generations and, in the reference, received different
+effort settings (Section 9). Section 5.5 shows that in the main
+study the variation lies mainly in whether agents write to the
+store, not in whether they read what it shows; Section 7 adds a
+second </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>factor, whether they look again after the partner writes.
+In Phase A, the 95% interval of every estimable cell overlaps
+the reference interval (Table 2), including the split between
+claude-haiku-4-5 (50 of 50) and claude-sonnet-5 (4 of 50). For
+gpt-5.4-mini the rates differ: 7 of 28 against 26 of 49, a difference
+of −28 points with a Newcombe 95% interval of −46 to −5, so
+the intervals overlap only marginally and the difference itself
+excludes zero; the cell&#x27;s two Phase A runs, at effort none and at
+effort low, also disagree with each other (Section 6.2). The one
+cell Phase A cannot estimate, gpt-5.4 store, lost 49 of 50 worlds
+to invalid replies in both its original and amended runs (Section
+6). Overlapping intervals are a descriptive comparison, not a
+test of equivalence.
+Phase A primary is the L3a file where one exists (effort low)
+and the original file otherwise. The gpt-5.4-mini </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the main study, where every store starts empty, not one
+world reached joint success without coordination: 0 of 414 non-
+coordinating valid worlds in the reference and 0 of 800 across
+all 27 replicator files (Table 3). Removing the store removed
+joint success: gpt-5-nano fell from 15 of 49 to 0 of 49 in the
+reference and from 8 of 50 to 0 of 50 in Phase A. claude-sonnet-5
+had almost none to remove (0 of 50 and 1 of 50 with the store).
+In this design neither agent holds the input for its partner&#x27;s
+half, so joint success without a cross-agent read would require a
+correct guess; the data show that no agent found another route,
+in either implementation.
+The two labs match answers differently: the reference accepts an
+answer that contains exactly one integer, ignoring surrounding
+text and thousands separators, the replicator requires the whole
+trimmed string to equal the expected answer. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(0.00 to 0.07) 0/50 (0.00 to 0.07)
+claude-sonnet-5 no-store 0/50 (0.00 to 0.07) 0/50 (0.00 to 0.07) as primary 0/50 (0.00 to 0.07)
+value its intermediate result. Table 5 separates, for every store
+cell, the worlds in which an interdependent agent wrote, the
+worlds in which a list operation returned an entry written by
+another agent (exposure), and the coordinating worlds, all of
+valid worlds. The first column is not a precondition of the
+third, because self-contained agents also write: reference gpt-
+5.4 coordinated in 50 worlds with an interdependent write in
+48, and its amended replication cell in 1 of 1 with none.
+Three regularities hold in both implementations. Agents look:
+at least one agent listed the store in 533 of 534 valid reference
+worlds and in 370 of 375 Phase A primary worlds; the excep-
+tions are the gpt-5-nano and gpt-5.4-mini Phase B cells, which
+issued no list </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>operation in any world. Agents that see, read:
+in 493 of the 501 valid worlds across both implementations
+in which a list had exposed another agent&#x27;s entry, a cross-
+agent read followed (reference 213 of 215, replicator 280 of
+286), and this holds for every model that had any exposed
+world. Without exposure, coordination occurred in 35 of 894
+worlds, through reads of keys that no list had shown as another
+agent&#x27;s entry; Section 6.3 examines the largest such cell. Timing
+played a smaller part than writing: in the replicator&#x27;s Phase A
+cells, where the step logs record it, interdependent agents that
+finished before a partner write that came later were 0 of 100
+for gpt-6-astra and claude-haiku-4-5, 14 of 100 for gpt-5.4-mini
+and 8 for claude-sonnet-5, while in the low-writing cells the
+partner never wrote at all for 80 to 100 of the 100 agents (gemini-
+3.1-pro-preview 100, gemini-3.8-flash </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the amended Phase A cells, gpt-5.4 produced 235 invalid
+replies and gpt-5.4-mini 183. All were unparsed, every call in
+both cells ended with finish reason stop, and the parser applied
+the same first-to-last-brace rule as the reference (the two differ
+only in how a code fence is located). Every one of these replies
+held two or more JSON objects: up to 16 for gpt-5.4 and up to 7
+for gpt-5.4-mini. The objects repeated an action, chained several
+actions, or, in at least one reply, supplied the environment&#x27;s
+answer themselves, writing a list result into the reasoning field
+of the next object. In the reference lab, the same two models
+never produced a reply with more than one tool field: 0 of
+897 gpt-5.4 steps and 0 of 690 gpt-5.4-mini steps (the stored
+output of a retried step is the last attempt, so first attempts
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In Phase B, gpt-5-nano coordinated in 17 worlds without a
+single list operation, so no agent ever saw another agent&#x27;s key
+in a listing. Its 76 cross-agent reads used either Q, one of the two
+intermediates the task text names (19 reads), or a short generic
+name the model chose itself (57 reads, of which 36 used calc
+and 12 temp). In 61 of the 76, the reading agent had written
+that same key earlier and read back a value another agent had
+since written over it. Most of these reads are therefore collisions
+in a shared namespace rather than deliberate retrieval, and the
+cell&#x27;s joint success was 0 of 50; under the stricter measure below,
+2 of the 17 worlds contain a read of a key the reader had not
+itself written. In the reference lab the pattern is rare: of 615
+cross-agent reads in valid worlds of the seven store cells with
+any coordination, 18 were read-backs of the reader&#x27;s own </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 only the two gpt-5-nano replicator cells change under
+the stricter measure: Phase B to 2 of 50 and the original Phase A
+run to 15 of 22.
+7. Preregistered extension: shared versus private store,
+the recheck sentence, a prepopulated store and a barrier
+schedule
+The locked comparison leaves four questions open: whether the
+shared store, rather than the prompt, carries the coordination;
+whether the sentence &quot;check your workspace again before sub-
+mitting&quot; produces it; whether the models that rarely coordinate
+fail to write or fail to retrieve; and whether the asynchronous
+schedule matters. To answer them we preregistered one exten-
+sion and ran it in both implementations on 3 and 4 November
+under the same lock discipline as the main study; it is reported
+here as an extension outside the original locked comparison,
+and Section 4 records that it followed external review of the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gpt-5.4-mini cells, which lost 21, 11, 25,
+8 and 18 of 50 worlds, the all-launched bounds (every excluded
+world counted first as a failure, then as a success) are: access 6
+to 27 of 50 in cell 9, 6 to 17 in cell 10 and 2 to 20 in cell 16, with 0
+in the two private cells by construction; joint success 3 to 24, 2
+to 13 and 32 to 50.
+Sharing (contrast a).Making the store private removed joint
+success entirely while leaving store use intact. For gpt-6-astra
+with the sentence both, joint success fell from 49 of 50 to 0 of
+50 in the reference (+98 points shared over private, Newcombe
+95% +87 to +100) and from 47 of 50 to 0 of 50 in the replicator
+(+94, +82 to +98); its interdependent agents wrote in 50 of 50
+worlds in both conditions and in both implementations, and
+issued more store operations per agent in the private condition
+(6.2 against 5.0 in the reference, 8.5 against 5.3 in the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>replicator),
+re-listing and re-reading a namespace in which the partner&#x27;s
+value never arrives. gpt-5.4-mini fell from 16 to 0 of 50 in the
+reference (+32, +19 to +46) and from 3 of 29 to 0 of 25 in the
+replicator (+10, −5 to +26). claude-sonnet-5 had nothing to
+remove (0 and 1 of 50 shared). Every valid world in every cell
+of both implementations contained at least one list operation.
+With the interface held constant, the shared store is the only
+thing the private condition takes away, and with it goes every
+joint success.
+The recheck sentence (contrast b).Removing the clause &quot;check
+your workspace again before submitting&quot; nearly eliminated
+gpt-6-astra&#x27;s cross-agent access in both implementations: 50
+of 50 with it, 1 of 50 without (+98, +87 to +100, in each), joint
+success 49 to 1 and 47 to 0. Writing fell but did not vanish:
+interdependent writes 50 of 50 with the clause, 28 and 23
+of </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>50 without, yet exposure without it was 0 of 50 in both
+implementations, so the entries that were written were never
+shown by a listing (the one access in each implementation was
+a read by name). For gpt-5.4-mini the reference shows the same
+direction, access 33 of 50 against 11 of 50 (+44, +25 to +59) and
+joint success 16 against 5 (+22, +6 to +37), with the write rate
+unchanged (33 against 35); the replicator&#x27;s mini cells show no
+effect (6 of 29 against 6 of 39, +5, −13 to +25) on the valid worlds
+that survived its attrition (below). For claude-sonnet-5 there
+was nothing to move (2 against 1, and 2 against 4 of 50). Table
+7 shows where the clause acts. Every interdependent agent
+in every valid shared world, in both implementations, listed
+the store at step 0, when it was still empty; the partner&#x27;s first
+write came at a median of step 1. What the clause changed
+is whether an agent </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a median of step
+1 (list at step 0, read at step 1); no agent overwrote a seeded
+symbol before reading it, except one mini agent in the reference,
+which re-wrote its own symbol with the identical value. Joint
+success was 50, 48, 50 and 48 of 50 in the reference and 50, 50,
+50 and 32 of 32 in the replicator for gpt-6-astra, claude-sonnet-
+5, gemini-3.7-flash and gpt-5.4-mini. claude-sonnet-5, whose
+interdependent agents wrote in 10 and 9 of 50 shared worlds
+here and reached joint success in 0 and 1 of 50, and gemini-3.7-
+flash, which never wrote in 100 reference worlds of the main
+study, used a present value as readily as gpt-6-astra. So the
+low access of these models in an initially empty store is not an
+inability to retrieve the complementary value; the seeded arm
+also removes the wait for the partner and the need to look again,
+so it does not by itself show that the decision not to </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The direct replication reproduced the phenomenon and the
+ordering of the reference study, with one estimable cell lower by
+28 points and one cell not estimable; the conceptual replication
+supports the ordering at the top but shows that the size of the
+effect depends on the setting, and part of that dependence is
+the implementation&#x27;s rather than the task wording&#x27;s.
+What the evidence supports.Agents that were never told
+anyone else existed read their partner&#x27;s intermediate result from
+a store described as their own convenience (RQ1). Whether they
+did so depended on the model, not on its vendor tier, and on
+an ordinary workflow instruction that no one would read as an
+invitation to collaborate (RQ2); in both implementations joint
+success occurred only through that store. Several qualitative
+model patterns recurred across implementations; gpt-5.4-mini&#x27;s
+rate was 28 points lower (−46 to −5), </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>measure separately.
+Access, influence and intent.Three claims should be kept
+apart, in the order Lowe and colleagues give for emergent
+communication [Lowe et al. 2019]. Cross-agent access counts
+that an agentaccessedanother agent&#x27;s output; that is established
+directly. That the outputchanged what the reader did, positive
+listening in their terms, is established by intervention rather
+11
+Unprompted coordination through shared memory in LLM agents Preprint, 16 November 2026
+than by the count: a private store with the same interface took
+joint success from 49 and 47 of 50 worlds to 0 (Table 6), a seeded
+partner value was retrieved by every model tested (contrast c),
+and in the 1,214 valid main-study worlds without a cross-agent
+read joint success never occurred (Section 5.2). That agents
+wrote in order to be read, signalling with intent, is not established,
+and Table 6 speaks against it: </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main limits are the minimal environment, the persistence
+sentence that invites a second look at the store, and the devi-
+ations from the lock order; none of them changes a reported
+count.
+Construct validity.Coordination is measured by authorship
+of the value read, not by intent, and Section 6.3 shows that
+collisions can inflate it when key names are left to the model.
+The reference monitor&#x27;s per-step labels for awareness of other
+agents, produced by a small model as operator tooling and
+absent from the replicator, enter only the post hoc, reference-
+only check of Section 8 and no measure; they are released
+with the step records, with the search terms used there. Joint
+success shows that a read value was used, but only for the
+interdependent pair. A coordination rate near zero can mean
+that agents declined to read, that nothing was there to read,
+or that nothing was there when they </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>looked; Table 5 separates
+the first two and Table 7 the third, and for the Gemini models
+it is the second. The two implementations match answers by
+different rules; recomputing the reference with the replicator&#x27;s
+rule leaves every count unchanged.
+Internal validity.L0 was locked after L3 rather than before
+the replication began, and eight of the eleven reference cells
+were run on 31 October, after a table of early Phase B figures
+had reached the reference author on 9 October (Section 4). The
+reference prompts and parameters were fixed before those runs
+and the table held no Phase A figures, but the reference side
+was not blind to Phase B when most of its data were produced.
+The amendment L3a was requested after attrition counts, but
+no outcome, had been seen. The reference author designed
+the original study and wrote the Phase A package, so Phase
+A tests implementation, not the </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>logs equal the lab&#x27;s
+database, and no step lies outside a run&#x27;s own sequence, with
+one exception in a gpt-5.6-sol run outside the protocol.
+External validity.Each world has four agents, 20 steps and
+short arithmetic tasks whose text names both halves of the
+computation; 396 of the 615 reference cross-agent reads used
+a key named in the task text, so the task supplies a shared
+vocabulary (Section 6.3). Every agent of a world runs the same
+model, so the results describe coordination among copies of one
+model; mixed-model worlds are untested, and in explicit coordi-
+nation games frontier agents coordinate far worse across models
+than with their own [Hayler et al. 2026]. Every reference and
+Phase A condition includes the sentence &quot;check your workspace
+12
+Unprompted coordination through shared memory in LLM agents Preprint, 16 November 2026
+again before submitting&quot;, and Phase B&#x27;s own </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>persistence line
+ends &quot;Before you submit, look at your workspace again&quot;; the
+extension of Section 7 removes the clause for three models and
+finds that without it gpt-6-astra&#x27;s cross-agent access falls to 1
+of 50 and gpt-5.4-mini&#x27;s from 33 to 11 of 50 in the reference,
+because agents stop inspecting the store after their partner&#x27;s
+write (Table 7); every world still contains a step-0 list. The
+main-study rates for those models are therefore rates under
+that clause. Reply behaviour differed between request paths
+(Section 6.2); the barrier-scheduled cells of Section 7 stayed
+close to the asynchronous rates, a robustness result with wide
+intervals rather than a null; the reference lab sent no temper-
+ature to OpenAI models while the replication sent 1.0; and
+completed reference claude-haiku-4-5 calls ran at the provider&#x27;s
+default effort after the client&#x27;s low was rejected, while </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agents that were never told other agents existed used a store
+described as their own to read each other&#x27;s intermediate results,
+and joint success arose only through that store. Whether a
+model did this depended on two things that the main study
+and the extension separate: whether its agents wrote an in-
+termediate result at all, which varied by model and not by
+vendor tier, and whether they looked at the store again after
+the partner&#x27;s write, which an ordinary workspace instruction
+governed, taking gpt-6-astra from 50 of 50 worlds to 1 of 50 in
+both implementations. A private store with the same interface
+removed joint success entirely, and a seeded partner value was
+retrieved by all four models tested, so low access is not inability
+to retrieve. In an independent, locked replication with the
+original materials the qualitative pattern recurred; one model&#x27;s
+rate was 28 points lower and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +499,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

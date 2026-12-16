@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>VideoJSON: A Minimal Harness Beats Purpose-Built Memory for Ultra-Long Video Understanding</h1>
           <p class="hero-copy">Wenqi Marshall Guo, Kuan-Hao Huang, Junda Chen, Hao Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,420 @@
             <p>Answering questions over days or weeks of video requires searching for scattered clues across long timelines. Existing video agents rely on complex memory graphs and fixed retrieval pipelines, which restrict how the agent can search. We propose VideoJSON, a minimal harness for ultra-long video understanding that kee...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper presents a coherent, reproducible, and effective conceptual shift from rigid graph-based agent memory structures to standard structured data queried via agent-generated code. The evaluation includes rigorous reruns of prior baselines, multi-run stability checks, and thorough ablations.</p>
+      <p>The authors identify that performance drops on fine-grained counting tasks relative to active video inspection, that adding direct video QA increases cost significantly, and discuss indexing wall-time dependency on concurrency.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:48:51.525387+00:00.</p>
+        <p>Coverage: 50154 of 50154 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Answering questions over days or weeks of video requires
+searching for scattered clues across long timelines. Exist-
+ing video agents rely on complex memory graphs and fixed
+retrieval pipelines, which restrict how the agent can search.
+We propose VideoJSON, a minimal harness for ultra-long
+video understanding that keeps the memory simple and lets
+a coding agent write its own search programs. During in-
+dexing, a vision-language model turns each minute of video
+into a single JSON record containing a dense caption and
+structured fields such as events, entities, places, and speech
+transcripts. At query time, the agent writes Python or
+Bash programs in a sandboxed container to filter, link, and
+read these records over multiple steps, without task-specific
+training or raw video access. On four ultra-long video
+benchmarks, VideoJSON with DeepSeek V4.1 Flash outper-
+forms MAGIC-Video by 7.0, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>20.0, and 24.75 points on Ego-
+LifeQA, Ego-R1-Bench, and MM-Lifelong Week, and beats
+the best prior EgoMemReason score by 12.6 points. Across
+four policy models of increasing capability, VideoJSON&#x27;s
+average score rises by up to 11.58 points over the weak-
+est model, compared with at most 5.50 points for MAGIC-
+Video. Ablations show that both agentic code search and
+the structured JSON records drive these gains, while adding
+hourly summaries or a decision API changes the average
+score by less than 0.5 points, and adding video access raises
+it by 2.2 points at more than double the cost. In addition,
+fine-tuning Qwen-3.5-Flash on 64 VideoJSON trajectories
+from an unrelated 100-hour livestream improves its MM-
+Lifelong scores by up to 8.25 points. Code will be open-
+sourced after publication.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of video into one JSON
+record that holds a dense caption with nested event and en-
+tity fields. Querying runs per question: the agent writes
+Python or Bash programs over these records and decides
+from each output what to run next. For the dinner ques-
+tion, it can find the meals in one program and read what fol-
+lows each meal in the next. The agent needs no task-specific
+training and no video access at query time.
+In summary, our contributions are as follows:
+• We propose VideoJSON, a minimal harness that pairs
+arXiv:2611.28167v2  [cs.CV]  10 Dec 2026
+structured per-minute JSON records with multi-step
+search by a coding agent.
+• With DeepSeek V4.1 Flash, VideoJSON outperforms our
+MAGIC-Video rerun [11] by up to 24.75 points and the
+best prior EgoMemReason [32] result by 12.6 points,
+while gaining up to 11.58 points over the weakest of four
+policy models, compared with at most 5.50 </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 1 gives an overview of VideoJSON, which stores
+a video collection as one JSON record per minute. Each
+record carries a dense caption of the clip together with
+structured fields that a program can filter on: events with
+start and end seconds within the minute, entities, places,
+actions, relations, unexpected moments, transcription, on-
+screen text, mood, and an explanation field. The caption
+fields are the same for every source we evaluate, includ-
+ing egocentric recordings, gameplay, and livestreams; the
+record metadata identifies the clip or recording, the day
+when available, and the start and end time of the minute.
+We use a VLM (Qwen-3.8-Flash-Next [19]) to caption
+each 60-second clip independently so clips can be captioned
+in batches. For each clip, the VLM receives its frames at 1
+fps and a speech transcript from Qwen-3-ASR-1.7B [24];
+for the EgoLife recordings, it also </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The agent answers a question by writing programs over
+these records, using two execution tools.execruns a
+Python or Bash program in a clean Docker container as-
+signed to the question and returns its output.exec qaruns
+the program the same way but, instead of returning the out-
+put, passes the code, the full output, and a question from
+the main agent to a separate question-answering call, and
+returns only the answer.
+Calls can be iterative. The agent reads an output, de-
+cides what to inspect next, and writes the next program,
+so a retrieval procedure can be built up over several steps
+when one program is not enough. A program can select
+records by field values or by time, compare timestamps
+across records, group and count, or print selected captions
+in full. In the minimal configuration, the agent reads only
+the caption memory and has no access to the raw video or
+the network; Table 3 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method Model EgoLifeQA Week Day Month Ego-R1-Bench
+ReMA [1] GPT-5 – 18.82 ∗ 16.75∗ 18.62∗ –
+GROVE [5] GPT-5.2 – 22.75 ∗ 23.50∗ 19.98∗ –
+Ego-R1 [30] GPT-OSS-120B + Qwen-3.5-Flash 37.6 † 14.25† 6.50† – 30.0 †
+A VP [33] GPT-OSS-120B + Qwen-3.5-Flash 30.2 † 14.50† 4.25† – 28.7 †
+WorldMM [38] Qwen-3.5-Flash 56.0 † 31.42† 8.50† – 57.3 †
+MAGIC-Video [11] Qwen-3.5-Flash 67.6* 30.92 † 10.08† 24.5∗ 64.7*
+MAGIC-Video [11] Qwen-3.5-Flash 68.6 26.25 – – 64.0
+GEB [22] Qwen-3.5-Flash72.0 † 36.83† 17.58† – 71.3 †
+VideoJSON (Ours) Qwen-3.5-Flash 65.841.50 34.75 33.15 74.0
+MAGIC-Video [11] DeepSeek 70.4 35.00 – – 58.0
+VideoJSON (Ours) DeepSeek77.4 59.75 64.75 48.39 78.0
+Table 1. Main results with Qwen-3.5-Flash and DeepSeek. ∗ denotes scores copied from the original paper; † denotes scores copied from
+GEB, a concurrent preprint. Unmarked MAGIC-Video scores are our reruns with its released index on </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>EgoLifeQA, MM-Lifelong Week,
+and Ego-R1-Bench. EgoLifeQA and Ego-R1-Bench use only the A1 JAKE subset.
+query time. Because Ego-R1-Bench writes people&#x27;s names
+in Chinese differently from EgoLifeQA, we also provide its
+questions and options in both English and Chinese.
+MM-Lifelong provides open-ended questions. We use
+the Week and Day test splits and the Month validation
+split, because the Month subset has no test split. The cap-
+tion memory covers the full recording collection for each
+setting. In contrast, the released evaluator from MAGIC-
+Video loads only the videos named in each Month ques-
+tion&#x27;s ground-truth clue annotations, which makes the task
+easier. We report its published Month score for context
+only. MAGIC-Video&#x27;s released index does not cover the
+full Month collection, and its paper does not report Week or
+Day. For Week and Day, Table 1 uses the scores reported
+in Grounded </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Entity Biographies (GEB) [22]. We rerun
+MAGIC-Video with its released index on EgoLifeQA, Ego-
+R1-Bench, and MM-Lifelong Week (which uses the same
+videos as EgoLifeQA). With Qwen-3.5-35B-A3B [17]
+(hereafter Qwen-3.5-Flash), our reruns score 68.6 on Ego-
+LifeQA and 64.0 on Ego-R1-Bench, close to the reported
+67.6 and 64.7.
+For the ablation, we use the full Week and Day test sets
+(200 questions each), alongside fixed 200-question subsets
+of EgoLifeQA A1 JAKE and the Month validation split.
+For the scaling experiments (Figure 2), we use the same
+EgoLifeQA subset, the Week test set, and Ego-R1-Bench.
+EgoLifeQA, Ego-R1-Bench, and EgoMemReason are
+scored by option accuracy. For MM-Lifelong, GPT-5 [26]
+assigns each answer a score from 0 to 5; we map scores
+of 4 and 5 to 1, a score of 3 to 0.5, and lower scores to 0,
+and report the mean multiplied by 100. The judge model
+and prompt are </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For baselines, we use the results reported in GEB and in the
+original papers, and run our method with the policy model
+used in GEB, Qwen-3.5-Flash.
+We hypothesize that stronger models benefit more from
+a minimal harness, and therefore also run our method and
+MAGIC-Video with DeepSeek V4.1 Flash 1017 [3] (here-
+after DeepSeek) at xhigh reasoning effort. To test how each
+harness scales with model capability, we run both meth-
+ods with two additional policy models (Qwen-3.6-27B and
+Qwen-3.8-27B) and with DeepSeek at four reasoning lev-
+els (low, high, xhigh, max). VideoJSON uses Qwen-3.8-
+Flash-Next for captioning. MAGIC-Video uses its released
+index, except in runs that also need Day and Month (Ta-
+ble 6), which use an index rebuilt with Qwen-3.8-Flash-
+Next. Implementation details and inference engine config-
+urations are included in the source code.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 shows the main results with Qwen-3.5-Flash
+and DeepSeek. With Qwen-3.5-Flash, VideoJSON leads
+prior methods on every dataset except EgoLifeQA, outper-
+forms the concurrent GEB on 3 of the 4 shared datasets
+(nearly doubling its Day score), and beats systems built
+on much stronger proprietary models such as ReMA (GPT-
+5) and GROVE (GPT-5.2). Upgrading the policy model to
+DeepSeek improves VideoJSON on all five datasets, outper-
+forming MAGIC-Video on every shared dataset. To mea-
+sure the variation and stability of our method, we run 5
+trials and report the standard deviation in Appendix B. In
+contrast, MAGIC-Video with DeepSeek improves on Ego-
+LifeQA and Week but drops on Ego-R1-Bench, and on both
+Week and Ego-R1-Bench it scores below VideoJSON with
+Qwen-3.5-Flash.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate VideoJSON and MAGIC-Video across four
+policy models: Qwen-3.5-Flash [17], Qwen-3.6-27B [18],
+Qwen-3.8-27B [20], and DeepSeek V4.1 Flash 1017, in in-
+creasing order of Epoch Capabilities Index (ECI) [7]. We
+use the average score on EgoLifeQA, Ego-R1-Bench, and
+MM-Lifelong Week, the datasets on which MAGIC-Video
+can run with its released index. Figure 2 (a) shows the
+scaling results, where the x-axis is the model&#x27;s ECI (la-
+beled with the model name) and the y-axis is the aver-
+age score over the three datasets. Both methods gener-
+ally improve as the model gets stronger. VideoJSON out-
+performs MAGIC-Video with every model. Even with the
+weakest model, Qwen-3.5-Flash, VideoJSON outperforms
+MAGIC-Video with the strongest model. VideoJSON also
+gains more from stronger models: compared with Qwen-
+3.5-Flash, VideoJSON gains 11.58 points at its best point
+(DeepSeek V4.1 Flash), </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 compares VideoJSON, using DeepSeek, with
+the results reported in the EgoMemReason paper [32].
+VideoJSON leads or ties in 3 of the 6 categories and is 12.6
+points above the best prior overall score. Its largest margin
+is on Ordering (86.0 vs. 44.0), and it underperforms most
+on Counting (32.0 vs. 50.0).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because our harness is already minimal, we perform a
+reverse ablation by adding three components: (1) the
+video qatool; (2) a decision model API (Laya [14]) to
+filter or classify captions; and (3) an hourly caption above
+the clip-level captions that aggregates information within
+each hour. We also test our harness with MAGIC-Video&#x27;s
+index, rebuilt with Qwen-3.8-Flash-Next and converted into
+JSON (w/ MAGIC Index), and with our JSON records re-
+placed by dense captions (Dense Caption Only). Finally,
+we test a setting in which the agent is given a single simple
+BM25 search tool to search our VideoJSON index.
+Table 3 shows the ablation results. Addingvideo qa
+improves EgoLifeQA, Day, and Month by 2.0 to 4.75 points
+while slightly lowering Week, and more than doubles the
+cost per question. Exposing the decision API raises Month
+by 4.25 points but slightly lowers EgoLifeQA, Week, and
+Day, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>while adding a separate model service to maintain.
+Adding hourly captions barely changes the results, so the
+clip-level captions already give the agent what it needs.
+Replacing VideoJSON records with dense captions or
+with MAGIC-Video&#x27;s memory lowers the average score
+without reducing cost. Dense captions alone lower Ego-
+LifeQA, Week, and Month but slightly raise Day. On MM-
+Lifelong Week, querying MAGIC-Video&#x27;s memory with
+our coding agent already gains a large improvement over
+MAGIC-Video (Table 1).
+Using a single BM25 search tool substantially increases
+the cost and lowers the scores. This is likely due to a large
+amount of returned data.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method Backbone Modality Tracking Counting Ordering Linking Spatial Activity Overall
+Direct Model Gemini-3-Flash frames-only 46.0 28.0 36.044.044.0 44.0 39.6
+Direct Model Gemini-3.1-Pro frames-only 40.0 26.0 44.0 33.0 40.048.037.4
+A VP Gemini-3-Flash frames-only 34.0 42.0 31.0 27.0 38.0 34.0 34.0
+Best Prior - - 46.0 50.044.0 44.0 50.0 48.039.6
+VideoJSON (Ours) DeepSeek caption-only53.032.086.043.0 50.044.0 52.2
+Table 2. Accuracy (%) on the 500-question EgoMemReason test set. Reference results come from the original benchmark paper [32]. The
+Best Prior row takes the highest score in each category from the full table of the original paper. The best result in each column is in bold
+and the second best is underlined.
+Setting EgoLifeQA Week Day Month Cost/q (US¢)
+Minimal Harness 79.00 59.7564.75 49.50 1.52
++video qa81.0058.75 69.5052.50 3.24
++ Decision API 78.00 58.75 63.2553.751.56
++ Hourly </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We choose Qwen-3.8-Flash-Next as the captioning model
+since it is fast, inexpensive, and compact enough to de-
+ploy on our servers. However, some users may need to run
+captioning locally because of connectivity and privacy con-
+straints. We therefore evaluate our approach using captions
+produced by Qwen-3.5-Flash, the VLM captioner MAGIC-
+Video uses on MM-Lifelong. To ensure a consistent com-
+parison, we use Qwen-3.8-27B as the policy model, as it
+can also run locally while offering stronger agentic capa-
+bilities. As Table 6 shows, even with a weaker captioner,
+performance remains strong and meaningfully higher than
+MAGIC-Video, whose released index is built with GPT-
+OSS-120B from the captions released with EgoLife. Thus,
+the gains come mainly from our approach rather than from
+the captioning model. When we rebuild MAGIC-Video&#x27;s
+index with Qwen-3.8-Flash-Next, its performance drops </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by
+11.0 points on EgoLifeQA and 3.8 on Week, likely because
+the additional data in the index makes the graph more com-
+plex.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While VideoJSON requires no task-specific training, every
+query produces a multi-step search trajectory that can be
+distilled into a smaller model, which is useful for applica-
+tions such as personal assistants on local or edge devices.
+This section tests whether VideoJSON trajectories collected
+on unrelated footage can improve such a model.
+Training data for ultra-long video understanding is
+scarce because it is hard to build, and existing datasets
+overlap with our evaluation benchmarks. Ego-R1&#x27;s train-
+ing data [30] covers the same EgoLife recordings as Ego-
+LifeQA. The MM-Lifelong Month development split [1]
+is separate from Week and Day but shares videos with the
+Month validation split, so training on it leaves the 100-hour
+Month setting unusable for testing. We therefore build a
+question set on a separate livestream, collect VideoJSON
+trajectories on it with a larger model, and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>train Qwen-3.5-
+Flash, a small mixture-of-experts model, on them with su-
+pervised fine-tuning (SFT).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MediaStorm-Livestream is built from the public Bilibili re-
+play of a 100-hour snow-survival livestream produced by
+MediaStorm.1 The replay has 65 parts totaling 101.2 hours,
+1https://www.bilibili.com/video/BV1rKzPBVEq1/</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method Captioning Model EgoLifeQA Week Day Month Ego-R1-Bench
+MAGIC-Video EgoLife captions + GPT-OSS-120B 72.50 41.25 – – 64.00
+MAGIC-Video Qwen-3.8-Flash-Next 61.50 37.50 12.00 30.50 –
+VideoJSON (Ours) Qwen-3.8-Flash-Next 77.00 58.00 61.00 49.25 80.00
+VideoJSON (Ours) Qwen-3.5-Flash 74.50 57.75 49.00 48.00 74.00
+Table 6. Results with Qwen-3.8-27B as the policy model and different captioning models, on 200 questions per dataset (50 for Ego-R1-
+Bench). The first MAGIC-Video row uses its released index.
+Model Week Day Month
+Qwen-3.5-Flash 38.50 31.50 34.35
++ SFT46.75 34.75 39.73
+∆+8.25 +3.25 +5.38
+95% CI [1.25, 15.25] [−3.00, 9.50] [1.85, 8.91]
+Table 7. Qwen-3.5-Flash before and after fine-tuning on 64
+MediaStorm-Livestream trajectories, on identical MM-Lifelong
+questions scored by GPT-5.∆and its 95% bootstrap interval are
+paired over questions.
+with Chinese speech and on-screen text. We </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>build JSON
+records over 30-second clips instead of 60-second ones, us-
+ing Qwen-3.8-27B [20] for the captions and Qwen-3-ASR-
+1.7B [24] for speech.
+The set has 400 open-ended questions in MM-Lifelong&#x27;s
+format, each with a clue interval and a question type. Be-
+cause the set is built for training, we generate it automati-
+cally. LLM agents locate candidate events through the cap-
+tions and, for a few questions, viewers&#x27; bullet comments
+(danmaku). They then write each question and answer
+from frames decoded from the original video, including on-
+screen subtitles, and list the facts a correct answer must con-
+tain, together with the frames that show them.
+As a blind check, Qwen-3.8-Flash-Next answers each
+question from the frames without seeing the answer, and
+its answer is compared with the reference. The questions
+are then reviewed against the frames by three GPT-6.1-
+Sol reviewers </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(xhigh effort) and five GPT-6-Astra reviewers
+(max effort); 32 of 432 drafted questions are rejected, and
+7 single-fact questions are replaced with harder ones. The
+final 400 questions cover 61 of the 65 parts, and their types
+follow MM-Lifelong&#x27;s categories, led by Language Content
+Recall (147), Event Tracking (73), and Event Recognition
+(52). No video or question overlaps with the evaluation
+benchmarks.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We split the questions by time. Questions whose clue inter-
+vals are less than 10 minutes apart go into the same group.
+Of the resulting 112 groups, 78 (306 questions, excluding
+one flagged as inconsistent) are used for training, and the
+rest are held out. Qwen-3.8-Flash-Next answers all 400
+questions with VideoJSON at low reasoning effort and re-
+ceives full credit on 356 of them, as judged by Qwen-3.8-
+Flash-Next itself. We use Qwen-3.8-Flash-Next instead of
+GPT-5 as the judge in this case because it is used to curate
+training data, and we want to avoid leaking the final judge&#x27;s
+preference. We enable thevideo qatool here and in the
+evaluation below so that the distilled model learns both cap-
+tion search and targeted frame inspection.
+Going through the training questions in a fixed hashed
+order, we take the first 64 trajectories that receive full credit,
+contain no tool errors, and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fit within 16K tokens per train-
+ing example. The trajectories record the model&#x27;s reasoning,
+programs, tool outputs, and final answer, and 45 of the 64
+usevideo qa. Each assistant turn, with its reasoning and
+tool calls, becomes one training example, for 352 examples
+in total. The context of each example contains all earlier
+turns, including their reasoning, and the loss covers only
+the current turn.
+We fine-tune Qwen-3.5-Flash with LoRA [8] on its at-
+tention and shared-expert projections, keeping the router
+and routed experts frozen (rank 16,α= 32, dropout 0.05;
+21.2M trainable parameters). Training runs for one epoch
+(88 steps) with AdamW [13], a constant learning rate of
+5×10 −5, and an effective batch size of 4.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On the Week and Day test sets and the Month validation
+split (200, 200, and 623 questions), the base and fine-tuned
+models answer the same questions with the same sampling
+parameters (temperature 1.0, top-p0.95, top-k20). In both
+runs, the base model answers thevideo qacalls. Answers
+are scored by GPT-5 with the judge prompt and score map-
+ping of Section 4.1. Table 7 reports paired differences with
+95% bootstrap intervals over questions.
+Fine-tuning raises Week from 38.50 to 46.75, Month
+from 34.35 to 39.73, and Day from 31.50 to 34.75 (Table 7).
+The fine-tuned model callsvideo qaon 44–58% of ques-
+tions, compared with 16–30% for the base model.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A coding agent can write its own search over weeks of
+video. With one JSON record per minute and a mini-mal two-tool harness, it outperforms MAGIC-Video with
+all four policy models, and the margin tends to grow as
+the model gets stronger. Both the query procedure and
+the record content matter: our agent already achieves rea-
+sonable performance with MAGIC-Video&#x27;s memory, and
+VideoJSON records raise the score further. The design les-
+son is to put effort into what each record contains and let
+the model write the search, so the system improves as the
+model does. The harness also keeps every search as a tra-
+jectory, and Section 6 shows that such trajectories improve a
+small model. A natural next step is to train agents on them
+to tell when the captions are not enough, and the video is
+worth reading.
+LLM Usage Statement
+LLMs are part of our method and evaluation as de-
+scribed in the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A. Without theexec qaTool
+In the code and trace analysis (Table 5), we find that the
+agent rarely uses theexec qatool. In this section, we
+test whether it can be removed completely. When anexec
+output exceeds 36,000 characters, the harness withholds it
+and asks the agent to print less or to useexec qa; with-
+outexec qa, it only asks the agent to print less. As Ta-
+ble 8 shows, removingexec qabarely changes the av-
+erage score and cost. Thus, the harness can be simplified
+further.
+EgoLifeQA Week Day Month Ego-R1-Bench
+Score (%)
+Withexec qa76.84 57.90 65.55 49.17 79.20
+Withoutexec qa78.20 61.25 64.75 48.15 74.00
+Cost/q (US¢)
+Withexec qa1.38 1.50 1.68 1.45 1.21
+Withoutexec qa1.38 1.40 1.65 1.34 1.26
+Table 8. Scores and cost per question with and withoutexec qa,
+with DeepSeek (xhigh reasoning) on the full question sets.With
+exec qais the mean over the five runs in Table 9.
+B. Results Across </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multiple Runs
+To test how stable the results of our main experiment are,
+we run it four more times with identical settings and report
+the mean and standard deviation for each dataset, including
+the main run (Table 9). The standard deviation is at most
+2.71 points, and on EgoLifeQA, MM-Lifelong Week, and
+Ego-R1-Bench, even the lowest of the five runs is above our
+MAGIC-Video rerun with DeepSeek in Table 1.
+Dataset First Mean Std Range
+EgoLifeQA 77.40 76.84 1.43 75.00–78.80
+Week 59.75 57.90 1.39 55.75–59.75
+Day 64.75 65.55 2.27 62.50–69.50
+Month 48.39 49.17 0.75 48.31–50.24
+Ego-R1-Bench 78.00 79.20 2.71 76.00–84.00
+Table 9. Run-to-run variance of VideoJSON with DeepSeek
+(xhigh reasoning). Each benchmark is run five times with iden-
+tical settings.Firstis the run reported in Table 1,MeanandStd
+are the mean and population standard deviation over the five runs,
+andRangeis the minimum and </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>maximum over the five runs.
+Run 1 Run 2 Run 3 Run 4 Run 5 Mean Std
+Bilingual 75.40 76.80 77.00 78.80 77.80 77.16 1.13
+Chinese 77.40 75.00 78.80 75.40 77.60 76.84 1.43
+Table 10. Bilingual Comparison of Our Method on EgoLifeQA.
+C. Bilingual Results
+In the main paper, we run our method using only Chinese.
+To provide a contextualized comparison against MAGIC-
+Video, we also run our method using bilingual questions
+and options. The results are shown in Table 10.
+D. System Prompt
+System prompt of VideoJSON (EgoLifeQA)
+[The JSON Schema of the caption object of every index
+record.]
+Answer the question from the video index at /data/min-
+utes.json. The video is the first-person footage of{name},
+who wears the camera, over several days; the questions are
+asked by{name}, so I, me, and my refer to{name}. The
+user message gives the day and the time at which the ques-
+tion is asked. The index is a </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +486,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

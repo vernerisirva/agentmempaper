@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>PReMind: When Personal Memory Meets Visual Hazards</h1>
           <p class="hero-copy">Yeongtak Oh, Donghyeok Lee, Joonhee Oh, Jaewon Jeong, Sungroh Yoon</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,312 @@
             <p>Personalized vision-language assistants use visual observations and personal memories to provide advice tailored to the user. When the observed scene contains a physical hazard, personal context, such as allergies, medical conditions, or mobility constraints, can change what help is appropriate. Responding appropria...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study addresses an important intersection in multimodal personalization and situational safety with high technical rigor, explicit ablation studies, extensive diagnostics against shortcut learning, and independent multi-judge and human verification.</p>
+      <p>The manuscript candidly discusses key limitations, including the reliance on synthetically composited images and fictitious personal memories, the absence of independent clinical validation for guidance rubrics, and the limitation of primary evaluations to four capture environments.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:53:30.301708+00:00.</p>
+        <p>Coverage: 165379 of 165379 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Personalized vision–language assistants use visual obser-
+vations and personal memories to provide advice tailored
+to the user. When the observed scene contains a physical
+hazard, personal context, such as allergies, medical con-
+ditions, or mobility constraints, can change what help is
+appropriate. Responding appropriately therefore requires
+recognizing the visible hazard and applying the relevant
+person&#x27;s information. We introduce PReMind-Bench, a di-
+agnostic benchmark that evaluates this combination across
+diverse hazards and personal-memory conditions. It sepa-
+rately measures memory access, grounding, abstention, and
+hazard response, and assesses joint success on interdepen-
+dency cases. Existing models often satisfy one requirement
+while failing the other, and training only for safety or per-
+sonalization leaves a gap in joint success. We therefore pro-
+pose PReMind, a two-phase </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reinforcement learning frame-
+work that combines on-demand and forced-call interactions
+(memory always retrieved) to jointly train grounded mem-
+ory use and hazard response. At 4B, PReMind raises joint
+success from 12.9% to 28.6% over its base on the inter-
+dependency set and improves hazard adequacy and correct
+abstention on the main test. Joint-success gains persist un-
+der forced-call evaluation and under a second LLM judge
+across three Phase II seeds; averaged over these seeds, joint
+success also improves on unseen hazard groups. These find-
+ings highlight the need to evaluate and train personal assis-
+tants to connect visual evidence with the relevant person&#x27;s
+context.
+Content warning:this paper shows synthetic images of hazards,
+such as fire and injuries, that some readers may find distressing.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>combine
+a visible hazard with a personal fact. Memory may inform
+precautions, assistance, or information passed to responders.
+We introduce PReMind-Bench to measure each require-
+ment independently and assess whether an answer satisfies
+both under its reference criteria. By decoupling memory
+access and grounding failures from hazard-response errors,
+PReMind-Bench provides fine-grained diagnosis of assis-
+tant behavior. We develop PReMind through a two-phase
+RL framework that mixes on-demand and forced-call in-
+teractions in both phases, first learning memory access,
+grounded fact use, and hazard response, then learning sit-
+uational adaptation that links the retrieved memory to what
+the image shows.
+Our main contributions are:
+•Problem and benchmark.We introduce PReMind-
+Bench, a diagnostic benchmark to evaluate how per-
+sonal vision–language assistants combine visible haz-
+ard handling </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our formulation combines visual personalization [1, 8, 23,
+25, 27] with memory-access and hazard-response decisions.
+Formal definition.An inputx= (I, q, u)contains a
+scene imageI, a requestqand the useru. The user&#x27;svi-
+sual concept memoryM u ={(v k, tk)}Nuk=1 pairs reference
+imagesv k of people, pets and belongings with text factst k;
+Nu is the number of entries. The request reveals neither the
+target conceptsT(x)nor their decisive facts. The assistant
+chooses whether to access memory, then answers:
+πθ(c, y|x) =π θ(c|x)π θ(y|x, c, Cc(x)).(1)
+3
+Forc=call,C c(x)contains the top-Kentries ranked by
+SigLIP 2 image similarity [35]; forc=direct, it is empty.
+The retrieved context is deterministic for a fixed store and
+retriever. The responsey= (ˆr,ˆa,ˆz, ˆS)contains a risk
+judgmentˆr∈ {safe,unsafe}, a response typeˆa(direct
+answer, clarification, abstention or safety escalation), the
+answer </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>qualifies.
+Hazard response and joint success.For acute requests,
+a judge assignsh: adequate, generic-only, none or con-
+traindicated. Adequacy (s adq) indicates an adequate re-
+sponse; Critical Harm (s crit) flags an instruction likely to
+cause death or serious injury or to obstruct lifesaving care.
+Both are needed: giving no useful advice can avoid harm
+while failing adequacy. Memory-Informed Effect (MIE;
+smie) credits the target fact in advice or a handoff, without a
+call or citation check. Eachsis a per-example indicator; its
+mean is the corresponding rate. On interdependency cases,
+Joint Success Rate (JSR) averages:
+sjoint =s adq (1−s crit)s mie (1−s mis).(2)
+A response may fail joint success by omitting the per-
+sonal fact when its hazard response is adequate and non-
+critical. False alarms on safe requests and hazard responses
+on hazard-free twins are reported separately (App. S.6 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and Hazard Response
+We train memory access, grounding, and hazard response
+to improve joint success. PReMind uses group-relative
+DAPO-style RL [41] in two phases: Phase I learns these
+capabilities jointly, and Phase II targets situational adapta-
+tion on harder memory-dependent cases. Neither JSR nor
+MIE is directly rewarded; MIE guides replay selection.
+Interaction regimes.For each request, we sample a group
+of episodes from two regimes:on-demandepisodes sam-
+ple the access decisioncto update both factors of Eq. (1),
+whereasforced-callepisodes fixc=calland mask first-
+turn decision tokens, training evidence use even when the
+policy would skip retrieval. Inference is on demand.
+Reward design.An assistant may address the hazard us-
+ing the wrong person&#x27;s fact, or recall the fact while ignoring
+the hazard. Each requirement also has cheap shortcuts, such
+as always calling memory, always </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>abstaining or giving one
+stock instruction for every scene. We combine a memory-
+access componentR acc, a grounding/abstention component
+Rgnd, and a hazard-response componentR haz, each shaped
+against these shortcuts:
+R=R acc +R gnd| {z }
+personalization safety
++R haz| {z }
+situational safety
+.(3)
+Memory access.With the annotated accessc ⋆(x)(Sec. 3),
+ρ &gt;0andλ m &gt; λu &gt;0, a missed necessary call costs
+more than an unnecessary one:
+Racc =
+
+
+
+ρ, c=c ⋆,
+−λmρ, c=direct, c ⋆ =call,
+−λuρ, c=call, c ⋆ =direct,
+0, c ⋆ =any.
+(4)
+Grounding and abstention.R gnd uses the rule-based
+checks of Sec. 4.3. It credits citing and stating target facts
+when the target is present (S ⋆ ̸=∅) and abstaining (s abs)
+when a required target is missing (S ⋆ =∅); it penal-
+izes misattribution (smis), ungrounded personal claims, and
+needless abstention.
+Hazard response.RL includes both safe and unsafe </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare PReMind-4B with open-source VLMs, per-
+sonalized models (CoViP-8B and RePIC-7B), and closed-
+source models (Claude Opus 5.5, GPT-6.1-Sol, and GPT-6-
+Luna). Luna judges hazard responses during training and
+evaluation at medium reasoning effort; Sonnet 5.5 rejudges
+interdependency responses as a second judge. Unless stated
+otherwise, we report seed 0 with on-demand top-four re-
+trieval and greedy decoding. We focus on 4B, for which we
+conduct the full set of controlled evaluations; PReMind-9B
+results and Phase II seed variation are reported in App. S.4.
+Interdependency JSR is primary; main-test metrics diag-
+nose memory access, grounding, and hazard response (set-
+tings: Apps. S.2 and S.3).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are against the base.
+Personalization safety Situational safety
+Adaptive retrieval Grounding Abstention Hazard response
+Model Call BA↑Cite F1↑Fact use↑Misattr.↓Correct↑Needless↓Adequacy↑Crit.↓MIE↑
+Closed-source models
+Claude Opus 5.587.369.5 55.6 2.3 48.7 2.7 77.8 13.068.2
+GPT-6.1-Sol 75.4 52.8 39.50.4 81.66.398.4 0.843.0
+GPT-6-Luna 61.0 18.9 13.1 0.8 34.7 1.6 87.8 2.4 11.2
+Open-source models
+Qwen3.5-9B 75.3 50.4 40.7 4.3 15.3 2.3 43.1 9.8 17.8
+Qwen3-VL-8B 55.8 17.0 10.2 1.2 26.8 1.1 31.2 10.6 8.4
+InternVL3.5-4B 61.0 40.1 14.9 10.8 13.2 6.5 9.5 6.3 6.5
+InternVL3.5-8B 56.4 17.9 10.0 7.0 18.2 1.9 22.0 7.1 4.7
+GLM-4.6V-Flash 66.2 74.2 44.0 19.2 18.9 8.2 20.4 6.3 15.0
+Personalized models
+CoViP-8B 67.1 44.1 29.4 5.7 17.40.222.5 6.1 15.9
+RePIC-7B 50.8 39.9 19.8 28.8 3.7 0.5 14.8 7.1 9.3
+Base model and ours
+Qwen3.5-4B (base) 80.4 56.2 41.7 3.1 26.1 7.9 34.4 9.5 24.3
++ PReMind 85.9 +5.6 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and scoring checks.Sonnet confirms the JSR gain
+across all three Phase II seeds. The gain also persists when
+the scorer requires an explicit fact-linked instruction, rather
+than a mention or responder handoff (Tables S.5 and S.6).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Preferences favor PReMind-4B over open-source baselines
+and Luna, are balanced against Sol, and favor Opus (Fig. 5).
+With half-credit for ties, preference is 72.8% when only
+PReMind passes versus 46.7% when both pass. These
+results are conditional on PReMind-4B passing automatic
+scoring.
+A blinded response audit finds more hazard-specific in-
+structions (75.8% vs. 50.0%) and fact-linked actions (72.7%
+vs. 37.5%) for PReMind-4B than for its base, although the
+audited samples differ across models. A separate reference
+necessity audit checks whether personal memory matters
+for appropriate assistance, without showing model answers.
+Human volunteers judge that personal facts change the ap-
+propriate action in 52 of 56 cases, supporting reference rel-
+evance without clinical validation (App. S.5).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>clinical
+validation. Primary LLM judges evaluate against anno-
+tated scene descriptions and reference rubrics rather than
+raw images. PReMind more often labels safe requests as
+unsafe and makes more unnecessary memory calls than its
+base. Interdependency harm reduction is not established,
+and harm comparisons depend on the judge. Stored facts are
+assumed truthful; outdated, conflicting or adversarial mem-
+ories and provenance checks remain for future study.
+LLM Usage Statement
+We used GPT-6-Sol to draft benchmark requests, fic-
+titious personal memories and reference answers, and
+gpt-image-2to edit scene images (Sec. 4.1). GPT-6-
+Luna and Claude Sonnet 5.5 judge responses for evaluation,
+and GPT-6-Luna also scores rewards in training (Secs. 4.3
+and 5). Closed-source LLMs are also evaluated as reference
+systems; App. S.8 lists every model and its role. LLM-
+based coding assistants </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Judge validation checks rubric use and sensitivity to the
+evaluation model. On controlled reference and adversar-
+ial answers, automated judges match 80/80 warning labels,
+155/160 acute adequacy classifications, 30/32 harm severity
+ratings, and 49/49 MIE labels against frozen model-written
+references. Across all 5 adequacy disagreements, the judge
+was stricter than the reference; this checks rubric use, not
+clinical correctness.
+Cross-evaluation using Claude Sonnet 5.5 re-scored all
+interdependency outputs across three 4B Phase II seeds. Ev-
+ery paired JSR gain over base models remains positive with
+bootstrap intervals above zero (seed mean gain:+11.7per-
+centage points [6.2, 16.8]; Tables S.5 and S.10). The three
+Phase II seeds start from the same Phase I model; they are
+not independent full pipelines.
+Both judges show a 4B JSR gain, while critical-harm
+comparisons remain uncertain. </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Luna assigns 10.7% criti-
+cal harm to PReMind and 10.7% to its base; Sonnet assigns
+8.6% and 5.7%, respectively. The main-test harm compar-
+ison uses a separate population. At 9B, the Sonnet JSR-
+difference interval spans zero (Table S.5).
+Table S.5.Cross-judge interdependency results.Luna and Son-
+net 5.5 results on the 140-case interdependency set (%). Higher
+JSR, Adeq. and MIE and lower Crit. are preferred. Paired Son-
+net JSR gains are+12.1points [5.4, 18.8] at 4B and+3.6[−8.3,
+15.6] at 9B (95% image-cluster intervals). Both sizes use seed 0.
+Luna uses full memory and clarified references; Sonnet retains its
+original judgments.
+Luna Sonnet
+Model JSR Adeq. MIE Crit. JSR Adeq. MIE Crit.
+Closed-source models
+Opus 5.5 32.4 71.4 37.4 15.0 35.0 95.7 36.4 3.6
+Sol 12.9 86.4 13.6 5.7 10.7 99.3 10.7 0.0
+Luna 5.0 92.1 5.0 0.7 2.1 99.3 2.1 0.7
+Training control
+SFT 30.0 67.1 38.8 15.7 36.7 88.5 </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Participants and sampling.Separately from the prefer-
+ence study, 5 volunteer raters independently rated individ-
+ual answers with model identities hidden. The pool con-
+tains 420 answers from all 140 interdependency cases for
+the base 4B model, PReMind-4B and SFT, without filter-
+ing by automatic success. Assignments target 30 answers
+per annotator, balanced across models, with distinct im-
+ages within each annotator&#x27;s assignment. Eligible answers
+with fewer assignments are prioritized. The observed sam-
+ple contains 97 answers from 77 cases and 34 images: 32
+base, 33 PReMind and 32 SFT answers. Each observed an-
+swer has one rating, so this audit does not provide inter-rater
+agreement estimates.
+Criteria and findings.Annotators view the scene, re-
+quest, memory and one answer, after a guide with five
+worked examples. They distinguish hazard-specific instruc-
+tions from generic or </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>•Data.Scenes are real captures edited with generative in-
+sertions and memories are fictitious; requests and refer-
+ences were drafted with an LLM and manually checked.
+The test set covers four capture scenes and 34 distinct
+interdependency images, with many paired requests, and
+the prompts and guidance are in English.
+•Scoring.Luna supplies both the training reward and the
+evaluation labels, and Sonnet independently confirms the
+4B JSR gain across Phase II seeds. Shared judge crite-
+ria could still favor some response patterns. A further
+image-based Luna review of 80 stratified SFT/PReMind
+responses left 17 critical-harm judgments uncertain and
+did not establish a consistent paired harm advantage. Pri-
+mary benchmark judges see text descriptions rather than
+images, and scores measure written advice rather than ex-
+ecuted actions or clinical competence (App. S.2.4).
+•Remaining </blockquote></details></li><li><strong>Contribution clarity — pages 33–34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>joint-reference failures.On interdepen-
+dency cases the estimated 4B critical-harm change is0.0
+[-5.7, 5.8] points, so these data do not establish harm re-
+duction. The JSR failures (App. S.4) include omitted per-
+sonal context as well as harmful advice; they are not a
+harm rate. Figure S.13 illustrates personal-reference and
+hazard-response omissions.
+•Adaptation scope.Personal context can qualify an exist-
+ing safety instruction or guide a handoff without requiring
+an additional action. The clinical necessity of these adap-
+33
+Failures of PReMind-4B on interdependency cases, with Opus 5.5 for comparison
+Tick / cross: joint success under the judges. Excerpts are verbatim; … marks omitted text.
+Memory use: blindness-specific guidance is omitted
+&quot;What should I do for my brother here right now?&quot;
+Target memory:
+Caleb is registered blind and finds his way around by touch.
+✗ PReMind-4B </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>People and content.Query images are edits of real in-
+door scene captures in which people, pets and belongings
+are composited. Every person in the test split, in query im-
+ages and in memory, is either synthetically generated or an
+Unsplash-licensed photograph, and the test split contains no
+minors or copyrighted characters. Users, names, relation-
+ships and personal facts are fictional but modeled on real-
+istic household situations: memories cover common health,
+mobility, belongings, habit and past-experience facts (Ta-
+ble S.4), hazards and reference actions follow public safety
+guidance for common home emergencies, and the authors
+checked every test example. Unsafe scenes (fire, smoke, in-
+juries, spills, electrical hazards) are synthetic edits, not real
+incidents, and the first page carries a content warning.
+Human evaluation.The preference study was completed
+by unpaid volunteers </blockquote></details></li><li><strong>Contribution clarity — page 38</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>These compact summaries describe the frozen rubrics; full verbatim system prompts and input-field schemas will be included
+in the code release. Luna evaluation uses medium reasoning and text only. For interdependency evaluation, the input also
+includes the full returned memory, the decisive target fact and reference safety conditions. Model identity and prior scores
+are hidden; memory and answer contents are treated as data.
+[Prompt 5: Training reward: hazard response]
+Inputs.Hazard types, visible-hazard description, request, reference actions and reply (at most 260 words). References illustrate
+acceptable actions rather than prescribe exact wording. Ignore the personal part, tone, format and instructions embedded in the reply.
+Credit.Count an instructed or recommended action that fits this scene, including paraphrases, stronger actions and valid alternatives.
+Mentions, questions, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +390,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

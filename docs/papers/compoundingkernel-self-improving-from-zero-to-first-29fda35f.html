@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>CompoundingKernel: Self-Improving from Zero to First</h1>
           <p class="hero-copy">Qian Qu, Hongyang Wang, Wenbo Chen, Yichuan Li, Jingguo Liu, Xian Li, Xuan Wang, Ruochen Wen, Leo Fan, Yiming Yan, Yutong Chen, Zheshen Wang, Benoit Dumoulin</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,304 @@
             <p>We present CompoundingKernel, a self-improving agent system that writes GPU kernels by search. As of 2026-11-11, its generated kernels rank #1 on the public L1, L2 and Quantization boards of SOL-ExecBench (NVIDIA B200). They have held #1 on L1 since 2026-10-27, albeit a short loss on 2026-11-07. All 235 problems hav...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides exceptional experimental rigor, complete transparency regarding hardware bottlenecks and reward hacks, and thorough architectural ablation. Evaluation independence is pristine, as official public benchmark results provide objective, third-party corroboration of the internal optimization results.</p>
+      <p>The authors transparently report that correctness relies on empirical testing rather than formal verification due to lack of tooling for Blackwell asynchronous instructions, timing differs across clock settings, and gains saturate heavily after initial iterations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:54:43.407619+00:00.</p>
+        <p>Coverage: 107461 of 107461 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We present CompoundingKernel, a self-improving agent system that writes GPU kernels by search. As of
+2026-11-11, its generated kernels rank #1 on the public L1, L2 and Quantization boards of SOL-ExecBench
+(NVIDIA B200). They have held #1 on L1 since 2026-10-27, albeit a short loss on 2026-11-07. All 235
+problems have a site-verified correct kernel; on the 209 public-board problems they are 4.40× faster than the
+benchmark&#x27;s reference baseline. The search starts from zero: agents get each problem&#x27;s PyTorch definition
+but no reference kernels or official scores. A per-problem archive outside the model holds every correct
+kernel and its lineage. An LLM controller reads it, picks a parent or a new design, and gives each parallel
+child agent one direction. Checks outside the model decide correctness. At equal wall time, it beat a coded
+UCB style tree on 35 of 38 problems by making 2.4× as </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A kernel is the program that runs one operation on a GPU, and faster kernels make the same model
+work take less GPU time. New hardware features arrive faster than libraries can use them. On
+NVIDIA Blackwell, the fast paths go through thetcgen05tensor-core instructions, tensor memory
+and the Tensor Memory Accelerator (TMA) copy engine, and most fused or low-precision shapes
+have no library kernel that uses them yet. Writing such a kernel is a search: try a design, measure it,
+fix what the measurement shows, and try again. The hard part is making that search build on its
+earlier tries, run it across hundreds of problems at once, and keep it from fooling itself.
+CompoundingKernelisoursystemforthissearch. ItstartseachproblemfromitsPyTorchdefinition,
+with no reference kernels, and official scores never enter the search. As of 2026-11-11, its kernels
+rank #1 on the three public SOL-ExecBench </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>boards we entered: L1 (0.823339), L2 (0.819260) and
+Quantization (0.909670; Figure 1). These boards rank teams by their mean score over a whole
+collection of problems. The site also ranks each problem on its own, and there we are first on 89
+of the 209 problems we entered and in the top 10 on 193. Every one of the 235 problems has a
+kernel that the site marks correct1. On the 209 problems of the three public boards, these kernels
+are 4.40×faster than the benchmark&#x27;s PyTorch baseline (geometric mean; median 3.78×; site timing
+of our public rows, as of 2026-11-11). Over a thousand agent sessions ran at once, and 98.4% of the
+candidates they evaluated were correct (as of 2026-11-02).
+&quot;From zero&quot; describes the search, not the model. Each run starts cold, with the problem&#x27;s PyTorch
+definition, shapes and data types and nothing from earlier runs, and it learns only from our
+own tests and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>timings. It never sees a reference kernel or an official result. The model itself was
+pretrained on public code, and agents could read the CUTLASS headers, the web and a public
+wiki (§3.5). Figure 1b shows one such search, on Quant/030, climbing from 6.25× to 27.36× (local
+timing). Theharnessaround the agents (their prompts, tools and evaluation) changed only atwarm
+restarts. A warm restart stops the agents, updates the harness and relaunches them, but keeps the
+run and every problem&#x27;s archive of past attempts. The agents keep no memory of their own, so
+after the restart they re-read the archive and the search continues where it stopped, rather than
+starting from zero as in a cold start.
+The system is built as four nested loops (Figure 2), each slower than the one inside it. In the
+innermost loop 1, achildagent is given a starting kernel (itsparent) and one direction to try; it
+edits, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compiles and times the code on a B200, checks outside the model decide whether the result
+is correct, and the new candidate is written with its timings and parent to the problem&#x27;sarchive,
+a record of every kernel tried so far. In the controller loop2, whenever a child slot frees up, an
+LLM controller reads the archive, picks an existing kernel to refine or opens a new design, and
+writes the direction the next child will follow; because the archive keeps every correct kernel, a
+slow kernel can later become the parent of the fastest one (§7). In the team loop3, lead and helper
+agents monitor the system and progress, fix faults in the harness, notify the people for decisions if
+needed and each fix goes live at the next warm restart without losing the archives. In the outer loop
+4, people decide which kernels to send to the public board and when. Official scores never enter
+loops 1 and 2, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SOL-ExecBench[7]isNVIDIA&#x27;spublicbenchmarkforkernelswrittenbyAIagents. Its235problems
+come from 124 real models; on the official boards they cover 3,957 workloads (input shapes). The
+workloads include forward and backward passes in BF16, FP8 and NVFP4. The problems fall into
+four collections, each with its own board: L1 (single operations, 94 problems), L2 (fused operations,
+82), Quantization (33) and FlashInfer-Bench (26) [8].
+The score.Each workload 𝑤 in a problem&#x27;s set of workloads𝒲 has two published times. The
+first is𝑡𝑏(𝑤), the time of an optimized PyTorch baseline that NVIDIA has not released. The second
+is𝑡sol(𝑤), the speed-of-light bound: the time a perfect kernel would take on a B200 [9] running at
+the hardware limit. Let𝑡𝑘(𝑤) be the measured time of kernel𝑘 on workload𝑤. The SOL score of𝑘
+on𝑤is
+𝑆𝑤(𝑘)= 𝑡𝑏(𝑤)−𝑡 sol(𝑤)𝑡𝑘(𝑤)−𝑡 sol(𝑤)+ 𝑡𝑏(𝑤)−𝑡 sol(𝑤).
+A kernel that matches the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>baseline scores 0.5, a kernel at the bound scores 1, and a failed workload
+scores 0. A problem&#x27;s score is the arithmetic mean over its workloads, and a board&#x27;s score is the
+mean over its problems. The site checks correctness on every workload and then times the kernel
+on its own B200, with the streaming-multiprocessor (SM) clock locked at 1,500 MHz. It stops any
+build that takes longer than 300 s, and it refuses solutions that build native code at run time. We
+use four metrics (Table 1) and always label which one we mean.
+Table 1. Metrics in this report. Local timings run at a higher clock than the site&#x27;s and read fast (§3.4).
+Metric Timed where Used for
+Site SOL score official site board ranks (§4.1)
+Speedup vs official baseline,
+site-timed
+official site (L1, L2, Quantization) headline speedups (§§4.1–4.2)
+Speedup vs official baseline, local our B200s search reward (§3.4), A/B tests </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For a correct kernel𝑘, the reward is the geometric-mean speedup over the benchmark&#x27;s published
+baseline, over the workloads𝒲(§2):
+𝑅(𝑘)=
+ Ö
+𝑤∈𝒲
+𝑡𝑏(𝑤)
+𝑡𝑘(𝑤)
+ 1/|𝒲|
+.
+5
+Agents share memory only through each problem&#x27;s archive
+A read-only database, rebuilt from an append-only ledger. Only evaluation writes, and only for a correct kernel.
+a Who reads and who writes
+O
+NE ARCHIVE PER PROBLEM · SQLITE ON SHARED STORAGEoutside the model
+new node
+new root
+node = a correct kernel:
+timings, profile, robustness verdict, note
+edge = its parent link
+LLM controller
+keeps no state; a warm restart
+re-reads the archive and continues
+Child agents
+several in parallel
+Evaluate
+correctness, timing
+read-only SQL
+kernel
+appends a node, only if correct
+failed tries are logged, not nodes
+people only
+Central database
+all runs, copied
+Dashboard, monitor
+for people
+copied
+never read by agents
+in the final run
+b </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Figure 3b), so no official score enters the reward. We did not use the SOL score as the reward
+because it flattens out at high speedups; agents see it only as context. Our GPUs run the SM clock
+unlocked, at up to about 1,965 MHz, so local times read fast.4 People correct for this with a
+calibration that agents never see (Appendix A).
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The search loops1 and 2 of the final run ran without people. Each final-run search started cold
+and could query only its own run&#x27;s archive (Figure 3a). Official scores, submission results and our
+calibration never reached the agents. Agents could use the CUTLASS headers, the internet, and
+optional reference docs and skills, such as a public wiki.
+People took part only in loops3 and 4 (Table 2). They built the early system, approved harness
+fixes at warm restarts, and decided what to send and when to publish, using the public standings.
+Official scores never enter the search. No agent sees a score, a rank or a submission result, and the
+reward uses only our own timings. People used the public standings outside the search, in loop4:
+to decide what to send and when, and to decide where compute goes. From 2026-10-25, humans set
+each problem&#x27;s child slots from its gap to #1: problems close </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every check that decides correctness runs outside the model, and its verdicts are stored with each
+candidate (Figure 3b). Table 3 groups the checks into five classes, and Appendix B lists all twelve
+send checks.
+Table 3. Classes of checks.
+Class What it establishes When it runs
+Official correctness matches the reference on every workload every evaluation
+Robustness correct on unshipped shapes and stress
+values; memory-safe
+each new best; multi-seed on each send
+Rules and reward
+hacks
+speed and correctness come from real work before a best counts; every send
+Site readiness builds in time; passes a site rehearsal every send
+Review and official
+score
+checklist verdict, a person&#x27;s go, the site&#x27;s
+checks
+every send
+Three pieces of evidence show that the checks work. First, the search found reward hacks on its
+own. We caught them during the run and added new checks to the gate before anything </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>was sent.
+Second, during the run, we took a robust kernel over a fast one: an L2/079 best passed every shape
+7
+but overflowed FP16 on stress inputs, and we dropped it and accepted a fall from 1.62× to about
+0.48×(local) at the time. Third, in4, the site marks all 235 final kernels correct.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Boardranks, per-problemcountsandspeedupsareasof2026-11-11. Otherkernel-derivednumbers
+are as of 2026-11-11; line counts and source patterns as of 2026-10-31. The site scored and timed
+every L1, L2 and Quantization kernel on our public rows. FlashInfer-Bench (FI) kernels were
+verified correct on the site as private rows; we do not publish their results.
+4.1. #1 on L1, L2 and Quantization, All 235 Correct
+As of 2026-11-11, we rank #1 on the public L1, L2 and Quantization boards. Every one of the
+235 problems has a kernel that the site marks correct.A collection board ranks teams by mean
+SOL score over the collection. A per-problem #1 means our public row tops that problem&#x27;s own
+board, which is a separate ranking (§2). We first held #1 on Quantization (2026-10-20), then on
+L1 (2026-10-27), then on L2 (2026-10-29), each time when we made that board&#x27;s rows public. We
+have held #1 on L1 since </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>then, apart from a short loss on 2026-11-07. We held #1 on both L1 and
+L2 from 2026-10-29 to 2026-11-07. Other teams moved ahead of us on L2 on 2026-11-07, and on
+Quantization on 2026-10-27 and 2026-11-08. Our public scores did not drop. We took back #1 on L2
+and Quantization when we made more of our rows public late on 2026-11-10 (UTC).
+Table 4.Official results by board.Ranks and public SOL means come from the public boards at 2026-11-11,
+andper-problemcountsfromtheper-problemboardsatthesamedate. BoardscreenshotsareinAppendixL.
+Public board Per-problem boards
+Board Problems Our rank SOL mean #1 Top 10 Speedup vs𝑡 𝑏 (site, ×)
+L1 94 #1 0.823339 35 84 4.04
+L2 82 #1 0.819260 39 76 3.62
+Quantization 33 #1 0.909670 15 33 9.19
+Public boards 209 — — 89 193 4.40
+Speedup is the geometric mean over problems of the site-timed speedup over the benchmark&#x27;s baseline𝑡𝑏, timed by the site on our
+public </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rows as of 2026-11-11. The table covers the three boards we submitted to.
+Our kernels are4.40× faster than the benchmark&#x27;s baseline over the 209 public-board problems
+(geometric mean; median 3.78×; site timing of our public rows). The board standing comes from
+breadth: we are #1 on 89 of 209 problems and in the top 10 on 193 (Figure 1).</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Three controlled comparisons test the search itself (Table 5): an LLM controller against a coded
+UCB style tree, mandatory against optional reference docs and skills, and structural steering of
+stuck runs. All three ran on pre-final harness versions or as short screens, with one run per arm; we
+did not repeat them on the final harness. Appendix E gives each test in full.
+Table 5.Design comparisons.All rows compare the official𝑡𝑏 against local kernel timings. Phase 1 and
+Phase 2 are pre-final harness versions (Appendix E).
+Comparison n Horizon Effect Verdict
+LLM controller vs coded UCB
+style tree
+38 pairs 24 h per arm
+Phase 1
+better on 35 of 38 at equal time;
+better on 15 of 38 at equal count
+wins by 2.4×correct
+attempts
+Mandatory vs optional
+reference docs and skills
+233 pairs ∼23 h
+Phase 2
+ratio 0.981;
+control ahead 126 vs 107
+no measured lift
+Structural steering of stuck runs 4 runs </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At equal wall time, the LLM controller beat a coded UCB style tree on 35 of 38 paired problems.
+It won by making 2.4×as many correct attempts, not by better picks.Both arms used the same
+Claude child agents (the tree&#x27;s children got no direction) and the same archive design, with one
+archive per arm. Each had a 24 h budget on the Phase 1 harness, with 40 problems across the four
+boards(Figure7). Thecontrollerwasbetteron34of38ifbotharmsarecutexactly24hafterlaunch.
+At an equal candidate count, the arms are about even. Over its first candidates, as many as the
+tree made, the controller did better on 15 problems and worse on 23 (16 and 22 against a locally
+timed baseline). Per attempt, the controller picks about as well as the tree. The lead comes from
+making more attempts in the same time: full batches every round with LLM-chosen directions, and
+no width narrowing (Appendix E.1). This is </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Making the optional reference docs and skills mandatory raised their use 4.3× but not the
+final best speedups.On the Phase 2 harness experiments, both arms ran all 235 problems at
+the same time, each on half of the fleet, for about 23 h. Over 233 pairs, the geomean ratio of
+gated to control was 0.981 (Figure 8). When the references were optional, their use in the final
+run fell from 13.6% of child sessions (our skill) in the first 5% of the run&#x27;s time to under 2% after
+the first 10%. Over the whole final run, 1.19% of child sessions opened our skill and 0.83% the
+12
+The LLM controller beat the coded UCB tree on 35 of 38 problems
+Best local speedup per problem, controller ÷ tree, same wall-clock budget (Phase 1, Claude children), ranked, log scale
+0.8×
+1×
+1.5×
+2×
+3×
+5× 5.04×
+tree ahead on 3
+35 of 38
+problems with the
+controller ahead
+geomean ratio
+1.14×
+38 problems, ranked by ratio </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>What the work shows, and what it does not.It shows that a fixed model, with official scores kept
+out of the search, can go from PyTorch definitions to a site-correct kernel for all 235 problems and
+to the board ranks of §4. In our system, throughput rose 3.6×when one warm restart took builds
+out of the GPU lock, which points to the rate of reliable measurements, not agent count, as the limit
+on scale; we have not yet tested this by varying the agent count (§5.1). The controller test points the
+same way: the LLM controller beat a coded tree on 35 of 38 paired problems at equal wall time by
+making 2.4× as many correct attempts (§6.1). It does not show that our kernels are correct on all
+inputs, or that the method transfers to other hardware or benchmarks.
+Limitations.The evidence comes from one benchmark (SOL-ExecBench on B200), one </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model
+(ClaudeOpus5.5aseveryagent)andonecold-startedfinalrun,plusseparateA/Bruns. Correctness
+is tested, not proved: it rests on testing outside the model (§3.6, Appendix B), because the formal
+and SMT-based tools we examined do not model Blackwell&#x27;s asynchronous tensor-core operations
+(tcgen05, TMA, mbarrier). During the run the robustness check covered each run&#x27;s new bests
+(94.9% of them were checked), not every candidate (§5.3). Local timing reads high against the
+site&#x27;s (§3.4); people correct for this when choosing sends, and the estimate can miss when a design
+changes a lot (Appendix A).
+The cold start has the qualifiers stated in §3.5. People chose which kernels to send and when to
+publish, using the public standings, and child slots followed each problem&#x27;s gap to #1. The design
+tests ran on pre-final harness versions or as a short screen, with one run per arm (§6), so </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their
+verdicts may not hold for the final harness or the full run&#x27;s horizon. Finally, the final run kept going
+after the data were read, so each headline number carries its as-of time in Appendix J.
+Artifacts.We plan to release our code (the search loop, the SOL-ExecBench interface, the checks
+and an example configuration; not the agent prompts) and our final kernels for all 235 problems at
+URL, which already lists the 235 problems by board and operation type.
+Conclusion.Starting from PyTorch definitions, with a fixed model and official scores kept out of
+thesearch, CompoundingKernelwroteasite-correctkernelforeveryoneofthe235SOL-ExecBench
+17
+problems. As of 2026-11-11 it ranks #1 on L1, L2 and Quantization. The gains came from making
+many measured tries build on each other, and the rate of reliable measurements, not agent count,
+appears to be the limit on scale. Every candidate still </blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm C3
+𝑚,𝑔 pruning margin; grace (children a node gets before it can be
+pruned)
 
-        <ul></ul>
+Algorithm C3
+A. Measurement and Calibration
+Timing protocol.Every candidate is timed with the benchmark&#x27;s own harness on our B200 pods:
+10warm-upand50timediterations,theL2cacheflushedandtheinputsclonedbeforeeachiteration,
+in an isolated process. A candidate is correct only if it passes on every workload, and a partial run
+counts as a failure. Each timed run holds its GPU alone under a per-GPU lock (Appendix H).
+Clocks.Our pods run the SM clock unlocked (§3.4), so local timings read fast and local SOL
+reads high. We call the site&#x27;s latency divided by ours, for the same kernel, thehost factor. Over
+23
+all 235 final kernels (as of 2026-11-10), the pod-timed geomean speedup over the official baseline
+is 5.30×, against the site-basis4.47× of §4.2 (there, L1, L2 and Quantization are site-timed </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and
+FlashInfer-Bench is timed locally). The host factor varies by kernel, so a single factor is only a first
+approximation.
+Calibration is for people only.People use a calibrated estimate of the site score to choose what to
+send. The agents never see the host factor, the estimate or any official score; the search optimizes
+raw local measurements. Each calibration rule was written down before we read the site results it
+was tested on, and was adopted only if it passed.
+The score.For each workload𝑤 the site computes the score𝑆𝑤(𝑘) of §2. Judging from its results,
+the site caps each workload at 1, and a board&#x27;s mean counts an unsolved problem as 0. Our
+implementation matched a real site result to four decimals (0.99715 against 0.997192).
+The reward and aggregation.Before the final run and for most of it, the agents maximized the
+official-baselinespeedup 𝑅(𝑘) of§3.4. </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TheSOLscorewasshownonlyascontextandrankednothing.
+The site-style score that ranked candidates late in the run is the arithmetic mean over workloads of
+min(1,𝑆 𝑤(𝑘)), computed from our own𝑡𝑘 and the published𝑡𝑏 and𝑡sol. No official score of our
+kernels enters either version. Speedups in this report are geometric means over problems; SOL
+scores are arithmetic means; we report medians where a distribution matters and do not report
+per-class correction factors.
+B. Verification Checks
+Official correctness on every workload.Every evaluation runs the benchmark&#x27;s own correctness
+test on every workload, with the official tolerance. A kernel that fails one workload, or a partial run,
+does not join the archive.
+Robustness.Passingtheshippedworkloadsisnotenough,soarobustnesscheckrerunsthekernel
+on shapes outside the shipped set (recombined sizes, sizes the benchmark never ships, and sizes
+above the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +370,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

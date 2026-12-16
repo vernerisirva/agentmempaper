@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding</h1>
           <p class="hero-copy">Zheng Cao, Yuncong Yang, Jiaben Chen, Kushaan Naskar, Haoyu Zhen, Chuang Gan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,320 @@
             <p>Scaling action-conditioned world models across robots and environments requires interpreting what actions mean in each setup. The same numerical command can produce different visual consequences across embodiments, camera configurations, and control conventions, complicating both learning from heterogeneous robot da...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript provides complete experimental setups, well-designed controls and baselines (SyncWorld, Recent-8, fixed-weight selection), clear ablation experiments regarding experience bank scaling and composition, and physical correctness metrics alongside standard image metrics.</p>
+      <p>The authors document failure modes, including biasing toward typical outcomes during rare physical anomalies and copying visual appearance attributes (such as object color) from retrieved context rather than the anchor frame.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:26:21.585712+00:00.</p>
+        <p>Coverage: 90096 of 90096 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scaling action-conditioned world models across robots and environments requires
+interpreting what actions mean in each setup. The same numerical command can
+produce different visual consequences across embodiments, camera configura-
+tions, and control conventions, complicating both learning from heterogeneous
+robot data and adaptation to unfamiliar setups. We introduce DejaWorld, a frame-
+work for training and adapting action-conditioned video world models through
+in-context dynamics grounding. During training, DejaWorld learns to select rel-
+evant video–action examples from each query&#x27;s setup and use them as context
+for prediction, enabling a shared model to learn across heterogeneous robot data.
+At inference time, the same mechanism enables in-context adaptation to unseen
+setups without parameter updates or dedicated calibration. Experiments show
+that prediction quality improves as </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and adapting action-
+conditioned video world models throughin-context dynamics grounding. During training, a shared
+generator learns across heterogeneous robot setups, using selected video–action examples from each
+query&#x27;s setup to interpret proposed actions and predict their visual consequences. These examples
+can be non-contiguous and drawn from multiple episodes of that setup, providing grounding evidence
+beyond a continuous recent history. To select informative context, we train a query-dependent selector
+using feedback from the generator&#x27;s prediction error under different historical contexts. Training
+alternates between the selector and generator, teaching the system both which interactions to select
+and how to use them for prediction.
+At deployment, the same mechanism enables in-context adaptation to unseen setups without parameter
+updates or a dedicated calibration sequence [ </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DejaWorld consists of a query-dependent context selector and an action-conditioned video world
+model, supported by a setup-specific experience bank (Fig. 2). Given the current observation,
+proposed actions, and end-effector pose, the selector constructs a compact context from recorded
+video–action interactions, and the generator predicts the future video conditioned on this context. We
+refer to this asin-context dynamics grounding. The two components are trained in alternation: the
+selector learns from the generator&#x27;s denoising loss under alternative contexts, while the generator
+3
+(a) Deployment
+Query
+ at+1 at+2 … at+T
++
+Experience Bank
+Selector
+action
+pose
+visual
+Context
+τ1 …
+ τK−1
+ τt
+World
+Model
+predicted future
+(b) Alternating training
+A τ 1 τ2 τ3 … τt
+B τ 1 τ7 τ3 … τt
+swapped
+World Model
+frozen A B
+denoising loss
+Selector
+train
+Selector
+frozen
+τ1 τ2 τ3 … τt
+selected context
+World </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model
+train
+alternate
+Figure 2:The DejaWorld framework.(a) At deployment, each query (an anchor frame with future
+actions) is grounded in retrieved history: the frozen selector retrieves up to K−1 informative
+segments τ1, . . . , τK−1 from the experience bank; with the segment next to the anchor, τt (orange),
+they form the context of the frozen world model. Each segment is shown by its first and last frame.
+The episode then joins the bank, which keeps growing during deployment. (b) Training alternates
+two steps. Selector step (left): the selector picks a context A for a query, and a change of its weights
+gives a second context B, in which one segment is swapped. The frozen world model denoises the
+query under both; the two denoising losses (bars) show which context serves the prediction better,
+and the weights of the selector are updated to prefer it. World-model step (right): with the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learning grounded predictions.The generator builds on a pretrained video generation backbone
+and conditions video prediction on robot actions. Multi-view observations include third-person and
+wrist views. Selected historical frames remain clean conditioning evidence with their aligned actions;
+the generator attends to them while denoising the query&#x27;s future-video tokens. The adjacent segment
+is placed last among the context segments, and temporal tags distinguish recent observations from
+retrieved experience. Training uses the backbone&#x27;s existing future-prediction objective, teaching the
+model to interpret actions through the examples supplied as grounding context. To keep the model
+from memorizing a fixed action convention, we follow SyncWorld [43] and apply one random change
+of the action coordinates to the query and to all segments of its context in each training sample: the
+axes of </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the end-effector frame are permuted and their signs flipped, and the translation is scaled,
+while the video is unchanged. A numerical action then has no fixed meaning across samples, and the
+model can only resolve it from the context (Appendix B.1.2).
+Updating the selector.Each selector update has two stages, both with the generator frozen. In the
+first stage, we collect comparisons. For each query, the current scorer selects a context CA. We then
+change the weights ϕ of the scorer until the selection differs, which gives a second context CB of the
+same size in which one segment of CA is swapped for another candidate; the adjacent segment stays
+in both. The generator denoises the future of the query under each context with matched noise and
+denoising timesteps, and we record the two denoising losses. Since the two contexts differ only in the
+swapped segment, the gap between the losses </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shows which of the two segments serves this prediction
+better.
+In the second stage, we update ϕ on the recorded comparisons so that the context with the lower
+loss receives the higher score (Appendix B.3). The new scorer is then kept frozen during the next
+5
+generator-training stage, and the cycle repeats as further comparisons accumulate. The target future
+enters selection only through these training losses; at deployment, the scorer reads the query and the
+bank alone.
+Adapting from accumulated experience.Deployment uses the same query–retrieve–predict
+interface, with both the scorer and generator frozen. Episodes recorded during actual robot rollouts
+add interactions to the bank and make new grounding evidence available for subsequent queries.
+Given informative experience from an unfamiliar setup, the model can adapt its predictions to that
+setup without a dedicated calibration </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation settings.We evaluate on environments that areunseen during training: simulated and
+real-world single-arm episodes from LIBERO-Pro2.0 [51] and AnchorZ [49], and bimanual episodes
+from RoboDojo-Sim and RoboDojo-Real [4], with 1,485 evaluation queries in total. We deliberately
+place the queries at interaction events such as grasps and releases, where a world model is hardest to
+get right (Appendix C). For each query, the model predicts two consecutive future action sequences
+ofH= 16steps each.
+Training details.During training, the model predicts 16 future frames, each showing three camera
+views at 512×384 resolution. It is conditioned on the anchor frame, a future action chunk of 16
+steps, and a context of up to eight segments. The model is trained on 4×8 NVIDIA H100 or B200
+GPUs with a total batch size of 32, and training takes about two days. Appendix B gives the full
+settings.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Baselines and metrics.We compare DejaWorld against two baselines evaluated on the same queries.
+SyncWorld[ 43] grounds actions through visual calibration: besides its recent history, SyncWorld
+w/ calib. receives a calibration episode recorded in the evaluation setup, and SyncWorld w/o calib.
+does not.Recent-8is trained from the same initialization and data as DejaWorld, but always reads
+the eight most recent segments of the current episode. We also reportDejaWorld w/ fixed weights, a
+variant of our method that retrieves from the same experience bank but ranks the candidates with
+fixed, equal weights in place of the learned selector. Recent-8 and both DejaWorld variants read a
+6
+context of K= 8 segments. We report PSNR [13], SSIM [41], and LPIPS [48], computed between
+the predicted and ground-truth frames over the anchor frame and both rounds and averaged over the
+three cameras.
+Results </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and generalization.According to Tab. 1, the two DejaWorld variants attain the best
+results on all evaluation sets and metrics. Unlike calibration-based grounding, DejaWorld requires
+only the interactions that a setup has already recorded: it applies to AnchorZ, which provides no
+calibration episode, whereas SyncWorld w/ calib. cannot be evaluated there (shown as –). DejaWorld
+is also more accurate than the calibration-based SyncWorld, with or without a calibration episode.
+Interactions retrieved from the experience bank also ground a prediction better than the most recent
+history: DejaWorld improves over Recent-8 on single-arm and bimanual robots, by up to 2.60 dB
+in PSNR on the real-robot set AnchorZ. The learned selector (Sec. 4.4) adds a further PSNR gain
+over DejaWorld w/ fixed weights on every set. Figure 3(a) shows two queries in which DejaWorld
+predicts the outcome of the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contact. These results indicate that DejaWorld is more general than a
+fixed recent history and calibration-based grounding, and more accurate where they apply.
+(a) Single-arm robots
+Method LIBERO-Pro2.0 AnchorZ
+PSNR↑SSIM↑LPIPS↓PSNR↑SSIM↑LPIPS↓
+SyncWorld w/o calib.28.87 0.907 0.047 25.31 0.871 0.118
+SyncWorld w/ calib.29.11 0.911 0.042 – – –
+Recent-828.82 0.913 0.046 24.35 0.862 0.135
+DejaWorld w/ fixed weights29.48 0.916 0.038 26.09 0.879 0.103
+DejaWorld (ours) 30.59 0.928 0.032 26.95 0.889 0.089
+(b) Bimanual robots
+Method RoboDojo-Sim RoboDojo-Real
+PSNR↑SSIM↑LPIPS↓PSNR↑SSIM↑LPIPS↓
+Recent-827.82 0.861 0.129 22.65 0.851 0.182
+DejaWorld w/ fixed weights29.320.879 0.09523.52 0.864 0.148
+DejaWorld (ours) 29.830.878 0.09923.80 0.869 0.145
+Table 1:Comparison of video quality across simulation and real-world domains.Each model
+predicts two consecutive rounds of 16 steps from an anchor frame, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measure how prediction improves as the size of the experience bank grows, while the model and its
+context budget stay fixed. We evaluate on 88 queries from LIBERO-Pro2.0, 90 from ManiSkill [34],
+and 73 from AnchorZ. For each query, the experience bank holds the observed prefix of its own
+episode and N other episodes recorded in the same setup, with N∈ {0,4,8,16,32,64} , so a larger
+bank contains every smaller one. No bank episode contains a query, and the episodes are added in
+one fixed random order. We use the same model, context budget of K= 8 segments, and two-round
+evaluation as in Sec. 4.1; the context is selected again before the second round.
+Results.Table 2 reports the results, and Fig. 4 plots each metric, averaged over the three datasets,
+against the size of the bank. Prediction improves with every increase of the bank on all three datasets.
+From the episode&#x27;s own prefix to </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a bank of 64 episodes, PSNR rises from 28.90 dB to 30.23 dB
+on LIBERO-Pro2.0, from 25.56 dB to 26.50 dB on ManiSkill, and from 24.98 dB to 26.64 dB on
+AnchorZ. Figure 3(b) shows two real-robot queries, where a larger bank changes the predicted
+7
+(a) Comparison with baselines
+Anchor frame SyncWorld Recent-8 DejaWorld (ours) Ground truth
+Open the drawer
+Pick up the cube
+(b) Prediction as the experience bank grows
+Anchor frame N = 0 N = 8 N = 64 Ground truth
+Carry the bowl
+Stack the cups
+Figure 3: Qualitative results. Each row shows one query in one camera view: its anchor frame, the
+last frame of each prediction, and the ground truth. (a) All models start from the same anchor frame
+and receive the same actions. Opening a drawer, SyncWorld and Recent-8 move the gripper but leave
+the drawer shut, while DejaWorld opens it. Picking up a cube, both baselines leave the cube on the
+table, while </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Since the context budget is fixed, the generator sees only a small part of the experience bank, and the
+quality of its prediction depends on which segments are selected. We compare the learned selector of
+DejaWorld with DejaWorld w/ fixed weights, the variant of Sec. 4.2. Both read the same experience
+bank, apply the same exclusions, and reserve the same segments before ranking (Sec. 3.2); they differ
+in how they rank the candidates for the remaining slots. The variant with fixed weights ranks by a
+hand-designed heuristic that adds the seven similarity cues of Sec. 3.2 with equal weights. DejaWorld
+instead learns the weights of the scorer in Eq. (2) from the generator itself, by comparing its denoising
+loss under two contexts that differ in one segment (Sec. 3.3). Each generator is trained on the contexts
+that its own selection produces. We evaluate on the queries of Sec. 4.2 and on 100 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>64
+Bank size N
+26.48
+26.97 27.11
+27.46 27.68 27.79
+0.859
+0.865 0.867
+0.872 0.874 0.875
+0.081
+0.076 0.074
+0.067 0.064 0.062
+Figure 4: Prediction quality of DejaWorld against the number N of other episodes in the experience
+bank, averaged over the three datasets. Each metric is drawn on its own vertical scale with its values
+at the points: PSNR and SSIM rise and LPIPS falls as the bank grows. The parameters and the
+context ofK= 8segments are the same at every point; Tab. 2 lists the values per dataset.
+selected by the same rule, with a budget of K= 8 segments, including the segment adjacent to the
+anchor, and report PSNR.
+Preview 70 episodes 55 episodes 25 episodes
+None (policy only) 43 40 36
+Recent-8 44 42 36
+DejaWorld w/ fixed weights 50 51 56
+DejaWorld (ours) 51 49 48
+Simulator (oracle) 84 84 84
+Table 3: World model in the policy loop on LIBERO (14 task instances, five initial states </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each).
+Before it acts, the policy can preview up to three plans per decision with the given source; without
+a preview, it acts on its observations alone. We report the task success rate (%) on all 70 episodes
+and on subsets of 55 and 25 episodes, with twice the standard step limit of each task. The simulator
+preview executes a plan in the simulator and restores the scene, so it shows the true outcome of the
+plan and serves as an oracle.
+Results.The learned selector improves PSNR over DejaWorld w/ fixed weights by 1.11 dB on
+LIBERO-Pro2.0, 0.53 dB on ManiSkill, and 0.86 dB on AnchorZ. The gain holds on each camera,
+between 1.08 and 1.13 dB on LIBERO-Pro2.0 and between 0.79 and 0.99 dB on AnchorZ (Ap-
+pendix D.6). The two selectors fill the same slots with different evidence: they agree on only a few of
+the segments selected besides the adjacent one, and the learned selector keeps more of </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>World model as a tool.A general-purpose vision-language model can propose robot motions from
+images, but it is unreliable at foreseeing how the scene will change under them and at relating a
+numerical action to its effect in the camera views. We therefore give such a policy DejaWorld as a
+tool that previews its plans (Fig. 5). The policy is OpenAI GPT-6.1 Sol, a vision-language model
+without robot-specific training. At each decision, it observes the camera images and the end-effector
+pose and writes a plan, a short sequence of end-effector motions and gripper commands. When it is
+uncertain about the outcome, typically at contact events such as grasping and releasing, it asks for
+a preview: DejaWorld predicts the video of the plan from the current observation while the robot
+stays still, and the policy then executes the plan or revises it, with at most three previews per decision.
+Every </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>executed step is recorded into the experience bank, so later previews draw on the policy&#x27;s own
+interactions.
+Setup.We run the loop on 14 task instances of LIBERO [ 20], each from five initial states, and vary
+only the source of the preview. Without a preview, the policy acts on its observations alone. Recent-8,
+DejaWorld w/ fixed weights, and DejaWorld preview a plan as world models. The simulator preview
+executes the plan in the simulator and restores the scene; it shows the true outcome and bounds the
+benefit of a preview. All preview sources are evaluated on the same 70 episodes. We report task
+success rates on the full set and on subsets of 55 and 25 episodes, using twice the standard step limit
+of each task.
+Results.According to Tab. 3, the policy succeeds far more often when the simulator shows it the
+true outcome of a plan than when it acts alone, so what it lacks most is </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>foresight of how its actions
+change the scene. Previewing plans with a world model supplies part of this foresight without a
+simulator: with DejaWorld, the policy succeeds more often than it does alone. Meanwhile, Recent-8,
+the least accurate world model in Tab. 1, leaves the policy close to where it is alone, while both
+DejaWorld variants, which ground their predictions in the experience bank, raise its success rate.
+These results indicate that a world model helps a general-purpose policy on manipulation tasks, and
+that gains in prediction quality carry over to downstream task success.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All evaluation sets of Sec. 4 are built by one pipeline. It turns the episodes of a source into interaction
+events, the events into candidate queries, and the candidates into the selected queries, with the same
+rules for simulated and real data and for single-arm and bimanual robots.
+Most frames of a manipulation episode show the arm moving through free space. The frames in
+which the robot interacts with an object are harder for a world model to predict, so every query is
+placed at an interaction event: its anchor lies shortly before the robot grasps, releases, or pushes an
+object, and the event and its outcome fall inside the predicted frames.
+Three choices make the pipeline apply to every source. First, an event is defined by what the robot
+does, read from the gripper signal and, where they exist, the object states, never from pixels. Second,
+the rule needs only signals that every </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The image metrics of Tab. 1 compare frames. They do not say whether a prediction shows the right
+consequence of an action, so we also read the predictions for what happens to the manipulated object:
+where it ends, and whether a grasped object leaves with the gripper or stays behind.
+We first measure where the object ends. On the LIBERO-Pro2.0 queries of Tab. 1, we track the
+manipulated object through the two predicted rounds of a third-person camera with SAM 2 [ 31],
+starting from the simulator&#x27;s mask in the anchor frame. The end-position error is the distance between
+the object&#x27;s position at the end of the prediction and its position in the simulator, in units of the object
+size; an object that disappears from the prediction counts as the largest error. Of the 585 queries, 546
+show the object in a third-person camera at the end: 196 grasps, 348 releases, and 2 pushes.
+21</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cameras.
+End-position error↓
+Method All Grasp Release Left behind↓
+SyncWorld w/ calib. 0.25 0.26 0.24 8.8
+Recent-8 0.27 0.23 0.29 6.2
+DejaWorld w/ fixed weights 0.16 0.160.16 2.6
+DejaWorld (ours)0.14 0.13 0.16 2.6
+Ground-truth video 0.03 0.04 0.02 0.0
+Table 12: End position of the manipulated object after two rounds, on the 546 LIBERO-Pro2.0
+queries of Tab. 1 whose object remains in view (196 grasps, 348 releases, and 2 pushes). The error
+is the distance between the predicted and the simulated end position in object sizes, as the median
+over the queries; an object that disappears counts as the largest error. &quot;Left behind&quot;: share of the 194
+objects that move by more than one object size and that the prediction keeps at their starting place, in
+%. The last row reads the ground-truth videos.
+Table 12 reports the results. DejaWorld places the object most accurately, with a median error of </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>simulator in 104 of the 105 queries and loses the object in one.
+Table 13 reports the results. No model shows a carried object when the gripper closes 3 cm or more
+from it, and the fake successes concentrate on misses of less than 1 cm. DejaWorld has the fewest
+22
+Fake success↓, by miss distance
+Method&lt;1 cm 1–3 cm 3–10 cm All Lost↓
+SyncWorld w/ calib. 53.3 5.9 0.0 17.0 3.8
+Recent-8 53.30.00.0 15.1 5.8
+DejaWorld w/ fixed weights 66.7 29.4 0.0 28.3 5.8
+DejaWorld (ours)26.711.8 0.011.3 1.9
+Ground-truth video 0.0 0.0 0.0 0.0 1.9
+Table 13: Outcome of a grasp as shown by the predictions, in %, on 105 LIBERO-Pro2.0 queries of
+five rounds. &quot;Fake success&quot;: share of the missed grasps whose prediction shows the object carried,
+by the distance between the tool centre and the object as the fingers close (15, 17, and 21 queries)
+and over all 53. &quot;Lost&quot;: share of the 52 carried objects that the </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prediction loses. The last row reads
+the ground-truth videos.
+fake successes, 11.3% against 15.1 to 28.3%, and loses a carried object least often. Over missed and
+carried grasps together, all models read 75 to 83% of the outcomes right.</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the LIBERO-Pro2.0 query of Fig. 7, the milk carton sticks to the opening gripper and is carried
+back out of the basket, an unusual outcome of this task. DejaWorld predicts the common outcome, in
+which the carton drops into the basket, as the retrieved segments of the same task show; Recent-8 and
+DejaWorld w/ fixed weights predict the same.
+Frame 16 Frame 24 Frame 32
+DejaWorld (ours)
+Ground truth
+Figure 7: A typical outcome in place of a rare one. Three frames of the prediction above the same
+frames of the ground truth, in one third-person view. In the ground truth, the milk carton sticks to the
+opening gripper and leaves the basket again; DejaWorld predicts that it drops into the basket.</blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This failure is specific to retrieval. When all retrieved segments show a similar but different object,
+the prediction can take on its appearance. In the AnchorZ query of Fig. 8, the light-blue mug turns
+25
+dark blue, the color of the mug in every retrieved segment. Recent-8, which reads only the current
+episode, keeps the light blue.
+Frame 16 Frame 24 Frame 32
+DejaWorld (ours)
+Ground truth
+Figure 8: An appearance copied from the context. Three frames of the prediction above the same
+frames of the ground truth, in the wrist view. The light-blue mug turns dark blue in the prediction,
+the color of the mug in every retrieved segment.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +386,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +402,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-14 20:33:41</li><li>Last seen by Paper Scout: 2026-12-14 20:33:41</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-14 20:33:41</li><li>Last seen by Paper Scout: 2026-12-16 00:08:35</li></ul>
             <ul><li>arXiv: 2612.15199</li><li>Hugging Face Daily Papers IDs: 2612.15199</li><li>arXiv IDs: 2612.15199</li></ul>
           </section>
           <section class="detail-panel">

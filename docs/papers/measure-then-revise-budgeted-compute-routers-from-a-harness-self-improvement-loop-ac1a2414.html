@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Measure Then Revise: Budgeted Compute Routers From a Harness Self-Improvement Loop</h1>
           <p class="hero-copy">Tanmay Sah, Dolly Sah, Harshul Jain, Tanya Sah, Saroj Pradhan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,439 @@
             <p>Automated harness self-improvement modifies the prompts and code surrounding a frozen language model. However, reported improvements often overlook generalization, inference costs, and evaluation noise. We investigate these limitations across 75 full-loop runs, 966 harnesses, and over 445,000 $τ$-bench conversations...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers exceptional experimental hygiene in the agent harness optimization space, separating search and test sets, measuring runtime token costs, running multiple independent seeds, and reporting negative controls alongside positive results.</p>
+      <p>The manuscript transparently discusses limitations, noting that benefits depend heavily on an executor whose performance scales with reasoning effort, and that offline task-level or simple heuristic routing can sometimes track similar gains.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:38:06.902132+00:00.</p>
+        <p>Coverage: 95539 of 95539 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Automated harness self-improvement modifies
+the prompts and code surrounding a frozen lan-
+guage model. However, reported improvements
+often overlook generalization, inference costs,
+and evaluation noise. We investigate these lim-
+itations across 75 full-loop runs, 966 harnesses,
+and over 445,000 τ-bench conversations using
+unseen tasks and a 2× executor output-token bud-
+get. Prompt guidelines and execution guards pro-
+duce little improvement on unseen tasks (−3.0 to
+0.2 percentage points). In contrast, Python-based
+compute routers that dynamically allocate reason-
+ing effort generalize across five proposer models,
+with 95.6% (172/180) outperforming their initial
+harness. However, 60.6% (109/180) exceed the
+token budget. We introducemeasure-then-revise,
+a method that uses measured token consumption
+at each reasoning level to revise expensive routers
+rather than discard them. Across six </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GLM-5.3
+seeds per method under search-only selection,
+budget violations decrease from 38/72 to 2/72,
+and wasted search episodes decrease by 53%.
+All six revised seeds achieve positive held-out
+gains, averaging 11.6±2.9 percentage points ver-
+sus 5.4±6.4 under discard-and-resample. Com-
+parisons with uniform-effort baselines and three
+reimplemented compute allocators show that au-
+tomated harness evolution can reach performance
+comparable to uniform medium effort without
+weight training.
+Code Availability:https://github.com/
+tradertanmay/measure-then-revise
+1Independent Researcher 2Georgia Institute of Technology.
+Correspondence to: Tanmay Sah &lt;tradertanmay@gmail.com&gt;,
+Dolly Sah &lt;dolly17sah@gmail.com&gt;, Harshul Jain &lt;harshul-
+jain1393@gmail.com&gt;, Tanya Sah &lt;tanyasah20@gmail.com&gt;,
+Saroj Pradhan &lt;spradhan75@gatech.edu&gt;.
+Preprint.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An agent harness is the set of prompts and code that con-
+trols how a language model operates without changing its
+weights. It manages system instructions, execution checks,
+retry logic, and inference settings. Recent studies have ex-
+plored automating harness design by using a proposer model
+to analyze execution traces, modify the harness, and retain
+variants that perform better [13, 21, 27, 34, 47, 49].
+Although these methods report substantial improvements,
+three limitations make their results difficult to interpret.
+First, candidate harnesses are often evaluated on the same
+tasks used to optimize them [35]. Second, higher accuracy
+can come at the cost of increased token consumption, which
+is not always measured [6, 17]. Third, only 22% of recursive
+self-improvement studies audit multiple independent runs of
+the full optimization loop [3]. To address these limitations,
+we separate </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>search tasks from held-out evaluation tasks and
+repeat our experiments across multiple independent seeds
+(Figure 1). We also impose a token budget that limits the
+mean executor output tokens per episode to twice that of the
+initial harness.
+We research whether automated harness evolution can im-
+prove agent performance by changing how reasoning effort
+is allocated rather than changing what the prompts say. In-
+stead of assigning the same reasoning effort to every turn,
+a compute router can determine when additional reasoning
+is needed. Existing methods address this problem by train-
+ing compute allocation policies [ 15, 39, 46]. In contrast,
+we study whether a harness evolution loop can discover
+and refine such routing strategies through executable code,
+without weight training.
+Using a fixed open-weight executor ( gpt-oss-120b),
+task splits, and token budget on τ-bench [40], we make </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SEARCH ENVIRONMENT  ·  50 TASKS
+Proposer LLM
+Synthesize router
+Frozen Executor
+Measure runtime cost
+Budget Gate
+Check 2× token cap
+Empirical Cost Telemetry
+Per-tier turns &amp; tokens · Regenerations · T arget 0.85B
+Over trigger
+Revise ≤ 3
+Eligible candidate
+Search-based candidate selection
+Held-Out Split  ·  65 Tasks (unseen)
+(b) Three-stage gain decomposition
+Δship = Δ⋆all − Lcap − Lsel  (pp over root; shipped gain ±1 SE)
+GLM-5.3: Discard and resample (6 seeds) Ceiling +11.3 pp
++5.4 ± 2.6
+Cap loss: 1.6 pp · Selection loss: 4.3 pp · Over search cap: 38/72
+GLM-5.3: Measure, then revise (6 seeds) Ceiling +12.3 pp
++11.6 ± 1.2
+Cap loss: 0.6 pp · Selection loss: 0.1 pp · Over search cap: 2/72
+DeepSeek V4.1†: Measure, then revise (3 seeds) Ceiling +11.8 pp
++7.4 ± 2.1
+Cap loss: 0.0 pp · Selection loss: 4.4 pp · Over cap: 0/36
+Shipped gain Cap loss Selection loss
+Figure 1.Closed-loop budget </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We consider an executor Mθ with frozen weights that in-
+teracts with a stochastic environment through a candidate
+harness h∈ H. Each episode τ, executed on task i with
+seed s, produces a binary reward r(τ)∈ {0,1} and an
+executor output token countc(τ)∈N.
+Before running the experiments, we divide the tasks into
+two non-overlapping sets: a search split S, used to develop
+and rank candidate harnesses, and a held-out split T , used
+to evaluate generalization.
+Evaluating a harness onSproduces its search score ˆRS (h)
+and mean token cost ˆCS (h). Evaluating it on T produces
+its held-out score RT (h). We denote the mean output token
+count across both splits by C(h). Neither the proposer
+nor the candidate selection process has access to held-out
+rewards.
+In the main experiments, each independent loop starts from
+a root harness h0, which uses low reasoning effort and
+no additional instructions </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Table 1). The loop runs four
+search rounds, generating three candidates per round from
+the highest-scoring eligible harness found so far. Including
+the root, a complete loop evaluates 13 harnesses:
+A={h 0, . . . , h12}.
+We impose a token budget of twice the root harness&#x27;s mean
+output token count (β= 2.0 ). All online checks for discard-
+ing or revising candidates use only search episodes.
+We define two budget eligibility rules. Our primary rule,
+used in our six-seed comparisons, determines eligibility
+exclusively from search episodes:
+ES ={h∈ A: ˆCS (h)≤2 ˆCS (h0)},
+and selects the final harness without access to held-out re-
+wards or held-out token counts:
+h⋆ = arg max
+h∈ES
+ˆRS (h).
+For our three-seed multi-proposer sweeps and retrospective
+comparisons, we also evaluate combined-cost eligibility
+across both search and held-out episodes:
+E={h∈ A:C(h)≤2C(h 0)},
+replacing ES with E </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A harness self-improvement loop may fail to achieve its full
+potential for three reasons: the proposer generates weak can-
+didates, strong candidates exceed the token budget, or the
+selection process fails to identify the best eligible candidate.
+To distinguish these factors, we define two oracle gains over
+the evaluated archive, where E ′ ∈ {ES ,E} and h0 ∈ E′ ⊆
+A.
+The unconstrained oracle measures the largest held-out im-
+provement among all evaluated harnesses, regardless of
+token consumption:
+∆⋆all := maxh∈A (RT (h)−R T (h0)).
+The eligible oracle measures the largest held-out improve-
+ment among harnesses that satisfy the token budget:
+∆⋆elig := maxh∈E ′ (RT (h)−R T (h0)).
+The shipped gain is the held-out improvement achieved by
+the selected harness:
+∆ship :=R T (h⋆)−R T (h0).
+Becauseh ⋆ ∈ E′ ⊆ A, we decompose the shipped gain as:
+∆ship = ∆ ⋆all|{z}
+Ceiling
+−(∆ ⋆all −∆ ⋆elig)| {z </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-turn customer simulations introduce variability in
+task outcomes, even when the harness remains unchanged.
+Across 12 runs of the identical all-low root harness on τ-
+bench retail [40], 63% of tasks produce both successful and
+unsuccessful outcomes across rollouts.
+Differences in task difficulty account for 69% of episode-
+level variance, while rollout noise accounts for the remain-
+ing 31%. The held-out standard error for a single seed is
+approximately3.5percentage points.
+To account for this variability, we report the mean and
+standard deviation of performance across independent loop
+seeds, together with task-paired t-statistics (ttask) computed
+over the n= 65 held-out retail tasks ( n= 30 for airline
+domain transfer and n= 115 for train-to-test settings; Ap-
+pendix A). Table 1 summarizes the experimental configura-
+tion.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Generating a compute router that satisfies a token budget is
+challenging because its actual cost depends on how fre-
+quently its routing rules are triggered during execution.
+Static execution traces and the costs of previously evaluated
+candidates provide limited information about the runtime
+cost of a newly generated router.
+4
+Measure Then Revise: Budgeted Compute Routers From a Harness Self-Improvement Loop
+Algorithm 1Two-Stage Measure-Then-Revise Gate
+1: Input:Draft h, cap B=2 ˆCS (h0), search split S, seeds
+(s1, s2, s3), proposer P , max revisions K=3, γtrig=0.95,
+γtarg=0.85
+2:fork= 0, . . . , Kdo
+3:E 1 ←EVAL(h,S,{s 1});ˆc 1 ←MEANOUTTOK(E 1)
+4:ifˆc 1 ≤Bthen
+5:E←E 1 ∪EVAL(h,S,{s 2, s3}); ˆc3 ←
+MEANOUTTOK(E)
+6:ifˆc 3 ≤γ trigBthen
+7:break
+8:end if
+9:else
+10:E←E 1 ▷Fast screen saves2/3search cost
+11:end if
+12:ifk=Kthen
+13:break
+14:end if
+15:h ′ ←P h,COSTTELEMETRY(E),targetγ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>old is exceeded, the proposer receives the router code,
+measured output token consumption at each reasoning
+level, the number of turns assigned to each level, and
+the frequency of regenerations. It then revises the router
+toward a target of 0.85B while attempting to preserve
+its original reasoning strategy. We allow a maximum of
+three revisions.
+After the revision process ends, the final router completes
+the search evaluation if necessary and is evaluated on held-
+out tasks. Held-out observations are not used to revise the
+router.
+Unlike discard-and-resample, measure-then-revise provides
+the proposer with information about the actual computa-
+tional behavior of its router, allowing it to make targeted
+modifications to reduce token consumption. Appendix B
+provides the revision prompt and an example of a router
+before and after calibration.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>As a baseline, we evaluate how fixed reasoning effort lev-
+els affect gpt-oss-120b. Across all 115 retail test
+tasks, moving from low to medium effort improves accu-
+racy by 6.7±2.7 pp over the 35.9% low-effort baseline
+5
+Measure Then Revise: Budgeted Compute Routers From a Harness Self-Improvement Loop
+Table 2.Main results on held-outτ-bench retail tasks.
+Method / Proposer Budget Handling Gain∆ ship (pp)t task Costρ start Over Cap Elig. Oracle∆ ⋆elig (pp)
+A. Within-Budget Reference (No Loop)
+UniformmediumFixed effort tier9.1±2.1 3.23 1.64×– – –
+B. Open-Loop Router Search
+GPT-OSS-120B (self) No cap control3.4±6.4 1.86 1.65×28/36 27/36 5.6±4.5
+GPT-OSS-120B (self) History + discard4.8±1.3 2.05 1.88×20/36 8/36 5.3±2.1
+Gemini 4 Argon History + discard7.7±6.0 3.33 1.89×34/36 21/36 11.1±4.3
+Gemini 3.8 Flash History + discard9.1±5.6 3.88 1.93×36/36 26/36 12.5±1.2
+DeepSeek V4.1 Flash (Vertex) </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>History + discard7.9±2.4 2.83 1.79×36/36 21/36 10.9±4.6
+GLM-5.2 History + discard9.2±6.2 3.39 1.86×34/36 19/36 12.3±3.6
+GLM-5.3 (search cap⋆) History + discard5.4±6.4 3.10 1.89×63/72 38/72 9.7±3.5
+GLM-5.3 (combined cap) History + discard6.3±7.1 3.69 1.86×63/72 43/72 9.0±4.1
+C. Measure-Then-Revise (Ours)
+GLM-5.3 (search cap⋆) History + revise11.6±2.9 5.74 1.79×68/72 2/72 11.7±2.8
+GLM-5.3 (combined cap) History + revise11.6±2.9 5.74 1.79×68/72 4/72 11.7±2.8
+DeepSeek V4.1 Flash† (3 seeds) History + revise7.4±3.6 2.70 1.59×28/36 0/36 11.8±5.4
+D. Start-From-Medium Negative Controls‡
+Equal absolute cap (1.2×med.) History + discard−1.2±2.1−1.04 1.01×2/36 12/36 0.0±0.0
+Loose cap (2.0×med.) History + discard−5.0±7.8−2.67 1.43×6/36 0/36 0.9±1.5
+Mean ± SD across seeds (3 seeds by default, 6 for GLM-5.3); ttask is task-paired over n= 65 held-out retail tasks; Cost is all-episode output tokens vs. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>but Exceed the Budget
+Replacing prompt and guard modifications with executable
+compute routing produces improvements on held-out tasks,
+even when the executor itself serves as the proposer (Panel
+B, Table 2). Across five proposers (Gemini 4 Argon, Gemini
+3.8 Flash, DeepSeek V4.1 Flash, GLM-5.2, and GLM-5.3),
+two patterns emerge (Figure 4c). First, 95.6% (172/180) of
+generated routers outperform their root harness on held-out
+tasks, with unconstrained ceilings of 12.0 to 16.1 pp. Sec-
+ond, 60.6% (109/180) exceed the 2× token budget despite
+discarding 49–60 over-budget search drafts per proposer,
+with within-budget survival falling from 50% in Round 1 to
+25%in Round 4 (Figure 8b).
+The GLM-5.3 comparison further illustrates this bottleneck:
+although 63 of 72 candidates beat their root harness, 38 ex-
+ceed the search token cap under the search-only rule (47.2%
+eligible; 43/72 over cap, or </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mean / Tot
+Root acc. (%)36.9 39.0 39.0 39.0 37.4 36.9 38.0
+Shipped gain (pp)11.8 6.7 12.3 11.3 15.9 11.8 11.6±2.9
+Shipped cost1.93×1.89×1.74×1.77×1.66×1.74×1.79±0.10×
+Beat root (ρstart)12/12 11/12 10/12 11/12 12/12 12/12 68/72(94.4%)
+Over search cap (ES)0/12 1/12 0/12 1/12 0/12 0/12 2/72(2.8%)
+Over combined cap (E)0/12 1/12 0/12 2/12 0/12 1/12 4/72(5.6%)
+Over-cap drafts16 19 17 10 13 21 96total
+Elig. oracle (pp)11.8 7.2 12.3 11.3 15.9 11.8 11.7±2.8</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Measure-then-revise substantially improves budget compli-
+ance in the GLM-5.3 experiments. Under the search-only
+rule, the number of candidates exceeding the 2× token
+budget decreases from 38/72 (52.8%) under discard-and-
+resample to 2/72 (2.8%) under measure-then-revise (Fig-
+ure 3, Table 3). Under the retrospective combined-cost rule
+across all 345 episodes, violations decrease from 43/72
+(59.7%) to4/72(5.6%).
+Although 64 of 72 initial drafts trigger revision, with to-
+ken consumption reaching up to 3.44× that of the root
+harness, search-only eligibility remains between 94% and
+100% across all four search rounds ( 89% to 100% under
+combined-cost accounting).
+The method also reduces search overhead. Screening ex-
+pensive drafts after the first rollout reduces search episodes
+spent on over-budget drafts by 53%, from 13,500 to 6,300
+(Appendix A).
+Measure-then-revise selects the same 24 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All GLM-5.3 measure-then-revise runs produce positive
+held-out improvements, ranging from 6.7 to 15.9 pp. The
+selected routers achieve a mean gain of 11.6±2.9 pp while
+consuming1.79×the baseline output tokens (Table 3).
+In five of the six runs, the selected router matches the best
+observed held-out performance among all budget-eligible
+candidates. The mean selection loss is approximately 0.1 pp.
+Compared with discard-and-resample under the search-only
+rule, measure-then-revise also produces more consistent
+outcomes across seeds. The standard deviation of held-
+out gains decreases from 6.4 to 2.9 pp (7.1 to 2.9 pp un-
+der combined-cost accounting), while the mean number of
+search-budget violations per seed decreases from 6.3 to 0.3
+out of 12 candidates (7.2to0.7across all episodes).
+The mean improvement over discard-and-resample under
+the search-only rule is6.2 pp; the seed-level95% </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confidence
+interval ranges from −0.6 to 13.0 pp, while the task-paired
+comparison yields ttask = 3.03 (SE= 2.1 pp). Under the
+retrospective combined-cost rule, the mean difference is
+5.3 pp (seed-level interval −2.2 to 12.8 pp; ttask = 2.73 ,
+SE= 1.9pp).
+7
+Measure Then Revise: Budgeted Compute Routers From a Harness Self-Improvement Loop
+How telemetry changes reasoning allocation
+Mean turns per search conversation by tier (GLM-5.3, seeds 0–2)
+All-low root (n = 3) 1,673 tokens
+13.1
+Initial over-budget drafts (n = 33) 4,019 tokens
+5.3 6.7 2.7
+Revised routers (n = 33) 2,915 tokens
+6.5 6.8 0.8
+Discard survivors (n = 14) 3,028 tokens
+9.2 3.8 1.5
+Low Medium High
+−71%
+High-effort turns
+−43%
+Regenerations
+6.7 → 6.8
+Medium turns preserved
+Figure 5.Per-conversation search effort allocation (GLM-5.3,
+seeds 0–2). Mean turns per tier and total output tokens across root,
+initial drafts, revised </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SENSITIVITY
+To examine whether measure-then-revise extends beyond
+GLM-5.3, we conduct three additional runs using DeepSeek
+V4.1 Flash.
+Across these runs, none of the 36 evaluated candidates ex-
+ceeds the token budget. All three selected routers improve
+upon their root harnesses, achieving a mean held-out gain
+of7.4±3.6pp at1.59×the baseline output tokens.
+Because these experiments use a different API provider
+and decoding configuration than the open-loop DeepSeek
+experiments (Table 5), we treat them as a standalone repli-
+cation rather than a controlled comparison between budget
+handling methods.
+Sensitivity analyses in Appendix C.2 (Table 10) show that
+allowing up to K= 3 revisions lowers GLM-5.3 combined-
+cost violations from 86.1% (K= 0 ) to 5.6% (0% on
+DeepSeek), the 0.95B full-search trigger cuts post-search
+budget drift from 11.9% to 3.3%, and the single-rollout
+screen </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Learned Compute Allocators
+We compare held-out performance against output token con-
+sumption to determine whether harness evolution improves
+computational efficiency or primarily provides a mechanism
+for automated budget calibration (Figure 6).
+Individual routers discovered through measure-then-revise
+achieve improvements of up to 15.9 pp at 1.66× the base-
+line token consumption. On GLM-5.3, the method achieves
+a mean improvement of 11.6±2.9 pp at 1.79× tokens. Uni-
+form medium effort achieves9.1±2.1pp at1.64×tokens.
+A paired comparison across the 65 held-out tasks does not
+establish a statistically significant difference in absolute
+accuracy between the two approaches (49.7% versus 48.2%,
+8
+Measure Then Revise: Budgeted Compute Routers From a Harness Self-Improvement Loop
+Table 4.Turn-level learned allocator re-implementations on held-
+out retail tasks (3 seeds each).
+Allocator </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Re-Impl.) S0 S1 S2 Gain (pp) Cost&gt;2×
+Confidence-Turn (q=0.20)2.6 0.5 4.6 2.6±2.1 1.31×0/3
+Confidence-Turn (q=0.425, post hoc)9.2 2.1 7.7 6.3±3.8 1.81×0/3
+BAAR-Turn (ModernBERT)5.1 7.2 † 7.2 6.5±1.2 1.83×1/3
+CPO-RL-Turn (primal-dual)11.8 6.2 2.6 6.8±4.7 1.37×0/3
+Gains in pp over each seed&#x27;s all-low root (65 held-out tasks ×3 rollouts). q=0.425
+bisected on search after viewing q=0.20 held-out results. †Seed 1 spent 1.74× on
+search and2.04×on held-out.
+ttask = 0.80 ). Across search rounds, stronger proposers
+achieve most of their accuracy improvements in the first
+round, while subsequent rounds primarily improve budget
+compliance (Appendix C.2, Figure 8).
+We also compare against three reimplemented turn-level
+compute allocators calibrated on the same 50 search tasks
+(Table 4; Appendix C). Confidence-Turn uses token log
+probabilities, gaining 2.6±2.1 pp at 1.31× tokens on its
+predefined </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>grid (q= 0.20 ) and 6.3±3.8 pp at 1.81× un-
+der post hoc exploratory calibration ( q= 0.425 ). BAAR-
+Turn [15, 46] trains ModernBERT on 2,400 search episodes
+(31,948 turns) and gains 6.5±1.2 pp at 1.83× tokens, with
+modest validation AUC (0.58–0.60) and one seed exceeding
+cap on held-out tasks (2.04×). CPO-RL-Turn [39, 44] trains
+a primal-dual policy on 2,400 search episodes per seed and
+gains 6.8±4.7 pp at 1.37× tokens, though its three seeds
+collapse toward uniform medium, the initial policy, and
+uniform low rather than consistent state-dependent routing.
+Two additional controls highlight the limits of automated
+routing: starting evolution from uniform medium effort
+degrades accuracy under both tested caps (Panel D, Table 2),
+and an offline TF-IDF opening-message classifier tracks the
+same cost–accuracy trend as uniform medium (Figure 6;
+Table 11). Thus, the main benefit of harness </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evolution in
+our setting is autonomously discovering and calibrating
+effective effort allocation without weight training, rather
+than surpassing uniform medium efficiency.
+Additional analyses of candidate selection, domain trans-
+fer, and executor scope are reported in Appendices C.4
+and D. Re-scoring eligible routers with 12 rather than three
+search rollouts recovers 22% of the remaining selection gap
+(Figure 9 and Table 14), while open-loop router search on
+τ-bench airline reproduces both the held-out accuracy gains
+(34/36 beat root; 5.2±5.1 pp shipped) and budget violations
+(27/36 over cap) observed in retail. Uniform-effort probes
+on three additional executors (Qwen3.8-27B,Inkling</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluating harness self-improvement on unseen tasks under
+a fixed token budget shows that both the choice of harness
+modifications and runtime cost control are decisive. Un-
+like prompt and guard edits, executable compute routers
+generalize across proposer models, yet open-loop gener-
+ation routinely exceeds the budget.Measure-then-revise
+addresses this bottleneck by feeding per-tier token measure-
+ments back into revision, eliminating nearly all budget vio-
+lations, halving wasted search evaluations, and yielding con-
+sistent held-out gains across seeds. Because evolved routers
+match rather than surpass uniform medium effort, harness
+evolution here acts primarily as automated, training-free
+compute calibration, motivating extensions to multi-model
+routing and stronger test-time-scaling executors.</blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>aggregate E flag, with all 24/24 intermediate parent choices and all 6/6 final selections on GLM-5.3
+measure-then-revise matching betweenE S andE(20/24intermediate parents match under discard-and-resample).
+Across the 75 full-loop runs, 66 evaluate 13 harnesses and the nine 400-word prose runs evaluate 12 (66×13 + 9×12 = 966
+harnesses;492,143conversations total including draft screening, allocator baselines, and re-scoring).
+14
+Measure Then Revise: Budgeted Compute Routers From a Harness Self-Improvement Loop
+Table 6.Complete experiment ledger across all evaluated settings.
+Paper Label Results File (experiments/results/) Split Seeds∆ ship ttask tpool ρstart Over Cap∆ ⋆all /∆ ⋆elig
+400w prose / transcript§ prose_400w_transcript.mdtrain→test 3 (9)−0.006±0.006−0.44−0.50 6/33 0/33 0.003/0.003
+150w prose / transcript§ prose_150w_transcript.mdtrain→test 3 (6)−0.030±0.004−1.57−1.80 3/36 0/36 </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate whether the observed behavior of open-loop router evolution generalizes beyond the retail domain using a
+disjoint 20/30 search and held-out task split on τ-bench airline (Table 6). Across three independent seeds with GLM-5.2 as
+the proposer, 34 of 36 generated routers outperform their root harness on held-out tasks (∆⋆all = 15.2 pp), while 27 of 36
+exceed the 2× token budget (∆⋆elig = 8.1 pp). The selected routers achieve a mean held-out improvement of 5.2±5.1 pp
+(ttask = 1.23 over n= 30 held-out airline tasks). These results reproduce both the positive transfer of executable effort
+routing and the high budget-violation rate observed under open-loop search in retail.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +517,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

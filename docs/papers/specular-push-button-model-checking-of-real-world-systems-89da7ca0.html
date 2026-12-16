@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Specular: Push-Button Model Checking of Real-World Systems</h1>
           <p class="hero-copy">Qian Cheng, Saad Mohammad Rafid Pial, Ruize Tang, Mahdiya Rahman Sukanya, Munim Thahmid, Bingzhuo Li, Xudong Sun, Todd Lipcon, Murat Demirbas, Markus Kuppe, Yu Huang, Tianyin Xu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,400 @@
             <p>Model checking finds deep bugs in concurrent and distributed systems, but applying it to real-world system code requires substantial expertise and expensive manual effort to construct formal models, identify correctness properties, and keep models consistent with evolving implementations. We present Specular, an age...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>Specular demonstrates a substantial, well-validated systems engineering contribution that effectively bridges formal model checking and generative AI. The evaluation rigorously relies on external ground truth (executable bug replay on real code and upstream developer fixes) rather than uncorroborated model self-evaluation.</p>
+      <p>The work acknowledges limitations such as dependence on underlying LLM reasoning capacity, cost sensitivity with higher-tier models, the challenge of replaying liveness violations without deterministic OS-level execution guarantees, and bounded exploration budgets.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:56:13.231782+00:00.</p>
+        <p>Coverage: 118337 of 118337 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model checking finds deep bugs in concurrent and distributed
+systems, but applying it to real-world system code requires
+substantial expertise and expensive manual effort to construct
+formal models, identify correctness properties, and keep mod-
+els consistent with evolving implementations.
+We present Specular, an agentic tool that makes model
+checking of real-world system codefully automatic, bringing
+formal reasoning within reach of every developer. Specular
+uses AI agents to infer correctness properties and construct
+formal models (in TLA+) from system artifacts, with no hu-
+man intervention. For every bug it finds, Specular produces
+an executable test that replays the bug on the original code,
+giving developers actionable results without requiring formal-
+methods expertise. Specular addresses two key challenges.
+First, model checking requires effective abstractions to </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>make
+state-space exploration tractable. Specular uses properties
+to guide abstraction and specializes models for operational
+scenarios, enabling deep, efficient bug finding. Second, AI-
+generated models and properties can be incomplete, incorrect,
+or reward-hacked. Specular pits code-level validation against
+model-level reasoning in evolving loops, making model check-
+ing faithful to the code and effective at finding bugs.
+Specular is maintained as an active open-source project and
+is used by engineers from major companies that develop large-
+scale software systems. It has found thousands of critical bugs
+in open-source projects and proprietary production systems.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>issue databases, etc. It reports bugs that violate cor-
+rectness properties of the target system. For every bug it finds,
+Specular produces an executable test that replays the bug on
+the original code, giving developers actionable results.
+Specular uses AI agents to infer correctness properties and
+construct formal models from system artifacts, with no human
+intervention. The properties specify both safety and liveness
+1
+arXiv:2607.25333v3  [cs.SE]  12 Dec 2026
+of the target system, and the formal models abstract the system
+implementation for effective model checking. Specular uses
+TLA+ as its primary specification language since it focuses on
+distributed and concurrent systems (see §2). Specular equips
+its agents with skills and builds effective tools such as trace
+inspector and debugger (§6.1), in addition to TLA+ tools such
+as the SANY static analyzer and TLC model checker [42, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>incom-
+plete, incorrect, or reward-hacked. Specular automatically
+checks the conformance between the TLA + model and the
+system code, eliminating model-code gaps [5]. Conformance
+checking is performed using trace validation [16, 32, 67, 84],
+where the agents automatically instrument system code, col-
+lect execution traces, and validate whether the generated
+TLA+ model admits observed code-level behaviors. If the
+TLA+ model fails trace validation, Specular repairs the model
+or code instrumentation until achieving model-code confor-
+mance. Moreover, Specular grounds each inferred property
+in concrete evidence from system artifacts, such as code and
+comments, documentation, issue reports, and commit history.
+Specular organizes its agentic components into self-
+evolving loops that iteratively identify and resolve errors,
+mistakes, and reward-hacking behaviors introduced by AI
+(e.g., in </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generating and refining models and properties). In
+ambiguous situations, a property violation may result from an
+incorrect model, a wrongly inferred property, an actual bug in
+the code, or a combination of them. The evolving loops use
+evidence from model checking, trace validation, and code-
+level replay to distinguish among these cases and determine
+the appropriate action. To prevent reward hacking, Specu-
+lar defines clear boundaries by pairing trace validation and
+model checking—the former ensures that the model admits
+code-level behaviors and the latter rejects invalid states.
+Results and Impacts.Specular is maintained as an open-
+source project. It is actively used by engineers from major
+companies that develop large software systems. Specular has
+found thousands of critical bugs both in open-source projects
+and in production systems, including many deep bugs that are
+hard to find </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by existing approaches. We describe the 1,350
+bugs Specular found in 89 open-source projects and evaluate
+the cost-benefit tradeoffs of Specular&#x27;s components through
+ablation analysis (see §7). We also present real-world use
+cases where Specular is applied to production systems such
+as Spanner, Bigtable, and Colossus at Google, Omniverse at
+Nvidia, and NVX at Microsoft, as well as open-source projects
+such as Apache Ozone, Asterinas, and the Linux kernel.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>customize or utilize generated models and properties,
+as discussed in the Google use case (§8).
+Specular uses AI agents to identify correctness properties
+the target system must hold and generate formal models that
+effectively describe the implementation of the target system.
+Specular grounds the formal model in the code by confor-
+mance checking based on trace validation. It then instructs
+model checkers like TLC to systematically explore the formal
+model and checks for behaviors that violate correctness prop-
+erties. For each violation, Specular replays it at the code level
+based on the model-level traces. Specular organizes its agen-
+tic components in self-evolving loops that enable AI agents
+to correct mistakes and improve the quality of the generated
+models and properties by cross-validating models, code, and
+properties; Figure 3 depicts this idea.
+Our key insight is that, with </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in three steps: (1) Specular uses AI agents to emit an instru-
+mentation plan based on the target model. For each TLA +
+action, the plan lists the program location that the action maps
+to, the program variables that the model&#x27;s state variables map
+to, and the point at that location where a trace event captures
+these variables. (2) Specular uses the agent to instrument code
+with calls to its own tracing library API (§6.1) that records,
+for each action invocation, the action name and the captured
+state. (3) Specular instructs the agent to generate TLA+ code
+for TLC to step through each collected trace, one event at a
+time. At each event, TLC takes the model-level action named
+in the event and checks that the post-state agrees with the
+captured state. Any failures of trace validation mean that the
+model or instrumentation is wrong and must be repaired.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each buggy behavior Specular found at the model level
+during model checking (§4), Specular replays it on the code
+using the model trace and embodies the replay in a test. As
+the model trace describes the exact event sequence to trigger
+the violation, replay is not a search over the entire schedule
+space, but a controlled one to force a specific schedule.
+Specular instructs the agents to control faults and the order
+of events (by adding sleep between events). Specifically, the
+AI agent iteratively revises tests, observes the order of events,
+and compares it against the event sequence in the trace. The
+iteration is tedious but mechanical. Specular performs a struc-
+tured search by instructing agents to replay the behavior via
+four phases till a successful replay: (1) interacting with the
+system via public APIs, (2) adding sleep between API calls
+to control concurrency externally, (3) </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reliably
+reproduced 98% of the behaviors it judged to be bugs.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Specular does not assume correctness of any outputs of AI
+agents. It devises evolving loops that enable AI agents to
+improve properties, formal models, and code instrumentation.
+In each loop iteration, Specular instructs agents to reflect
+on their past efforts and collect new evidence, as a learning
+opportunity to understand more about the system. Figure 8
+shows the loops between the components.
+Conformance Loops.For model-code conformance, the AI
+agents continuously evolve the TLA+ model through a loop
+of trace validation and model checking, as discussed in §5.1.
+With correct invariants, the agents evolve till the generated
+TLA+ models permit all code-level traces and satisfy protocol-
+level invariants (or find a bug).
+When a model fails a protocol-level invariant, there can be
+a combination of three cases: 1 the model is still incorrect,
+2 there is a code bug that fails the invariant, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and 3 the
+invariant is incorrect. Specular instructs the agent to reason
+about the three cases and decide the corresponding action: 1
+continuing to repair the model, 2 reproducing the bug (§5.2),
+and/or 3 correcting the invariant, and then restarting model
+generation (§4.2). In our experience, agents typically judge 3
+correctly, as they are enforced to provide concrete evidence
+for justifications. (If agents make mistakes on invariants, the
+Trace validation
+Code instrumentation
+Model checking
+Invariants
+Conformance checking (§5.1)
+Identifying correctness
+properties (§4.1; §4.3)
+Generating TLA  models
+(§4.2)
++
+Replaying buggy
+behavior (§5.2)
+Bug report
+Invariant incorrect
+Invariant incorrect
+Incorrect state transition
+Repair
+Figure 8: The evolving loops of Specular&#x27;s components.
+process will not converge but continue to iterate.) On the other
+hand, agents often have difficulty </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Specular has been applied to many system projects. We main-
+tain a list of bugs Specular found in open-source projects,
+which contains 1,350 bugs in 89 projects across nine program-
+ming languages (C, C#, C++, Rust, Go, Python, SQL, Erlang,
+and Java). Among them, 1,207 are new bugs (never reported),
+of which 661 have been confirmed so far (300 fixed). Ap-
+pendix A presents more details of these bugs and Appendix B
+shows how Specular complements other formal techniques.
+In §7.1, we discuss bugs we found using Specular during
+its development (for which we keep detailed information).
+For the other evaluations (§7.2–§7.5), we apply Specular to
+six large projects—SONiC, MongoDB, NVFlare, CometBFT,
+SOFAJRaft, and GCC libgomp—representing OS, databases,
+ML systems, consensus protocols, and parallel programming
+libraries. These six projects are all widely used and main-
+tained by major software </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We applied Specular to 71 open-source projects in the course
+of its development (many were by request). Specular found
+867 bugs. The bugs found by Specular are deep with severe
+consequences, such as deadlocks and system hangs [27, 30],
+data loss and corruption [76, 86], and service outage [61].
+Among the 867 bugs, Specular found 659 (76.0%) by
+model checking; the rest were found during the code compre-
+hension and modeling stages. Of the 659 bugs surfaced by
+model checking, 587 were found by breadth-first search (BFS)
+which returns the shortest counterexamples for safety invari-
+ants. Figure 9 shows the lengths of these counterexamples
+with a median of 9 steps and a p90 of 30 steps. The other 72
+were found by random simulation whose traces may not be the
+8
+1 20 40 60 80 &gt;100
+Counterexample length
+0
+10
+20
+30
+40
+50
+Bugs
+median (BFS) 9
+BFS, safety (556)
+BFS, liveness (31)
+Simulation </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(72)
+0
+20
+40
+60
+80
+100
+Cumulative %
+Figure 9: Counterexample lengths of the 659 bugs found by
+Specular via model checking. BFS returns shortest counterex-
+amples for safety invariants; Simulation does not. For liveness
+violations, the length counts the states before the loop.
+shortest. BFS sufficed for 587 (89.1%) of the 659 violations,
+showing that Specular&#x27;s scenario-based decomposition keeps
+each model&#x27;s state space tractable enough for model checking
+to reach the bug within a bounded time budget (A.2.3 gives
+a concrete example). The results also show that many bugs
+found by Specular are deep and take many steps to manifest.
+Specular identified 3,048 correctness properties for the 71
+projects (93.9% for safety and 6.1% for liveness). 24.8% are
+at the protocol level; 75.2% are at the implementation level.
+We reported 262 bugs; 213 were confirmed (131 fixed).
+Only two bug reports were </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We show that Specular significantly advances over standard
+agents despite their strong formal reasoning capabilities. We
+compare Specular against two baseline agentic approaches:
+• Agent-Raw.Vanilla coding agents without additional
+skills, representing AI&#x27;s raw ability of bug finding.
+• Agent-TLA+.Coding agents equipped with the official
+TLA+ skills and tools from the TLA+ foundation [41].
+Both Agent-Raw and Agent-TLA+ use GPT-6 Astra and share
+the same prompts as Specular whenever they apply. We run
+Specular and the two baselines on the six projects (SONiC,
+MongoDB, NVFlare, CometBFT, SOFAJRaft, and libgomp).
+Bugs Found.Figure 10 compares bugs found by the three
+approaches. Specular finds 194 bugs which cover all the bugs
+found by Agent-Raw and Agent-TLA+.
+Agent-TLA+ found only 29 bugs. The official TLA+ skills
+teach agents how to write TLA + specifications and to use
+tools. However, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model
+checking, while Agent-Raw tends to miss them.
+False Positives.Specular reports no false positive, while
+Agent-Raw and Agent-TLA+ report 19 and 5 false alarms,
+with false positive rates being 29% and 15%, respectively. We
+find that Agent-Raw commonly replays bugs it identifies from
+source code by writing invalid unit tests which craft illegal
+system states. The false positives reported by Agent-TLA +
+all come with counterexamples. However, unlike Specular,
+Agent-TLA+ does not check conformance or use evolving
+loops to correct models and invariants. These false positives
+are all caused by models inconsistent with the code.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We present an ablation study to understand the utility of dif-
+ferent components of Specular, including (1) formal model-
+ing (§4.2), (2) trace validation (§5.1), and (3) evolving loops
+(§5.3). We implement three variants of Specular, each skip-
+ping one of the three components, referred to as SpecularnoFM,
+SpecularnoTV, and SpecularnoEL, respectively.
+Table 1 shows the bug finding results of Specular, and the
+three variants, when applied to the six open-source projects
+as in §7.2. None reports a false positive.
+Formal Modeling.A common opinion is that, with the ad-
+vance of AI in formal reasoning, formal modeling would no
+longer be necessary. We received a request to skip TLA +
+modeling in Specular, where AI tries to spot bugs and then
+directly attempts to replay bugs through evolving loops. We
+offered this configuration, i.e., SpecularnoFM. SpecularnoFM
+heavily relies on AI&#x27;s own </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>capability; the hypothesis is that
+SpecularnoFM has lower token cost with stronger AI models.
+SpecularnoFM finds 54.6% (106) of the bugs Specular found.
+The results show the impressive reasoning ability of frontier
+models like GPT-6 Astra. However, the results also show that
+formal methods like TLA+ and the Specular tooling (§6.1)
+add significant value to complement AI. A common pattern
+is that SpecularnoFM spots the buggy code regions but cannot
+pinpoint the precise condition of buggy behavior (e.g., the
+schedule); as a result, AI cannot replay bugs on the code and
+9
+Table 1: Ablation study of Specular using six open-source projects. Cost is in USD; Time is in hours.
+Specular Specular noFM SpecularnoTV SpecularnoEL
+SystemBugs Cost per bug Time Bugs Cost per bug Time Bugs Cost per bug Time Bugs Cost per bug Time
+SONiC 38 $12.47 13.2 22 $12.26 4.3 27 $23.69 18.2 27 $13.26 7.7
+MongoDB 18 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We highlight a few use cases, where Specular is applied to
+open-source projects and production systems at major compa-
+nies like Google, Microsoft, Nvidia, etc (more in A.2).
+Distributed Systems.At Google, Specular is applied to pro-
+duction distributed systems such as Spanner [21], Bigtable [9],
+and Colossus [35], finding hundreds of bugs including critical
+correctness bugs in unreleased features. Beyond finding bugs,
+engineers find the generated invariants useful for understand-
+ing and improving the systems. One experiment introduces
+invariants back into the system as CHECK assertions, or a
+non-crashing variant called TCHECK which crashes in tests
+but logs and files bugs in production. This practice turns invari-
+ants for model checking into continuously checked properties
+of the production systems.
+Specular has also been adopted by Apache Ozone and Ratis.
+The Ozone verification </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>effort (see A.2.5) applies Specular
+across core storage and distributed system components and
+has found 381 bugs, including 379 previously unknown bugs.
+Operating Systems.Specular has also been applied to OS
+kernels. Specular is applied to Microsoft NVX [55] and inte-
+grated into the project&#x27;s CI pipeline with continuous model
+checking (§6.2). When applied to OS kernels, Specular gen-
+erates system call based tests—userspace programs that run
+on the target kernel in a VM and drive the kernel through
+system calls. Specular has also been applied to the system
+call layer of Asterinas, an open-source Rust OS, where it has
+found 76 bugs. In Linux kernel&#x27;s memory management sub-
+system, Specular has discovered bugs affecting page reference
+counting and allowing local privilege escalation.
+Simulation Infrastructure.At Nvidia, Specular runs against
+caching and storage services of Omniverse [62] </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Bug Details
+We have discussed the bugs found by Specular in §7. In this
+section, we provide more details about the bugs found in open-
+source projects which we are aware of—we either applied
+Specular to the projects during the course of our development
+of Specular1 or were informed by the developers who used
+Specular. Note that Specular is under active development and
+its design has evolved over time (see §9); many bugs were
+found in early versions of Specular. We believe that all the
+bugs can be found by the latest version of Specular at the
+time of writing (v1.6.0), but we do not have resources to rerun
+Specular on the large number of projects.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 lists the 89 open-source projects and the 1,350 bugs
+found in these projects. Specular is not limited to classic
+distributed and concurrent systems. The 89 projects span
+many types, including OS, databases and storage, parallel
+programming libraries, network and security protocols, and
+infrastructure for machine learning, robotics, and simulation.
+In essence, Specular is effective for systems that benefit from
+state-machine reasoning.
+Specular found many dormant bugs that were introduced a
+long time ago, indicating that they are hard to find by state-
+of-the-art techniques. We measured the age of new bugs by
+tracing them through the commit history of their projects. We
+nail the commit that introduces the bug—the earliest commit
+at which the same sequence of events occurs—and record the
+time it reached the main branch. For 168 bugs, the bug was in-
+troduced in the initial commit </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TLA+ expertise spent about four person-months model check-
+ing 12 concurrency modules of Asterinas, about 4,000 lines
+of code, and found 20 bugs. With Specular, an Asterinas de-
+18
+Table 2: The numbers of bugs found by Specular in each evaluated system. &quot;New&quot; refers to new bugs and the numbers in &quot;()&quot;
+refer to bugs that were confirmed by the developers.
+System Type Lang. New Total System Type Lang. New Total
+Algorand BFT Go 2 (0) 2 MongoDB Database C++ 23 (1) 30
+Apache Ratis Raft Java 4 (4) 4 MuJoCo Warp Physics engine Python 2 (2) 2
+Apache Solr Operator Kubernetes operator Go 5 (3) 6 N2Paxos Paxos Go 3 (0) 3
+Aptos BFT Rust 2 (0) 2 Nanvix OS Rust 16 (16) 16
+arc-swap Concurrency Rust 11 (3) 17 Nebula Graph Database C++ 4 (0) 5
+Asterinas OS Rust 61 (30) 76 Newton Physics engine Python 3 (3) 3
+async-raft Raft Rust 8 (0) 8 NuRaft Raft C++ 3 (1) 3
+Autobahn BFT Rust 21 (16) 21 NVFlare ML </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Ozone developers applied Specular to the entire project
+on their own. They opened an umbrella issue [66] and divided
+the system into 83 components, organized into tasks that any
+developer can pick up. A task comes with a short guidance
+file that gives the scope of the component, its entry points
+in the code, and the question to investigate. It also gives
+the command that runs Specular on the component. The 83
+components were checked between July and November 2026,
+and Specular found 379 new bugs.
+Each bug is filed as a separate issue in Ozone&#x27;s JIRA tracker.
+The issue includes Specular&#x27;s report that describes the root
+cause, how to trigger the bug and its impact, together with the
+test that replays the bug and a suggested fix. A developer who
+has not run Specular can therefore confirm and fix the bug
+from the issue independently. The developers have confirmed
+all the bugs, and 36 </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>developers have worked on the fixes,
+which have resolved 116 of the bugs at the time of writing.
+B Checking Verified Code
+We recently applied Specular to lease-client, a Rust distributed
+lock client backed by DynamoDB and Aurora DSQL. The
+project was developed with a strong formal methods stack [6]:
+(1) Aeneas translates its no-I/O protocol core from Rust
+to Lean for proofs over the implementation, (2) the proto-
+col is separately modeled and checked in Veil, (3) inductive
+proofs establish key properties for unbounded instances, and
+(4) a refinement proof connects the Veil model to the Aeneas-
+extracted model. The project further employs deterministic
+simulation, runtime monitoring, concurrency and mutation
+testing, and integration tests against real stores. Specular
+found 26 bugs, of which the author has so far confirmed 25
+and fixed 24.
+Specular complements the aforementioned </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +466,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

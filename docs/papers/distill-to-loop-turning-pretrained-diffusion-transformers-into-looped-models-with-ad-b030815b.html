@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth</h1>
           <p class="hero-copy">Chenru Wang, Shengwei An</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,629 @@
             <p>Looped transformers reuse one block of shared weights along the depth of the network. Recent looped diffusion transformers are trained from scratch, which repeats the full pretraining cost although strong pretrained non-looped diffusion transformers exist. We propose Distill to Loop (Dooop), which distills a pretrai...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper presents an impactful and clearly motivated approach to reducing inference computation and model parameter footprint without repeating pretraining costs from scratch. Technical explanations, mathematical formulations, and experimental corroborations across multiple backbones and benchmark suites are methodologically sound.</p>
+      <p>The authors transparently discuss the remaining compute requirements for distillation training runs, reliance on separately distilled few-step teacher models for few-step setups, and the current absence of evaluations on video diffusion transformers.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:55:31.225460+00:00.</p>
+        <p>Coverage: 76474 of 76474 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped transformers reuse one block of shared weights
+along the depth of the network. Recent looped diffu-
+sion transformers are trained from scratch, which repeats
+the full pretraining cost although strong pretrained non-
+looped diffusion transformers exist. We propose Distill to
+Loop (Dooop), which distills a pretrained non-looped dif-
+†Corresponding author.
+fusion transformer into a looped student whose blocks are
+initialized from the teacher&#x27;s. We cast distillation as a fixed-
+point iteration toward the teacher, in which the output after
+every loop is trained toward the teacher, and each loop is
+one step of an ordinary differential equation in depth. As a
+result, one model runs any number of loops at test time with-
+out retraining, and the higher-order ODE solvers of diffu-
+sion model sampling can be applied along the depth dimen-
+sion for better results. Meanwhile, because a looped </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model
+produces an output after every loop, we also construct
+1
+arXiv:2611.31977v1  [cs.CV]  24 Nov 2026
+loop guidance between the outputs of different loop counts,
+which improves the generated samples at little extra com-
+pute. On SD3-medium, a looped student with about 37%
+of the teacher&#x27;s parameters matches the teacher on average
+over GenEval, ImageReward, PickScore and HPSv2.1 with
+two to four loops, and with two loops it uses about 58%
+of the teacher&#x27;s compute. And on a four-step SD3-medium,
+loop guidance raises the average of the four metrics from
+88.2 to 99.2.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matches the teacher, while it keeps the ability to ex-
+tend its depth, with the loop count and the depth solver set
+at inference without retraining.
+Building on these two questions, we propose D istill to
+Loop (Dooop).Doooptakes a pretrained non-looped dif-
+fusion transformer, keeps a few leading and trailing blocks,
+and replaces the middle stack by a small set of shared blocks
+that are looped. Every block of the student is initialized
+from a teacher block, so training starts from the teacher&#x27;s
+weights. We cast distillation as a fixed-point iteration in
+which the student moves toward the teacher loop by loop,
+so during training the teacher velocity is the fixed point. The
+target of the output after every loop is the result of one it-
+eration from the previous loop&#x27;s output toward the teacher.
+Every loop is therefore pulled toward the teacher, each loop
+is tied to the loop before it, and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the last loop reaches the
+teacher. This allows a small loop count to already land
+close to the teacher. In the forward pass, we model the stu-
+dent&#x27;s loops as an ordinary differential equation in depth
+over the depth interval from 0 to 1. One step of this equa-
+tion is a relaxed fixed-point step whose step size is set by
+a continuous depth coordinate. Every loop count therefore
+covers the same depth interval, so one model runs any num-
+ber of loops at inference without retraining. At the same
+time, because the loops are steps of this equation, we can
+also apply here the higher-order solvers of diffusion model
+sampling [19, 29, 30] to obtain a more accurate iteration.
+As for the training states,Doooptrains not only on noisy
+data states but also on on-policy states, which a sampler that
+combines the teacher and the current student visits, so that
+training covers the states the student </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>meets when it sam-
+ples. For sampling, we design loop guidance based on the
+looped structure, which uses the output of an earlier loop in
+the same forward pass as the weak model and improves the
+samples at little extra compute.
+We evaluateDooopon class-conditional ImageNet [37]
+generation with SiT-XL/2 as the teacher and mainly on text-
+to-image generation with SD3-medium. On SD3-medium,
+our looped student has 0.756B parameters, about 37% of
+the teacher&#x27;s parameters, and at four loops it costs the same
+per-image compute as the teacher. With two loops it uses
+only about 58% of the teacher&#x27;s compute and already ex-
+ceeds the teacher over GenEval, ImageReward, PickScore
+and HPSv2.1, with an average of 100.7 against the teacher&#x27;s
+100. We also continue training the distilled student on real
+data. With two loops, this student exceeds the teacher over
+the four metrics with an average of 105.8. </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In particular, its
+2
+GenEval of 0.707 is well above the teacher&#x27;s 0.648. On a
+four-step student, loop guidance raises the average over the
+four metrics relative to the four-step teacher from 88.2 to
+99.2, while the compute per image grows only from 7.21 to
+7.79 TFLOPs.
+Our contributions are summarized as follows:
+• We proposeDooop, which distills a pretrained non-
+looped diffusion transformer into a looped one by casting
+distillation as a fixed-point iteration toward the teacher, in
+which the target of the output after every loop is the result
+of one iteration from the previous loop&#x27;s output toward
+the teacher, so that a small loop count already lands close
+to the teacher.
+• We model the loops of one forward pass as an ordinary
+differential equation in depth, so that one model runs any
+number of loops at inference without retraining and can
+use the higher-order solvers of diffusion </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sampling, and
+we design loop guidance, which builds guidance between
+the current output and the output of an earlier loop in the
+same forward pass, used as the weak model.
+• On SD3-medium, the looped student with about 37% of
+the teacher&#x27;s parameters exceeds the teacher on average
+over four metrics with two loops at about 58% of its com-
+pute, continued training on real data raises this average to
+105.8, and loop guidance raises the average of a four-step
+student from 88.2 to 99.2 at little extra compute. Code
+will be released with the formal version.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing looped diffusion transformers are trained from
+scratch [6, 8, 17]. We instead obtain a looped model by dis-
+tilling a pretrained non-looped diffusion transformer, which
+3
+(a) Teacher and student
+input blocks P
+block
+block
+looped blocks Rθ
+shared block
+shared block
+output blocks Q
+block
+block
+output layer
+frozen teacher
+non-looped,
+L blocks
+teacher sample
+init
+(c) Student forward pass and per-round targets
+xt P h0 Rθround 1 h1 Rθround 2 h2 ⋯ Rθround K hKΔs1
+1 − Δs1
+Δs2
+1 − Δs2
+ΔsK
+1 − ΔsK
+s0 = 0 s1 s2 sK = 1⋯
+Q
+vθ(0)
+Q
+vθ(1)
+Q
+vθ(2)
+Q
+vθ(K)
+⋯
+⋯
+⋯v̂(1) v̂(2) vT
+1 − a1
+a1
+1 − a2
+a2
+frozen teacher vT
+vT
+λ0
+forward pass no gradient frozen teacher loss term
+(b) Training states
+noisy data states
+xt from data x1 and noise x0
+rollout states xtj
+vroll = vcfgT + (wc − 1)(vT − vθ(K))
+frozen teacher vT
+student vθ(K), no gradient
+1 − ρ ρbatch
+Figure 2. Training pipeline ofDooop. (a) The </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Relaxed Fixed-Point Targets.A residual fixed-point itera-
+tion updates an iteratezby adding a correctionf(z):
+zk+1 =z k +f(z k), f(z ⋆) = 0.(4)
+The looped recurrence of Eq. 3 has this form in the hid-
+den state. Every transformer block is residual, soR θ(h) =
+h+ ∆ θ(h)andh k =h k−1 + ∆θ(hk−1). Let the teacher
+be a pretrained non-looped diffusion transformer with ve-
+locityv T(xt, t, c). The student outputs a velocity after
+every round,v (k)θ =Q(h k;t, c)fork∈ {0, . . . , K},
+whereQis the output module andv (0)θ readsh 0 before
+any loop. Distillation should bring these per-loop outputs
+towardv T, so we ask the per-loop outputs themselves to
+follow Eq. 4 in velocity space withv T as the fixed point:
+v(k)θ = sg(v(k−1)θ )+fk(sg(v(k−1)θ )), wheresgdenotes stop-
+gradient. The per-loop outputs do not follow this iteration
+by construction, and the loss below imposes it. We con-
+structf k(v) =a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>k (vT −v)witha k ∈(0,1], whose only
+fixed point isv=v T. The target of roundkis then
+ˆv(k) = sg(v(k−1)θ ) +a k vT −sg(v (k−1)θ ),(5)
+so roundkcloses the fractiona k of the gap that round
+k−1left. To let the looped model extend to any num-
+ber of loopsK, we index the rounds by continuous depth
+coordinates0 =s 0 &lt; s1 &lt;· · ·&lt; sK = 1, and round
+kis conditioned ons k through a zero-initialized embed-
+ding added to the condition of the shared blocks. The
+recurrence of Eq. 3 takes a full step at every round, so
+the total update grows withKand differentKcompute
+different functions, so we replace it by the relaxed fixed-
+point iteration of Krasnosel&#x27;skii and Mann [23, 32],h k =
+hk−1 +α k (Rθ(hk−1)−h k−1)with relaxationα k ∈(0,1].
+The iteration keeps the fixed points ofR θ, andα k = 1re-
+covers Eq. 3. We setα k =s k −s k−1. As the steps shrink,
+the iteration becomes the Euler discretization of </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the ODE
+dh
+ds =R θ(h;s, t, c)−h, s∈[0,1],(6)
+whose equilibria are the fixed points ofR θ. With the depth
+conditions k, roundkis one Euler step of Eq. 6:
+hk =h k−1 +(sk −sk−1)
 
-        <ul></ul>
+Rθ(hk−1;s k, t, c)−hk−1
+
+.(7)
+The relaxations sum to1for everyK, so everyKdis-
+cretizes Eq. 6 fromh 0 ats= 0toh K ats= 1. The hidden
+state follows this relaxed iteration, the per-loop outputs are
+trained to follow the iteration of Eq. 5 towardv T, and both
+are indexed by the same coordinatess k.
+Training.During training,s 1, . . . , sK−1 are sorted draws
+fromU(0,1), independent for every sample, so the student
+4
+Algorithm 1Training
+1:repeat
+2:x t ←data state (Eq. 1) w.p.1−ρ, else rollout state (Eq. 9)
+3:s 1 &lt;· · ·&lt; sK−1 sorted fromU(0,1),s 0 = 0,s K = 1
+4:h 0 =P(x t;t, c),v (0)θ =Q(h 0;t, c)
+5:fork= 1, . . . , Kdo
+6:h k =h k−1 + (sk −s k−1)
+
+Rθ(hk−1;s k, t, c)−hk−1
+
+7:v (k)θ =Q(h k;t, c)
+8:a k </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>=
+sk−sk−1
+1−sk−1
+9:ˆv (k) = sg(v(k−1)θ ) +a kvT −sg(v (k−1)θ )
+10:end for
+11:ℓ= 1K PKk=1 ∥v(k)θ −ˆv(k)∥2 +λ 0∥v(0)θ −v T∥2
+12:Take a gradient step on∇ θ ℓ
+13:untilconverged
+Algorithm 2Sampling (w/o Loop Guidance)
+1:x t0 ∼ N(0, I)
+2:forj= 0, . . . , N−1do
+3:forc ′ ∈ {c,∅}do
+4:h 0 =P(x tj ;t j, c′)
+5:fork= 1, . . . , Kdo▷Eq. 7,s k = kK
+6:h k =h k−1 + 1K Rθ(hk−1;s k, tj, c′)−h k−1
+7:end for
+8:v(c ′) =Q(h K ;t j, c′)
+9:end for
+10:˜v=v(∅) +w
+
+v(c)−v(∅)
+
+▷Eq. 2
+11:x tj+1 =x tj + (tj+1 −t j) ˜v
+12:end for
+13:returnx tN
+sees many depth grids. The coefficient of Eq. 5 isa k =sk−sk−1
+1−sk−1 , the depth step of roundkdivided by the depth
+that remains before it. Roundktherefore measures the gap
+tov T from the actual output of roundk−1and closes the
+share of that gap that its depth step takes of the remaining
+depth. If every round meets its target, the output after round
+klies at the fractions </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>k of the way fromv (0)θ tov T, and
+aK = 1makes the last round targetv T itself. The output
+v(0)θ passes through no round, and the target of round1is
+built from its stop-gradient copy, so we also regressv (0)θ
+directly onv T with weightλ 0, which anchors the start of
+the output iteration. The full loss averages the squared error
+over rounds and adds this term, withxt built from data as in
+Eq. 1:
+L(θ) =E t,x0,x1,c,s
+h 1
+K
+KX
+k=1
+
+
+v(k)θ (xt, t, c, sk)−ˆv(k)
+
+22
++λ 0
+
+
+v(0)θ −v T
+
+22i.
+(8)
+LiFT [8] trains from scratch toward the flow-matching tar-
+getv gt =x 1 −x 0 of Eq. 1 and anchors every target at the
+output before any loop, with the target(1−s k) sg(v(0)θ ) +
+sk vgt for roundk. Withv gt in place ofv T, Eq. 5 gives
+the same target when the output of roundk−1lies on this
+line, so the LiFT target is the special case of Eq. 5 in which
+the previous output is replaced by its point on the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>line. The
+LiFT target of roundkdoes not depend on where the ear-
+lier rounds actually ended. Eq. 5 starts every round from
+the actual output of the previous round, so each round also
+corrects the error that the earlier rounds left.
+Inference.The coefficienta k appears only in the targets of
+Eq. 5, so it is used only in training. At inference the student
+solves Eq. 6 directly. Discretizing it on the grid0 =s 0 &lt;
+· · ·&lt; sK = 1gives the Euler step of Eq. 7, whose step
+is the depth intervals k −s k−1. WithKloops the student
+takes the uniform grids k = kK , so every step is 1K andK
+is chosen at inference without retraining. Because the loops
+are steps of an ODE, higher-order solvers can replace the
+Euler step. See App. B.3 for the depth Heun and DPM++
+solvers.
+Training on Guided Rollout States.Eq. 8 trains the stu-
+dent only on noisy data states, but at sampling time the stu-
+dent visits the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>states that its own sampler produces [35].
+Training on the student&#x27;s own rollouts does not solve this.
+While the student is far from the teacher, its states fall out-
+side the distribution the teacher was trained on, andvT gives
+no reliable supervision there. We therefore generate the
+training states with a sampler that combines the teacher and
+the current student. It follows S2-Guidance [5] with the stu-
+dent as the weak model:
+vroll(x, t, c) =vT(x, t,∅) +wvT(x, t, c)−vT(x, t,∅)
++ (wc −1)
+
+vT(x, t, c)−v(K)θ (x, t, c),
+(9)
+withw c &gt;1. Forw= 1it is the autoguidance combi-
+nation [20] of Eq. 2 with the teacher as the strong model.
+Our student is the teacher with part of its blocks removed
+and the rest reused, so it plays the role of the block-dropped
+sub-network that S2-Guidance extrapolates away from. The
+student term runsKloops of Eq. 7 on the inference grid
+sk = kK with the current </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>weights, without gradient and on
+the conditional branch only. Sampling withv roll from noise
+for a training captioncgives the statesx rollt , which are re-
+generated at every training step. These states change with
+the student and stay near the teacher&#x27;s sampling trajectories.
+On every statex rollt the student is trained with the targets
+of Eq. 5, whose endpoint is the unguided teacher velocity
+vT(xrollt , t, c). The guidance scaleswandw c only shape
+the visited states. Withℓthe integrand of Eq. 8, a fraction
+ρof every batch comes from rollout states and the rest from
+5
+Teacher
+SD3-medium, 2.03B
+Dooop (ours), 0.76B shared-weight student
+K = 1 K = 2 K = 3 K = 4 K = 8 K = 16
+Single object &quot;a photo of a zebra&quot;
+Two objects &quot;a photo of a stop sign and a bottle&quot;
+Counting &quot;a photo of three apples&quot;
+Colors &quot;a photo of a blue cow&quot;
+Position &quot;a photo of a donut below a cat&quot;
+Color attribute &quot;a photo </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Motivated by autoguidance [20] and S 2-Guidance [5], we
+note that a looped model run with different loop counts nat-
+urally forms the strong and weak pair that Eq. 2 requires.
+The student withKloops is the strong model, and the same
+student with fewer loopsk &lt; Kis the weak model. We
+6
+Table 1. Text-to-image generation with SD3-medium as the teacher. Best student result of each part in bold.
+GenEval [16]↑
+Model TFLOPs Rounds
+Single
+obj.
+Two
+obj. Counting Colors Position
+Color
+attr. Overall
+Image-
+Reward
+[45]↑
+Pick-
+Score
+[22]↑
+HPS-
+v2.1
+[44]↑
+Avg.
+(%)↑
+SD3-medium [10] (teacher) 50.5 – 0.994 0.753 0.506 0.840 0.285 0.508 0.648 0.908 22.214 0.278 100.0
+Distill
+Dooop(Ours) 18.9 1 0.988 0.737 0.322 0.811 0.248 0.428 0.589 0.663 21.790 0.259 88.8
+Dooop(Ours) 29.4 20.991 0.8380.4560.856 0.2880.5350.6610.924 22.245 0.275 100.7
+Dooop(Ours) 39.9 3 0.984 0.813 0.466 0.843 0.270 0.550 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.6540.93322.3070.276 100.9
+Dooop(Ours) 50.5 4 0.988 0.7950.5030.830 0.2730.5650.659 0.91922.312 0.276100.7
+Dooop(Ours) 92.6 8 0.984 0.803 0.475 0.832 0.245 0.548 0.648 0.889 22.278 0.275 99.3
+Dooop(Ours) 177.0 160.9910.760 0.438 0.838 0.250 0.525 0.633 0.853 22.229 0.273 97.6
++Real data (Keep training after distill use ground truth)
+Dooop(Ours) 18.9 1 0.994 0.811 0.394 0.846 0.305 0.495 0.641 0.770 21.831 0.267 94.5
+Dooop(Ours) 29.4 20.9970.879 0.497 0.8800.353 0.6350.707 1.021 22.282 0.281 105.8
+Dooop(Ours) 39.9 3 0.9940.8890.5220.8860.343 0.608 0.7071.039 22.391 0.284 106.6
+Dooop(Ours) 50.5 40.9970.8840.5470.878 0.343 0.6100.7101.037 22.390 0.283106.6
+therefore propose loop guidance, which samples with the
+velocity
+vlg(x, t, c) =v(K)θ (x, t,∅)
++w
+
+v(K)θ (x, t, c)−v(K)θ (x, t,∅)
++ (wl −1)
+
+v(K)θ (x, t, c)−vweak(x, t, c),
+(11)
+wherev weak is the weak prediction fromkloops andw l </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is
+the loop guidance scale. The weak prediction takes one of
+two forms. It is either the outputv (k)θ after loopkof the
+sameK-loop forward, which costs one extra application of
+the output moduleQ, or the outputv [k]θ of a separate forward
+withkloops. See App. C.1 for the sampling algorithms of
+both forms.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models.The teacher is the text-to-image model SD3-
+medium [10], with 24 MMDiT blocks and 2.03B param-
+eters. Its student has 2 input, 5 looped and 2 output blocks
+with 0.756B parameters and is trained withK= 4rounds.
+The looped blocks use QK normalization and a soft variant
+of the exclusive self-attention that Looped-DiT [6] intro-
+duced for looped diffusion transformers. See App. B.1 for
+the setup of the ImageNet experiments.
+Training.The student trains on the COCO 2017 [25] train-
+ing captions and images at512×512. The target endpoint is
+the conditional velocityv T of the teacher without guidance
+at the same(x t, t, c). Captions are replaced by the empty
+prompt with probability0.1for the teacher and the student
+alike, so the student also learns the unconditional velocity.
+We drawt∼ U(0,1), theK−1inner depth coordinates are
+sorted draws fromU(0,1)for every sample, andλ 0 = 0.1.
+One </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>third of every batch comes from rollout states (ρ= 13),
+with the teacher CFG scale in Eq. 9 set to4.5andw c = 2.
+Training uses AdamW and an exponential moving average
+of the weights on 2 NVIDIA H200 GPUs. See App. B.2 for
+the remaining hyperparameters.
+Evaluation.We use GenEval [16] on its 553 prompts with
+4 images each at512×512, 28 sampling steps and CFG 7.
+ImageReward [45], PickScore [22] and HPSv2.1 [44] score
+the same images. Avg. in the tables is the mean of the four
+metrics, each divided by the teacher&#x27;s value, so the teacher
+is 100. FLOPs in the tables are the total for generating one
+image, count two operations per multiply-add and exclude
+the extra cost of CFG.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qualitative Results.Fig. 3 shows samples of the teacher
+and ofDooopwith differentKfrom the same initial noise.
+With fewer than four loops, fromK= 2on, the samples
+are already comparable to the teacher&#x27;s, and in the posi-
+tion example they place the cat above the donut, which the
+teacher&#x27;s sample misses. As the loops continue toK= 8
+andK= 16, the samples stay stable and do not degrade.
+See App. D for more samples.
+Quantitative Results.Tab. 1 compares the SD3-medium
+7
+Table 2. GenEval and ImageReward of the SD3-medium teacher and ofDooopfor each time sampler (rows) and each depth solver of
+the loop withKloops (columns). The italic row gives the GFLOPs of one function evaluation (NFE), so the compute per sample is the
+number of NFEs times this value. Bold marks the highest value among theDooopcolumns in each row for each metric. Darker cells are
+better within each row and metric.
+Depth </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solver ofDooop
+Euler Heun [19] DPM++ [30]
+TeacherK=2K=4K=8K=2K=4K=2K=4
+Sampler Steps
+Gen-
+Eval↑
+Image-
+Reward↑
+Gen-
+Eval↑
+Image-
+Reward↑
+Gen-
+Eval↑
+Image-
+Reward↑
+Gen-
+Eval↑
+Image-
+Reward↑
+Gen-
+Eval↑
+Image-
+Reward↑
+Gen-
+Eval↑
+Image-
+Reward↑
+Gen-
+Eval↑
+Image-
+Reward↑
+Gen-
+Eval↑
+Image-
+Reward↑
+GFLOPs/NFE 1802.6 1049.8 1802.7 3308.4 1426.2 2931.9 1049.8 1802.7
+Euler
+10 0.535 0.449 0.595 0.656 0.605 0.650 0.591 0.585 0.587 0.618 0.568 0.544 0.616 0.703 0.579 0.588
+25 0.626 0.882 0.660 0.911 0.658 0.935 0.638 0.897 0.633 0.909 0.644 0.869 0.665 0.957 0.648 0.899
+50 0.650 0.991 0.666 0.960 0.672 0.977 0.659 0.959 0.650 0.977 0.642 0.941 0.658 0.983 0.652 0.956
+Heun [19] 10 0.559 0.714 0.618 0.855 0.625 0.849 0.614 0.813 0.606 0.821 0.601 0.776 0.629 0.889 0.616 0.80625 0.654 0.950 0.662 0.966 0.666 0.970 0.657 0.947 0.637 0.928 0.643 0.933 0.669 0.989 0.645 0.950
+DPM++
+[30]
+10 0.374 0.324 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.586 0.716 0.599 0.707 0.568 0.635 0.524 0.641 0.547 0.575 0.572 0.738 0.546 0.617
+25 0.600 0.893 0.639 0.951 0.657 0.973 0.644 0.930 0.631 0.936 0.632 0.896 0.652 0.987 0.636 0.927
+20 40 60 80 100
+0.60
+0.65
+GenEval
+20 40 60 80 100
+0.6
+0.7
+0.8
+0.9
+ImageReward
+20 40 60 80 100
+21.8
+22.0
+22.2
+PickScore
+20 40 60 80 100
+0.26
+0.27
+HPSv2.1
+training step (k)
+K = 2 K = 3 K = 4 Teacher
+Figure 4. GenEval, ImageReward, PickScore and HPSv2.1 ofDooopon SD3-medium withK= 2,3,4loops during training. The dotted
+line marks the teacher.
+Table 3. Comparison with looped models trained from scratch
+and cumulative ablation ofDooopon ImageNet256×256class-
+conditional generation. Best result in bold.
+Method Params
+Train
+samples FID↓IS↑
+ELT4N×8L[17] 271M 256M 3.96 –
+Looped (from scratch) 246M 77.3M 12.573 72.560
++ init. from teacher 246M 77.3M 6.313 147.937
++ distillation (Dooop) 246M 77.3M3.785 221.573
+teacher </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>withDooopat different loop counts on GenEval,
+ImageReward, PickScore and HPSv2.1, together with the
+compute of each model. Its upper part reports the student
+distilled for 100k steps, run withK= 1toK= 16loops
+from one model. AtK= 2the student already reaches
+the teacher, with GenEval 0.661 against 0.648 and an aver-
+age of 100.7 over the four metrics, at 29.4 TFLOPs, about
+58% of the teacher&#x27;s 50.5 TFLOPs. Fig. 4 shows the train-
+ing curves atK= 2,3,4, where the gap between fewer
+and more loops narrows as training proceeds, so the student
+gradually converges at earlier loops. The lower part reports
+the same student after 20k more steps that use real data as
+the target in place of the teacher, described in App. C.4. At
+every loop count fromK= 1toK= 4it is higher than the
+distilled student on all four metrics, and atK= 2it reaches
+GenEval 0.707 and an average of </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Depth Solvers.To test whether the higher-order solvers
+of diffusion sampling also work in depth, we run the stu-
+dent with each depth solver under each time sampler. Tab. 2
+crosses the time sampler, Euler, Heun [19] or DPM++ [29,
+30], with the depth solver of the loops. With 10 sam-
+8
+Table 4. Loop guidance on the CDM-distilled four-step SD3 stu-
+dent. The teacher is the four-step CDM model. The weak model
+is a separate forward withkloops or the output after loopkof the
+sameK=4forward. Best student result in bold.
+Settingw l NFE TFLOPs
+Gen-
+Eval↑
+Image-
+Reward↑
+Pick-
+Score↑
+HPS-
+v2.1↑Avg.↑
+Teacher – 4 7.21 0.651 1.026 22.822 0.298 100.0
+Student 1 4 7.21 0.592 0.739 22.381 0.273 88.2
+Weak model (separatek-loop forward)
+k=12 8 9.90 0.639 0.941 22.568 0.290 96.5
+k=13 8 9.90 0.636 0.975 22.416 0.295 97.5
+k=23 8 11.41 0.627 0.907 22.540 0.288 95.0
+k=24 8 11.41 0.631 0.935 22.488 0.291 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Analysis on Rollout Ratio.To test whether the proposed
+training on guided rollout states is effective, we vary the
+ratio of data states to rollout states in each training batch.
+Tab. 5 reports the results on ImageNet and SD3-medium at
+100k steps withK= 4. On ImageNet, training on data
+states only gives the lowest gFID of 8.917, and the gFID
+rises as the share of rollout states grows. On SD3-medium, a
+2:1 mix of data and rollout states gives the highest GenEval
+of 0.659 and ImageReward of 0.919.
+Comparison and ablation.Tab. 3 comparesDooopwith
+looped models trained from scratch on ImageNet with SiT-
+XL/2 as the teacher and adds the components ofDooopone
+at a time. With 77.3M training samples for each of our rows,
+initializing the looped model from the teacher lowers the
+FID from 12.573 to 6.313, and distillation lowers it further
+to 3.785, while IS improves in the same order. Both </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ImageNet.The teacher is the class-conditional SiT-
+XL/2 [31] on ImageNet [37] at256×256, which has 28
+blocks and 675M parameters and operates in the latent
+space of the SD V AE. Its student has 2 input blocks, 6
+looped blocks and 2 output blocks, with 246.2M trainable
+parameters, of which 143.4M lie in the looped blocks, and
+is trained withK= 4rounds. The input blocks are initial-
+ized from teacher blocks 1 and 2, the looped blocks from
+teacher blocks 3, 7, 11, 15, 19 and 23 (stride 4), and the
+output blocks from teacher blocks 27 and 28. The looped
+blocks use QK normalization and a soft variant of the ex-
+clusive self-attention that Looped-DiT [6] introduced for
+looped diffusion transformers. The student trains on the Im-
+ageNet training set. Class labels are dropped with probabil-
+ity0.1for the teacher and the student alike, so the student
+also learns the unconditional velocity. The </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whetherDooopcarries over to a larger teacher, we
+use Z-Image [50] as the teacher, a 6.15B single-stream dif-
+fusion transformer with 30 blocks. TheDooopstudent has
+3 input, 6 looped and 3 output blocks and 2.90B trainable
+parameters, and is distilled for 20k steps on COCO 2017
+train at 512 px with the hyperparameters of Tab. S1. From
+the 20k-step checkpoint with its full training state, we con-
+tinue training it for 5k more steps in two separate ways.
+In+ new data, the target stays the teacher&#x27;s velocity, but
+the COCO data are replaced by 181,107 real images drawn
+from PD12M [34], Open Images [24] and TextOCR [39],
+covering paintings, photographs, people, scenes with count-
+able objects, drawings and prints, and text in images, with
+captions written by a vision-language model. In+ student
+rollout, the data stay COCO, but the online rollout states,
+which the distillation recipe </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Distillation into the looped architecture still needs a long
+training run, since the SD3-medium student is distilled for
+100k steps. A natural next step is to shorten training, for
+example by combining loop distillation with a distribution
+matching objective [47, 48]. Our few-step results obtain
+a four-step looped student by distilling the four-step SD3-
+medium model of CDM [27], so they rely on a separately
+trained few-step teacher. Applying step distillation directly
+to a looped student distilled from the multi-step teacher
+would let loop distillation and step distillation compose, so
+a few-step looped model would no longer need a separate
+few-step teacher. Another limitation is that we have not yet
+appliedDooopto text-to-video diffusion models. A natu-
+ral next step is to apply it to models such as Wan2.2-TI2V-
+5B [43], since video generation is where the inference cost
+is highest.
+5</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +695,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

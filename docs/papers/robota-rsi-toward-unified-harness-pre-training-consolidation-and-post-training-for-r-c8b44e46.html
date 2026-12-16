@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents</h1>
           <p class="hero-copy">Yunze Liu, Jing Wang, Jin Cao, Haonan Ge, Wenkun He, Zhuoyang Zhang, Dantong Niu, Yunong Liu, Boyi Li, Zhen Dong, Yuke Zhu, Linxi &quot;Jim&quot; Fan, Song Han, Han Cai</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,324 @@
             <p>Robota-RSI automates recursive self-improvement of robot-use harnesses. Coding agents revise harness instructions and executable tools using execution feedback while model weights remain fixed. Pre-training learns one shared strategy and executable library across source tasks. Consolidation packages tool composition...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study offers a rigorous, multifaceted experimental validation of recursive self-improvement applied to robot agent harnesses without model parameter updates, demonstrating substantial efficiency and execution gains across diverse models and platforms.</p>
+      <p>The authors document the exclusion of 15 RoboDojo tasks due to physics simulation artifacts, acknowledge drop-offs between development progress and final test success on RoboWild, and detail hardware-specific profile adjustments required for benchmark transfer.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:24:25.038099+00:00.</p>
+        <p>Coverage: 60069 of 60069 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>harness instructions and executable tools using execution feedback while model weights remain fixed.
+Pre-training learns one shared strategy and executable library across source tasks. Consolidation packages
+tool compositions, checks, and recovery into skills exposed as native tools, producing Robota-Harness.
+Post-training adapts the strategy of a separate copy to each target task, retaining the inherited skills. On 34
+RoboDojo configurations, Robota-Harness raises Opus 5.5 success from 9.1% to 49.4%. On jointly successful
+layouts, it runs 1.49× faster and reduces model cost by 45.5% relative to the pretrained harness. The
+Opus-pretrained and consolidated harnesses transfer unchanged to PEAR and GPT-6.2 Astra. Direct reuse
+of Robota-Harness yields 24.4% and 65.3% success, respectively. With a platform adapter, the same strategy
+and tools also transfer to LIBERO-Long, raising Opus 5.5 </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>success from 56% to 80% on unseen initial states.
+On ten RoboWild tasks, post-training from Robota-Harness reaches mean final task progress of 0.488 versus
+0.293 from scratch after 30 updates per task. Post-training in a real-to-sim reconstruction of a dual-arm
+YAM cell transfers to the real robot for Mahjong Kong and Logo Assembly.
+One harness across tasks, platforms and robots
+RoboDojo
+ LIBERO
+ RoboWild
+ YAM robot
+Task instruction
+&quot;Make a kong, then draw a replacement&quot;
+RGB views
+Head
+ Left wrist
+ Right wrist
+Robot state
+observe
+Robota-Harness
+Pre-train Consolidate Post-train
+for a frozen LLM controller
+Opus 5.5 PEAR Qwen3.8-27B
+GPT-6.2 Astra Kimi K3.1 Pro
+Native tool call
+carry(tile, rack)
+stand_up(tile, left)
+press(button, 2)
+call
+Robot motion
+ok · left arm · 0.6 cm
+Pre-training + consolidation
+one harness, 34 RoboDojo configurations
+Opus 5.5  9.1% → 38.5% → 49.4%
+consolidation: </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decision to coordinate perception,
+motion, verification, and recovery. Consolidation packages recurring subgoals into skills exposed as native
+tools. A call such as carry(object, target) executes the subgoal&#x27;s actions, checks, and bounded recovery
+in code, then returns a compact tool result. Robota-Harness remains shared across the source suite and
+provides the starting point for post-training. Target-task feedback revises each copy&#x27;s strategy while the
+inherited library stays fixed. Each target strategy builds on execution procedures tested across source tasks,
+learning how to select and coordinate them for its own goal.
+On 34 RoboDojo configurations, pre-training raises Opus 5.5 success from 9.1% without harness to 38.5%,
+and consolidation raises it to 49.4%. On the 101 layouts solved by both learned harnesses, consolidation
+reduces mean completion time from 10.12 to 6.81 minutes and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model cost by 45.5%.
+Without backbone-specific RSI, the pretrained harness raises PEAR success from 2.1% to 16.8% and
+GPT-6.2 Astra success from 40.0% to 48.5%. Direct reuse of the Opus-consolidated Robota-Harness raises
+success further to 24.4% on PEAR and 65.3% on GPT-6.2 Astra. On LIBERO-Long, Robota-Harness with
+a new platform adapter raises Opus 5.5 success from 56% to 80% on unseen initial states.
+On ten RoboWild tasks, post-training from Robota-Harness reaches mean final task progress of 0.488
+after 30 RSI updates per task, compared with 0.293 from scratch and 0.392 from the pretrained harness.
+Task-specific post-training in a real-to-sim reconstruction of the cell also transfers to a real dual-arm robot
+for Mahjong Kong and Logo Assembly.
+Our contributions are:
+• A framework for harness self-improvement. We automate execution-guided revisions to a shared
+strategy and executable </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Pre-training starts from the without-harness baseline H0 with Opus 5.5 and revises one strategy and exe-
+cutable library across 27 RoboDojo tasks. The Opus 5.5 reviser uses maximum reasoning effort to compare
+shared-harness strategies, traces, and scores with stronger references from earlier task-specific RSI runs on
+matched layouts. Score gaps help it identify lessons to incorporate into the shared strategy.
+4
+Robota-RSI: Unified Harness Pre-Training, Consolidation, and Post-Training
+Reviser proposals and direct edits update the strategy, routines, and calling guidance. Strategy checks
+preserve tool references and reject task-specific names. Targeted tests check the modified behaviors, while
+development scores and regressions across the source suite guide selection of Hpre (Figure 3).
+Compare executions Revise one shared harness Evaluate across tasks
+Reference + shared </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>executions
+Stacking
+ Alignment
+ Pressing
+Matched layouts
+Calls, parameters and outcomes
+Measurements and recovery
+Coding-agent revision
+Strategy lessons
+Merge recurring task feedback
+Routine changes
+Implement reusable operations
+Task-specific facts
+Obtain from the current input
+One candidate, one source suite
+Task 1
+ Task 2
+ Task n
+Targeted tests + suite evaluation
+Scores and regressions
+Select the shared version
+Ht
+ Strategy + executable library
+ Ht+1Robota-RSI
+Figure 3 | Pre-training improves one strategy and library across source tasks. The coding agent uses matched-layout
+comparisons to identify reusable lessons and revise the shared harness. Targeted tests and source-suite evaluations
+guide selection for the next iteration.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The coding agent packages recurring tool compositions as skills and refines them under the objective
+HRH ∈ arg minH∈N (Hpre) C(H) subject to SR(H) ≥ SR(Hpre), (1)
+Here SR is the mean success rate over source configurations, C is the expected execution cost per episode,
+and N (Hpre) contains harnesses reachable from Hpre through these revisions. The selected Robota-Harness,
+HRH, initializes downstream post-training (Figure 4).
+Execution cost. For an episode with controller decisions t = 1, . . . , N,
+C(H) = E
+[ N∑
+t=1
+(
+λinnint + λcachencachet + λoutnoutt )], (2)
+where nint , ncachet , and noutt count uncached input, cached input, and output tokens, and λ denotes their prices,
+with λcache ≤ λin &lt; λ out. Consolidation shortens the controller&#x27;s outputs, which can lower C even when the
+number of decisions N and cached input increase (Section 4.2).
+F rom traces to skills. With the pretrained </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each skill through the model API as a native tool with a
+name, a short description, and a JSON argument schema. The controller uses native calls by default and can
+invoke run_program to execute a program (Section 2.4).
+Refinement and selection. Simulator microbenchmarks test each skill from varied start states and iden-
+tify the stage i where it fails. End-to-end rollouts on source configurations measure SR and the cost terms in
+Equation ( 2). The coding agent then revises the failing stage&#x27;s primitive, check, or recovery. Revisions are
+retained when these evaluations show lower execution cost with maintained or improved rollout success.
+Find recurring subgoals Package as a native tool Refine and select
+Pretrained programs
+one program per decision
+Stacking
+locate pick place check …
+Sorting
+… locate pick place check
+Pressing
+locate reach press …
+Coding-agent packaging
+carry(object, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shared tools and platform adapters. (a) Native
+tools use common perception and motion services connected to each platform through an adapter and profile. (b) An
+example carry call passes through the layers and returns a compact tool result.
+Decisions and tool results. Let K be the native tools, each with a JSON argument schema σk. At step
+t the controller emits one call
+at = (kt, xt) ∼ πθ(· | P, ℓ, ot, ht), k t ∈ K, x t |= σkt , (4)
+where P is the strategy, ℓ the task instruction, ot the current images and robot readings, and ht the interaction
+history. The harness executes the tool on platform state st with profile κ and returns:
+(rt, st+1) = Tkt (xt; st, κ), r t = (zt, mt, et), h t+1 = ht ⊕ (at, rt), (5)
+The result contains status zt ∈ { ok, refused, failed}, key measurements mt, and the failed stage and reason
+et when execution stops. The history stores calls and tool results. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Controllers and shared assets. We evaluate the proprietary models Claude Opus 5.5 and GPT-6.2 Astra
+and the open-weight Qwen3.8-27B-PEAR (PEAR) [ 11], keeping model weights fixed. For each harness setting,
+all RoboDojo tasks share one strategy and executable library.
+Observations and baselines. The harness receives task text, RGB images, estimated depth, and robot
+state. The without harness baselines use PEAR&#x27;s original prompt, per-arm end-effector action interface, three
+RGB views, proprioception, and observation history. The Opus 5.5 baseline initializes pre-training as H0 and
+shares the final system&#x27;s USD 4 model budget.
+RoboDojo task selection. We retain 27 of 42 RoboDojo tasks [ 12] after reviewing mass, dimensions,
+friction, collision geometry, and joints. We use the original physics, assets, and scoring (Appendix A).
+RoboDojo evaluation. The 27 base tasks and seven randomized </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>variants form 34 configurations in six cate-
+gories: Open (6), Generalization (7), Generalization (random) (7), Precision (5), Long-Horizon (5), and Mem-
+ory (4). We evaluate ten episodes per configuration, totaling 340 per system, and match layouts across harness
+settings within each backbone. Both Opus 5.5 and the PEAR reference use layouts seen during development.
+8
+Robota-RSI: Unified Harness Pre-Training, Consolidation, and Post-Training
+RoboWild post-training. For each of ten Mobile ALOHA tasks, we compare three initializations: the
+without-harness baseline (from scratch), the pretrained harness, and Robota-Harness. The controller and
+reviser use Opus 5.5 with high reasoning effort. Each run revises the strategy while keeping its inherited
+tools fixed, with a 600-step native control limit.
+For each task and initialization, we evaluate the initial strategy and each of 30 updates </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>four times, totaling
+124 development episodes. We select the strategy with the highest development progress for four independent
+test executions, totaling 40 final test episodes per initialization across ten tasks. All repeats use the same
+authored scene. Appendix B.2 defines scoring and selection.
+PEAR comparison. We compare PEAR without harness, the transferred pretrained harness, and trans-
+ferred Robota-Harness. Both learned harnesses preserve the Opus 5.5 strategy and routines without PEAR-
+specific RSI.
+GPT-6.2 Astra comparison. Three settings use GPT-6.2 Astra with high reasoning effort: without
+harness, the transferred pretrained harness, and transferred Robota-Harness. Both learned harnesses transfer
+directly from Opus 5.5 without target-backbone RSI.
+Kimi K3.1 Pro comparison. We evaluate Kimi K3.1 Pro without harness and with the Opus-consolidated
+Robota-Harness on the same </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Robota-RSI pre-training raises Opus 5.5 success from 31/340 (9.1%) without a harness to 131/340 (38.5%).
+The learned strategy and executable library are shared across all 34 configurations. Table 1 places the final,
+consolidated Robota-Harness alongside the local baselines and official agents [ 14].
+9
+Robota-RSI: Unified Harness Pre-Training, Consolidation, and Post-Training
+T able 1 | RoboDojo success and task score across the same 34 configurations for official agents, local baselines, and
+shared Robota-Harness.
+Method Evaluation
+Success
+(%) T ask score
+Official Agent T rack
+WorldScape-R2SI (Agent + W AM) Leaderboard 39.2 0.476
+GPT-6 Astra (direct control) Leaderboard 25.6 0.320
+GPT-5.5 Leaderboard 0.4 0.005
+Local baseline
+Opus 5.5 (without harness) Local reproduction 9.1 0.117
+PEAR (without harness) Local reproduction 2.1 0.030
+GPT-6.2 Astra (without harness) Local reproduction 40.0 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.474
+Shared Robota-Harness
+Opus 5.5+Robota-Harness Development 49.4 0.549
+PEAR+Robota-Harness Direct transfer 24.4 0.286
+GPT-6.2 Astra+Robota-Harness Direct transfer 65.3 0.717</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Opus 5.5 performance. Consolidating the pretrained harness raises success from 38.5% to 49.4% and task
+score from 0.485 to 0.549 across 340 matched development episodes (Table 2). It solves 67 previously failed
+episodes, while 30 previous successes become failures. Five of the six categories improve, led by Long-Horizon,
+which rises from 24.0% to 54.0% success. Generalization (random) falls from 37.1% to 35.7% (Figure 7).
+T able 2 | Opus 5.5 before and after consolidation: performance across the development panel and execution resources
+on layouts solved by both harnesses.
+Metric Harness Pre-training Robota-Harness
+Development panel: 34 configurations, 340 episodes per system
+Successful episodes 131 168
+Success rate (%) 38.5 49.4
+Task score 0.485 0.549
+Common successful episodes: 101 matched pairs
+Input tokens 579,113 777,017
+Output tokens 18,046 5,846
+Total tokens 597,158 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>782,863
+Controller decisions 6.35 17.99
+Native control steps 503.25 374.19
+Estimated model cost (USD) 1.266 0.690
+End-to-end time (min) 10.12 6.81
+Opus 5.5 execution cost. On the 101 layouts both harnesses solve, consolidation reduces mean completion
+time from 10.12 to 6.81 minutes ( 1.49× faster) and estimated model cost from USD 1.266 to USD 0.690, a
+reduction of 45.5% (Table 2). Native control steps fall by 25.6%.
+The controller now invokes native tools instead of generating programs, cutting output per decision from
+about 2,840 to 325 tokens. Although decisions increase from 6.35 to 17.99 per matched episode, output tokens
+fall from 18,046 to 5,846. Higher input-token usage raises total tokens from 597K to 783K.
+On the 28 layouts solved by both Robota-Harness and the without-harness baseline, completion time falls
+from 12.65 to 5.19 minutes and estimated model cost from USD 1.372 to </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On ten RoboWild tasks, we post-train a separate strategy from three initializations: from scratch, the
+pretrained harness, and Robota-Harness. Each run keeps its inherited tool library fixed.
+Final evaluation after 30 updates. Post-training from Robota-Harness reaches mean final task progress
+of 0.488, compared with 0.392 from the pretrained harness and 0.293 from scratch. Native success is 6/40
+(15.0%), 2/40 (5.0%), and 1/40 (2.5%), respectively (Table 3).
+T able 3 | Final RoboWild performance after 30 strategy updates from three harness initializations.
+Initialization Mean progress Native successes Success (%)
+From scratch 0.293 1/40 2.5
+Harness Pre-training 0.392 2/40 5.0
+Robota-Harness 0.488 6/40 15.0
+11
+Robota-RSI: Unified Harness Pre-Training, Consolidation, and Post-Training
+One shared Robota-Harness across RoboDojo
+Initial Intermediate Final
+(a) Classify objects
+Shared skills </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We rebuild the YAM cell in simulation through real-to-sim and use Robota-RSI to post-train an independent
+copy there with Opus 5.5 at maximum reasoning effort. The adapted copies then transfer directly to the
+real robot, and real failures return to the simulation before the next real run. In Mahjong Kong, the robot
+reorients tiles, forms a kong, and draws a replacement tile. In Logo Assembly, repeated tile placement forms
+a target pattern (Figure 12).
+(a) Mahjong Kong
+Reorient
+ Form the kong
+ Draw
+(b) Logo Assembly
+Ta rg et
+Figure 12 | Dual-arm YAM demonstrations after task-specific post-training in simulation. In Mahjong Kong (a), the
+robot forms a kong and draws a replacement tile. In Logo Assembly (b), it assembles the pattern shown in the inset.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>directly transferred Opus 5.5 harnesses on 32 jointly successful RoboDojo
+layouts. Bars show per-episode means before and after consolidation, with arrows marking reductions in total tokens
+and native control steps.
+T able 4 | Direct cross-backbone transfer of Opus 5.5 harnesses to PEAR and GPT-6.2 Astra. Each setting uses 340
+episodes across 34 RoboDojo configurations.
+PEAR GPT-6.2 Astra
+Harness Success (%) T ask score Success (%) T ask score
+Without harness 2.1 0.030 40.0 0.474
+Harness Pre-training 16.8 0.212 48.5 0.563
+Robota-Harness 24.4 0.286 65.3 0.717
+Consolidation improves transferred performance. Direct transfer of the Opus-consolidated Robota-
+Harness raises PEAR success from 16.8% to 24.4% and GPT-6.2 Astra success from 48.5% to 65.3%. Direct
+deployment with Kimi K3.1 Pro raises success from 19/340 (5.6%) without harness to 86/340 (25.3%). With
+the same harness, GPT-6.2 Astra </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solves 81 of Kimi&#x27;s 86 successful episodes.
+PEAR resource use. On the 32 PEAR layouts solved by both learned harnesses, consolidation reduces
+total token use by 66.9% and native control steps by 30.6% (Figure 13).
+Cross-benchmark transfer to LIBERO. With a new adapter, profile, and tool settings, the same strat-
+egy and native tools drive a single-arm Panda in LIBERO (Table 5). For Opus 5.5 on LIBERO-Long, success
+on unseen initial states rises from 56% to 80%, median model calls fall from 33 to 5, and model cost from USD
+1.19 to 0.29 per episode. The base Qwen3.8-27B, without PEAR&#x27;s robot training, rises from 1/48 to 18/48.
+T able 5 | Shared harness transfer to LIBERO. Opus 5.5 uses 10 LIBERO-Long tasks with five unseen initial states
+each. Base Qwen3.8-27B uses 10 LIBERO-Goal and 2 LIBERO-Long tasks with four initial states each.
+Setting Success Model cost (USD / episode) Model calls </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(median)
+Opus 5.5, without harness 28/50 (56%) 1.19 33
+Opus 5.5 + Robota-Harness 40/50 (80%) 0.29 5
+Qwen3.8-27B, without harness 1/48 (2%) – 26
+Qwen3.8-27B + Robota-Harness 18/48 (38%) – 5.5
+15
+Robota-RSI: Unified Harness Pre-Training, Consolidation, and Post-Training</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sorting, or stacking with the
+simulator&#x27;s strong gripper. We use the original physics parameters and scoring.
+T able 6 | RoboDojo tasks excluded after the physics review, grouped by the review findings.</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Progress and native success. Successful episodes receive progress 1. For other episodes, progress is the
+fraction of evaluator terms that change from false during initial scene settling to true after final settling.
+Per-object terms count individually.
+For task i and RSI step r, let qi,r be candidate progress averaged over four episodes. The development
+curve weights all ten tasks equally:
+Q(r) = 110
+10∑
+i=1
+max
+0≤k≤r
+qi,k. (11)
+Final evaluation uses the strategy with the highest development progress.
+T able 8 | Best RoboWild development performance under a budget of 124 evaluations per task and initialization.
+T ask Best development progress Development success (%)
+From
+scratch
+Harness
+Pre-training
+Robota-
+Harness
+From
+scratch
+Harness
+Pre-training
+Robota-
+Harness
+01-01 Hang Keychain 0.500 0.250 1.000 50 25 100
+04-02 Organize Screwdrivers 0.050 0.200 0.000 0 0 0
+10-03 Assemble Standees </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Piece 0.833 0.750 0.917 0/4 2/4 2/4
+22-10 Cover Cake Stand 0.000 0.068 0.045 0/4 0/4 0/4
+27-06 Insert Bookmark 0.833 0.889 0.778 0/4 0/4 0/4
+29-06 Rinse Carrot 0.167 0.167 0.833 0/4 0/4 2/4
+36-03 Pack Eggs 0.359 0.813 0.766 0/4 0/4 0/4
+37-01 Sort Poker Chips 0.250 0.222 0.333 0/4 0/4 0/4
+Overall 0.293 0.392 0.488 1/40 2/40 6/40
+On Pack Eggs, strategy revisions reserve control steps for closing the lid, adjust grasp offsets, and verify
+closure. These changes produce development successes, but all three selected strategies fail the final tests.
+21</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +390,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +406,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-14 20:33:39</li><li>Last seen by Paper Scout: 2026-12-14 20:33:39</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-14 20:33:39</li><li>Last seen by Paper Scout: 2026-12-16 00:08:34</li></ul>
             <ul><li>arXiv: 2612.13193</li><li>Hugging Face Daily Papers IDs: 2612.13193</li><li>arXiv IDs: 2612.13193</li></ul>
           </section>
           <section class="detail-panel">

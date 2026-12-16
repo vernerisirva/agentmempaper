@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Self-Improving Long-Horizon Reasoning by Learning Summaries from Local Continuations</h1>
           <p class="hero-copy">Haoqun Cao, Tengyang Xie</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,418 @@
             <p>Reasoning models degrade as their context grows, so longer reasoning traces do not by themselves give longer effective horizons. One way to extend the horizon is to compress the reasoning history into a compact state from time to time and continue from the state. Existing methods train the state with the final-answe...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a well-formulated, theoretically motivated, outcome-free supervision approach for context compaction in long-horizon reasoning. The experimental methodology is rigorous, baselines and ablations are thoroughly conducted, and claims match empirical evidence.</p>
+      <p>The work transparently notes where baselines like Reasoning Cache outperform or match TruSuCo at large budgets on specific datasets, acknowledges that gains vary across tasks, and details the additional GPU memory overhead of hosting a separate summarizer.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:50:23.786581+00:00.</p>
+        <p>Coverage: 110864 of 110864 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning models degrade as their context grows, so longer reasoning traces do not by themselves
+give longer effective horizons. One way to extend the horizon is to compress the reasoning history into
+a compact state from time to time and continue from the state. Existing methods train the state with
+the final-answer reward or distill it from a stronger model. Neither signal is tailored to measure the
+contribution of the state alone. We observe that a reasoning model that degrades over long trajectories
+still behaves reliably in short contexts. We aim to preserve this short-context behavior when compressing
+the reasoning history. Motivated by this, we train a separate summarizer with Delta-KL, a reward
+computed from the frozen reasoning model&#x27;s token-level predictions on sampled continuations, and run
+inference by truncating the trace, summarizing it, and continuing from the summary </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(TruSuCo). Training
+uses a few thousand questions with 4k-token reasoning prefixes and does not need answers or external
+teachers. Under a fixed 32k-token budget, the trained summarizer improves on vanilla reasoning and
+on an untrained summarizer in all nine settings across mathematical benchmarks and Reasoning Gym
+puzzles, by up to 7.7 points and 12 points, respectively. The improvement over vanilla reasoning grows
+with the budget. At 128k tokens, our method outperforms it by 10 points on AIME 2024–2026. Analyses
+show that truncation prevents the collapse of vanilla reasoning and that the trained summaries retain
+more of the reasoning history.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it deteriorates over long trajectories, so its local behavior with short context can
+serve as a teacher. Together, we seek to replace a reasoning history with a compact state which approximately
+preserve the solver&#x27;s continuation distribution at short context. This forms the principle of our supervision
+signal.
+We introduceTruSuCo(Truncate, Summarize, Continue), an inference procedure that periodically replaces
+the solver&#x27;s reasoning history with a compact summary state and continues generation from that state. We
+train the summarizer (a separate model that writes the summary) withDelta-KL, which evaluates candidate
+states through changes in the frozen solver&#x27;s local continuation predictions. We first validate this approach in
+a controlled synthetic experiment consisting of independent arithmetic problems. Despite the simplicity of
+the individual problems, vanilla reasoning rapidly </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stops making progress as the context grows. The trained
+summarizer mitigates this collapse, allowing the solver to sustain progress while maintaining accuracy close
+to its initial short-context behavior.
+We then evaluate on mathematical reasoning benchmarks and structured puzzles from Reasoning Gym. Under
+a fixed 32k-token solver budget, our method improves on vanilla reasoning and untrained summarization
+across all reported settings, achieving the highest accuracy in seven of nine evaluation settings. The gains
+reach 7.7 percentage points over vanilla reasoning and 12 percentage points over the untrained summarizer.
+The improvement over vanilla reasoning grows with the budget. On AIME 2024–2026, it reaches 10 percentage
+points at a 128k-token reasoning budget.
+Our training is lightweight. We train the summarizer only using a few thousand questions, with 4k-token
+reasoning prefixes and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>precomputed continuation probes. For the 4B configuration, 80 optimization steps
+take approximately 5–6 hours on three H100 GPUs.These gains demonstrate self-improvement only
+using the frozen solver&#x27;s own continuation predictions, without ground-truth answers, task
+verifiers, outcome-based RL, or a stronger teacher.Trajectory and summary analyses show that
+context reduction alleviates collapse, while training improves information retention and helps convert extended
+reasoning into correct solutions.
+Our main contributions are as follows:
+• An outcome-free signal for learning summaries.We introduce Delta-KL, which scores candidate
+text summaries only using a frozen solver&#x27;s own local continuation predictions and provides a dedicated
+signal for training the summarizer. This enables self-improvement without ground-truth answers, task
+verifiers, or a stronger teacher. Training is </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We illustrate this intuition with a synthetic task. A problem instance is a single prompt with 64
+independent multiplication problems, each a three-digit number times a two-digit number. The model is asked
+to solve them in order, writing &quot;Answerk =v&quot; after each. The solver is DeepSeek-R1-Distill-Qwen-1.5B and
+is kept frozen. We use 24 problem instances and sample 16 runs per instance for each compared method,
+with a budget of 49,152 generated tokens per run. The prompt is given in Appendix A.
+Scoring.We score the answer to every one of the 64 problems. For each problem we take the first answer
+the solver gives, so it has no chance to correct an answer later. A problem that is never answered within the
+budget is counted as wrong.
+Compared methods.We compare six ways of running the solver.Singleis the vanilla reasoning. The
+other five methods share the same regime. We cut the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>statement
+tells the solver which problems are done and which one it is working on. An example is given in Appendix A.
+Results.Figure 1 shows the accuracy on the 64 problems, averaged in groups of eight. The dashed line
+is the accuracy of the answers the solver gives before the first cut. At that point its context is still clean,
+so it represents the accuracy of the solver in its normal working state (we call working accuracy). Without
+truncation, the solver moves away from this line as it proceeds and ends below 0.05 on the last problems.
+Every method that drops part of the context avoids this collapse and stays above 0.6 on all groups of problems.
+Among them, Trained is the closest to Oracle and to the working accuracy, and it stays at about 0.8. Over
+all 64 problems, the share of correct answers is 46.9% for Single, 74.0% for Copy, 70.7% for Delethink, 72.9%
+for Base, 82.2% for </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We introduce the inference procedure TruSuCo (Truncate, Summarize, Continue) and the training objective
+Delta-KL. TruSuCo uses a frozen LLM solverπso and a separate LLMg as its summarizer. We only train
+the summarizer.
+Let K and k denote the lengths of the local reasoning window and the retained tail, respectively. We use
+X for the question,⊕ for concatenation, andPso and Psu for the solver and summarizer instructions. The
+solver&#x27;s chat template,chatso, wraps its input in a single user message and ends at the start of the assistant
+turn, including &lt;think&gt; for a thinking model. We write a summarizer call asg(X,... ), leaving its fixed
+instructionP su and chat template implicit.
+Inference.At round t, the solver continues from statest. The retained tail at the end ofst and the newly
+generated reasoning (from the solver) together form the local windowat. We start withs1 = ∅, so the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the previous summary, and the old summary will not be kept. The first
+round starts with an empty previous summary,m0 = ∅. Writing &quot;latest tail&quot; for the lastk tokens ofat, the
+two updates are:
+append:m t∼g
+(
+X,(at)1:K−k
+)
+,
+st+1 =m 1⊕···⊕m t⊕latest tail,
+roll:m t∼g
+(
+X,mt−1,(at)1:K−k
+)
+,
+st+1 =m t⊕latest tail,
+next solver input= chatso(Pso⊕X)⊕s t+1.
+Appendix C specifies the values of those parameters used in the experiments. Appendix D gives the solver
+and summarizer prompts for the main experiments.
+Training.During training, the state contains a single summary and the latest tail. For each training question
+X, we collect the frozen solver&#x27;s firstK reasoning tokens as the windowa. As in inference, the summarizer
+reads X and a1:K−k to producem, and we forms = m⊕latest tail . We sample J continuation probes
+y(j)∼π so(·|Q⊕a )from the full prefix once and reuse them throughout training, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whereQ = chatso(Pso⊕X )
+is the fixed solver prompt. To score a candidate, we teacher-force these same probe tokens under the full
+prefix and the candidate state:
+∆j,i(s) = logπ so
+(
+y(j)i |Q⊕s⊕y (j)&lt;i)
+−logπ so
+(
+y(j)i |Q⊕a⊕y (j)&lt;i). (2)
+These log-probability differences measure how compression changes the solver&#x27;s continuation distributions.
+Uniformly averaging(2) estimates the negative KL divergence between the full-prefix continuation distribution
+and the state-conditioned one. In practice, this objective strongly favors copying the tailstail (the final tokens
+of a, with the same budget as one summary plus the retained tail), which can lose information needed later.
+We therefore reweight the KL objective to discourage this shortcut. This reweighting acts as a practical
+regularizer, giving more weight to probe positions where the full prefix predicts better thanstail. The weight
+of </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>positioniin probejand the total weight of the probe are
+wj,i = max
+(
+0,−∆j,i(stail)), Z j =∑
+i∈Ij
+wj,i,(3)
+whereIj is the set of scored positions in probej. We then take the weighted average of the differences in(2).
+Positive differences are first clipped at zero, which prevents gains on some tokens from offsetting losses on
+others. Each probe is normalized by its total weight, and the average runs over the probes with positive total
+weight,J + ={j:Z j &gt;0}:
+R∆KL(s) = 1|J+| ∑j∈J+
+∑
+i∈Ijwj,i min
+(
+∆j,i(s),0
+)
+Zj
+.(4)
+We also apply a length penalty. Letcap(m)be the event that the summarym reaches its generation limit.
+In this case we subtract a constantλ, which encourages the summarizer to finish within its budget:
+r(s) =R ∆KL(s)−λ1{cap(m)}.(5)
+5
+We callr(s)the Delta-KL reward. Appendix C specifies the valid probe positions, the treatment of zero
+weights, and when the length penalty is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>applied.
+At each step, we drawG fresh summaries per question and updateg with GRPO (Shao et al., 2024) using
+group-normalized rewards. The solver and stored probes stay fixed (Algorithm 1).
+Algorithm 1Delta-KL training of the summarizer
+Require:π so (frozen),g(trainable), questionsD
+Precompute once
+1:forX∈Ddo
+2:a∼π so(·|Q)▷ Ktokens, unfinished only
+3:y (j)∼π so(·|Q⊕a), j= 1,...,J
+4:Cache(X,a,{y (j)})and full/suffix log-probabilities
+T raining
+5:foreach training stepdo
+6:for(X,a,{y (j)})in a sampled minibatchBdo
+7:m (h)X ∼g(X,a 1:K−k), h= 1,...,G
+8:s (h)X ←m (h)X ⊕a K−k+1:K, r X,h←r(s (h)X )▷(5)
+9:g←GRPO
+(
+g,B,{m (h)X ,r X,h}X,h) ▷group-normalized rewards</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate the training method Delta-KL and the inference procedure TruSuCo on two families of long-
+horizon reasoning tasks: general math, and three puzzles from Reasoning Gym (Stojanovski et al., 2025),
+namely Zebra, Sokoban and Futoshiki. Appendix B describes the three puzzles. Below we introduce the
+detailed setup.
+Models.We use two solvers: DeepSeek-R1-Distill-Qwen-1.5B and Qwen3-4B-Instruct-2507. Both have
+a relatively short effective context, which leaves room for improving their long-horizon reasoning. For the
+summarizer we use instruction-following models, since the summarizer has to read another model&#x27;s reasoning
+trace and follow a fixed instruction, and these models retain enough reasoning ability in their base model to
+do so. We use Qwen3-1.7B (non-thinking mode) and Qwen3-4B-Instruct-2507.
+Training data.For general math, the training data is built from DeepScaleR (Luo et </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2025). We
+take a subset of its questions and let the solver reason on each one for4096tokens. We keep the questions
+on which the solver has not finished within these tokens, and for each of them sampleJ probes from the
+solver conditioned on the full4096tokens. After filtering, the R1-1.5B and Qwen3-4B-Instruct datasets
+contain2,514and2 ,490questions, respectively. For Reasoning Gym, we generate 1,200 puzzles at each of
+two difficulty levels for every task and collect prefixes and probes in the same way. We train a separate
+summarizer for each task. Ground-truth answers are neither provided to the summarizer nor used to compute
+its reward.
+Evaluation data.For mathematics, we evaluate on 220 problems: 90 from AIME 2024–2026, 100 from
+BeyondAIME (ByteDance-Seed, 2025), and 30 from HMMT February 2025. For Reasoning Gym, we use the
+procedural generators to construct 192 test problems </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per task, with 96 at each of two difficulty levels. For
+Zebra, the harder of the two test levels is not used in training. Appendix B gives the difficulty levels, the
+generation parameters and seeds.
+Baselines.We compare inference regimes for the same frozen solver. For a fair comparison, we exclude
+variants that use ground-truth answers, outcome rewards, or stronger teachers for additional training.Single
+generates without interruption until the budget is exhausted (i.e. vanilla reasoning).Baseis TruSuCo with
+the untrained summarizer, andTrainedis TruSuCo with the summarizer trained by Delta-KL.RCis the
+Reasoning Cache regime (Wu et al., 2026): the solver makes successive attempts of 16k tokens, and after
+6
+each attempt writes a cache of at most 2,048 tokens with Reasoning Cache&#x27;s own prompt, from which the
+next attempt starts. The number of attempts is the budget divided by </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>16k.Delethinkis the inference regime
+of the Markovian Thinker (Aghajohari et al., 2025): generation proceeds in chunks ofC tokens, and after
+each chunk the context is reset to the question, the first 100 tokens of the first chunk, and the lastM =C/2
+tokens of the previous chunk, withC = 8k for the 4B solver andC = 4k for R1-Distill-1.5B. Appendix E
+gives the remaining details of both.
+Training protocol.We train the summarizer with GRPO in verl and keep the solver frozen. Each training
+set contains about 2,000 to 2,500 examples. Each step uses a batch of 32 examples and samples eight candidate
+summaries for each, and every candidate is scored on the eight stored probes of its example, which are up to
+1,024 tokens long. We report results from the checkpoint after 80 steps. This amounts to 2,560 examples,
+about one pass over the training set for the math experiments. Appendix C lists all </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training settings.
+Evaluation protocol.At inference, TruSuCo uses a reasoning window ofK = 4096tokens, a retained
+tail ofk = 128tokens and a cap of 512 tokens per summary, the same as in training. Appendix C gives the
+remaining inference settings. We evaluate every method under the same solver budget, which only counts
+the tokens the solver generates, accumulated over chunks. A run terminates naturally if the solver closes its
+reasoning block or emits[EOS] within the budget. Otherwise it is forced to answer. We add a fixed sentence
+saying that the thinking budget has run out and close the reasoning block. The solver then has up to 1,024
+extra tokens to answer. Appendix E gives the remaining details.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 reports the main results.Under a 32k solver-token budget, Trained improves over Single
+and over Base in all nine settings, and it is the best method in seven of them.The gains reach
+7.7 points over Single and 12 points over Base. In the other two settings, BeyondAIME with the 4B solver
+and HMMT with the R1 solver, Trained is within one point of the best method. It is also the only method
+that improves over Single in every setting.These gains are obtained without outcome supervision or
+external teachers.The only training signal is the solver&#x27;s own behavior on short contexts, so we view the
+method as a form of self-improvement.
+The gains hold in every setting, however their size varies with the task. Over Base, the gain is at most about
+2 points on mathematics and between 3 and 12 points on Reasoning Gym. On mathematics the untrained
+summarizer is already useful and improves over </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>different inference regimes, then askwhat does training change in the
+summaries?We compare Base and Trained on information retention and other summary properties, and
+examine which properties the reward favors.
+7
+Table 1:Main results on mathematical reasoning and Reasoning Gym under a 32k solver-token budget.
+Accuracy is reported in percent, as the mean over 32 runs per problem (avg@32), followed by one standard
+error over problems.∆Single and∆ Base denote improvements of Trained over Single and Base, respectively, in
+percentage points. They are computed before rounding, and their standard errors are computed from the
+per-problem differences. Boldface indicates the highest mean accuracy in each row.
+Dataset / Task Single Base RC Delethink Trained∆ Single ∆Base
+(a) Mathematics: 1.7B summarizer + R1-Distill-1.5B solver
+AIME 24–26 (90) </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>24.0±3.527.3±3.626.2±3.726.0±3.628.5±3.7+4.5±1.0+1.2±0.8
+BeyondAIME (100) 9.8±1.910.4±2.111.4±2.210.3±2.111.9±2.2+2.2±0.8+1.5±0.7
+HMMT Feb 2025 (30) 13.6±5.113.8±5.214.9±5.314.4±5.214.3±5.1+0.6±1.2+0.5±1.5
+All (220)16.1±1.917.8±2.017.9±2.017.3±1.919.0±2.0+2.9±0.6+1.3±0.5
+(b) Mathematics: 4B summarizer + Qwen3-4B-Instruct solver
+AIME 24–26 (90) 53.4±4.159.6±4.260.2±4.258.6±4.161.1±4.1+7.7±1.4+1.6±0.8
+BeyondAIME (100) 31.8±3.735.2±3.936.8±3.934.9±3.836.6±3.9+4.8±1.1+1.3±0.8
+HMMT Feb 2025 (30) 29.9±7.334.1±7.733.9±7.734.9±7.435.7±7.8+5.8±2.0+1.7±1.2
+All (220)40.4±2.745.0±2.845.9±2.844.6±2.746.5±2.8+6.1±0.8+1.5±0.5
+(c) Reasoning Gym: 4B summarizer + Qwen3-4B-Instruct solver
+Zebra 48.1±2.551.5±2.453.8±2.552.2±2.354.6±2.4+6.6±1.0+3.2±0.8
+Sokoban 37.5±2.534.0±2.639.9±2.635.7±2.541.6±2.5+4.1±0.7+7.6±0.8
+Futoshiki 45.2±2.434.2±2.542.4±2.545.9±2.646.1±2.5+0.9±0.9+12.0±1.0</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The results above show that the trained summarizer leads to better reasoning trajectories. So what does the
+trained summarizer actually learn to do differently? One observation is that, although our training objective
+never directly optimizes summary quality, it substantially improves the quality of the resulting summaries.
+This suggests that local continuation preservation serves as an effective proxy for summary
+quality.
+Summary Quality ComparisonWe compare Base and Trained on matched reasoning contexts using four
+metrics.Source-item recallis the fraction of extracted source items retained in a summary. Thebad-item
+rateis the fraction of extracted summary items absent from or inconsistent with the source. Both use fixed
+task-specific extractors and exclude the retained tail. We also report two more metrics. Thecap-hit rateis
+the fraction of summaries that are cut off by the token </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>limit. Thecontinuation overlapcompares what the
+solver writes after a summary with what it writes after the full context. All four metrics are computed by
+fixed programs and need no human or model judge. Detailed definitions are provided in Appendix F.
+As shown in Table 2, Trained improves over Base on all metrics, indicating better summary quality after
+training. These improvements are expected, since by design a high reward is assigned when the solver&#x27;s
+continuation from the summary is close to its continuation from the full reasoning. The summarizer is
+therefore trained to keep the information that the solver still needs and to avoid adding content that is not in
+the reasoning. The reward also contains a length penalty, so we check whether writing shorter summaries is
+enough to get the improvement. Base128 is the untrained summarizer with a 128-token cap. It has the lowest
+recall and </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the lowest continuation overlap on every task, so shortness alone does not help. Trained is higher
+than Base on both, and it also hits the cap far less often. Trained has the best value in every column except
+the bad-item rate on mathematics with the R1 solver, where Base128 is lower. Appendix H shows Base and
+10
+Table 2:Summary quality of Base and Trained on the same 512 reasoning contexts per setting, measured by
+four metrics. The contexts are randomly selected. Base128 is the untrained summarizer with a 128-token cap.
+Base and Trained use 512. Bold marks the best value among summary conditions. Full is the full-context
+reference.
+Setting Source-item recall↑Bad-item rate↓Continuation overlap↑Cap-hit rate↓
+Base128 Base Trained Base128 Base Trained Full Base128 Base Trained Base128 Base Trained
+Math (4B) .11 .22.27.130 .295.068.543 .147 .184.211.83 .69.19
+Math (R1) .09 .23.24 .125.316 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compare
+both with Trained, using the Qwen3-1.7B summarizer and the 4B solver, on AIME 2024–2026.
+Table 3 shows the results. With a 150-word requirement in the prompt and a 1,024-token cap, the accuracy
+is similar to that of the original Base, although the cap-hit rate has fallen to 31.8%, close to that of Trained.
+The model trained with the length penalty almost never hits the cap (1.7%), with a median summary length
+of 139 tokens, but its accuracy deteriorates greatly after training. These results show that following the
+budget does not automatically give the improvement of Trained, and our reward pushes the model to trade
+off the necessary information against the budget.
+Table 3:Reward ablation on AIME 2024–2026 with the 1.7B summarizer and the Qwen3-4B-Instruct-2507
+solver, at a 32k budget with 32 runs per problem. Base (fewer cap hits) asks for 150 words in the prompt and
+has a cap </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of 1,024 tokens. The other rows ask for 250 words and have a cap of 512 tokens. Median tokens is
+the median length of a summary.∆is the accuracy difference from Trained. The differences are paired by
+problem, with one standard error.
+Method Cap-hit rate Median tokens Accuracy∆
+Base 61.6% 502 55.3−3.9±1.2
+Base (fewer cap hits) 31.8% 513 54.6−4.7±1.2
+Length penalty only 1.7% 139 48.1−11.2±2.0
+Trained 24.5% 419 59.3</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We examine whether the gains from local continuation supervision transfer to longer reasoning horizons.
+To bound state growth at larger budgets, we use asinkvariant of append. A sink-m state retains the first
+summary and up tom− 1most recent subsequent summaries, plus the latest 128-token verbatim tail. Both
+Base and Trained use sink8 for mathematics and Zebra, as in the main experiments. Futoshiki and Sokoban
+retain append mode through 128k. The scaling figures report strict accuracy. A run that uses up its budget
+without giving an answer is counted as wrong. With this accuracy, the curves of Single, Delethink, Base, and
+Trained cannot decrease as the budget increases, which makes the figures easier to read. The accuracy with
+forced answers is reported in Appendix E.
+The summarizers are trained on 4k-token reasoning prefixes for only 80 optimization steps, corresponding
+to </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>approximately one pass over each task-specific training set, for both math and Reasoning Gym, and are
+11
+evaluated at larger budgets without further training. As shown in Figs. 5 and 6, accuracy improves beyond
+the point at which Single plateaus across all evaluated tasks, with gains maintained at the largest tested
+budgets. At 128k, Trained exceeds Single by 8.0 percentage points on mathematics with the 4B solver and by
+4.0 with the R1 solver. On AIME 2024–2026 alone, the 4B configuration reaches 63.3% at 128k, exceeding
+Single by 10.3 percentage points. On Reasoning Gym the gains are 17.2 points on Zebra, 5.5 on Sokoban and
+2.6 on Futoshiki. These results show that supervision from short, local continuations can improve reasoning
+over substantially longer horizons.
+4k 8k 16k 32k 64k 128k
+Thinking budget (tokens)
+5.0
+7.5
+10.0
+12.5
+15.0
+17.5
+20.0Accuracy (%)
+(a) All Math </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(R1-Distill-1.5B)
+4k 8k 16k 32k 64k 128k
+Thinking budget (tokens)
+20
+30
+40
+50
+(b) All Math (Qwen3-4B)
+Single Delethink Base RC Trained (ours)
+Figure 5:Math scaling. Accuracy on all 220 mathematics problems (avg@32) for (a) a 1.7B summarizer
+and R1-Distill-1.5B solver, and (b) a 4B summarizer and 4B solver. A run that uses up all the tokens of the
+budget without giving an answer is counted as wrong.
+4k 8k 16k 32k 64k 128k
+Thinking budget (tokens)
+0
+10
+20
+30
+40
+50
+60Accuracy (%)
+(a) Zebra
+4k 8k 16k 32k 64k 128k
+Thinking budget (tokens)
+0
+10
+20
+30
+40
+(b) Futoshiki
+4k 8k 16k 32k 64k 128k
+Thinking budget (tokens)
+20
+25
+30
+35
+40
+(c) Sokoban
+Single Delethink Base RC Trained (ours)
+Figure 6:RG scaling. Accuracy over all evaluated difficulty levels of Zebra, Futoshiki, and Sokoban with a
+4B summarizer and 4B solver (avg@32). A run that uses up all the tokens of the budget without giving </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>an
+answer is counted as wrong.
+Trained also improves over Base, although the gap narrows at larger budgets in some settings. On mathematics
+with the 4B solver, its advantage decreases from 1.6 percentage points at 32k to zero at 128k. One possible
+explanation is that additional reasoning allows the solver to revisit or reconstruct information omitted by the
+untrained summarizer, partially compensating for poorer summaries. On Futoshiki and Sokoban, however,
+Base remains below Single even at 128k, while Trained exceeds Base by 9.4 and 6.6 percentage points,
+respectively. Finally, RC and Delethink remain two strong baselines in this scaling experiment, we discuss
+12
+their performance and relationship with other methods in detail in the next subsection.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inference efficiency.Figure 8 reports the average inference cost per problem with the Qwen3-4B-Instruct
+solver on one H100 GPU. The cost of a run is counted up to the point where it stops. With sink8, which
+retains at most eight summaries, TruSuCo keeps the peak KV cache per sequence at about 0.7 GB at every
+budget, comparable to Delethink, while the memory of Single grows with the budget. At small budgets
+TruSuCo costs more than Single, because Single often stops early and TruSuCo continues to reason. Its cost
+levels off as the budget grows. At 128k, TruSuCo takes 1.9 minutes and 0.49 PFLOPs per problem, against
+2.2 minutes and 0.70 PFLOPs for Single and 3.7 minutes and 0.70 PFLOPs for RC. Delethink is the cheapest
+of the four methods. The summarizer is a separate model and adds about 8 GB of weights. Appendix G.1
+describes how the costs are measured.
+32k 64k 96k 128k0
+1
+2
+Peak KV </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in 6,393 of
+the 7,040 runs. Stopping at the first attempt that ends on its own gives 42.9%, and the eight attempts give
+52.2%.Delethink.After each chunk of C tokens the context is reset to the question, the first 100 tokens of
+the first chunk, and the lastM =C/2tokens of the previous chunk. The solver is the untrained base model;
+the Markovian Thinker trains it with RL, and we do not. We useC = 8,192for the 4B solver andC = 4,096
+for R1-Distill-1.5B, with the sampling settings and prompt the authors provide for that model.
+Scoring.The answer is the last \boxed{} after &lt;/think&gt;, or the content of&lt;answer&gt;... &lt;/answer&gt; if there is
+none. AIME and BeyondAIME answers are compared as integers, HMMT withmath-verify, and Reasoning
+Gym with its own verifier (score at least 1), parsing grid puzzles into grids compared cell by cell. Accuracies
+are avg@k: the mean over thekruns of a problem, </blockquote></details></li><li><strong>Contribution clarity — pages 27–28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>averaged over problems with equal weight.
+Scaling with forced answers.Figs. 9 and 10 show the runs of Figs. 5 and 6 with forced answers. A run
+that uses up its budget is forced to answer, and this answer is scored. At 128k, Trained exceeds Single by 7.7
+percentage points on mathematics with the 4B solver and by 4.1 with the R1 solver. On Reasoning Gym the
+gains are 11.0 points on Zebra, 3.9 on Sokoban, and 2.0 on Futoshiki.
+8k 16k 32k 64k 128k
+Thinking budget (tokens)
+15
+16
+17
+18
+19
+20Accuracy (%)
+(a) All Math (R1-Distill-1.5B)
+8k 16k 32k 64k 128k
+Thinking budget (tokens)
+25
+30
+35
+40
+45
+50
+(b) All Math (Qwen3-4B)
+Single Delethink Base RC Trained (ours)
+Figure 9:Math scaling with forced answers. The runs are those of Figure 5. A run that uses up its budget
+is forced to answer, and this answer is scored.
+27
+8k 16k 32k 64k 128k
+Thinking budget (tokens)
+35
+40
+45
+50
+55
+60Accuracy (%)
+(a) </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +484,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

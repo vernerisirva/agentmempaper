@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Open-OmniCoach: Evidence-Enhanced Trajectory Learning for Omni Video Agents</h1>
           <p class="hero-copy">Weisong Liu, Xiangtai Li, Haochen Wang, Haiquan Wen, Zhaoxiang Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,413 @@
             <p>Training capable omni video agents requires more than diverse question-answer pairs: agents must learn to reliably find, connect, and correct task-relevant evidence in omni-setting. However, we argue that existing data pipelines provide limited control over task-relevant evidence and weak supervision for these capab...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study presents a clear, well-scoped contribution with exhaustive experimental validation across standard public benchmarks, clear ablations separating data volume from error-recovery supervision, and sound technical formulation.</p>
+      <p>The authors acknowledge dependence on teacher models for synthetic trajectory generation, high compute costs of multi-stage verification, and coverage limited to specific omni-video backbones.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:47:37.676244+00:00.</p>
+        <p>Coverage: 83110 of 83110 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training capable omni video agents requires more than diverse question-answer pairs: agents
+must learn toreliably find, connect, and correct task-relevant evidence in omni-setting. However,
+we argue that existing data pipelines provide limited control over task-relevant evidence and
+weak supervision for these capabilities. In this work, we presentOpen OmniCoach, a new
+framework for evidence-seeking omni video agents. It contains a high-quality dataset,OmniCoach-
+240K, and a new agentic reinforcement learning (RL) method, Step-Level Evidence-Guided Policy
+Optimization (SEPO). For the former, OmniCoach-240K comprises 248.2K interaction trajectories,
+including 230.7K multi-span trajectories and 17.4K reflection trajectories. We design a three-stage
+data pipeline by leveraging both fine-grained omni-evidence and the agent&#x27;s own errors. Meanwhile,
+compared with other RL baselines, SEPO </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>provides turn-level credit based on improvements in
+evidence coverage and temporal localization. Applying both trajectory data and the SEPO method,
+we obtainOpen OmniAgentmodels. The resulting models outperform the baselines across
+multiple video and audio-visual understanding tasks by significant margins, demonstrating the
+effectiveness of the Open OmniCoach framework. In particular, Open OmniAgent-30B improves
+average accuracy over Qwen3-Omni by 6.3 percentage points across nine benchmarks, with gains
+of 12.2 and 13.3 points on LVOmniBench and LVBench, respectively.
+Project Page:https://open-omnicoach.github.io
+Code:https://github.com/Open-OmniCoach/omnicoach
+Models &amp; Data:https://huggingface.co/Open-OmniCoach</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>design a pipeline for multi-span trajectory generation, using a
+dynamic omni-evidence harness and omni-evidence data from stage 1 as input. We obtain 230.7K multi-span
+trajectories in this step (Fig. 1, top). For stage 3, we present a reflection trajectory generation process. We
+check failed rollouts of the Stage-2 model with AV-decoupled stepwise verification and let the teacher resume
+from the first confirmed error, yielding an additional 17.4K reflection trajectories (totaling 248.2K trajectories
+in OmniCoach-240K; Fig. 2(c)). We list the more detailed dataset comparison in Tab. 1.
+Building on these data, we train omni-models in two stages. We first use both multi-span and reflection
+trajectory data for the SFT process. For the RL process, as sparse outcome rewards provide limited guidance
+on intermediate evidence acquisition, we introduce Step-Level Evidence-Guided Policy </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Optimization (SEPO),
+which uses the key-evidence annotations to credit each step by its incremental gain in evidence coverage and
+localization. Compared with GSPO, our method dynamically assigns credits to each trajectory during each
+step, leading to stronger performance.
+Applying this recipe to open-source models (Qwen3-Omni-30B-A3B [39] and Qwen2.5-Omni-7B [38]) yields
+Open OmniAgents, with both 30B and 7B models(Fig. 1, bottom). Empirically, our Open OmniAgent-
+30B improves over its base model on all five audio-visual benchmarks, raising their average by 5.41 points,
+including +9.50 on OmniVideoBench [14] and +12.23 on LVOmniBench [28]. It also improves other video
+understanding benchmarks, e.g., +10.28 on Video-MME v2 [9] and +13.26 on LVBench [32], surpassing
+Qwen3-VL-235B-A22B on Video-MME v2. To verify our framework&#x27;s generalization, we also train Open
+OmniAgent-7B from </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Base Algorithm and Reward Design.For RL, we follow Open-o3 Video [21] and use Group Sequence
+Policy Optimization (GSPO) [46] as the base optimization framework to further optimize the model&#x27;s
+multi-turn evidence-acquisition and answering strategies. Given an audio-visual input and a questionx,
+the reward for an interaction trajectory τ contains two items: outcome reward routand format reward
+rfmt,R(x, τ) = rout(x, τ) + rfmt(τ ).. For the multiple-choice question (MCQ) task, the outcome reward is a
+binary correctness reward based on answer-option matching. For the temporal grounding (TG) task, we
+follow TimeLens2 [50] to compute the outcome reward. The format reward is determined by whether the final
+answer follows the required output format. Then, GSPO computes a group-relative advantageAi for each
+sampled trajectory. Let
+ℓ(s, A) = min{sA,clip(s,1−ϵ,1 +ϵ)A}(1)
+denotes the clipped </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ã GSPO
+Figure 3:SEPO on one rollout (illustrative values).
+A step gets∆U &gt;0only when its retrieved segment
+covers new annotated evidence (E1, E2). GSPO gives
+every step the same advantage (dashed line); SEPO
+scales it by the gain without changing its sign.
+Step-Level Evidence Guidance.A shared
+trajectory-level advantage cannot distinguish the evi-
+dence contribution of individual steps: successful tra-
+jectories may contain redundant calls, while failed
+trajectories may still acquire useful evidence. Ours
+MCQ and TG data provide evidence temporal anno-
+tations, which offer a common reference for evaluat-
+ing evidence acquisition. We therefore propose Step-
+Level Evidence-Guided Policy Optimization (SEPO),
+which uses evidence-matching gains to adjust the up-
+date strength of each step (Fig. 3).
+Let Ax denote the annotated evidence intervals, and let
+Ci,k denote all candidate segments </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>actually retrieved by
+trajectory τi up to stepk. To prevent irrelevant can-
+didates from affecting the score of the evidence already
+6
+acquired, the scorer performs a bounded exhaustive
+subset search overCi,k and denotes the highest-scoring
+subset byS ⋆i,k:
+S ⋆i,k ∈arg maxS⊆C i,k q(S,A x).(3)
+This search is used only to compute the evidence utility and does not represent an additional model action.
+The current evidence utility is
+bUi,k =q(S ⋆i,k,A x).(4)
+We maintain the historical best utility and use its improvement as the evidence-matching gain of the current
+step:
+Ui,k = max
 
-        <ul></ul>
+Ui,k−1, bUi,k
+
+,∆U i,k =U i,k −U i,k−1, U i,0 = 0.(5)
+We standardize and clip the gains within each trajectory, and define the step-level advantage as
+eAi,k =A i +λ|A i|clip
+ ∆Ui,k −µ i
+σi +δ ,−1,1
+
+.(6)
+Here, µi and σi are the mean and standard deviation of the step gains within trajectoryi, δ &gt;0is a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>numerical
+stability term, and0 ≤λ &lt; 1controls the adjustment strength. This adjustment preserves the sign of
+the advantage, giving high-gain steps stronger reinforcement in positive-advantage trajectories and weaker
+suppression in negative-advantage trajectories.
+We adopt the GSPO-token formulation, assign each step advantage to its corresponding generated tokens,
+and maximize the following objective [46]:
+JSEPO(θ) =E x,{τi}
+&quot;
+1
+G
+GX
+i=1
+1
+Ni
+NiX
+t=1
+ℓ
+
+si,t(θ), eAi,k(i,t)
+#
+.(7)
+Here, Ni is the number of generated tokens in trajectoryi, and k(i, t)denotes the step to which token
+t belongs. The value of si,t(θ)is equal to si(θ), while gradients propagate only through the conditional
+generation probability of the current token, soeAi,k(i,t) scales the gradient contribution of stepk&#x27;s tokens. In
+implementation, we fold turn-level protocol penalties for invalid or duplicate calls into </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the standardized step
+score before computing eAi,k and perform a single on-policy gradient update per rollout batch, under which
+our turn-segmented trainer yields the exact same token-level policy gradient as the GSPO-token objective
+above (Appendix D.3). Settingλ = 0recovers our GSPO baseline under the identical codebase, trajectory
+rewards, protocol checks, and KL regularization.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation Benchmarks.We evaluate our method on benchmarks covering omni-video (audio-visual) un-
+derstanding and general video understanding. WorldSense [12], Daily-Omni [49], JointAVBench [4], Om-
+niVideoBench [14], and LVOmniBench [28] assess audio-visual understanding, focusing on the integration of
+auditory and visual evidence. Video-MME [8], Video-MME v2 [9], LongVideoBench [35], LVBench [32], and
+VideoZeroBench [22] assess general video understanding, including temporal reasoning.
+Baselines and Comparison Models.We compare against three groups of baselines. Proprietary models
+include GPT-4o [23], Gemini-2.0-Flash1, Gemini-2.5-Pro [10], and Gemini-3.0-Pro [28]. Open-source models
+contains VideoLLaMA2 [7], Qwen2.5-VL [1], Qwen2.5-Omni [38], and Qwen3-Omni-30B-A3B-Instruct [39].
+For agentic models, we compare with OmniAgent [37] and Video-o3 </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[44].
+1https://deepmind.google/models/model-cards/
+7
+Table 2:Results on Omni-Video understanding benchmarks. All scores are accuracy (%). Bold and underline mark
+the best and second-best open-source results; – denotes unavailable results. Avg. is the mean over the five benchmarks,
+and∆is computed from unrounded scores against the reported scores of each base model (Qwen2.5-Omni for Open
+OmniAgent-7B and Qwen3-Omni for Open OmniAgent-30B) before rounding.
+Method SizeWorldSense Daily-Omni JointAVBench OmniVideoBench LVOmniBenchA vg.
+Proprietary Models
+GPT-4o–42.6 56.5 45.0 – – –
+Gemini-2.0-Flash–– 67.8 – 41.5 42.9 –
+Gemini-2.5-Pro–65.1 80.6 65.3 58.9 – –
+Gemini-3.0-Pro–66.4 81.1 – 61.8 65.8 –
+Open-source Generalist Models
+video-SALMONN 2+7B50.9 71.8 46.7 36.4 32.7 47.7
+OmniVinci9B48.2 66.5 – 32.1 – –
+Qwen2.5-VL7B35.5 40.7 47.7 29.8 – –
+Qwen2.5-Omni7B45.4 62.1 56.5 29.3 32.0 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>45.1
+Qwen3-Omni-Instruct30B-A3B54.0 71.9 63.6 38.4 35.8 52.7
+Open-source Agentic Models
+OmniAgent7B47.2 64.8 – 37.1 – –
+Open OmniAgent (Ours) 7B 48.9 70.2 59.3 40.4 37.8 51.3
+∆vs. Qwen2.5-Omni+3.5 +8.1 +2.8 +11.1 +5.8 +6.3
+Open OmniAgent (Ours) 30B-A3B 54.8 75.0 64.9 47.9 48.0 58.1
+∆vs. Qwen3-Omni+0.8 +3.2 +1.3 +9.5 +12.2 +5.4
+Training details and inference.We build our agent on Qwen3-Omni-30B-A3B-Instruct [39]. As discussed in
+Sec. 3, we first train on 230.7K Stage-2 multi-span trajectories. Then, we combine these 230.7K trajectories
+with 17.4K Stage-3 reflection trajectories, yielding 248.2K training trajectories. Both supervised training runs
+use a learning rate of10−5 for two epochs. We use AdamW as the optimizer. For RL training, we adopt our
+SEPO, with 8 rollouts per task and a learning rate of10−6 for 834 updates. At inference, we allow up to 12
+interaction turns. We also train </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Results on omni-video understanding benchmarks.As shown in Tab. 2, our Open OmniAgent-30B
+achieves the best reported performance among the compared open-source models on all five audio-visual
+benchmarks, with an average accuracy of 58.1%, exceeding the reported Qwen3-Omni result by 5.4 percentage
+points. The largest gains are observed on OmniVideoBench and LVOmniBench, reaching 9.5 and 12.2
+percentage points, respectively. These gains are consistent with our interaction-oriented supervision, which
+trainsagentstoacquireandintegratetask-relevantevidencethroughmulti-turninteractions. Theimprovements
+also extend to Qwen2.5-Omni-7B: Open OmniAgent-7B achieves an average accuracy of 51.3%, improving
+over the reported base-model result by 6.3 percentage points. These consistent gains across model backbones
+support the transferability of our training data and recipe.
+Results on general video </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>understanding benchmarks.Open OmniAgent-30B also achieves competitive
+results on general video understanding benchmarks (Tab. 3), improving over the reported Qwen3-Omni results
+by 10.3 and 13.3 percentage points in accuracy on Video-MME v2 and LVBench, respectively. These results
+suggest that learning to acquire and integrate task-relevant evidence through interaction also benefits broader
+video understanding, beyond dedicated audio-visual benchmarks.
+8
+Table 3:Results on vision-centric video understanding benchmarks. Scores are accuracy (%) except for the official
+Video-MME v2 Rating; for VideoZeroBench (VZB), we report Level-3 accuracy. Video-MME v2 baselines use the
+with-subtitle/audio setting of its leaderboard. Other conventions follow Tab. 2.
+Method SizeVideo-MME Video-MME v2 LongVideoBench LVBench VZB
+Acc Rating L3
+Proprietary Models
+GPT-4o–71.9 – – 66.7 48.9 –
+Gemini-1.5-Pro–75.0 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>– – 64.0 33.1 –
+Gemini-2.5-Pro–– – – 76.8 67.4 16.4
+Gemini-3.0-Pro–88.6 66.1 49.4 75.9 77.0 17.0
+Open-source Generalist Models
+Qwen2.5-Omni7B64.3 – – 53.8 43.0 –
+Qwen3-Omni-Instruct30B-A3B70.5 34.1 17.1 66.9 50.2 –
+Qwen3-VL-Instruct8B71.4 35.7 18.2 66.4 58.0 8.2
+Qwen3-VL-Instruct235B-A22B79.2 43.3 25.0 – 67.7 9.6
+Qwen3.5397B-A17B83.742.1 24.5 –75.510.6
+Open-source Agentic Models
+OmniAgent7B67.8 – – – 50.5 –
+Open OmniAgent-7B 7B 67.9 36.5 18.4 57.1 51.7 6.4
+∆vs. Qwen2.5-Omni+3.6 +3.3 +8.7
+Open OmniAgent-30B 30B-A3B 75.9 44.4 25.5 67.4 63.5 12.0
+∆vs. Qwen3-Omni+5.4 +10.3 +8.4 +0.5 +13.3
+Table 4:Ablation studies on Qwen3-Omni-30B-A3B-Instruct. SFT variants train from the base model; RL runs start
+from + Reflection Trajectory. Accuracy (%)↑.
+Method / SettingStage Video understanding Audio-visual reasoning A vg.
+Video-MME Video-MME-v2 OmniVideoBench </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LVOmniBench
+Qwen3-Omni-30B-A3B-InstructBase70.5 34.1 38.4 35.8 44.7
++ Multi-Span TrajectorySFT72.9 40.7 44.7 46.8 51.3
++ Reflection TrajectorySFT74.4 42.6 46.3 47.5 52.7
++ GSPO (RL baseline)RL75.4 43.3 46.9 47.7 53.3
++ SEPO (Ours, final) RL 75.9 44.4 47.9 48.0 54.1</blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training, we compare training on 5K trajectories
+generated from each query source using the same procedure. Using our queries instead of OmniVideo-100K
+queries improves accuracy across all four benchmarks by an average of 1.0 percentage point (Appendix Tab. 7).
+Effectiveness of Open-OmniCoach Framework.We list the detailed effectiveness of Open-OmniCoach
+9
+Table 5:Controlled ablation of reflection supervision on a 25% OmniCoach-240K subset (62.0K trajectories total;
+counts rounded independently) with Qwen3-Omni-30B-A3B-Instruct. Pre-mistake student turns are masked in all
+reflection variants. Accuracy (%)↑.
+57.7K Multi-Span +T okens / Ep. Video understanding Audio-visual reasoning A vg.
+Video-MME Video-MME-v2 OmniVideoBench LVOmniBench
+4.4K Stage-2 Success21.15M72.0 37.4 41.4 41.3 48.0
+4.4K Reflection (1 turn)20.94M72.2 37.9 42.1 41.7 48.5
+4.4K Reflection (2 turns)21.56M72.6 38.5 42.5 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>42.1 48.9
+4.4K Reflection (3 turns)21.96M72.938.7 42.442.549.1
+4.4K Reflection (Full) 22.82M 72.8 38.9 42.7 42.4 49.2
+in Tab. 4. Starting from the baseline model, adding multi-span trajectories leads to a significant improvement,
+as shown in the second row. With reflection trajectories, we observe more improvements across all four
+benchmarks in the third row. For the strong GSPO baseline, adopting RL post-training gives a further
+0.6-point average gain across the four benchmarks. Then, using our proposed SEPO, the further gains add
+1.10 and 0.99 points over GSPO on Video-MME-v2 and OmniVideoBench. Appendix A further evaluates
+intermediate RL checkpoints (Tab. 10) and audits process-level evidence acquisition and error recovery on
+OmniVideoBench (Tab. 9).
+Controlled Analysis of Reflection Supervision.To separate error-recovery supervision from extra
+trajectory volume, we run a controlled </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ablation on a 25% OmniCoach-240K subset (62.0K trajectories: 57.7K
+multi-span + 4.4K reflection; Tab. 5). Replacing the 4.4K reflection trajectories with 4.4K Stage-2 successful
+trajectories lowers the four-benchmark mean from 49.2% to 48.0% (−1.5on Video-MME-v2 and −1.3on
+OmniVideoBench). With pre-mistake student turns masked (loss = 0), supervising only the first corrective
+turn uses fewer tokens per epoch than the equal-volume success baseline (20.94M vs. 21.15M) yet reaches
+48.5%; two or three turns reach 48.9% and 49.1%, recovering most of the full gain (49.2%, 22.82M).</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Additional Experiments and Analysis
+Temporal grounding.Table 6 reports mIoU on TimeLens and LongVALE. Open OmniAgent-7B achieves
+45.9% on TimeLens and 43.2% on LongVALE, while Open OmniAgent-30B achieves 49.8% and 47.5%,
+respectively.
+Data scaling and query-source comparison.Figure 4 and Table 8 report the aggregate and per-benchmark
+scaling results from 25% to 100% training data, and Table 7 compares 5K agentic trajectories synthesized
+from OmniVideo-100K queries versus our Stage-1 queries under the same pipeline.
+Process-level evidence acquisition and error recovery.To evaluate intermediate evidence seeking and
+error recovery beyond final accuracy, we audit all 1,000 evaluation trajectories of Qwen3-Omni-30B-A3B
+variants on OmniVideoBench, which provides 3,577 human-annotated step-level evidence facts with timestamps
+and modalities (Table 9). From runtime tool logs, we measure the </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mean number of tool calls per query (Avg.
+Calls), the share of malformed or duplicate requests returning no new media (Invalid / No-Prog. Calls),
+the mean requested span duration (Avg. Span), and the recall of annotated evidence timestamps within
+±2s by spans of at most30s (Focused Hit≤ 30s). In addition, given only the question, annotated facts,
+and per-turn JSONobservation summaries defined in Appendix C.1 (with model identity, reasoning, tool
+arguments, and final answers removed), a blind Gemini 3.6 Flash judge labels each(turn,fact )pair as CORRECT,
+16
+25% 50% 75% 100%
+Training data (%)
+52.0
+53.0
+54.0
+55.0
+56.0
+AVG accuracy (%)
+Ours
+OmniVideo-100K
+Figure 4:Data scaling using 25%–100% of OmniVideo-100K and our dataset. Per-benchmark results are in Tab. 8.
+Table 8:Per-benchmark data scaling. Models trained on OmniVideo-100K use direct SFT, while models trained on
+Open OmniCoach use </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agentic SFT. Avg. is the unweighted mean over the four benchmarks. Accuracy (%)↑.
+Training dataWorldSense Daily-Omni OmniVideoBench LVOmniBench Avg.
+OmniVideo-100K, direct SFT
+25%54.98 73.02 45.10 42.00 53.78
+50%54.82 73.02 45.80 42.80 54.11
+75%54.70 75.10 44.80 43.29 54.47
+100%52.84 72.51 46.40 42.50 53.56
+Open OmniCoach, agentic SFT
+25%52.60 69.30 42.70 42.41 51.75
+50%53.33 71.21 44.43 44.28 53.31
+75%54.06 73.11 46.17 46.10 54.86
+100%54.79 75.02 47.03 47.21 56.01
+WRONG, or ABSENT.Error-to-Correct (+ Ans. Right)measures, among trajectories where an earlyobservation
+contradicts at least one annotated fact (WRONG), how often subsequent tool calls revise that fact toCORRECT
+in a later turn (and, in parentheses, also reach the correct final answer). At comparable search depth to
+GSPO (λ = 0), SEPO (λ = 0.1) retrieves tighter spans (42.1s vs.46 .0s) with higher focused recall (62.9%
+vs.61 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.3%), makes fewer invalid or no-progress calls (13.2%vs.15 .1%), revises more early perceptual errors
+(12.6%vs.12 .0%), and more often converts those recoveries into correct final answers (7.1%vs.5 .0%). Invalid
+or no-progress calls also decrease relative to GSPO on LVOmniBench, Video-MME-v2, WorldSense, and
+LVBench.
+RL checkpoint progression.Table 10 evaluates intermediate checkpoints at 50%, 75%, and 100% of the RL
+training schedule starting from the Reflection SFT checkpoint in Table 4 (which reports the peak checkpoint
+of each RL run). On the four-benchmark average, SEPO outperforms GSPO at all three checkpoints (+0.5,
++0.6, and+0 .8percentage points), with its 50% checkpoint (53.6%) already exceeding GSPO&#x27;s best checkpoint
+(53.3%).
+B Task Synthesis Details</blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An initial pass over coarse video chunks establishes a global entity table. Audio and visual candidate boundaries
+are combined to divide the video into segments. A VLM annotates speech, music, non-speech sounds, and
+visual content, allowing their temporal intervals to overlap. Each observation records its interval, evidence
+17
+Table 9:Process-level evidence acquisition and error recovery on OmniVideoBench (1,000 queries, Qwen3-Omni-30B-
+A3B).
+Method Avg. Calls
+Invalid / No-Prog.
+Calls (%)↓
+Avg.
+Span (s)↓
+Focused Hit
+≤30s (%)↑
+Error-to-Correct
+(+ Ans. Right) (%)↑
+Reflection SFT 3.9 8.4 43.3 58.2 9.0 (5.5)
++ GSPO (λ= 0) 5.4 15.1 46.0 61.3 12.0 (5.0)
++ SEPO (λ= 0.1) 5.5 13.2 42.1 62.9 12.6 (7.1)
+Table 10:Evaluation across RL training checkpoints from the Reflection SFT checkpoint in Table 4 (GSPO→ SEPO,
+accuracy %; higher value in each pair in bold).
+RL Progress Video-MME Video-MME-v2 </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For taskx, the scoreq∈ [0, 1]compares a selected subset of retrieved evidenceB with the task&#x27;s evidence
+annotations Ax. The reward schema distinguishes visual, audio, and joint audio-visual evidence, denoted byV,
+A, and A V. A candidate&#x27;s requested modality determines which evidence it can support; a joint audio-visual
+candidate may support visual, audio, or joint audio-visual targets when the target annotation permits that
+match. Let Mx contain the annotated modalities with positive modality weightsλm. For modalitym∈ Mx,
+write the target annotations asAmx = {(τj, wj)}Jmj=1, where τj is a temporal interval,wj &gt; 0its importance
+weight, andJm the number of targets. LetPm be the union of intervals in the selected subsetB with modality
+m. The combined score is
+q(B,A x) =
+P
+m∈Mx λmqm(Pm,A mx )P
+m∈Mx λm
+,(10)
+where qm is the task-specific score below. An annotated modality with no selected </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>candidate receives zero;
+modalities absent from the targets do not contribute. The scorer defaults to equal modality weights and unit
+target weights. Overlapping intervals are merged before computing support duration, denoted by| · |.
+Question answering.For a fixed modality, define the target unionGm = SJmj=1 τj, total weightZm = PJmj=1 wj,
+and weighted support durationDm = PJmj=1 wj|τj|. Coveragec m and localityℓ m are
+cm = 1Zm
+JmX
+j=1
+wj
+|Pm ∩τ j|
+|τj| ,
+ℓm =
+
+
+
+
+1 + |Pm \G m|Dm
+−1
+,|P m ∩G m|&gt;0,
+0,otherwise.
+(11)
+The QA score isqm = αcm + (1−α )ℓm. Coverage rewards retrieval of annotated support, while locality favors
+a more focused interval once support has been reached. The scorer usesα= 0.5by default.
+Temporal grounding.TG targets specify the interval set to be localized. For non-empty temporal interval
+unions P and G, let ϕ(P, G)denote the grounding reward for valid </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predictions in TimeLens2 [50], scaled
+by1 /2to lie in[0 , 1]. For equal target weights, qm = ϕ(Pm, Gm). For unequal weights, the scorer uses
+qm =Z −1m PJmj=1 wjϕ(Pm, τj). An empty retrieved support receives zero.</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For taskx, let Ct denote the collection of retrieved intervals and their modalities available after stept. The
+ideal selected-evidence utility is
+U ⋆t = maxB⊆Ct q(B,A x).(12)
+The evidence scorer starts withC0 = ∅ and U0 = 0, accumulating the temporal intervals and modalities
+returned by successful tool calls and retaining this metadata across turns even after earlier raw media leave the
+active context. The initial overview is not added toCt: because all G = 8rollouts of a query share the same
+coarse initial overview (Appendix C.1), the scorer evaluates only the incremental local evidence retrieved by
+tool calls. On OmniVideoBench (3,577 annotated facts across 1,000 trajectories), initial Turn-0observation
+summaries capture 15.1% of required facts, whereas subsequent tool calls add 22.5 percentage points of newly
+grounded facts (37.6% cumulative recall), confirming that retrieved spans </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Trajectory reward.The answer reward Ransi depends on the task type. Multiple-choice answers receive 1
+for a matching option label and 0 otherwise. Free-form answers first undergo normalized exact matching;
+unmatched answers are judged against the question and reference answer, receiving 1 if correct and 0 otherwise.
+For temporal grounding, the answer reward isϕ(P, G)defined in Appendix D.1, where P and G are the
+predicted and reference interval unions. An absent or invalid final answer receives zero answer reward. The
+protocol reward Rfmti is+0 .1when the final answer uses the canonical format and the trajectory contains no
+invalid or no-progress actions, and−0.1otherwise. We sample G = 8trajectories per instruction and subtract
+their mean total reward to obtainAi, without dividing by the group standard deviation.
+Ri =R ansi +R fmti , A i =R i − 1G
+GX
+j=1
+Rj.(14)
+Process score.Extending </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the evidence-gain formulation in Sec. 3.2 with turn-level protocol penalties, each
+generated turnkreceives a process scorep i,k:
+pi,k = 0.2 ∆Ui,k −0.1I invalidi,k −0.05I repeati,k ,
+zi,k = pi,k −µ iσi +δ . (15)
+Here, I invalidi,k indicates a malformed tool call or out-of-range timestamp, andI repeati,k indicates an exact duplicate
+request matching the interval, modality, and sampling settings of an earlier call; a request with a different
+modality or sampling precision is not marked as a repeat solely because its interval overlaps an earlier call.
+The statistics µi and σi are the mean and population standard deviation ofpi,k across generated turns in
+trajectory i, with δ = 10−6 and λ = 0.1. For tasks without evidence annotations,∆Ui,k = 0while the protocol
+indicators remain active. The process score only rescales turn advantages and is neither added toRi nor used
+for trajectory </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>filtering.
+Within-trajectory adjustment.Let Ki be the number of generated turns in trajectory i, including the
+final-answer turn. The normalization statistics are
+µi = 1Ki
+KiX
+k=1
+pi,k, σ i =
+vuut 1
+Ki
+KiX
+k=1
+(pi,k −µ i)2.(16)
+Replacing the standardized step gain in Sec. 3.2 withzi,k gives eAi,k = Ai + λ|Ai|clip (zi,k,− 1, 1) = Aiwi,k,
+where
+wi,k = 1 +λclip(sign(A i)zi,k,−1,1)∈[0.9,1.1].(17)
+When the agent answers directly from the initial overview in a single turn (or when all turns share the same
+process score),w i,k = 1. WhenA i = 0, eAi,k = 0; becausew i,k &gt;0, the adjustment preserves the sign ofAi.
+22
+Policy update.Each rollout batch performs a single on-policy gradient update (one PPO epoch). In the
+trainer, each generated turn is passed as a response segment whose tokens inheriteAi,k, and response-token
+losses are summed and normalized by the total number of trainable response </blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our study is limited to a few omni-video backbones and benchmarks, while trajectory construction relies on
+strong teacher models and multi-stage verification, incurring additional cost. Reflection trajectories improve
+23
+error recovery but do not cover all possible failure modes. Future work will explore (1) more efficient data
+construction within the data model in the loop, (2) stronger self-improvement mechanisms for omni-video
+agents, including enhance our stage 3 design in the data learning agent loop.
+24</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +479,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

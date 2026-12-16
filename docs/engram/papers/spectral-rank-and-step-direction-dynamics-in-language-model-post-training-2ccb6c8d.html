@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/spectral-rank-and-step-direction-dynamics-in-language-model-post-training-2ccb6c8d.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Spectral Rank and Step-Direction Dynamics in Language-Model Post-Training</h1>
           <p class="hero-copy">Khurram Khalil, Khaza Anuarul Hoque</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,311 @@
             <p>Language-model post-training modifies weights through cumulative updates and successive displacements, yet existing studies report seemingly conflicting spectral properties: nearly full-rank updates and low stable-rank changes. We show these observations are compatible and characterize update directions during train...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper resolves an important apparent contradiction in LLM weight-space post-training literature with solid theoretical and numerical proofs. The empirical measurements are carefully audited against numerical precision pitfalls, and limitations are fully stated.</p>
+      <p>The authors candidly document scope limitations, including lack of downstream capability improvement on the held-out diagnostic for the 1B matched RL runs, policy-dependent token exposure, and restriction of exact full SVD validation to a selected 14-matrix sample.</p>
       <p>Publication: peer reviewed. OpenAlex records a published journal location: Transactions on machine learning research. Peer review inferred from venue metadata, not independently verified.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:40:27.493037+00:00.</p>
+        <p>Coverage: 61248 of 61248 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Understanding how language models change during post-training requires characterizing
+both the structure of cumulative weight updates and the directions of successive training
+displacements. Existing studies report seemingly contrasting spectral properties, including
+nearly full-rank updates and low stable-rank cumulative changes. We show that these obser-
+vations are mathematically compatible and investigate how weight-update directions evolve
+during training. For singular valuesσ i∝i −α,0&lt; α≤1/2, we prove that stable rank
+becomes negligible relative to fixed-energy rank as dimension grows. Full singular value de-
+compositionsofselectedOLMo-2-7Bupdatesverifythisseparation. Threeattentionupdates
+from proximal policy optimization (PPO) have stable ranks9.6–18.3but require532–1,222
+components for80%of their energy. We then measure consecutive checkpoint-displacement
+cosines using </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>full-model inner products. Across nine public stages of reinforcement learn-
+ing from verifiable rewards (RLVR), all131adjacent pairs have negative cosine on their
+native checkpoint grids, including PPO and Group Relative Policy Optimization (GRPO)
+releases. Supervised comparisons across four model families reveal configuration-dependent
+alignment, with negative late-training cosines in Mistral and FP32 Llama runs. A controlled
+OLMo-2-1B study with three paired seeds and a2,048-token response cap compares group-
+relative advantages with a learned critic and generalized advantage estimation. At matched
+60-rollout windows, their late-training mean cosines are+0.259and+0.012, with a paired
+difference of−0.247and a seed-level95%interval of[−0.358,−0.137]. Together, these re-
+sults separate spectral concentration, energy coverage, and trajectory direction, and show
+that the advantage system </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>geometry. Spectral analysis characterizes
+how the cumulative weight change is distributed across singular directions, while trajectory analysis exam-
+ines how successive weight changes interact during training. The controlled comparison then investigates
+whether changing the advantage system alters these directional relationships. Together, these measurements
+distinguish the structure of the final update from the geometry of the path taken to reach it.
+Our contributions follow these three questions. First, we prove that low stable rank and large fixed-energy
+rank coexist for a family of power-law singular spectra, and verify the separation with full decompositions
+of OLMo-2-7B cumulative updates. Second, we document negative consecutive-displacement cosines across
+nine publicrlvrstage trajectories, includingppoandgrporeleases, quantify their temporal extent and
+opposing components, and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>test supervised alignment across four model families and two Llama precision
+settings. Third, we identify an advantage-system effect in six matched OLMo-2-1B runs. The critic–GAE
+arm reduces late-training alignment by0.247on average relative to the group-relative arm, with a paired
+seed-level95%interval of[−0.358,−0.137]for the signed difference. Together, these contributions reconcile
+spectral descriptions of post-training and establish trajectory direction as a separately measurable aspect of
+adaptation.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For a nonzero matrix displacement∆ =WT−W 0∈R m×n, letσ 1≥···≥σ d≥0,d= min(m,n), be its
+singular values. Algebraic rank counts nonzero singular values. Stable rank measures total squared singular
+energy relative to the largest squared singular value
+rstable(∆) =∥∆∥2F∥∆∥22 = ∑iσ2iσ21 , E k(∆) = ∑ki=1σ2i∑di=1σ2i, k τ(∆) = min{k|E k(∆)≥τ}.(3)
+We callk τ theenergy-threshold rank. This avoids ambiguity with entropy-based effective rank (Roy &amp;
+Vetterli, 2007). Stable rank is a continuous measure of spectral concentration, whilek0.8 explicitly counts
+thecomponentsneededfor80%ofthesquaredFrobeniusnorm. Thesedefinitionsimply1≤r stable≤rank(∆)
+andk τ ≥τr stable, since∑ki=1σ2i ≤kσ 21. They supply no converse bound of comparable size, as the next
+proposition shows.
+Intuitively, smaller stable rank indicates stronger concentration around the largest singular value, whereas
+energy-threshold rank </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>measures how many singular components are needed to capture a specified fraction of
+the total energy. For example, an update may contain one dominant singular value and hundreds of smaller
+but collectively significant singular values. Such an update can have low stable rank while requiring hundreds
+of components to capture a specified energy threshold (e.g., 80%, as used in our experiments).
+Proposition 1(Separation of stable rank and fixed-energy rank).Forσ i =i −α,i= 1,...,n, and fixed
+τ∈(0,1),r stable/kτ→0asn→∞whenever0&lt;α≤1/2. For0&lt;α&lt;1/2, withb= 1−2α,
+rstable≤1 + nb−1b , k τ≥τ 1/b(nb−1) 1/b = Θ(n).(4)
+Forα= 1/2,r stable≤1 + lognandk τ≥n τ/e.
+Appendix A proves the proposition by integral comparison. The construction shows how a leading singular
+value and a broad energetic tail produce the two rank descriptions simultaneously.
+These spectral quantities do not specify how many entries </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Endpoint functionals do not specify the path to the endpoint. Letθ t ∈R P be the vector obtained by
+flattening and concatenating the model parameters at checkpointt, with tied parameters counted once;
+Pis the number of parameter coordinates measured. On a grid with widthh, define the full-parameter
+displacementD (h)j =θ jh−θ (j−1)h. ThusD (h)j ∈R P. We use the Euclidean inner product⟨x,y⟩=x⊤yand
+norm∥x∥ 2 =
+√
+x⊤x. For nonzero displacements, define their directional correlation at separationℓas
+ρ(h)j,ℓ = ⟨D(h)j ,D (h)j−ℓ⟩∥D(h)j ∥2∥D(h)j−ℓ∥2.(5)
+A positive cosine indicates that the compared displacements point in broadly similar directions, whereas a
+negative cosine indicates that they contain opposing directional components. Importantly, negative cosine
+does not imply that training is reversing or that model performance is deteriorating. Instead, it describes
+only the geometric </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The controlled study starts both arms from OLMo-2-0425-1B-DPO and trains on RLVR-GSM for 360 rollout
+batches. Seeds 42, 43, and 44 each define a paired prompt stream. Both arms use eight prompts and eight
+sampled responses per prompt, four update passes, eight-response minibatches, learning rate4×10−7 with
+linear decay, ratio clipping0.2, KL coefficient0.05, and prompt and response caps of 2,048 tokens. This
+response cap follows the published OLMo-2 PPO recipe. The rollout batch is smaller than that published
+recipe, and the experiment uses a shared custom trainer. The shared trainer holds the actor schedule fixed
+while changing the advantage system.
+Each rollout batch generates 64 responses and performs 32 actor optimizer updates. A displacement width
+of 60 rollouts therefore represents 3,840 responses and 1,920 actor optimizer updates. We match these
+quantities between arms and report </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>realized generated-token counts in Appendix C. Generated-token totals
+vary with the evolving policies. Public trajectories retain the release-specific step units listed in Table 3.
+The prespecified primary outcome is each seed&#x27;s mean consecutive cosine at width 60 for endpoints after
+rollout 180, comprising endpoints 240, 300, and 360. We report all three seed values and the paired critic-
+minus-group difference. A Student interval uses the three seed-level differences with two degrees of freedom.
+Widths 10, 20, and 40 and all-window summaries are secondary descriptive checks. Appendix B records the
+full protocol.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Directional measurements accumulate full-parameter dot products and squared norms in FP64 over coordi-
+nate chunks, including normalization weights. For eight retained trajectories, we independently compute the
+displacement Gram matrixGij =⟨D i,Dj⟩, which supplies both higher-separation correlations and norm-
+aware projections. Online and saved-checkpoint cosines for the six matched runs agree within1.4×10−12 in
+absolute value.
+For the fourteen selected spectral cases, we compute a full FP64 singular decomposition. Reduced QR fol-
+lowed by full SVD preserves the complete singular spectrum of high-aspect-ratio matrices. Leading singular-
+triplet residuals are below10−10. We compare these results with the original randomized SVD configuration,
+ten oversamples and four power iterations (Halko et al., 2011), using seeds 42, 43, and 44, and a stronger
+setting with forty oversamples and eight </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>iterations at seed 42. Rank-256 and rank-512 approximations are
+computed independently. We separate singular-value error from error introduced by the original FP32 norm
+and denominator regularizer.
+Energy-threshold reporting requires sufficient spectral accuracy. If an approximate top-Kenergy remains
+belowτ, approximation error alone may explain the shortfall. Without a certified error bound, we label the
+thresholdunresolved at the computed budget, notkτ &gt; K. All energy-threshold ranks used as quantitative
+evidence below come from full decompositions. Appendix F documents the corrected initialization and
+coordinate-sketch errors in the earlier analysis.
+5
+Published in Transactions on Machine Learning Research (November/2026)
+Table 2: Full-SVD endpoint measurements for the shape-stratified 7B sample. PPO subtracts the immediate
+DPO checkpoint. SFT subtracts the base checkpoint. Each row </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PPO SFT
+Matrixr stable E512 k0.8 rstable E512 k0.8
+Query 0 9.58 0.790 532 1.10 0.987 1
+MLP up 0 115.60 0.368 2,077 356.95 0.289 2,221
+Query 16 18.14 0.536 1,222 1.48 0.848 255
+MLP down 16 58.78 0.345 2,120 792.32 0.277 2,250
+Query 31 18.27 0.564 1,149 1.99 0.779 599
+MLP up 31 45.72 0.342 2,114 200.56 0.291 2,210
+Embedding 1026.35 0.200 2,831 916.65 0.175 2,982
+100 101 102 103
+Number of singular components
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Cumulative squared energy
+PPO query 0
+PPO MLP down 16
+SFT query 16
+80% energy
+Figure 1: Cumulative singular energy from full FP64 decompositions. The PPO query update at layer 0
+has stable rank9.58but requires 532 components for80%energy. The layer-16 MLP down update requires
+2,120. The SFT layer-16 query curve also illustrates a threshold near the rank-256 budget.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Full decompositions verify the spectral separation on the same update matrices. Table 2 reports all fourteen
+cases, and Figure 1 shows representative cumulative energy curves. The three PPO query updates have
+stable ranks9.58,18.14, and18.27, while their80%-energy ranks are532,1,222, and1,149. These matrices
+combine strong leading-value concentration with an energetic tail spanning hundreds of components.
+The same distinction applies to the MLP updates. The selected PPO down projection at layer 16 has stable
+rank58.78butk 0.8 = 2,120. Itssftcounterpart has stable rank792.32andk 0.8 = 2,250. The stable ranks
+differ by more than an order of magnitude while their energy ranks are close. Conversely, thesftquery
+update at layer 0 hask0.8 = 1. The two functionals thus reveal different aspects of variation across matrices,
+with stable rank distinguishing concentration even when energy ranks </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>60 12−0.2582
+OLMo-2 1B RLVR1 GRPO 200 12−0.2293
+OLMo-2 1B final GRPO 200 12−0.2327
+OLMo-2 32B GRPO 20 16−0.1929
+OLMoE 1B active / 7B RLVR 40 43−0.2633
+Olmo-3 7B OlmoRL 50 7−0.2153
+Table 4: Directional correlations at fixed displacement width. Entries are means with pair counts in paren-
+theses. Separation changes within each row; width does not. Each trajectory retains its native width and
+training exposure. All six controlled runs appear in Appendix D.
+Trajectory Width and unitℓ= 1ℓ= 2ℓ= 3
+Public 7B PPO 60 release steps−0.2202(5)−0.0244(4)−0.0087(3)
+7B SFT seed 42 500 trainer steps+0.2275(9)+0.1740(8)+0.1411(7)</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every native-grid adjacent pair in the nine public stage trajectories has negative full-model cosine. Ta-
+ble 3 reports 131 such pairs, with stage means between−0.263and−0.193. Consecutive anti-alignment is
+consistent across this collection of PPO and GRPO releases, model sizes, and checkpoint widths.
+The supervised comparison reveals configuration-dependent alignment across four model families. Table 14
+reports all seeds on the common 500-step grid. The BF16 OLMo, Llama, and Qwen trajectories have positive
+cosines throughout, with seed means between+0.2226and+0.2381. Both Mistral seeds instead have seven
+negative pairs out of nine and means of−0.0100and−0.0099. The Mistral runs thus provide a same-size-class
+comparison in whichsftalso exhibits consecutive anti-alignment.
+The Llama precision comparison further shows that alignment depends on the numerical training configura-
+tion. With </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>FP32 parameters and Adam states, the seed-42 and seed-43 means fall to+0.0206and+0.0209,
+and the final five pairs are negative in both runs. Table 16 reports the paired series. Positive alignment
+therefore replicates across several BF16 settings, while the Mistral and FP32 Llama results establish that
+cosine sign varies withinsftitself.
+Higher-separation correlations quantify how far the directional relationship extends along the trajectory.
+Table 4 reports these correlations for the public 7B PPO trajectory at a fixed width of 60 release steps.
+Mean cosine changes from−0.2202at separation one to−0.0244and−0.0087at separations two and three.
+The negative correlation is strongest between adjacent displacements and approaches zero at the larger
+separations measured here.
+Cosine describes directional alignment but does not measure the magnitude of the component opposing
+the previous </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+0.0060−0.2168
+Mean+0.2590 +0.0116−0.2474
+95% interval[+0.1314,+0.3866] [−0.0056,+0.0287] [−0.3580,−0.1368]</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether the advantage system changes alignment under a shared training schedule, we turn from the
+public trajectories to the matched study. Table 5 reports all three paired seeds for the primary late-training
+outcome. The group-relative mean is+0.259and the critic–GAE mean is+0.012. The paired critic-minus-
+group difference is−0.247, with a seed-level95%Student interval of[−0.358,−0.137]. Every paired seed has
+lower alignment in the critic arm. The paired contrast shows that the advantage system changes directional
+alignment consistently across the three seeds.
+The critic mean is close to zero, and its own seed-level interval,[−0.0056,+0.0287], includes zero. Replacing
+group-relativeadvantageswiththecritic–GAEpackagethereforelowersmeanalignmenttowardzero. Neither
+local arm reproduces the consistently negative production pattern.
+The effect persists in the secondary matched-width </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The SVD validation supports accurate leading-value estimates in the selected sample but exposes material
+errors in threshold and angle interpretations. With an FP64 Frobenius denominator, the baseline randomized
+approximation&#x27;s maximum relative stable-rank error is8.78×10−5, or0.0088%. Including the original FP32
+norm and denominator regularizer raises the maximum original-pipeline error to2.38%. The maximum
+absoluteE 512 error with the FP64 denominator is0.01353, or 1.353 percentage points. Appendix E gives
+the per-matrix errors.
+An energy error of this size matters near a reporting threshold. For thesftlayer-16 query update, full
+SVD givesk 0.8 = 255andE 256 = 0.8002792. The baseline rank-256 approximation gives0.7975442. All
+three baseline seeds and the stronger randomized setting fall below0.8when normalized by the accurate
+Frobenius norm. These are four configuration disagreements </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The spectral and trajectory results describe complementary aspects of adaptation. Stable rank measures
+concentration around the leading singular value, while energy-threshold rank measures the breadth of the
+spectrum needed to retain a specified energy fraction. Consecutive-displacement cosine adds information
+about how successive changes interact. The public trajectories show anti-alignment across several RLVR
+recipes, and the controlled study demonstrates that the advantage system affects alignment magnitude
+under a shared actor schedule.
+The rank reconciliation explains how the reported spectral descriptions coexist. The power-law construction
+establishes this compatibility analytically, and the full decompositions demonstrate it on selected updates.
+Its practical implication is that a small stable rank can accompany substantial energy outside a low-rank
+approximation. Assessing the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task-level value of that energy requires evaluating models after spectral trun-
+cation.
+The public survey measures aggregated changes on each release&#x27;s native checkpoint grid. Differences in
+schedules, exposure budgets, storage precision, and related stages limit causal comparisons across releases.
+The supervised study spans four model families under one data mixture and schedule, with the FP32 follow-
+up covering two Llama seeds. Its negative Mistral and FP32 Llama pairs show why trajectory sign should be
+interpreted together with the model and numerical training configuration. The controlled RL study covers
+one 1B initialization, one task source, one shared trainer, and three paired seeds. Its seed-level intervals
+characterize variation within that setting.
+The controlled intervention combines critic fitting, GAE, and advantage normalization, so its effect applies to
+that package. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Generated-token exposure remains policy-dependent, and the small held-out diagnostic shows
+no consistent performance improvement. Both local arms have higher mean alignment than the public
+RLVR trajectories. Identifying the source of this difference requires interventions within the production
+implementation, with matched exposure and adequate task evaluation.
+Full-SVD validation covers fourteen matrices selected by shape and layer position. The resulting accuracy
+measurements apply to this sample. All geometric quantities describe stored checkpoint weights, whose
+numerical precision affects apparent support sparsity and small displacements.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WriteS k =∑ki=1i−2α. Becauseσ 1 = 1,r stable =S n andk τ = min{k|S k≥τS n}. For0&lt; α &lt;1/2, set
+b= 1−2α. Integral comparison gives
+Sn≤1 +
+∫ n
+1
+x−2αdx= 1 + nb−1b , S n≥∫ n+11 x−2αdx≥ nb−1b .
+AlsoS k≤
+∫k
+0 x−2αdx=k b/b. HenceS k≥τS n implies
+kb≥τ(n b−1), k≥τ 1/b(nb−1) 1/b.
+The latter expression grows linearly withn. Sincekτ≤n,k τ = Θ(n), whereasr stable =O(n b)andb &lt;1.
+Thusr stable/kτ =O(n−2α)→0.
+Forα= 1/2,S k =H k is the harmonic sum, withlog(k+1)≤Hk≤1+logk. Consequentlyr stable≤1+logn.
+IfH k≥τH n, then1 + logk≥τlogn, sok≥n τ/e. This provesrstable/kτ =O(logn/n τ)→0for every fixed
+τ∈(0,1)and completes Proposition 1.
+For an illustrative finite dimension,n= 4096,α= 0.4, andτ= 0.8give the relaxed upper boundr stable≤
+1 + 40960.2/0.2&lt;27.4and the lower boundk 0.8 ≳469. This finite-dimensional example illustrates the
+separation in the constructed spectrum.
+The support examples do not require a </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both arms initialize the policy and frozen reference fromallenai/OLMo-2-0425-1B-DPO. Training examples
+come fromallenai/RLVR-GSM, a verifiable mathematical-answer task source related to GSM8K (Cobbe
+et al., 2021). We use the same prompt template, numeric final-answer checker, prompt stream, sampling
+configuration, and actor optimizer configuration within each seed pair. Table 6 lists the implementation
+settings.
+Each response is trimmed after its first EOS token. That EOS remains in the loss, and subsequent padding
+does not. Within an eight-response minibatch, we sum token losses and divide by the total retained response-
+token count. Microbatch accumulation therefore preserves the same token-weighted minibatch objective in
+both arms. The reference penalty is the nonnegative sample estimatorexp(zj)−zj−1, wherezj = logπ ref(yj|
+x,y&lt;j)−logπ θ(yj|x,y &lt;j).
+The group-relative arm assigns all </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens in responseithe normalized outcome advantage(Ri− ¯R)/(sR +
+10−6), where the mean and population standard deviation are over the eight responses to that prompt. The
+critic–GAE arm instead forms terminal-reward temporal-difference residuals
+δj =r j +γV(s j+1)−V(s j), ˆAj =
+T−j∑
+l=0
+(γλ)lδj+l,
+Herer j denotes the token reward, with the outcome reward assigned to the terminal token and zero reward
+at earlier tokens; the terminal bootstrap value is zero. The arm whitens advantages over all retained response
+tokens in the rollout. The critic target is the unwhitened GAE return. Its loss is one half the maximum
+of unclipped and clipped squared value errors, token averaged within the minibatch. The critic has a
+12
+Published in Transactions on Machine Learning Research (November/2026)
+Table 6: Configuration of the six controlled runs. A rollout batch is the unit that advances the </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learning-rate
+schedule and geometry clock.
+Setting Value
+Paired seeds 42, 43, 44
+Rollout batches 360 per run
+Prompts and responses 8 prompts, 8 responses per prompt
+Prompt cap and response cap 2,048 tokens each
+Sampling Temperature 1, top-p1, no top-krestriction
+Actor update passes 4 per rollout batch
+Actor minibatch and microbatch 8 responses and 1 response
+Actor optimizer updates 32 per rollout, 11,520 per run
+Policy parameters and optimizer states FP32 with BF16 autocast
+Optimizer AdamW, zero weight decay,ϵ Adam = 10 −8
+Actor learning rate4×10 −7, linear decay over rollouts
+Ratio clip and gradient norm limit 0.2 and 1
+Reference KL penalty coefficient 0.05
+Reward Correct final answer 1, incorrect 0, missing EOS−10
+Critic architecture Separate model backbone and zero-initialized scalar head
+Critic optimizer Separate AdamW, learning rate4×10 −7
+GAE discount and trace parameterγ= 1,λ= </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correcting the sketch can change every previously sampled global cosine.
+17
+Published in Transactions on Machine Learning Research (November/2026)
+The Qwen ablations had unequal optimizer-update counts, unset critic seeds, and post-EOS padding entering
+losses. We replace them with the shared, paired implementation in Section 3.2 and withdraw claims that
+clipping is ruled out or that an advantage estimator explains production anti-alignment.
+The original local 7B GRPO run started from SFT, not DPO, and its requested 60-step reconstruction is
+unavailable in the retained inventory. We remove the matched-initialization claim. The paired 1B experiment
+supplies the controlled comparison in the revised analysis. Energy-rank and angle claims follow Section 4.4.
+These corrections preserve the spectral compatibility proposition.
+G Cross-Family SFT and Numerical Precision</blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with four positive and five negative pairs
+18
+Published in Transactions on Machine Learning Research (November/2026)
+Table 14: SFT comparisons at width 500 optimizer steps through step 5,000. Precision denotes trainable
+parameters and Adam states. Each run contains nine adjacent displacement pairs. OLMo rows reproduce
+the seed summary in Appendix D.
+Model Precision Seed Mean cosine Positive Negative
+OLMo-2-7B BF16 42+0.22759/9 0/9
+OLMo-2-7B BF16 43+0.22739/9 0/9
+OLMo-2-7B BF16 44+0.22619/9 0/9
+Llama-3.2-3B BF16 42+0.23759/9 0/9
+Llama-3.2-3B BF16 43+0.23819/9 0/9
+Llama-3.2-3B BF16 44+0.23729/9 0/9
+Qwen2.5-3B BF16 42+0.22269/9 0/9
+Mistral-7B-v0.3 BF16 42−0.01002/9 7/9
+Mistral-7B-v0.3 BF16 43−0.00992/9 7/9
+Llama-3.2-3B FP32 42+0.02064/9 5/9
+Llama-3.2-3B FP32 43+0.02094/9 5/9
+each. Table 16 shows the change over training. Both runs first become negative at the pair ending at step
+3,000 and </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +377,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

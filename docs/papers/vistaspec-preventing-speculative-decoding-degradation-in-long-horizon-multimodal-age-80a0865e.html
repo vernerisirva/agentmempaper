@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>VistaSpec: Preventing Speculative Decoding Degradation in Long-Horizon Multimodal Agents</h1>
           <p class="hero-copy">Hengjie Zhu, Bo Wang, Dayan Wu, Xinze Liu, Peng Xu, Peng Fu, Zheng Lin, Weiping Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,673 @@
             <p>Recent works accelerate vision-language generation via speculative decoding with lightweight feature-level drafters. However, we find that directly applying existing drafters to long-horizon multimodal agents suffers from steady speedup erosion as interaction turns accumulate. We further analyze the causes of this d...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This work addresses a clear failure mode in multi-turn agent speculative inference with an elegant, principled, and strictly lossless solution. Experimental designs are controlled, comprehensively ablated, and substantiated by both formal analysis and empirical hardware profiling.</p>
+      <p>The authors clearly acknowledge boundaries including lack of live OS mutations on OSWorld, focus on history-induced degradation rather than first-turn grounding, limitation to non-thinking 7B–12B models under a 65k token ceiling, and necessary systems integration for dynamic paged-attention engines.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:34:26.150459+00:00.</p>
+        <p>Coverage: 121763 of 121763 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recent works accelerate vision-language
+generation via speculative decoding with
+lightweight feature-level drafters. However, we
+find that directly applying existing drafters to
+long-horizon multimodal agents suffers from
+steady speedup erosion as interaction turns
+accumulate. We further analyze the causes
+of this degradation through controlled exper-
+iments, tracing it to unpruned drafter caches
+with rotary position gaps and past-image shifts
+in target hidden features. Based on these
+findings, we introduceVistaSpec, a lossless,
+retraining-free framework that manages agent
+history along two dimensions:drafter context
+andfeature alignment. For drafter context, we
+proposeTurn-Aware Context Compaction,
+which physically prunes distant turns from
+the draft cache into contiguous gap-free
+positions to bound latency and restore local
+attention. For feature alignment, we propose
+Visually Gated </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Feature Rectification, which
+gates a low-rank multi-depth residual on
+hidden-history target attention mass to realign
+shifted target features without environment
+labels. Experiments across three target archi-
+tectures, seven drafters, and four long-horizon
+benchmarks show that VistaSpec eliminates
+trajectory erosion with exact greedy outputs,
+achieving up to5.79 × decode speedup over
+autoregressive decoding and2.29 ×–2.86×
+over native drafters. Code is available at
+https://github.com/Senmo996/VistaSpec-
+official-code.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fig-
+ure 1c and Section 3, a lossless, retraining-free
+runtime framework acting strictly at the drafter
+interface while verifying over the full trajectory.
+Fordrafter context,Turn-Aware Context Com-
+pactionphysically evicts distant turns from the
+draft key-value cache at complete turn boundaries
+and re-indexes retained tokens into contiguous gap-
+free positions, bounding per-cycle drafting cost
+to a constant while restoring local attention. For
+feature alignment,Visually Gated Feature Rec-
+tificationreads hidden-history target prefill atten-
+tion mass at negligible cost to gate a lightweight
+low-rank residual calibrated across draft depths or
+parallel block positions, pulling shifted target fea-
+tures back toward the single-turn regime without
+environment labels and shutting off cleanly when
+no history is hidden.
+We evaluate VistaSpec in Section 4 across
+full-attention Qwen2.5-VL-7B </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Bai et al., 2025),
+interleaved-attention Gemma 4 12B (Gemma
+Team, 2026), and hybrid linear-attention Qwen3.5-
+9B (Qwen Team, 2026; Yang et al., 2025b) with
+seven drafters over 600 held-out trajectories and
+over 25,600 formal measurements. Across full-
+attention drafters, VistaSpec eliminates trajectory
+erosion with exact greedy outputs, reaching up to
+5.79× decode speedup over autoregressive decod-
+ing,2.29 ×–2.86× gains over native drafters, and
+reversing sub-autoregressive MSD from 0.83× and
+0.87× to 2.37× and 2.55×. Our main contributions
+are summarized as follows:
+• Dual-channel trajectory diagnosis:We
+trace long-horizon speculative decoding ero-
+sion via controlled probes to two coupled
+causes: drafter cache bloat with attention dilu-
+tion and rotary gaps, and past-image shifts in
+target hidden features.
+• Unified lossless framework:We propose
+VistaSpec, a retraining-free </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Erodes Over Agent Trajectories
+Across 600 held-out trajectories spanning four
+benchmarks,growing interaction history steadily
+erodes decode speedupacross target architectures
+and drafter families. Figure 1b shows the trend
+for MSD. Appendix Figures B.1–B.3 give per-
+benchmark curves and turn-one visual grounding
+controls. Qwen2.5-VL HiViS falls monotonically
+from 1.99 ×–2.27× to 1.04 ×–1.22×, and MSD
+drops below 1.0× parity to 0.75×–0.85× on three
+benchmarks. General and block drafters decline af-
+ter brief early syntax warmup: Gemma 4 EAGLE-3
+loses 54%–62% across games, DFlash falls 19%–
+24%, and Qwen3.5 MMFlash drops from 2.95 ×
+to 1.87× on BALROG, whereas zero-history Sci-
+enceQA and AI2D stay flat at 1.59×–1.64×.
+Harder late outputs or action loops do not explain
+this erosion. On non-repetitive OSWorld-Verified
+replay with fresh screenshots and unique 200-word
+reasoning at every </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>turn, HiViS accepted length still
+halves from 4.13 to 2.13 and MMFlash falls from
+7.30 to 4.63 in Figure 2a, matching Sokoban and
+BALROG while identical early-late replies lose
+28% speedup. Meanwhile, as prompts expand to
+34k–40k tokens, unpruned drafter cycle time rises
+linearly from 45–56 ms to 128–196 ms for HiViS
+and from 52 ms to 229 ms for MSD in Figure 2b;
+even where Gemma 4 EAGLE-3 keeps accepted
+length flat near 6.0 tokens, cycle latency hits 343%
+and cuts speedup by 57% in Appendix Figure B.2,
+demonstratingdual latency and acceptance bot-
+tlenecks.
+0 30 60
+Turn
+0
+50
+100Recent mass (%)
+(a) Recent attn.
+0 30 60
+Turn
+0
+15
+30Copy misses (%)
+(b) Copy misses
+0 4 16 All
+Older turns
+75
+85
+95
+Drafter top-1 (%)
+(c) History dose
+Adj. Rand.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Attention and Create Position Gaps
+Tool syntax, state grounding, and step checks rely
+on the system prompt, current turn, and two most
+recent turns. Recomputing HiViS attention on 24
+BALROG and 24 Sokoban tasks from 1.4k–2.3k to
+14k–21k tokens showsattention on the current
+and two most recent turns plungingfrom 74.2%
+to 9.9% on BALROG and from 79.1% to 8.9%
+on Sokoban in Figure 3a, echoing long-context
+dilution (Liu et al., 2024b). Misses at unambiguous
+local-copy tokens from the current or two latest
+turns rise from 4.2% to 15.3% on BALROG and
+from 5.4% to 29.3% on Sokoban in Figure 3b, with
+lower source attention at misses on all 24 tasks.
+Fixing full-history target features while adding
+older turns to the recent two-turn window lowers
+drafter top-1 from 85.6% to 72.4% on Sokoban and
+from 91.9% to 85.4% on BALROG in Figure 3c,
+with random older turns costing up to 5.3 and 3.2
+extra </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>points over adjacent turns. Omitting past im-
+ages or turns under original rotary indices (Su et al.,
+2024) leaves gaps of hundreds of positions: across
+63 formal requests and 6,684 tokens,position com-
+paction lifts top-1 on all four benchmarksby 0.6–
+7.2 points under full context, including 75.8% to
+83.0% on OSWorld, 80.3% to 83.6% on Sokoban,
+and 76.9% to 80.0% on Crafter, and by 1.1–2.9
+3
+20 40 60
+Past images in request
+0
+10
+20
+30Feature shift (% of norm)
+(a) Shift grows with history
+BALROG
+Crafter
+OSWorld
+Sokoban
+Full Gray
+images
+Swap
+replies
+Swap
+all text
+No past
+images
+Target features read by the drafter
+60
+70
+80
+90Drafter top-1 (%)
+(b) Swapping only the features
+Sokoban Crafter
+1 2 3 4 5
+Shift-to-margin quintile
+0
+10
+20
+30
+40
+50
+60Prediction flip rate (%)
+(c) When the prediction flips
+Crafter
+Sokoban
+Figure 4:Target feature shift from past image tokens.(a) Relative norm shift of </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Features from the Drafter Regime
+Feature-level drafters (Li et al., 2024c, 2025; Xie
+et al., 2026) are trained on clean single-turn target
+features, whereas over long episodes even a drafter
+hiding past images reads target features computed
+over the full multi-image history; accumulating
+past image tokens shift those target representations
+away from the frozen drafter&#x27;s training regime. Re-
+placing late Sokoban past screenshots with same-
+size gray images fixes length and positions while
+erasing pixel content: drafter top-1 is 72.4% with
+real images and 71.7% with gray images, versus
+81.4% without past image tokens,proving token
+presence rather than pixel semantics drives the
+drop. Target feature shift grows across all four
+benchmarks from 12%–18% of the clean norm
+early to 33%–37% late in Figure 4a; swapping only
+text-row features to clean past-image-free features
+lifts Sokoban top-1 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from 72.4% to 77.4%, or 56%
+of the 9.0-point removal gain, and recovers 1.9 of
+6.8 points, or 28%, on Crafter in Figure 4b.
+Grouping output tokens into quintiles of feature-
+shift norm over clean top-2 drafter logit margin
+shows when shifts flip proposals: in Figure 4c,
+greedy predictions flip on0.4% of Sokoban to-
+kens and 0.0% on Crafter in quintile one, versus
+48.5% and 58.1% in quintile five, all on in-history
+tokens where the shift crosses the local margin.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Management for Agent Drafters
+To counter drafter attention dilution with po-
+sition gaps in Section 2.2 and target fea-
+ture shift in Section 2.3, we introduce Vis-
+taSpec. At turn T , the agent receives
+xT = (s, o1, a1, . . . , oT−1 , aT−1 , oT ) with sys-
+tem prompt s, multimodal observations oi, and
+replies ai. The target model p decodes yt =
+arg maxv p(v|x T , y&lt;t) greedily and exposes hid-
+den features ht ∈R d to either single-layer chain
+and tree drafters such as HiViS (Xie et al., 2026),
+MSD (Lin et al., 2025), and EAGLE-3 (Li et al.,
+2025) of depth D, or multi-layer parallel block
+drafters such as DFlash (Chen et al., 2026) and
+MMFlash of block length B. As shown in Fig-
+ure 5, VistaSpec combines Turn-Aware Context
+Compaction and Visually Gated Feature Rectifi-
+cation without retraining any drafter. Because
+VistaSpec modifies only drafter inputs while the
+target model verifies </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unlike token-count windows that split interactions
+or drop the system prompt, turn-aware pruning
+slices the drafter&#x27;s context along whole-turn bound-
+aries. Specifically, the retained visible set CK ⊆C
+keeps the system prompt, the latest K complete
+observation-reply pairs, the current observation oT ,
+and newly drafted tokens. We setK= 2 by default
+for full-attention drafters and align K to the local
+window span for sliding-window drafters, such as
+K= 8 at a 4,096-token window. Physically evict-
+ing older tokens C\C K from the draft key-value
+cache after prefill, rather than masking attention,
+bounds per-cycle cost atO(1) and cuts draft latency
+at 34k–40k tokens from 128–229 ms to a constant
+23–53 ms.
+Intuitively, as older history tokens in C\C K
+accumulate, softmax attention spreads probability
+mass over distant turns and dilutes the drafter read-
+out over relevant copying positions R. </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Even after compacting the drafter cache to CK,
+target features ht remain computed over full xT ,
+where accumulating past image tokens shift ht
+away from the clean single-turn state ¯ht expected
+by the frozen drafter, as shown in Section 2.3. With-
+out retraining target or drafter weights, we calibrate
+5
+a lightweight residual adapter rθ(ht, z)that sub-
+tracts the estimated shift from ht online to restore
+the drafter&#x27;s decision margins; Appendix A formal-
+izes the resulting margin-preservation bound and
+concave hidden-image attention growth.
+During full-context target prefill over an N-
+token prompt, we sum the final prompt token&#x27;s
+head-averaged attention weights separately over
+the hidden past image tokens and hidden past text
+tokens excluded from CK in each full-attention
+layer ℓ∈ Lfull, obtaining layerwise masses m(ℓ)img
+and m(ℓ)text. Applying a log transform with offset
+ε= 10 −4 and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>standardizing across layers with
+calibration training statistics µu and σu forms the
+per-request gating signal z at a 1/N fraction of
+prefill attention:
+u(ℓ) = [︁log(m(ℓ)img +ε),log(m (ℓ)text +ε) ]︁,
+z= (u−µ u)/σu, u=
+[︁
+u(ℓ)]︁ℓ∈Lfull. (1)
+Both raw masses equal zero whenever no history is
+hidden, as on Turn 1 or single-turn visual question
+answering.
+Conditioned on z and generated-reply feature ht,
+the rank-64 adapter outputs residual rθ(ht, z)and
+rectified drafter input ˜ht:
+rθ(ht, z) =U
+(︁
+g(z)⊙VLN(h t)
+)︁
++g 0(z)c,
+˜ht =h t −r θ(ht, z), (2)
+where LN is parameter-free layer normalization,
+g(z) and g0(z) are linear sigmoid gates over z, V
+and U are rank-64 down- and up-projections (Hu
+et al., 2022), and c is a learned offset, jointly form-
+ing the trainable parameters θ. Zero-initializing U
+and c starts calibration from the unmodified drafter.
+Rectification acts solely on generated </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reply rows at
+each drafter&#x27;s entry point: final-layer ht for HiViS
+and pre-fusion MSD, the fused feature projection
+for EAGLE-3, and the normalized target context
+projection for DFlash and MMFlash, leaving kept
+prompt rows inC K untouched.
+To calibrate θ offline with both target p and
+drafter qϕ frozen, one teacher-forced target pass
+per calibration request caches the contiguous com-
+pacted prompt CK, prefill gating signal z, target
+entry features, and greedy reply tokensy. Applying
+Equation (2) solely to generated reply rows feeds
+rectified features into qϕ and routes gradients exclu-
+sively to θ. Because raw feature regression weights
+decision-orthogonal directions equally and single-
+step loss degrades deeper steps in Section 4.3, we
+minimize joint multi-step cross-entropy. For depth-
+D chain and tree drafters, each generated anchor t
+unrolls D teacher-forced steps over the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compacted
+rectified prefix, feeding the anchor feature with the
+root token at depth one and the drafter&#x27;s previous
+output state with the ground-truth next token at
+each deeper step k, emitting distribution ˆqcht,k for
+yt+k:
+LchCE(θ) =− 1|Vch| ∑︂(t,k)∈Vch log ˆqcht,k(yt+k),(3)
+averaged over all valid anchor-depth pairs Vch in
+a minibatch. For parallel block drafters of length
+B, each anchor pairs the same compacted rectified
+prefix with a length-B block starting from the root
+token followed by mask tokens, emitting all B
+next-token distributions ˆqblkt,b in one parallel forward
+pass:
+LblkCE(θ) =− 1|Vblk| ∑︂(t,b)∈Vblk log ˆqblkt,b (yt+b),(4)
+averaged over all valid anchor-slot pairsV blk.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate VistaSpec on three target models and
+seven frozen drafters: full-attention Qwen2.5-VL-
+7B with HiViS and tree MSD; 262k-vocabulary
+interleaved-attention Gemma 4 12B with chain
+EAGLE-3 and block DFlash; and non-thinking
+Qwen3.5-9B, interleaving 24 Gated DeltaNet and
+8 full-attention layers, with 7-token EAGLE-3,
+15-token DFlash using five 4,096-token sliding-
+window layers plus one global layer, and 15-
+token full-attention MMFlash. Across BALROG,
+V AGEN Sokoban, Crafter, and OSWorld-Verified
+replay, each pair evaluates 50 held-out trajectories
+disjoint from calibration, freezing 8 stratum mid-
+points per trajectory for 400T /8-weighted requests
+on dual A40 GPUs. Unless varied in Section 4.4,
+VistaSpec usesK= 2 on full-attention drafters and
+K= 8 on 4k sliding-window Qwen3.5 DFlash;
+full setup and cold end-to-end times appear in Ap-
+pendices C and D.
+Each drafter trains one </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shared 0.47M–0.53M-
+parameter rank-64 rectifier without benchmark
+identifiers using AdamW at learning rate 10−3 and
+batch size 8 over 189–192 disjoint requests, with
+depth 6 on Qwen2.5-VL-7B, depth or block length
+7 on Gemma 4, and depth 7 or block length 15
+6
+Accepted Length / Decode Speedup across Multimodal Agent Benchmarks
+Target Model &amp; Method BALROG subset V AGEN Sokoban Crafter OSWorld-Verified
+Qwen2.5-VL-7B
+Autoregressive decoding 8.84 tok/s / 1.00×6.67 tok/s / 1.00×7.76 tok/s / 1.00×8.22 tok/s / 1.00×
+HiViS 3.42 / 1.42×2.83 / 1.31×2.91 / 1.22×2.73 / 1.42×
+HiViS + VistaSpec 5.40/2.63× 5.34/2.58× 5.50/2.65× 5.18/2.66×
+MSD 2.23 / 1.03×1.48 / 0.83×1.72 / 0.87×1.99 / 1.13×
+MSD + VistaSpec 4.84/2.27× 4.92/2.37× 5.31/2.55× 4.87/2.51×
+Gemma 4 12B
+Autoregressive decoding 11.90 tok/s / 1.00×11.49 tok/s / 1.00×11.30 tok/s / 1.00×11.87 tok/s / 1.00×
+EAGLE-3 5.68 / 2.25×5.85/ 2.23×5.85 / </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.84×3.62/ 2.40×
+EAGLE-3 + VistaSpec 5.86/4.47× 5.69 /4.33× 5.89/4.21× 3.32 /2.67×
+DFlash 5.44 / 4.39×5.29 / 4.10×5.20 / 3.79×3.28/ 3.14×
+DFlash + VistaSpec 5.77/5.79× 5.70/5.70× 5.70/5.34× 2.83 /3.30×
+Qwen3.5-9B
+Autoregressive decoding 11.68 tok/s / 1.00×9.01 tok/s / 1.00×9.73 tok/s / 1.00×10.36 tok/s / 1.00×
+EAGLE-36.07/ 2.42×5.50/2.18×5.36/ 1.89×4.91/ 1.92×
+EAGLE-3 + VistaSpec 6.05 /2.84× 4.53 / 2.07× 5.29 /2.53× 4.76 /2.13×
+DFlash13.56/ 4.99×11.51/ 4.34×11.00 / 3.69×10.06 / 3.50×
+DFlash + VistaSpec 13.53 /5.52× 11.22 /4.65× 11.26/4.38× 10.07/3.94×
+MMFlash 7.69 / 2.11×5.77 / 1.70×5.82 / 1.65×5.77 / 1.63×
+MMFlash + VistaSpec 12.22/4.52× 6.29/2.35× 9.47/3.54× 8.17/2.92×
+Table 1:Main speculative decoding results across three target architectures and four agent benchmarks.Over
+50 held-out trajectories and 400 requests per pair, cells report weighted accepted length / decode speedup, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with
+baseline tok/s. Shaded rows use VistaSpec with K= 2 on full-attention drafters and K= 8 on 4k sliding-window
+Qwen3.5 DFlash; bold marks the higher metric per pair.
+on Qwen3.5, selecting the checkpoint maximizing
+macro-average validation accepted length. Reading
+28 full-attention layers on Qwen2.5-VL-7B and 8
+on Gemma 4 and Qwen3.5, calibration takes about
+15 minutes on one GPU and adds 0.2% of single-
+layer drafter multiply-adds per drafted token; full
+hyperparameters appear in Appendix C.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Across full-attention multimodal and block drafters,
+VistaSpec raises both accepted length and de-
+code speedup in Table 1. On Qwen2.5-VL-7B,
+HiViS speedup rises from 1.22×–1.42× to2.58 ×–
+2.66×, while sub-AR MSD slowdowns of 0.83×
+on Sokoban and 0.87× on Crafter reach 2.37× and
+2.55×, accelerating all 50 tasks per pair within
+MSD&#x27;s 32,768 limit in Appendix Table D.2. On
+Qwen3.5-9B, full-attention MMFlash gains 1.38×–
+2.15× over native drafting, reaching 12.22 ac-
+cepted tokens and 4.52×speedup on BALROG.
+On Gemma 4 12B, pruning older turns removes
+linear KV overhead in a 262k-vocabulary drafter,
+lifting EAGLE-3 from 1.84 ×–2.40× to 2.67 ×–
+4.47× and pushing DFlash to5.79 ×. Figure 6 ex-
+tends Figure 1b and Appendix Figure B.1: whereas
+native drafters erode over turns, VistaSpec sus-
+tains2.40 ×–5.61× late-trajectory speedups, with
+remaining drafters in Appendix Figure D.1. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On
+Qwen3.5-9B, aligning sliding-window DFlash to
+K= 8 lifts decode speedup across all four bench-
+marks from 3.50×–4.99× to3.94 ×–5.52×, giving
+VistaSpec higher decode speedup on27 of 28pairs
+in Table 1; the sole dip is Qwen3.5-9B Sokoban
+EAGLE-3 at K= 2 from 2.18× to 2.07×, which
+rises to2.84 × at K= 4 –8 as analyzed in Sec-
+tion 4.4.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2 ablates each module and calibration objec-
+tive on the 24-task, 760-request Qwen2.5-VL-7B
+HiViS cohort. Turn-aware pruning at K= 2 lifts
+speedup from 1.23×–1.89× to 1.91×–2.51×, and
+Turn-Aware Context Compaction adds 0.10–0.58
+accepted tokens to reach 2.04 ×–2.57×. Adding
+Visually Gated Feature Rectification with MSE
+reaches 2.23×–2.62×, whereas single-depth CE
+drops below compaction on BALROG and Crafter.
+In Figure 7a, single-depth CE hits 99.4% depth-1
+acceptance yet falls to 86.9% at depth 3 on self-
+drafted tokens, whereas multi-depth CE sustains
+96.3%–99.4%conditional acceptance and 82.6%
+depth-6 survival versus 58.0% unrectified.
+Figure 7b tests cross-benchmark generalization
+and single-turn safety in Appendix Table D.3. Four-
+fold leave-one-benchmark-out rectifiers recover
+82%–104%of in-pool gains across games, in-
+cur zero negative transfer on OSWorld at 2.50 ×,
+and </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>maintain 1.54×–1.66× speedup on single-turn
+ScienceQA and AI2D (Lu et al., 2022; Kembhavi
+et al., 2016). Across 6,684 held-out tokens in Ap-
+7
+0 25 50 75 100
+Progress (%)
+1
+3
+5Decode speedup (×)
+(a) BALROG subset
+0 25 50 75 100
+Progress (%)
+1
+3
+5Decode speedup (×)
+(b) Sokoban (V AGEN)
+0 25 50 75 100
+Progress (%)
+1
+3
+5Decode speedup (×)
+(c) Crafter
+0 25 50 75 100
+Progress (%)
+1
+3
+5Decode speedup (×)
+(d) OSWorld-Verified replay
+Gemma 4 + EAGLE-3
+Gemma 4 + EAGLE-3 + VistaSpec
+Qwen3.5 + MMFlash
+Qwen3.5 + MMFlash + VistaSpec
+Qwen2.5-VL + HiViS
+Qwen2.5-VL + HiViS + VistaSpec
+Figure 6:Trajectory decode speedup across eight strata before and after VistaSpec.On (a) BALROG subset,
+(b) V AGEN Sokoban, (c) Crafter, and (d) OSWorld-Verified replay, dashed curves are native and solid curves add
+VistaSpec.
+Accepted Length / Decode Speedup on 24-Task Evaluation Set
+Variant on Qwen2.5-VL-7B + HiViS </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BALROG subset V AGEN Sokoban Crafter OSWorld-Verified
+Native HiViS 4.39 / 1.89×2.74 / 1.29×2.98 / 1.23×2.74 / 1.43×
++ Turn-aware pruning 4.97 / 2.51×3.66 / 1.91×4.08 / 2.08×4.26 / 2.23×
++ Turn-aware context compaction 5.07 / 2.57×3.98 / 2.04×4.64 / 2.32×4.84 / 2.50×
++ Feature rectifier with MSE fit 5.20 / 2.62×4.42 / 2.23×4.71 / 2.36×4.82 / 2.50×
++ Feature rectifier with single-depth CE 4.81 / 2.46×4.53 / 2.29×4.36 / 2.20×4.96 / 2.55×
++ Feature rectifier, VistaSpec multi-depth CE 5.57/2.78× 5.26/2.55× 5.53/2.66× 5.19/2.66×
+Table 2:Progressive module and calibration ablation on Qwen2.5-VL-7B + HiViS.Over 24 tasks and 760
+requests, cells report accepted length / decode speedup.
+1 2 3 4 5 6
+Draft depth d
+50
+60
+70
+80
+90
+100Draft survival (%)
+(a) Multi-depth draft survival
+Pruning + compaction
++ MSE rectifier
++ Single-depth CE
++ VistaSpec (multi-depth)</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BAL SOK CRA OSW SQA AI2D
+Multi-turn agent (LOBO) vs. single-turn VQA
+0
+1
+2
+3
+Decode speedup (×)
+0-turn VQA
+(200/200 lossless)
+(b) Cross-benchmark LOBO and single-turn safety
+Native HiViS
+Pruning + compaction
++ Zero-shot LOBO
++ Full VistaSpec
+Figure 7:Multi-depth survival, zero-shot general-
+ization, and single-turn safety on Qwen2.5-VL-7B +
+HiViS.(a) Draft survival across depths 1–6 over 760
+requests. (b) Four-fold LOBO speedup and 200-request
+VQA safety.
+pendix D.3, multi-depth CE cuts top-quintile harm-
+ful flips by 59% from 9.05% to 3.74% while the vi-
+sual gate g0(z) shuts off at7.4×10−16 on VQA and
+saturates concavely to 0.68; Appendix D.4 shows
+16 calibration requests recover 78% of speedup
+gains across ranks 8–64.
+Table 3 compares VistaSpec against history-free
+DLite (Xu et al., 2026) and equal-budget drafter
+adaptations of StreamingLLM (Xiao et al., 2024),
+H2O (Zhang et al., </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2023), and SnapKV (Li et al.,
+Drafter Policy Draft KV Acc. Len. Speedup
+Native HiViS 12,721 3.11 1.43×
+DLite-style,K= 0598 2.24 1.38×
+StreamingLLM-style 1,312 4.55 2.32×
+H2O-style 1,312 4.63 2.35×
+SnapKV-style 1,312 4.01 2.10×
+Compaction,K= 21,312 4.59 2.33×
+Full VistaSpec 1,312 5.34 2.63×
+Table 3:Equal-budget comparison against drafter-
+side KV compression on Qwen2.5-VL-7B + HiViS.
+Averaged across all four benchmarks over 96 stratified
+held-out requests, the bottom five rows share the same
+per-request draft KV budget LK with contiguous posi-
+tions (per-benchmark splits in Appendix Table D.7).
+2024a) under contiguous positions. DLite drops
+to 2.24 tokens at 1.38× and SnapKV scatters bud-
+get onto template headers at 2.10 ×; Compaction
+matches StreamingLLM and H2O at O(1) cost,
+while only Feature Rectification overcomes visual
+shift to lead every benchmark at5.34tokens and
+2.63× in </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To explain why a fixed K= 2 lifts Qwen3.5-9B
+Sokoban MMFlash from 1.70× to 2.35× yet drops
+sliding-window DFlash from 4.34× to 2.78×, we
+sweep 24 variants over all 400 requests in Appendix
+Table D.4. Per Lemma 1, five of six DFlash lay-
+ers use a 4,096-token sliding window that already
+blocks far dilution, while MMFlash uses full atten-
+tion. Meanwhile, 135 requests, or 33.8%, repeat
+action text from 3–7 turns back inside DFlash&#x27;s
+4,096 window; K= 2 cuts DFlash from 13.36 to
+4.69 tokens and 5.23 × to 1.77× solely on those
+135 requests in Figure 8b, while 225 ≤2 -turn re-
+peats rise from 5.31× to 6.09× and 40 non-repeats
+hold at 4.57 vs. 4.82.
+Once K covers medium-range repeats in Fig-
+ure 8a, all three drafters surpass full history. MM-
+Flash peaks at K= 4 with 9.27 tokens and
+3.43× before decaying at K= 8,16 . DFlash
+rebounds to 4.49 × at K= 4 and hits 11.22
+tokens and 4.65 × at K= 8 , </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>First, VistaSpec targets history-induced trajectory
+degradation rather than first-turn visual ground-
+ing; when generating screen-specific visual nouns
+on turn one, acceptance remains bounded by the
+frozen drafter, making VistaSpec orthogonal to
+vision-aware draft architectures. Second, our pri-
+mary protocol evaluates cold prompts to isolate
+decode latency; Appendix D.6 shows that pairing
+VistaSpec with cross-turn prefix-cache reuse reuses
+96.9% of target tokens for 3.05×–4.35× true end-
+to-end speedups and up to 6.1 GB memory sav-
+ings, while full integration with paged-attention
+and radix-cache serving engines (Kwon et al., 2023;
+Zheng et al., 2024) remains an engineering exten-
+sion. Third, our formal runs use 7B–12B models
+in non-thinking mode under a 65k-token ceiling;
+scaling to larger reasoning-trace agents merits fur-
+ther study. Fourth, because our cluster lacks </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For any autoregressive chain, draft tree, or paral-
+lel block drafter whose visible cache, rotary po-
+sitions, or input features are modified as a de-
+terministic function of xT and previously com-
+mitted tokens, greedy verification under the un-
+modified target model p returns the exact autore-
+gressive greedy sequence y. We verify this by
+induction over speculative cycles. Before cy-
+cle 1, the committed prefix is empty. Suppose
+a cycle starts after committed prefix y&lt;t with
+root token yt−1, or the final prompt token when
+t= 1 , and suppose the target model&#x27;s full-context
+state, including both full-attention key-value caches
+and Gated DeltaNet conv and recurrent states
+on hybrid architectures such as Qwen3.5 (Qwen
+Team, 2026; Yang et al., 2025b), matches sequen-
+tial evaluation on (xT , y&lt;t). When a chain or
+block drafter proposes (ˆyt, . . . ,ˆyt+B−1), the tar-
+get model scores </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(yt−1,ˆyt, . . . ,ˆyt+B−1) in paral-
+lel under causal attention over full xT (Leviathan
+et al., 2023; Chen et al., 2023, 2026). Let k∈
+15
+{0, . . . , B}be the longest prefix length such that
+ˆyt+j = arg maxv p(v|x T , y&lt;t,ˆyt:t+j) for every
+0≤j &lt; k. Inductively over j, each accepted token
+satisfies ˆyt+j =y t+j, and the target&#x27;s bonus token
+at offset k equals arg maxv p(v|x T , y&lt;t+k) =
+yt+k. For a draft tree (Miao et al., 2024), causal
+tree masks score every node identically to its root-
+to-node sequential path, so stepping greedily from
+the root along matching children commits the same
+prefix yt:t+k plus yt+k. Whenever a proposal is par-
+tially rejected, cropping unaccepted key-value slots
+and restoring saved linear-attention states before
+advancing over the committed tokens restores the
+exact sequential target state after y≤t+k. Because
+stopping criteria depend solely on committed </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to-
+kens and the generation limit, output tokens and
+stop reasons match autoregressive decoding identi-
+cally.</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark Training Pool Native HiViS Compaction Zero-Shot LOBO In-Pool VistaSpec
+Four-Fold Leave-One-Benchmark-Out Generalization, Qwen2.5-VL-7B, 760 of 760 Token-Identical
+BALROG, 192 req. Sokoban, Crafter, OSWorld 4.39 / 1.89×5.07 / 2.57× 5.59 / 2.79× 5.57 / 2.78×
+Sokoban, 192 req. BALROG, Crafter, OSWorld 2.74 / 1.29×3.98 / 2.04× 5.03 / 2.47× 5.26 / 2.55×
+Crafter, 192 req. BALROG, Sokoban, OSWorld 2.98 / 1.23×4.64 / 2.32× 5.45 / 2.62× 5.53 / 2.66×
+OSWorld, 184 req. BALROG, Sokoban, Crafter 2.74 / 1.43×4.84 / 2.50× 4.82 / 2.50× 5.19 / 2.66×
+Single-Turn Zero-History Safety, Qwen2.5-VL-7B, 200 of 200 Token-Identical, 0.0 Hidden Mass
+Static VQA Split AR Decode Native HiViS Compaction Zero-Shot LOBO Full VistaSpec
+ScienceQA, 89% acc. 18.75 tok/s 2.81 / 1.64×2.84 / 1.66× − 2.67 / 1.57×
+AI2D, 81% acc. 18.77 tok/s 2.68 / 1.59×2.71 / 1.61× − 2.63 / 1.54×
+Pooled, 85% acc. 18.76 tok/s 2.74 / </blockquote></details></li><li><strong>Contribution clarity — pages 28–29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prefilled each turn. Extending verified
+prompt-prefix checkpointing to all five Gemma 4
+methods across complete 64-turn episodes on BAL-
+ROG, V AGEN Sokoban, and Crafter (192 turns,
+960 zero-contention runs), Table D.11 and Fig-
+ure D.3b show that 96.9% of target prompt tokens
+are reused, bounding cumulative 64-turn incremen-
+tal prefill to 30.9–37.4 s (under 12% of autoregres-
+sive model time). Decode therefore dominates
+end-to-end latency, lifting VistaSpec&#x27;s true end-
+to-end model speedup from 1.13 ×–1.20× (cold
+prompts) to3.05 ×–3.69× for EAGLE-3 + Vis-
+taSpec—overtaking native DFlash (3.00×–3.58×)
+in real wall-clock time on all three benchmarks—
+and3.42 ×–4.35× for DFlash + VistaSpec. Simul-
+taneously, bounding draft KV footprints cuts peak
+28
+Method (64-Turn Episode) Inc. Prefill Decode Total Model Decode Spd. True E2E Spd. Peak GPU-0 VRAM
+BALROG (64 turns, 96.9% target prompt </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GB
+EAGLE-3 + VistaSpec 37.4 s 60.2 s 97.6 s 4.52× 3.16× 18.67 GB (−6.08)
+Native DFlash 37.1 s 64.6 s 101.6 s 4.22×3.04×20.65 GB
+DFlash + VistaSpec 37.4 s 43.3 s 80.7 s 6.29× 3.83× 18.67 GB (−1.98)
+Table D.11:Full 64-turn closed-loop end-to-end speedup and peak GPU memory under verified cross-turn
+target prefix-cache reuse on Gemma 4 12B.Across 192 interaction turns (960 zero-contention model runs)
+spanning BALROG, V AGEN Sokoban, and Crafter, verified prompt-prefix reuse caches 96.9% of prompt tokens so
+incremental prefill stays at 31–37 s over all 64 turns. Speedups are throughput-normalized against AR; parenthesized
+memory values report peak GPU-0 VRAM saved relative to each native drafter (GPU-1 stays fixed at 12.8–12.9 GB
+across all methods).
+GPU-0 memory by5.26–6.08 GBon EAGLE-3
+(23.46–24.75 GB down to 18.20–18.67 GB) and by
+1.66–1.98 GBon DFlash.
+Finally, because modern fused </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +739,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +755,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-09</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-10 19:22:30</li><li>Last seen by Paper Scout: 2026-12-14 20:35:05</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-09</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-10 19:22:30</li><li>Last seen by Paper Scout: 2026-12-16 00:08:35</li></ul>
             <ul><li>arXiv: 2612.14598</li><li>arXiv IDs: 2612.14598</li><li>Hugging Face Daily Papers IDs: 2612.14598</li></ul>
           </section>
           <section class="detail-panel">

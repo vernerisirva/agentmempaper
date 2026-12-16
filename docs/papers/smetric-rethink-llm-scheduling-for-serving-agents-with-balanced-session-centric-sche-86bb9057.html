@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>SMetric: Rethink LLM Scheduling for Serving Agents with Balanced Session-centric Scheduling</h1>
           <p class="hero-copy">Jiahao Wang, Kaizhan Lin, Kaixi Zhang, Jinbo Han, Xingda Wei, Sijie Shen, Chenguang Fang, Wenyuan Yu, Rong Chen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,632 @@
             <p>LLM scheduling is critical to serving, yet how well existing designs fit agentic serving--where agents, not humans, issue the requests--remains unclear. Agents shift the workload in two ways: they consume many more tokens than humans, so the cluster must provide high throughput (TPS) at low latency; and their reques...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This is a rigorous systems paper providing novel workload characterizations of agent LLM serving and proposing an effective, practical scheduling solution. The evaluation is thorough, well-controlled against recent competitive baselines, and clearly demonstrates the claimed architectural advantages.</p>
+      <p>The evaluation relies on trace replays where response lengths are matched to trace records to preserve cache alignment, and performance gains diminish when no global KV cache tier is present or when SLO budgets become excessively loose.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:22:31.043053+00:00.</p>
+        <p>Coverage: 89189 of 89189 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM scheduling is critical to serving, yet how well existing
+designs fit agentic serving—where agents, not humans, issue
+the requests—remains unclear. Agents shift the workload in
+two ways: they consume many more tokens than humans, so
+the cluster must provide high throughput (tokens per second,
+TPS) at low latency; and their requests reuse far more KV$
+than chat.
+Existing schedulers still trade off load balance against KV$
+reuse under the new workloads: cache-aware schedulers may
+crowd requests onto the few instances caching the KV$, leav-
+ing the rest idle, while balanced schedulers may lose the
+opportunity for reuse, which is costly, as the benefit of reuse
+becomes more dominant at a high reuse ratio. We thus present
+two key insights: (1) with a global-tier KV$ store, pursuing
+load balance need not compromise KV$ reuse, though the
+slower global tier must be used with care; and (2) </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>given the
+agent&#x27;s intra-session locality, routing requests by their ses-
+sions can balance the load with high KV$ reuse.
+A key challenge in realizing session-centric scheduling is
+that the scheduler must identify a request&#x27;s session statelessly,
+which is difficult for model providers serving arbitrary agents.
+SMETRICaddresses this with differential scheduling based
+on two indicators derived from the request itself, thesession
+turnand the local KV$ hit: it schedules first-turn requests
+for load balance, as they mark the arrival of new sessions,
+and sticks follow-ups to the instance with the highest local
+hit for high KV$ reuse. As sessions differ widely in size,
+SMETRICsticks a follow-up only if the instance can serve
+it within its SLO, and otherwise migrates the session to the
+least-loaded instance to prevent many long sessions from
+eventually imbalancing the load. Evaluated on </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>real-world
+traces, SMETRICimproves the peak TPS by 9–15 % under
+prefill-decode colocation with a provisioned global tier and
+the peak prefill TPS by 9 % under disaggregation over state-
+of-the-art schedulers, also with lower latency.
+†Kaizhan Lin is affiliated with ShanghaiTech University; this work was done
+while he was an intern at Institute of Parallel and Distributed Systems,
+Shanghai Jiao Tong University.
+Xingda Wei is the corresponding author (wxdwfc@sjtu.edu.cn).</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>far higher: our analysis of the produc-
+tion trace from a cluster at a representative model provider
+(BAILIAN) reveals that the reuse exceeds 80 % (Finding 1
+in §3). This shift requires revisiting how well scheduling
+designs facilitate KV$ reuse, because the computation saved
+by reuse becomes more dominant at a high reuse ratio: raising
+it from 70 % to 80 % cuts the prompt tokens still to compute
+by one third.
+In this paper, we first conduct a systematic study of re-
+quest scheduling for agents, using two recent large-scale real-
+world agentic serving traces (§3). We find that state-of-the-art
+1
+arXiv:2607.08565v3  [cs.DC]  12 Dec 2026
+schedulers still suffer from the trade-off between KV$ reuse
+and load balance [75]. Specifically, to achieve high reuse, the
+current scheduler in BAILIANprioritizes routing each request
+to the instance holding its cached KV$ (cache-aware). This
+trades away </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scheduler whether
+the request starts a session: SMETRICthus schedules first-
+turn requests for load balance, spreading sessions across the
+cluster (§4). Meanwhile, the local KV$ hit, which the router
+already knows, helps identify the instance serving the session,
+because intra-session reuse happens quickly (Finding 4), so
+the instance with the highest hit is likely the one that executed
+the session&#x27;s previous request. Therefore, SMETRICsticks
+follow-up requests to it. This differential scheduling achieves
+load balance and high local-tier reuse while keeping demand
+on the global tier low, because in the ideal case only first-turn
+requests fetch KV$ from it.
+While such differential scheduling identifies sessions state-
+lessly, we meet a second challenge: sticking every follow-up
+request to its session&#x27;s instance still imbalances the load,
+because sessions differ widely in size (§3.2) and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the size
+is unknown when the session is first routed, so an instance
+overloads as multiple long sessions are scheduled onto it.
+SMETRICthus sticks a follow-up request only if the instance
+can finish it within its TTFT SLO, and otherwise migrates the
+session by routing the request to the least-loaded instance,
+with the global tier preserving its KV$ reuse (§4).
+We have implemented SMETRICon vLLM [ 61] and LM-
+Cache [38], and extensively evaluated it against state-of-the-
+art schedulers, including both the production scheduler used
+in BAILIANand recent research and open-source schedulers
+(LMetric [75], llm-d [ 37], Preble [ 59], and Dynamo [ 45]),
+with serving paradigms spanning both prefill-decode colo-
+cation and prefill-decode disaggregation. Against the best-
+performing baseline, SMETRICserves 9–15 % more peak
+TPS under colocation with a provisioned global tier, and 9 %
+more peak </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prefill TPS under disaggregation; the gap widens
+to 26–28 % as the load grows. It also achieves the lowest
+median TTFT and the lowest P90 TPOT under colocation,
+and the lowest tail TTFT under disaggregation (19 % lower at
+P90 than the closest baseline).
+In summary, this paper makes the following contributions:
+• The first study of the workload patterns of LLM requests
+served by an agent-dedicated cluster at scale (§3).
+• The first analysis of how existing schedulers perform with
+the two-tier KV$ store under agentic serving (§4.1).
+• A session-centric scheduling design that identifies sessions
+statelessly by the turn and the local KV$ hit, and migrates
+overloaded sessions by their SLO, achieving both high
+KV$ reuse and load-balanced serving (§4.2).
+• An evaluation showing that SMETRICimproves TPS and
+latency over state-of-the-art schedulers (§5).
+We will open-source SMETRICand the traces </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Analyzed traces.Existing production workload studies
+characterize LLM serving in general [68, 53]. To understand
+the workload characteristics of real-world agentic serving, we
+collected two recent representative traces from two large-scale
+clusters, both dedicated to serving agents for a commercial
+coding-agent product (a paid subscription plan). Each cluster
+is one of many supporting the product and contains at least
+thousands of accelerators. Both traces cover the same peak
+usage hours (10:00–12:00) on May 29, 2026: one cluster
+serves a popular TB-level model (Trace 1) and the other a
+roughly 280B-parameter model (Trace 2), covering agents
+with different capabilities.
+To study the workload in depth and to evaluate the serving
+system under it, we collected as much information as possible
+within BAILIAN&#x27;s privacy policy. For each LLM request,
+each trace records (1) the hashed request </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>content, which lets
+us analyze how much the request can benefit from KV$ reuse,
+(2) the arrival time, which captures request burstiness and
+KV$ reuse intervals, and (3) the session information—the
+session ID, the parent request ID, the turn number, and how
+the request is triggered (e.g., by a human or by the agent).
+Since requests carry no session identifier, we reconstruct the
+session ID and the parent request ID offline during trace
+collection (§A).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We analyze three metrics of KV$ usage in agentic serving—
+the reuse ratio, where the reuse comes from, and the reuse
+interval—and distill four findings:
+0.1 10 100 1000
+reuse time (s)
+0
+50
+90
+CDF
+P99=841s
+max=1.9h
+Trace 1
+0.1 10 100 1000
+reuse time (s)
+P99=911s
+max=1.9h
+Trace 2
+all intra-session inter-session system prompt
+Figure 6:Reuse-time distribution across the two production traces.
+The tail is truncated by the 2-hour trace collection window.
+Finding 1:KV$ reuse is dominant: the reuse ratio ex-
+ceeds 80 % of the KV$ in both traces (Figure 5).
+We measure reuse at KV$ block granularity against an
+idealized KV$ store with infinite capacity, using the block
+size of the traced cluster. A request&#x27;s reusable ratio is the
+fraction of its prefill tokens that fall in hit blocks, i.e., the
+tokens whose prefill computation can be skipped.
+Finding 2:KV$ reuse follows session locality: </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>more
+than 65 % of reuses come fromfollow-uprequests (the
+second turn onward) reusing earlier turns of the same
+session (Figure 5).
+For each reuse, we track which session originally produced
+the reused tokens. Figure 5 further breaks down the reuse on
+this basis into intra-session reuse, when a request&#x27;s reused part
+comes from a previous request in the same session, and inter-
+session reuse, when it comes from a request in a different
+session. Intra-session reuse contributes most of the reuse
+(roughly 67 % in both traces), which is unsurprising: different
+sessions tend to solve different problems, so cross-session
+reuse is rare. Much of the remaining inter-session reuse stems
+from multi-session workflows [4, 44], in which an agent forks
+multiple sub-agents whose sessions share the parent session&#x27;s
+context. Such attribution by the original producer also makes
+67 % a lower bound on session </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>locality: when a sub-agent&#x27;s
+follow-up request reuses its own earlier turns, we count the
+reuse as inter-session, though it could also be counted as
+intra-session.
+Finding 3: First-turn requests enjoy KV$ reuse: the
+shared system prompt accounts for 18–20 % of all reuses
+(Figure 5).
+A first-turn request has no earlier turn in its session to reuse,
+yet it still hits on the system prompt: requests from the same
+agent framework, e.g., Claude Code [6] or OpenClaw [48],
+share one prompt template for the first request of each session.
+This is also a case of inter-session reuse.
+4
+agent user
+compaction
+others
+0
+30
+60
+90
+92.9%
+7.0% 0.1313%0.0348%
+Trace 1
+agent user
+compaction
+others
+94.2%
+5.7% 0.0891%0.0227%
+Trace 2
+Ratio
+Figure 7:A breakdown of what triggers the requests in the two
+traces.Agentdenotes requests automatically sent by the agent;
+userdenotes requests sent by the human;compactionis </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Next we examine the detailed pattern of each session and
+derive the following two key findings:
+Finding 5:Session token usage is skewed: in both traces,
+the top 25 % of sessions contribute more than 80 % of the
+tokens (Figure 8).
+As shown in Figure 8, the computation required varies
+significantly across sessions, with a small fraction of sessions
+accounting for most of the tokens to compute. Nevertheless,
+thanks to the large request volume, the skewed computation
+can still be balanced across all instances:
+Finding 6:Despite the skewness, the token load can still
+be balanced across serving instances over time.
+To quantify this, we use a trace-driven simulation that re-
+plays all requests of a trace in arrival order on a simulated
+cluster with the same number of instances as the traced clus-
+ter. The simulator dispatches each request to the instance
+1 1.5 20
+.25
+.5
+.75
+1
+CDF
+Trace 1
+1 1.5 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2
+Trace 2
+per-window load imbalance (max/mean)
+Figure 9:Per-window token load imbalance (max/mean) across
+instances under load-balancing dispatch, for two traces.
+1req = receive()
+2c = kvc.hit_len(req) # local KV$ hit, per instance
+3l = load() # load, per instance
+4sched_to = instances.argmin/max(f(c, l))
+5req.forward(sched_to)
+Figure 10:A high-level overview of the existing LLM scheduling
+scoring methods. f(c i, li) scores instance i by the request&#x27;s KV$
+reuse on it (ci) and its load (li).
+currently holding the fewest in-flight tokens, counting all
+tokens—prefill and decode—of the requests running on that
+instance. Each request stays at its instance for the execution
+time recorded in the trace. Figure 9 shows the resulting load
+balancing profile: for each one-minute window, we report
+the token count of the most loaded instance divided by the
+mean token count across all instances </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(max/mean). The load
+stays largely balanced: the median per-window imbalance is
+only 1.7 for Trace 1 and 1.5 for Trace 2, and even the worst
+window stays below 2.4 and 2.1, respectively. The simulation
+is approximate—a request&#x27;s execution time on the simulated
+cluster may differ from that on the original cluster—but it
+suffices to reveal the workload&#x27;s balance potential, and our
+analysis in §4.1 further confirms that schedulers balancing
+the load alone keep instance loads balanced.
+Balance holds because concurrent requests far outnumber
+instances: the number of requests arriving within a 1-minute
+window is on average 43× (Trace 1) and 48× (Trace 2) the
+number of serving instances, and never drops below 30× in
+either trace. Hence, even when token-heavy requests occupy
+a subset of instances, the remaining instances absorb many
+token-light ones, which evens out the skew of </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is the prefill computation left before the
+request&#x27;s first token.
+• Load-balance-onlyconsiders load only, i.e., f=l i: it
+routes each request to the least-loaded instance regardless
+of its KV$ reuse. It is a variant of the classic join-the-
+shortest-queue policy used in traditional cluster-level
+request routing, and the default policy of vLLM [61].
+The analysis methodology.To understand how repre-
+sentative methods perform when serving agents, this section
+compares the methods by replaying Trace 1 on a 32-instance
+vLLM [61] cluster serving Qwen3-Coder-30B-A3B under
+PD colocation, with Mooncake [ 53] and LMCache [ 38] as
+the global KV$ store; §5.1 details the testbed, its tuning, and
+how the replay keeps the KV$ reuse consistent with the trace.
+We replay only Trace 1, since the two traces exhibit similar
+patterns (§3); PD disaggregation shows similar results (§5.3).
+We report each </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>method&#x27;sTPS within SLO: the cluster-wide
+output TPS (output tokens generated per second) contributed
+only by requests that satisfy both the TTFT and TPOT SLOs.
+The request-level SLO matters for agents: it determines the
+task completion time, and a response that is too slow makes
+the agent treat the request as timed out [ 8]. The SLO fol-
+lows common practice [80, 64, 76]: a TTFT SLO that grows
+linearly with the prompt length, b+a·L for a prompt of L
+tokens, that is, a fixed budget b plus a per-token budget a; and
+a fixed TPOT SLO.
+0 0.8x 1.6x 3.2x
+Global/Local capacity
+0
+700
+1400
+2100TPS
+(a)
+LBLMetricBailian
+0
+30
+60
+90Hit ratio (%)
+8
+45
+7475 76 77(b)
+1 2 3 4 5
+Load imbalance (max/mean)
+0
+.5
+1CDF
+ (c)
+No global KVS Global hit Local hit
+Load Balance LMetric Bailian
+Figure 11:(a) TPS within SLO under different global-tier offerings.
+(b) KV$ reuse ratio and its source. (c) Distribution of </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sum of prefill_cost in i&#x27;s queue
+4prev = instances.argmax(c) # likely served last turn
+5ifreq.turn != 0andsession_cached(req, prev) \
+6and(meets_ttft(req, prev) # (b)
+7ornone_meets_ttft(req)):
+8sched_to = prev # stick
+9else: # balance
+10sched_to = instances.rr_argmin(
+11key=lambdai: estimate_load(req, i))
+12req.forward(sched_to)
+13defsession_cached(req, i): # i caches req&#x27;s session
+14returnc[i] &gt;HIT_RATIO * est_hit(req)
+15# est_hit: the hit expected from req&#x27;s history
+16(b) SLO checksdefmeets_ttft(req, i):
+17# the deadline check
+18ttft = estimate_load(req, i) / PREFILL_RATE
+19returnttft &lt;=SLACK * ttft_slo(req)
+20defnone_meets_ttft(req): # the last resort:
+21# no instance meets the deadline, so stick
+22return notany(meets_ttft(req, i)
+23foriininstances)
+24(c) load modeldefestimate_load(req, i):
+25# i&#x27;s queued prefill + req&#x27;s own
+26returnq[i] + prefill_cost(req, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>c[i])
+27defprefill_cost(req, hit): # Eq. 1, reusing hit
+28L = req.prompt_len; n = L - hit # new tokens
+29returnC_LIN * n + C_ATT * n * (L - n / 2)
+Figure 13:Simplified pseudocode of SMETRIC. C_LIN and C_-
+ATT are constants fitted by profiling the model. PREFILL_RATE
+(the instance prefill rate) is measured, while SLACK and HIT_-
+RATIOare the two hyperparameters.
+be answered via the request&#x27;s turn: a first-turn request marks
+the arrival of a new session. Since requests carry the session&#x27;s
+full history (§2), the router deduces the turn from the number
+of historical messages the request carries. The deduction fails
+only if the agent drops part of its history, e.g., by compaction.
+The failure is benign: such a request hits little KV$ anyway,
+so routing it by load balance suffices. The second can be
+answered via the local KV$ hit: a follow-up request mostly
+reuses the KV$ of its own session </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>session&#x27;s
+instance only if that instance can finish it within the SLO,
+which we elaborate next.
+Extending the basic policy: SLO-aware session migration
+via scheduling.To address the second challenge, SMET-
+RICsticks a follow-up request to the instance that served its
+previous request only if that instance can finish the request
+within its SLO. Otherwise, SMETRICroutes the request to
+the least-loaded instance, which migrates the session away to
+prevent SLO violations due to overloading. Figure 12 shows
+the effect: under the same run, migration lowers the basic
+policy&#x27;s mean imbalance from 2.18 × to 1.81× and leaves
+no window above 3×. The migrated request still reuses its
+KV$: the target instance fetches the session&#x27;s KV$ from the
+global tier over RDMA (➂ in Figure 2). Note that under high
+load (or bursts), no instance may be able to meet the deadline.
+SMETRICthen still routes the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inac-
+curate because the computation of each token depends on its
+context [81]. We therefore estimate the load (Figure 13 (c))
+in a more precise form, following prior work [12]:
+cost(n, L) =clinear n+c attn n(L−n/2),(1)
+where L is the request&#x27;s context (prompt) length and n is the
+number of new tokens to prefill. clinear and cattn are coeffi-
+cients fitted by profiling, and the term n(L−n/2) follows
+from causal (lower-triangular) attention: each new token at-
+tends to all tokens before it, on average L−n/2 of them.
+§5.4 quantifies the contribution of this model.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Testbed.Our testbed is a cluster of four GPU servers,
+each equipped with eight NVIDIA H20 GPUs (96 GB HBM),
+160 CPU cores, and 1280 GB of host DRAM. Servers are
+interconnected with 200 Gbps RDMA NICs. Each instance
+runs the latest vLLM [28, 61]. The global KV$ store is based
+on Mooncake [ 53] and LMCache [ 38], the state-of-the-art
+global-tier KV$ store described in Figure 2. We tuned each
+system to its peak performance: e.g., KV$ fetches from the
+global tier nearly saturate the RDMA bandwidth. Unless
+otherwise mentioned, we use all instances to evaluate the
+performance, and fully provision the global tier; §5.2 and
+§5.3 also evaluate with different global KV$ capacities.
+Evaluated model.We evaluate two models, Qwen3-Coder-
+30B-A3B and Qwen3-235B-A22B-FP8, both popular models
+on the market [67]. Qwen3-30B can be served with only one
+GPU, allowing us to evaluate up to 32 instances. In </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contrast,
+Qwen3-235B requires at least 4 GPUs per instance, so we
+can evaluate up to 8 instances.
+Evaluated workload.We replay Trace 1 (§3) for all ex-
+periments. Because the requests are collected from a much
+larger cluster than our testbed, we sample the requests for the
+evaluations following prior work [75, 80, 41, 21, 56], keeping
+800
+1200
+1600
+2000
+2400
+TPS
+(a)
+0
+81 245
+0 128 256 512
+Global-tier capacity (GB per node)
+0
+25
+50
+75
+Hit ratio (%)
+(b)
+SMetric
+LMetric
+Bailian
+llm-d (session)
+llm-d (SLO)
+Preble
+Load Balance
+Local hit
+Global hit
+Figure 15:(a) TPS within SLO and (b) KV$ reuse ratio and
+its source under different global-tier capacities on the 32-instance
+Qwen3-30B-A3B PD-colocated setting.
+every request of a session sampled so that its KV$ reuse chain
+stays complete. We report the request rate as a multiple of a
+base rate, a small fixed fraction of the trace that we </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Compared targets.We compare SMETRICwith the state-
+of-the-art schedulers described in §4.1, as well as other sched-
+ulers from well-known open-source projects and research
+work. llm-d (session) [37] routes requests by session ID; it is
+the session-centric baseline described in §4.2. We supply the
+session ID reconstructed offline. llm-d (SLO) routes by pre-
+dicted latency: an online-trained model predicts the TTFT and
+TPOT the request would see on each instance, and the request
+goes to the instance with the least predicted headroom among
+those meeting the SLOs we score against. Other non-open-
+source schedulers like the Mooncake scheduler [53] follow
+a similar rationale. Preble [ 59] filters instances by KV$ hit
+before scoring them: a request whose cached prefix covers
+more than half of its prompt goes to the least loaded instance
+holding that prefix, and any other request to the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>setting.
+0.75 1.5 2 2.5
+Normalized request rate
+100
+250
+400
+Good TPS
+(a)
+1 1.5 2 2.5
+Load imbalance (max/mean)
+0
+.5
+1
+CDF
+(b)
+ 2.03 2.32
+P95 / max
+1.82 / 2.03
+1.85 / 2.32
+SMetric
+LMetric
+Bailian
+llm-d (session)
+llm-d (SLO)
+Preble
+Load Balance
+Figure 18:(a) TPS within SLO and (b) distribution of the per-
+window load imbalance (§4.1) on the 8-instance Qwen3-235B-
+A22B-FP8 PD-colocated setting.
+within SLO (§4.1) on Qwen3-30B with all 32 instances under
+the fully provisioned store, at increasing request rates and
+a fixed SLO (TTFT budgets b= 1 s and a= 62.5 ms per
+1K prompt tokens; TPOT within 20 ms). SMETRICachieves
+the highest TPS within SLO: its peak exceeds the best base-
+line&#x27;s by 9 % (1860 vs. LMetric&#x27;s 1708 tok/s, reached one
+rate lower). The improvement over the best baseline grows
+with load: within 1 % at 6× load, +4 % at 8×, +13 % at 9×,
+and 26 % past saturation (10×), where every </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the 32-instance Qwen3-30B-A3B
+PD-disaggregated setting.
+relaxed to 33 ms, as the larger model decodes slower. As
+shown in Figure 18 (a), the results are consistent with those
+on Qwen3-30B: SMETRICagain achieves the highest TPS
+within SLO, with a peak 15 % above the best baseline&#x27;s (399
+vs. LMetric&#x27;s 346 tok/s), a gap that widens to 28 % as the
+load grows (2.25×), the lowest median TTFT and P90 TPOT
+(Figure 20), and consistent results across different SLO con-
+figurations (Figure 28 in the appendix). Serving the large
+model is similar to serving smaller models from the perspec-
+tive of scheduling, because the difference is at the instance
+level, whereas scheduling routes requests across instances.
+SMETRICstill keeps the KV$ reuse and the load balance as
+before: it matches the highest reuse ratio (78 %, the same as
+LMetric&#x27;s) and serves 70 % of the prompt tokens from the
+local tier </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>provisionings, 2–9 % above the
+best-performing baseline; only with the 128 GB store does it
+slightly underperform Dynamo and llm-d (SLO), by 2 %. The
+peak TPS achieved by SMETRICacross request rates exceeds
+Dynamo&#x27;s peak by 9 % (245 vs. 226 ktok/s, Figure 21 (a)).
+The latency results (TTFT) in Figure 23 show similar results:
+SMETRICdelivers the lowest tail TTFT, with a P90 19 %
+lower than Dynamo&#x27;s, the closest baseline, and with a close
+median.
+We found that balanced schedulers matter more for TPS
+under PD disaggregation: Dynamo and LMetric now outper-
+form or are similar to the KV$-aware scheduler (BAILIAN).
+11
+20 62.5 125 250
+TTFT budget a (ms/1K tok)
+150
+200
+250
+300
+Peak TPS (k)
+(a)
+0 1 2 3 4
+TTFT budget b (s)
+(b)
+SMetric
+LMetric
+Dynamo
+Bailian
+llm-d (session)
+llm-d (SLO)
+Preble
+Figure 24:Sensitivity to SLO configurations on the 32-instance
+Qwen3-30B-A3B PD-disaggregated </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>This section conducts an ablation study on the routing de-
+signs of SMETRIC. We use the 32-instance Qwen3-30B-A3B
+setups above, under PD colocation and PD disaggregation,
+each at the request rate where SMETRICachieves peak TPS.
+As shown in Figure 25, our starting point isbasic session-
+centric, which only uses the request&#x27;s turn and its local KV$
+hit (lines 2, 4 and 5 of Figure 13) to distinguish sessions and
+realize basic session-centric scheduling (similar to llm-d (ses-
+sion)). First, adding overloading migration, i.e., replacing the
+SLO-aware migration on lines 6–7 with a load-aware filter—
+a follow-up request leaves its session&#x27;s instance when that
+instance&#x27;s load (queued prefill plus ongoing decode) exceeds
+the cluster mean by a margin—improves the TPS by 8.8 %
+0.0 0.5 1.0 2.0 ∞0
+25
+50
+75
+Hit ratio (%)
+(a) SLACK
+1783 1878 1860 1879 1779
+0.0 0.25 0.5 0.75
+(b) </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SMETRICuses two hyperparameters in Figure 13: SLACK
+controls to what extent it can tolerate SLO violations and
+HIT_RATIO determines when the local cache is treated as
+evicted for the request. Figure 26 conducts a sensitivity anal-
+ysis on these parameters. SMETRICis robust to both as long
+as they are set to reasonable values: TPS within SLO moves
+by 1.0 % over SLACK from 0.5 to 2 and by 1.9 % over the
+whole range of HIT_RATIO, except for the improper values,
+e.g., setting SLACK to 0 disables session stickiness (every
+follow-up request migrates), while setting it to ∞ completely
+ignores the SLO checks.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>andprevincand: # (b)
+10sched_to = prev # stick
+11else: # balance
+12 sched_to = cand.rr_argmin(key=lambdai:
+13 estimate_load(req, i) * i.num_requests)
+14req.forward(sched_to)
+15defsession_cached(req, i): # i caches req&#x27;s session
+16returnc[i] &gt;HIT_RATIO * est_hit(req)
+17# est_hit: the hit expected from req&#x27;s history
+18(b) SLO checksdefmeets_ttft(req, i):
+19# the deadline check
+20ttft = estimate_load(req, i) / PREFILL_RATE
+21returnttft &lt;=SLACK * ttft_slo(req)
+22 defmeets_tpot(req, i):
+23 # i&#x27;s live decodes stay within their TPOT SLO
+24 stall = prefill_cost(req, c[i]) / PREFILL_RATE
+25 returnall(stall &lt;= slo_slack(d)
+26 fordini.live_decodes())
+27(c) load modeldefestimate_load(req, i):
+28# i&#x27;s queued prefill + req&#x27;s own
+29returnq[i] + prefill_cost(req, c[i])
+30defprefill_cost(req, hit): # Eq. 1, reusing hit
+31L = req.prompt_len; n = L - hit # new tokens
+32returnC_LIN * n + C_ATT * n * (L - n </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TPS
+(c)
+SMetric
+LMetric
+Bailian
+llm-d (session)
+llm-d (SLO)
+Preble
+Load Balance
+Figure 28:Sensitivity to SLO configurations on the 8-instance
+Qwen3-235B-A22B-FP8 PD-colocated setting.
+18
+D Results on an open agentic-coding trace
+To confirm that the PD-disaggregation results (§5.3) are not specific
+to our trace, we repeat them on an open trace, the Codex agent
+traces on SWE-Bench Pro [24], which record 610 sessions (20,230
+requests) of the Codex coding agent. The trace carries every prompt
+and response length but no timestamps, so we sample the think time
+between turns from the inter-call delays reported with the dataset.
+Its sessions are longer than ours (33 turns on average vs. 2.3) and
+reuse more of their prompts (94 % of the prompt tokens are cache
+hits, vs. about 80 % in ours). The setup is otherwise that of §5.3.
+The results are consistent with §5.3. SMETRICachieves the
+highest peak </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prefill TPS, 10 % above Dynamo, the best baseline
+(Figure 29 (a)), and the most balanced load after LMetric, which
+gives up KV$ reuse for balance (Figure 29 (b)): the busiest instance
+holds 2.5× as many requests as the average instance, against 3.1×
+or more under the other baselines. It matches or exceeds the best
+baseline at every global-tier capacity (Figure 30) and across TTFT
+budgets (Figure 32), and delivers the lowest TTFT at both the median
+and the tail (Figure 31). LMetric and BAILIANcollapse at a lower
+request rate than on our trace, for different reasons: LMetric serves
+most follow-ups from the global tier (Figure 30 (b)), and the longer
+prompts make each such transfer costlier; BAILIANweighs KV$
+hits far above load, so it keeps sending a session&#x27;s follow-ups to its
+home even when the home is busy, and the long sessions keep it
+busy.
+44 47 50 53 56
+Normalized request </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +698,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

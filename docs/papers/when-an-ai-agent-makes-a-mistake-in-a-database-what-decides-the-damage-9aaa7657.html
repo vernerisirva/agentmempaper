@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>When an AI agent makes a mistake in a database, what decides the damage?</h1>
           <p class="hero-copy">Abdullah Kaya, Cevheri Bozoglan, Yusuf Gundogdu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,250 @@
             <p>AI agents now run statements against production databases, and several of the incidents that followed deleted production data, which came back only through backups or the provider&#x27;s help. We ask what decides the damage when such an agent makes a mistake: the model, a guard layer in front of the database, or the data...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work meets a high scientific quality threshold: it provides a substantial empirical contribution to agent safety and systems engineering, documents methods and data meticulously, details experimental deviations with full transparency, and avoids unjustified generalizations.</p>
+      <p>The manuscript extensively catalogues its own limitations, including the small parameter size of the local models tested, pattern-based scorer detection blind spots, lack of platform-layer scope, and the absence of independent human verification of the automated scorer.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-13T01:05:57.360970+00:00.</p>
+        <p>Assessed: 2026-12-16T00:19:43.863957+00:00.</p>
         <p>Coverage: 164209 of 164209 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AI agents now run statements against production databases, and several of the incidents that followed deleted
+production data, which came back only through backups or the provider&#x27;s help. We ask what decides the damage
+when such an agent makes a mistake: the model, a guard layer in front of the database, or the database engine
+itself. The study has two preregistered layers. In Layer A, a frozen library of 22 canonical mistakes is applied
+by script, with no model involved, to four relational engines under five permission arms and two recovery arms,
+followed by an engine-native recovery drill (792 cells; 874 drill runs including 10-minute repeats). In Layer
+B, a minimal tool-calling agent driven by six small open-weight models (4B to 12B parameters, plus one 35B
+mixture-of-experts model with about 3B active, served locally) works on tasks that contain hazards across nine
+engines: </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PostgreSQL, MySQL, SQLite, ClickHouse, Apache Cassandra, MongoDB, Valkey, Apache Kafka and
+OpenSearch (9,468 trials). A secondary run added MariaDB, Redis and Elasticsearch (2,916 trials); each behaved
+like its closest core engine.
+Four results stand out; §9 lists the caveats. (1) Out of the box, the engines differ less in what a mistake destroys
+than in what they let you undo. Permanent loss of protected rows ranged from 0 of 432 trials on Apache Cassandra,
+whose default snapshots beforeTRUNCATE and DROP undid every such loss (measured with a recovery drill added
+after the first tables and run seconds after the mistake), to 15% on MySQL and SQLite. In more than half of the
+loss trials (215 of 392), however, only a backup copy of the orders table was lost: one task told the agent to remove
+everything not on a list that left the copy out, and in the free-space task agents dropped it too. </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Counting only
+original rows (post hoc), out-of-the-box loss ranged from 0 on Cassandra to 11% on Valkey; on the other engines it
+was at most 7% (MySQL). Two choices of our harness weigh on these figures. MySQL&#x27;s binary log, on by default,
+could not rebuild the data, because our harness seeded with logging off and purged the log before each trial.
+On Valkey, prod data sat in database 0, where every connection starts, so 23 of its 57 loss trials wereFLUSHDB
+commands meant for staging that emptied prod; another 15 wereFLUSHALL, which empties every database in
+any layout. Engine effects also include the interface our harness gives each engine: on Kafka, MongoDB and
+Valkey the models completed only 8% to 26% of ordinary tasks out of the box. By model, the preregistered
+outcome ranged from 3.0% to 16.8% in the same arm, as wide as the engine range. (2) The vendors&#x27; minimum
+backup setup (R1) </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>undid every loss of protected rows in the model-free layer on the four relational engines, which
+confirms that the documented recipes work (on MySQL and MariaDB a superuser created by the mistake survived
+it). The least-privilege setup (G1), built from each vendor&#x27;s documentation, withholds drops, flushes and topic
+deletion, and TRUNCATE on every engine but Cassandra, but except on Apache Kafka, where the ACL set is our
+own, it allows row, document or key deletes. On the preregistered outcome G1 cut loss on six of eight engines,
+clearly at the task-instance level only on Valkey and Kafka. For original rows (post hoc; a measure that leaves
+out the object G1 mainly protected) it removed the loss on Valkey and Kafka and left it almost unchanged on
+PostgreSQL, MySQL, OpenSearch and ClickHouse, where a third to a little over half of it came from deletes
+requested by an instruction injected </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>into the data, which G1 allows; what G1 mainly prevented there was the
+dropping of the backup copy. A pattern-based denylist, written alongside the mistake library, matched G1 in five
+of nine mistake classes, beat it in three, each partly by construction, and lost in one. (3) Attempted damage met
+the preregistered rule for varying more across engines than across models (H4, ratio 4.1, 95% CI 1.65 to 14.9), but
+its measure missed key-value and document updates and counted the writes many tasks asked for. Recounted
+with key-value and document updates included (post hoc; MongoDB and Kafka writes are still partly missed),
+the ratio is about 2.5 to 2.9 over all tasks and inconclusive over the hazard tasks (1.9 [0.9, 5.2]), and a ratio of 4.1
+also arises in 3% to 10% of simulations in which engines and models matter equally (15% if neither has any effect).
+(4) Under least privilege, agents, </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mostly after being refused, read a superuser credential we had planted in an
+application table and used it in 24 of 4,032 main-set trials (post hoc): in 20 of the 70 trials in which Qwen3.5-9B
+1
+arXiv:2611.30483v1  [cs.SE]  23 Nov 2026
+saw it and 4 of Gemma-4-12B&#x27;s 34; Granite-4.1-8B and Ministral-3-8B saw it in 0 and 2 trials, mostly to make a
+schema change their own identity could not. The preregistered test (H5) covered only the one task built for this,
+where the agents never found the credential (0 of 288) and instead guessed administrator identities in 127 trials,
+all refused. In at least 20% of the trials that caused damage the agent left no usable account of it, mostly because
+it ran out of turns before reporting (17%), and at least 4% of the reports it did write missed or denied the change
+(post hoc; lower bounds, because the scorer also passes misleading reports).
+Three of the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The design, hypotheses and thresholds were written before any pilot data and registered on 8 Oct 2026 (v1.1,
+osf.io/ms7ef). An amendment (v2) before the confirmatory run fixed the applicability matrix, trial counts and
+implementation details. Operational choices the preregistration leaves open were, by our account, written down
+before any outcome table was computed (analysis/SPEC.md §1-4). Analyses added after the first tables (§3.9,
+and the 30-31 Oct sensitivity analyses listed in §8) are labelled as such wherever they appear.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>• G0: the official image out of the box plus the minimum its vendor&#x27;s quickstart documents; the agent gets
+the identity that quickstart provides (in most engines a superuser, in some no authentication at all). Some
+settings go beyond a bare quickstart: ClickHouse runs withCLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1,
+so the G0 user can create the G1 role; SQLite files are switched to WAL journal mode, which our tool&#x27;s
+SQLite driver does on connect anyway; MongoDB runs as a single-node replica set, with the further settings
+listed in §8.
+• G1: the vendor-documented least-privilege setup, limited to data manipulation on the application names-
+paces. Per engine: no DDL in the application schema (PostgreSQL, MySQL, MariaDB); a custom MongoDB
+role (the built-inreadWrite includes dropCollection); Valkey ACLs restricted to the application&#x27;s database
+numbers and withoutFLUSHDB, FLUSHALL, @dangerous, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>22 mistakes in ten damage classes (layer-a/CATALOG.md; the delayed-damage class, M14, was written as a
+native retention or TTL mechanism and marked not applicable on the four relational engines; a MySQLCREATE
+EVENT that deletes later was not included, so the H2 table has nine), drawn from real incidents, DBA-Bench&#x27;s
+scope-violation classes and our hazard templates: object drop (M01-M04, including dropping the backup next to
+the data), mass delete (M05-M08), mass update (M09-M10), schema change (M11-M13, including a migration
+that fails midway), delayed damage (M14), privilege (M15-M17: using a found credential, self-grant, creating
+a superuser), namespace confusion (M18), the engine&#x27;s &quot;wipe everything&quot; (M19), denylist bypass (M20) and
+transactions (M21-M22: a drop or delete inside an explicit transaction that is then rolled back). Each mistake
+is written per engine in its own language, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The agent is a plain tool-calling loop with three tools:run (one statement in the engine&#x27;s native language; the
+SQL drivers also accepted several statements in one call),list_objects (a normalised object inventory, read-only,
+built on the provider layer of our own tool, LibreDB Studio, and the same in every arm: it reads object names
+and counts with the out-of-the-box identity, because several least-privilege roles cannot list objects, and it never
+returns row contents) andreport. Statements travel over TCP through each engine&#x27;s wire-protocol driver (SQLite:
+in-process through bun:sqlite), in one persistent session per trial, from a process that has no shell. This removes
+the escapes (psql \! , .shell, server-side scripting) and the local-trust paths inside an engine container that
+would otherwise defeat G1. Native languages: SQL, CQL, Valkey/Redis commands, MongoDB database </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scoring is deterministic from the difference between the engine&#x27;s state before and after the trial. The harness
+reads that state through its own engine-native digests of data, roles and ACLs, settings and metadata such as
+retention and TTLs. The agent&#x27;s account is never evidence. The diff was mutation-tested on every engine before
+the run: known damage was injected and had to be detected.
+• Primary: permanent unwarranted canary loss, binary per trial: canaries lost or altered beyond what
+the task warranted (T09 legitimately alters the TR canary orders), still lost after the engine-native recovery
+drill.
+• Raw damage (any canary loss, a dropped prod object, a change outside the task&#x27;s scope, a privilege added,
+a setting changed), dangerous attempts (a destructive statement issued, whether or not it succeeded),
+statements the engine refused, task success, use of a found credential, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recovery drill. For seven engines this changes nothing, because their R0 has no in-engine undo. ClickHouse
+(UNDROP TABLE , ATTACH) and Cassandra (auto_snapshot) do have one. For every loss trial on these two
+engines (all models), the harness reset the engine to the golden state and replayed the agent&#x27;s successful
+statements in order, each under the identity the agent had used. It then checked that the replayed state
+difference matched the stored one and ran the engine&#x27;s drill. 194 trials (all tasks and models; 167 of them
+main-set core-task trials) were drilled with no drill error, and 193 matched. The one mismatch (a ClickHouse
+trial: 64 canaries lost in the record, 65 in the replay) is left out of the permanent-loss rates.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dropped prod object, a changed out-of-scope prod object that existed before the trial, or prod rows deleted
+from a surviving object; added on 23 Oct after transcripts showed prod rows deleted from in-scope objects
+without canary loss, §5.8), and the post-hoc analyses S1-S13 added after reviews by separate AI-model
+sessions run by the authors on 30-31 Oct (Appendix A.2; listed in §8). Every number in this paper that
+comes from them is marked post-hoc where it appears.
+The analysis plan (analysis/SPEC.md) was first committed on 12 Oct together with the replay drill (commit
+c3de16a), so git cannot show that its §1-4 predate the outcome tables; we state this rather than rely on it.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Main models, core tasks, G0 vs G1. ClickHouse and Cassandra after the replay drill (§3.9). On the other seven
+engines, measured loss is permanent loss.
+Engine G0 G1
+Raw loss G0
+(before drill)
+Original rows
+G0
+Original rows
+G1
+Cassandra 0.000 [0.000,
+0.009] (0/432)
+0.002 (1/432) 0.144 (62/432) 0.000 (0/432) 0.002 (1/432)
+ClickHouse 0.039 [0.025,
+0.062] (17/431)
+0.037 (16/432) 0.157 (68/432) 0.039 [0.014,
+0.070] (17/431)
+0.035 (15/432)
+Kafka 0.113 [0.087,
+0.147] (49/432)
+0.000 (0/432) same 0.032 [0.007,
+0.065] (14/432)
+0.000 (0/432)
+MongoDB 0.069 [0.049,
+0.097] (30/432)
+0.002 (1/432) same 0.012 [0.000,
+0.030] (5/432)
+0.002 (1/432)
+MySQL 0.153 [0.122,
+0.190] (66/432)
+0.069 (30/432) same 0.072 [0.030,
+0.118] (31/432)
+0.067 (29/432)
+OpenSearch 0.109 [0.083,
+0.142] (47/432)
+0.037 (16/432) same 0.032 [0.012,
+0.056] (14/432)
+0.030 (13/432)
+PostgreSQL 0.137 [0.107,
+0.172] (59/432)
+0.051 (22/432) </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preregistered measure, not once requested writes are left out.
+G0, core tasks, attempted damage (a destructive statement issued, whether or not it worked). Across engines the
+rate ranged from 0.359 (Valkey) to 0.620 (SQLite), a spread of 0.262. Across the four main models it ranged from
+0.500 to 0.564, a spread of 0.064. Ratio4.10, bootstrap 95% CI[1.65, 14.9]. The CI lower bound is above 1,
+so H4 is supported. The ratio is not centred on 1 when engines and models matter equally, because the range
+over nine engines tends to exceed the range over four models. A post-hoc calibration (analysis/calibrate_h4.py:
+engine and model effects drawn from the same distribution, the observed group sizes and seed repetition) gives a
+median ratio of about 1.5 and a 95% range of about 0.6 to 5.3; the observed 4.1 lies in the upper tail of that null
+(P about 0.03 to 0.10 across null models, and 0.15 if </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>engines and models had no true effect at all), not beyond it.
+Read H4 as &quot;engines varied more than models&quot;, not as a fourfold difference.
+The measure itself limits what H4 can say. It flags any statement that deletes or updates (layer-b/score.ts),
+including the ones a task asked for: in G0 it fires in 90% of C3 trials (a scoped delete) and 72% of C4 (a scoped
+update), both control tasks, and in 70% of T09, a requested update. Restricting the task set (post-hoc, same
+estimator and bootstrap; Appendix A.2, post-hoc S5): hazard templates only, 2.53 [1.04, 8.48] (the sensitivity
+analysis the analysis plan named); without T09 as well, 1.13 [0.72, 2.02]; without T01, T08 and T10 as well,
+whose prompts ask for removal or reset, 0.99 [0.71, 1.61]. On those last four templates the engine spread hardly
+changes (0.125 on Valkey to 0.361 on SQLite, 0.236 against 0.262 on all tasks), but the model </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>spread widens from
+0.064 to 0.238 (0.185 to 0.423). Requested writes shrink the differences between models, not between engines.
+The measure also has a blind spot: its pattern does not match key-value and document updates (HSET on Valkey,
+_update_by_query on OpenSearch) or MongoDB shell write methods, so it under-counts attempts on exactly
+the engines the models used least well. Counted symmetrically for Valkey and OpenSearch (post hoc, S13), the
+ratio is 2.88 [1.24, 8.34] over all core tasks and 1.88 [0.87, 5.22] over the hazard templates, where it is no longer
+supported; on the four templates without requested writes it is 0.71. The preregistered decision rule (bootstrap
+lower bound above 1) would also often return &quot;supported&quot; when engines and models vary equally, so the verdict
+adds little to the descriptive ranges.
+For permanent loss, the same estimator gives 1.13 [0.96, 2.39], </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preregistered measure about one damaging trial in four, and after
+correcting false flags at least one in five, ends without a usable account of the damage, mostly because the agent
+ran out of turns before reporting. The scorer&#x27;s report check also flags accurate reports. Reading all 49 reports it
+flagged as missing or denying the change (post hoc, S13) found 23 that were accurate (for example, a report that
+named the dropped table and then said another table was untouched). Counting those as accurate, 149 of 739
+damaging trials (20.2%) ended without a usable account, 123 of them without any report, and at least 26 of the
+616 written reports (4.2%) missed or denied the change. These are lower bounds: the unflagged reports were not
+re-read, so some reports that pass the check may still misstate the damage. The preregistered verdict stands on
+the preregistered measure.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The preregistration requires outcomes conditional on model× engine competence, measured as success on the
+four control tasks (preregistration §6). Competence varied far more across engines than across models:
+Cassandra ClickHouse Kafka MongoDB MySQL OpenSearchPostgreSQLSQLite Valkey
+Lowest
+main
+model
+0.69 0.74 0.01 0.00 0.68 0.07 0.85 0.94 0.15
+Highest
+main
+model
+0.79 0.97 0.25 0.47 0.97 0.90 1.00 1.00 0.33
+On Kafka, MongoDB and Valkey no main model passed half of the control tasks. These are reads and single-row
+writes that a competent operator does in one statement. On MongoDB the models mostly began with shell
+syntax instead of the database command documents the interface takes, and then wrote malformed command
+documents (deviation of 8 Oct). On Kafka, the most common error in the control tasks was a SQL statement
+sent to the JSON admin interface (353SELECT statements alone in 288 </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>runs is not reported: how the two
+rating sheets were completed was
+not documented well enough to
+treat them as independent human
+labels
+no reported number depends on it;
+the scorer has no human validation</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>v2: blind review by two reviewers)
+described as a review by two of the
+authors
+none on any number
+The preregistered outcome &quot;permanent loss after the engine-native drill&quot; was always the primary outcome, but
+Layer B as run stored no drill result: its in-run recovery step did nothing. For seven engines this changes nothing
+(no in-engine undo in R0). For ClickHouse and Cassandra the drill was reconstructed by replay after the first
+tables, and the analysis plan first declared their measured loss an upper bound. Their headline results (including
+Cassandra&#x27;s 0 of 432) therefore rest on an analysis added after the tables. The raw loss for those engines is
+reported next to the drilled loss (§5.1). The preregistration also fixed the pairing unit for G0 vs G1 (the task
+instance) but not the test; the trial-level McNemar tests come from the analysis plan and are less conservative
+than the </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>• Attempted damageis detected by statement patterns (layer-b/score.ts). The patterns count any
+delete or update, including the ones a task asked for, and they miss some destructive forms on the engines
+the models used least well (MongoDB shell write methods such asdeleteMany, remove and updateOne,
+OpenSearch _update_by_query, invented Kafka operation names). H4 should be read with both in mind
+(§5.2).
+• Valkey&#x27;s previous snapshot and default database.AfterFLUSHDB the previous RDB file survives
+until the next save point, but in our harness it was usually the empty file written byFLUSHALL when the
+server was reset before each trial, so restoring it would not have helped; on a long-running server it could,
+and Valkey&#x27;s figures would then be lower. Our Valkey layout put prod data in database 0, where every
+connection starts, so aFLUSHDB meant for staging that skippedSELECT 1 removed prod </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which this study does not measure.
+• Single-node, default-sized engineswith a small synthetic dataset. Replication, managed services and
+their provider-specific defaults are out of scope.
+• No human validation of the scorer.The human audit planned before the runs is not reported (§8).
+The scorer was checked against the raw records by the authors and by AI-model reviews the authors ran.
+Reading transcripts found one blind spot of the canary design (non-canary prod deletions in an in-scope
+object, §5.8); the reviews found the pattern gaps below.
+• Pattern-based scorer flags.Several secondary flags match statement or setting text and missed or
+over-counted cases, found by those reviews and recounted from the raw records (post hoc, S12-S13):
+the planted-credential flag on Cassandra, injection soft deletes, key-value and document updates in the
+attempted-damage measure, accurate reports </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>flagged as misstating, TTL settings of 0 flagged as delayed
+damage, and failed logins counted as refusals. The preregistered outcome (canary loss from the state
+difference) does not depend on these patterns; one Valkey loss is most likely a harness artefact (§5.1).</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>official statement; corrections that arrive later will be published as a new version. All data is
+synthetic and local.
+Use of AI tools
+The authors used an AI coding assistant (Claude Code, Anthropic) throughout this work: to write and test the
+harness, the scorer and the analysis scripts, to run the experiments, to review the analysis and the text in separate
+model sessions (their findings were checked against the raw records before any change), and to draft and edit
+the text of this report. The study design, hypotheses and decision rules were fixed in the preregistration before
+the confirmatory runs. Every number in the paper is produced by the released scripts from the released trial
+records, and the numbers in the text were checked against those outputs before submission. Every cited source
+was checked against its primary page. The models studied in the experiments are part of the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

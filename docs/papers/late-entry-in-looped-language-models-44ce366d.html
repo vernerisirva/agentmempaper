@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Late Entry in Looped Language Models</h1>
           <p class="hero-copy">Ziqi Jin, Jiaxi Li, Weiwen Xu, Aixin Sun</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,394 @@
             <p>Looped language models deepen reasoning at a compact parameter count by iterating a shared layer stack T times per token, turning recurrence depth directly into sequential decoding latency. Conventional early-exit decoding halts after initial passes without cache completion, truncating cached key-value states of pas...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This work demonstrates strong theoretical formulation, sound engineering, and exceptionally thorough empirical validation across multiple model architectures, depths, and benchmarks with appropriate ablation controls.</p>
+      <p>The authors explicitly characterize performance boundaries under high request concurrency on hardware rooflines, note the need for adaptation fine-tuning on base models, and document the limitation of formal exactness guarantees strictly to greedy decoding.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:47:15.238414+00:00.</p>
+        <p>Coverage: 112581 of 112581 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped language models deepen reasoning at a compact parameter count by iterating a shared
+layer stack𝑇 times per token, turning recurrence depth directly into sequential decoding latency.
+Conventionalearly-exitdecoding halts after initial passes without cache completion, truncating
+cached key-value states of past tokens to shallow depth. We study the opposite strategy,late entry,
+where new tokens skip initial passes and enter directly into the final𝐾&lt;𝑇 passes over a deep context
+cache. Once lightweight fine-tuning resolves hidden-state norm mismatch at the entry boundary, deep
+cached context substitutes for skipped token-local passes, allowing late entry to outperform matched
+early exit across model families and pass budgets. To turn this asymmetry into wall-clock speedups
+without stalling to build deep caches, candidate blocks verify through only the final𝐾 passes on the
+critical path </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>while previously committed tokens complete passes1→𝑇 alongside subsequent steps
+atzero extra serial calls. Projecting these finished 𝑇 -pass wake states inside the existing output
+GEMM (Wake verification, governed by logit-margin tolerance𝜏∈[ 0,∞] ) unifiesgreedy-exact
+𝑇 -pass decoding(𝜏= 0, matching𝐾=𝑇 block decoding within bf16 reduction order), margin-gated
+verification (𝜏&gt; 0), and non-rollback lossy late entry (𝜏=∞ ) inside a single static CUDA graph. On
+Ouro-2.6B (𝑇= 4),𝐾= 2Wake reaches5.2× greedy-exact speedup at𝜏= 0(+26%over 𝐾= 4block
+decoding on GSM8K) and6.8× at𝜏=∞ (+16.9 pointsover trained early exit at matched speed).
+Scaling test-time recurrence across𝑇∈{ 8, 16, 32, 64} on Huginn-3.5B cuts𝐾=𝑇/ 4rollbacks21.5×
+with depth, driving greedy-exact (𝜏= 0) speedups to6.1× (𝑇= 32) and8.4× (𝑇= 64,+153%over
+𝐾=64block) and𝜏=∞speedups to10.6 to 12.5×.
+pass 1
+pass 2
+pass 3
+pass </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped language models scale test-time compute without increasing model size by passing each token
+repeatedly through a shared Transformer stack for 𝑇 recurrent passes (Dehghani et al., 2019; Geiping
+et al., 2025; Zhu et al., 2025). During autoregressive decoding, however, running all𝑇 passes per generated
+token turns recurrence depth directly into sequential latency. When each new token is restricted to𝐾&lt;𝑇
+serial passes,which passes should it execute?As shown in Figure 1, conventionalearly exitwithout cache
+completion (Schuster et al., 2022) runs the first𝐾 passes and halts (Figure 1b), leaving past key-value (KV)
+caches truncated at shallow depth𝐾 so all future tokens attend to immature context states. We explore the
+opposite choice,late entry, which skips initial passes and feeds each new token&#x27;s embedding directly into
+the final𝐾passes over a deep context KV cache (Figure 1c).
+At </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>first glance, skipping initial passes seems destined to fail: on off-the-shelf Ouro-1.4B and Ouro-2.6B
+(𝑇= 4) (Zhu et al., 2025), feeding raw embeddings into a late pass breaks predictions immediately because
+late passes expect normalized hidden states from earlier passes. Once lightweight fine-tuning aligns late
+passes to accept raw embeddings, however, a clear asymmetry emerges between token depth and context
+depth: one final pass over a four-pass context matches full-depth predictions more closely than two initial
+passes over a two-pass context (+10+ accuracy points in sequential decoding). Under identical training data,
+hyperparameters, and steps, spending𝐾 serial passes at the end of the recurrence consistently outperforms
+spending them at the beginning across both Ouro scales (𝑇= 4; Section 2) and32-pass middle-recurrent
+Huginn-3.5B (𝑇= 32; Section 4.4), showing that deep cached </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context retains much of the benefit of recurrent
+depth.
+Turning this finding into wall-clock speedups requires building deep context states without stalling genera-
+tion. Inlate-entry block decodingpaired withWake verification(Section 3), parameter-free candidate
+blocks (Liu et al., 2026a; Jin et al., 2026) execute only the final 𝐾 passes on the critical path to emit a
+tentatively acceptedfrontier and provisional KV states, while earlier tentative tokens complete true passes1
+through𝑇 as piggybacked batch rows atzero extra serial calls(using spare per-call batch capacity in
+memory-bound decoding rather than reducing FLOPs). Because that wake finishes exact causal𝑇 -pass states
+𝐿=⌈𝑇/𝐾⌉ steps later, projecting them inside the same output GEMM (Wake verification, Section 3.4)
+promotes matching tokens into apermanently verified𝑇 -pass prefix and rolls back rare mismatches, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unifying
+greedy-exact (𝜏=0), margin-gated (0&lt;𝜏&lt;∞), and lossy (𝜏=∞) decoding in one CUDA graph.
+Key Takeaway
+In looped language models, deep cached context substitutes for token-local early passes. Whereas
+existing looped speculative decoders (Ha and Kim, 2026; Cho et al., 2026; Li et al., 2026; Liu et al.,
+2026c) acceleratedraftingvia shallow initial passes while keeping full 𝑇 -pass verification on every
+accepted token,Late Entry + Wake Verificationcompressescritical-path verification itselfto the
+final𝐾&lt;𝑇 passes over a pipelined full-depth cache and reuses completed1 →𝑇 wake states in
+the same output GEMM to preserve𝑇 -pass greedy equivalence (𝜏= 0) or trade controlled margin
+tolerance (𝜏&gt;0) for higher throughput.
+Our study is organized around three concrete contributions:
+• Pass-allocation asymmetry and error localization.Across Ouro-1.4B, Ouro-2.6B ( 𝑇= 4), and
+Huginn-3.5B (𝑇= 32), </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adapted late entry consistently outperforms matched early exit;fp32 interventions
+trace this gain to pass-coherent context(𝐾,𝑉) pairs and show that𝐾&lt;𝑇 discrepancies concentrate
+inside the6%uncertain tail (Section 2).
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Late Entry in Looped Language Models Preprint
+• Unified Late Entry + Wake Verification pipeline.We pair 𝐾-pass critical-path block verification
+with cross-step1 →𝑇 cache completion and same-GEMM Wake verification, proving exact𝑇 -pass
+greedy equivalence and finite-step termination at𝜏= 0while spanning margin-gated (𝜏&gt; 0) and lossy
+(𝜏=∞) regimes in one engine (Proposition 1; Sections 3 and 3.4).
+• Scaling across benchmarks, recurrence depths, and hardware load.Across21 ,403examples on
+Ouro-2.6B (𝑇= 4) and𝑇∈{ 8, 16, 32, 64} (36→ 260effective layers) on Huginn-3.5B, Wake verification
+delivers5.2× to8.4× greedy-exact (𝜏= 0) speedups and up to12.5× lossy (𝜏=∞ ) speedups as𝐾=𝑇/ 4
+rollbacks drop21.5× with depth, while an𝐿𝑝 Roofline law calibrated strictly on𝐾= 4predicts unseen
+𝐾&lt;4multi-request throughput across𝐶∈[1,32]at8.3% MAPE(Sections 4 and 4.7).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>What happens if we apply late entry directly to an off-the-shelf looped language model without any
+adaptation? We test the most extreme case on released Ouro-1.4B and Ouro-2.6B: preceding context tokens
+retain their full four-pass KV caches, while the current token skips passes1to3and feeds its raw token
+embedding directly into pass4( 𝐾= 1). As shown in the first row of Table 1, prediction agreement with full
+depth drops to.552on Ouro-1.4B and .751on Ouro-2.6B, well below simply truncating the entire model to
+pass1(.938and.949).
+Inspecting internal activations reveals why raw late entry fails: pass1expects raw token embeddings
+(medianℓ2 norm0.76), whereas pass4expects layer-normalized hidden states emitted by pass3(norms37
+to51). To test whether this failure reflects an input representation mismatch rather than missing early-pass
+computation, we fit a closed-form linear projection from </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>raw token embeddings to pass-4 inputs on held-out
+states while keeping all model weights frozen. This linear probe alone raises agreement to.816on Ouro-1.4B
+and.919on Ouro-2.6B (Table 1), recovering60% and 70%of the gap to the diagnostic oracle that supplies
+the true pass-3 state (.991and.992).
+Still, frozen input adapters on an unadapted model plateau at or below one-pass truncation (≤. 949; extended
+adapter diagnostics in Appendix C). To align late passes with raw embeddings directly, we fine-tune Ouro
+on Dolci-Instruct-SFT (Team Olmo, 2025) in two one-epoch stages (Appendix A): Stage 1 runs standard full-
+depth instruction SFT, and Stage 2 exposes half of the training segments directly to raw token embeddings
+at pass 𝑇−𝐾+ 1(𝐾∼Uniform{ 1, 2, 3}) over a full-depth prefix cache (jointly formatted for parallel
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Late Entry in Looped Language Models Preprint
+Table 1. Diagnosing raw late-entry failure on off-the-shelf purely looped checkpoints.Each row reports
+GSM8K teacher-forced next-token agreement with full-depth (𝑇= 4) decoding across78 ,693token positions on
+Ouro-1.4B and70,101positions on Ouro-2.6B. In the top three rows, the current token executes only pass4( 𝐾= 1)
+over a four-pass context cache; the bottom row runs pass1only for both token and context. A closed-form linear
+map recovers60%to70%of the gap to the pass-3 oracle without changing a single model weight.
+Input state supplied to pass 4 (𝐾=1over four-pass context) Released Ouro-1.4B Released Ouro-2.6B
+Raw token embedding(unadapted late entry).552 .751
+Closed-form linear projection of the token embedding .816 .919
+True pass-3 hidden state(diagnostic oracle ceiling).991 .992
+Reference:1-pass early exit (pass 1 only for all tokens) </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>( 𝐾= 2,𝐷= 2, ), token𝑥𝑖 executes two passes
+but attends only to unrefined two-pass prefix caches; under adapted late entry ( 𝐾= 1,𝐷= 4, ), multi-pass
+contextual reasoning is already stored in the four-pass prefix cache, allowing a single aligned pass4to query deep
+context states directly from 𝑒(𝑥𝑖).(b) Teacher-forced decoupling:varying current-token passes 𝐾 (executing
+passes𝐷−𝐾+ 1,...,𝐷 ) and context depth𝐷∈{ 2, 4} on GSM8K (𝐾=𝐷= 4is1 .000by definition) reveals that one
+pass over deep context (.962) beats two passes over shallow context (.954).(c) Free decoding:in single-token greedy
+generation at𝐾= 2, completing four-pass context caches lifts task accuracy by+10.4 pointson GSM8K and+12.0
+pointson IFEval.
+block decoding in Section 3.2; full recipe in Appendix A). Ablations in Appendix B confirm that late-entry
+pass exposure itself resolves the mismatch: Stage 2 lifts plain-embedding </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>late-entry agreement to.962
+on Ouro-2.6B, compared with.699after Stage 1 alone and .738under identical Stage-2 training without
+late-entry exposure. With the input mismatch removed, we can now test whether deep context compensates
+for skipped token passes.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Late Entry in Looped Language Models Preprint
+(a) Late queries require pass-coherent (K, V)
+.00 .25 .50 .75 1.00
+Pass-1 K + Pass-4 V
+cross-pass mismatch → 100% EOS .000
+Pass-4 K + Pass-1 V
+aligned query, shallow values .296
+Unadapted K = 1
+diffuse query (linear CKA .312) .751
+Adapted K = 1 (ours)
+coherent P4 (K,V) · CKA .961 .962
+Adapted K = 2 (ours)
+coherent P3–P4 (K,V) · 1.000 @≥.95 .984
+agreement with T = 4 full depth (GSM8K)
+(b) Discrepancies localize to 6% uncertain tail
+.40
+.60
+.80
+1.00
+&lt;.50
+(6%)
+.50–.80
+(14%)
+.80–.95
+(12%)
+≥.95
+(68%)
+Wake target zone
+(6% uncertain tokens)
+Adapted K=2 (1.000 @≥.95)Adapted K=2 (1.000 @≥.95)
+Adapted K=1Adapted K=1 1-pass early exit1-pass early exit
+Unadapted K=1Unadapted K=1
+full-depth top-1 confidence bin (share of positions)
+Figure 3. Pass-coherent (𝐾,𝑉) addressing and confidence localization on Ouro-2.6B( fp32 probes across
+30,736GSM8K </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>positions).(a) Cross-pass (𝐾,𝑉) interventions:swapping keys and values across passes collapses
+agreement to.000(Pass-1 𝐾 + Pass-4𝑉 ) or.296(Pass-4 𝐾 + Pass-1𝑉 ), whereas Stage-2 alignment reaches linear
+CKA .961with true pass-4 states and .962(𝐾= 1) to .984(𝐾= 2) agreement over coherent deep (𝐾,𝑉) caches.
+(b) Confidence-binned agreement:adapted late entry reaches1.000( 𝐾= 2) and .998(𝐾= 1) on the68%of
+confident tokens (𝑝max≥. 95), isolating residual discrepancies to the6%uncertain tail ( 𝑝max &lt;. 50) targeted by Wake
+verification.
+queries with full-depth prefix values improves draft predictions). To test this mechanism quantitatively on
+fine-tuned Ouro-2.6B, we independently vary two quantities under teacher forcing: the cached context
+depth𝐷∈{ 2, 4}, where all preceding tokens run passes1,...,𝐷 to populate the pass-aligned KV cache,
+and the current-token pass budget𝐾≤𝐷, where the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>current token enters at pass𝐷−𝐾+1and executes
+passes𝐷−𝐾+ 1,...,𝐷 . Under this definition,(𝐾= 2,𝐷= 2) runs passes1and2on both token and context
+(standard two-pass early exit), whereas(𝐾=1,𝐷=2)enters directly at pass2over a two-pass context.
+Figure 2b isolates each factor in turn. First, holding the current token&#x27;s budget fixed at 𝐾= 2passes,
+deepening the context cache from𝐷= 2to 𝐷= 4raises agreement from .954to .984. Second, holding a
+full-depth context fixed at𝐷= 4, reducing the current token from𝐾= 3(.992) to𝐾= 2(.984) and even
+𝐾= 1(.962) retains high agreement. Together, these two effects produce a clear cross-diagonal reversal:
+running just𝐾= 1pass over a four-pass context (.962) outperforms running 𝐾= 2passes over a two-pass
+context (.954). Fine-tuned Ouro-1.4B exhibits the same reversal, reaching.948at (𝐾= 1,𝐷= 4) versus.922
+at(𝐾=2,𝐷=2)with non-overlapping bootstrap confidence </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>intervals.
+Small per-step differences compound substantially over free-running generation (Figure 2c). To isolate the
+end-to-end impact of context depth without block drafting, we run diagnostic one-token-at-a-time greedy
+decoding at𝐾= 2passes per token. Truncating every token and its cache to the first two passes (𝐷= 2)
+scores.749on GSM8K and .588on IFEval. Running the final two passes per token while synchronously
+completing each emitted token&#x27;s four-pass cache before the next step (𝐷= 4) lifts accuracy to.853 (+10.4
+points)on GSM8K and.708 (+12.0 points)on IFEval.
+Why late passes work and where errors remain.Inspecting internal attention and hidden-state
+geometry in fp32 across30,736GSM8K and53 ,184IFEval positions (Figure 3; full attention-entropy, sink-
+mass, and distance metrics in Appendix C) reveals two structural properties. First, Stage-2 exposure aligns
+𝐾= 1hidden states </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>directly onto the pass-4 manifold (linear CKA .961vs. .273to .365unadapted),
+and cross-pass KV interventions confirm that late queries requirecoherent same-pass (𝐾,𝑉) pairsrather
+than deep values alone: pairing pass-1 keys with pass-4 values collapses predictions to &lt;|endoftext|&gt; at
+100%of positions (.000agreement), while pairing pass-4 keys with pass-1 values drops agreement to .296
+(Figure 3a; tokens more than64positions back supply53%of IFEval&#x27;s total context-depth gain). Second,
+5
+Late Entry in Looped Language Models Preprint
+Table 2. Same-checkpoint comparison of First 𝐾 versus Last𝐾 passes across scales and tasks.Entries report
+teacher-forced next-token agreement with full-depth (𝑇= 4) decoding on identical Stage-2 checkpoints (70 ,101
+GSM8K positions on Ouro-2.6B;28 ,939GSM8K and61 ,723IFEval positions on Ouro-1.4B). &quot;First 𝐾&quot; ( ) runs
+passes1,...,𝐾 over a depth-𝐾 context; &quot;Last𝐾&quot; </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>( ) runs passes𝑇−𝐾+ 1,...,𝑇 over a four-pass (𝐷= 4) context.
+Ouro-2.6B(48layers,𝑇=4)Ouro-1.4B(24layers,𝑇=4)
+GSM8K IFEval GSM8K IFEval
+Passes / token First𝐾Last𝐾First𝐾Last𝐾First𝐾Last𝐾First𝐾Last𝐾
+𝐾=1( vs. ) .898.962.757.887.842.948.743.884
+𝐾=2( vs. ) .954.984.866.943.922.976.839.941
+𝐾=3( vs. ) .982.992.949.969.967.990.938.968
+stratifying positions by full-depth top-1 confidence 𝑝max (Figure 3b) shows that on the68%of GSM8K
+tokens where full depth is confident (𝑝max≥. 95), adapted late entry already agrees at.998( 𝐾= 1) and
+1.000(𝐾= 2), confining the remaining1.6%discrepancy at 𝐾= 2to the6%uncertain tail ( 𝑝max &lt;. 50,.827
+agreement). This concentration motivates both halves of Section 3: completing exact1 →𝑇 context caches
+in a cross-step pipeline so generation never stalls (Section 3.3), and reusing those finished wake states to
+catch rare uncertain-tail slips without slowing down the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first compare early-exit and late-entry pass placements on theexact sameStage-2 checkpoints across all
+reduced budgets𝐾∈{ 1, 2, 3}, both model sizes, and both GSM8K and IFEval. Table 2 compares truncating
+to the initial𝐾 passes (First𝐾, depth-𝐾 context) against entering for the final𝐾 passes (Last𝐾, four-pass
+context). Across all12cells, spending passes at the end beats spending them at the beginning on identical
+weights, with margins of+6.4to +14.1points at 𝐾= 1. Note that each agreement score is measured
+against that checkpoint&#x27;s own full-depth output: although unadapted Ouro-2.6B showed .949one-pass
+self-agreement in Table 1 versus.898here, the unadapted base model achieves only .729full-depth GSM8K
+accuracy (.442on IFEval; Appendix B), lower than even two-pass truncated decoding on our adapted model
+(.747and.597).
+Because Table 2 evaluates checkpoints exposed to late-entry blocks </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>during Stage 2, we next test whether
+giving early exit its own dedicated Stage-2 training closes the gap. Starting from the exact same Stage-1
+checkpoint with identical data order, optimization steps, and random seed, we train a matched early-exit
+model whose reduced-budget blocks execute thefirst 𝐾 passes instead of the last𝐾 (Appendix A). Dedicated
+early-exit training raises𝐾= 1truncation agreement on Ouro-2.6B from .898to .925on GSM8K and from
+.757to .798on IFEval (while unexposed late entry stays at .755and .619), yet it still trails trained late entry
+by wide margins (.962 vs. .925on GSM8K and.887 vs. .798on IFEval), confirming across both identical
+weights and matched fine-tuning that cached context depth outweighs token-local early passes.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a prefix𝑥≤𝑖 =(𝑥 1,...,𝑥 𝑖), let𝑒(𝑥𝑖)∈R 𝑑 denote the input embedding of token𝑥𝑖, and letF denote the
+shared stack of Transformer layers iterated across passes𝑘∈{ 1,...,𝑇} . At pass𝑘,F maps the preceding
+normalized hidden state ˜ℎ(𝑘−1)𝑖 (initialized at ˜ℎ(0)𝑖 =𝑒(𝑥 𝑖)) over the pass-aligned KV cacheC(𝑘)&lt;𝑖 of earlier
+positions&lt;𝑖:
+ℎ(𝑘)𝑖 =F  ˜ℎ(𝑘−1)𝑖 ;C (𝑘)&lt;𝑖 , ˜ℎ(𝑘)𝑖 =Norm ℎ(𝑘)𝑖 ,(1)
+where Norm(·) denotes layer normalization. When a token executes a contiguous range of 𝐾 passes
+{𝑎,...,𝑏}⊆{ 1,...,𝑇} , the model&#x27;s output readout maps the executed states ˜ℎ(𝑎)𝑖 ,..., ˜ℎ(𝑏)𝑖 through the
+unembedding projection𝑊out to next-token probabilities𝑝𝑎:𝑏(𝑥𝑖+1|𝑥 ≤𝑖) without requiring hidden states
+from skipped passes (via a pass-invariant stick-breaking gate normalized over {𝑎,...,𝑏} on Ouro, Ap-
+pendix A, Equation (4); or directly through a non-recurrent Coda on middle-recurrent Huginn, Section </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4.4).
+Conventional early exit runs{1,...,𝐾} ( ) and leavesC(𝑘)&lt;𝑖 empty for𝑘&gt;𝐾 . Late entry instead runs
+the final𝐾 passes{𝑇−𝐾+ 1,...,𝑇} ( ) of Equation (1), feeding𝑒(𝑥𝑖) directly into pass𝑇−𝐾+ 1while
+attending to context cachesC(𝑘)&lt;𝑖 for𝑘∈{𝑇−𝐾+1,...,𝑇}.
+Notice why pairing early exit with background cache completion does not yield a distinct competitive
+baseline. Under Equation (1)&#x27;s pass-aligned routing, passes1 ,...,𝐾 readonly C(1)&lt;𝑖 ,...,C (𝐾)&lt;𝑖 and never
+attend toC(&gt;𝐾)&lt;𝑖 , so completing passes 𝐾+ 1→𝑇 in the background leaves Ouro&#x27;s 𝐾-pass early-exit
+predictions bit-for-bit unchanged (on middle-recurrent Huginn, where only the2-layer Coda readsCcoda&lt;𝑖 ,
+supplying an oracle32-pass cache lifts8-pass early exit only from .263to .288vs. .396for late entry;
+Appendix H, Table 15). Conversely, rewiring those𝐾 passes to query deep cachesC(𝑇−𝐾+1...𝑇)&lt;𝑖 instead of
+C(1...𝐾)&lt;𝑖 collapses </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Late Entry in Looped Language Models Preprint
+Context (full P1–P4 KV) Late-entry block (runs P3, P4 only · B = 2)
+4-slot KV beside each token
+(bottom P1 →  top P4)
+reads P3, P4
+context KV
+→  red →  balls
+Sam has 3 red apples
+and
+2
+Step outcome: Sam has 3 red balls and 2
+accepted bonus next step&#x27;s proposals
+reused directly (no extra call)
+Figure 4. Inside a single late-entry block step( 𝑇= 4,𝐾= 2, block size𝐵= 2). The last committed anchor token
+(&quot;3&quot;) and𝐵= 2candidate proposals (&quot; red&quot;, &quot;apples&quot;) each append a branch of 𝐵= 2mask placeholders, forming
+(1+𝐵) 2 = 9parallel rows that enter directly at pass3. Prefix verification accepts &quot; red&quot; (✓), replaces the rejected
+proposal with bonus token &quot; balls&quot; (×), and reuses the placeholder predictions behind &quot; red&quot; (&quot;and&quot;, &quot;2&quot;) as draft
+proposals to be verified from anchor &quot;balls&quot; in the next step.
+single-call parallel verification and lookahead </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>layout unchanged, modifying onlywhich recurrent passes
+executeon the critical path (passes 𝑇−𝐾+ 1,...,𝑇 instead of1,...,𝑇 ) and how committed KV caches are
+completed afterward.
+Figure 4 illustrates one step for 𝑇= 4,𝐾= 2, and block size 𝐵= 2. Let 𝑥0 denote the last committed
+anchor token (&quot;3&quot;) and let ˆ𝑥1,..., ˆ𝑥𝐵 denote𝐵 candidate tokens proposed for the upcoming positions (&quot;red&quot;,
+&quot;apples&quot;). To draft thenextstep&#x27;s proposals inside the same forward calls, we append a branch of 𝐵 mask-
+initialized placeholders behind𝑥0 and behind each candidate ˆ𝑥𝑚, forming(1+𝐵) 2 parallel rows in total.
+A structured causal mask restricts candidate ˆ𝑥𝑚 to attend only to𝑥0 and ˆ𝑥1:𝑚 so verification never leaks
+future tokens, while the𝑗-th placeholder behind ˆ𝑥𝑚 attends to that prefix plus its𝑗− 1preceding sibling
+placeholders to look𝑗positions ahead.
+All(1+𝐵) 2 rows enter directly at pass𝑇−𝐾+ 1and execute </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(writing
+provisional KV statesP3∗,P4∗), and then recomputes true passes1→4as parallel batch rows inside the𝐾=2calls
+of Step 2 (passes1,2) and Step 3 (passes3,4), addingzero extra serial forward calls.
+Instead, we complete full-depth KV caches via cross-step pipelining (Figure 5). Here,asynchronousrefers to
+delayed cache completion across decoding steps inside the same GPU forward calls, rather than a separate
+background CUDA stream. Because a looped language model shares identical layer weightsF across all
+passes, in-flight tentative token groups and the active(1+𝐵) 2-row candidate block can execute different
+pass indices side by side as parallel batch rows inside the same𝐾forward calls, each attending to its own
+pass-aligned cache. Each tentative group advances through true passes1→𝑇 at𝐾 passes per step, finishing
+within𝐿=⌈𝑇/𝐾⌉ steps (2steps at 𝑇= 4,𝐾= 2, scaling to4steps at 𝑇= 32,𝐾= </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Look closely at what pipelined cache completion in Section 3.3 already computes. At any step, generation
+partitions into apermanently verified 𝑇 -pass prefix( &lt;𝑢 , holding exact1 →𝑇 KV states) followed
+by at most𝐿=⌈𝑇/𝐾⌉ in-flight groups along thetentatively accepted frontier. Whenever the oldest
+tentative group[𝑢,𝑣) (𝑣−𝑢≤ 1+𝐵 ) finishes pass𝑇 at the back of the wake, every earlier position &lt;𝑢
+already holds its exact1 →𝑇 KV cache and positions 𝑖∈[𝑢,𝑣) have just executed exact causal passes
+1→𝑇 . Hence the finished wake hidden states ˜ℎ(1...𝑇)𝑖 (or Coda statesFcoda(Norm(𝑠(𝑇)𝑖 )) on Huginn) are
+mathematically identicalto sequential 𝑇 -pass forward states. Whereas basic lossy late entry discards those
+states after writing KV caches,Wake verificationprojects them through 𝑊out inside the exact same single
+output GEMMas the (1+𝐵) 2 active block rows (90to99rows vs.81at 𝐵= 8, addingzero </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>token
+&quot;5&quot;at𝑢+1.
+Formally, let 𝑧(𝑖)1:𝑇 ∈R |V| denote the exact 𝑇 -pass logit vector at wake position 𝑖∈ [𝑢,𝑣) , let 𝑦∗𝑖 =
+arg max𝑦𝑧(𝑖)1:𝑇(𝑦) be the true 𝑇 -pass greedy next token, and let ˆ𝑦𝑖 =𝑥 𝑖+1 be the token tentatively ac-
+cepted on the𝐾-pass path. Parameterized by logit-margin tolerance 𝜏≥ 0, Wake verification triggers a
+rollback at the earliest index𝑖∗∈[𝑢,𝑣)satisfying
+𝑦∗𝑖∗ ≠ ˆ𝑦𝑖∗ and𝑧 (𝑖∗)1:𝑇 𝑦∗𝑖∗−𝑧(𝑖∗)1:𝑇( ˆ𝑦𝑖∗) &gt;𝜏.(2)
+When Equation (2) fires, the decoder truncates the tentative frontier beyond𝑖∗, commits exact𝑇 -pass token
+𝑦∗𝑖∗ at position𝑖∗+ 1(retaining all exact KV caches≤𝑖∗ already written by the wake), resets the wake queue
+to𝑖∗+ 1, and resumes tentative𝐾-pass decoding from anchor𝑦∗𝑖∗. When the tentative frontier emits &lt;eos&gt;
+or hits the token limit while wake groups remain in flight, the decoder runs≤𝐿 wake-drain steps before
+halting so premature stop tokens are verified </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Late Entry in Looped Language Models Preprint
+Proposition 1: Exactness and Termination of𝜏=0Wake Verification
+In exact arithmetic, Wake verification at𝜏= 0with EOS wake drain producesbit-for-bit identical
+token sequencesto sequential 𝑇 -pass greedy decoding for any1 ≤𝐾≤𝑇 and𝐵≥ 0, and terminates
+in at most𝑁 max+𝐿verified steps:</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Late Entry in Looped Language Models Preprint
+Table 3. Full-dataset accuracy and throughput on Ouro-2.6B (𝑇= 4) across six benchmarks at block size
+𝐵= 8(21,403total items, single H100 GPU). &quot;Full depth&quot; is sequential 𝑇= 4accuracy. &quot;Gap&quot; is accuracy minus
+full-depth sequential accuracy in percentage points († marks paired sign-test𝑝&lt;. 05). &quot;Speedup&quot; divides decode
+tokens/s by same-job full-depth sequential tokens/s, while(+X%)isolates theincremental throughput from late entry
+over𝐾=4block decoding.
+Full depth 𝐾=4(full) 𝐾=3(late entry) 𝐾=2(late entry)
+Benchmark𝑛Acc. Gap Speedup Gap Speedup (vs.𝐾=4) Gap Speedup (vs.𝐾=4)
+GSM8K 1,319 .873 −0.6 4.05× −2.2† 5.09×(+26%) −3.4† 6.73×(+66%)
+IFEval 541 .732 +0.7 2.16× +0.2 2.82×(+31%) −3.3† 3.78×(+75%)
+MATH500 500 .532 −0.6 4.06× +0.4 4.99×(+23%) −4.0† 6.49×(+60%)
+MBPP 500 .616 +1.0 3.65× +0.2 4.48×(+23%) −1.4 5.80×(+59%)
+BBH 6,511 .577 0.0 3.30× </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Late Entry in Looped Language Models Preprint
+Table 4. End-to-end comparison of trained early exit and late entry on Ouro-2.6Bunder matched Stage-2
+fine-tuning, decoded through the identical𝐵= 8block engine on full test sets († marks paired sign-test𝑝&lt;. 05; gaps
+computed prior to rounding). At𝐾&lt; 4, early exit runs passes1,...,𝐾 over a depth-𝐾 cache, whereas late entry runs
+passes𝑇−𝐾+1,...,𝑇with pipelined full-depth cache completion.
+Early exit, trained Late entry, trained
+Passes / token Acc. tok/s Acc. tok/s Gap (pts) Sign-test𝑝
+GSM8K(1,319 test problems)
+𝐾=1( vs. ) .330 657.629544+29.9 † 4.4×10 −77
+𝐾=2( vs. ) .669 431.839427+16.9 † 2.7×10 −35
+𝐾=3( vs. ) .785 314.851323+6.5 † 8.3×10 −8
+𝐾=4(full depth) .822 246.867257+4.5 † 2.2×10 −5
+IFEval(541 test prompts)
+𝐾=1( vs. ) .442 561.645386+20.3 † 5.3×10 −16
+𝐾=2( vs. ) .586 286.699239+11.3 † 2.9×10 −7
+𝐾=3( vs. ) .691 183.734178+4.3 † </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Late Entry in Looped Language Models Preprint
+Table 5. Full-depth (𝑇= 4) speculative decoders versus non-rollback (𝜏=∞ ) late entry on Ouro-2.6Bacross
+all six benchmarks (21,403total items, single H100 GPU). Speedups divide each method&#x27;s decode tokens/s by the
+fastest measured full-depth sequential decoder on that benchmark. LoopSpec, LoopAhead, and our 𝐾= 4block
+baseline run full-depth𝑇= 4verification; 𝐾= 3and 𝐾= 2(𝜏=∞ ) trade bounded accuracy shifts (small numbers
+report full-set accuracy, with full-depth sequential accuracy beside each denominator) for higher throughput, while
+Section 4.5 activates𝜏=0Wake to surpass𝐾=4with greedy-exact fidelity.
+Lossless𝑇=4verification Lossy late entry (ours)
+Benchmark Full depth (tok/s) LoopSpec LoopAhead Ours𝐾=4 𝐾=3 𝐾=2
+GSM8K 67.2(.873) 2.84× 2.94× 3.82×.867 4.80×.851 6.35×.839
+IFEval 64.7(.732) 2.34× 2.67× 2.12×.739 2.75×.734 3.68×.699
+MATH500 </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(vs.𝐾=32)
+GSM8K 1,319 .393 21.7 +0.4 3.37× +1.1 5.84×(+74%) −3.9† 9.13×(+171%)
+IFEval 541 .551 21.6 0.0 2.93× +1.5 5.24×(+79%) −0.9 8.96×(+206%)
+BBH 6,511 .283 22.6 +0.2 3.79× +0.3 6.65×(+75%) −1.0† 10.86×(+186%)
+MBPP 500 .234 22.4 +0.2 4.46× −0.2 7.76×(+74%) −0.6 12.41×(+178%)
+.271,𝑝= 2.2× 10−6), before dedicated late-entry training aligns Core to𝑠(32−𝐾)𝑖 =𝑠(0)𝑖 and lifts accuracy to
+.354.
+Figure 9 and Table 6 confirm that all three properties observed at𝑇= 4strengthen at 𝑇= 32. First, under
+teacher forcing (Figure 9a), just𝐾= 4final Core passes (1/8of the recurrence) reach.954agreement with
+full32-pass predictions, surpassing8trained early-exit passes (.944), while single-token 𝐾= 8late entry
+matches32-pass GSM8K accuracy with zero degradation (.396vs. .396,+13.3points over8-pass truncation;
+Appendix H, Table 15). Second, whereas at𝑇= 4parallel block verification supplies the larger </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>6.61×
+IFEval𝐾=2.732(63.8).739 2.15×.7395.982.66×(+24%).719(.15)4.082.94×(+36%).699 † / 3.76×
+MBPP𝐾=2.616(63.4).626 3.79×.6262.004.61×(+22%) .618(.30)0.705.13×(+35%).602 / 6.20×
+Huginn-3.5B (𝑇=32Core passes; unified CUDA-graphed paged FlashAttention-3 engine)
+GSM8K𝐾=16.391(21.9).394 3.35×.3960.485.21×(+56%) .404(.25)0.055.42×(+62%).399 / 5.80×
+GSM8K𝐾=8.391(21.9).394 3.35×.3922.226.09×(+82%) .397(.25)0.887.15×(+114%).353 † / 9.13×
+IFEval𝐾=16.560(21.5).547 2.91×.5470.374.85×(+66%) .560(.25)0.025.10×(+75%).562 / 5.21×
+IFEval𝐾=8.560(21.5).547 2.91×.5562.036.46×(+122%).543(.25)0.597.59×(+161%).542 / 8.85×
+MBPP𝐾=16.234(21.9).236 4.47×.2360.256.64×(+49%) .234(.25)0.036.79×(+52%).232 / 7.80×
+MBPP𝐾=8.234(21.9).236 4.47×.2361.417.69×(+72%) .236(.25)0.568.93×(+100%).228 / 12.50×
+𝐾= 32block) at 𝐾= 8, completely eliminating four-stage𝐾= 8GSM8K lag (.353→. 392). Second, margin
+gating (𝜏∈[ 0.15, 0.30]) </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.78×.26212.46 1.96×.030 † / 4.82×
+𝑇=16(68layers) .382 42.1 3.32×.379/ 1.854.21×.361 / 5.15×.3756.253.47×.146 † / 6.56×
+𝑇=32(132layers) .391 21.9 3.35×.396/ 0.485.21×.399 / 5.80×.3922.226.09×.353 † / 9.13×
+𝑇=64(260layers) .397 11.1 3.34×.397/ 0.265.42×.394 / 5.97×.3950.588.42×.392/10.57×
+(12.46→ 6.25→ 2.22→ 0.58; Figure 11b). At shallow𝑇= 8,𝐾=𝑇/ 4 = 2Core passes is too shallow for
+unverified readout and𝜏=∞ drops to.030; yet𝜏= 0Wakecatches every deviation and restores .262accuracy
+(+23.2 points), throttling speed to1 .96× when rollback cost exceeds the𝑇/𝐾− 1threshold derived next in
+Section 4.7. Once𝑇≥ 16,𝜏= 0greedy-exact Wake surpasses the𝐾=𝑇 ceiling and climbs to5.42× (𝐾= 32)
+and8.42× (𝐾= 16,+153%over 𝐾= 64block, with 𝜏= 0.25at9.17×) at𝑇= 64, where even non-rollback
+𝜏=∞(𝐾=16) retains.392accuracy (𝑝=.45) at10.57×speedup.</blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>point𝑀ridge(1)≈ 348rows/pass.(b) Zero-shot
+concurrency prediction:calibrating Equation (3) strictly on full-depth 𝐾= 4modespredicts unseen 𝐾∈{ 2, 3}
+continuous-batching throughput across𝐶∈[ 1, 32] with8.3% MAPEand selects the optimal block size 𝐵∗(𝐶)∈{ 4, 8}
+on11/12 (91.7%)operating points.
+where𝑡0 is single-pass HBM weight-streaming latency,𝛼kv𝐶 is KV-cache read overhead,𝛽tc𝑀 is Tensor-
+Core compute time, and ¯𝑐net(𝐾,𝐵,𝜏) is net committed tokens per step after Wake rollbacks. Calibrating
+(𝑡0 = 3.95 ms, 𝛼kv = 0.05 ms, 𝛽tc = 0.0115 ms/row, 𝑝= 1.15) exclusively on full-depth𝐾= 4modes( 𝑛= 18
+points, zero𝐾&lt; 4latency fits) locates the 𝐶= 1hardware ridge point at 𝑀ridge(1)=(𝑡 0+𝛼 kv)/𝛽 tc≈ 348
+rows/pass (Figure 12a). Equation (3) ties together three empirical behaviors observed across Sections 4.1
+to 4.6: (1) at𝐶= 1,𝑀𝑗≤ 99≪ 348, so wake completion and Wake verification execute inside the </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our study has three main limitations. First, as formalized by our Roofline law in Section 4.7, single-
+request speedups exploit HBM weight-streaming headroom on an H100 GPU (𝑀𝑗≤ 99≪𝑀 ridge(1)≈ 348
+rows/pass). Under multi-request continuous batching on Ouro-2.6B (Figure 12b; Appendix I), speedup
+compression across𝐶= 1→ 32stems primarily from (1+𝐵) 2 block expansion rather than late entry
+itself: full-depth𝐵= 8block decoding drops from3 .90× to0.77×, whereas late entry&#x27;s incremental gain
+over same-𝐵 block decoding holds steady (1.65×→ 1.45× at𝐵= 8and1 .84×→ 1.48× at𝐵= 4for
+𝐾= 2) because skipping𝑇−𝐾 passes on rejected draft branches cuts total arithmetic work per step (198vs.
+324row-passes at 𝐵= 8). Guided by Equation (3) (8.3%zero-shot MAPE,11/12optimal 𝐵∗(𝐶) matches),
+shrinking𝐵= 8→ 4→ 2with load retains2 .31× decode (1.67× end-to-end including online prefills) at
+𝐶= 32for 𝐾= 2(1.71× </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +460,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Baikal: Structured Search for Deep Research over Data Lakes</h1>
           <p class="hero-copy">Dhruv Agarwal, Rishitha Guttapalle Mohan, Aarti Kumari, Ashi Sinha, Athulya Anil, Kavitha Srinivas, Horst Samulowitz, Andrew McCallum</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,199 @@
             <p>Deep research over data lakes requires an LLM agent to investigate evidence across thousands of heterogeneous tables and passages to synthesize a report. Existing methods perform iterative retrieval and generation, letting accumulated context determine what to investigate next, which can overexploit locally promisin...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not been assessed under the manuscript evidence gate.</p>
-      <p>Legacy assessment retained; manuscript review is required before promotion.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>Baikal introduces a structured approach to agentic search over heterogeneous data lakes, supported by extensive technical details and informative ablations. However, promotion is held at uncertain due to significant scientific uncertainty regarding evaluation independence and rubric stability: the test-time search loop is explicitly rewarded and steered by the same LLM rubric that provides the headline evaluation score, and an independent cross-model audit shows low inter-rater agreement on utility (kappa_w = 0.29) without corroborating human expert assessment.</p>
+      <p>The authors acknowledge that evaluation is constrained to 15 queries per lake, lacks independent expert human validation of report utility and coverage, inherited reachability bottlenecks from retrieval depth, and incurs higher API latency/cost than standard baselines.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: title_and_abstract.</p>
-        <p>Assessor: deterministic. Assessment version: quality-v1. Gate: not assessed.</p>
-        <p>Assessed: 2026-08-06T09:09:56+00:00.</p>
-
-        <ul><li>No suitable baseline comparison was detected in the available text.</li><li>No quantitative, user, expert, or operational evaluation was detected in the available text.</li><li>Comparative claims were detected without a suitable baseline in the available text.</li></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:18:24.517017+00:00.</p>
+        <p>Coverage: 100123 of 100123 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>systems (Majumder et al.
+2024; Gu et al. 2024) rely on accumulating context to shift
+model beliefs (Geng et al. 2025; Agarwal et al. 2026) in
+order to decide what to investigate next, which results in
+overexploiting locally-promising evidence (Krishnamurthy
+et al. 2024)1.
+We therefore recast deep research over data lakes as a
+budgeted searchproblem and presentBaikal—a method
+thatfirststructuresthelakebyjointlyembedding(Zhangetal.
+2025)andclustering(Grootendorst2022)thousandsoftables
+and passages into semanticregions, followed by searching
+over them as a budgeted bandit problem (Sutton and Barto
+2018): select a region using a policy, generate a grounded
+subquestionusinganLLM,andanswerthesubquestionusing
+region-scoped SQL and passages. An LLM judge (Zheng
+1Indeepresearch,thisshowsupaslow-qualityreportswithpoor
+coverage of a query&#x27;s salient aspects (§5.1).
+arXiv:2607.27726v2  [cs.AI]  13 </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rest of its
+region,placingSerbiaattheOlympicsandSerbiaattheParalympicstogether.Search(perstep):(a)apolicypicksaregion(here
+Bayes-UCB); (b, c) an LLM proposes subquestions grounded in it and one is selected (random or LSS); (d, e) a coding agent
+answers it with region-scoped SQL and passages, optionally widening the region viagrep, then stores the finding; (f) a judge
+scores the finding on groundedness, relevance, distinctness, and utility; and (g) that score is used to update the policy&#x27;s region
+estimate for subsequent selection. AfterBsteps the findings are synthesized into a long-form report using an LLM (§3.4–3.5).
+et al. 2023) scores the resulting finding on groundedness,
+relevance,distinctness,andutility,servingasasearchreward.
+We study policies from random and LLM-guided selection
+to Bayesϵ-greedy and Bayes-UCB (Kaufmann, Cappé, and
+Garivier 2012) with LLM-elicited region priors </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evidenceembeddings.Eachtableisencodedastextfrom
+its title, column names, and a schema description; each
+passage from its title and text. A single encoder (Qwen3-
+Embedding-0.6B (Zhang et al. 2025) in our experiments)
+embeds both item types into a shared space, so that struc-
+tured and unstructured evidence about the same topic lands
+in the same neighborhood.
+Semantic regions.We organize the lake into a set of
+searchable regionsRby jointly clustering table and passage
+embeddingswithBERTopic(Grootendorst2022),whichap-
+pliesUMAP(McInnes,Healy,andMelville2018)fordimen-
+sionality reduction followed by density-based HDBSCAN
+clustering(McInnes,Healy,andAstels2017).Initialregions
+aredisjointandcancontaintables,passages,orboth.Wedis-
+cardHDBSCANnoiseandgroupswithfewerthantwoitems,
+countingtablesandpassagestogether.Tokeepregionssmall,
+we split a cluster ofn &gt;30items into⌈n/30⌉parts using
+k-means; </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a subquestion, it
+proposes keywords,grepmatches them against the lake&#x27;s
+passageindex,andafewnewlymatchedpassagesaremerged
+intocfor the current and subsequent steps. This is the prim-
+itive that coding agents such as Claude Code (Anthropic
+2025) and OpenAI Codex (OpenAI 2025a) also use to nav-
+igate repositories too large to read in full, and it serves the
+same purpose over a lake2.
+Finding quality as reward.Each finding is scored by an
+LLM judge (Zheng et al. 2023) against the rubric of Eq. 1,
+yielding the rewardrt =ρ(f t |q, f1:t−1)used for search
+control.Becausethejudgeconditionsonpreviouslyobserved
+findings, rewards are non-stationary by construction: a re-
+gion&#x27;s estimated value falls once its distinctive content has
+been reported, which steers the policies below toward unex-
+plored regions over time. The policy observes only rewards
+for findings it has itself produced; no </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the LLM—how likely in-
+vestigatingcistoyieldahigh-qualityfindingforq,following
+Agarwal et al. (2025b)—and maps them to fractional suc-
+cesses and failures over a uniformBeta(1,1), giving each
+region parameters(α c, βc)with meanµ c =α c/(αc +β c).
+Observingrewardr t fromregioncupdatesitsposteriorwith
+evidence weightw,
+αc ←α c +w rt, β c ←β c +w(1−r t),(3)
+a pseudo-count scheme that treats continuous rubric scores
+as soft Bernoulli evidence rather than an exact conjugate
+update.
+Policies.We study four region selectors:
+•Randomsamplescuniformly fromC(q). Despite ignor-
+ingrewards,itinheritsthecoverageinducedbytheregion
+structure and is among the strongest policies in §5.
+•LLMpolicypromptstheLLMwiththeresearchquestion,
+region descriptions, and each region&#x27;s visit count and
+meanreward,andfollowsitschoice,defaultingtorandom
+selection when a response cannot be </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>an analytical
+research question that states the information need without
+referring to any schema or table. We evaluate on 15 queries
+per lake, balanced across the three difficulty strata.
+Evaluation.An LLM judge scores every finding on the
+four rubric dimensions of Eq. 1:groundedness(binary), and
+relevance,distinctness,andutilityonafive-levelordinalscale
+mappedto{0,0.25,0.5,0.75,1}.Thejudgeseestheresearch
+question, the subquestion and its answer, the cited tables,
+SQL results, and passage text, together with all previously
+acceptedfindings,whichiswhatmakesdistinctnesshistory-
+dependent. Answers that only report that information could
+not be found receive zero groundedness and utility. A find-
+ing&#x27;sscoreistheproductofthefourdimensions,soafinding
+mustsatisfyallofthemtocontribute,andthereportscoreis
+the sum of finding scores divided by the budget, with steps
+4This fallback is rarely </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Baselines.Our primary baseline isOpenCode
+Agent(Anomaly Co. 2026), a canonical open-source
+coding-agent harness analogous to proprietary systems such
+asClaudeCode(Anthropic2025)andOpenAICodex(Ope-
+nAI 2025a), given the whole lake: schema descriptions, a
+SQLite database over all tables, passage access, and shell
+search tools. Two variants narrow its starting point using
+the same machineryBaikaluses:+Retrievalsupplies the
+top-ktables and passages for the query, and+Clustering
+additionally supplies the regions overlapping that retrieval
+set. Comparing against these isolates the contribution of
+sequentialregionselectionfromthatofretrievalandcluster-
+ing alone. We also compare againstDeepSearcher(Zilliz
+2025), an iterative retrieve-and-reason agent over a vector
+index of the same lake rendered as text, which retrieves
+passagesateverystepandhasnoSQLaccess.Everymethod
+receives the same budget </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HybridQA TAT-QA
+MethodGrounded Relevance Distinct. Utility ScoreGrounded Relevance Distinct. Utility Score
+OpenCode Agent 0.72±0.130.75±0.100.62±0.100.59±0.07 0.29±0.080.69±0.160.72±0.150.49±0.140.49±0.12 0.32±0.09
++ Retrieval 0.77±0.120.80±0.090.67±0.090.65±0.07 0.35±0.060.72±0.140.74±0.140.41±0.110.46±0.09 0.29±0.09
++ Clustering 0.73±0.090.81 ±0.090.67±0.100.64±0.07 0.36±0.070.76±0.150.74±0.140.41±0.080.49±0.10 0.27±0.06
+DeepSearcher 0.31±0.070.97±0.010.66±0.050.29±0.07 0.27±0.070.38±0.150.97±0.010.68±0.080.37±0.14 0.33±0.13
+Baikal(Ours)
+Random0.92±0.020.73±0.030.86±0.020.68±0.02 0.44 ±0.040.73±0.040.92±0.020.70±0.050.65±0.04 0.45±0.04
+LLM Policy 0.83±0.030.78±0.030.69±0.050.65±0.02 0.35±0.040.78±0.060.95 ±0.010.63±0.030.64±0.04 0.41±0.04
+Bayesϵ-greedy 0.90±0.020.77±0.030.81±0.020.70 ±0.02 0.44±0.030.76 ±0.040.92±0.020.66±0.050.66±0.04 0.45 ±0.04
+Bayes-UCB 0.92 ±0.020.77±0.030.85 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>end
+the run having touched more of the evidence each query
+needs, and it does (Table 6 in supplementary). It queries
+0.32–0.35ofgoldtablesonHybridQAagainst0.14–0.18for
+the OpenCode variants and0.03for DeepSearcher, and on
+TAT-QAcites0.15–0.20ofgoldpassagesagainst0.04–0.13.
+Passage recall on HybridQA is near zero for every method,
+whichreflectsscaleratherthanmethod:anaveragequeryhas
+749 gold passages and only 50 steps in which to reach them.
+Baikal&#x27;ssearchadvantageappearsearly,anditspoli-
+cies separate at larger budgets.Figure 2 (top) tracks cu-
+mulativefindingscoreacrossthebudget.Baikalseparates
+from every baseline within the first ten steps and the gap
+widens thereafter. AtB= 50, these results primarily show
+that structured region search helps, and no method plateaus
+at this budget. With about 43 candidate regions per </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(0.33),
+which is the most subjective of the four dimensions. We re-
+port Gwet&#x27;sACbecause skewed category frequencies can
+lead Cohen&#x27;sκto understate agreement; Table 10 in supple-
+mentary reportsκandκ w.
+Dimension Stat. Agree. Exact Within-1
+GroundednessAC 1 0.59 [0.40,0.75]76.2% –
+RelevanceAC 2 0.82 [0.74,0.89]41.2% 85.0%
+DistinctnessAC 2 0.91 [0.86,0.95]58.8% 92.5%
+UtilityAC 2 0.33 [0.13,0.53]18.8% 61.3%
+Table3:Inter-LLMagreementonrubric.GPT-5-minirun-
+time judge vs. independent Claude Opus 4.6 on 80 score-
+stratified findings. Gwet&#x27;sAC1 (Gwet 2008) for grounded-
+ness;quadratic-weightedAC 2forordinaldimensions.Brack-
+ets give 95% query-level bootstrap CIs.Exactcounts identi-
+cal ratings;Within-1allows adjacent ratings.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Ablations
+HybridQA TAT-QA
+ConfigurationGrounded Relevance Distinct. Utility ScoreGrounded Relevance Distinct. Utility Score
+Baikal(w/ random) 0.92±0.020.73±0.030.86±0.020.68±0.02 0.44±0.040.73±0.040.92±0.020.70±0.050.65±0.04 0.45±0.04
+−RA 0.83±0.030.63±0.040.76±0.020.60±0.03 0.40±0.040.57±0.050.74±0.030.56±0.040.48±0.05 0.39±0.05
+−RA−RE 0.80±0.020.58±0.030.72±0.030.56±0.02 0.37±0.030.53±0.050.70±0.040.55±0.040.45±0.04 0.36±0.04
+−RA−RE−LSS 0.82±0.030.57±0.040.75±0.040.55±0.03 0.36±0.040.54±0.060.73±0.050.54±0.050.44±0.05 0.35±0.04
+Table 4:Full rubric breakdown ofBaikalablations.The top row is the complete stack with LLM subquestion selection
+(LSS), region expansion (RE, dynamic passage grep into the active region), and a research agent (RA, OpenCode subquestion
+execution), using random region selection; it corresponds to therandomsearch row of Table 2 in the main paper. Each
+subsequent </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HybridQA TAT-QA
+Tables[avg. 31.1/query]Passages[avg. 749.0/query]Tables[avg. 10.5/query]Passages[avg. 46.1/query]
+Method Recall Prec. Recall Prec. Recall Prec. Recall Prec.
+OpenCode Agent 0.14±0.060.17±0.070.00±0.010.72±0.000.21±0.130.12±0.100.04±0.030.49±0.33
++ Retrieval 0.18±0.100.19±0.080.01±0.010.65±0.000.16±0.100.29±0.180.13±0.080.53±0.20
++ Clustering 0.17±0.070.21±0.070.01±0.010.64±0.000.28±0.140.24±0.090.12±0.080.37±0.09
+DeepSearcher 0.03±0.040.21±0.200.01±0.000.32±0.000.20±0.080.20±0.120.06±0.030.19±0.29
+Baikal(Ours)
+Random 0.33±0.120.14±0.050.02±0.010.34±0.000.25±0.080.08±0.040.15±0.050.12±0.07
+LLM Policy 0.18±0.060.17±0.070.00±0.000.62±0.000.40±0.130.23±0.090.07±0.040.22±0.11
+Bayesϵ-greedy 0.35±0.130.15±0.050.01±0.010.34±0.000.34±0.130.12±0.080.20±0.070.23±0.08
+Bayes-UCB 0.32±0.110.15±0.050.02±0.010.44±0.000.31±0.110.10±0.060.17±0.050.20±0.12
+Table 6:Ground-truth tables and </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Dimension Stat. Agreement (∈[−1,1]) Exact Within-1
+Groundednessκ0.44 [0.26,0.63]76.2% –
+Relevanceκ w 0.13 [−0.02,0.28]41.2% 85.0%
+Distinctnessκ w 0.61 [0.32,0.77]58.8% 92.5%
+Utilityκ w 0.29 [0.13,0.43]18.8% 61.3%
+Table 10:Cross-LLM rubric agreement under Cohen&#x27;sκ/κ w.Same comparison as the main-text AC1/AC2 table: GPT-
+5-mini run-time judge vs. independent Claude Opus 4.6 on 80 score-stratified findings. We report unweighted Cohen&#x27;sκfor
+groundedness and quadratic-weightedκw for ordinal dimensions (95% query-level bootstrap CIs). Exact and Within-1 rates
+match the main-text table. Becauseκw is sensitive to skewed category prevalences, we use Gwet&#x27;sAC1/AC2 as the primary
+agreement measures in the main text and include these estimates for transparency.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We could not conduct an independent expert evaluation because of the cost of recruiting and compensating reviewers with the
+necessary domain expertise. Agreement between LLM judges on individual findings does not validate the coverage, coherence,
+or usefulness of the final synthesized reports.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +265,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

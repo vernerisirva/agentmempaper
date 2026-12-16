@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dragstrip: Measuring GPU Optimization by Coding Agents as Pass Rates Approach Saturation</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Dragstrip: Measuring GPU Optimization by Coding Agents as Pass Rates Approach Saturation</h1>
+          <p class="hero-copy">Mingzhe Du, Anh Tuan Luu, Dong Huang, See-Kiong Ng</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.21036v1">Open paper</a>
+            <a class="paper-detail-link" href="dragstrip-measuring-gpu-optimization-by-coding-agents-as-pass-rates-approach-saturat-88636e41.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Mingzhe Du, Anh Tuan Luu, Dong Huang, See-Kiong Ng</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-13</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-13</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.21036">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Agentic AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>A high pass rate can hide large differences in the speed of generated GPU programs. We introduce Dragstrip, a benchmark that asks coding agents to port 258 OpenMP C++ programs to CUDA. Its public grader checks outputs on hidden inputs and times each submission against a direct CUDA port on an NVIDIA H100. Timing cov...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>This paper represents an exemplary benchmark design and measurement study, displaying extraordinary diligence in auditing oracle bugs, analyzing measurement variance across seeds and repeated attempts, and contextualizing performance gains.</p>
+      <p>The authors thoroughly analyze and disclose benchmark limitations, including verifier bypasses via dummy kernels, task reference compiler defects, input generator edge cases, and the lack of whole-suite re-runs under closed-loop hardware feedback.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:33:00.080167+00:00.</p>
+        <p>Coverage: 185480 of 185480 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A high pass rate can hide large differences in the
+speed of generated GPU programs. We introduce
+DRAGSTRIP, a benchmark that asks coding agents
+to port 258 OpenMP C++ programs to CUDA. Its
+public grader checks outputs on hidden inputs
+and times each submission against a direct CUDA
+port on an NVIDIA H100. Timing covers the
+entire program, including host computation and
+data transfers. We evaluate fifteen model–agent
+configurations. Pass rate is the fraction of tasks an
+agent solves, andspeedup coverageis the fraction
+on which it also exceeds a target speedup. Every
+task has a passing submission, but only 169 have
+one with a speedup above 10×. The four configu-
+rations with the highest pass rates solve 95–97%
+of tasks, yet their tenfold coverage ranges from
+29% to 59%. Astra 6.2 passes one fewer task
+than Sol 6.1 but exceeds 10× on 153 tasks, com-
+pared with 74 for Sol. Astra also </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>achieves a higher
+speedup on 232 of the 246 tasks both solve. Even
+at nearly identical pass rates, the choice of agent
+can more than double the number of programs
+that meet a performance target.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2026). That com-
+parison includes the benefit of moving work to the GPU.
+A port that easily beats the CPU program may offer little
+improvement over a straightforward CUDA implementa-
+tion. We ask how often an agent can improve on this GPU
+baseline and by how much (Figure 1).
+We built DRAGSTRIPto measure these gains. Each of its 258
+tasks pairs an OpenMP C++ program with a direct CUDA
+port (Figure 2). The agent receives the CPU source and
+public examples and writes a single CUDA file in a CPU-
+only environment. A separate grader checks the submission
+on fresh hidden inputs. It then runs the submission and the
+CUDA reference on the same H100 with the same timing
+input, alternating which runs first over eight rounds. We
+time both programs end to end, including input generation,
+host computation, data transfers and GPU kernels. In the
+example above, the measured speedup includes the </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>time
+saved by keeping the array in GPU memory.
+1
+arXiv:2612.21036v1  [cs.SE]  13 Dec 2026
+Dragstrip: Measuring GPU Optimization by Coding Agents
+main.cpp excerpt of 76 lines
+vis-event-motion• Signals &amp; vision
+#pragma omp parallel for
+for (int c = 0; c &lt; C; ++c) {
+vector&lt;uint32_t&gt; img(w * w);
+for (i = 0; i &lt; n; ++i)
+++img[warp(event(i), c)];
+score[c] = sharpness(img);
+}
+agent
+no GPU,
+no nvcc
+main.cu excerpt of 214 lines
+written by Opus 5.5; 3 kernels in full
+// bin every event once
+__global__ void hist(...) {
+for (; i &lt; n; i += stride)
+atomicAdd(&amp;h[seg][y][x], 1u);
+}
+__global__ void score(...);
+int main() { ... }
+verifier H100
+✓ correct on fresh hidden inputs
+same output as the CPU program
+R=16×faster than the reference
+CPU 25 s
+GPU, reference 75 ms
+GPU, agent 4.7 ms
+log
+scale
+generated in 3.7 min for $0.56
+Figure 2.From a CPU program to a graded CUDA port.In vis-event-motion </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>both solve.
+We use a paired bootstrap to estimate how much the choice
+of tasks affects each comparison. Retesting a program on
+fresh inputs tells us whether its speedup persists. To see
+whether the agent can reproduce that gain, we ask it to solve
+the task again from scratch and compare its new programs
+on five shared input sets. Because the CUDA reference
+usually supplies the expected answer, we also check its
+output against the original CPU program.
+RQ1: Can speedups distinguish agents with similar pass
+rates?Under the same one-hour limit in Codex, Sol 6.1
+passes 251 tasks and Astra 6.2 passes 250. Requiring a
+speedup above 10× reverses their order. Astra meets that
+target on 153 tasks and Sol on 74, a gap of 30.6 percentage
+points (paired 95% task-bootstrap interval [24.8,36.4] ). As-
+tra also leads at 5× and 20×. On the 246 tasks both agents
+solve, Astra records a higher speedup on </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>232. The median
+ratio of Astra&#x27;s speedup to Sol&#x27;s is 1.95. We then select
+60 of these tasks and give each agent three fresh attempts
+per task. Astra clears 10× on 31 to 34 tasks per round,
+compared with 12 to 14 for Sol (Section 5.1).
+RQ2: Which differences survive regrading, regeneration
+and oracle audits?When we retest the original Astra and
+Sol programs on fresh inputs, the winner by median speedup
+stays the same on all 60 tasks. The initial lead was at least
+50% on 46 of them. Narrow leads prove less stable. When
+we regrade submissions from seven October runs six weeks
+later, the leader changes on 26 of 251 tasks, including 16 of
+39 with initial leads below 10%. In a separate replay on five
+shared input sets, the runner-up wins 10 of 57 contests with
+leads below 20%, compared with one of 30 with larger leads.
+On the 60 tasks from RQ1, Astra 6.2, Sol 6.1 and DeepSeek
+each produce </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three fresh solutions per task. Two Astra
+programs on the same inputs disagree about clearing 10×
+in 9.8% of comparisons. For one program on different
+inputs, the rate is 4.1%. We find a similar gap for Sol
+and DeepSeek. Repeated tests can also reproduce a grad-
+ing error. On one of the five defective tasks we identi-
+fied, six independently written programs all returned higher
+counts than the grader expected. The CPU and CUDA
+references agreed because both applied a rounding rule ab-
+sent from the specification. Correcting that rule let all six
+programs pass unchanged (Section 5.2).
+RQ3: How do reference strength and host time shape
+measured speedups?We group tasks by how much faster
+the CUDA reference runs than the original CPU program. In
+the October runs, the median best speedup over CUDA falls
+from 34× in the weakest third to 5.7× in the strongest. The
+same winning programs show </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the opposite trend against the
+CPU, with median speedups rising from 233× to 1,944×.
+Profiling also reveals where the gains come from. On 29
+of 62 profiled ports above 100×, most savings come from
+shorter intervals with no GPU activity, including host com-
+putation and synchronization waits (Section 5.3).
+We make three contributions to the evaluation of GPU pro-
+grams written by coding agents.
+• A whole-program benchmark.DRAGSTRIPpairs
+executable CPU specifications with fixed CUDA refer-
+ences and a public H100 grader that checks correctness
+and measures end-to-end speedups (Sections 3–4).
+• A reliability study.We replay close contests on shared
+inputs, compare repeated attempts by the same agent
+and audit all 258 CUDA references against the original
+CPU programs.
+• An analysis of speedups.We compare each CUDA
+reference with the original CPU program and use traces
+from 1,504 ports to </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>estimate how much time the agents
+save in kernels, during transfers and on the host.
+2
+Dragstrip: Measuring GPU Optimization by Coding Agents</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A task gives the agent an OpenMP C++ program f, a de-
+scription of its inputs and a set of public examples. The
+agent writes a CUDA program g with the same interface.
+The original CPU source resolves any ambiguity in the de-
+scription. For hidden inputs drawn from a generator G, the
+task&#x27;s comparator C defines the output requirement
+C
+(︁
+f(x), g(x)
+)︁
+= 1for every test inputx.
+Each executable reads a seed and a few parameters, gen-
+erates its arrays locally, and prints summaries, samples or
+hashes. The verifier can therefore change the contents of
+a large array simply by changing the seed in a small input
+file. We include the time each program spends generating
+its data. For each task a direct CUDA port gref supplies the
+timing baseline and, in most grades, the expected output
+(Figure 2). We check disputed outputs by replaying the
+input with the CPU program f (Section 5.2).
+On </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We began with descriptions of computational problems and
+used coding agents to help draft deterministic OpenMP pro-
+grams and direct CUDA ports (Appendix J). We specified
+seeded inputs, compact outputs and explicit reduction or-
+ders, removed 63 duplicates and checked the references
+against CPU runs. Of the 258 tasks, 219 require exact agree-
+ment and 39 allow numerical tolerances. Each has 4–24
+correctness cases. Median program length is 223 lines for
+CPU code and 311 for CUDA references.
+We group 108 domains into 16 categories of 5–32 tasks
+using a mapping independent of agent scores (Appendix M).
+Most tasks (250 of 258) use standard algorithms. Sparse
+indexing, sequential dependencies and exact arithmetic re-
+cur in domains as different as graph traversal and signal
+processing. To check for overlap in implementation, we
+normalize identifiers in the CPU sources and compare sets
+of six </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each agent has eight CPU cores, 16 GB of RAM, a C++
+compiler and public tests. It can run the CPU program, in-
+spect intermediate results and test ideas on the host. The
+main evaluation supplies neither a GPU nor a CUDA com-
+piler. A separate pilot measures the effect of giving agents
+feedback from the H100 verifier (Appendix I).
+The agent submits only main.cu. On the grading host,
+the verifier compiles this file for the target GPU with nvcc
+-O3 -arch=sm_90 -std=c++17 . Submissions may
+use the CUDA runtime and header-only libraries such as
+CUB and Thrust. The verifier rejects submissions that link
+against external numerical libraries.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agradeis one evaluation of a submitted program. For each
+grade, the verifier draws a fresh seed for hidden correct-
+ness cases and a larger timing input. We cache one CPU
+runtime per task and check the CUDA reference against
+CPU outputs. The verifier normally uses this reference to
+produce expected outputs on fresh inputs and logs which
+program supplied them. Exact comparison ignores trailing
+whitespace on each line. Numerical comparison requires
+aligned tokens, finite values and |x−y| ≤ϵ abs +ϵ rel|x|
+for each expected value x and reported value y. A build
+error, wrong answer, crash or timeout earns zero.
+The candidate and reference run on the same NVIDIA H100
+80GB GPU with the same timing input. After one warm-up
+each, they run back to back for eight rounds, alternating
+which runs first. The verifier checks outputs again during
+timing. An in-process timer brackets main() after </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CUDA
+context initialization and includes input generation, host
+computation, transfers and kernels. Each task has one timing
+scale. Leaderboard submissions draw inputs independently.
+For the matched comparisons in Sections 5.1 and 5.2, we
+verify that input hashes agree across ports.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let Cj indicate whether a submission passes task j. The
+pass rate is P=N −1 ∑︁j Cj. For each passing grade,
+we divide the reference time by the candidate time in each
+round i and take the geometric mean of the eight ratios,
+rji = tref,jitagent,ji , R j = exp
+(︄
+1
+8
+8∑︂
+i=1
+logr ji
+)︄
+.
+With repeated grades, a port is valid only if it passes every
+grade. We use its median Rj across grades. Theleaderis
+the valid port with the highest observed speedup on a task.
+Adapting KernelBench&#x27;s fastp metric (Ouyang et al., 2025),
+we definespeedup coverageat threshold p as
+Fp = 1N
+N∑︂
+j=1
+1[Cj = 1andR j &gt; p], p &gt;0.(1)
+A submission that fails or never arrives counts against both
+P and Fp. Both denominators include all N= 258 tasks,
+even those with unresolved service errors. We report F1,
+F10 and F100 (Table 1). Among the four highest-scoring
+configurations, 245–250 ports beat the reference, while </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To estimate how much the choice of tasks matters, we draw
+10,000 bootstrap samples of 258 tasks with replacement.
+Each draw uses the same tasks for all fifteen configura-
+tions, keeping the submissions and grades fixed. This gives
+the intervals in Table 1. When comparing neighbors in
+the observed ranking, we hold the pairs fixed and report
+pointwise intervals without adjusting for selection or mul-
+tiple testing. We also recompute the ranking with equal
+weight per category or per domain.
+We exclude setup, grading and discarded retries from gener-
+ation time and cost. We estimate API-equivalent cost from
+logged charges or token counts at published rates. Cost
+comparisons use the 254 tasks with complete records in the
+October cohort and omit configurations without usage logs.
+4
+Dragstrip: Measuring GPU Optimization by Coding Agents
+Table 1.Correctness and speed on all 258 tasks. P is the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pass rate. Fp is the percentage of all tasks on which a valid port runs more
+than p times as fast as the direct CUDA reference. ¯S averages scores over all tasks and ¯Svalid over passing tasks. Brackets give 95%
+task-bootstrap intervals. Bold and underlining mark the highest and second-highest values. ∗ denotes self-hosted models.
+Speedup coverage (%) Mean score
+Configuration HarnessP(%)F 1 F10 F100 ¯S ¯Svalid
+Astra 6.2 Codex 96.9 [94.6, 98.8]96.9[94.6, 98.8]59.3[53.5, 65.1]9.7[6.2, 13.6]1.170[1.099, 1.241]1.207[1.139, 1.276]
+Opus 5.5 Claude Code 95.3[92.6, 97.7]95.3 [92.6, 97.7]51.6 [45.3, 57.4]7.8 [4.7, 11.2]1.094 [1.020, 1.168]1.148 [1.077, 1.218]
+Astra 6 Codex 96.5[94.2, 98.4]95.3 [92.6, 97.7]38.0[32.2, 43.8]5.8[3.1, 8.9]0.913[0.840, 0.987]0.946[0.874, 1.019]
+Sol 6.1 Codex97.3[95.0, 99.2]95.0[92.2, 97.7]28.7[23.3, 34.1]5.4[2.7, 8.1]0.848[0.776, 0.923]0.872[0.800, 0.946]
+Neon </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finding 1.The four highest-scoring configurations dif-
+fer by at most five passing tasks. Within this group, As-
+tra 6.2 passes one fewer task than Sol 6.1 and clears
+10× on 79 more.
+Astra 6.2 and Sol 6.1 ran under Codex with one hour per
+task and five grades per submission. They pass 250 and
+251 tasks, a gap of −0.4 percentage points (paired 95%
+CI [−2.7,1.9] ). Astra leads by 30.6 points at 10× (153
+vs. 74 tasks, [24.8,36.4] ), and also leads at 5× (207 vs.
+137) and 20× (92 vs. 51). Excluding the five defective
+tasks (Section 5.2), both pass 249 of 253 tasks and clear
+10× on 153 and 73, respectively.
+Astra has a higher R on 232 of the 246 tasks both pass. The
+median ratio of their speedups is 1.95. We regrade both
+programs on five shared input sets for each of 60 selected
+tasks. All 600 grades pass and every winner by median R
+retains its lead, with Astra ahead on 56. Direct </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finding 2.Two attempts by the same agent on shared inputs
+disagree about clearing 10× more often than two grades
+of one program on different inputs. A systematic error in
+the expected output can survive every regrade.
+Regrading and regenerating programs.We first check
+whether a port would clear 10× if we used only half of its
+eight timing rounds. Splitting the rounds evenly by execu-
+tion order puts 31 of 1,507 valid October ports on opposite
+sides of the threshold. Six weeks later, 1,501 pass again on
+fresh inputs. Log speedups correlate at 0.995 across the two
+dates, with a median change of 1.06× (Figure 4a). Across
+1,806 trials, 14 ports fall to or below 10×, two fail and 12
+rise above it. The count drops from 424 to 420, moving
+by at most three tasks per configuration.
+To compare a change of inputs with a change of program,
+we return to the 60 tasks in Section 5.1, 20 from each </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>yield different times.
+Running the reference against itself gives a ratio outside
+[1/1.1,1.1] on 32 of 440 shared input sets.
+When both oracles agree on the wrong answer.We
+compared all 258 CUDA references with the CPU programs
+and found 256 matches, one mismatch and one CPU time-
+out. At timing scale, 129 instrumented CPU runs finished,
+128 timed out and one exposed an out-of-bounds read. Re-
+plays and compiler tests helped uncover five defective tasks
+(Table 2). Two passed the initial CPU check but failed
+on other inputs. On ml-moe-dispatch, the compiler
+moved counts between buckets while preserving the total.
+On geo-psha-hazard, one October port failed to run.
+The other six counted more site–rupture pairs within a dis-
+tance cutoff than the verifier expected. The CPU com-
+piler fused a multiply and an add in the cutoff formula.
+The CUDA reference explicitly requested the same </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fusion,
+though the specification did not. Disabling fusion on the
+CPU reproduced the agents&#x27; counts. After the repair all six
+ports passed both regrades unchanged (5.8×–19.9×). Three
+beat the reference by more than 10× on both input sets.
+6
+Dragstrip: Measuring GPU Optimization by Coding Agents
+Table 2.Five defective tasks caught by the oracle audit.Each defect was verified by replaying stored inputs on the CPU binary,
+running sanitizers, or tracing the reference on an H100. &quot;Next release&quot; summarizes the repair and fresh-input validation against the
+CPU specification (Appendix G); all version-1.5.4 packages and main results stay frozen.
+Task Defect How detected Impact in 1.5.4 Next release
+robo-orca-fleet
+Timing input places 958 robots
+on 576 start slots; CPU and
+reference read past the heap
+Failed regrade of a
+best port;
+AddressSanitizer
+Heap-dependent
+output; 2 of 14
+regrades </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finding 3.Of the 28 tasks on which an agent beats the
+CUDA reference by more than 100×, 25 have references
+in the weakest third by speedup over the CPU. For 29
+of 62 profiled ports above 100×, shorter host time ac-
+counts for most of the savings.
+Reference strength.In separate fits to 1,507 valid Octo-
+ber ports, task identity explains 38% of the variation in log
+speedup and agent configuration explains 33%, after adjust-
+ment for degrees of freedom. Together they explain 75%.
+The 16 task categories alone explain just 4% (Figure 5a).
+Even within a category, the baselines vary. We measureref-
+erence strengthas the speedup of the CUDA reference over
+the CPU program. The median is 70×, but 41 references
+fall below 10× and 14 run slower than the CPU.
+We divide the 257 tasks with valid October ports into thirds
+by reference strength, taking the geometric mean across
+valid grades per task. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The rankings in Table 1 apply to the configurations we ran.
+Each contributes one outcome per task, and differences in
+models coincide with differences in frameworks, budgets,
+prompts and grade counts. For the 60-task study we delib-
+erately chose tasks that Astra 6.2 and Sol 6.1 had already
+passed. Its intervals describe sensitivity to the mix of tasks
+in that subset. Coverage matters when interpreting agree-
+ment. Two attempts by an agent that rarely clears 10× will
+often agree simply because both fall short. Timing noise
+also enters these rates, since even programs with identical
+inputs can run on different H100 cards.
+To test what the verifier can certify, we took 16 fast CPU pro-
+grams and added a trivial GPU kernel to each. The programs
+ignored the kernel&#x27;s output. All 16 passed (Appendix K).
+A trace confirms that a kernel ran but cannot establish how
+much of the answer it </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>computed. We do not know how often
+submitted ports exhibit this behavior. Early exits can sup-
+press traces, and in-process timing can miss asynchronous
+work. The verifier also checks only compact outputs on
+finitely many inputs. Fresh seeds cannot ensure branch cov-
+erage or exclude overlap with training data. We retain the
+original version 1.5.4 references in the main results.
+We report coverage over all tasks and compare speeds on
+tasks both agents solve. Selecting the fastest of several ports
+can exaggerate a narrow lead. Replaying the top two on
+shared inputs shows how often they trade places. For a very
+large speedup, we first compare the CUDA reference with
+the CPU program, then use profiles to locate the savings.
+When several programs disagree with the same expected out-
+put, we replay that input under different compiler settings.</blockquote></details></li><li><strong>Contribution clarity — page 34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the 222 tasks unflagged at the time: 13, 13, and 14 across the thirds of reference strength (two
+sampled tasks, ml-moe-dispatch and struct-suffix-repeats, appear in the final flagged set). The control arm
+replicated the blind protocol. In the feedback arm, a prompt addendum allowed the agent up to eight remote H100 draft
+checks, each compiling the code on fresh hidden inputs and returning compiler output, pass/fail status (without diff details),
+and candidate versus reference runtimes for valid drafts. Each arm ran one trial per task. Because 15 control-arm final grades
+landed inside the non-isolated timing window (Appendix G) and four feedback-arm final grades hit transient connection
+errors, we regraded all 80 final ports cleanly under the standard isolated protocol and base our comparison on those regrades.
+Pilot outcome.With H100 checks, passing ports climb from 36 to 39 out of 40 </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Valid&gt;10× ¯SMedianRMinutes Output tokens (k) Cost ($)
+No feedback (rerun) 40 36 15 0.718 6.37 7.8 53.5 0.88
+With H100 checks 40 39 14 0.852 6.35 16.7 67.6 1.17
+Snapshot (October) 40 36 13 0.750 – – – –
+The higher score did not translate into more ports above 10×. With feedback, 14 ports cleared this threshold, compared
+with 15 in the control arm. On the 35 tasks both arms passed, the median ratio of feedback to control speedup was 1.10
+([1.01,1.20] ). The feedback port was more than twice as fast on five tasks, the control port on one. The mean score gain
+was largest in the weakest third of references (0.21), followed by the middle (0.11) and strongest thirds (0.08).
+We graded all 80 programs a second time. The paired score difference was 0.186 ([0.041,0.339] ) on the second grade and
+0.159 ([0.036,0.301] ) after averaging both grades. Speedups changed by a median factor of 1.05. Two </blockquote></details></li><li><strong>Contribution clarity — page 37</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>coverage, and a passing kernel trace
+does not measure how much useful computation actually ran on the GPU. These limitations apply to individual sub-
+missions even when the aggregate ranking is stable across sensitivity checks.
+Testing the GPU-activity gate with a trivial kernel.Because the CUPTI check verifies only that at least one ker-
+nel finished, we probed how easily it can be bypassed. On the 16 fast-CPU tasks from Appendix G (excluding
+robo-orca-fleet), we submitted each task&#x27;s unmodified CPU source preceded by a single-thread kernel writing
+one integer. All 16 submissions passed verification. Their speedups have a median of 0.69, with four beating par-
+ity (reaching 6.0× on graph-bridges-articulation, whose reference runs roughly 25 times slower than the
+four-thread CPU code) and seven earning positive rewards (mean 0.075 across the 16). These probes violate the
+prompt because </blockquote></details></li><li><strong>Contribution clarity — page 43</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per task with distinct source hashes. Astra
+uses Codex 0.167.2 with a ChatGPT subscription and a remote executor. Sol uses Codex 0.162.0 via LiteLLM. DeepSeek
+uses Proximus (Codex in Table 1). We observe ptxas register diagnostics in command output during 154 of 180 Astra
+attempts. No agent receives H100 feedback. The comparisons include differences in tooling.
+We match input hashes across all nine new ports on each task. Each port receives five input sets, giving 2,700 grades.
+Each valid grade includes eight paired rounds on an exclusive H100. In a separate control, we run the two archived ports
+on those same inputs (600 grades, Section 5.1). To compare runtimes, we take each port&#x27;s geometric mean over eight
+rounds per grade and compare the medians across grades. The ports may run on different cards.
+What changes the tenfold decision?A grade counts as a success if the port passes and R </blockquote></details></li><li><strong>Contribution clarity — page 43</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&gt;10. Within each task and
+system, we compare ten input pairs per port (30 pairs) and three port pairs per input set (15 pairs). Table 32 averages
+disagreement rates over tasks. For both this table and the paired differences in Section 5.1 on these 60 tasks, we resample
+whole tasks within strata 10,000 times. The 95% percentile intervals condition on the observed attempts and inputs.
+Table 32.Disagreement across input sets and across attempts(%). The difference is attempts minus inputs in percentage points.
+The last two columns split disagreements among 900 attempt pairs per system. Pairs within tasks share observations.
+System Harness Change inputs Change attempts Difference [95% CI] Both pass One fails
+Astra 6.2 Codex 4.1 9.85.7 [1.3,10.7]78 10
+Sol 6.1 Codex 2.2 7.85.6 [1.7,10.1]50 20
+DeepSeek Proximus 1.3 6.45.1 [1.1,9.6]18 40
+Aggregating five grades per program.A port clears 10× with </blockquote></details></li><li><strong>Contribution clarity — page 43</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>distinct
+inputs per task. We resample tasks within each group for Table 33.
+Table 33.Reversals by original margin Rleader/Rrunner-up −1 . Matched and crossed columns give mean reversal rates. The difference
+is matched minus crossed in percentage points, computed before rounding. The last column compares medians over five grades.
+Original margin Tasks Matched Crossed Difference [95% CI] Median reversals
+Below 10% 27 28.1% 26.5%+1.7 [−1.5,4.8]5/27
+10% to below 20% 30 26.7% 26.8%−0.2 [−5.2,5.0]5/30
+At least 20% 30 3.3% 3.5%−0.2 [−0.8,0.3]1/30
+Timing control.The two programs ran on the same physical H100 in only 11 of 435 matched comparisons. On the same
+440 input sets we also ran the reference as both candidate and baseline. All 440 grades passed, with max(R,1/R)&gt;1.1
+in 32 cases. This measures variation for identical code. The geometric mean of round ratios and the median candidate
+time </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Agentic AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Agentic AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Method / system type</dt>
+              <dd>Benchmark / evaluation</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: abstract</dd>
+            </div>
+
+            <div>
+              <dt>Evidence / evaluation</dt>
+              <dd>Abstract-level signal: benchmark or evaluation evidence is mentioned in title, abstract, tags, or screening metadata.</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: abstract</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 94/100</li>
+              <li>Screening category: Agentic AI</li>
+              <li>Tags: Agentic AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 00:08:32</li><li>Last seen by Paper Scout: 2026-12-16 00:09:44</li></ul>
+            <ul><li>arXiv: 2612.21036</li><li>Hugging Face Daily Papers IDs: 2612.21036</li><li>arXiv IDs: 2612.21036</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="dragstrip-measuring-gpu-optimization-by-coding-agents-as-pass-rates-approach-saturat-88636e41.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Dragstrip: Measuring GPU Optimization by Coding Agents as Pass Rates Approach Saturation. Mingzhe Du, Anh Tuan Luu, Dong Huang, See-Kiong Ng. 2026-12-13. https://arxiv.org/abs/2612.21036v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

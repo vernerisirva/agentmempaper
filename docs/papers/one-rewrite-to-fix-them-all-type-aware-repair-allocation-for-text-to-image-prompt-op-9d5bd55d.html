@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>One Rewrite to Fix Them All? Type-Aware Repair Allocation for Text-to-Image Prompt Optimization</h1>
           <p class="hero-copy">Haoyue Liu, Xiaoyu Ma, Ye Chen, Shuguang Cui, Xiaoying Tang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,294 @@
             <p>Text-to-image (T2I) generators often fail to follow their prompts faithfully, producing wrong counts, swapped attributes, ambiguous relations, and illegible text. Prompt optimization repairs such failures by rewriting the user prompt, requiring no generator retraining, and has yielded promising results. However, exi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work provides a well-defined conceptual shift from uniform expansion to type-aware repair allocation, supported by extensive experimental evidence, proper controls, component ablations, and cross-evaluator validation.</p>
+      <p>The authors document residual failure cases stemming from inherent generator capabilities (complex multi-object counting or dense typography) and report full runtime trade-offs.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:37:42.439409+00:00.</p>
+        <p>Coverage: 67710 of 67710 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frame-
+work,whichseparatesdiagnosis,allocation,compilation,and
+asemanticrepairgate—anaccept-or-revertcontrolleroverex-
+actlyoneprescribedrepairthatpreventssemanticregressions.
+Extensive experiments on DSG and TIFA across four frozen
+generators demonstrate that TARA achieves the best seman-
+tic accuracy in all eight benchmark–generator cells, improv-
+ingoverVisualPrompterby+5.6/+2.6pointsonDSG/TIFA,
+while maintaining image quality and reducing end-to-end in-
+ference time by20%under the matched image-generation
+budget.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We cast prompt optimization as single-pass visual feed-
+back with a frozen T2I generatorGand user promptp.
+Following DSG (Cho et al. 2024),pis decomposed into
+atomic semantic propositionsQ(p) ={q 1, . . . , qn}, each
+with a natural-language verification question and semantic
+category. A frozen VLM judgeVanswers each question on
+an imagex, yielding the semantic score
+s(x) = 1n ⃓⃓{i:V(x, q i) =correct} ⃓⃓,(1)
+We compute every method&#x27;s score with the same DSG eval-
+uator and judge, ensuring an identical protocol.
+TARA first rendersx0 =G(p)and obtains diagnosisd 0.
+Let
+F0(x0, p) ={(qi, ti) :qi is diagnosed
+as failed onx0},
+F=F 0 ∪ R(d0),
+ri =A(q i, ti),
+ˆp=C
+(︁
+p,{r i}(qi,ti)∈F
+)︁
+,
+(2)
+wheret i is the diagnosed error type andR(d0)recovers
+pruned relation/action constraints needed for repair. The al-
+locatorAmaps each target to a local repair constraintr i,
+and the compilerCrealizes all </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>allocated repairs through one
+prompt.InTARA,arepairoperatorisafixedlocallanguage-
+transformation rule rather than a learned router. Uniform
+expansion is the type-invariant special case
+Auni(q, t) =Runi(q)for every typet,(3)
+so the resulting constraint may depend on the failed propo-
+sitionq, but the repair policy is invariant to its typet.
+Operationally, TARA diagnoses failed propositions in
+x0, assigns each a type-conditioned repair, compiles the
+resulting constraints intoˆp, and renders one repaired image
+ˆx=G(ˆp), adopting it only if it improves the score and
+otherwise retainingx 0. TARA thus uses at most two image
+generations,oneinitialandonerepaired,whilealldiagnosis,
+candidate construction, selection, and fusion are text- or
+VLM-side. Figure 2 summarizes the two stages (initial
+diagnosis, then type-aware repair with a final gate), and
+Algorithm 1 in the appendix gives the full </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Following DSG (Cho et al. 2024), the VLM judge labels
+each propositioncorrect,absentif not generated, orwrong
+if generated incorrectly, while retaining its semantic cate-
+gory (entity, attribute, relation, action, count, text, style, or
+global). The DSG dependency graph prunes invalid down-
+stream questions, such as attributes or relations of an ab-
+sententity.FollowingtheDSGevaluationprotocol,apruned
+propositioncountsaszerointhenumeratorofEq.1butstays
+initsdenominator,soTARAandallbaselinesarecompared
+under an identical metric rather than a more lenient one.
+TARA maps failed propositions to repairable error types
+using a fixed table: entity→missing object, count→
+wrongcount,attribute→wrongattribute,relation→wrong
+relation, action→wrong action, text→missing orillegible
+text,style→stylemismatch,andglobal→globalmismatch.
+Fixed across benchmarks and generators, this </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>failed proposition, avoid unrelated
+objects and generic aesthetic filler, and remain concise.
+As a non-LLM alternative, a heuristic selector picks one
+existing candidate using a text-only score that rewards
+failed-proposition word coverage and original-wording
+preservation while penalizing length; it never inspects
+images, preserving the single-pass budget.
+Even type-targeted rewrites may remove previously cor-
+rectcontent.TARAthereforeendsitsinferencepolicywitha
+semanticrepairgate:aftergeneratingexactlyoneprescribed
+repairˆx=G(ˆp), it adopts the repair iffs(ˆx)&gt; s(x0)and
+otherwiserevertsto(p, x 0).Thisaccept-or-revertregression
+guard is not a best-of-Nselector: it generates no additional
+repairedcandidatesandperformsnoimagesearch.Per-input
+gatingusesnoground-truthannotationsorreferenceimages;
+runtime accounting covers TARA&#x27;s cost (Appendix A.1).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Generator Method Whoops
+Local-
+ized
+Pose
+Script VRD
+Count
+Bench
+Mid-
+journey TIFA160 DrawText Stanford
+Diffusion
+DB Avg
+SD1.5 Raw 74.0±1.469.1±3.160.3±1.660.4±4.151.2±2.657.5±3.667.9±5.553.2±3.469.5±2.653.6±4.561.7±0.5
+Neuro 63.2±2.156.2±2.948.9±4.763.9±2.838.2±4.438.9±3.045.6±6.737.1±3.962.6±3.547.4±1.650.2±1.5
+Promptist 70.8±6.664.0±0.748.3±3.365.1±2.942.1±5.950.4±3.155.3±2.842.5±1.262.0±0.649.1±0.755.0±1.3
+Beauty 52.9±7.242.9±4.836.7±2.049.6±5.535.4±6.631.4±4.338.8±2.830.7±5.631.0±4.833.1±6.538.2±0.8
+TIPO 59.4±3.358.4±2.256.1±7.362.8±3.740.5±3.750.2±0.957.6±5.547.1±0.762.6±2.847.1±2.454.2±1.1
+VP 77.7±5.170.4±2.257.9±1.367.0±2.961.1±2.153.8±3.869.1±2.048.9±2.963.5±4.157.3±2.462.7±1.3
+TARA 80.4±4.4 74.2±0.9 66.3±2.8 77.9±2.8 62.7±6.1 65.2±2.2 79.1±1.5 60.9±1.0 74.5±2.5 57.6±5.0 69.9±0.7
+TARA−VP+2.7 +3.8 +8.4 +10.9 +1.6 +11.4 +10.0 +12.1 +11.0 +0.4 +7.2
+SD2.1 Raw </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>56.6±2.844.0±4.154.6±3.040.5±3.635.3±5.362.0±1.9 66.1±2.1+4.2
+PartiPrompt 72.1±2.948.1±4.471.0±2.941.3±4.449.3±2.879.0±2.4 80.9±0.6+1.9
+PaintSkill 59.4±1.341.8±1.054.8±1.537.6±2.038.6±7.165.6±3.6 70.8±3.3+5.2
+Avg 66.0±0.548.8±0.863.0±0.842.8±0.346.6±1.272.3±2.5 75.8±1.4+3.5
+SD 2.1 COCO 80.8±2.373.8±2.078.0±3.656.3±0.965.3±0.986.2±2.6 88.8±0.8+2.6
+DrawBench 64.5±0.957.7±1.764.1±0.944.4±2.538.0±0.166.4±1.6 73.6±1.7+7.2
+PartiPrompt 80.9±2.865.8±4.971.8±4.940.7±4.651.2±1.683.9±0.5 87.5±1.9+3.6
+PaintSkill 68.3±0.061.2±3.467.2±2.245.8±2.847.2±4.773.9±1.2 77.3±3.9+3.4
+Avg 73.6±0.164.6±2.070.3±0.246.8±1.250.4±0.677.6±0.1 81.8±1.5+4.2
+Flux-dev COCO 87.8±1.284.6±2.687.0±1.362.3±3.380.0±3.291.7±0.9 93.2±0.9+1.5
+DrawBench 80.2±1.372.0±2.371.4±1.651.6±4.863.7±2.585.5±0.2 87.9±1.0+2.4
+PartiPrompt 93.2±0.784.9±0.689.1±1.846.9±5.077.9±6.093.8±1.2 94.9±2.1+1.1
+PaintSkill </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate on DSG-1k (Cho et al. 2024) (10 datasets) and
+TIFAv1.0(Huetal.2023),usingthreeseeds,eachwith200
+stratified prompts per benchmark–generator–method cell.
+We primarily evaluate Semantic Accuracy, the fraction of
+atomic propositions the shared VLM judge answers &quot;yes&quot;;
+pruned propositions remain in the denominator with zero
+credit. We also report CLIP Score (Hessel et al. 2021), Aes-
+thetic Score (Schuhmann et al. 2022), and a VLM-as-Judge
+preference study. The VLM never sees optimized prompts,
+preventing evaluator cueing.
+Fourgenerators:SDv1.5,SDv2.1(Rombachetal.2022),
+Flux-dev (Black Forest Labs 2024), and Janus-Pro (Chen
+et al. 2025). Baselines: Promptist (Hao et al. 2023), Beau-
+tifulPrompt (Cao et al. 2023), NeuroPrompts (Rosenman,
+Lal, and Howard 2024), TIPO (Yeh et al. 2024), and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Accuracy in Every Cell
+TARA is the strongest method in all eight benchmark-
+generator cells. As shown in Tables 1 and 2 (whose Avg
+columns give the per-generator overall), TARA improves
+over VisualPrompter by+5.6points on DSG (76.4±0.2 vs.
+70.8±0.7) and+2.6on TIFA (85.4±0.2 vs. 82.8±0.6), with
+prompt-clustered paired bootstrap 95% CIs of[4.7,6.5]and
+[1.6,3.6], respectively. Across 4,800 paired evaluations, the
+mean paired gain is+4.11points (95% CI[3.45,4.80]). In
+contrast, aesthetics-oriented optimizers such as Beautiful-
+Prompt and TIPO fall well below the raw-prompt baseline,
+showingthatgenericenrichmentcanactivelyhurtsemantics.
+BecausevisualfeedbackcanbesensitivetotheVLMused
+fordiagnosisandscoring,wetestevaluatorrobustness.Hold-
+inggeneratedimagesfixed,were-runtheatomicyes/noeval-
+uation of TARA and the strongest semantic baseline, Visu-
+alPrompter, with four held-out VLM judges </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unused in diag-
+nosisorgating.Table3showsanunchangedranking:TARA
+remains better on DSG and TIFA under all four judges, with
+overall gains of+2.4–+3.2points.
+Gainsvarywithdifficulty:TARAimprovesmostonDSG,
+whose prompts contain more explicit counts, relations, text,
+and unusual compositions—exactly where a single uniform
+expansionisleastadequateandtype-awarerepairhelpsmost.
+Tables 1 and 2 break down DSG and TIFA by source cat-
+egory across all four generators. The largest gains appear in
+Evaluator DSG TIFA Overall
+VP TARAGap VP TARAGap VP TARAGap
+Qwen3.5-4B 72.976.1+3.2 82.684.6+2.0 77.780.4+2.6
+Qwen2.5-VL-
+7B-Instruct 71.074.0+3.0 80.582.4+1.9 75.878.2+2.4
+Gemma4-31B 69.772.4+2.7 79.281.3+2.1 74.576.9+2.4
+Qwen3.5-27B 71.275.3+4.1 82.684.8+2.2 76.980.1+3.2
+Table3:Evaluatorrobustnessaveragedoverfourgenerators.
+sources that emphasize difficult semantic structure: Count-
+Bench requires </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>30.91
+BeautifulPrompt 25.89 26.11 26.11 26.94 26.26
+TIPO 28.37 27.32 27.68 27.77 27.78
+VisualPrompter 30.86 31.59 31.61 31.74 31.45
+TARA (Ours) 31.71 31.96 31.71 32.05 31.86
+Table 4: CLIP Score on DSG.
+Method SD1.5 SD2.1 Flux Janus Mean
+Raw prompt 5.30 5.40 5.87 5.46 5.51
+NeuroPrompts6.136.02 6.51 6.266.23
+Promptist 5.99 5.89 6.35 6.01 6.06
+BeautifulPrompt 6.01 5.986.53 6.276.20
+TIPO 5.33 5.54 6.02 5.73 5.66
+VisualPrompter 5.31 5.42 5.72 5.45 5.48
+TARA (Ours) 5.31 5.42 5.80 5.48 5.50
+Table 5: Aesthetic Score on DSG.
+the types where uniform expansion under-specifies or
+drifts. A complementary VLM-as-Judge preference study
+(Appendix C.3) favors TARA in69.0%of changed-prompt
+cases for semantic consistency. This per-type consistency
+is the empirical signature of type-aware repair: each failed
+propositionisrewrittenwithtype-specificlanguage,sogains
+accrue across categories rather than </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trading one for another.
+Using VisualPrompter&#x27;s three-way choices, adapted here
+to semantic and overall preference (Wu et al. 2026),
+raters compare TARA with original-prompt outputs in 100
+SD v1.5 and Flux-dev cases. Human judgments corrobo-
+rateautomaticresults:onSDv1.5/Flux-dev,TARAreceives
+62%/58%semanticand58%/54%overallpreference,versus
+18%/20% and 24%/26% for the original (Figure 5).
+Figure 5: Human preferences on 100 sampled cases under
+VisualPrompter&#x27;sthree-wayprotocol:TARA/Tie/Original.
+TARA&#x27;s typed prompts also show qualitative transfer to
+closedcommercialsystems;AppendixB.2givesexampleson
+DoubaoandGPTImagewhereTARArealizestherequested
+layout while baselines leave text incomplete or split objects.
+3.5 A4: TARA Runs Faster than VisualPrompter,
+and Each Component Helps
+Method SD1.5 SD2.1 Flux Janus Mean
+Raw prompt 2.5 4.8 26.2 21.3 13.7
+NeuroPrompts 11.6 14.5 50.7 35.6 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>subset
+using SD 2.1; diamonds denote means.
+Figure6ablatesTARAonafixed30%subsetoftheDSG
+evaluation pool under a matched image budget. Full TARA
+scores82.8; removing typed expansion, the repair gate, the
+portfolio, or recovery reduces performance by3.8,3.6,2.2,
+and1.3points,respectively.Thesimilarfirsttwodropsshow
+that both type-conditioned repair and regression-controlled
+adoption drive the gains, rather than the gate alone.
+W/o explicit type branchremoves type labels and
+the typed-expansion candidate while retaining the other
+branches—including minimal append—plus fusion, recov-
+ery, gate, and image budget;w/o recoveryomits pruned
+relation/action recovery; andw/o portfoliouses a one-shot
+typedholisticrewrite.W/orepairgatekeepsthefullpipeline
+and budget but always adopts the repaired image, isolating
+the accept-or-revert policy.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All visual-feedback methods are run locally with the same
+OpenAI-compatible vLLM protocol for VLM diagnosisand
+LLM rewriting. The main endpoint serves Qwen3.5-9B un-
+der the aliasqwen3.5-9b; distributed runs use local ports
+8013/8023forthesamemodel,andtheablation/robustness
+runs use the same protocol on ports8004/8026. The end-
+points are local-only (127.0.0.1) and are called with en-
+vironment proxies disabled. The main semantic judge and
+prompt rewriter therefore share the same model family for
+VisualPrompter and TARA. The repair gate is executed per
+input before dataset-level aggregation, with one global rule
+fixed across all generators and benchmarks; no threshold
+or decision rule is tuned on the test set. After those out-
+puts are fixed, Table 3 independently re-scores them with
+Qwen3.5-4B, Qwen2.5-VL-7B-Instruct, Gemma4-31B, and
+Qwen3.5-27B evaluators that play no role in gate </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decisions.
+ForVLMyes/nodiagnosis,therequestcontainstheimage
+andonebenchmarkatomicquestiononly;itdoesnotcontain
+eithertheoriginalpromptortherewrittenprompt.Weusede-
+terministicdecodingforscoring(temperature0,maximum8
+output tokens for yes/no answers; auxiliary visual evidence,
+when enabled, is capped at 256 tokens). Prompt rewriting
+usesmaximum1024newtokens.VisualPrompterfollowsits
+deterministic single-rewrite setting, while TARA samples
+text-only candidate rewrites with temperature0.7and top-p
+0.8before fusing them into one final prompt. All random
+seeds are derived from the prompt id and seed group, and
+API sampling seeds are fixed per request for reproducibil-
+ity. Table 7 summarizes the image-generation and decoding
+settings used throughout.
+Table8accountsfortheper-promptcostofthetwovisual-
+feedback methods: both spend the same image budget, but
+TARA trades one long rewrite for </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TARAmapsatomic-evaluationcategoriestoeightrepairable
+error types, each associated with a distinct local language
+transformation. The mapping is fixed before evaluation and
+shared across all generators and benchmarks. Table 9 lists
+the exact categories and representative templates.
+These templates only shape the rewritten prompt. During
+evaluation, the VLM judge receives neither the template nor
+theoptimizedprompt,onlytheimageandtheoriginalbench-
+markquestion.Thisseparationisimportant:type-awarelan-
+guage can help the image generator attend to the missing
+semantics, but it cannot directly hint the automatic yes/no
+evaluator.</blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure10showscaseswheretheoptimizedimagestillmisses
+a requirement. Most residual failures stem from generator-
+sidelimits—multi-objectcounting,rareposes,andlongren-
+dered strings—where a better prompt is not enough to force
+compliance; the repair gate then keeps the higher-scoring of
+the two images under the atomic evaluator but cannot man-
+ufacture a capability the generator lacks.
+Figure 8: Qualitative comparison on SD 1.5 / DSG. Each row is one prompt; columns are the raw prompt, four prompt-
+optimization baselines, the official VisualPrompter, and TARA (green outline). The number below each image is its VLM
+semanticscore.TARAsatisfiesallatomicrequirements—relations,actions,renderedtext,andglobalstyle—wherethebaselines
+leave at least one unmet.</blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 17 details the VLM-as-Judge preference between
+TARA and the raw prompt on changed-prompt cases, for
+both semantic consistency and aesthetics.
+ModelnSemantic Consistency Aesthetics
+SD 1.5 17 70.6 / 17.6 / 11.8 52.9 / 0.0 / 47.1
+Flux-dev 12 66.7 / 0.0 / 33.3 50.0 / 0.0 / 50.0
+Average 29 69.0 / 10.3 / 20.7 51.7 / 0.0 / 48.3
+Table 17: Detailed VLM-as-Judge preference on changed-
+prompt cases. Each entry is TARA / Tie / Raw preference
+percentage.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +360,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

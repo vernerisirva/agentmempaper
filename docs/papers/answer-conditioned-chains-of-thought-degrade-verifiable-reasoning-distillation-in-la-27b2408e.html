@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Answer-Conditioned Chains of Thought Degrade Verifiable-Reasoning Distillation in Large Language Models</h1>
           <p class="hero-copy">Jungseob Lee, Seungyoon Lee, Dongyub Jude Lee, Suhyune Son, Sungbin Han, Sugyeong Eo, Heuiseok Lim</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,452 @@
             <p>A standard recipe for distilling reasoning into large language models is to sample chains of thought from a generator, keep those that reach the correct answer, and fine-tune a student on the survivors. When sampling fails to produce a correct chain, or when available chains look noisy, a popular fix shows the gener...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents a rigorous, extensively controlled scientific investigation into a widespread synthetic data practice. Claims are thoroughly validated with multi-seed statistics, pre-registered DiD thresholds, cross-family replications, and robust mechanistic controls.</p>
+      <p>The authors transparently report failure modes such as the collapse of Phi-4-reasoning under evaluation, higher variance in cross-student transfer, and clarify that multiple-choice knowledge tasks show no degradation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:25:34.392161+00:00.</p>
+        <p>Coverage: 71561 of 71561 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A standard recipe for distilling reasoning into large language
+models is to sample chains of thought from a generator, keep
+thosethatreachthecorrectanswer,andfine-tuneastudenton
+thesurvivors.Whensamplingfailstoproduceacorrectchain,
+or when available chains look noisy, a popular fix shows the
+generator the gold answer and asks for a chain reaching it.
+We show that such a chain teaches the wrong behavior de-
+spitereachingtherightanswer,andthecorrectnessfiltercan-
+not catch this, because the chain is correct by construction.
+With generator, problems, filter, and recipe fixed, training a
+strongreasoningmodelonitsownanswer-conditionedchains
+leaves it16.2points weaker on MATH-500 than training on
+the answer-blind corpus from the same problems. The gap
+grows with difficulty, to27.2points on AIME problems. The
+chains rationalize backward from the shown answer instead
+of deriving it, shift </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>assumption that a correct
+chainisagoodtrainingtargetnomatterhowitwasproduced
+(Yuanetal.2023;Singhetal.2023;Xiongetal.2025;Liand
+Zhang 2026). We show that this assumption fails. A chain
+reaching the right answer can still teach the wrong behavior
+when the model wrote it while looking at the answer, and
+the correctness filter cannot catch the problem, because the
+chain is correct by construction.
+To isolate the effect we run the one-bit experiment, sum-
+marized in Figure 1. A single model generates chains of
+thought for the same problems under two conditions that
+differbyasingleintervention,whethergenerationisanswer-
+conditioned. Both conditions keep only correct chains and
+fine-tune with an identical recipe. Training on the answer-
+conditioned chains is sharply worse than training on </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unless noted otherwise, every trained model is a full-
+parameter supervised fine-tune of Qwen3-8B (Qwen Team
+2025) under one fixed recipe, on training problems from
+the math split of the Nemotron-Cascade-SFT-Stage-2 cor-
+pus (Wang et al. 2025), disjoint from all evaluation sets. We
+evaluatewithvLLM(Kwonetal.2023)inthinkingmodeon
+MATH-500 (Hendrycks et al. 2021b) with a32,768-token
+budget and symbolic answer matching. Under this harness
+theQwen3-8Bbasemodelscores95.2.AppendixFgivesthe
+full recipe, sampling, and harness details. The comparison
+is built on a fixed set of935math problems, each carry-
+ing a gold answera(q). Holding all of this fixed, the lone
+intervention is answer-conditioning.
+LetMbe the generator. For each problem we build two
+prompts. TheBlindprompt (answer-blind) shows only the
+problem and asks the model to derive the answer. The
+Setting / Benchmark </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Blind↑Leaked↑Penalty↓
+(A) Instruction ablation at fixed visibility
+Rationalize toward answer 95.1 78.916.2
+Derive-first 95.1 90.74.3
+Final-check 95.1 93.71.3
+Out-of-band 95.1 94.30.7
+(B) Within-corpus chain-population carrier
+Leaked-Early94.0 64.229.8
+Leaked-Late94.8 86.28.6
+Difference-in-differences+16.9
+(C) Across math benchmarks, difficulty-ordered
+GSM8K(grade school)95.4 90.54.9
+MATH-500(competition)95.1 78.916.2
+Level 1 95.3 95.30.0
+Level 2 98.1 84.114.1
+Level 3 98.4 83.514.9
+Level 4 95.6 74.221.4
+Level 5 89.8 70.918.9
+Minerva(graduate STEM)48.7 38.510.2
+AIME 2024–2025(olympiad)71.7 44.427.2
+Table1:Answer-leakagepenaltyonQwen3-8B,MATH-500
+accuracy unless a benchmark is named, with Penalty the
+BlindminusLeakedgapofEq.(1).(A)variesthegeneration
+instructionatfixedanswervisibility.(B)isthewithin-corpus
+two-by-two carrier design. (C) spans four difficulty-ordered
+math </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmarks.
+Leakedprompt(answer-leaked)appendsa(q)andasksfora
+reasoning trace that arrives at it. FromMwe sample chains
+under each prompt, keep only chains whose final boxed an-
+swer is correct, and fine-tune two students on the result-
+ing (question→chain) pairs under one identical recipe, an
+answer-blind studentS blind and an answer-leaked student
+Sleaked.Thereportedleakagepenaltyistheaccuracylostby
+generating the chain under answer-conditioning,
+∆ = acc(Sblind)−acc(S leaked).(1)
+Thegenerator,problemset,correctnessfilter,recipe,andthe
+matched examples are held fixed, so the two students differ
+only in answer-conditioning and in the chain-length shift it
+induces,whichwecontrolwithalength-matchedarmbelow.
+Table 1 shows that generating under answer-conditioning
+costs16.2points on MATH-500 as a three-seed mean. Be-
+cause every other factor is held fixed, this gap is the leak-
+age </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>penalty∆of Eq. (1). TheBlindstudent sits at the
+basemodelwithinseednoise(95.1against95.2),soanswer-
+blind self-distillation preserves performance and essentially
+the whole gap is leakage damage. Table 1(C) evaluates the
+same fine-tunes on four independent math benchmarksfrom
+grade-school GSM8K (Cobbe et al. 2021) through Minerva
+(Lewkowyczetal.2022)toolympiadAIME(Jia2024;Zhang
+and Math-AI Team 2025), and the penalty holds across all
+four. Within MATH-500 it grows with problem difficulty,
+fromnearzeroontheeasiestproblemstoovertwentypoints
+on the hardest levels. On the pooled Level 4–5 band the
+Figure 2: Answer-position and length behavior of the answer-blind and answer-leaked arms in training chains and student
+outputs.(a)Distribution of the first gold-answer position within the think block for the answer-blind chains, generated with
+the answer never shown, and the answer-leaked chains, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>generated with the gold answer shown.(b)Answer-first rate (AFR,
+Eq.(2))inthetrainingcorpusandinthetrainedstudents&#x27;ownanswer-blindgenerations,fortheblindandleakedarms.(c)Mean
+think-block length of the blind and leaked arms in the training chains and in the students&#x27; own test generations.
+Figure 3: Leakage penalty against the evaluation token bud-
+get, scoring a problem correct only when its boxed answer
+completes within the budget.
+penalty is20.1points with real headroom in the blind arm,
+with the seed-level scores in Appendices A and F, and the
+inferential statistics in Appendix H.
+The penalty is content, not length.Appendix F reports a
+length-matchedcontrol.Wetruncateeachblindchain,which
+runs longer, to its matchedleakedchain&#x27;s length, preserv-
+ing genuine answer-blind reasoning and the correct answer,
+and fine-tune on it. This length-matched arm scores95.0,
+far aboveLeaked, so the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>penalty is carried by the answer-
+conditionedcontent, not the length.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A visible answer makes the model state the answer early.
+This reading rests on a single chain-level property. A chain
+isanswer-firstif the gold final answer is stated within the
+first20%of the think block, andderivation-firstotherwise.
+Writingpos(c)∈[0,1]for the relative position of the first
+gold-answer mention inside the reasoning of a chainc, the
+answer-first rateof a corpusCis
+AFR(C) = 1|C| ∑︂c∈C 1[pos(c)&lt;0.2].(2)
+A highAFRis the measurable symptom of rationalizing
+toward a known answer rather than deriving it. Figure 2a
+shows the leaked chains landing in the answer-first zone far
+more often than blind, the whole distribution shifted toward
+the start. On the matched pairs this is a20.8-point rise in
+AFRat comparable answer coverage, detailed in Appendix
+B.
+Table 1A holds the answer visible across all arms and
+variesonlytheinstruction.Thepenaltyfallswiththeanswer-
+first rate to under </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The first open question is whether the harm concentrates in
+the rationalized chains. Inside the single leaked corpus the
+mechanism account expects it to, with a chain-level filter as
+a drop-in fix. We test this causally.
+A within-corpus split isolates the rationalized chains.
+We split the935leaked chains by whether the answer is
+statedwithinthefirst20%ofthethinkblock,givingLeaked-
+Early(438chains) andLeaked-Late(497), fine-tune sep-
+arately on each with the same recipe, and read the four arms
+in Table 1(B).
+Thesplitconditionsonaleaked-chainproperty,soitcould
+track problem difficulty, and the blind twins of the two sub-
+sets confirm that it partly does, as Appendix E quantifies.
+We therefore add two control arms on the blind chains of
+the same problems,Blind-PEandBlind-PL, turning the
+comparison into a difference-in-differences (DiD) that </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>nets
+outproblem-subseteffects.Alengthaccountpredictstheop-
+posite ordering here, because the rationalized chains are the
+longer ones,21.4K against18.3K characters. Appendix E
+confirms that the split is robust to the answer matcher, the
+position threshold, and chains that never state the answer.
+Primary endpoint.Reusing the0.2answer-first thresh-
+old from the signature above, the primary endpoint is the
+difference-in-differences
+DiD = (Leaked-Late−Leaked-Early)
+−(Blind-PL−Blind-PE), (3)
+evaluatedoverthe500evaluationproblems.Exactthresholds
+marking full, partial, and no-carrier outcomes were fixed in
+advance, as Appendix E records.
+The rationalized arm carries most of the harm.Ta-
+ble 1(B) reports the four arms and the primary endpoint.
+The model trained on rationalized leaked chains collapses
+while the derivation-first arm largely holds. The two </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>blind
+controlsdonotdiffer,sotheeasy-answerproblemstrainper-
+fectlywelloncethechainsareblind.Thethree-seedmeanof
+the endpoint is+16.9(seed range12to21). 1
+Against their own blind twins the rationalized arm loses
+about3.5×as much as the derivation-first arm. The ratio-
+nalized chains therefore carry most but not all of the harm,
+and a chain-level filter is a cheap partial repair that leaves
+a residue only blind generation closes. We scope the causal
+claim to the chain populationmarked bythe signature and
+sharpen it to the single answer-stating line when we probe
+generalization.AppendixHreportsthefullintervalanalysis.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Whether answer conditioning harms a model is neither uni-
+versal nor random. It is anticipated, before any fine-tuning,
+by∆AFR = AFR leaked −AFR blind, which measures how
+muchmoreoftenthemodelstatesthegoldanswerearlywhen
+it can see it. Computing it requires only a small unlabeled
+sample of generations from the candidate teacher, with no
+labels beyond the training answers already in hand.
+1A single-seed run gives+21.2.
+Pre-FT signature Post-FT outcome
+Model Base↑∆AFRBlind↑Leaked↑Penalty↓
+Held-in models
+Qwen3-8B 95.2+20.895.1 78.916.2
+Qwen3-4B 96.0+26.694.0 64.829.2
+GLM-Z1-9B 94.4+11.194.8 82.612.2
+DS-Qwen-7B 79.6+11.089.7 82.47.3
+DS-Llama-8B 77.8−0.265.8 64.61.2
+Held-out models
+Qwen3-1.7B 92.6+26.289.6 59.829.8
+DS-Qwen-14B 88.2+9.392.2 83.48.8
+Nemotron-8B 95.4+17.992.2 74.617.6
+Table 3: The answer-first signature across eight thinking
+models from four families, each self-distilled blind </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>against
+leaked on MATH-500. Base is un-fine-tuned accuracy,
+∆AFRthepre-fine-tuningsignatureofEq.(2).TheQwen3-
+8B and DS-Qwen-7B rows are three-seed means, the other
+six single training runs.
+Leakage Penalty
+Held-out model Predicted Observed
+Qwen3-1.7B 24.4 29.8
+DS-R1-Distill-Qwen-14B 7.5 8.8
+Llama-Nemotron-8B(third family)17.4 17.6
+GLM-Z1-9B 10.1 12.2
+Table 4: Held-out leakage penalties predicted from the
+answer-first signature against the penalties later observed.
+Each prediction was made before that model&#x27;s fine-tunes
+wereevaluated.Llama-Nemotron-8Bisanindependentthird
+family. GLM-Z1-9B was predicted from a seven-model fit
+and joins the in-sample set thereafter.
+Theanswer-firstsignatureordersthepenaltyacrossfour
+models.Table 3 shows that the larger a model&#x27;s∆AFR,
+the larger its penalty. The two track together across the first
+fourthinkingmodelsatr= 0.96onasmallsample.Figure4
+plots the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same relation.
+The penalties run from substantial on Qwen3-8B through
+intermediate on DeepSeek-R1-Distill-Qwen-7B to negligi-
+bleonDeepSeek-R1-Distill-Llama-8B,sothepenaltyscales
+continuouslywiththesignatureratherthanswitchingonand
+off. One further thinking model, Phi-4-reasoning, cannot be
+scored for measurement reasons, so we report the fit as an
+interpolation over the measured range, with the details in
+Appendix H.
+Thefitpredictstwoheld-outmodelsbeforetrainingthem.
+Table 3 marks the held-out models with bold observed val-
+ues.Acompletelydifferentmodelfamily,NVIDIA&#x27;sLlama-
+Nemotron-8B (Bercovich et al. 2025) independent of both
+Qwen and DeepSeek, is predicted to lose17.4points and
+loses17.6. Table 4 collects the four held-out predictions
+againsttheirobservedpenalties,everyonelandingwithinits
+predicted band. Retraining the two held-out predictor arms
+Figure 4: The∆AFRsignature against </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the answer-leakage
+penaltyacrosseightthinkingmodelsfromfourfamilies.The
+dashedlineisthelinearfitandtheshadedbanditsdispersion.
+Threepointsareout-of-sample,andlabelsarecoloredbyin-
+sampleagainstheld-out.Errorbarsshowsamplingvariability
+on both axes.
+on a four-times expanded matched set leaves∆AFRcon-
+sistent and lands the penalty within0.4points of the fit&#x27;s
+prediction. Across all eight models the signature explains
+the penalty closely atr= 0.960, and no single point carries
+it, with the fit statistics and intervals in Appendix H, and the
+expanded-set scores in Appendix G.
+The answer-first signature survives the capability and
+family confounds.Appendix H reports that the signature
+survives two covariates that could explain the relation away.
+Base accuracy correlates with the penalty at0.75, yet </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setting Blind↑Leaked↑Penalty↓
+(A) Code domain, Qwen3-8B student
+MBPP+(pass rate)68.3 58.89.5
+HumanEval+(pass rate)72.8 63.69.2
+(B) Smaller student
+Cross-student(1.7B from 8B)85.7 78.96.9
+(C) Cross-family teacher, Qwen3-8B student
+Nemotron 94.0 79.214.8
+GLM 93.0 82.810.2
+Table5:Theone-bitinterventioncarriedtothecodedomain,
+a smaller student, and two further teacher families with a
+Qwen3-8Bstudent.ColumnsareBlindandLeakedaccuracy
+andthePenaltyisBlind−Leaked,MATH-500accuracyfor
+the math rows and pass rate for the code rows.
+The damage travels with the data, not the student.The
+harm follows the corpus when a strong teacher&#x27;s chains
+train a different, smaller student. Fine-tuning Qwen3-1.7B
+on the Qwen3-8B corpora over the same problems leaves
+the leaked arm about7points below blind over three </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>seeds
+(AppendixG).STaR-stylerescue(Zelikmanetal.2022)that
+leakstheansweronlyonfailedproblemsstillcosts4.0points,
+so even verified rescued chains are negative-value data.
+Two unrelated teacher families carry the same penalty.
+Table5reportsthepenaltiesthattwofurtherteacherfamilies
+impose on an unrelated Qwen3-8B student. When a Llama-
+3.1-Nemotron-Nano-8B teacher, a from-scratch Llama lin-
+eagedistinctfromQwenandDeepSeek,suppliesthechains,
+thestudentpaysa14.8-pointpenalty,andanunrelatedfourth-
+familyGLM-Z1-9Bteachercosts10.2.InthepredictorofTa-
+ble4eachmodelwroteandlearneditsownchains,soteacher
+andstudentwereconfounded,whereasheretheteacherhands
+itscorpustoaseparatefamily,isolatingthecorpus.Alength-
+matched control on the GLM transfer rules out length, as
+Appendix G details.
+A single answer-stating line carries most of the harm.
+The carrier experiment above marks the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answer-firstpopu-
+lation, yet correlated properties could still ride along, so we
+excisefromeachLeaked-Earlychainthesinglelinewhere
+thegoldanswerisfirststated,amediancutofabout1.4%of
+the chain, and retrain on the otherwise-identical438chains.
+Theexcisedarmscores88.8,recovering83%oftheLeaked-
+Earlygap to its blind twin and beating evenLeaked-Late
+on the twin-relative gap,5.2against8.6points, so the early
+statement of theshownanswer is the dominant carrier.
+The excision removes only what conditioning inserted.
+The excision might read as an indictment of early answer
+statements in any corpus. In OpenR1-Math-220k (Open R1
+2025),apubliccorpusofanswer-blindDeepSeek-R1chains,
+the verified-correct chains nonetheless show an answer-first
+rate of27.6%under Eq. (2). Table 6 shows that same-size
+answer-first, derivation-first, and random subsets train stu-
+dents to94.5,94.3, and94.3on MATH-500 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>averaged over
+threeseeds,allattheanswer-blindself-distillationlevel.Ap-
+Wild arm Answer-first MATH-500↑
+Answer-first100% 94.5±0.2
+Derivation-first0% 94.3±1.0
+Random27.5% 94.3±0.2
+Answer-first, excised100% 94.7±0.3
+Table 6: The wild control. Each arm fine-tunes Qwen3-8B
+on935verified-correct chains that DeepSeek-R1 generated
+answer-blind for OpenR1-Math-220k, and the excised arm
+deletes from each answer-first chain the line stating its own
+answer. Mean±standard deviation over three seeds.
+plying the excision to the answer-first arm leaves it at the
+same level,94.7(Appendices G and H). In a leaked chain
+the excised line is the leak itself, while an early answer in a
+blind chain is a conclusion its own derivation reached. The
+same cut therefore recovers24.6points where the answer
+was shown and costs nothing where it was honestly derived,
+so the repair can run over a corpus of unknown </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>provenance.
+The penalty extends past boxed-answer math.Table 5
+shows that the penalty survives in code, where the &quot;answer&quot;
+is the reference solution and &quot;correct&quot; means passing the
+tests. The penalty is about ten points on both suites (Austin
+et al. 2021; Chen et al. 2021; Liu et al. 2023) over three
+seeds,soanswer-conditionedchainsthatpasstestsstillharm
+the student. The chain-level signature transfers as well, with
+leaked code chains echoing a verbatim fragment of the ref-
+erence solution early in their reasoning13.0%of the time
+against1.3%for blind chains. A length-matched control in
+Appendix G rules out length for the code domain.
+On multiple-choice MMLU (Hendrycks et al. 2021a) and
+GPQA-Diamond(Reinetal.2024),wherelittlederivationis
+needed,theblindandleakedstudentssitnearthebasemodel
+as three-seed means, with values in Appendix G.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>least5points aboveLeaked-Earlybut more than3
+points below blind.
+F Generation, Training, and Harness Details
+Generation.For the one-bit experiment of the main text
+we samplen=2chains for each problem at temperature0.6,
+top-p0.95, top-k20, with a16,384-token thinking budget,
+from Qwen3-8B. TheLeakedprompt appends the gold an-
+swerandrequeststhereasoningthatreachesit,andtheBlind
+promptisthestandardsolveinstruction.Wekeepthefirstcor-
+rectchainforeachproblem,withthefinalboxedanswerver-
+ifiedbysymbolicmatching,intersecttheproblemsetssolved
+under both conditions to obtain the935matched problems,
+and fine-tune each condition on (question→chain) pairs
+with identical training inputs. These problems are drawn
+fromthemathsplitofourmulti-domainSFTtrainingcorpus
+and are disjoint from the held-out MATH-500 test set on
+which all models are evaluated, so the comparison </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reflects
+generalizationtounseenproblemsratherthanmemorization
+of evaluated items.
+Training and evaluation.All SFT runs use DeepSpeed
+ZeRO-3 (Rajbhandari et al. 2020),1epoch, sequence length
+10,240, learning rate2×10 −5, and effective batch size48,
+and all Qwen3-8B-arm models are full-parameter SFT of
+Qwen3-8B. Evaluation uses vLLM thinking mode at tem-
+perature0.6, top-p0.95, top-k20, and MATH-500 uses a
+32,768-tokengenerationbudgetandsymbolicanswermatch-
+ing. The base-model MATH-500 accuracies under this har-
+nessareQwen3-8B95.2,Qwen3-4B96.0,Qwen3-1.7B92.6,
+DeepSeek-R1-Distill-Qwen-7B79.6, DeepSeek-R1-Distill-
+Llama-8B77.8, and DeepSeek-R1-Distill-Qwen-14B88.2
+(Qwen Team 2025; DeepSeek-AI et al. 2025).
+Gold-databaseline.Arawgold-dataSFTbaselinetrained
+on the full multi-domain corpus scores90.8on MATH-500
+at the matched10,240-token budget, the gold-data </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark Arm Seed42Seed123Seed7777Mean
+MATH-500 Blind 95.2 94.6 95.4 95.1
+Leaked 79.6 78.0 79.0 78.9
+GSM8K Blind 95.6 95.2 95.4 95.4
+Leaked 89.6 90.4 91.6 90.5
+Minerva Blind 48.2 48.5 49.3 48.7
+Leaked 36.8 40.8 37.9 38.5
+Table 11: Seed-level accuracies of the headline blind and
+leaked Qwen3-8B fine-tunes on the three math benchmarks
+whose three-seed means appear in Table 1(C) of the main
+text.
+16.4average16.2, and the GSM8K and Minerva penalties
+average4.9and10.2.
+Length-matchedcontrol.Forthelength-matchedcontrol,
+leakedtrainingchainsrunabout5,800charactersshorterthan
+theirblindtwin,with732of935shorter.Thelength-matched
+blindarmscores95.0,within0.2to0.4pointsofthefullblind
+condition and15.4points above the leaked arm.</blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for all confidence intervals,
+bootstrap and difference-in-differences intervals, standard
+deviations, standard errors, and significance tests reported
+anywhere in the paper. Each block below covers one ex-
+periment, and the point estimates and descriptive ranges it
+annotates appear in the matching body section.
+Shared tests.Accuracy gaps and the difference-in-
+differences endpoint use a paired bootstrap over the eval-
+uation problems, and discordant-item asymmetries use Mc-
+Nemar&#x27;s test.
+One-bit experiment.For the one-bit experiment the dis-
+cordant items split86to8in favor of the blind arm (p &lt;
+10−15), the paired-bootstrap95%interval on the penalty is
+[12.2,19.2]points, and the three-seed standard deviations
+are0.4for the blind arm and0.8for the leaked arm. On
+the pooled MATH-500 Level 4–5 band the blind and leaked
+seed dispersions are±0.2and±0.8with non-overlapping
+seed ranges.
+Answer </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>position.The answer-position shift is significant
+by a two-sample Kolmogorov–Smirnov test (D= 0.291,
+p &lt;10−34).
+Budget sweep.In the budget sweep the both-completed
+derivation gap and the Qwen3-4B completed-only gap are
+significantbyMcNemar&#x27;stest(51to7,p= 2.4×10 −9,and
+p= 1.9×10 −26).
+Carrier experiment.In the carrier experiment, the two
+leaked arms differ decisively (129to19,p= 2.8×10 −21)
+whilethetwoblindcontrolsdonot(p= 0.48),thedifference-
+in-differencescarriesbootstrapp &lt;10 −4 withasingle-seed
+95%interval of[16.4,25.8], and against their own blind
+twinstheanswer-firstandderivation-firstarmslose29.8(p=
+1.6×10 −38) and8.6(p= 6.0×10 −8) points. For Qwen3-
+4B the leaked arm splits the discordant items149to3(p=
+2×10 −40).
+Cross-model signature.Table 16 collects the inferential
+statistics for the cross-model signature fit of the main text.
+With only eight models the Fisher-z interval </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>seeds
+{42,7777,123}.
+Phi-4-reasoning.Phi-4-reasoning is the single thinking
+model tried and set aside for measurement reasons in the
+main text. It carries the largest signature in the set at
+∆AFR = +45.5, and the frozen six-model fit predicts a
+47.4-point penalty. Both trained arms, however, collapse to
+under5%MATH-500accuracy,boxingananswerforonly3
+and31of500problemswhileramblingpastthe32Kbudget
+in degenerate loops with a mean response over50K charac-
+ters. The realized gap is therefore degenerate rather than a
+valid penalty, and the point is discarded rather than graded
+favorably. We report the fit as an interpolation over the mea-
+sured∆AFRrange rather than an extrapolation that this
+single unanchored extreme could confirm or distort.
+I Reproducibility
+Release contents.We release the code and data needed to
+regenerate every reported number. The release provides </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +518,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

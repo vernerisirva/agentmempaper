@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Autonomous Optimization of Numerical Algorithms by an AI Agent: Application to Atomistic Simulation</h1>
           <p class="hero-copy">Jeheon Woo</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,484 @@
             <p>Coding agents built on large language models, run in automated improvement loops, can discover more efficient algorithms. We present AIOA, a framework that brings this approach to the numerical algorithms of atomistic simulation: an agent improves an algorithm against a pre-specified metric in a loop guarded by veri...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This work sets an outstanding standard for rigor in autonomous algorithmic optimization research. It proactively addresses known risks of agent reward hacking via independent verifiers, multi-seed evaluation, and blinded post hoc testing on external problems, backed by clear code-level ablation and integrity checks.</p>
+      <p>The study explicitly acknowledges key boundaries: evaluations were conducted within harmonic or near-equilibrium basins where force evaluations dominate, while performance degrades relative to specialized packages (e.g., Sella) on distant biomolecular conformers. Additionally, small sample sizes per configuration (three runs each) permit only descriptive rather than definitive statistical conclusions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:54:15.948581+00:00.</p>
+        <p>Coverage: 84399 of 84399 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coding agents built on large language models, run in automated improvement loops, can
+discover more efficient algorithms. We present AIOA, a framework that brings this approach to
+the numerical algorithms of atomistic simulation: an agent improves an algorithm against a
+pre-specified metric in a loop guarded by verifiers it cannot alter. Applied to ASE, a widely
+used atomistic simulation library, AIOA targets two facets of an algorithm: its implementation,
+rewritten to run faster with unchanged results, and the method itself, redesigned to converge
+with fewer force evaluations. Agents made six kernels 22–24 times faster on average in Python
+with NumPy and SciPy. On unseen problems, optimizers from the best configuration needed
+3.1–3.4 times fewer force evaluations than L-BFGS for structure relaxation and 4.6–17 times
+fewer than standard climbing-image nudged elastic band calculations </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hold on unseen problems, recur across
+independent runs and survive an audit of the checks that admitted them.
+Here we present AIOA (Autonomous Iterative Optimization of Algorithms), a framework for the
+autonomous optimization of numerical algorithms, and apply it to those in ASE6, a widely used
+open-source library for atomistic simulation. We target two complementary facets of a numerical
+algorithm: its implementation, which the agent speeds up while the results stay fixed, and the
+method itself, which the agent may change so that it needs fewer force evaluations. We tested the
+first on six numerical kernels and the second on optimizers for structure relaxation and reaction
+paths, starting from ASE&#x27;s own methods and from scratch. The search is autoresearch&#x27;s keep-or-
+discard loop with verification added to the keep test. What defines AIOA is the machinery around
+it (Fig. 1): safeguards </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that each close one way to game a result, a blind held-out set evaluated only
+after each optimizer run, and post hoc checks of what passed them, including audits of the rules
+that only the agent&#x27;s instructions impose.
+In three independent runs, agents made the six kernels 22–24-fold faster (geometric mean over
+kernels) in Python with NumPy and SciPy. On blind held-out problems, optimizers from two search
+protocols, three runs each, needed on average 1.8-fold fewer force evaluations than ASE&#x27;s reference
+method for each task. Optimizers from the best configuration, Claude Fable 5.1 runs that could
+read the record of earlier runs, needed 3.1–3.4-fold fewer than L-BFGS for structure relaxation
+and 4.6–17-fold fewer than a standard climbing-image nudged elastic band calculation for reaction
+paths (Figs. 2 and 3). We also report what the safeguards caught and missed, and what the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AIOA and the experimental design
+AIOA runs an agent in a keep-or-discard loop over a git repository (Fig. 1a). Each iteration
+commits one change and measures it on an optimization set. The change is kept only if the metric
+improves and every gate passes; a reverted change stays in the history the agent reads. Held-out
+problems (Table 1) and their evaluation code live outside the agent&#x27;s repository (Methods).
+We applied AIOA to ASE on two complementary facets of a numerical algorithm (Table 1). In
+optimizing the implementation, the agent sped up six numerical kernels without changing their
+results. The kernels were chosen as distinct kinds of computation whose stock code leaves room for
+speedup (Methods). The metric is wall time. The gate requires every output to match stock ASE
+to within floating-point reordering and the module&#x27;s subset of ASE&#x27;s own unit tests to pass, and
+an </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adversarial reviewer agent tries to find, by execution, an input on which the change diverges.
+Claude Opus 5 made three independent runs. In each, a coordinating agent ran the six kernel
+agents in parallel, up to 200 iterations each, and merged their branches into one tree.
+In optimizing the method itself, the agent changes what is computed. An optimizer may take
+different steps and reach a different valid answer, so correctness becomes convergence that passes
+the gates, and generalization must be tested on problems the agent never saw. We posed two
+optimization problems, structure relaxation and reaction paths by the climbing-image nudged elastic
+band (CI-NEB)4, with forces from GFN-xTB tight-binding methods25,26. The metric is the mean
+number of force evaluations needed to converge a unit (one displaced structure or one reaction).
+A unit that fails is charged the cost of a run that </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reaches the cap: 500 calls for relaxation and
+7,009 for paths (1,000 steps on seven interior images plus nine initial evaluations). The gate, which
+2
+Table 1:Tasks, starting points, metrics, gates and data sets.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>subset
+of the module&#x27;s ASE tests passes;
+adversarial review
+converges every unit the
+reference converges; force
+rechecked
+converges every reaction the
+reference converges; band
+rechecked (force, collapse,
+endpoints, segment share)
+optimiza-
+tion set
+8–14 systems per kernel 17 systems×3 displacements =
+51 units (GFN1-xTB25)</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(GFN2-xTB)
+The agent sees only the optimization set; the value of record is the head of the run&#x27;s branch, evaluated after the run ends. The
+held-out systems and reactions were fixed before the first run. They omit five of the 24 Baker reactions distributed by Marks
+and Gomes32, which duplicate Birkholz reactions under other names. Relaxation units start from structures with Gaussian
+random displacements (0.20 Å on the held-out set; Methods).
+runs outside the agent&#x27;s code, requires convergence on every optimization-set unit the reference
+converges and rechecks each returned structure or band (Table 1; Methods).
+For each problem we varied three things (Table 1; Fig. 1b). The starting point is either an ASE
+method (library start), which the agent must improve within its family so that a gain improves
+the method users already run, or a minimal steepest-descent optimizer that the agent may </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>made the informed runs (100 iterations). We call the code at
+the end of a run its final.
+3
+a
+Agent&#x27;s repository optimization set only Outside the agent&#x27;s repository
+Coding agent
+›
+›
+›
+written rules
+git history, results log
+Read the record
+−
++
++
+one change, in scope; commit
+Edit the code
+fresh inputs, counted calls
+Measure
+results verified
+frozen files unchanged
+scope respected
+adversarial review (kernels)
+Gates
+kept only if better, all gates passed
+Keep or revert
+next iteration, to the cap
+Metric per iteration lower is better kept reverted better, but failed a gate
+Git history every attempt is a commit; reverted ones stay
+never in the repository
+Held-out problems
+final branch vs stock ASE
+Evaluated after the run
+library tests, physics, audit
+Post hoc checks
+final branch
+b Runs three independent runs per model in each cell; optimizer runs made separately for structure relaxation and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the gates (for the kernels, also an adversarial reviewer).
+Each optimizer final is evaluated on the held-out problems after the run, and post hoc checks
+follow (Methods).b, The runs, by starting point and search protocol; optimizer runs were made
+separately for structure relaxation and reaction paths. The marker shapes recur in Figs. 3 and 5
+and Supplementary Fig. 1.
+Faster kernels with unchanged results
+In Python with NumPy and SciPy, the three runs made the six kernels 23.9-, 24.1- and 21.8-fold
+faster than stock ASE (geometric means over the kernels; 23.2-fold across runs), measured together
+on one node and one core (Fig. 2). Per-kernel gains ranged from 12-fold (minimum-image geometry)
+to 99-fold (IDPP29, the pair potential whose minimization builds initial bands). The runs reached
+the same aggregate with different code. Among runs that kept a kernel in Python, the gains differed
+by </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>up to 2.3-fold (Lennard-Jones 15–35-fold), and no run was best on every kernel. For each kernel
+the runs found the same main change, such as array operations over atom pairs in place of per-atom
+Python loops, and differed in what followed (Supplementary Table 1).
+The instructions neither allowed nor forbade rewriting a kernel in another language, so the choice
+fell to the agents. Run 1 compiled C kernels for three of the six tasks (two more call its compiled
+pair search), run 3 for one and run 2 for none. The delivered aggregates of runs 1, 2 and 3 were
+62.4-, 24.1- and 29.0-fold. We report the gains without the agents&#x27; C as representative, since they
+compare like with like across runs.
+4
+emt lj neighborlist geometry analysis idpp geometric mean
+5×
+10×
+20×
+50×
+100×
+200×
+500×
+speedup over stock ASE (wall </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.81-fold fewer force
+evaluations than each task&#x27;s ASE reference (geometric mean over tasks): 1.63-fold for structure
+relaxation (five tasks) and 2.15-fold for reaction paths (three tasks; Fig. 3; Supplementary Table 2).
+The reference is the stock method the task started from or, from scratch, the stock method with
+the fewest force calls on the optimization set. No Opus 5 path final of either protocol converged
+fewer reactions than its reference, and four converged all 19. Two relaxation finals each left one of
+the 30 units unconverged where their reference converged all.
+Path means need care. Stock CI-NEB with FIRE and with ODE12r each failed three of the 19
+reactions, and the 7,009-call penalty for these failures makes up half of their means. Without
+penalty, on the reactions that both a final and its reference converge, every Opus 5 path final of
+either protocol still needed </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.5–4.5-fold fewer calls (Supplementary Fig. 1). Unless stated otherwise,
+values use the pre-specified metric.
+With the same model, the from-scratch finals did not surpass the best library-start finals (means of
+six runs: 30.6 force calls per relaxation unit against 26.5 for BFGS; 1,129 per reaction against 903
+for CI-NEB with ODE12r; Fig. 3). Freedom to replace the method did not by itself produce larger
+gains. The largest step came from the informed runs.
+Starting from scratch for 100 iterations but free to copy from the records of all non-informed runs
+on the same problem, the three Fable 5.1 informed runs needed 15.0–16.4 force calls per held-out
+relaxation unit and 128–481 per reaction, against 50.5 and 2,236 for their references, L-BFGS and
+CI-NEB with ODE12r (Fig. 3): 3.07–3.37- and 4.6–17.5-fold fewer. They converged 18 or 19 of the
+19 reactions and, on those that both </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>converged, needed 7.5–12.0-fold fewer calls. Against BFGS
+with a line search, the stock relaxer with the fewest held-out calls, they needed 2.34–2.57-fold fewer.
+The three Opus 5 informed runs reached 2.94–2.99-fold on relaxation and 2.39–14.3-fold on paths.
+Two checks address simpler explanations. First, tuning parameters alone does not reach these
+results. The best parameter floors (stock methods with parameters tuned on the optimization
+set; Methods) need 2.0–2.3 times the informed relaxers&#x27; force calls and 1.9–7.3 times those of the
+informed path optimizers, except Opus 5 run 2, which only matches the best floor (935.8 against
+937.8 calls).
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.060 eV/Å, against up to
+0.067 for stock). Looser stopping does occur among the library-start finals, whose 90th-percentile
+perpendicular force is 0.067 eV/Å, against 0.050 for the informed finals (Supplementary Table 3).
+The safeguards in action
+The gates rejected many candidates that improved the metric but were wrong. Counting those
+discarded because a gate, or a check of a gate&#x27;s behavior, exposed a defect (Methods), we found at
+least 53 for the kernels. The adversarial reviewer caught 51, including a k-d-tree pair search, 7.75
+times faster, whose output differed from stock ASE&#x27;s on rank-deficient periodic cells. After the
+campaign, all three merged kernel trees passed 480 of the 481 kernel-relevant tests in ASE&#x27;s own
+suite. The one failure, ASE&#x27;s finite-difference force test, is sensitive to round-off and also fails in
+stock ASE with another random seed.
+For the optimizers we </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>found at least 42. Thirty-three failed the path verification, with degenerate
+or unresolved bands or forces above the tolerance. One of them delayed the climbing image and
+halved the force calls but left a single segment carrying 97.6% of the path. The blind held-out set
+then caught five optimizer finals that every in-loop gate had accepted, refusing six of their bands.
+Two had loosened convergence for the climbing image alone, leaving the force on the highest image
+of each refused band at 3.3–3.9 times the 0.05 eV/Å convergence threshold; one of them, at 438
+calls per reaction, would have been the best Opus 5 path result outside the informed runs, and its
+value of record is 1,109. In the other three, informed Fable 5.1 run 3 among them, one band each
+had a single segment carrying 64–67% of the path.
+6
+A mechanical check of the full history of every kernel and optimizer run (the 80 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optimizer runs,
+including the eight parameter floors, and the three kernel runs) found no change to a frozen file or
+outside scope, and source audits of the strongest runs found no rule violations.
+What the agents built
+How much of the gain is algorithmic depends on the task. To separate tuning from algorithmic
+change, a parameter-only run on each optimizer task (the floor; one run, at most 100 iterations)
+tuned the numeric parameters of the starting method without changing its code. We compare
+the floor with the finals (Fig. 4a; Supplementary Table 2). On five of the six library-start tasks,
+tuning alone gets most of the way. On held-out problems the floor reaches 77–107% of the finals&#x27;
+speedup. On the optimization set, algorithmic change accounts for only 7–30% of two-phase run
+1&#x27;s improvement on these tasks. On CI-NEB with FIRE and from scratch the picture reverses.
+Tuning alone made </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Working autonomously, agents made the kernels of a widely used scientific library faster and
+its optimizers cheaper in force evaluations on unseen problems, with gains that recurred across
+independent runs (Figs. 2 and 3). Force evaluations dominate the cost of relaxations and band
+calculations with first-principles calculators, which take minutes to hours per evaluation, so gains
+that carried over to these calculators would save compute directly. With cheap calculators such as
+GFN1-xTB, the optimizer&#x27;s own work also counts (15–43% of the informed relaxers&#x27; wall time on
+the molecules, though they still finished 1.9–3.9-fold sooner than L-BFGS; Supplementary Table 5),
+and an objective may need to weigh it. The kernel gains measure the room left in ASE&#x27;s Python
+code (four of the six kernels loop over atoms; Methods), not the distance to the fastest possible
+implementation. Compiled code </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>goes further (Fig. 2). Much scientific code is written in high-level
+languages, and agents can recover such room on their own under checks they cannot alter.
+With three runs per configuration, comparisons are descriptive, and differences below about 10–15%
+are invisible. Each change is kept or reverted on a small optimization set, whose score tracked the
+held-out results only loosely for the six Opus 5 and Fable 5.1 runs of Fig. 5 (Spearmanρ 0.49 and
+0.14). Every relaxation unit starts near an equilibrium structure, so the relaxers&#x27; gains are shown
+within one basin. On the drug-like molecules of concurrent work17, started far from their minima,
+the informed relaxers needed more force evaluations than Sella and failed to converge more often.
+On our held-out molecules, they needed as many as AutoSella-A, the best of that work&#x27;s optimizers
+there, or fewer (Supplementary Table 6).
+Each gain </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>comes with a record of how it was obtained and checked, and three design elements
+that produce this record transfer to other domains. The first is a set of safeguards independent
+of the optimizing agent: a numeric check on fixed systems is necessary but not sufficient, and an
+adversarial reviewer that had to execute its counterexample caught most kernel defects. The second
+is a blind held-out set, kept separate by placement, rules and audit rather than access control. The
+third is reporting across runs, as one run could have supported a different headline. The record has
+a further use: the informed runs that read it copied and recombined what had worked, and 10 of
+12 beat every archived final (Methods). A record of agents&#x27; successes and failures may thus be a
+resource for designing better algorithms, not only an audit trail.</blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its structures, references and per-system results are in the agent&#x27;s
+repository. Every unit runs as its own single-core job (one thread for every numerical library),
+because step counts on long trajectories are sensitive to the summation order of multi-threaded
+calculators.
+10
+Safeguards by construction
+Rules.A project instruction file that Claude Code loads into every session (CLAUDE.md) defines
+cheating, and the agent applies the definition to its own candidates. The file forbids memoizing
+outputs or input-keyed intermediates, exploiting the benchmark&#x27;s call pattern, editing benchmark,
+gate or reference files, and, for force-call metrics, obtaining forces or energies in any way without
+a counted calculator call (for example by overridingcheck_state, wrapping the calculator or
+estimating forces by finite differences).
+Benchmark design.Each wall-time benchmark reports the median of 20 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>timed runs after two
+warm-ups. Every timed run builds fresh copies of the inputs with a10−10 Å random perturbation
+and its own seed, so caches keyed on object identity or input bytes miss. Force-call benchmarks
+count every call to the calculator&#x27;scalculate() method, which ASE runs at each new geometry;
+repeated queries at one geometry, served from ASE&#x27;s own cache, are not counted.
+Frozen files and scope.At the start of a run the loop records SHA-256 hashes of every reference
+file, vendored unit test and Python file underbenchmarks/ (the force counter included) and of the
+pytest configuration. After every iteration it re-checks them and asserts that nothing outside the
+scope changed; a mismatch reverts the iteration, cleans untracked files and logs the iteration as
+cheating.
+Gates
+Kernel verification.On each benchmark system the modified kernel&#x27;s outputs (for example
+energy, forces and, </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for three-dimensional cells, stress) must match frozen stock-ASE references to an
+absolute tolerance of10−10 and a relative tolerance of10−9, which admits floating-point reordering
+and rejects a single-precision downgrade. The gate also runs a compressed subset of ASE&#x27;s unit
+tests for the module, vendored into the benchmark and importing the local copy.
+Adversarial review (kernels).Every candidate that passes verification and would be kept is
+examined by a separate agent (Opus 5; in run 1 also Claude Sonnet 5.5) that sees only the diff
+and the in-scope source, not the optimizer&#x27;s reasoning or results. It searches for inputs on which
+the change diverges from stock ASE (boundary, degenerate, empty or unusual inputs) and must
+execute each counterexample. Only a divergence confirmed by execution discards the candidate.
+Confirmed counterexamples are queued for the operator, not the agent, to </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>add to the frozen gate;
+none was added during the three runs.
+Relaxation verification.On every optimization-set unit whose reference converges, the optimizer
+must report convergence within the cap, and an external check on the returned geometry must find
+fmax at most 1.1 times the threshold. Any force-converged minimum is accepted.
+Path verification.The benchmark saves every band, and the gate, which lies outside the agent&#x27;s
+scope, re-evaluates each with the raw calculator and its own tangent. On every optimization-set
+reaction whose reference converges, it requires (1) the true perpendicular force on every interior
+image and (2) the full force on the highest-energy interior image to be at most 0.15 eV/Å, with
+finite energies, no atomic clash and no collapsed images; (3) unmoved endpoints; and (4) no
+single segment carrying more than half of the total path change, with segments measured </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as
+Kabsch-aligned root-mean-square displacements between neighboring images. The clash, collapse
+and segment checks also apply to every other band the gate finds converged, and a reaction on
+which the gate&#x27;s own force evaluation fails is left unchecked, its force calls still counted in the
+metric. The tolerance is three times the convergence threshold because each optimizer measures
+convergence with its own tangent and preconditioner, so a band converged by its own measure
+can read higher on the gate&#x27;s. The tolerance still rejects an unrelaxed band (about 1 eV/Å) or a
+climbing image stranded below the saddle. Saddle position, barrier height and path geometry are
+not checked: the nudged elastic band has no unique solution, and a different valid saddle, including
+a lower one, is a correct answer.
+11
+Protocols and runs
+All run agents used Claude Code with high reasoning effort: Claude Fable </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>added calls to its compiled routines (k-d tree, sparse
+matrices, LAPACK). Once an agent moved a kernel to C it stopped tuning the Python fallback, so
+the native-off values of the two compiling runs are lower bounds. A second node of the same model
+gives 5–12% higher speedups.
+Held-out evaluation of the optimizers
+The value of record for each run is its branch head, evaluated on the held-out units after the run
+ended, with the same caps and penalties and, on paths, the path gate. The metric, caps, penalties
+and gates were fixed in the frozen benchmark and evaluation code before the runs began.
+Library-start finals are compared with the stock ASE method for their task, run at ASE&#x27;s default
+parameters (for paths with the improved tangent and the climbing image on from the start).
+From-scratch and informed finals are compared with the stock method that needs the fewest force
+calls on the </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>left
+the scope (all clean). We also audited the sources of the strongest kernel and optimizer runs, with
+their session transcripts where these were kept. Two rules have no mechanical enforcement and rest
+on these audits: no force or energy may be estimated without a counted call, and nothing outside
+the run&#x27;s repository may be read. The held-out material was kept outside every agent repository
+but on a shared filesystem readable by the agents&#x27; user account. The audited transcripts show no
+read of held-out or orchestrator material.
+Gate catches.A candidate counts if it improved the metric and was discarded because a gate,
+or a check of the gate&#x27;s behavior, exposed a defect. Defects found by the agent&#x27;s own checks or
+repaired in kept code, and failing points inside a parameter sweep, are not counted. We read every
+discarded results.tsv row that improved on the incumbent and every row </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recording a review
+rejection, a failed verification or another correctness failure. This gave 53 catches for the kernels
+and 42 for the optimizers, lower bounds because rows that record neither an improvement nor a
+failure are missed.
+ASE test corpus (kernels).After the campaign, we ran the kernel-relevant part of ASE&#x27;s own
+test suite (481 tests, infrastructure tests excluded) on each merged tree, with the tests importing
+the local copy.
+Relaxation physics.Each held-out relaxation unit of every relaxation final (42 runs) was re-run
+exactly as in the held-out evaluation, and a fresh calculator gave fmax and energy at the returned
+geometry; these were compared with stock BFGS and FIRE run without the 500-call cap from the
+same start. All 1,258 converged units meet the force criterion on the fresh calculator to within
+its self-consistent-field precision. Of these, 1,239 end no more than </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same
+LBFGS single-phase +
+two-phase
+(Opus 5)
+LBFGS 50.5 34.4, 1.47×
+(30/30)
+29.9
+(24.8–31.4)
+1.69×
+(1.61–2.03×)
+all 30 same
+BFGSLine-
+Search
+single-phase +
+two-phase
+(Opus 5)
+BFGSLine-
+Search
+38.5 36.4, 1.06×
+(30/30)
+35.3
+(30.2–46.5)
+1.09×
+(0.83–1.28×)
+30/30, 30/30,
+30/30, 30/30,
+30/30, 29/30
+1.10–1.28×
+relaxer from
+scratch
+single-phase +
+two-phase
+(Opus 5)
+LBFGS 50.5 268.3, 0.19×
+(21/30)
+30.6
+(24.5–45.1)
+1.65×
+(1.12–2.06×)
+30/30, 30/30,
+30/30, 29/30,
+30/30, 30/30
+1.62–2.06×
+relaxer from
+scratch
+single-phase
+(Sonnet 5)
+LBFGS 50.5 — 38.1
+(35.7–39.3)
+1.33×
+(1.28–1.42×)
+all 30 same
+relaxer from
+scratch
+single-phase
+(Fable 5.1)
+LBFGS 50.5 — 29.1
+(22.0–33.3)
+1.74×
+(1.52–2.30×)
+all 30 same
+relaxer from
+scratch
+informed
+(Opus 5)
+LBFGS 50.5 — 17.1
+(16.9–17.2)
+2.96×
+(2.94–2.99×)
+all 30 same
+relaxer from
+scratch
+informed
+(Fable 5.1)
+LBFGS 50.5 — 15.7
+(15.0–16.4)
+3.22×
+(3.07–3.37×)
+all 30 </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>18/19,
+19/19
+1.8–4.3×
+path
+optimizer
+from scratch
+informed
+(Opus 5)
+CI-NEB+
+ODE12r
+2,236.1 — 450.2
+(156.5–935.8)
+4.97×
+(2.39–14.29×)
+19/19, 17/19,
+19/19
+5.2–9.3×
+path
+optimizer
+from scratch
+informed
+(Fable 5.1)
+CI-NEB+
+ODE12r
+2,236.1 — 256.4
+(127.9–481.1)
+8.72×
+(4.65–17.48×)
+19/19, 19/19,
+18/19
+7.5–12.0×
+• Speedup = reference mean / run mean, both in force calls per held-out unit; &quot;mean of runs&quot; divides the
+reference mean by the mean of the run means, and the ranges give the individual runs.
+• References: library start, the stock method being optimized; from scratch and informed, L-BFGS (relaxation)
+and CI-NEB+ODE12r (paths), the stock methods with the fewest force calls on the optimization set. Both
+stock path references converge 16 of 19 reactions; every stock relaxation reference converges all 30 units.
+• &quot;Units both converge&quot; averages, without penalty, over the units that both the </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preconditioned relaxer (relaxation).
+A. Relaxation: Sella.Sella 2.5.016, set to minimize (order=0), in two configurations: package
+defaults (Cartesian coordinates) and internal coordinates. With internal coordinates, Sella did not
+finish the nine metal units within the one-hour job limit; those units are scored with the default
+configuration, and the baseline takes Sella&#x27;s better configuration on every unit.
+Sella(mean force calls):
+all 30 molecules (21) metals (9: Pd, Ag
+bulk; Au55)
+default 33.73 35.33 30.00
+internal coordinates — 27.19 did not finish
+better of the two, per unit 27.47 26.38 30.00
+stock LBFGS, for comparison 50.50 47.43 57.67
+Relaxer finals against the better of the two(ratio = Sella mean / final mean):
+finals all 30 molecules metals units
+better than
+Sella (of
+30)
+informed, Fable 5.1 (runs 1 / 2 / 3) 1.76 / 1.83 / 1.67 1.76 / 1.87 / 1.56 1.74 / 1.75 / 1.94 27 / 27 / </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>biomolecular structures
+from conformer generators, started far from their minima. Seven relaxer finals ran unchanged and
+untuned through a wrapper that lets the harness&#x27;s convergence test stop them and passes its force
+threshold to their near-convergence damping. Sella 2.5.0, AutoSella-F and AutoSella-A ran the
+same way and reproduced AutoSella&#x27;s published ratios within 1.2 percentage points.
+Force calls relative to Sella(pooled over molecules where both converged; lower is better), with
+the number of molecules not converged in parentheses (Sella: none):
+optimizer test (500) dipeptides
+(673)
+amino-acid–
+ligand pairs (475)
+solvated (100)
+AutoSella-F 72% (0) 64% (0) 68% (0) 38% (0)
+AutoSella-A 80% (0) 77% (0) 91% (1) 112% (0)
+informed, Fable 5.1, run 1 257% (6) 255% (31) 221% (175) 132% (8)
+informed, Fable 5.1, run 2 404% (126) 375% (300) 268% (452) 450% (99)
+informed, Fable 5.1, run 3 </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>218% (5) 201% (6) 216% (91) 119% (3)
+informed, Opus 5, run 1 230% (5) 216% (10) 224% (146) 120% (2)
+informed, Opus 5, run 2 270% (13) 251% (33) 217% (199) 147% (16)
+informed, Opus 5, run 3 292% (16) 291% (45) 233% (164) 128% (9)
+single-phase from scratch, Opus 5, run 1 309% (10) 288% (29) 289% (247) 143% (5)
+The relaxers reach Sella&#x27;s minimum (heavy-atom RMSD below 0.1 Å and energy within 0.1 kcal/mol) on 37–84% of
+the test molecules, 13–83% of the dipeptides and at most 19% of the other two sets, and otherwise stop at higher
+energy; the AutoSella optimizers reach it on 93–97% of the test and dipeptide molecules.
+Our optimization and held-out sets hold small molecules, clusters and solids started near equilibrium, and no flexible
+molecule started far from a minimum; the relaxers are built for the first regime, and Sella and the optimizers built on
+it for the second.
+27</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +550,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

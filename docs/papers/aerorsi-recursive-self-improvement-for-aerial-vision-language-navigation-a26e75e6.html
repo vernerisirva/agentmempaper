@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>AeroRSI: Recursive Self-Improvement for Aerial Vision-Language Navigation</h1>
           <p class="hero-copy">Shiwei Wu, Yuwen Pan, Zhi Li, Yaowen Li, Yan Zhou, Xuemiao Xu, Yu Liu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,411 @@
             <p>Vision-language-action (VLA) models enable unmanned aerial vehicles (UAVs) to follow natural-language instructions, yet still fail frequently in closed-loop flight. Correcting these failures requires repairs, i.e., actions that avoid them at the states the policy itself reaches, which human pilots cannot label at sc...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study presents a clear, technically sound contribution to self-improving embodied policies. The paper provides extensive ablations, solid statistical rigor via paired route tests, and objective benchmark validation in simulation.</p>
+      <p>The work explicitly acknowledges reliance on simulator state saving and depth-based privilege during training data generation, as well as reduced relative performance gains on completely unseen map environments.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:53:06.980133+00:00.</p>
+        <p>Coverage: 75076 of 75076 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Vision-language-action (VLA) models enable unmanned
+aerial vehicles (UAVs) to follow natural-language instruc-
+tions, yet still fail frequently in closed-loop flight. Correct-
+ing these failures requires repairs,i.e., actions that avoid
+them at the states the policy itself reaches, which human
+pilots cannot label at scale and rule-based planners can-
+not supply reliably. In this paper, we presentAERORSI,
+a recursive self-improvement framework in which an aerial
+navigation policy iteratively learns from its own failures.
+Our key insight is that a failing policy should judge its own
+repairs by flying on from them. Judged in this way, its sam-
+pled actions and even rule-based proposals that hurt it when
+imitated directly become reliable supervision. Moreover, an
+episode terminates at its first failure, concealing subsequent
+failures until the earlier ones are repaired.AERORSIthus
+renews </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its supervision in every round, anchoring the fail-
+ures of the current policy, verifying repairs by its continu-
+ation, and distilling them while keeping its behavior else-
+where. On TravelUAV , three rounds raise the success rate
+of a supervised 2B-parameter policy from 46.4% to 67.5%
+and reduce collisions by half, surpassing the previous state
+of the art by 10.6 points from the same initialization without
+extra human labels or inference cost.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>failures evolve. Verified repairs remain valid for sub-
+sequent policies, while new failures emerge elsewhere on
+the same routes (Fig. 1(b)), so supervision must be renewed
+in every round. Moreover, actions learned from rule-based
+proposals in one round appear among its sampled actions in
+the next, indicating that the loop expands what the policy
+can do rather than reinforcing existing behavior.
+Based on these insights, we present AERORSI, a recur-
+sive self-improvement framework that repeats three steps in
+every round. First, adaptive failure anchoring (AFA) col-
+lects the states leading to each failure of the current pol-
+icy at multiple time scales, so that supervision follows the
+failures as they are revealed. Starting from these states,
+continuation-verified repair (CVR) builds candidates from
+actions sampled from the policy and from rule-based pro-
+posals, and accepts a candidate </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only if the original action
+fails again from the same state or falls clearly behind the
+best candidate, and the policy completes the candidate again
+in an independent re-flight. Finally, retentive repair learn-
+ing (RRL) distills these verified repairs into the policy while
+keeping its behavior on states that need no repair.
+Extensive experiments on the TravelUA V benchmark [3]
+demonstrate the effectiveness of AERORSI. Starting from
+a supervised policy, AERORSI improves the success rate
+from 46.4% to 67.5% in three rounds and reduces colli-
+sions by half (Fig. 1(c)), outperforming the previous state-
+of-the-art method [1], which is trained from the same pol-
+icy, by 10.6 points. When built upon the stronger policy of
+this method, AERORSI further improves the success rate to
+69.9%, establishing a new state of the art without additional
+human annotation or inference cost.
+In summary, our </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Task.At each stept, the UA V receives an observationo t
+consisting of its front and downward RGB views and the
+instruction, together with a coarse direction to the target as
+in the fuzzy direction guidance of [1]. The policyπout-
+puts an actiona t that discretizes the forward, vertical, and
+yaw motion, optionally with a landing action. An episode
+succeeds if the UA V lands near the described target, and
+it terminates at the first failure, namely a collision, getting
+stuck, moving away from the target, landing prematurely,
+or exceeding the step limit. During training, the simulator
+can save and restore the full states t of the UA V and its en-
+vironment and provides depth maps and the target position.
+AERORSI uses these privileges only to generate training
+data, and the deployed policy observeso t alone, with the
+architecture and inference cost of the initial policyπ 0.
+Recursive </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Self-Improvement.Starting fromπ 0, each
+roundkgenerates supervisionD k from the experience of
+the current policyπ k without human annotation and uses
+Dk to update it toπ k+1. From the perspective of approxi-
+mate policy iteration [48], an ideal round would relabel ev-
+ery statesat whichπ k fails with the improved action
+a⋆(s) = arg max
+a
+Qπk (s, a),(1)
+whereQ πk (s, a)is the expected return of executingain
+sand followingπ k afterward. BecauseQ πk is defined by
+the subsequent flight ofπ k itself, it is the failing policy that
+should judge its own repairs, as in rollout-based policy it-
+eration [49, 50] and learning to search [95, 96]. Since the
+judge is the policy itself, each round also improves the next
+judge, which makes the loop recursive. Two properties of
+closed-loop flight make this target hard to obtain. The out-
+come of a continuation is stochastic, so a single rollout is
+an </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unreliable estimate ofQ πk. Moreover, as an episode ter-
+minates at its first failure, the states that need repair are re-
+vealed only asπ k improves. AERORSI therefore estimates
+Qπk from verified continuations of the current policy and
+relabels the newly revealed failures in every round.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Candidate Group.For an anchor with states, observation
+o, and original actiona −, CVR builds the candidate group
+C(s) ={a −} ∪ {a(i) ∼π k(· |o)}Mi=1 ∪ P(s),(2)
+which contains the original action,Mactions sampled from
+the current policy, and a setP(s)of rule-based proposals,
+namely a potential-field avoidance action [25] computed
+from the depth map and the target position, a variant of it
+that keeps the original forward motion, and a climb that
+keeps the original heading. The sampled actions are ones
+that the policy can already produce but does not choose,
+and the rule-based proposals add avoidance actions that it
+rarely samples. No candidate is trusted as a label before it
+passes verification.
+Continuation Score.To estimateQ πk (s, c)for a candidate
+c, CVR restoress, executesc, and lets the current policy
+continue greedily until the evaluation horizon of the anchor
+or the end of the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>episode. The candidate receives the score
+Sk(s, c) = ∆d−λf I[fail] +λ s I[success],(3)
+where∆dis the progress toward the target, a failure denotes
+a collision, a premature landing, or an invalid output, and
+λf andλ s weight failure and success. Unlike a short-term
+criterion that inspects only the immediate outcome ofc,S k
+judges a candidate by the subsequent flight of the policy
+itself and is thus a finite-horizon estimate ofQ πk.
+Verified Acceptance.Since a single continuation is
+stochastic, CVR accepts a repair only after two checks
+against chance outcomes. A candidate qualifies if it reaches
+the end of the horizon without failure and with a minimum
+progress, or if it lands successfully, so that getting stuck or
+flying away counts as too little progress. The reproduction
+check first replays the original action fromsand keeps the
+anchor only if this action fails within the horizon or </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the best
+qualifying candidate outscores it by a margin. The confir-
+mation check then re-flies the two best qualifying candi-
+dates fromsin order and accepts the first one,c ⋆, that qual-
+4
+Table 1.Compared policies.They share one 2B-parameter model
+with fuzzy direction guidance; the supervised policy (SFT) imi-
+tates the expert demonstrations of AerialVLA [9], and the suffix
+of AERORSI names its initial policy.
+Policy Initialized from Trained on
+Supervised policy (SFT) [1] Qwen3-VL-2B [104] Expert demonstrations
+AeroDPO [1] SFT Collision corrections
+AERORSI (SFT init.) SFT Verified repairs
+AERORSI (DPO init.) AeroDPO Verified repairs
+ifies again. Each accepted anchor yields a repair(o, c⋆), and
+the next round verifies the new failures ofπ k+1.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A policy trained only on repairs tends to drift on states that
+need no repair, because it transfers the action statistics of
+the repairs, such as frequent turns, to the rest of the flight.
+RRL therefore updates the policy with three components
+that together limit this drift.
+Repair Supervision.RRL maximizes the likelihood of the
+verified repairc ⋆ of each anchor and, unlike preference op-
+timization [75], adds no penalty on the original action. The
+original action is often only moderately worse than the re-
+pair and remains correct in many other states, so pushing it
+down explicitly risks degrading the flight elsewhere.
+Behavior Retention.RRL adds a setNof states that need
+no repair, taken from successful training flights and cover-
+ing early flight, the approach to the target, and the landing.
+Their targetsˆak(o)are the greedy outputs of the current pol-
+icyπ k rather than the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>demonstrations or an earlier policy, so
+that retention anchors the policy to its own behavior where
+no repair is needed without pulling it back to an outdated
+one.
+Repair Replay.From the second round on, RRL replays
+the repairs of the previous round with a shareρof the repair
+weight as a safeguard against forgetting them.
+Together, the update of roundkminimizes
+Lk = (1−λ n)E Dk
 
-        <ul></ul>
+CE(c⋆) +λ n EN CE(ˆak),(4)
+where CE is the cross-entropy of the action tokens giveno,
+Dk draws a verified repair of roundkwith probability1−ρ
+and a repair of the previous round with probabilityρ, and
+λn is the share of retention. The policy is initialized from
+πk, and the trained policy becomesπ k+1.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark and Metrics.We evaluate AERORSI on Trav-
+elUA V [3], a benchmark for aerial VLN built on AirSim and
+Unreal Engine [105]. Its training set contains 7,611 routes
+in 11 scenes, and its test set contains 1,418 routes in seen
+environments (Seen), 629 routes with unseen objects (Un-
+seen Object), and 958 routes in unseen environments (Un-
+seen Map). AERORSI collects experience only on the train-
+ing routes. An episode succeeds if the UA V lands within
+20 m of the target within 200 actions. Following [1], we re-
+port the navigation error (NE, in meters), success rate (SR),
+oracle success rate (OSR), and success weighted by path
+length (SPL), together with the collision rate (CR). All de-
+sign choices were made on training routes held out in pre-
+liminary experiments, and every round of AERORSI is eval-
+uated on all test routes. Since closed-loop flight is stochas-
+tic, evaluating the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same policy twice changes the outcome
+of about a quarter of the routes and its overall SR by up to
+about two points, so we compare policies route by route and
+treat smaller differences as noise. The simulator pauses at
+observation boundaries during data collection so that states
+can be saved and restored exactly, whereas all evaluations
+follow the native protocol without pauses.
+Baselines.We compare with two groups of methods.
+TravelUA V [3], NavFoM [8], LongFly [17], and Neu-
+roKalman [58] use the L1 assistant guidance of TravelUA V ,
+whereas AerialVLA [9], RefineFly [18], and AeroDPO [1]
+use fuzzy direction guidance, as AERORSI does. AeroDPO
+is the closest baseline. It first trains a 2B-parameter policy
+on the expert demonstrations of AerialVLA by supervised
+fine-tuning, which we denote SFT, and then post-trains it
+by preference optimization on corrections derived from col-
+lision </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Comparison with Existing Methods.Table 2 com-
+pares AERORSI after three rounds with existing methods.
+AERORSI (SFT init.) and AeroDPO post-train the same
+SFT policy without additional human labels, so their dif-
+ference reflects the post-training alone. AERORSI raises
+the overall SR 10.6 points above AeroDPO, and the gain
+holds route by route, as AERORSI succeeds on 649 test
+routes on which AeroDPO fails while failing on only 330
+on which AeroDPO succeeds. The gain concentrates where
+the loop collects experience. On Seen and Unseen Object,
+5
+Table 2.Comparison with existing methods on the TravelUA V test splits.L1: L1 assistant guidance of [3]; FD: fuzzy direction guidance
+of [1]. AERORSI (SFT init.) starts from the same supervised policy as AeroDPO, and AERORSI (DPO init.) from AeroDPO (Table 1);
+both after three rounds. Overall: SR over all test routes, weighted by split sizes where </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only per-split results exist. Best results are in bold.
+Method Guide Seen Unseen Object Unseen Map Overall
+NE↓SR↑OSR↑SPL↑NE↓SR↑OSR↑SPL↑NE↓SR↑OSR↑SPL↑SR↑
+TravelUA V [3] L1 106.28 16.10 44.26 14.30 118.11 22.42 46.90 20.51 138.80 4.18 20.77 3.84 13.62
+NavFoM [8] L1 93.05 29.17 49.24 25.03 108.04 29.83 47.99 27.20 125.10 6.30 18.95 5.68 22.02
+LongFly [17] L1 60.02 36.39 65.87 31.07 66.74 43.87 64.56 38.39 108.32 11.27 30.27 9.32 29.95
+NeuroKalman [58] L1 71.56 25.86 58.73 22.43 71.01 32.48 60.82 28.50 100.32 8.34 34.15 7.12 21.66
+AerialVLA [9] FD 65.88 47.96 57.69 38.54 61.45 56.60 64.86 46.61 67.42 37.58 52.92 28.22 46.46
+RefineFly [18] FD 54.96 56.33 65.40 45.98 53.42 59.72 68.31 51.34 58.88 42.97 60.09 31.83 52.78
+AeroDPO [1] FD 51.84 60.01 67.77 47.30 47.68 66.45 72.02 55.30 68.79 45.93 55.64 35.45 56.87
+AERORSI (SFT init.) FD 31.97 75.32 80.47 57.38 29.26 82.19 84.26 66.99 65.58 46.24 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>54.70 31.06 67.49
+AERORSI (DPO init.) FD 31.00 76.52 83.57 60.15 26.25 79.65 84.74 64.88 58.86 53.55 64.51 36.25 69.85
+Table 3.Results across rounds.Seen, UO, and UM give the SR
+on each split; SR, SPL, and CR are computed over all test routes.
+Train SR: SR on the training routes. Round 0 is the initial policy.
+The best result of each setting is in bold.
+Round Seen UO UM SR↑SPL↑CR↓Train SR↑
+AERORSI(SFT init.)
+0 48.38 56.44 36.85 46.39 37.37 38.64 45.24
+1 62.62 67.89 43.42 57.60 46.96 29.48 61.41
+2 73.91 79.01 45.82 66.0251.9621.2671.41
+3 75.32 82.19 46.24 67.49 51.00 19.10 70.85
+AERORSI(DPO init.)
+0 60.01 66.45 45.93 56.87 45.20 28.95 56.21
+1 69.96 73.93 46.76 63.39 49.84 22.46 66.03
+2 72.50 78.54 48.85 66.22 50.07 19.07 70.84
+376.52 79.65 53.55 69.85 53.52 17.90 72.78
+AERORSI outperforms all prior methods on every metric,
+raising the SR of AeroDPO by 15.3 and 15.7 points and
+reducing </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its NE by nearly 40%, whereas on Unseen Map,
+whose environments the loop never visits, it raises the SR
+of SFT by 9.4 points but only matches AeroDPO in SR,
+with a lower SPL. SPL rises less than SR, as many repairs
+climb over or detour around obstacles and lengthen the path.
+AERORSI (DPO init.) improves every metric on all three
+splits and raises the overall SR of AeroDPO by another 13.0
+points to 69.9%, so repairs verified by the policy remain
+effective after preference optimization and complement it.
+On Unseen Map, the loop adds a similar gain to either ini-
+tial policy, 9.4 and 7.6 points, so the final level in unseen
+environments is set mainly by the initial policy.
+Improvement across Rounds.Table 3 reports every round.
+For AERORSI (SFT init.), the test SR rises from 46.4% to
+57.6%, 66.0%, and 67.5%, and the SR on the training routes
+follows the same trend, so the repairs generalize </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>beyond the
+anchored states. The gain per round decreases from 11.2 to
+8.4 and 1.5 points, the last within the noise, as each round
+removes the failures that its verifier can repair. The fail-
+ures that remain also change in kind (Fig. 3). Collisions
+and flights away from the target decrease in every round,
+whereas timeouts grow from 1.2% to 6.8% of the routes,
+0 10 20 30 40 50
+Share of test routes (%)
+π0
+π1
+π2
+π3
+38.6 53.6
+29.5 42.4
+21.3 5.0 34.0
+19.1 6.8 32.5
+Collision Wrong way Stuck or early landing Timeout
+Figure 3.Failure types across rounds.Share of test routes
+that end in each type of failure for the policy of every round of
+AERORSI (SFT init.), with the total failure rate after each bar.
+so the bottleneck shifts from avoiding obstacles to reaching
+the target in time. AERORSI (DPO init.) follows the same
+trend, and the gap between the two initializations shrinks
+from 10.5 to 2.4 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 and Fig. 4 examine the insights behind AERORSI
+first and the designs of its modules afterwards.
+Verification by the Policy.Verification by the policy is
+what turns candidate actions into useful supervision (Ta-
+ble 4(a)). Labeling every anchor with the potential-field
+action, as DAgger [21] would with a rule-based expert, low-
+ers the SR of the initial policy by 6.6 points, and a random
+rule-based proposal raises it by only 2.8 points, as the pol-
+icy trades collisions for getting stuck or flying away from
+the target (Fig. 4(a)). Once the policy must complete the
+same proposals, the SR rises by 12.4 points to 61.6%. For
+its own sampled actions, which stay close to its behavior,
+verification adds only 1.0 point, so the benefit of verifica-
+tion grows with how far a source departs from the policy.
+This benefit comes from flying the candidates on rather than
+from the checks of Sec. </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.4, without which the SR is a sim-
+ilar 58.4%. Verification must also follow the flight beyond
+the first actions, as scoring the candidates after two actions
+instead leaves 4.2 points more collisions, and the candidate
+6
+Table 4.Ablation study on all test routes.Variants in (a) and (c) are compared with the first round and those in (b) with the second. In
+(a), unverified variants label every anchor without flying the label, verified variants keep only the labels that the policy completes, and the
+two-action variant scores the candidates after two actions instead. Paired significance tests are in the supplementary material.
+(a) Verification in the first round
+Source Verified SR↑SPL↑CR↓
+Potential field – 39.75 31.92 25.01
+Rule-based proposals – 49.23 37.58 24.08
+Rule-based proposals✓61.59 48.88 24.92
+Sampled actions – 50.62 41.01 34.93
+Sampled actions✓51.65 42.95 36.33
+Both 2 actions </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in route groups held out from
+training, against 14% forπ 0. The repairs learned from the
+proposals thus enter the policy&#x27;s sampled actions, and the
+leading source changes across rounds (Fig. 4(c)). The pro-
+posals alone lead in the first round, as nearly all of their
+repairs change a single component of the action and thus
+teach a consistent correction, and both sources together lead
+in the second. No single source suffices in every round, so
+CVR verifies both and keeps the best candidate.
+Necessity of Recursion.A new round is needed be-
+cause the failures move, not because the repairs expire (Ta-
+ble 4(b)). Retrainingπ 1 on the repairs of the first round,
+without anchoring or verifying anew, reaches 60.3%, and
+collecting twice as many anchors fromπ0 and training once,
+with as many updates as two rounds, reaches 63.0%, both
+below the 66.0% of the second round and with more colli-
+sions, </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whereas the second round without replay still reaches
+65.7%. Yet the repairs remain valid, as those verified in the
+first round still qualify at 87% to 89% of their anchors when
+7
+Figure 5.Case study of AERORSI.From a state beforeπ 0 crashes,π 0 flies on from each candidate action (top), andπ 1 flies after one
+round (bottom). (a) Flying toward the target looks best at first but crashes, whereas a turn that falls behind completes the flight, so a repair
+can be judged only by flying on. (b) The sampled actions nearly repeat the crashing action, so only a rule-based proposal repairs it, andπ 1
+learns this repair. (c) The same action crashes whenπ 0 flies on but not whenπ 1 does, so every round must judge its repairs anew.
+later policies continue them, compared with 81% whenπ 0
+continues them again (Fig. 4(d)). What changes is where
+the policy fails. The action at whichπ 0 failed qualifies </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per
+state teaches more than several competing ones. Adding the
+DPO loss against the original action gives a similar 58.0%,
+while the DPO loss alone collapses the policy, so the gain
+comes from the verified repairs rather than the objective.
+Flight Altitude.Many verified repairs climb over obsta-
+cles, and the median peak altitude of a test flight rises from
+10 m forπ 0 to 36 m forπ 3, yet with the altitude capped at
+15 m above the start on 999 test routes,π 3 keeps about four
+fifths of its gain overπ 0, 13.2 of 16.2 points (Fig. 4(f)).</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm S1 details how CVR verifies one anchor. A flight
+fails if it collides, lands prematurely, or produces an in-
+valid output, and a candidate qualifies if its flight reaches
+the end of the horizon without failure and with at least 4 m
+of progress, or if it lands successfully. The input check dis-
+cards an anchor at which the restored observation no longer
+leads the policy to its original action. The reproduction
+check keeps an anchor only if the original action is indeed
+worse than a candidate, and the confirmation check accepts
+a candidate only if it qualifies in two independent flights.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table S4 tests the comparisons of the main paper route by
+route. For two runs on the same test routes, withbroutes
+on which only the first succeeds andcroutes on which only
+Table S4.Paired tests on the test routes.Difference in SR
+(points) andzover the routes common to both runs, for AERORSI
+(SFT init.) unless stated.
+Comparison∆SRz
+Rounds and baselines
+Round 1 vs. round 0 +11.21 10.4
+Round 2 vs. round 1 +8.42 8.1
+Round 3 vs. round 2 +1.46 1.6
+Round 3 vs. round 0 +21.10 18.5
+Round 3 vs. AeroDPO +10.62 10.2
+DPO init., round 3 vs. AeroDPO +12.98 12.7
+DPO init. vs. SFT init., round 3 +2.36 2.5
+Ablations
+Potential field vs. round 0−6.64−6.2
+Rule-based proposals, unverified vs. verified−12.37−11.5
+Without the two checks vs. round 1 +0.77 0.8
+Rule-based proposals vs. both, round 2−2.13−2.2
+Sampled actions vs. both, round 2−2.23−2.3
+Stale labels vs. round 2−5.73−5.5
+2×anchors, once vs. round </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2−3.06−3.2
+w/o replay vs. round 2−0.33−0.4
+Advantage weights vs. round 1−3.70−3.7
++ DPO loss vs. w/o retention +0.57 0.6
+the second does, we report the difference in SR andz=
+(b−c)/
+√
+b+cof the McNemar test, where|z|&gt;1.96
+meansp &lt;0.05. For the two comparisons that the main
+paper makes by collisions, the CR rises by 4.23 points with
+the two-action score (z=4.2) and by 2.53 points without
+retention (z=2.6).</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The median peak altitude of a test flight of AERORSI (SFT
+init.) rises from 10.0 m in round 0 to 15.6, 29.1, and 36.2 m
+in rounds 1 to 3. To test how much of the gain this ex-
+plains, we evaluateπ 0,π 1, andπ 3 on 999 test routes drawn
+from the three splits with the altitude capped at 15 m above
+the start of each route, cutting any upward command to the
+room left below the cap. With the cap, their SR is 36.44%,
+45.25%, and 49.65%, against 50.15%, 58.36%, and 66.37%
+without it on the same routes, soπ3 keeps 13.21 of its 16.22-
+point gain overπ 0 (Fig. 4(f) of the main paper).
+15</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +477,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

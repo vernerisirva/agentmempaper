@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Weight-Norm Criticality: A Mechanism for Loss Spikes Induced by the Normalization and Weight Decay</h1>
           <p class="hero-copy">Xiaolong Li, Zhangchen Zhou, Zhi-Qin John Xu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,479 @@
             <p>Most explanations of training instability focus on learning-rate criticality, typically characterized by the Edge of Stability, beyond which optimization becomes unstable. We argue that, in practical deep neural network training, there is an additional and often overlooked weight-norm criticality. This criticality i...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper provides a coherent theoretical framework paired with rigorous mathematical proofs and convincing empirical validation across multiple domains and architectures, with clear scope definitions and acknowledged limitations.</p>
+      <p>The authors clearly acknowledge that modern Transformer architectures with residual connections and non-scale-invariant norm placements violate strict parameter-wise scale invariance, making the theoretical boundary an approximation rather than an exact criterion in that setting.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:42:00.352667+00:00.</p>
+        <p>Coverage: 63575 of 63575 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Most explanations of training instability focus onlearning-
+rate criticality, typically characterized by the Edge of Sta-
+bility, beyond which optimization becomes unstable. We ar-
+gue that, in practical deep neural network training, there is
+an additional and often overlookedweight-norm criticality.
+This criticality is induced by the interaction between nor-
+malization(whichintroducesscale-invariantcomponents)and
+weight decay (which persistently shrinks parameter norms).
+As the weight decay coefficient increases, the norms of
+scale-invariant weights are progressively driven toward zero.
+Meanwhile, the sharpness of the loss landscape increases
+rapidly,destabilizingtheoptimizationdynamicsandresulting
+inabruptlossspikes.Thisperspectiveprovidesarationalefor
+whyweightpenaltiescanimprovegeneralizationyetcannotbe
+madearbitrarilystrong:excessivedecaydrivesscale-invariant
+weight norms past a </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as
+demonstratedbybothaTransformernetwork(Vaswanietal.
+2017) and a ResNet-50 (He et al. 2016) in Fig. 1. The key
+mechanismisscaleinvariance:normalizationmakestheloss
+insensitive to rescaling certain weights, while the local cur-
+vature remains highly sensitive to their norms.
+Wefirstexaminewheretrainingconvergesinthelossland-
+scape. As weight decay becomes stronger, normalized net-
+works converge to increasingly sharp regions. In particular,
+the norms of scale-invariant parameters induced by normal-
+ization tend to shrink toward zero. We theoretically show
+that this norm shrinkage amplifies the corresponding Hes-
+sianeigenvalues,causingarapidincreaseinlocalsharpness.
+Basedonthisscalingeffect,wederiveastabilityindicatorfor
+weight-norm criticalitythat combines the Hessian curvature
+and learning rate to predict the occurrence of loss </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>probe on MNIST with optional normalization.Training loss trajectories of fully connected neural
+networks trained on MNIST with SGD under a sweep of the weight decay coefficient.(a) Identity.Linear→tanhhidden
+blocks.(b) BatchNorm (BN).Linear→BN→tanhhidden blocks.(c) LayerNorm (LN).Linear→LN→tanhhidden
+blocks.
+is caused by weight-norm collapse, the responsible layers or
+components can be identified. This also highlights a practi-
+caltrade-off:althoughweightdecaycanimprovegeneraliza-
+tion,excessivedecaymaydrivescale-invariantweightnorms
+across the critical boundary and destabilize training.
+Thisworkmakesthreemaincontributions.First,weshow
+thatweightdecaycaninducelossspikeseveninnetworksthat
+arenotgloballyscale-invariant,aslongastheycontainscale-
+invariant components. Second, we characterize this </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>scale-invariant
+componentu∈R du (e.g., weights preceding normalization
+layers) and other parametersv∈R dv. The positive scale
+invariance property implies that for any scalarα &gt;0:
+L(αu, v) =L(u, v).(1)
+Theorem 1(Curvature Explosion Induced by Scale Invari-
+ance).LetH(u, v) =∇ 2L(u, v)denote the Hessian matrix
+withrespecttotheconcatenatedparametervectorθ= (u, v).
+WepartitiontheHessianintoblockscorrespondingtothetwo
+parameter groups:
+H(u, v) =
+[︃
+Huu(u, v)H uv(u, v)
+Hvu(u, v)H vv (u, v)
+]︃
+,
+0.2 0.4 0.6 0.8 1.0
+Scale Factor
+0
+20000
+40000
+60000max
+(H( u, v)),         wd=0.001
+(H( u, v)),         wd=0.005
+2 (Huu(u, v)),  wd=0.001
+2 (Huu(u, v)),  wd=0.005
+0.8 0.9
+2000
+3000
+4000
+Zoom: Factor 0.8-0.95
+Figure 4:Verification of the theoretical lower bound
+via parameter scaling in ResNet-50.ResNet-50 is trained
+on the CIFAR-100 dataset with a fixed learning rate of
+η= 0.002. Scatters denote the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>top eigenvalues of the full
+Hessianevaluatedafterscalingthescale-invariantparameter
+components.Thecurverepresentsthecorrespondingscaling
+behaviorofthetopeigenvalueoftheHessianrestrictedtothe
+scale-invariant components, empirically validating the theo-
+retical lower bound predicted by the scaling analysis.
+where
+Huu(u, v) :=∇2uL(u, v)∈R du×du ,
+Hvv (u, v) :=∇2vL(u, v)∈R dv×dv ,
+Huv(u, v) =H⊤vu(u, v) :=∇u∇⊤v L(u, v)∈R du×dv .
+Here,H uuandH vv aretheHessianblockswithrespecttothe
+scale-invariant parametersuand the remaining parameters
+v, respectively, whileHuv is the cross-Hessian block. For
+anyα &gt;0,
+λmax
+(︁
+H(αu, v)
+)︁
+≥α −2λmax(︁Huu(u, v))︁.(2)
+Proof.Fixanyα &gt;0.ByAppendixLemma1,theuu-block
+satisfies
+Huu(αu, v) =α−2Huu(u, v).(3)
+SinceH(αu, v)is real symmetric,H uu(αu, v)is a real
+symmetric principal submatrix ofH(αu, v). By the Cauchy
+interlacing theorem (Fisk 2005), the largest eigenvalue </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the local curvature
+(sharpness) of the loss landscape approaches the maximum
+thresholdforgradientdescent(GD)toremainstable.ForGD
+with learning rateη, the standard EoS stability criterion can
+be expressed as
+η λmax
+(︁
+H(u, v)
+)︁
+≤2,(5)
+whereH(u, v) =∇ 2(u,v)L(u, v)denotes the Hessian with
+respect to model parametersθ= (u, v). Combining Eq. (5)
+with the homogeneity/scaling property derived above for
+10−2
+10−1
+Loss
+Train Loss
+100 150 200 250 300
+Iteration
+10−1
+100
+Weight Norm
+‖W1‖
+c *spike
+(a) Synthetic data
+50000 52000 54000 56000 58000 60000
+10−2
+10−1
+100
+Loss
+Train Loss
+50000 52000 54000 56000 58000 60000
+Iteration
+100
+Weight Norm
+‖W1‖
+c *spike
+54000 54500
+54000 54500 (b) MNIST
+Figure 6:Weight-norm criticality and instability under BN.Training dynamics of FNN with BN. In each subfigure, the top
+panel shows the training loss trajectory during the later stages of optimization, while the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bottom panel plots the weight norm
+∥W1∥of the first (scale-invariant) layer (black) together with the stability boundaryc∗spike (red). Red shaded regions indicate
+intervals where∥W1∥persistently falls belowc∗spike, corresponding to the theoretically predicted unstable regime. Pronounced
+loss spikes align with sustained excursions into this region.
+scale-invariant parameters, we can translate a curvature
+threshold into aweight-norm threshold. This motivates the
+definitionofastabilityboundaryon∥u∥thatguaranteeslin-
+ear stability (Proposition 2).
+Proposition 2(The Weight-Norm Stability Boundary).Let
+ρ:=∥u∥ 2 ·λ max(︁Huu(u, v))︁ be the intrinsic curvature of
+thelosslandscape.Theboundaryofweightnormc ∗required
+to maintain linear stability is given by:
+c∗ =
+√︃
+ηρ
+2 .(6)
+Proof.Let the current scale-invariant component parameter
+bew. By Theorem 1, the current sharpness
+λmax
+(︁
+H(w, v)
+)︁
+≥λ </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>max
+(︁
+Huu(w, v)
+)︁
+= ∥u∥2
+∥w∥2 λmax
+(︁
+Huu(u, v)
+)︁
+= ρ∥w∥2 .
+(7)
+The stability conditions (Eq.(5)) requires:
+η·λ max
+(︁
+H(w, v)
+)︁
+≤2 =⇒η· ρ∥w∥2 ≤2.(8)
+Solvingfor∥w∥yieldsthelowerbound∥w∥ ≥
+√︁ ηρ
+2 .Wede-fine the equality case as the weight-norm stability boundary
+c∗.
+TheEoScriterionbasedonλ max(H)isaworst-casecon-
+dition: it only asserts the existence of a direction with large
+curvature and characterizes marginal linear stability. In con-
+trast, whether the loss strictly increases after a single GD
+step depends on the curvaturealong the gradient direction.
+This observation was highlighted by Bai et al. (2026), who
+formally defined thegradient-direction curvatureas:
+λgrad(H) := g⊤Hg∥g∥2 (∥g∥&gt;0),
+whereg:=∇ θL(θ). This quantity serves as a primary </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>indi-
+catorofpotentiallossincreasingand,morecritically,theon-
+setoflossspikesduringtheoptimizationprocess.Asecond-
+orderanalysis(intheAppendixD)showsthataone-steploss
+spikeis triggered when
+η λgrad
+(︁
+H(u, v)
+)︁
+&gt;2,
+and, under the same scale-invariant homogeneity, this con-
+dition induces an analogous critical norm threshold. This
+motivates thespike boundarybased onλgrad (Definition 3).
+Proposition 3(The Weight-Norm Spike Boundary).Let
+gu :=∇ uL(u, v)and define the block gradient-direction
+curvature
+λgrad
+(︁
+Huu(u, v)
+)︁
+:= g⊤u Huu(u, v)gu
+∥gu∥2 .(9)
+Definetheintrinsicspikecurvatureofthelosslandscapefor
+blockuas
+ρgrad :=∥u∥ 2 ·λ grad(︁Huu(u, v))︁.(10)
+Then the weight-norm spike boundary is defined by
+c∗spike :=
+√︃ η ρgrad
+2 .(11)</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Criticality
+We validate the predictedc ∗spike in FNN with normal-
+ization on both the MNIST classification task and the syn-
+theticregressiontask,usingGDorSGDwithoutmomentum;
+in these strictly scale-invariant FNN experiments, we omit
+weightdecayontheBN/LNaffineparametersandsetthenu-
+merical stability term toϵ= 0. Our theory provides a layer-
+wise stability boundary. Accordingly, Fig. 6a and 6b report
+the first-layer dynamics; similar agreement between the pre-
+dicted weight-norm boundary and optimization instability
+0.01
+0.1
+Loss
+Learning Rate: 0.003
+Train Loss
+0.01
+0.1
+Learning Rate: 0.005
+0 100 200 300 400 500
+Epoch
+Block-1
+Block-2
+Block-3
+Block-4Block
+0 100 200 300 400 500
+Epoch
+Block-1
+Block-2
+Block-3
+Block-4
+Figure 7:Block-wise validation of the weight-norm criticalityc∗spike in ResNet-50 trained on CIFAR-100.The </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>heatmap
+showswhethertheweightnormofeachselectedlayercrossesitscorrespondingcriticalboundary,revealingclearheterogeneity
+in the tendency of different layers to reach weight-norm criticality.
+is consistently observed in the other scale-invariant layers;
+the corresponding results are deferred to Appendix C. We
+further repeat these experiments across multiple runs with
+different random seeds, consistently observing the same be-
+havior;detailedresultsareprovidedinAppendixE.Building
+on prior empirical findings that temporarily exceeding the
+stabilitythresholddoesnotnecessarilytriggerapronounced
+lossspike(Li,Xu,andZhang2025;Baietal.2026),weapply
+a filtering protocol to the identified unstable intervals. This
+procedure effectively suppresses brief, non-macroscopic ex-
+cursions that do not reflect sustained instability.
+Across both experiments, excursions into the predicted
+unstable regime—i.e., </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>when the weight norm drops below
+the stability boundary—align with pronounced instabilities
+in the optimization trajectory, including abrupt loss spikes.
+To make this correspondence explicit, we mark the onset of
+instability(firstcrossingbelowtheboundary)withgreenver-
+tical dashed lines and the return to stability with red vertical
+dashed lines.
+Wefurthervalidatetheproposedspikeboundaryc ∗spikeon
+ResNet-50 trained on CIFAR-100. Specifically, we examine
+fourrepresentativeblocksofResNet-50underdifferentlearn-
+ingratesandtracktheircorrespondingweight-normcritical-
+ity.Theresultsrevealclearlayer-wiseheterogeneity:different
+layers exhibit distinct tendencies to approach or cross their
+critical weight-norm boundaries. To visualize this behavior,
+we construct heatmaps indicating whether each block enters
+thepredictedunstableregimeduringtraining(Fig.7).These
+results demonstrate that crossing a </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>leading-
+curvature direction, with their contribution increasing dur-
+ingtrainingandchangingmarkedlyaroundlossspikes.This
+suggests that the instability associated with weight decay
+is amplified in the MLP subspace, particularly in Layer 4
+(Fig. 8(Left)). Motivated by this observation, we disable
+100
+Loss
+0 1000 2000
+Iterations
+MLP
+Attn
+Others
+MLP
+Attn
+Others
+MLP
+Attn
+Others
+MLP
+Attn
+Others
+Layer 1Layer 2Layer 3Layer 4
+100
+Loss
+0 1000 2000
+Iterations
+MLP
+Attn
+Others
+MLP
+Attn
+Others
+MLP
+Attn
+Others
+MLP
+Attn
+Others
+0.0%
+5.0%
+10.0%
+15.0%
+20.0%
+25.0%
+30.0%
+35.0%
+Contribution to Total
+Figure 8:Evolution of the module-wise decomposition of the top Hessian eigenvectorduring training Transformer on the
+3x→xtask, following Zhang et al. (2025); see Appendix C for full details.Left:Apply weight decay to all modules;Right:
+Disable weight decay for the MLP modules. Different colors correspond to </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>different modules.
+weightdecayfortheMLPparameterswhilekeepingallother
+settings unchanged. As shown in Fig. 8(Right), the increas-
+ing MLP contribution is largely suppressed, and the number
+of loss spikes is substantially reduced.
+0 2k 4k 6k 8k 10k 12k
+Iteration
+101
+3 × 100
+4 × 100
+6 × 100
+Loss
+2.720
+2.548
+wd=3 for all
+wd=3 for all except MLP
+Figure 9: Evolution of training loss for a 187M-parameter
+Transformer, comparing standard weight decay (γ= 3)
+againstaconfigurationwhereweightdecayisexcludedfrom
+the MLP modules in each layer.
+Wefurthervalidatetheseobservationsatalargerscale.As
+shown in Fig. 9, when weight decay is applied to all param-
+eters, the training dynamics become highly unstable (blue),
+exhibiting frequent and pronounced loss spikes. In contrast,
+whenweightdecayisdisabledfortheMLPparameters(red),
+the frequency of loss spikes is reduced, and the training loss
+consistently </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>protocol is applied to the detected unstable intervals: adjacent excursions
+separatedbyfewerthan30iterationsaremerged,andintervalsshorterthan200iterationsarediscarded.Thisfilteringsuppresses
+short-lived boundary crossings that do not correspond to macroscopic instabilities.
+Across these layers, boundary crossings are less frequent and typically shorter-lived than those observed in the first layer.
+Nevertheless, when sustained excursions into the predicted unstable regime occur—i.e., when the weight norm falls below the
+layer-specific stability boundary—they remain temporally aligned with observable disturbances in the optimization trajectory.
+These results support the layer-wise nature of the proposed stability criterion, while highlighting that the first layer plays a
+dominant role in triggering instability in the settings considered.</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with sharp curvature directions so that the quadratic term in (23) dominates the linear decrease.
+Implication under scale-invariant homogeneity
+For scale-invariant parameters, the homogeneity/scaling property derived in the main text implies that the relevant curvature
+scales as1/∥u∥ 2. In particular, under the scalingu↦→αu, the Hessian block satisfiesH uu(αu, v) =α −2Huu(u, v). The
+correspondingRayleighquotientinheritsthesamescaling:λ grad(Huu(αu, v)) =α−2λgrad(Huu(u, v)).Thisallowstranslating
+(26) into a critical norm threshold, motivating the spike boundary.
+E Multi-Seed Validation and Quantitative Robustness Analysis
+Toevaluatetherobustnessofourfindingsacrossrandominitializations,weconduct100independentrunswithdifferentrandom
+seeds for each experimental setting. We quantitatively evaluate the predictive accuracy of the proposed weight-norm criticality
+boundaryc ∗ and compute </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confidence intervals to assess the statistical reliability of the results.
+Multi-seed consistency.Across all 100 random seeds and the evaluated architectures, loss spikes consistently occur after the
+weight norm of a scale-invariant component falls below its corresponding theoretical critical boundaryc∗spike. As illustrated in
+Fig. E.1, this behavior remains consistent across different random initializations, demonstrating that the observed phenomenon
+is not caused by a particular random seed or experimental configuration, but instead reflects a robust property of the underlying
+training dynamics.
+Quantitative predictive accuracy.Among the 615 observed training instabilities, 606 are preceded by the corresponding
+weight norm crossing the theoretical critical boundary. This yields a predictive accuracy of
+606
+615 ×100% = 98.54%.
+Moreover, no false-positive predictions are observed in </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>these experiments, corresponding to a false-positive rate of0%.
+1
+ 0 1 2 3
+PC1
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5PC2
+1.4e-02
+3.8e-02
+1.0e-01
+2.8e-01
+7.6e-01
+2.1e+00
+5.6e+00
+wd=0, max=91
+wd=0.01, max=113
+wd=0.05, max=205
+wd=0.1, max=281
+Zero-limit point
+Figure C.4: PCA visualization of training trajectories under varying weight decay. The black squares mark the final parameter
+states andλ max denotes the largest eigenvalue of the Hessian matrix at the training endpoint. The colored stars represent the
+derived parameters obtained by freezing the output layer of the trained models and pushing the scale-invariant parameters to
+zero. Contour lines represent training loss. The explained variance ratios of PC1 and PC2 are0.9958and0.0020, respectively.
+50000 52000 54000 56000 58000 60000
+10−2
+10−1
+100
+Loss
+Train Loss
+50000 52000 54000 56000 58000 60000
+Iteration
+10−1
+100
+Weight Norm
+‖W2‖
+c *spike, 2
+54000 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>intervals.We additionally quantify the statistical uncertainty across random seeds. The trajectory plots are
+augmentedwithshadedregionsrepresentingthe95%confidenceintervalsacrossruns.Thepredictiveaccuracyofweight-norm
+criticality is 98.54% (606/615), with a 95% confidence interval of
+[0.976,0.995].
+These results further demonstrate the statistical reliability of the proposed critical boundary.
+Overall,themulti-seedexperimentsandquantitativeevaluationsprovidestrongempiricalevidencethatweight-normcriticality
+reliably predicts training instabilities across random initializations and model architectures.
+F Transformer Experiments with Different Normalization Methods
+Our theoretical analysis focuses on the strict scale invariance of a subset of model parameters. Consequently, the </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>current
+theoreticalframeworkcannotbedirectlyappliedtoTransformerarchitectures,whereresidualconnectionsandtheplacementof
+normalization layers generally break strict parameter-wise scale invariance.
+Nevertheless,lossspikesarecommonlyobservedinpracticalTransformertrainingunderthecombinedeffectsofnormalization
+andweightdecay.Toexaminewhethertheeffectofweightdecayremainsconsistentacrossdifferentnormalizationarchitectures,
+we conduct additional experiments using Pre-LayerNorm, Post-LayerNorm, Sandwich-Norm, RMSNorm, and DeepNorm. All
+experimentsareperformedonthe3x→xtasksusingthesameexperimentalsetupasdescribedinAppendixB,andeachsetting
+is evaluated across multiple random seeds.
+Representative training trajectories are shown in Fig. F.1. Across all normalization methods, increasing weight decay consis-
+tently results in more frequent loss spikes. This trend remains stable across different </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>level of training dynamics. Weight decay can therefore continuously reduce these parameter norms while producing a
+comparativelylimitedimmediateeffectontheforwardpass,potentiallyincreasingtheeffectiveoptimizationstepsizeandlocal
+curvature.
+Theseempiricalobservationsarequalitativelyconsistentwiththemechanismdescribedbyourtheoreticalanalysis.However,
+because strict scale invariance does not hold in these Transformer architectures, we do not claim that the current theoretical
+boundary directly characterizes their training dynamics. We therefore restrict the present discussion to empirical observations
+and leave a rigorous theoretical characterization of this phenomenon in Transformers to future work.
+0 1000 2000 3000 4000 5000
+Iteration
+100
+Loss
+wd=0.0
+wd=0.1
+wd=0.3
+wd=0.5
+(a) Pre-LayerNorm
+0 1000 2000 3000 4000 5000
+Iteration
+100
+101
+Loss
+wd=0.0
+wd=0.1
+wd=0.3
+wd=0.5 (b) Post-LayerNorm
+0 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +545,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

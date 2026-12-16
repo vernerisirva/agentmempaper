@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>System 1 agents: a method for local, reliable and fast agentic AI</h1>
           <p class="hero-copy">Eleftherios Tzanis, Michail E. Klontzas</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,410 @@
             <p>Agentic artificial intelligence could automate analyses of sensitive clinical data, but current agents depend on large language models (LLMs). Cloud LLMs expose patient data. Local LLMs hallucinate, and an invented value in a tool call propagates through every later step. Here we present a method to build System 1 a...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The study presents a complete, rigorously validated system addressing a critical failure mode (hallucinations in local agentic pipelines) with open-source artifacts, exhaustive comparative evaluations, clear ablation and sensitivity checks, and strong statistical discipline.</p>
+      <p>The manuscript candidly discusses remaining failure modes, including selection among grounded candidate values that map to the wrong argument, difficulty handling modality mismatch out-of-scope requests, and lower performance relative to larger LLMs on specific identifier-heavy databases.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:44:31.389544+00:00.</p>
+        <p>Coverage: 62820 of 62820 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RESEARCH ARTICLE
+System 1 agents: a method for local, reliable
+and fast agentic AI
+Eleftherios Tzanis1,2, *, Michail E. Klontzas1,2,3
+Abstract Agentic artificial intelligence could automate analyses of sensitive clinical data, but current
+agents depend on large language models (LLMs). Cloud LLMs expose patient data. Local LLMs
+hallucinate, and an invented value in a tool call propagates through every later step. Here
+we present a method to build System 1 agents: local agents that call tools without generating
+text. A deterministic compiler turns each tool&#x27;s schema and the request into multiple-choice
+questions whose options come from the request and the schema, then a one-pass decision
+model answers them. On 1,952 requests to 157 imaging and biomedical tools, the best System
+1 agent chose the right tool, or correctly declined, for 97.0% of requests, significantly ahead
+of all 18 local </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>probability score for
+each option. If the two most probable tools are within
+a probability of 0.3, it queries which of the two has
+parameters for the values the request gives. It then asks
+1
+arXiv:2611.21053v1  [cs.AI]  16 Nov 2026
+System 1 agents 2
+whether the chosen tool can do what is requested, and
+declines below a probability of 0.5. Subsequently, it
+passes the chosen tool and the request to the compiler.
+In case a required value is missing, the agent does not
+fill it. Instead, it shows the user a fixed prompt, the
+argument&#x27;s name and its schema description, and waits
+for the value. When the value is present it sends the call.
+The prompt is a template filled from the schema and
+no stochastic generation happens at any step.
+The compiler is deterministic code that turns the cho-
+sen tool&#x27;s JSON schema and the request into questions
+with finite options. An enumeration is asked over its </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>val-
+ues, a boolean over &#x27;on&#x27;, &#x27;off&#x27; or &#x27;not mentioned&#x27;. Paths,
+numbers, names and other free values are asked over
+candidates that the compiler extracts from the request
+and the schema, plus &#x27;not specified&#x27;. Candidates include
+values derived by fixed rules, such as unit conversions,
+numbers written as words and paths composed from
+written parts. List items are chosen one at a time, so
+candidates compete. An optional value is set only when
+the probability on the request&#x27;s values reaches 0.7, and
+a value equal to the documented default is not passed.
+A required value that the request does not give is never
+filled and instead the compiler reports it to the agent
+as missing.
+The decision model answers each question with a
+probabilityforeveryoption,inoneforwardpass.Aques-
+tion has four parts, a state, a question text, an option
+list and a kind (choice or yes/no). Any decision model
+that </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answers this interface can be used unchanged.
+This division makes hallucinated content impossible
+by design. A decision model can only pick among the
+options it is shown. Every tool in a System 1 call there-
+fore comes from the catalogue, every argument name
+from the schema and every value from the request,
+the schema or the agent&#x27;s policy. Every decision car-
+ries a probability that thresholds turn into declines and
+prompts for missing values. On the same hardware and
+software, the same input gives the same output, and
+a run can be replayed exactly from its stored answers
+and audited question by question.Figure 1bfollows
+one request through these steps.
+We developed the compiler with a loop that keeps
+model failures and compiler failures apart (Methods).
+A compiler oracle, which replaces the decision model
+with a component that knows the label, shows whether
+the compiler can express </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>locally on one GPU through llama.cpp.
+We compared the System 1 agents with nine open-
+weight LLM-based agents, each with reasoning on and
+off (Extended Data Table 2). Three of the LLMs are
+the base models of five of the decision models. Each
+LLM-based agent ran as distributed, on the same GPU,
+with the request as the only message and every tool as
+a native function. The evaluation set comprised 2,126
+requests: 2,003 custom prompts and 123 prompts taken
+verbatim from published research studies19,20. Together
+theycontain1,645completerequests,whichstate6,056
+argument values, 307 out-of-scope requests, which no
+tool can serve, and 174 underspecified requests, which
+omit a required value. All 123 published prompts are
+completerequests.The1,952completeandout-of-scope
+requests (1,829 custom and 123 published) form the
+main benchmark for accuracy; the 174 underspecified
+requests were evaluated </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>separately. A scorer tool was
+developed to judge every agent (Methods).
+Comparison by category.System 1 agents were more
+accurate in most pairwise comparisons. They never in-
+vented content and, instead of inventing a missing re-
+quired value, left it for the user to supply. On declining
+out-of-scope requests and on schema validity, the opti-
+mal LLM-agent configurations were comparable. Three
+of the four LLM-agent configurations that declined re-
+quests as often as System 1 agents, left 13.7-36.5% of
+complete requests without a call. At higher accuracy,
+OpenJev-based System 1 agent was faster and used less
+energythanthebestLLM-basedagentconfiguration.On
+argument filling, five LLM-based agents were not signif-
+icantly different from the best System 1 agent, and the
+cheapest LLM-based agent without reasoning, matched
+the cheapest System 1 agents on energy and time.Table
+1summarizes the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>91.7-97.0% accu-
+racyontoolcalling,89.8-97.0%onargumentfillingand
+81.4-93.9% on fully correct request assessment (Fig. 2
+andExtendedDataTable3).pplx-decider-27breached
+97.0%, 97.0% and 93.9% (95% confidence interval (CI)
+92.7-94.8%), and OpenJev 96.1%, 96.1% and 92.9%,
+respectively. The best LLM-based agent, Qwen3.5-27B
+with reasoning off, reached 95.1%, 97.2% and 91.3%
+accuracy on the tool calling, argument filling and fully
+correct criteria, respectively. Neither reasoning setting
+consistently outperformed the other across LLMs. En-
+abling reasoning improved full correctness for five mod-
+els but reduced it for four.
+We compared each System 1 agent with each LLM-
+agent in each mode, 108 pairs per measure, with Holm
+correction (Fig. 3). On fully correct requests, System
+1 was significantly ahead in 73 pairs and the LLM in
+11, with no significant difference in 24. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as ClinicalTrials.gov
+and ChEMBL22 (Extended Data Table 5).
+Reliability.No System 1 call contained hallucinated
+content (Fig. 4aandExtended Data Table 7). Across
+10,888 System 1 calls, every tool and argument name
+was in the catalogue, and none of 33,945 argument
+values was ungrounded. We counted a value as un-
+grounded when it matched neither the labelled value,
+nor text or a number written in the request, nor an
+option the compiler offered for that argument, nor the
+tool&#x27;s schema. This test counts any value written any-
+where in the request as grounded, so it undercounts hal-
+lucination. The LLM-based agents never called a nonex-
+istent tool, but three of the nine agents used argument
+names absent from the schema, in 19-53 calls per set-
+ting. A total of 5.5–19.7% of LLM-based agent calls
+contained at least one invented value. Most invented
+values were settings the user never stated, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>such as hy-
+perparameters, file paths and options. Reasoning did
+not remove them.
+System 1 agents did not guess missing values. On
+the 174 underspecified requests, they chose the right
+tool, filled the stated values and reported the missing
+required argument, for which the agent prompts the
+user, in 86.2-93.7% of cases (Fig. 4b). In 2-6 cases
+per agent, they filled a missing required value with an-
+other value written in the request, which represents a
+wrong choice, not an invention. The LLM-based agents
+behaved correctly in at most 5.7% of cases. They mostly
+answered without a call or filled the missing value with
+an invented one in up to 62.1% of underspecified re-
+quests. Even the most accurate LLM setting invented
+the missing value in 27.6% of them (Table 1).
+System 1 agents declined 87.0-94.5% of the 307 out-
+of-scoperequestsandleft1.0-3.3%ofcompleterequests
+without a call (Fig. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4c). The LLM-based agents declined
+41.4-97.4% and left 0.0-36.5% without a call. The two
+that declined most, left 24.3% and 36.5% of complete
+requests without a call. Of the three kinds of out-of-
+scope request, those for which a tool performs the task
+but not on the given input were the hardest for every
+agent.In22ofthe10,888System1calls,avaluewritten
+in the request was placed where the schema requires
+another form, such as an identifier pattern. The LLM-
+based agents made such calls at a similar rate (Table
+1).
+Efficiency.System 1 agents used 0.072-0.407 Wh of
+GPU energy per fully correct request, against 0.198-
+2.481 Wh for LLM-based agents with reasoning and
+0.080-0.853 Wh without (Fig. 5andExtended Data
+Table 6). A request took 1.2-10.1 s with System 1, in
+comparison to 2.6-26.1 s for LLM-based agents with
+reasoning and 1.1-9.2 s without. At the top of the ac-
+curacy range, </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>text,
+and model names that an AutoML server passed directly
+to its underlying library. To assess the sensitivity of the
+results to these choices, we rescored all agents using
+the alternative matching rule for each case. Search text
+was compared exactly as written, while model names
+System 1 agents 4
+were matched using the library&#x27;s own name table. The
+first alternative did not change any pairwise compar-
+isons. The second changed one of the 324 comparisons
+from a System 1 advantage to no statistically significant
+difference (Extended Data Table 8).
+The comparison was also independent of the reason-
+ing mode. For fully correct requests, System 1 agents
+outperformedtheLLM-basedagentsin37ofthe54pairs
+with reasoning enabled, while the LLM-based agents
+performed better in 6. With reasoning disabled, the
+corresponding counts were 36 and 5. When each LLM-
+based agent was evaluated using its </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>better-performing
+mode, selected retrospectively based on the results, a
+choice that favored the LLMs, System 1 agent still out-
+performed the LLM-based agent in 33 of 54 pairs, com-
+pared with 8 in which the LLM-based agent performed
+better. The advantage was also not limited to generated
+requests. On the 123 prompts taken verbatim from the
+notebooks of two published agent systems, System 1
+agents achieved mean tool-calling and argument-filling
+accuracy at least as high as that of LLM agents in either
+reasoning mode (Extended Data Table 5).
+Every result can be traced to the released data (Data
+availability). Replaying the stored decision-model an-
+swers through the released code rebuilds all 12,756
+System 1 records of the evaluation set. Rescoring each
+System 1 record from its recorded call reproduced its
+stored verdict, and rescoring the LLM completions re-
+produced the totals of the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>wrong tools, put written
+values into the wrong argument and, in 22 of 10,888
+calls, sent grounded text in a form the schema rejects.
+Checking each option against the argument&#x27;s schema,
+pattern and type, before offering it would remove the
+last of these. Requests for which a tool performs the task
+but not on the given input were hard for every agent.
+On argument filling, five LLM-based agents were not
+significantly different from the best System 1 agent.
+In conclusion, herein we present a general method
+to develop System 1 agents. As scientific and clinical
+tools adopt common interfaces such as MCP, System 1
+agentsofferaroutetolocal,reliableandfastautomation
+of analyses on sensitive data, in which every step is
+grounded, scored and auditable.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>operations that could be performed
+exactly through code were handled by the compiler. Sec-
+ond, a compiler oracle replaced the decision model with
+a component that selected the labelled value whenever
+System 1 agents 6
+it was available. This provided a measure of which la-
+belled calls could be expressed by the compiler. Third,
+each failure was classified as a compiler failure, a model
+failure or a labelling error. Compiler failures occurred
+when a value was not offered or was offered in an in-
+correct form. Model failures occurred when an offered
+value was not selected. Only compiler failures were
+addressed. Fourth, each modification introduced a gen-
+eral rule governing how requests expressed values or
+how schemas described arguments, rather than a tool-
+specific rule. Its acceptance criteria were documented
+before any model was evaluated against it. Fifth, a set
+of modifications was </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retained only if it increased the
+aggregate number of fully correct calls across models
+on the development requests, did not cause any earlier
+reference request to fall beyond a predefined tolerance,
+and could not be simplified by removing an individual
+modification without increasing the aggregate score.
+Sixth, stored model responses made repeated evalua-
+tions inexpensive and exactly reproducible. Seventh,
+the code and configuration were hashed before the test
+evaluation.
+Tools and catalogues.A catalogue is a JSON snap-
+shot of each server&#x27;s tool list: every tool&#x27;s name, de-
+scription and input schema as the server returns
+it. The tested 157 tools were indexed in two cata-
+logues: (i) the imaging catalogue with 42 tools of 11
+MCP servers24: 2D and 3D image classification, nnU-
+Net21, the Merlin CT foundation model25, PyCaret26
+classification and regression, exploratory data </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>studies (73
+from ReclAIm19 and 50 from mAIstro20, both for the
+imaging catalogue). All 123 published prompts are com-
+plete requests. The evaluation set therefore contains
+1,645 complete requests (1,522 custom and 123 pub-
+lished) specifying 6,056 argument values (5,467 and
+589), 307 out-of-scope requests that could not be han-
+dled by any available tool and 174 underspecified re-
+quests that omitted at least one required argument; all
+out-of-scope and underspecified requests are custom.
+The 1,952 complete and out-of-scope requests (1,829
+custom and 123 published) form the main benchmark,
+on which tool calling, argument filling and fully correct
+requestsaremeasured.The174underspecifiedrequests
+are evaluated separately.
+LLMagents.Nine open-weight LLMs served as the core
+reasoning engine of the LLM-based agents (Extended
+Data Table 2). The request was the only user message,
+with no </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>specific system prompt. Each request received
+one completion (seed 20261102, at most 16,384 gen-
+erated tokens), and no tool was executed. llama.cpp
+(build b11929) parsed tool calls with its native parser.
+The first call was scored, and an answer without a call
+counted as a decline. Each model ran with reasoning on
+and off through its chat template. Muse Glimmer 30B
+has no off setting, so its lowest level stood for off.
+Scoring.A scoring tool was developed to evaluate ev-
+ery agent. Tool calling was considered correct when the
+labelled tool was called for a complete request or no
+tool was selected for an out-of-scope request. Argument-
+filling accuracy was calculated as the proportion of la-
+belled values that were correctly provided in calls to
+the correct tool. A request was considered fully correct
+whenthecorrecttoolwascalled,alllabelledvalueswere
+provided correctly and no required </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>value was missing,
+or when an out-of-scope request was declined.
+Values were compared as received by the server.
+Case differences were ignored, comma-separated lists
+were compared as sets, numerical values were com-
+pared numerically, and values that a server mapped to
+the same entry through its own name-matching table
+were considered equivalent. For ClinicalTrials.gov, the
+scorer applied the server&#x27;s own normalisation proce-
+dures, whereas for ChEMBL it used the server&#x27;s assay-
+type codes. Search text was compared after removing
+English stop words31, irrespective of word order.
+Two matching rules were determined by the scorer.
+Their sensitivity was assessed by repeating all pairwise
+comparisons under alternative rules. First, search text
+System 1 agents 7
+was compared exactly as provided, without removing
+stopwords.Second,modelnamespassedbythePyCaret
+regression server, which did not </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>have its own name-
+matching table, were matched using PyCaret&#x27;s table of
+model identifiers and names rather than compared as
+written.
+Values not specified in the request were not counted
+as errors, but were reported separately. String values
+corresponding to an argument&#x27;s declared type were con-
+verted in the same way as a schema-validating server
+would convert them. For underspecified requests, cor-
+rect behaviour required calling the correct tool, provid-
+ing all stated values correctly and leaving the missing
+required arguments unfilled.
+Fabricated content.For every call in the evaluation
+set, we recorded four types of errors: (i) the use of a
+nonexistent tool, defined as a function absent from the
+tool catalogue, (ii) the use of a nonexistent argument,
+defined as an argument name absent from the schema
+of the selected tool, (iii) the inclusion of an invented
+value and (iv) for </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>underspecified requests, the filling of
+a missing required argument.
+A value, including a string, number, list item, ob-
+ject key or object value, was considered grounded if
+it matched a labelled value, appeared in the request
+text (ignoring differences in case, spaces, underscores,
+hyphens and slashes), was a number explicitly stated
+in the request, was an option offered by the compiler
+for that argument and request, or appeared in the tool
+schema. Booleans, empty values and the output folder
+were excluded from this assessment. Values that vio-
+lated the schema&#x27;s type or pattern constraints were
+recorded separately as schema-validity errors.
+Local deployment.All inference ran on one worksta-
+tion with one GPU, through local llama.cpp servers. No
+request, tool schema or answer was sent to an external
+service during the runs and the scorer&#x27;s normalizers
+also run locally. Inference was </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.05.
+Fully correct requests are the primary measure; both
+reasoning modes are co-primary. Same-backbone com-
+parisons are reported with unadjusted P-values. Propor-
+tions have 95% Wilson intervals and argument filling
+has 95% percentile intervals from 4,000 bootstrap re-
+samples of requests.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DATA AVAILABILITY
+The requests of the evaluation set with their labels, the
+two tool catalogues, the records of every agent, the
+stored decision-model answers, the LLM completions
+and the review of flagged values are available in the
+folders data and results of the repository at https:
+//github.com/eltzanis/SystemOneAgents.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fully correct
+requests (% of
+1,952)
+81.4–93.9 61.4–91.3 73 / 11 / 24 93.9 92.9 91.3
+Accuracy Tool calling (%
+of 1,952)
+91.7–97.0 66.3–95.2 76 / 5 / 27 97.0 96.1 95.1
+Accuracy Argument filling
+(% of 6,056
+values)
+89.8–97.0 56.6–97.2 46 / 19 / 43 97.0 96.1 97.2
+Reliability Calls with
+invented content
+(% of calls)a
+0.0 5.5–19.7 — 0.0 0.0 7.4
+Reliability Calls with
+argument names
+absent from the
+schema (n)
+0 0–53 — 0 0 0
+Reliability Underspecified
+requests handled
+correctly (% of
+174)
+86.2–93.7 0.0–5.7 — 93.7 92.0 0.0
+Reliability Underspecified
+requests with an
+invented
+required value
+(% of 174)c
+0.0 0.0–62.1 — 0.0 0.0 27.6
+Reliability Out-of-scope
+requests declined
+(% of 307)
+87.0–94.5 41.4–97.4 — 91.2 91.2 80.8
+Reliability Complete
+requests left
+without a call (%
+of 1,645)
+1.0–3.3 0.0–36.5 — 1.0 1.7 0.7
+Reliability Calls with a
+schema-invalid
+value (% of calls)
+0.0–0.4 0.0–0.8 — 0.0 0.1 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +476,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Contrastive Reinforced Policy Optimization via Privileged Self-Distillation</h1>
           <p class="hero-copy">Xingjian Wu, Junlin Liu, Xingchen Liu, Xuhang Zhu, Jianing Wang, Linsen Guo, Xiaoyu Li, Xuezhi Cao, Xunliang Cai</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,335 @@
             <p>Recent advances in post-training Large Language Models (LLMs) increasingly rely on Reinforcement Learning with Verifiable Rewards (RLVR) or On-Policy Self-Distillation (OPSD). While OPSD provides dense, logit-level supervision, it inherently suffers from exposure bias due to the privileged information of the self-te...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a rigorous theoretical and empirical contribution solving a known failure mode in self-distillation for agentic reasoning, providing reproducible derivations, ablation studies, and robust benchmarking without promotional issues.</p>
+      <p>The work evaluates within standard open-source LLM agent frameworks and relies on heuristic thresholding of entropy differences, though sensitivity analyses across rollout sizes and hyperparameters address key stability boundaries.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:58:00.593309+00:00.</p>
+        <p>Coverage: 80272 of 80272 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>intro-
+duceCRPO, a Contrastive Reinforced Policy Optimization
+method for agentic OPSD. In CRPO, wereformulate the
+OPSD framework from a contrastive learning perspective.
+Specifically, we treat♣the original context and the context
+with privileged information as two views (i.e., the original
+view and the augmented view),♦the policy model as the
+encoder,♥the output logits as the representations, and♠
+the negative KL-divergence as the similarity function. The
+objective is to perform distillation at positions that improve
+the model&#x27;s generalization (positive pairs) while penalizing
+positions where exposure bias occurs (negative pairs). To
+ensure clear optimization signals, we draw inspiration from
+the group-wise scheme of GRPO, conducting group-wise
+contrast across positions and encouraging relatively advan-
+tageous positions. Our contributions are summarized as:
+❶We propose CRPO, an OPSD </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>algorithm from a con-
+trastive learning perspective, which enhances the train-
+ing stability and performance in agentic post-training.
+❷We use predictive-entropy to classify the positive and
+negative position and conduct group-wise contrast to
+preserve clear optimization directions.
+❸Beyond heurisitc motivation, the theoretical formula of
+CRPOisdemonstratedequivalenttopossesslogit-wise
+credit assignment with a soft gate–see Appendix C.
+❹Extensive evaluations on 13 challenging benchmarks
+show that CRPO consistently outperforms existing RL
+baselines across diverse reasoning and agentic tasks.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We illustrate CRPO with a classical RLVR pipeline in Fig-
+ure 3. Given an initial task descriptionx, we consider the
+agentic scenario where an LLMπθ interacts with the envi-
+ronment through external tools, obtains observations from
+the tools, and then makes responses. Note that this process
+involves external tokens (e.g., searched information), which
+only serve as the context and do not provide optimization
+signals, so that we only formulate the valid response tokens
+for notational simplicity:
+yi = (yi,1,· · ·, yi,t,· · ·, yi,ci )∼π θ(·|x),(1)
+wherey i denotes the sampled sequence andci denotes the
+length. TotalGrollouts are sampled per questionx. In the
+context of OPSD, the student and teacher share the same
+policy modelπ θ. At each positiont, the student model&#x27;s
+context of thei-th sampled rollout is defined as:
+Si,t = (x, yi,&lt;t),(2)
+and the self-teacher model&#x27;s context is formulated </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as:
+Ti,t = (x, fi, yi,&lt;t),(3)
+wheref i is the feedback, which is organized from the stu-
+dent&#x27;s own rollouts, covering the reference successful tra-
+jectories from the same group, and the environmental feed-
+backs such as the compile information of code interpreter.
+The structure of self-teacher prompt is shown in Table 1.
+User:&lt;question&gt;
+Reference solution:&lt;ref_trajectory&gt;
+Environmental info:&lt;env_feedback&gt;
+Assistant:&lt;student_response&gt;
+Table 1: Self-teacher prompt template.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>preserve the clear
+optimization directions from borderline cases. Specifically,
+we rank the entropy difference among all the positions ofG
+rollouts, and define positive and negative pairs:
+P={(i, t)|∆E i,t ≤Bottom p%({∆Ei,t}G,cii=1,t=1)},(8)
+N={(i, t)|(i, t)/∈ P},(9)
+wherepdenotes the proportion of positions selected as pos-
+itive pairs,Pis the positive set containing positions where
+the self-teacher engages in reflective exploration rather than
+simplycopyingthereference,andNisthenegativesetcom-
+prising the remaining positions that are more likely to suffer
+from exposure bias.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>After defining the positive and negative pairs, we formulate
+the contrastive self-distillation objective. We adopt the neg-
+ative KL-divergence as the similarity function between the
+student and the self-teacher at each position:
+sim(i, t) =−KL(πθ(·|Si,t)∥sg(πθ(·|Ti,t)))(10)
+Following the InfoNCE (Chen et al. 2020; He et al. 2020)
+framework, we place positive pairs in the numerator and all
+pairs in the denominator, which yields the contrastive self-
+distillation loss:
+LCRPO(θ) =−log
+∑︁
+(i,t)∈P exp(sim(i, t)/τ)∑︁
+(i,t)∈P∪N exp(sim(i, t)/τ),(11)
+whereτis the temperature hyperparameter. Minimizing
+LCRPO reduces the KL divergence at positive positions and
+enlarges it at negative ones, which encouges exploration at
+pivotal positions, and mitigates blind imitation of exposure-
+biasedpredictions.ThegradientofL CRPO admitstheformof
+acontrastivelyreweightedpolicygradient–seeAppendixC.1
+for the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>full derivation.
+Proposition 1.The gradient ofLCRPO is
+∇θLCRPO(θ) =E yi∼πθ(·|x)
+[︃ 1
+τ
+∑︂
+i,t
+ci,t
+·E ˆyt∼πθ(·|Si,t)
+[︂
+ˆAi,t∇θ logπ θ(ˆyt|Si,t)
+]︂]︃
+,(12)
+where ˆAi,t := log sg(πθ(ˆyt|Ti,t))πθ(ˆyt|Si,t) denotes the per-token ad-
+vantage evaluated at a single sampleˆyt, withc i,t ≤0for
+positive pairs andci,t ≥0for negative pairs.
+Proposition 1 indicates that∇θLCRPO takes the form of
+a per-token policy gradient. Each position(i, t)contributes
+a score-function term ˆAi,t ∇θ logπ θ(ˆyt |S i,t), in which
+the logit-level advantageˆAi,t is supplied by the self-teacher
+rather than by a sparse trajectory-level reward.
+The coefficientc i,t acts as asoft gateon this gradient.
+Its sign determines the optimization direction: positive pairs
+drive the student toward the teacher, whereas negative pairs
+drive it away. Its magnitude is given by softmax-normalized
+similarities (see Appendix C.1), so that </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>positions with more
+discriminativesimilaritiesreceivelargerweightswithineach
+rollout group.
+The lossL CRPO already provides a complete logit-level
+optimizationsignalandcanbeusedasastandaloneobjective,
+whichistheconfigurationadoptedinourmainexperiments.
+It is also compatible with outcome-level RL objectives such
+asGRPO(DeepSeek-AI2026),leadingtoacombinedvariant
+denoted as CRPO∗:
+LCRPO∗ (θ) =L GRPO(θ) +λL CRPO(θ),(13)</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mathematical Reasoning Knowledge-Intensive Reasoning
+Avg.AIME24 AIME25 MATH500 GSM8K MATH WebWalker HQA 2Wiki. MuSiQ. Bamb.
+Qwen2.5-3B-Instruct10.0 6.7 63.0 75.0 71.6 0.5 9.7 9.4 3.6 11.7 26.1
++ TIR Prompting 6.7 6.7 52.2 56.6 62.8 14.0 15.4 14.1 6.1 16.4 25.1
++ GRPO 20.0 13.372.086.0 81.0 21.0 56.5 64.5 24.7 65.2 50.4
++ ARPO 23.3 20.071.4 85.0 82.5 24.5 58.5 67.4 28.7 66.8 52.8
++ OPSD 16.7 6.7 54.0 74.2 73.6 1.5 2.4 12.0 7.5 12.0 26.1
++ SDPO 16.7 16.7 71.2 85.0 81.0 17.8 52.4 62.5 30.0 63.6 49.7
++ RLSD 20.0 13.3 68.2 82.4 78.8 22.6 40.4 40.2 16.5 67.2 45.0
++CRPO (Ours) 26.716.7 70.2 85.6 83.2 28.0 60.4 70.230.0 66.8 53.8
++CRPO* (Ours) 26.7 20.071.8 86.2 83.6 28.659.8 68.6 33.3 70.4 54.9
+Llama3.1-8B-Instruct3.3 0.0 43.3 81.4 60.6 3.0 24.3 24.6 10.4 40.0 29.1
++ TIR Prompting 3.3 3.3 39.4 73.8 58.2 15.0 48.5 47.5 15.5 58.4 36.3
++ GRPO 13.3 13.3 62.4 87.4 79.2 26.5 57.8 71.8 31.0 68.2 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>51.1
++ ARPO 23.3 16.7 64.6 88.0 80.2 30.5 65.4 75.5 34.8 73.8 55.3
++ OPSD 13.3 10.0 52.6 77.6 62.4 15.4 3.2 18.8 12.4 16.2 28.2
++ SDPO 16.7 13.3 62.2 86.8 76.0 24.5 56.8 72.3 29.6 67.0 50.5
++ RLSD 20.0 13.3 66.4 78.2 79.2 22.4 46.8 50.2 22.6 73.0 47.2
++CRPO (Ours) 26.720.0 68.0 88.2 80.2 31.8 64.8 78.2 35.0 75.656.9
++CRPO* (Ours) 26.7 23.3 71.4 88.6 80.8 35.2 66.8 81.2 35.275.4 58.5
+Qwen2.5-7B-Instruct10.0 10.0 70.6 90.2 82.0 2.0 12.2 12.6 6.6 24.0 32.0
++ TIR Prompting 6.7 10.0 68.2 64.6 78.2 15.5 14.8 18.3 9.5 23.6 31.0
++ GRPO 23.3 26.7 78.092.887.8 22.0 59.0 76.1 30.6 68.4 56.5
++ ARPO 30.0 30.0 78.8 92.288.826.0 58.8 76.1 31.1 71.5 58.3
++ OPSD 20.0 16.7 72.8 74.8 84.2 14.6 2.5 20.0 14.5 22.4 34.3
++ SDPO 23.3 26.780.490.688.823.8 58.4 68.4 28.4 65.0 55.4
++ RLSD 30.0 26.7 79.0 91.2 86.8 24.6 45.5 48.9 21.5 73.0 52.7
++CRPO (Ours)30.0 33.3 80.492.4 88.4 30.0 59.8 77.4 30.8 73.5 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>59.6
++CRPO* (Ours) 33.3 33.3 80.4 92.8 88.8 32.0 62.6 78.2 31.5 74.0 60.7
+Table 3: Performance on 10 challenging reasoning tasks. The best and second-best results areboldedand underlined. Abbrevi-
+ations: HQA (HotpotQA), 2Wiki. (2WikiMultiHopQA), MuSi. (MuSiQue), Bamb. (Bamboogle).
+whereλcontrols the strength of the contrastive self-
+distillation andβ= 0inL GRPO. From a structural perspec-
+tive, CRPO∗ preserves the trajectory-level reward optimiza-
+tionofGRPOandreplacesonlyitsregularizer:theconstraint
+thatanchorsthepolicytoafrozenreferencemodelisreplaced
+by a position-aware contrastive KL coupling with the self-
+teacherthroughL CRPO.Theoutcome-levelskeletonofGRPO
+is left unchanged, and the regularization target is upgraded
+fromastaticreferencetotheself-teacher.Acomponent-wise
+comparisonbetweenCRPO ∗andclassicalGRPOisprovided
+in Appendix C.2.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>samples
+drawnfromSimpleDeepSearcher(Sunetal.2025)andWeb-
+Sailor(Lietal.2025b)fordeepsearch.Toolinteractionsuse
+top-10 Bing snippets and a sandboxed Python interpreter,
+with token-level F1 as the rule-based correctness signal.
+Evaluation.Forknowledge-intensiveQAwereporttoken-
+level F1; remaining tasks are scored via LLM-as-Judge with
+Qwen2.5-72B-Instruct.Weusepass@1withtemperature0.6
+and top-p0.95, and extract answers from\box{}follow-
+ing Li et al. (2025c). Deep-search evaluation additionally
+enables a browser-equipped search engine.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method General AI Assistant WebWalkerQA Humanity&#x27;s Last Exam XBench
+Lv.1 Lv.2 Lv.3 Avg. Easy Med. Hard Avg. NS CE SF Avg. Avg.
+Direct Reasoning (32B)
+Qwen3-32B-thinking 26.2 12.1 0.0 15.5 6.9 1.1 2.9 3.1 14.6 9.8 8.4 12.6 14.0
+DeepSeek-R1-32B 21.5 13.6 0.0 14.2 7.5 1.4 4.2 3.8 6.6 5.1 6.5 6.4 10.0
+QwQ-32B 30.9 6.5 5.2 15.5 7.5 2.1 4.6 4.3 11.5 7.3 5.2 9.6 10.7
+Single-Enhanced Method (Qwen3-8B)
+Search-o1 35.9 15.4 0.0 21.4 6.7 15.5 9.7 11.5 7.6 2.7 5.3 6.4 10.0
+WebThinker 43.6 11.5 0.0 22.3 6.7 13.1 16.9 13.0 7.3 4.0 6.3 6.6 13.0
+RL-based Method (Qwen3-8B)
+Qwen3-8B 28.1 15.416.720.4 0.0 2.4 2.8 2.0 3.9 2.7 8.4 4.6 9.0
++ GRPO 48.7 25.0 8.3 32.0 24.4 33.3 26.8 29.0 7.9 4.0 10.5 7.8 20.0
++ ARPO 53.9 32.716.738.8 26.7 33.3 29.6 30.5 7.3 6.7 15.88.8 25.0
++ OPSD 28.1 17.3 8.3 20.4 6.7 13.1 9.7 10.5 4.2 4.0 6.3 4.6 16.0
++ SDPO 43.6 25.0 8.3 30.1 24.4 29.8 26.8 27.5 7.9 6.7 10.5 8.2 16.0
++ RLSD </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>51.3 30.816.736.9 31.1 29.8 29.6 30.0 10.9 5.3 13.7 10.6 17.0
++CRPO (Ours)61.5 38.5 16.744.7 35.6 39.3 36.637.5 10.9 6.7 13.7 10.8 26.0
++CRPO* (Ours) 64.1 42.3 16.7 47.6 37.8 39.3 36.6 38.0 13.0 8.0 15.8 12.8 27.0
+Single-Enhanced Method (Qwen3-14B)
+Search-o1 48.7 23.1 0.0 30.1 11.1 21.4 16.9 17.5 6.4 4.0 10.5 6.8 21.0
+WebThinker 48.7 26.9 8.3 33.0 13.3 23.8 18.3 19.5 7.0 4.0 9.5 7.0 23.0
+RL-based Method (Qwen3-14B)
+Qwen3-14B 33.3 13.5 0.0 19.4 6.7 2.4 4.2 4.0 5.5 6.7 11.6 6.8 14.0
++ GRPO 51.3 34.6 0.0 36.9 28.9 33.3 26.8 30.0 7.9 6.7 12.6 8.6 27.0
++ ARPO 56.4 40.4 16.7 43.7 31.1 42.9 31.0 36.0 10.3 10.7 13.7 11.0 32.0
++ OPSD 48.7 25.0 8.3 32.0 11.1 21.4 16.9 17.5 6.4 5.3 11.6 7.2 20.0
++ SDPO 51.3 26.9 16.7 35.0 28.9 33.3 31.0 31.5 10.3 6.7 12.6 10.2 27.0
++ RLSD 56.4 34.6 16.7 40.8 26.7 33.3 35.2 32.5 10.9 8.0 13.7 11.0 28.0
++CRPO (Ours)64.1 44.216.7 48.5 42.251.2 39.4 45.0 13.6 13.3 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>15.8 14.0 34.0
++CRPO* (Ours) 66.7 44.2 25.0 50.540.0 52.4 40.9 45.5 13.9 14.7 16.8 14.6 36.0
+Table 4: Overall performance on various deep search tasks, with accuracy results for each dataset obtained using llm-as-judge.
+The best results are indicated inbold, and the second-best results are underlined.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 3–4 report results on 13 reasoning and deep-search
+benchmarks.CRPO ∗ranksfirstoneverybackboneandevery
+benchmark average. We highlight three observations.
+➀Vanillaself-distillationisfragile,whilecontrastivegat-
+ing restores its effectiveness.OPSD remains near the
+base-model level on both tables (e.g.,26.1%and34.3%
+on Qwen2.5-3B and Qwen2.5-7B in Table 3, and20.4%
+GAIA-Avg. on Qwen3-8B in Table 4). Even reward-
+filtered variants such as SDPO and RLSD remain far be-
+lowCRPO ∗:onthefourdeep-searchbenchmarks,CRPO ∗
+exceeds the best self-distillation baseline by7.7%on av-
+erage at the 8B scale (e.g.,+10.7%on GAIA-Avg. and
++10.0%on XBench) and by8.6%on average at the
+14B scale (e.g.,+13.0%on WebWalkerQA-Avg.). Com-
+parable advantages of6.9%to8.7%are observed on the
+knowledge-intensivesplitofTable3.Theseresultsconfirm
+that trajectory-level selection without a token-level signal
+is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>insufficient at high-uncertainty tool-call boundaries.
+➁Position-aware contrast scales with horizon length.
+Without any outcome reward, CRPO already surpasses
+ARPO across all backbones, and the gap widens on long-
+horizon tasks. Specifically, CRPO∗ improves over ARPO
+by3.2%on average for Llama3.1-8B in Table 3, and by
+8.8%and7.5%on GAIA and WebWalkerQA for Qwen3-
+8B, and by6.8%and9.5%for Qwen3-14B in Table 4.
+The largest gains are observed precisely where reward-
+only signals become sparsest.
+➂Orthogonality to outcome-level RL and competitive-
+ness with larger models.Adding the contrastive regular-
+izer on top of GRPO yields a consistent improvement
+of1.1%to1.6%on the average score of every back-
+bone in Table 3, and further gains of up to2.9%on in-
+dividual deep-search benchmarks in Table 4. Moreover,
+the resulting8B and14B CRPO ∗ models exceed32B
+direct-reasoning baselines </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Qwen3-32B-thinking, QwQ-
+32B, DeepSeek-R1-32B) by more than30absolute points
+on GAIA-Avg., demonstrating that CRPO∗ delivers gains
+in agentic reasoning that cannot be matched by scaling
+parameters alone.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further study the sensitivity to the two key hyper-
+parameters: the positive-pair proportionpof the stan-
+dalone CRPO objective, and the regularization weightλin
+10 30 50 70 100
+Positive-pair proportion p (%) of CRPO
+0
+10
+20
+30
+40
+50Accuracy (%)
+(  OPSD)
+0 0.5 1 5 10
+Contrastive weight  of CRPO*
+0
+10
+20
+30
+40
+50
+(  GRPO)
+GAIA WebWalkerQA HLE xbench
+Figure 7: Hyper-parameter sweeps on Qwen3-8B across the
+fourdeep-searchbenchmarks.Left:positive-pairproportion
+pof CRPO;p= 100makes every position positive (N=
+∅), reducing the objective to OPSD&#x27;s uniform distillation.
+Right:contrastive weightλof CRPO ∗;λ= 0removes the
+contrastive term and recovers GRPO.
+LCRPO∗ =L GRPO+λL CRPO.Figure7reportsthedeep-search
+accuracy on Qwen3-8B as each hyper-parameter is varied.
+Both curves consistently peak at our default setting (p= 30,
+λ= 5) across all four benchmarks. Whenp→100, all po-
+sitions are </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We restate the proposition for convenience.
+Proposition 1(Gradient ofL CRPO).The gradient of the
+CRPO loss is:
+∇θLCRPO(θ) =E yi∼πθ(·|x)
+[︃ 1
+τ
+∑︂
+i,t
+ci,t
+·E ˆyt∼πθ(·|Si,t)
+[︂
+ˆAi,t∇θ logπ θ(ˆyt|Si,t)
+]︂]︃
+,(14)
+where ˆAi,t := log sg(πθ(ˆyt|Ti,t))πθ(ˆyt|Si,t) is the per-token advantage
+evaluated at a single sampleˆyt ∼π θ(·|Si,t), and the con-
+trastive weights are:
+ci,t =
+{︃walli,t −w Pi,t,(i, t)∈ P,
+walli,t,(i, t)∈ N, (15)
+with:
+walli,t = exp(sim(i, t)/τ)∑︁
+(j,k)∈P∪N exp(sim(j, k)/τ),(16)
+wPi,t = exp(sim(i, t)/τ)∑︁
+(j,k)∈P exp(sim(j, k)/τ).(17)
+Moreover,c i,t ≤0for(i, t)∈ Pandc i,t ≥0for(i, t)∈ N.
+Proof.We proceed in two steps. Throughout, the partition
+(P,N)is treated as a constant: it is produced by ranking
+{∆Ei,t}and thresholding at Bottomp%, so it is piecewise
+constantinθandcontributesnogradientoutsidethemeasure-
+zero set where two entropy gaps tie; accordingly, the judger
+is </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Contrastive Objective
+AnaturalquestioniswhethertheperformancegainofCRPO
+stems from selectively distilling positive positions alone, or
+whetheractivelypushingthestudentawayfromnegativepo-
+sitions provides additional benefit. To answer this, we com-
+pare two variants on the four deep-search benchmarks using
+Qwen3-8B:
+•PositiveOnly:aftertheentropy-gapjudgerclassifiesposi-
+tions intoPandN, we only minimize the KL divergence
+atpositivepositionsPandcompletelyignorethenegative
+setN(no gradient signal from them).
+•CRPO (Full): our full contrastive objective that simul-
+taneously pulls the student toward the teacher atPand
+pushes it away atNvia the InfoNCE loss.
+Results.Figure10reportsthecomparison.ThefullCRPO
+consistently outperforms the positive-only variant across
+all four benchmarks:+3.9%on GAIA,+4.0%on Web-
+WalkerQA,+1.4%on HLE, and+4.0%on xbench. While
+positive-only distillation already </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +401,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

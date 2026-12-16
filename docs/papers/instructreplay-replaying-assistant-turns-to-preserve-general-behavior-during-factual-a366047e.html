@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>InstructReplay: Replaying Assistant Turns to Preserve General Behavior During Factual Fine-Tuning</h1>
           <p class="hero-copy">Xiaofeng Shi, Qian Kou, Hua Zhou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,695 @@
             <p>Fine-tuning an instruction-tuned language model on new facts often erodes its general abilities. We find that standard fine-tuning lowers instruction-following, reasoning and coding benchmarks by 35 points on average, and that these losses track a collapse in answer length: fine-tuned models at least halve their res...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>This paper presents a clear, well-isolated scientific problem, a sound and minimal methodology, rigorous experimental controls, extensive ablations across contexts and targets, and robust statistical uncertainty quantification. It meets all required criteria for curation.</p>
+      <p>The authors candidly note limitations, including the reliance on multi-LLM consensus judging for domain acquisition without human calibration, evaluation restricted to ~3-4B parameter models and 300 optimization steps, and general benchmark evaluations that partly overlap the domains represented in the replay mixture.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:56:41.596079+00:00.</p>
+        <p>Coverage: 110794 of 110794 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fine-tuning an instruction-tuned language
+model on new facts often erodes its general
+abilities. We find that standard fine-tuning
+lowers instruction-following, reasoning and
+coding benchmarks by 35 points on average,
+and that these losses track a collapse in answer
+length: fine-tuned models at least halve their
+responses, and the further a response drifts
+from the initial model&#x27;s length, the more often
+it fails. We propose InstructReplay: the initial
+model answers a set of general instructions
+once, and during fine-tuning the model is kept
+close to the initial model on these answers.
+Across three model families and two domains,
+InstructReplay reduces the average decline
+on five general benchmarks from 28.1 to
+2.4 points and keeps answer length close
+to the initial model&#x27;s, while learning the
+new facts as well as standard fine-tuning. It
+balances learning and retention better than
+seven </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>use instruction contexts,
+but it synthesizes and refines them and trains on the
+refined outputs (Huang et al., 2024). What has not
+been isolated is which ingredients of replay mat-
+ter: where the reference model is matched, whose
+responses are replayed, and in what form.
+To study this question, we introduce InstructRe-
+play, a minimal form of instruction-context replay
+(Figure 1). The initial model answers 9,600 gen-
+eral instructions once, and during domain training
+the model matches the frozen initial model&#x27;s full
+next-token distributions on these saved responses.
+We compare it with seven domain-adaptation meth-
+ods and with three controlled variants. The first
+keeps the objective but applies it elsewhere, to sam-
+ples generated from a beginning-of-sequence to-
+ken or to the domain answers themselves. The
+second matches sampled tokens instead of full dis-
+tributions, and the third </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>replays the instruction
+1
+arXiv:2611.32918v1  [cs.AI]  24 Nov 2026
+(a) Build replay once (b) One training step (c) Overall trade-off
+Haiku on rain.
+Solve 3x + 2 = 11.
+Translate to French.
+General instructions
+User: Solve
+3x + 2 = 11.
+Generate
+responses
+Frozen model M0
+Assistant: Subtract 2
+from both sides: 3x = 9, …
+Saved assistant turn
+r z1 z2 z3…zt−1
+ht= (r, z&lt;t)
+Same prefix
+rz1z2…zt−1
+ht= (r, z&lt;t)
+Frozen model M0
+Replay
+Student model Mθ
+Shared weights
+Full vocabulary
+…
+p0(w | ht)
+KL
+pθ(w | ht)
+…Domain Q&amp;A
+Q: Infarct volume with
+pmPLGA@SV vs.
+free SV?
+A: Reduced further.
+y1y2…ym Cross-entropy ℒ= ℒD+ λℒR
+Update student only
+0 10 20 30
+Forgetting F (pp)
+0
+5
+10
+15
+20
+Acquisition A (pp)
+M0
+InstructReplay
+S = +13.1</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let M0 be the initial instruction-tuned model with
+next-token distribution p0, and pθ the distribution
+of its trainable copy. The domain data D =
+{(xi, yi)} contain questions and source-supported
+answers. Before training, M0 samples one re-
+sponse zj to each prompt rj of a general instruction
+collection under its native chat template, giving a
+fixed replay bufferBR ={(rj, zj)}NRj=1. Let T (·)
+denote the response-token positions of a sequence.
+The domain loss is the per-sequence mean cross-
+entropy
+LD =−ED
+h
+1
+|T (y)|
+P
+t∈T (y) log pθ(yt| x, y&lt;t)
+i
+,
+and the replay loss matches M0&#x27;s full-vocabulary
+distribution at every saved prefix ht = (r, z&lt;t):
+LR = EBR
+h
+1
+|T (z)|
+P
+t∈T (z) ℓ(ht)
+i
+,
+ℓ(h) = DKL
 
-        <ul></ul>
+p0(·| h)∥ pθ(·| h)
+
+.
+We minimizeLD + λLR with equal numbers of
+domain and replay sequences in every update. The
+reference is frozen, and inference uses only the
+adapted model. Appendix A </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Acquisition. Three judges from different model
+families (Qwen3.8-27B, Gemma-4-31B-it, GPT-
+OSS-20B) compare each greedy answer with a
+source-supported fact card; an answer is confirmed
+when at least two judges validly find all core facts
+supported. With C and C0 confirmations for the
+adapted model and M0 out of ND = 512 questions,
+acquisition is A = 100(C− C0)/ND. Unresolved
+and ineligible questions stay in the denominator;
+on CommonCorpus, a fixed fact-card rule makes
+374 of the 512 questions eligible (Appendix B.4).
+Forgetting. We measure general ability on fixed
+subsets of IFEval ( Zhou et al. , 2023), MMLU
+(Hendrycks et al., 2021a), MATH-500 (Hendrycks
+et al., 2021b; Lightman et al., 2024), BBH (Suzgun
+et al., 2023) and HumanEval+ (Liu et al., 2023), us-
+ing the same questions across models and methods.
+Subset sizes and selection procedures are detailed
+in Appendix B.5. With Gk and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>G0k the adapted
+and initial scores on benchmark k, forgetting is the
+mean decline F = 15 Pk max(0, G0k− Gk), and
+W is the largest single decline. We summarize
+the trade-off by S = A− F , but report A and F
+throughout and show in § 6.3 that the conclusions
+hold for any weighting that puts forgetting at more
+than 0.31 times acquisition.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Instruction-context replay removes most forget-
+ting and keeps acquisition on par with standard
+fine-tuning. InstructReplay has the highest S in
+all six settings (Table 3). The gain comes almost
+entirely from reduced forgetting. Averaged over
+the six settings, InstructReplay&#x27;s general decline
+is 2.44 points against 28.07 for Naive SFT, and
+it stays below 4.7 in every setting, whereas the
+lowest-forgetting baseline in each setting loses at
+least 3.73. No general benchmark loses more than
+3 points on average under InstructReplay, whereas
+standard fine-tuning loses 28 or more on each gen-
+erative benchmark. Its acquisition is within 1.95
+points of Naive SFT or higher in every setting,
+and its average of 15.49 is second only to RAFT&#x27;s</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>42 baseline points in the A–F plane (Figure 3);
+each exception acquires at most 3.1 points more
+but forgets at least 2.33 points more.
+5
+CommonCorpus: S PMC: S Mean of six
+Method SmolLM3 Qwen3 Phi-4-mini SmolLM3 Qwen3 Phi-4-mini A ↑ F ↓
+Naive SFT −17.49 −11.54 −13.94 −22.07 −1.17 −10.83 15.23 28.07
+LoRA-SFT −16.02 −8.63 −7.88 −9.90 −0.87 −8.04 5.11 13.67
+Self-Rewrite −5.83 6.82 2.06 −11.76 8.44 7.50 12.73 11.52
+SDFT −10.82 −0.72 −0.88 −10.65 −9.29 −1.48 8.53 14.17
+DFT −30.55 −20.04 −24.10 −42.25 −26.24 −23.15 2.90 30.62
+RAFT −10.23 6.80 0.80 −5.91 9.79 11.86 16.15 13.96
+Domain-KL −13.83 −6.60 −4.79 −15.31 −7.66 9.04 14.03 20.55
+InstructReplay 1.01 8.56 7.22 18.20 18.58 24.78 15.49 2.44
+∆S vs. best baseline +6.84 +1 .74 +5.16 +24 .11 +8 .80 +12.93
+Table 3: Acquisition–retention score S = A− F (pp; M0 has S = 0), with six-setting means of acquisition A and
+forgetting F . In each column, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>−1.0 0.85 15.5 2.4 13.1
+Table 4: Moving the retention constraint, averaged over six settings. All replay variants use λ = 0 .25, a 1:1
+sequence ratio and 300 steps; BOS replay and Hard also use exactly InstructReplay&#x27;s response-token budget, so
+each differs from it mainly in the replay context or the target; Gold replay differs from Hard mainly in training on
+the dataset&#x27;s answers instead of M0&#x27;s (2.8M response tokens per model). HE is HumanEval+. Length is the median
+IFEval response length relative to M0. In each column, bold marks the best value and underlining the second best
+(smallest decline, length closest to M0, highest A and S, lowest F ); the shaded row is InstructReplay. ∗Domain-KL
+constrains about one tenth as many positions (0.20–0.36M versus 3.0–3.5M per model). Per-setting scores are in
+Table 22.
+The closest competitors are those that also keep
+the model near its own </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The location of the constraint drives retention.
+Table4 holds the objective fixed and moves it. Plac-
+ing the KL on domain-answer prefixes barely helps:
+IFEval still falls by 43 points and responses remain
+a fifth of their original length. Placing it on BOS-
+conditioned samples, which are generated without
+the chat template, recovers about two thirds of the
+IFEval loss. Placing it on the model&#x27;s own answers
+to general instructions recovers almost all of it, and
+restores response length to 85% of M0&#x27;s. Acquisi-
+tion stays between 14.0 and 15.7 points through-
+out, so the differences in S come from forgetting.
+At an identical response-token budget, InstructRe-
+play has higher S than BOS replay in all six set-
+tings, by 1.28 to 11.05 points, and lower F in each
+(Appendix H).
+Self-generated answers reduce average for-
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>this shared
+coefficient, both preserve assistant behavior, while
+replay context and answer source produce larger
+differences in average forgetting.
+Setting vs. ∆S 95% CI
+CC Smol S-R 6.84 [ −0.40, 14.11]
+CC Qwen S-R 1.74 [ −5.20, 8.36]
+CC Phi S-R 5.16 [ −2.15, 13.01]
+PMC Smol RAFT 24.11 [14.28, 32.91]
+PMC Qwen RAFT 8.80 [1.33, 16.32]
+PMC Phi RAFT 12.93 [3.58, 21.22]
+Table 5: InstructReplay minus the strongest baseline (S-
+R: Self-Rewrite; CC: CommonCorpus). The CI is a
+paired cluster-bootstrap percentile interval, Bonferroni-
+corrected over all 36 pairs among the eight methods and
+M0 in each setting.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Question sampling. Against the strongest base-
+line, the corrected interval excludes zero in the
+three PMC settings (Table 5), and across all 42
+InstructReplay–baseline pairs it excludes zero in
+37 (Appendix F). Appendix Table 18 gives the cor-
+responding intervals against the three replay con-
+trols.
+Training runs. Repeating training three times
+for InstructReplay, Self-Rewrite and RAFT leaves
+the ranking unchanged. InstructReplay has the
+highest mean S in every setting and exceeds both
+baselines in 35 of the 36 run-by-run comparisons
+(Appendix G).
+Weighting of acquisition and forgetting. S
+weights acquisition and forgetting equally. Under
+Sβ = A− βF , InstructReplay has the highest
+7
+score among the seven baselines in every setting
+whenever β &gt; 0.31; the binding case is RAFT on
+CommonCorpus Qwen3, and on PMC SmolLM3
+and Qwen3 it is highest for every β &gt; 0. If gains
+on some benchmarks </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are instead allowed to offset
+losses on others, U = A+ 15 Pk(Gk−G0k), Instruc-
+tReplay still has the highest value in every setting.
+Answer quality and judging. Requiring ev-
+ery designated detail and no unsupported mate-
+rial claims, which we call full-answer confirma-
+tion, leaves InstructReplay ahead of all seven base-
+lines, BOS replay and Hard in all six settings, with
+acquisition between 6.84 and 31.64 points. Scor-
+ing CommonCorpus over its 374 eligible questions
+only rescales acquisition and leaves InstructReplay
+ahead of every baseline and BOS replay. On Com-
+monCorpus, BOS replay and Hard each leave 128
+questions without a judge majority, against 30 for
+InstructReplay; Appendix B.4 bounds the effect of
+these labels.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation. Domain acquisition relies on model
+judges without human calibration, judges of the
+same families also score RAFT&#x27;s training tar-
+gets, and invalid-vote rates differ between methods.
+Some evaluation questions cue part of the answer.
+Publication dates alone cannot rule out that related
+facts appeared in pretraining.
+Coverage of general ability. Our evaluation
+covers five general benchmarks that overlap in
+kind with the replay mixture; whether retention ex-
+tends to abilities absent from the replay data, such
+as safety behavior or long-context use, remains
+untested. MMLU is scored by likelihood and is
+therefore insensitive to generation failures.
+8
+Comparisons. The replay controls use the
+shared settings in § 5.3; configuration differences
+and the Gold replay formatting diagnostic are de-
+tailed in Appendix H. Method-specific tuning re-
+mains open. The study covers three models </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from
+different families, all at the 4B scale, two domains
+and short training (300 steps), and the six settings
+share general-benchmark questions and are there-
+fore not independent.
+Ethics and Reproducibility
+Biomedical scores measure factual answering
+about research articles and do not support clinical
+use. PMC sources were selected for CC BY 4.0 li-
+censes; the UltraData repository declares Apache-
+2.0 and requires compliance with incorporated up-
+stream licenses, and full-text redistribution awaits
+row-level clearance. The accompanying supple-
+ment provides the paper source, result tables, hash-
+anonymized domain labels, scoring materials and
+a verification script (Appendix I).</blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answers that be-
+come confirmed from confirmed answers that lose
+confirmation. For CommonCorpus Smol Instruc-
+tReplay, these counts are 59 and 30, yielding net
+11
+acquisition 100(59− 30)/512 = 5 .66 pp. Uncon-
+firmed answers combine valid negative judgments
+and unresolved cases. For each of the 54 Table 3
+rows, the net transition equals C− C0; the supple-
+ment provides all transition counts.
+For PMC, the initial Smol/Qwen/Phi check-
+points confirm 83/95/57 of 512 answers. The train-
+ing sources cover genetics/genomics, immunology,
+neuroscience, oncology and infection research.
+The CommonCorpus split is defined by a train-
+ing manifest with file hashes: 6,889 source tasks
+define 3,564 source fact groups; normalization re-
+moves 213 duplicate tasks and retains 3,561 dis-
+tinct fact groups. A fact with multiple question
+formulations supplies a held-out formulation while
+remaining questions </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.&quot;
+The fact card makes reduction relative to free sim-
+vastatin its single CORE proposition. The train-
+ing question asks &quot;What was the observed effect of
+pmPLGA@SV on cerebral infarct volume relative
+to free simvastatin in vivo?&quot; The separate evalua-
+tion question asks how treatment affected that vol-
+ume compared with free simvastatin in the in vivo
+model.
+A fixed hash-ranked sample of 16 evaluation
+questions per domain was inspected without us-
+ing model outputs. Against the scored CORE, one
+CommonCorpus question directly supplied part of
+the target relation, 13 did not, and two were un-
+certain (one missing a CORE card). The 16 PMC
+questions did not directly supply their target propo-
+sitions. Entity or topic overlap alone was not
+counted as a cue. The separately illustrated INGP
+example is outside this sample. This small sample
+illustrates question cues.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fact card identifies each required proposition,
+its CORE or REQUIRED_DETAIL role, and an
+exact source quote. Scoring prompts contain the
+question, source evidence, key, and one candi-
+date answer, without a method name or compet-
+ing answer. Judges assign SUPPORTED, OMIT-
+TED, CONTRADICTED, or UNCLEAR per fact
+and separately label material extra claims. Valid
+records must cover the exact fact IDs and cite
+matching answer/source substrings. All CORE
+facts must be supported; a relevant contradiction
+makes the core vote negative. Unsupported addi-
+tional claims are reported separately and do not au-
+tomatically veto core confirmation; they do affect
+the stricter full-answer measure. Ineligible tasks,
+unresolved records, and insufficient valid votes re-
+main unconfirmed in the denominator of 512. T wo
+positive valid core votes confirm an answer.
+Judging uses temperature 0, top-p 1, and at </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation subsets. We use fixed subsets to
+limit the cost of repeated generation and scoring
+across models, methods and checkpoints. MMLU
+contains five test questions from each of its 57 sub-
+jects (285 total); its five-shot demonstrations come
+from MMLU&#x27;s dev split. MATH-500 contains 20
+problems from each of five difficulty levels (100 to-
+tal). BBH contains ten questions from each of 27
+tasks (270 total). HumanEval+ ( Liu et al. , 2023)
+contains 64 of its 164 problems. Within each stra-
+tum, questions are ranked by a deterministic SHA-
+256 hash of a fixed namespace and the question
+identifier, and the required number with the low-
+est hashes is retained. These selectors do not use
+model outputs or correctness. IFEval uses the first
+120 examples in the frozen evaluation dataset or-
+der, selected with the evaluation harness&#x27;s limit op-
+tion and reused unchanged across runs; this is </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>InstructReplay: &quot;pmPLGA@SV
+treatment reduced cerebral infarct
+volume by 50% compared to free
+simvastatin.&quot;
+1/0; 1/0; U/U Core confirmed; full not confirmed. T wo
+judges mark the added 50% as
+unsupported.
+Smol Domain-KL: &quot;pmPLGA@SV
+treatment significantly reduced cerebral
+infarct volume in the in vivo model.&quot;
+U/U; U/U; 1/1 Unconfirmed: Qwen has a schema
+failure, Gemma marks CORE unclear,
+GPT-OSS supports it. The majority
+remains unresolved.
+Table 10: T wo saved answers illustrating core/full confirmation and unresolved judging. U denotes unknown.
+lihood with each model&#x27;s fixed native chat tem-
+plate and answer-prefill convention; the same con-
+vention applies to M0 and its adapted checkpoints.
+MATH-500 uses the versioned answer extractor
+and symbolic equivalence checker. BBH uses task-
+aware answer extraction independent of the gold la-
+bel, normalized exact comparison, and zero </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>credit
+for invalid output. HumanEval+ executes the gen-
+erated function against the EvalPlus base and ex-
+tended tests; a problem counts as solved only when
+both pass. A response that contains a full func-
+tion definition is executed after removing common
+leading indentation. The supplement includes the
+BBH answer extractor. The scores include sensitiv-
+ity to answer formatting and extraction. Net bench-
+mark changes can conceal both newly correct and
+lost correct questions. All compared checkpoints
+are scored with the same scorers.
+Saved-output diagnostics.
+Table 12 separates BBH accepted-correct,
+accepted-wrong and invalid-extraction outcomes
+under the task-aware scorer. Relative to M0,
+InstructReplay has 24 fewer invalid extractions, 35
+more accepted-but-wrong answers and 11 fewer
+correct answers across the six settings. Naive SFT
+has 721 invalid extractions versus M0&#x27;s 96. </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LoRA-SFT uses rank 16, alpha 32, zero dropout,
+and no bias adaptation. It targets attention q/k/v/o
+projections and feed-forward gate/up/down pro-
+jections, with learning rate 10−4. Naive SFT
+uses the original domain answers and full param-
+eters. DFT uses detached target-token probabili-
+ties to weight negative log likelihood, using within-
+sequence means.
+Self-Rewrite uses the exact M0 to rewrite do-
+main answers with access to the gold answer,
+applies a generic-answer filter with fallback to
+the original, and trains full parameters on the re-
+sulting supervision. SDFT follows the practical
+forward-KL choice described in v2 of Shenfeld
+et al. (2026). It uses current-student responses
+and a demonstration-conditioned teacher updated
+once per optimizer step as θT← 0.99θT + 0.01θ.
+Its loss is full-vocabulary teacher-to-student KL at
+temperature 1; generation is capped at 512 tokens
+within </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the total sequence limit. It has no separate
+general replay population.
+RAFT followsLi et al. (2026b). It obtains an M0
+rewrite, applies a cosine-similarity threshold of 0.8
+using all-MiniLM-L6-v2, and uses Qwen3.8-27B
+for answer fusion on the retained path. Three-
+judge quality scoring stops fusion early at 0.8; if
+no candidate reaches that threshold, the highest-
+scoring candidate is still selected. Online training
+combines supervision with answer-conditioned ref-
+erence feedback on up to 64 student-generated to-
+kens. KL uses the teacher&#x27;s top 512 tokens at tem-
+perature 1.5, normalized over that support.
+Adaptive balancing uses the ratio of detached
+17
+Method Training input and target Reference / teacher Training objective / main
+change
+Naive SFT Domain question and supplied
+answer
+None Full-parameter CE
+LoRA-SFT Same domain pairs None Rank-16 adapters; learning </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The main
+text (Table 5) uses percentile intervals of each pair-
+wise difference in S, Bonferroni-corrected over all
+36 pairs among the eight methods and M0 in a set-
+ting. These intervals target the reported quantity di-
+rectly. Of the 42 InstructReplay–baseline intervals,
+37 exclude zero; the other five are Self-Rewrite
+in the three CommonCorpus settings and RAFT
+on CommonCorpus Qwen3 and Phi-4-mini. Be-
+19
+IF MM MA BBH HE IF MM MA BBH HE IF MM MA BBH HE IF MM MA BBH HE IF MM MA BBH HE IF MM MA BBH HE
+Naive SFT
+LoRA-SFT
+Self-Rewrite
+SDFT
+DFT
+RAFT
+Domain-KL
+BOS replay
+Hard
+InstructReplay
+CC SmolLM3 CC Qwen3 CC Phi-4-mini PMC SmolLM3 PMC Qwen3 PMC Phi-4-mini
+−51 −2 −35 −21 −17 −43 +1 −5 −25 −28 −45 −1 −36 −29 −6 −62 −1 −45 −56 −52 −33 +3 −6 −16 −44 −35 −2 −41 −70 −36
+−36 −1 −4 −11 −22 −32 +4 +5 −1 −25 −14 −1 −22 −3 −12 −32 +1 −4 −22 −20 −10 +4 +2 +11 −42 −20 −3 −26 −15 −31
+−22 0 −6 −16 </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The band covers all pairs, including
+the subsequently displayed closest baseline. The
+implementation standardizes each centered boot-
+strap component by its empirical bootstrap stan-
+dard deviation (sample SD over all draws). Com-
+ponents with SD at most 10−12 are omitted from
+the maximum. The 95th percentile of that max-
+imum absolute standardized deviation supplies a
+common cutoff, multiplied by each component SD
+to form its band. Each component uses one SD es-
+timated across the bootstrap draws. For a signed
+general change bounded by [l, u], its drop lies in
+[max(0,−u), max(0,−l)]; averaging or maximiz-
+ing these bounds gives F or W bounds. A pair&#x27;s
+S interval subtracts the upper/lower F difference
+bounds from the corresponding acquisition bounds.
+Zero-variance components have zero band width.
+Each of the six model–domain settings forms a
+separate comparison family. The family </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contains
+all 36 unordered pairs of its nine methods and 40
+signed General changes. Under this construction,
+13 of the 42 InstructReplay–baseline intervals ex-
+clude zero, none of them against the closest base-
+line of a setting.
+Replay controls. BOS replay, Hard and Gold re-
+play are outside the 36-pair family. Table 18 gives
+paired percentile intervals for InstructReplay mi-
+nus each control in S, with the same resampling
+design and 200,000 draws and a separate Bonfer-
+roni correction over the three controls in each set-
+ting. The interval excludes zero against Gold re-
+play in two settings (PMC SmolLM3 and Phi-4-
+mini), against BOS replay in four (CommonCorpus
+Qwen3 and Phi-4-mini, and PMC Qwen3 and Phi-
+4-mini) and against Hard in none. If the three pairs
+are instead added to the 36-pair family (Bonferroni
+over 39), intervals exclude zero against Gold re-
+play in PMC Phi-4-mini and </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>against BOS replay
+in CommonCorpus Qwen3 and Phi-4-mini, and
+PMC Phi-4-mini. These intervals resample ques-
+tions only; Appendix B.4 bounds the effect of un-
+resolved judge labels on the CommonCorpus com-
+22
+parisons.
+All 42 InstructReplay–baseline point differ-
+ences accompany the source data. The Pareto
+count in Section 6.1 uses only the frozen A and
+F values: a baseline point is dominated when In-
+structReplay has at least as much acquisition and at
+most as much forgetting, with one strict improve-
+ment. The counts by model are 4/5/6 on Com-
+monCorpus and 7/7/6 on PMC. The intervals quan-
+tify question-sampling variation conditional on the
+recorded checkpoints and judge votes.
+The choice to penalize declines without can-
+celling them against improvements affects rank-
+ing. Under the alternative utility U = A +
+1
+K
+PK
+k=1(Gk− G0k), InstructReplay remains high-
+est in all six settings; </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the smallest margin is
+0.55 points over Self-Rewrite on CommonCorpus
+Qwen.
+Weighting acquisition against forgetting. For
+Sβ = A−βF , InstructReplay beats a baseline with
+higher acquisition whenever β exceeds the ratio of
+their acquisition difference to their forgetting dif-
+ference. Because InstructReplay has the lowest F
+in every setting, it beats every baseline with lower
+or equal acquisition for all β &gt; 0. Table 19 gives,
+for each setting, the smallest β above which In-
+structReplay has the highest Sβ among the seven
+Table 3 baselines, and the baseline that determines
+it.
+G Variation Across Training Runs
+InstructReplay and the two strongest baselines,
+Self-Rewrite and RAFT, were trained three times
+in every setting. The runs differ in training ran-
+domness and in the order of the training pairs, with
+each domain sequence kept paired with its replay
+sequence, and they share the </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>offline supervision:
+InstructReplay&#x27;s saved responses, the Self-Rewrite
+answers and the RAFT targets. Every run finishes
+300 optimizer steps and is evaluated with the same
+questions, judges and general subsets; the main
+text reports the first run of each method. Table 20
+gives S as mean± sample standard deviation over
+the three runs together with InstructReplay&#x27;s ad-
+vantage computed run by run, and Table 21 decom-
+poses it into A and F .
+InstructReplay has the highest mean S in every
+setting and exceeds both baselines in 35 of the 36
+run-by-run comparisons; the exception is run 3 on
+CommonCorpus Qwen3, where Self-Rewrite leads
+by 0.23 points. The standard deviation of S across
+runs ranges from 0.64 to 2.42 points for Instruc-
+tReplay, 0.35 to 2.92 for Self-Rewrite and 0.66 to
+5.29 for RAFT. InstructReplay&#x27;s MMLU change
+also varies across runs: −4.56,−4.56 and−0.35
+points on </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CommonCorpus SmolLM3 and −3.16,
+−0.70 and−0.35 on PMC Phi-4-mini. Its mean
+over all 18 runs is −1.05, against +0.55 for Self-
+Rewrite and +0.82 for RAFT; per-run values are
+in the supplement.
+H Replay Controls: BOS Context, Hard
+Targets and Gold Answers
+InstructReplay and Hard share the saved
+instruction-response prefixes, with frozen-
+distribution KL and saved-token cross-entropy
+targets, respectively. BOS replay uses BOS-
+conditioned prefixes with the same KL. Domain-
+KL instead uses domain gold-answer prefixes
+(Appendix C). Gold replay keeps InstructReplay&#x27;s
+instruction prompts token for token but replaces
+M0&#x27;s responses with the collection&#x27;s own final
+assistant answers, truncated to 512 tokens and
+closed with the model&#x27;s end-of-turn token. This
+gives about 2.8M response tokens per model,
+against 3.0M to 3.5M for InstructReplay. It trains
+on them with cross-entropy and otherwise </blockquote></details></li><li><strong>Contribution clarity — pages 24–25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>coefficient 0.25 for
+both losses, whose gradient magnitudes can differ.
+The balance between acquisition and forgetting fa-
+vors different target forms across these settings.
+24
+S, mean ± SD over three runs (pp) IR − Self-Rewrite IR − RAFT
+Model InstructReplay Self-Rewrite RAFT mean min mean min
+CommonCorpus
+SmolLM3-3B 2.24 ± 1.07 −6.09 ± 0.35 −11.70 ± 1.91 8.33 6.84 13.93 11.24
+Qwen3-4B 5.84 ± 2.36 5.30 ± 1.32 4.02 ± 2.48 0.54 −0.23 1.82 1.23
+Phi-4-mini 6.81 ± 0.64 0.34 ± 1.52 0.08 ± 0.66 6.47 5.16 6.73 6.16
+PMC
+SmolLM3-3B 18.69 ± 2.00 −8.92 ± 2.82 −4.42 ± 1.97 27.61 25.88 23.11 19.17
+Qwen3-4B 17.07 ± 2.42 8.11 ± 2.03 7.56 ± 4.54 8.96 8.35 9.52 7.80
+Phi-4-mini 26.24 ± 1.39 7.74 ± 2.92 10.41 ± 5.29 18.50 15.60 15.83 12.74
+Table 20: Acquisition–retention score S over three training runs of InstructReplay (IR), Self-Rewrite and RAFT
+(pp). Differences are computed between runs with the same </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>index, so each setting contributes three per baseline;
+min is the smallest of the three. In each row, bold marks the highest and underlining the second-highest mean S.
+Ties at the shown precision share marks.
+A ↑, mean ± SD (pp) F ↓, mean ± SD (pp)
+Model InstructReplay Self-Rewrite RAFT InstructReplay Self-Rewrite RAFT
+CommonCorpus
+SmolLM3-3B 5.79 ± 1.18 5.34 ± 0.63 8.53 ± 0.30 3 .56 ± 1.61 11.43 ± 0.56 20.23 ± 1.61
+Qwen3-4B 9.31 ± 0.60 9 .83 ± 0.79 10.29 ± 0.41 3 .47 ± 1.81 4.53 ± 0.79 6.27 ± 2.12
+Phi-4-mini 9.24 ± 0.63 8.01 ± 0.78 11.00 ± 1.08 2 .43 ± 0.69 7.67 ± 0.82 10.92 ± 0.77
+PMC
+SmolLM3-3B 22.85 ± 1.98 15.62 ± 0.52 21 .55 ± 1.48 4.16 ± 0.09 24.55 ± 2.96 25.96 ± 0.50
+Qwen3-4B 17.58 ± 2.03 17.58 ± 1.41 18.03 ± 1.47 0 .51 ± 0.40 9.47 ± 1.26 10.48 ± 3.89
+Phi-4-mini 27.73 ± 1.41 17.90 ± 1.18 27 .21 ± 3.43 1.50 ± 0.22 10.17 ± 1.75 16.81 ± 1.98
+Table 21: Acquisition A and forgetting F </blockquote></details></li><li><strong>Contribution clarity — pages 25–26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over the same three training runs (pp). In each row and metric, bold marks
+the best and underlining the second-best mean (highest A, lowest F ). Ties at the shown precision share marks.
+−2 0 2
+CC/Smol
+CC/Qwen
+CC/Phi
+PMC/Smol
+PMC/Qwen
+PMC/Phi
+∆A (pp) ↑
+−10 −5 0
+∆F (pp) ↓
+0 10
+-0.88
++0.96
++2.22
++1.35
++2.29
++0.92
++1.28
++9.05
++9.94
++2.99
++5.64
++11.05
+∆S (pp) ↑
+Hard BOS replay
+Figure 6: InstructReplay minus Hard and BOS replay across all six settings (pp). Acquisition, forgetting, and score
+differences occupy separate columns; arrows indicate the favorable direction and zero lines mark ties. The score
+column labels every value. CC abbreviates CommonCorpus.
+25
+Domain (%) General (%) Acquisition / forgetting (pp)
+Replay configuration Core ↑ IF MM MA BBH HE A ↑ F ↓ W ↓ S ↑
+CommonCorpus — SmolLM3-3B
+InstructReplay 15.43 67.50 54.74 74.00 69.26 40.62 5.66 4.66 10.94 1.01
+Hard 16.21 64.17 55.79 </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>72.00 68.89 43.75 6.45 4.56 7.81 1.88
+BOS replay 16.99 55.00 57.19 72.00 66.67 39.06 7.23 7.50 15.83 -0.27
+Gold replay 17.77 58.33 41.05 62.00 63.70 43.75 8.01 11.51 18.25 -3.50
+CommonCorpus — Qwen3-4B
+InstructReplay 17.38 74.17 71.23 70.00 70.37 62.50 9.96 1.40 6.67 8.56
+Hard 17.97 75.83 71.23 69.00 73.33 50.00 10.55 2.95 9.38 7.60
+BOS replay 17.97 55.00 74.04 70.00 60.37 35.94 10.55 11.04 25.83 -0.49
+Gold replay 18.55 71.67 72.63 65.00 75.19 45.31 11.13 5.05 14.06 6.09
+CommonCorpus — Phi-4-mini
+InstructReplay 16.41 67.50 70.18 59.00 72.22 62.50 9.96 2.74 10.00 7.22
+Hard 14.26 64.17 70.53 62.00 71.85 57.81 7.81 2.81 7.00 5.00
+BOS replay 14.84 50.83 69.47 44.00 67.41 51.56 8.40 11.12 25.00 -2.72
+Gold replay 16.21 60.83 69.82 62.00 62.96 50.00 9.77 6.65 10.74 3.12
+PMC — SmolLM3-3B
+InstructReplay 38.67 67.50 59.65 71.00 66.67 40.62 22.46 4.26 10.94 18.20
+Hard 37.50 66.67 60.70 74.00 68.15 </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>39.06 21.29 4.44 12.50 16.84
+BOS replay 36.72 60.83 59.65 74.00 68.15 40.62 20.51 5.30 10.94 15.21
+Gold replay 38.48 65.83 47.02 68.00 58.15 35.94 22.27 10.29 15.62 11.97
+PMC — Qwen3-4B
+InstructReplay 37.30 80.00 72.63 70.00 74.07 62.50 18.75 0.17 0.83 18.58
+Hard 36.91 78.33 71.93 70.00 77.78 51.56 18.36 2.06 7.81 16.30
+BOS replay 37.50 74.17 72.28 72.00 64.81 37.50 18.95 6.00 21.88 12.94
+Gold replay 36.91 71.67 72.63 69.00 70.00 59.38 18.36 1.83 9.17 16.53
+PMC — Phi-4-mini
+InstructReplay 37.30 67.50 68.42 69.00 70.74 59.38 26.17 1.39 3.16 24.78
+Hard 36.91 66.67 69.12 65.00 72.22 57.81 25.78 1.92 4.00 23.86
+BOS replay 38.87 59.17 67.72 45.00 62.59 34.38 27.73 14.00 24.00 13.73
+Gold replay 35.94 67.50 69.82 62.00 57.04 34.38 24.80 9.63 21.88 15.18
+Table 22: Direct comparison of InstructReplay, Hard, BOS replay and Gold replay in all six settings. InstructReplay
+rows are reproduced from </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +773,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

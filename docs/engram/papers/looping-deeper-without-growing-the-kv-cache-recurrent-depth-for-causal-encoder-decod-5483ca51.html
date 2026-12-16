@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/looping-deeper-without-growing-the-kv-cache-recurrent-depth-for-causal-encoder-decod-20518fe4.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Looping Deeper Without Growing the KV Cache: Recurrent Depth for Causal Encoder-Decoders</h1>
           <p class="hero-copy">Jiaqi Leng, Minshen Zhang, Zhaofeng Sun, Yu-Yang Qian, Peng Zhao, Hao Zhang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,343 @@
             <p>Looped language models deepen computation without adding parameters, yet caching full-context key-value (KV) states across layers and rounds severely bounds serving batch size. We design a looped causal encoder-decoder (CED) that achieves recurrent depth with zero round-wise KV growth, addressing where and how to lo...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work provides rigorous architectural, theoretical, and empirical analysis addressing memory scaling bottlenecks in looped language models, with well-controlled ablations and clear systems benchmarks justifying all main claims.</p>
+      <p>The authors explicitly disclose limitations, noting that end-to-end quality pretraining was performed on dense models up to 340M parameters rather than full frontier MoE models, serving runs at 552B scale emulated per-round KV pools or used dummy weights without fine-tuning, and prefill compute is elevated for encoder loops on prompt-heavy workloads.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:32:34.036866+00:00.</p>
+        <p>Coverage: 98324 of 98324 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped language models deepen computation without adding parameters, yet caching full-context key–value (KV)
+states across layers and rounds severely bounds serving batch size. We design a looped causal encoder–decoder
+(CED) that achieves recurrent depth with zero round-wise KV growth, addressingwhereandhowto loop an
+asymmetric stack in which only sparse encoder layers generate global KV . We find that recurrence must be placed
+in the encoder to iteratively refine global KV representations rather than re-reading static decoder projections,
+which both drives language-modeling gains and preserves long-context scaling. Furthermore, training the encoder
+loop under stochastic recurrence depth induces a fixed-point equilibrium where every round losslessly shares
+the last round&#x27;s KV cache. Compounding cross-layer and cross-round KV sharing, the resultingLooped CED
+matches an unlooped CED&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>minimal memory footprint and recovers 86–93% of a looped Transformer&#x27;s gain
+with 1/6 of its global KV . To test serving at production scale, we loop the 552B-parameter DeepSeek-V4.1-Flash
+for 8 rounds on one 4×GB200 node: with per-layer and per-round KV the loop cannot fit a single 128K-token
+request, whereas Looped CED holds 36.8× less KV per token, fits 38 such requests (as many as the unlooped
+model), and serves3.6×higher throughput on 8K-token prompts.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>looped dense quality and long-context scaling across
+model scales(§5.1–§5.3). We find that looping the
+encoder is essential because effective recurrence must
+iteratively refine the global KV source itself, whereas
+loops that only re-read static global KV or local sliding
+windows fail to scale beyond the window. Across all
+three model sizes and extended training horizons, our
+encoder-looped CED consistently scales in capability,
+raising DCLM CORE accuracy by +2.54 points and
+matching both the validation BPB and long-context
+scaling of a looped dense model.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ing compound losslessly, adding zero KV overhead
+and cutting global KV by 6–20× (§5.4). Stochastic-
+depth training induces a contractive fixed point in the
+CED encoder that makes cross-round KV sharing loss-
+less at inference. Looping thus adds no resident KV
+over an unlooped CED, retaining only1/6 of the global
+KV of a fixed-point looped dense model and 1/20 of a
+per-round cached one (Fig. 1b).</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>an out-of-memory loop into a servable one at 552B
+scale(§6). Looping the 552B-parameter DeepSeek-
+V4.1-Flash for 8 rounds with per-layer and per-round
+KV cannot fit a single 128K-token request on a
+4×GB200 node; Looped CED cuts per-token KV by
+36.8× and fits 38 such requests like the unlooped
+model, raising 8K/1K throughput by 3.6× and cut-
+ting multi-turn agent TTFT by up to 29.7×. The cost
+of looping is compute, not memory: each round re-runs
+only the 18-layer recurrent core, and on prompt-heavy
+workloads the encoder loop pays a prefill premium
+(§6).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Last-Round KV Caching
+Even when a loop improves modeling quality, naively
+caching distinct keys and values across all T rounds mul-
+tiplies the resident KV footprint of every looped layer by
+T , negating CED&#x27;s memory advantage. Eliminating this
+factor requires bridging a fundamental discrepancy between
+parallel training and memory-efficient inference.
+Per-round training vs. last-round inference.During
+training, sequences are processed in parallel across tokens
+by unrolling the recurrent core: at round r, each layer inside
+the core attends to the round-r keys and values of preceding
+tokens, which we termper-round KV. Caching all T trajec-
+tories during serving would require T copies of the core&#x27;s
+global and SW A caches: for the 150M encoder loop atT=8 ,
+the global KV per token grows from 8 KB to 36 KB (§3.1;
+Fig. 1b, hatched bars). To avoid this overhead, at inference
+we applylast-round </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KV(or terminal KV sharing (Huang
+et al., 2026b; Prairie et al., 2026b)): once a token completes
+all T rounds, we retain only its last-round KV states—both
+the global KV from the core&#x27;s source layer and the local
+SW A KV of every looped layer—and discard all intermedi-
+ate rounds. When a subsequent token executes any round
+r, it attends to its own round- r state for the current step
+alongside the cached last-round KV for all past tokens.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looping Deeper Without Growing the KV Cache
+Fixed-point convergence under stochastic depth.Sub-
+stituting last-round KV for intermediate-round KV at in-
+ference avoids distribution shift only if the recurrent core
+converges toward a contractive fixed point across rounds, so
+that both the local SW A representations and the global KV
+source stabilize in late rounds. Unlike a deterministic fixed-
+depth unroll—which allows the core to learn round-specific
+feature transformations that diverge across rounds—we sam-
+ple a stochastic recurrence depth per training sequence from
+a Poisson distribution with mean 8 (clipped to at least 1,
+backpropagating gradients through the final 4 rounds) while
+executing a deterministic 8 rounds at inference (Table 8).
+Exposing the coda and downstream layers to recurrent states
+across variable depths pressures the core to settle rapidly
+into a depth-invariant </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Architectures and model scales.We instantiate
+DeepSeek-V4.1-Flash&#x27;s asymmetric CED topology across
+an L=12-layer stack (Figure 1a), split evenly into an
+encoder (layers 0–5) and a decoder (layers 6–11). Every
+layer maintains a local SWA cache over a w=128-token
+window. In the encoder, layers 0–1 use SWA only, while
+layer 2 serves as the sole encoder global KV source, read
+by layers 3–5. At the boundary, layer 6 projects the shared
+decoder global KV from the encoder output, read by layers
+7–11. All global-reading layers merge local SWA and
+global KV in a single softmax (§2). Each token thus stores
+only two global KV entries—one from the encoder and
+one from the decoder. To isolate CED&#x27;s cross-layer KV
+topology, we use standard multi-head attention and dense
+FFNs without intra-layer KV compression (e.g., GQA or
+MLA) or MoE modules. Our dense Transformer baseline
+uses the exact same </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>dimensions but equips every layer with
+full-causal KV and no SWA, caching 6× more global KV
+per token than CED. Fixing this 12-layer layout, we scale
+hidden dimensions across d∈ {768,1024,1536}, yielding
+approximately 90M, 150M, and 340M non-embedding
+parameters over a 2048-token context (adding a loop
+introduces ∼1% parameters for input injection; full
+architectural specifications are in Appendix E).
+Compared configurations and ablations.At each scale,
+we compare an unlooped baseline against a 4-layer recur-
+rent loop (T=8 rounds) placed at layers 2–5 for both CED
+(encoder loop) and the dense model, alongside a CEDde-
+coder loopat layers 7–10. At 90M and 150M, we also
+train a dense model looped at the middle third (layers 4–7)
+to match Parcae&#x27;s default placement (Prairie et al., 2026a).
+Finally, two 150M CED ablations isolate our core mech-
+anisms: (i) afixed-depthencoder loop trained </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with a de-
+terministic 8-round unroll to test whether cross-round KV
+sharing requires stochastic-depth training (§5.4); and (ii) a
+YOCO-Uvariant (Sun et al., 2026) that loops layers 2–5
+within an SW A-only encoder (making layer 6 the sole global
+KV source), testing whether the loop itself must recompute
+global KV (§5.3).
+Training and evaluation.Models are trained from scratch
+on FineWeb-Edu (Penedo et al., 2024) using Muon (Liu
+et al., 2025) and AdamW under a unified learning-rate sched-
+ule (Appendix E). Standard runs allocate ∼40 tokens per
+non-embedding parameter (3.4B, 6.0B, and 13.6B tokens
+for 90M, 150M, and 340M). To evaluate extended scaling,
+we also train the 150M models for 29.6B tokens, match-
+ing the budget of 370M Parcae (Prairie et al., 2026a), our
+150M configuration (Parcae counts embeddings). Within
+each scale and budget, all runs see identical data orders,
+matching </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameter counts and training tokens rather than
+FLOPs.
+We report upstream bits per byte (BPB) on FineWeb-Edu val-
+idation and downstream zero/few-shot accuracy on DCLM
+CORE and CORE-Extended (Li et al., 2024). Furthermore,
+because dependencies beyond CED&#x27;s 128-token SW A win-
+dow rely exclusively on global KV—and standard FineWeb-
+Edu documents are too short to span our 2048-token con-
+text (median 617 tokens)—we evaluate position-wise BPB
+across contiguous 2048-token chunks drawn from three
+long-document corpora: PG19 (Rae et al., 2020), FinePDFs
+(≥4,096 tokens) (Kydl´ıˇcek et al., 2025), and GovReport
+(≥2,048 tokens) (Huang et al., 2021) (protocol details in
+Appendix H).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Decoder
+Evaluating validation BPB across placements (Table 1) re-
+veals a striking asymmetry: looping the CED encoder yields
+a substantial quality improvement over the unlooped CED
+baseline, whereas looping the decoder—despite introduc-
+ing the exact same parameter overhead, recurrence depth,
+and per-token decode compute (40 layer passes per token,
+§3.1)—recovers only 16%, 27%, and 40% of the encoder</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>token in bf16 under last-round
+KV caching.
+Model Params(M) KV(KB) BPB Gain
+Dense, no loop 151.0 48 0.8747 –
+Dense, loop L2–5 153.1 48 0.8461 0.0287
+Dense, loop L4–7 (Parcae) 153.1 48 0.8514 0.0233
+CED, no loop 155.2 8 0.8716 –
+CED, encoder loop L2–5 157.3 80.8468 0.0248
+CED, decoder loop L7–10 157.3 8 0.8648 0.0068
+Ablations
+CED, encoder loop, fixed rounds 157.3 8 0.8487 0.0229
+YOCO-U style, no loop 153.1 4 0.8745 –
+YOCO-U style, loop L2–5 155.2 4 0.8506 0.0239
+loop&#x27;s gain at 90M, 150M, and 340M. Crucially, this gap
+is not an artifact of limited training tokens: even after 5×
+longer training (29.6B tokens), the decoder loop captures
+only 38% of the encoder loop&#x27;s improvement (Table 2).
+This disparity stems directly from how each placement in-
+teracts with global KV formation (§3.1). Looping the en-
+coder iteratively refines the representations that feed both
+global caches: layer 2 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at 1/6 Global KV
+When matched for parameter count, loop position (layers
+2–5), training tokens, and recurrence depth, our looped
+CED matches the validation BPB of the looped dense Trans-
+former within 0.001 at all three scales while retaining only
+one-sixth of the resident global KV (Table 1, Figure 2). In
+the unlooped regime, CED slightly outperforms the dense
+baseline across all three scales; adding the encoder loop am-
+plifies CED capability nearly as strongly as looping benefits
+the dense stack, capturing 89%, 86%, and 93% of the dense
+loop gain at 90M, 150M, and 340M (the slight difference
+in relative gain likely reflects that the dense loop iteratively
+refines four full-KV layers whereas the CED encoder loop
+refines a single global-KV source alongside local SW A).
+We also benchmark against Parcae&#x27;s default middle-third
+loop placement (layers 4–7) (Prairie et al., 2026a). In </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Refine Global KV
+Because standard validation corpora are dominated by short
+documents, aggregate BPB masks how models utilize long-
+range context. Evaluating position-wise BPB on contiguous
+long documents (§4, Figure 3; values in Table 12) directly
+tests whether recurrent computation in a CED can propagate
+information beyond its local 128-token SW A window.
+Looped CED preserves full-context scaling.Because
+SWA layers cannot attend beyond 128 tokens, any long-
+range dependency must route through global KV . Strikingly,
+the quality gap between the CED encoder loop and the
+dense loop remains invariant to context length across all
+three long-document benchmarks (Figure 3c; Table 11), just
+as unlooped CED maintains a constant lead over unlooped
+dense (Figure 3b). Storing more global KV layers does
+not by itself improve long-range modeling: the unlooped</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>purely over local SWA layers suffices—the archi-
+tectural choice made by YOCO-U (Sun et al., 2026). On
+aggregate validation BPB (Table 1), our YOCO-U-style
+ablation (which loops layers 2–5 inside an SWA-only en-
+coder, deferring all global KV generation to layer 6) appears
+highly competitive, recovering 97% of the CED encoder
+loop&#x27;s average gain.
+Position-wise evaluation on long documents, however, ex-
+poses what this short-context average hides (Figure 3c).
+Within the 128-token SW A window, the YOCO-U loop per-
+forms slightly better than CED. Beyond the SW A window,
+however, YOCO-U degrades progressively relative to the
+dense and CED encoder loops with every doubling of con-
+text length across every corpus; by the end of the training
+context (1,024–2,048 tokens), it forfeits 30% of the long-
+range gain achieved by the CED encoder loop, with the
+deficit continuing to widen. The CED </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Convergence
+To verify whether cross-round KV sharing (§3.2) degrades
+generation quality, Table 3 evaluates exact token-by-token
+decoding where every recurrent round queries only the his-
+torical tokens&#x27; last-round KV cache. Across every model
+trained with stochastic recurrence depth—whether CED or
+dense, encoder or decoder loop, 90M to 340M scale, or stan-
+dard (6.0B) versus extended (29.6B) training—switching
+from per-round KV to last-round KV alters BPB by less
+than 0.001. On all 2829 validation samples, the change
+for the CED encoder loop is at most 0.0002 BPB at every
+scale, with 95% intervals within ±0.0002 (Appendix C).
+Consequently, Looped CED retains only a single copy of
+its recurrent KV states instead of 8 (Figure 1b). We further
+confirm that this invariance holds under a realistic long-
+document serving protocol—where a long prompt is pre-
+filled in parallel while caching </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looping Deeper Without Growing the KV Cache
+Table 2. Extended training (29.6B tokens) and downstream
+benchmark accuracy.150M models trained to match the token
+budget of 370M Parcae (Prairie et al., 2026a). BPBtrain denotes val-
+idation BPB on the training-time evaluation subset (Appendix C).
+Downstream metrics report zero/few-shot accuracy on DCLM
+CORE and CORE-Extended (higher is better). Parcae reference
+rows are cited from Prairie et al. (2026a) (Table 5), which use
+a different tokenizer and data ordering. Bold: best; underline:
+second best among our models.
+Model BPB train BPB CORE CORE-Ext.
+CED, no loop 0.8386 0.8401 19.09 12.32
+CED, encoder loop0.8106 0.812421.63 13.54
+CED, decoder loop 0.8278 0.8295 21.56 13.65
+Dense, no loop 0.8389 0.8406 18.50 11.57
+Dense, loop L4–7 0.8157 0.8178 22.60 14.84
+Parcae: Transformer – – 17.46 11.71
+Parcae: looped (T=8) – – 20.00 12.75
+Table 3. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Per-round versus last-round KV caching.Valida-
+tion BPB under exact fp32 token-by-token decoding at T=8
+rounds with per-round (Per) or last-round (Last) KV . Scale: non-
+embedding parameters, training tokens. Last-round KV keeps one
+terminal copy of the core&#x27;s global and SW A KV per token, read by
+all rounds of later tokens.
+Model Scale Per Last Last−Per
+CED, encoder loop 90M, 3.4B 0.8921 0.8919−0.0002
+CED, encoder loop 150M, 6.0B 0.8465 0.8463−0.0002
+CED, encoder loop 340M, 13.6B 0.7965 0.7965 0.0000
+CED, encoder loop 150M, 29.6B 0.8124 0.8123−0.0001
+CED, decoder loop 150M, 6.0B 0.8648 0.8648 0.0000
+Dense, loop L2–5 150M, 6.0B 0.8457 0.8460 +0.0003
+Dense, loop L4–7 150M, 6.0B 0.8510 0.8510 0.0000
+YOCO-U style, loop 150M, 6.0B 0.8503 0.8502−0.0001
+Fixed recurrence depth
+CED, encoder loop 150M, 6.0B 0.8484 0.8801 +0.0317
+quality loss across all prompt lengths. In stark contrast,
+training </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Generalization
+Finally, Table 2 evaluates whether the upstream BPB advan-
+tages of looping the CED encoder translate into downstream
+task accuracy over an extended 29.6B-token training horizon
+(∼200 tokens per non-embedding parameter). Looping the
+CED encoder substantially boosts downstream performance
+over the unlooped CED baseline, improving DCLM CORE
+by +2.54 points (95% paired bootstrap CI [+1.4, +3.6]) and
+CORE-Extended by +1.22 points. Notably, while absolute
+scores across studies reflect differences in tokenizer and data
+ordering, the magnitude of our encoder loop&#x27;s downstream
+gain matches that reported by Prairie et al. (2026a) for 370M
+looped dense models at the identical token budget (+2.54
+points on CORE and +1.04 on CORE-Extended). Compared
+against our own looped dense reference—which caches 6×
+as much global KV—the CED encoder loop leads on val-
+idation BPB (0.8124 vs. </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>nodes, with
+dummy or original DeepSeek-V4.1-Flash weights, to test
+serving cost rather than quality (setup in Appendix I). Our
+baseline shares the same MoE, sparse attention, and looped
+layers, but follows standard Transformers by caching global
+KV at every layer (per-layer KV) and follows prior looped
+models (Prairie et al., 2026a) by caching a separate copy at
+every recurrence round (per-round KV, emulated at identical
+compute by capping the KV pool; Appendix I). CED&#x27;s cross-
+layer KV sharing shrinks per-token global KV by 11.6×,
+and cross-round KV sharing (last-round KV) eliminates the
+per-round expansion. Together, Looped CED reduces the
+per-token KV footprint by 36.8× at T= 8 , expanding the
+usable KV pool on a single GB200 node to 5.11 M tokens
+regardless of recurrence depth (Table 4).
+Eliminating the KV capacity wall in single-turn and
+long-context serving.In a large MoE model, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looping Deeper Without Growing the KV Cache
+Table 4. Production serving summary at T= 8 on 4×GB200 (TP4) with DeepSeek-V4.1-Flash in SGLang.Comparing the baseline
+withper-layer and per-round KV,CED with per-round KV, andLooped CED (ours; CED, last-round KV); KV pools at the server
+settings of Figure 4(a). All three loop L2–19 with the same MoE FLOPs per decoded token; the baseline also runs every layer on every
+prompt token in prefill. FullT= 4and8×H200 results are in Appendix I.
+Workload / Metric (T=8, GB200) Per-layer KV ,per-round KV CED,per-round KV Looped CED(Ours) Advantage (Ours)
+Global KV per Token (KB)60.0 8.51.6 36.8×smaller(5.2×vs. CED per-round)
+Usable KV Pool per Node (M tok)0.13 0.985.11 39×larger(5.2×vs. CED per-round)
+8K In / 1K Out (tok/s/GPU)50.9 142.5185.1 3.6×higher(1.3×vs. CED per-round)
+32K HBM Decode (tok/s/GPU) —289.3818.5 2.8×higher decode throughput
+128K </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While our production serving benchmarks evaluate a fron-
+tier MoE architecture (DeepSeek-V4.1-Flash, with a 552B-
+parameter backbone), our controlled pretraining quality ab-
+lations are conducted on dense models up to 340M parame-
+ters within a 2048-token context. Pretraining a frontier-scale
+looped CED MoE end-to-end—potentially incorporating
+lightweight post-training alignment (Prairie et al., 2026b)
+to guarantee fixed-point convergence at extreme scale—and
+evaluating on broader long-context reasoning benchmarks
+remain important next steps.
+Our serving results measure cost, not quality: the looped
+DeepSeek-V4.1-Flash runs with dummy or original weights
+that were not trained to loop, so lossless last-round KV at
+this scale is assumed from our smaller models (§5.4). Per-
+round KV is emulated by capping the KV pool, and every
+run uses a single GB200 tray or H200 node rather </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>than
+disaggregated or large expert-parallel deployments. Finally,
+because the encoder loop runs every round over the prompt,
+it costs more per request than a decoder loop on prompt-
+heavy workloads (Appendix B), and this premium grows
+with larger decode batches.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +409,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

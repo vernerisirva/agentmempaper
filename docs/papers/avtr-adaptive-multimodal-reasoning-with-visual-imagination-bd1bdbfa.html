@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>AVTR: Adaptive Multimodal Reasoning with Visual Imagination</h1>
           <p class="hero-copy">Xiaoqian Shen, Yunyang Xiong, Changsheng Zhao, Saksham Suri, Chong Zhou, Zechun Liu, Zhipeng Cai, Zhuang Liu, Qi Qian, Wei Wen, Hongyu Xu, Hanxian Huang, Ernie Chang, Yanbei Chen, Vikas Chandra, Raghuraman Krishnamoorthi, Mohamed Elhoseiny, Lemeng Wu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,393 @@
             <p>Vision-Language Models increasingly rely on textual reasoning to solve advanced multimodal tasks. Despite its effectiveness, this paradigm faces two fundamental limitations. First, relying on textual reasoning alone can limit perceptual ability in vision-centric questions, where accurate answers depend on interpreti...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The paper demonstrates strong technical execution, novel integration of non-autoregressive latent visual reflection with adaptive RL-based route optimization, and exhaustive experimental validation across diverse multimodal benchmarks with rigorous ablation studies.</p>
+      <p>The authors document the visual-token and generation length limits, reliance on teacher model localization/filtering during data preparation, and degradation when forcing textual reasoning on temporal grounding tasks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:41:37.967264+00:00.</p>
+        <p>Coverage: 72629 of 72629 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>question-dependent variation in both reasoning modality and depth, often producing
+verbose and unnecessary traces when little logical inference is required. To this end, we propose
+AdaptiveVisual-TextualReasoning (AVTR), which introduces visual imagination as a complementary
+reasoning modality to textual thinking, enabling the model to revisit its visual observations and
+distill the salient evidence through generative visual reflection. Furthermore, we formulate reasoning-
+modality selection as a learned routing problem, allowing a single policy to adaptively harness the
+complementary strengths of visual reflection and textual reasoning in response to the perceptual and
+inferential demands of the input. Across 16 benchmarks, AVTR improves the average score by 4.5
+points over Qwen3.5 baseline, while reducing inference latency by 33%. It also scales effectively into a
+smaller size </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over textual reasoning. In the meantime, we are able to reduce
+the average inference latency by 33% w.r.t textual reasoning (Figure 6). Note that particularly on a 2B-
+parameter backbone, AVTR achieves a significant 6.3 points gain over the reference model. As a result, AVTR
+demonstrates that both visual imagination and adaptive routing improve reasoning quality and efficiency
+across different model scales.
+Contributions.Our contributions are summarized in threefold:
+• We introduce visual imagination as an intermediate reasoning modality that revisits visual observations
+and distills task-relevant evidence for sophisticated vision tasks.
+• We formulate adaptive multi-modal reasoning as a learned routing problem over visual imagination
+and textual reasoning. Such design enables a single policy to select or compose the two based on each
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Given a visual inputV and a questionq, a standard VLMπθ predicts an answera from the visual and textual
+context. AVTR augments this process with visual imagination, forming a question-conditioned visual state
+that distills task-relevant visual evidence for answer generation.Visual replayfirst aligns this state with the
+visual generative space,visual reflectionmakes it question-dependent, andimagination-guidedsupervised
+finetuning teaches the VLM to leverage it for answering. We then learn an outcome-guidedadaptive routing
+policyfrom the empirical performance of different reasoning routes. The policy adaptively selects among
+direct answering, visual imagination, textual reasoning, and their composition for each input. Figure 2 gives
+an overview.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Visual Replay.As illustrated in Figure 2(a), visual replay first learns a set of visual states that connect the
+VLM representation space to a visual generator through reconstruction (Pan et al., 2025). LetQ∈R n×d
+denote n learnable visual queries with hidden dimensiond. The text promptp is either the associated image
+caption or a general reconstruction instruction, &quot;Please reconstruct this image&quot;. The VLM processes[V; p; Q]
+in a single forward pass, andHQ ∈R n×d denotes the last hidden states at the query positions. A connector
+gψ, parameterized byψ, mapsH Q to the conditioning space of the visual generatorvϕ, parameterized byϕ.
+3
+(a)
+Visual imagination
+Image +
+Caption
+Image/Video +
+Question
+Queries
+VLM
+H
+Q
+Connector
+Generator
+L
+imag
+Replay
+Reconstruction
+Reflect
+Salient clue
+(b)
+Imagination-guided SFT
+Image/Video +
+Question
+Queries
+VLM
+Connector
+Generator
+H
+Q
+Removed at </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reconstruction target with a question-relevant visual targetVtgt.
+For images,Vtgt is the salient region or visual evidence of the input visual context; for videos, it is the frame
+containing the faithful evidence. Training with these targets encouragesHQ to focus on the visual evidence
+needed to answer the question. Appendix C describes target localization, verification, and gain-based filtering.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Generative alignment makes the query state visually decodable and focuses it on question-relevant evidence, but
+does not directly supervise its role in answer generation. To bridge this gap, imagination-guided SFT jointly
+optimizes response supervision and the visual generation objective from the trained generator, as illustrated
+in Figure 2(b). For samples with a visual target, we usey = [&lt;imagine&gt;; Q; &lt;/imagine&gt;; a], where the
+continuous queries Q are placed before the answer and provide visual evidence for answer generation. These
+two special tokens are added to the VLM&#x27;s vocabulary. For those without a target, we usey = [&lt;/imagine&gt;; a]
+4
+and do not requireQ or Limag. Let T denote the supervised discrete token positions iny, excluding Q. We
+optimize
+Lresp =− 1|T |Xt∈T logπ θ(yt | V, q, y&lt;t),L SFT =L resp +λ imagLimag,(2)
+whereλ imag controls the weight of the visual generation </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Visual imagination provides visual evidence, whereas textual reasoning supports explicit compositional
+inference. We let the model decide when to invoke each through two token gates. The visual gate predicts
+ℓv ∈ {&lt;imagine&gt;,&lt;/imagine&gt;}, and the textual gate predictsℓt ∈ {&lt;think&gt;,&lt;/think&gt;}. An opening
+token activates the corresponding branch, while the closing token skips it. Together, the two gates define
+the route space M = {Direct,Visual,Textual,Visual+Textual} . ForVisual+Textual, visual
+imagination precedes textual reasoning so that the textual trace can attend to the visual state.
+Outcome-Guided Gate Learning.For each input x = ( V, q), we force all four routes inM and sample g
+continuations under each route, yieldingG = 4g rollouts in total. Leti∈ {1, . . . , G}index all rollouts, and let
+mi ∈ Mdenote the route under which rollouti is sampled. We useransi ∈ {0, 1} to denote its </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answer reward.
+The mean reward of routemis
+Rm = 1g Xi:m i=m ransi .(3)
+Rather than retaining only the best-performing route, we preserve the relative outcomes of all four routes
+through a soft routing target:
+p(m|x) = Softmax m∈M (Rm −C(m)),(4)
+where C(m)denotes the route-level cost used in the routing target. We useC(Direct) &lt; C(Visual) &lt;
+C(Textual) &lt; C(Visual+Textual), with C(Direct) = 0. Table 9 (Appendix) analyzes the sensitivity
+of routing to these costs.
+Since the gate tokens are forced rather than sampled during route-complete evaluation, we supervise the
+routing decisions directly:
+Lgate =−
+X
+m∈M
+p(m|x) [logπ θ(ℓmv |x) + logπ θ(ℓmt |x, ℓmv )],(5)
+where( ℓmv , ℓmt )denotes the pair of gate labels corresponding to routem. The textual gate is evaluated after
+executing the visual branch specified byℓmv .
+Route-Conditioned Content Optimization.We use the same G rollouts to optimize </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the remaining reasoning and
+answer tokens with GRPO (Shao et al., 2024b). We keep the standard GRPO objective and modify only how
+the group-relative advantage is computed. Rather than centering rewards across all routes, we center each
+rollout against those sampled under the same route:
+Ai =r ansi −mean ransj :m j =m i	 .(6)
+This prevents differences in route utility from entering the content update, leaving route selection toLgate.
+We omit standard-deviation normalization to avoid over-weighting low-variance groups during policy opti-
+mization (Liu et al., 2025). Tokens at the two gating positions, together with the continuous visual queries,
+are masked from the GRPO loss. We denote the resulting loss byLGRPO. Rollouts with Ai = 0are excluded
+fromL GRPO, as they provide no relative learning signal within the route. The final objective is
+L=L GRPO +λ gateLgate,(7)
+where λgate </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>controls the gate objective. The gate learns which route to select, while GRPO learns how to
+reason within that route.
+5
+Table 1 High-resolution image understanding and spatial reasoning.
+HighRes Image Visual Spatial
+Model V ∗ HR-Bench-4K HR-Bench-8K BLINK ERQA MMSI-Bench VSI-Bench RealWorldQA
+Proprietary
+GPT-5 72.8 - - 71.0 65.7 41.9 55.0 76.1
+Gemini 2.5 Pro 83.8 87.3 85.4 73.5 55.7 38.0 53.6 68.7
+GPT-5 mini 78.6 78.6 74.4 56.7 54.0 34.1 48.7 -
+Open foundation models
+Qwen3.5-9B (w/o Think) 86.3 84.7 82.5 70.0 46.0 34.7 57.2 75.4
+Qwen3.5-9B (w/ Think) 88.4 88.7 85.1 72.4 52.3 35.0 54.8 80.5
+InternVL3.5-8B 70.2 69.7 70.1 59.5 41.0 28.7 56.3 67.5
+Cambrian-S-7B 70.6 64.0 53.7 - 39.0 27.1 67.5 64.8
+LLaVA-OneVision-2-8B 72.0 72.0 63.1 63.5 43.3 29.6 70.9 69.7
+JoyAI-Image-Und-8B 85.9 78.8 76.5 69.6 45.0 35.8 60.1 74.0
+AVTR-9B (Ours) 89.5 89.4 85.1 75.2 54.2 39.8 71.0 81.5
+Table 2 Video </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>understanding and temporal grounding.
+Video Understanding(Acc)Temporal Grounding(mIoU)
+Model MVBench Video-MME LongVideoBench ML VU Charades-STA QVHighlights ActivityNet-Cap. NExT-GQA
+Qwen3.5-9B (w/o Think) 69.1 72.4 67.8 79.1 61.8 67.2 49.8 38.4
+Qwen3.5-9B (w/ Think) 71.8 75.4 69.1 80.0 55.2 63.5 42.1 34.4
+InternVL3.5-8B 72.1 66.0 62.1 70.2 27.8 31.3 31.3 25.1
+Video-R1 65.5 61.8 - - - - - -
+Time-R1 65.9 54.2 55.8 - 58.8 - 52.1 -
+VITAL - 64.1 - - 59.9 - 49.8 43.0
+VideoChat-R1.5 70.6 65.2 61.4 70.1 60.6 - 35.3 -
+VideoAuto-R1-8B 72.0 71.7 67.4 78.1 63.7 61.6 51.9 44.2
+LLaVA-OneVision-2-8B 66.2 71.9 68.0 76.6 53.5 63.3 50.5 35.6
+AVTR-9B (Ours) 72.4 76.9 70.5 81.7 64.7 71.5 53.1 44.8</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Evaluation Benchmarks and Metrics.We evaluate high-resolution image understanding on V ∗ (Wu and
+Xie, 2024), HR-Bench-4K/8K (Wang et al., 2025b), and BLINK (Fu et al., 2024); spatial reasoning on
+ERQA (Gemini Robotics Team et al., 2025), MMSI-Bench (Yang et al., 2026a), VSI-Bench (Yang et al.,
+2025a), and RealWorldQA (xAI, 2024); and video understanding on MVBench (Li et al., 2024b), Video-
+MME (Fu et al., 2025), LongVideoBench (Wu et al., 2024), and MLVU (Zhou et al., 2025b). These benchmarks
+are evaluated using their official accuracy metrics. We further evaluate temporal grounding using mIoU on
+Charades-STA (Gao et al., 2017), QVHighlights (Lei et al., 2021), ActivityNet Captions (Krishna et al., 2017),
+and NExT-GQA (Xiao et al., 2024). Appendix B provides the baseline sources and complete evaluation
+protocol.
+Implementation Details.We use Qwen3.5-9B and Qwen3.5-2B (Qwen Team, </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2026c,b) as the VLM backbones,
+with n = 64learnable visual queries and a 6-layer connector to SANA-1.6B (Xie et al., 2025a) at512× 512
+resolution. Training proceeds in four stages: visual replay on 5M captioned images with the VLM frozen for
+alignment; visual reflection on 178K question-conditioned targets; SFT on 380K instruction examples; and
+6
+adaptive routing on 20K questions withg = 4rollouts per route. We setλimag = 0.2and λgate = 0.02. All
+models use the same prompts and greedy decoding, with up to 20K visual tokens, 256 video frames sampled at
+2 fps, and 8,192 newly generated tokens. Appendix A and B provide the full training and evaluation details.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Image and spatial understanding.Table 1 shows consistent gains across high-resolution understanding and
+spatial reasoning. Relative to direct answering with the backbone (w/o Think), AVTR improves all eight
+benchmarks and raises the average from 67.1 to 73.2, a 6.1-point gain. The improvement is particularly
+pronounced on spatial reasoning (+8.3points), with the largest gain on VSI-Bench (+13.8points). This
+pattern is consistent with the intended role of visual imagination: generating task-relevant visual evidence
+that supports visual perception and spatial reasoning.
+Video understanding and temporal grounding.The same benefit extends from spatial to temporal evidence
+(Table 2). AVTR improves over direct answering by 3.3 points on average for video understanding and by
+4.2 points for temporal grounding, suggesting better localization of task-relevant temporal evidence. We
+also observe </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that enabling textual reasoning improves the backbone on video understanding but consistently
+degrades performance across all four temporal-grounding benchmarks, further motivating adaptive reasoning.
+For a fair comparison with manageable inference cost, we limit thinking models to a maximum of 8,192
+generated tokens rather than adopting the backbone&#x27;s official 224K long-video setting.
+Effectiveness on a smaller backbone.
+Table 3 Results with small VLMs.AVTR uses Qwen3.5-2B as its backbone.
+HighRes Image Visual Spatial Video Understanding
+Model V
+∗
+HR-Bench-4KHR-Bench-8KBLINK ERQA MMSI-BenchVSI-BenchRealWorldQAMVBenchVideo-MMELongVideoBenchML VU
+Gemma 4 E2B 55.0 56.5 47.8 45.9 36.3 27.3 21.4 49.7 40.6 56.2 46.4 68.8
+MiniCPM-V 4.6 (1.3B) 75.4 71.9 65.6 56.7 39.0 28.0 37.0 63.3 55.8 58.9 55.8 65.2
+InternVL3.5-2B 68.1 61.4 58.4 52.1 38.8 25.7 54.0 59.968.257.5 52.1 65.0
+Qwen3.5-2B (w/o </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Think) 82.7 77.1 74.0 48.3 34.0 22.2 48.0 67.7 58.6 60.9 51.9 69.3
+Qwen3.5-2B (w/ Think) 81.7 75.4 73.8 60.3 42.8 28.8 31.070.559.6 55.4 49.3 70.2
+AVTR-2B (Ours) 86.4 77.6 75.8 64.4 48.0 32.7 60.8 69.0 61.3 62.4 59.1 72.3
+Table 3 shows that AVTR scales well to the 2B backbone. Across all benchmarks, it improves the average
+score by 6.3 points over base model, with consistent gains across high-resolution image, spatial, and video
+understanding. These results demonstrate that adaptive multimodal reasoning remains effective across model
+scales.</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>modality preferences across
+representative subtasks. Visual imagination performs better on metric, geometric, and viewpoint-sensitive
+7
+Table 4 Comparison of reasoning modalities.UnderThink, ✓ means that a modality is always used,✗ that it is disabled,
+andautothat the model decides per question.
+Think HighRes Image Visual Spatial Video Understanding
+Model Visual Text V
+∗
+HR-Bench-4KHR-Bench-8KBLINK ERQA MMSI-BenchVSI-BenchRealWorldQAMVBenchVideo-MMELongVideoBench
+Qwen3.5✗ ✗86.3 84.7 82.5 70.0 46.0 34.7 57.2 75.4 69.1 72.4 67.8
+Qwen3.5✗ ✓88.4 88.7 85.1 72.4 52.3 35.0 54.8 80.5 71.8 75.4 69.1
+AVTR✗ ✗87.9 84.7 82.8 73.3 47.0 37.1 65.8 75.8 70.0 74.3 68.5
+AVTR✓ ✗88.4 86.7 83.8 75.9 48.7 37.4 69.9 76.3 70.3 74.4 69.4
+AVTR✗ ✓89.5 88.3 84.5 73.1 48.2 36.4 63.2 77.1 72.1 74.9 70.1
+AVTR✓ ✓88.5 87.8 83.5 74.2 50.7 37.7 63.5 77.4 70.4 74.4 69.2
+AVTR (default) auto auto 89.5 89.4 85.1 75.2 54.2 39.8 </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Video-MMELongVideoBench
+Qwen3.5 (w/o Think) 86.3 84.7 82.5 70.0 46.0 34.7 57.2 75.4 69.1 72.4 67.8
+Visual-supervision ablation
+No visual supervision 86.9 82.3 80.6 72.1 47.7 37.5 65.3 75.0 69.5 72.1 68.7
+Feature supervision 87.4 82.3 79.1 72.5 48.0 37.2 65.1 75.6 69.8 72.9 69.4
+Generative supervision 88.4 86.7 83.8 75.9 50.7 38.4 67.9 76.3 71.5 74.4 69.4
+Component ablation
+w/o visual replay 84.8 80.8 77.1 70.4 47.5 38.2 61.6 75.1 67.1 70.8 67.0
+w/o visual reflection 87.4 86.3 82.5 74.3 53.6 38.4 69.5 80.3 71.8 75.3 68.7
+w/o adaptive routing 88.4 86.7 83.8 75.9 50.7 38.4 67.9 76.3 71.5 74.4 69.4
+AVTR (default) 89.5 89.4 85.1 75.2 54.2 39.8 71.0 81.5 72.4 76.9 70.5
+gain of 1.53 points. Our visual queries are inserted and processed in parallel, avoiding token-by-token latent
+generation and reducing visual-reasoning latency to 50ms versus 83-437ms for prior methods.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5 7 9 11 13
+↓  Average latency (sec/query)
+65
+67
+69
+71
+↑  Mean score (%)
++3.2 pts
++0.6 sec
++4.5 pts
+−4.3 sec
+Base · Direct
+65.15%  ·  4.5 sec
+Ours · Visual
+68.37%  ·  5.1 sec
+Base · Textual
+65.54%  ·  13.2 sec
+Ours · Adaptive
+70.08%  ·  8.9 sec
+Figure 6 Efficiency analysis.Mean score over
+the 16 benchmarks versus average latency
+per query.
+Figure 6 shows that visual imagination improves accuracy with
+only 0.6 seconds of additional latency. This low overhead follows
+from two design choices. (i) Visual queries are inserted and
+processed in parallel rather than generated token by token. (ii)
+The generator is removed at inference, so answers are conditioned
+directly on the intermediate visual states without pixel decoding.
+Adaptive reasoning further selects a route for each question and
+invokes textual reasoning only when needed. In contrast, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+backbone&#x27;sfixedtextual-reasoningmodegeneratesafullreasoning
+trace for every input. Combining visual and textual reasoning
+on demand improves the mean score over the 16 benchmarks by
+4.5 points while reducing latency by 4.3 seconds. Appendix E
+reports the accuracy, latency, and number of generated tokens
+of each configuration.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2021), NExT-GQA (Xiao et al., 2024)
+Stage-3: Adaptive Routing Data and Optimization.We construct the routing dataset from the SFT training
+pool. We first perform route-complete rollouts for each question and discard samples for which either all
+four routes are correct or all four are incorrect, as these cases provide no discriminative supervision for route
+selection. Among questions solved by exactly one route, we balance the four corresponding route categories so
+that no reasoning mode dominates the routing data. This results in a training set of 20K questions.
+During routing optimization, we force all four routes and sample four rollouts per route for each question.
+We train with a training batch size of 8, a learning rate of4 × 10−6, and GRPO clipping coefficients
+ϵl = ϵh = 0 .2. We set the route costs toC(Direct) = 0, C(Visual) = 0 .01, C(Textual) = 0 .04, and
+C(Visual+Textual) </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al., 2026a), and VisReflect (Shen and Elhoseiny,
+2026). The Qwen3.5 rows marked w/o Think and w/ Think use direct answering and the model&#x27;s built-in
+textual-reasoning mode, respectively.
+Evaluation.All models are evaluated using the same prompts and greedy decoding. Videos are sampled at
+2 fps, with at most 256 frames and 20K visual tokens. We set a maximum generation budget of 8,192 new
+tokens to handle rare cases where textual reasoning fails to terminate. If the model reaches this limit without
+producing a valid final answer, we fall back to the prediction from the same backbone with thinking disabled,
+rather than scoring an incomplete reasoning trace.
+C Visual Target Construction and Filtering
+We construct the reflection targetsVtgt through candidate localization, target verification, and gain-based
+filtering. The raw pool contains approximately 0.92M image and video question-answer </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For temporal grounding, we
+require a positive increase in temporal IoU. This paired criterion ensures that each retained target contributes
+measurable evidence beyond the original input.
+D Ablation Studies
+Adaptive routing behavior.Table 7 summarizes the routing decisions made by AVTR across benchmarks.
+Table 7 Gate activation under adaptive routing.Percentage of test examples for which the learned policy activates the
+visual or textual reasoning gate. The two rates need not sum to 100%, since both gates can be activated for the same
+example or both can remain inactive.
+Benchmark Visual Gate ON (%) Textual Gate ON (%)
+V∗ 22.9 34.4
+HR-Bench-4K 31.0 77.1
+HR-Bench-8K 25.4 74.6
+BLINK 52.0 19.8
+ERQA 42.2 46.0
+MMSI-Bench 30.4 11.9
+VSI-Bench 74.3 10.8
+RealWorldQA 51.6 71.8
+MVBench 66.0 45.6
+Video-MME 83.9 52.8
+LongVideoBench 66.4 89.7
+MLVU 89.0 49.0
+Table 8 Effect of the visual-query budget on </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>randomly
+initialized queries lowers accuracy on every benchmark, to an average of 67.9, below the direct route (69.7).
+Replacing them with the encoding of a randomly sampled image from the input leads to a similar drop (68.7).
+The gain of the visual route therefore comes from the task-relevant information carried by the learned visual
+state.
+18
+Table 10 Intervening on the visual state at inference.The direct route uses no visual state, and the visual route uses the
+learned visual queries. Random init queries replace the learned visual queries with randomly initialized queries, and
+encoded random image replaces them with the encoding of an image randomly sampled from the input. Avg. is the
+mean over the 11 benchmarks.
+HighRes Image Visual Spatial Video Understanding
+Method V
+∗
+HR-Bench-4KHR-Bench-8KBLINK ERQA MMSI-BenchVSI-BenchRealWorldQAMVBenchVideo-MMELongVideoBenchAvg.
+Direct route </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of each configuration.The configurations and the per-benchmark accuracy are those of
+Table 4. Avg. is the mean accuracy over the 11 benchmarks, and latency is the average inference time per query.
+Think HighRes Image Visual Spatial Video Understanding
+Model Visual Text V
+∗
+HR-Bench-4KHR-Bench-8KBLINK ERQA MMSI-BenchVSI-BenchRealWorldQAMVBenchVideo-MMELongVideoBenchAvg. Latency (s)
+Qwen3.5✗ ✗86.3 84.7 82.5 70.0 46.0 34.7 57.2 75.4 69.1 72.4 67.8 67.8 4.5
+Qwen3.5✗ ✓88.4 88.7 85.1 72.4 52.3 35.0 54.8 80.5 71.8 75.4 69.1 70.3 13.2
+AVTR✗ ✗87.9 84.7 82.8 73.3 47.0 37.1 65.8 75.8 70.0 74.3 68.5 69.7 4.3
+AVTR✓ ✗88.4 86.7 83.8 75.9 48.7 37.4 69.9 76.3 70.3 74.4 69.4 71.0 5.1
+AVTR✗ ✓89.5 88.3 84.5 73.1 48.2 36.4 63.2 77.1 72.1 74.9 70.1 70.7 9.3
+AVTR✓ ✓88.5 87.8 83.5 74.2 50.7 37.7 63.5 77.4 70.4 74.4 69.2 70.7 9.4
+AVTR (default) auto auto 89.5 89.4 85.1 75.2 54.2 39.8 71.0 81.5 72.4 76.9 70.5 </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>V * HR-4K HR-8K BLINK
+LVR
+Monet
+VisReflect
+Ours
+81.2
++0.00
+70.9
+-0.50
+65.0
++1.00
+54.0
+-1.72
+81.8
++0.00
+69.1
++0.28
+65.0
++0.43
+52.0
++0.81
+84.9
++0.70
+73.8
++0.70
+70.1
++0.80
+57.1
++0.10
+88.4
++0.50
+86.7
++2.00
+83.8
++1.00
+75.9
++2.60
+50 100 200 300 400
+Visual-Reasoning Latency (ms)
+65
+70
+75
+80
+85
+Average Accuracy (%)
+Autoregressive Latents Parallel Queries
+LVR
+67.8%
+350 ms
+Monet
+67.0%
+437 ms
+VisReflect
+71.5%
+83 ms
+Ours
+83.7%
+50 ms
+−2 0 2
+Δ vs. No Visual
+(a) Comparison With Other Visual Reasoning (b) Accuracy and Inference Efficiency
+Figure 12 Generative visual imagination improves both accuracy and efficiency.(a) Accuracy on four high-resolution
+benchmarks; numbers indicate gains from enabling visual reasoning. (b) Average accuracy over the four benchmarks
+versus latency.
+Figure 12(b) places these results against the reported cost of constructing the visual state. AVTR reaches
+83.7 average </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +459,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>SpecGUI: Co-Designing Phase-Specialised Speculative Decoding and Visual Token Pruning for Efficient GUI Agents</h1>
           <p class="hero-copy">Guanxi Lu, Young D. Kwon, Miles Williams, Stylianos I. Venieris</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,459 @@
             <p>Vision-Language Model (VLM)-based GUI agents operate in multi-turn cycles, observing the screen and determining the next action. This process is computationally expensive: accumulating screenshots incurs substantial prefill overhead, while generating reasoning and actions demands extensive decoding. We present SpecG...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a well-motivated and executed acceleration framework addressing both prefill and decode stages in GUI agents, backed by rigorous experimental and implementation details within SGLang.</p>
+      <p>The authors explicitly acknowledge limitations, including testing exclusively on 8B model architectures, the inability of DGHP to prune the current screenshot at step zero, and focus restricted to visual pruning rather than KV cache compression.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:53:54.153877+00:00.</p>
+        <p>Coverage: 96879 of 96879 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Vision-Language Model (VLM)-based GUI agents operate
+in multi-turn cycles, observing the screen and determining
+the next action. This process is computationally expensive:
+accumulating screenshots incurs substantial prefill overhead,
+while generating reasoning and actions demands extensive
+decoding. We present SpecGUI, a training-free, plug-and-
+play framework that co-designs speculative decoding and
+visual token pruning for efficient GUI agent inference. First,
+to accelerate decoding, we observe a pronounced asymme-
+try in the decoding stage. The long, open-ended reasoning
+phase is hard to predict, whereas the short, structured action
+phase is easy to draft. To exploit this asymmetry, we pro-
+pose Phase-Specialised Speculative Decoding, combining
+Survival-Guided Hybrid Drafting for reasoning with Schema-
+Constrained Decoding for actions. Second, to reduce the
+remaining prefill latency, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>we study the interaction between
+speculative decoding and visual token pruning. We find
+that acceptance length is more robust to pruning historical
+screenshots than the current one, and that drafter attention
+effectively highlights task-relevant regions. Motivated by this,
+we propose Drafter-Guided Historical Pruning to guide his-
+torical visual token pruning with drafter attention. We imple-
+ment SpecGUI in SGLang and evaluate it across three GUI
+agents and two diffusion drafters. Phase-Specialised Spec-
+ulative Decoding achieves up to 3.35× decoding speedup
+over autoregressive baselines. Drafter-Guided Historical
+Pruning prunes 90% of historical visual tokens while retain-
+ing 96.8% of baseline accuracy on average. Our work sets a
+new frontier for full-pipeline GUI agent acceleration.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>actions. Second, existing methods fail
+to exploit GUI-specific characteristics, such as cross-turn
+repetition and schema constraints, to improve acceptance.
+Motivated by this, we propose Phase-Specialised
+Speculative Decoding (PS-SD, Section 3), which com-
+binesSurvival-Guided Hybrid Draftingfor the reasoning
+phase withSchema-Constrained Decodingfor the action
+phase. Survival-Guided Hybrid Drafting uses adaptive block
+allocation to dynamically replace low-confidence block
+suffixes with candidates retrieved from intra- and inter-
+episode repetitions. Correspondingly, in the action phase,
+Schema-Constrained Decoding directly populates schema-
+determined positions and constrains draft tokens to candi-
+dates that comply with the schema. Together, these two tech-
+niques yield consistent improvements in acceptance length
+that translate into substantial decoding speedups.
+While PS-SD offers </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>First, accep-
+tance length is more robust to pruning historical screenshots
+than the current one. Second, drafter attention serves as an
+effective signal for identifying task-relevant regions. Lever-
+aging these findings, we proposeDrafter-Guided Historical
+Pruningto selectively prune historical visual tokens.
+We evaluate our approach across three GUI agents [ 4,
+76, 90] and two diffusion drafters [9, 25]. Our results show
+that PS-SD consistently improves acceptance length and
+speedup on both drafters, achieving up to 3.35× decoding
+speedup over autoregressive baselines. When combined
+with Drafter-Guided Historical Pruning, our method pre-
+serves 96.8% of baseline accuracy on average with history
+pruned by 90%. To reflect production-level performance, we
+implement our approach in the widely adopted SGLang [89]
+inference engine. Our work presents a training-free, plug-
+and-play framework </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>three models, achieving up to a 3.35× decoding speedup
+and retaining 96.8% of baseline accuracy on average
+when retaining only 10% of historical visual tokens.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Speculative Decoding.In a three-turn GUI task, Survival-Guided Hybrid Drafting retrieves
+reasoning tokens fromt 0 att 1 and improves acceptance length from 4 to 11; Schema-Constrained Decoding revises action tokens att 2.
+Algorithm 1Phase-Specialised Speculative Decoding
+Input:Target model M; drafter D; multimodal prompt
+x; block sizeB; schema automaton(δ, q0, F).
+Output:Completed outputy.
+1:functionDECODE(M, D,x, B,(δ, q0, F))
+2:y 0 ∼p M (· |x);y←[y 0]▷Target prefill
+3:whilegeneration is incompletedo
+4:(d,z)←D(y;B)▷Draft tokens and logits
+5:ifϕ(y) =REASONINGthen▷SGHD
+6:(r, n)←RETRIEVE(y, B)
+7:(T, b shared, b∗R)←ALLOCATE(d,z,r, n, B)
+8:else▷SCD
+9:q ′ ←δ ∗(q0,y act)
+10:fori= 1, . . . , B−1whileq ′ /∈Fdo
+11:d i ←arg max v∈C(q ′) zi,v;q ′ ←δ(q ′, di)
+12:T ←d
+13:a←VERIFY(M,y,T)
+14:ifϕ(y) =REASONINGthen
+15:UPDATEACCEPTANCE(a,r, n, b shared, b∗R)
+16:y←y∥a
+17:returny
+to determine how to </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cumulative survival prob-
+abilities bSD(k) and bSR(k|n) of the draft branch d and
+retrieved branch r up to position k (Algorithm 3). Here, sur-
+vival denotes that all tokens through position k are accepted
+by the target model. We then partition the block of size B
+to maximise the expected acceptance length. Excluding the
+initial anchor token and the bshared prefix tokens shared by
+both branches leaves K=B−1−b shared positions to allo-
+cate. Maximising the expected acceptance length over the
+retrieved-branch allocation 0≤b R ≤min{K,|r| −bshared}
+yields the optimal branch allocationsb ∗R andb ∗D:
+b∗R = arg max
+bR
+ bRX
+k=1
+bSR(k|n) +
+K−b RX
+k=1
+bSD(k)
 
-        <ul></ul>
+,
+b∗D =K−b ∗R.
+(1)
+For the draft branch, cumulative survival is estimated by
+multiplying the drafter&#x27;s token-level confidence scores ci =
+pD(dbshared+i), where i∈ {1, . . . , k}indexes the i-th branch
+position after the shared prefix. In </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>contrast, the retrieved
+branch lacks native confidence scores. We therefore estimate
+its stepwise survival probability from historical acceptance
+statistics conditioned on the matched suffix length n and
+branch position i (Algorithm 4). Specifically, we track ac-
+ceptance counts Hn,i and verification counts Nn,i, updating
+statistics at branch position i only when all preceding tokens
+are accepted. To regularise sparse early-stage observations,
+we apply Bayesian smoothing with a prior p0 = 0.5 of
+weight w= 1 . The cumulative survival probabilities of the
+two branches are then given by
+bSD(k) =
+kY
+i=1
+ci, bSR(k|n) =
+kY
+i=1
+Hn,i +wp 0
+Nn,i +w .(2)
+The resulting candidate tree T is verified by the target
+model M in a single forward pass, producing accepted to-
+kens a that are appended to y and made available for subse-
+quent retrieval (lines 13–16 of Algorithm 1).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>q′ =δ ∗(q0,y act). At each draft
+positioni, the schema matcher determines
+C(q ′) =
+(
+{c(q′)},schema-determined,
+{v:δ(q ′, v)̸=q ⊥},otherwise (3)
+where c(q′) is the next canonical schema token and q⊥ de-
+notes a schema violation. We select the highest-logit schema-
+valid token di ∈C(q ′) and advance q′ ←δ(q ′, di). Revising
+terminates upon reaching an action-complete or reject state
+in F . The revision only applies to draft tokens, while the
+verification remains lossless.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prune
+tokens within the LLM layers [ 10, 86]. However, these
+methods compromise efficiency because they are incompat-
+ible with the prefix caching used in production inference
+engines [32, 89]. We observe that the drafter&#x27;s attention
+serves as an effective proxy for the target model&#x27;s attention
+(Figure 3b) and can be computed with negligible overhead
+via a single forward pass of the drafter. Therefore, drafter-
+guided historical pruning enables efficient pre-LLM token
+removal while retaining the task awareness of in-LLM visual
+token pruning methods.
+At each turn, we record the drafter&#x27;s attention map over
+the current screenshot at the coordinate tokens, or action-
+type tokens when coordinates are absent. In subsequent
+turns, historical screenshots are pruned to an overall history
+retention ratio b. To prioritise recent history [79], we assign
+the t-th of T chronologically ordered </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>historical screenshots
+a temporal weightw t and compute its retention ratiob t as
+bt =b·T wtPT
+s=1 ws
+, w t =γ+ (1−γ) t−1T−1 ,(4)
+for T &gt;1 with γ∈(0,1] , and set b1 =b when T= 1 . The
+Preprint. Under Review.
+Table 1.Acceptance length and speedup of speculative decoding.We report mean acceptance length ( τ) and decoding speedup across
+three target models using general-purpose (G) and GUI-adapted (A) drafters, with autoregressive decoding time shown in ms/turn. GUI-Ody,
+AITW, and M2Web denote GUI-Odyssey, Android in the Wild, and Mind2Web, respectively. The better result in each pair is inbold.
+GUI-Owl-1.5-8B MAI-UI-8B Qwen3-VL-8B
+GUI-Ody AITW M2Web GUI-Ody AITW M2Web GUI-Ody AITW M2Web
+MethodSpeedupτSpeedupτSpeedupτSpeedupτSpeedupτSpeedupτSpeedupτSpeedupτSpeedupτ
+AR 2133 ms 1233 ms 1911 ms 1006 ms 916 ms 1025 ms 2114 ms 1822 ms 3567 ms
+DFlash (G) 1.66×2.41 1.75×2.52 1.80×2.59 1.31×1.89 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.66×2.38 1.69×2.41 1.40×2.07 1.84×2.69 1.68×2.42
++PS-SD2.63×4.07 2.29×3.45 2.08×3.08 2.16×3.50 2.49×3.89 2.30×3.46 2.04×3.14 2.23×3.40 1.93×2.82
+Domino (G) 1.63×2.49 1.72×2.65 1.81×2.77 1.21×1.83 1.63×2.47 1.69×2.55 1.60×2.47 1.92×2.95 1.73×2.62
++PS-SD2.57×4.17 2.26×3.61 2.07×3.25 2.03×3.44 2.43×3.97 2.23×3.57 2.15×3.47 2.30×3.68 1.96×3.04
+DFlash (A) 2.79×4.25 2.16×3.15 2.13×3.16 2.59×4.23 2.86×4.35 2.75×4.11 2.62×4.00 2.36×3.56 1.87×2.72
++PS-SD3.25×5.10 2.53×3.83 2.27×3.39 2.85×4.80 3.20×5.02 2.87×4.45 2.85×4.46 2.56×3.97 2.08×3.04
+Domino (A) 2.99×4.83 2.21×3.45 2.20×3.45 2.71×4.72 3.03×4.96 2.85×4.60 2.82×4.58 2.49×4.01 1.91×2.93
++PS-SD3.35×5.55 2.52×4.04 2.32×3.66 2.89×5.14 3.24×5.42 2.97×4.85 3.01×4.96 2.67×4.35 2.08×3.23
+top-bt fraction of visual tokens with the highest attention
+scores are retained for each screenshot t. The complete
+algorithm is detailed in Algorithm 5.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models.We evaluate across three vision-language models:
+two GUI agent models, GUI-Owl-1.5-8B-Think [76]
+and MAI-UI-8B [90], and one general-purpose VLM,
+Qwen3-VL-8B-Thinking [4]. For each model, we train
+two diffusion drafters, DFlash [9] and Domino [25], in two
+stages. First, we train general-purpose (G) variants on 1.42M
+Open-PerfectBlend [34] samples for 3 epochs. We then fine-
+tune them on 16K AndroidControl [39] GUI samples for 2
+epochs to obtain GUI-adapted (A) variants. These combina-
+tions span diverse deployment scenarios and drafter training
+domains, enabling a comprehensive evaluation of PS-SD.
+Additional training details are provided in Appendix D.
+Benchmarks.We evaluate on three GUI navigation
+datasets: GUI-Odyssey [51] and AITW [59] for mobile, and
+Mind2Web [17] for web navigation. Evaluation is conducted
+offline with ground-truth screenshots and action </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>histories.
+Baselines.For speculative decoding, we compare PS-
+SD against vanilla autoregressive decoding and two block-
+diffusion speculative decoding baselines, DFlash [ 9] and
+Domino [ 25]. For visual token pruning, we compare
+against three pre-LLM pruning methods: DivPrune [2], CD-
+Pruner [85], and ZOO-Prune [31]. For a controlled compar-
+ison, all visual token pruning methods are combined with
+PS-SD. We retain 20% or 10% of historical visual tokens,
+while leaving the current screenshot unpruned.
+Metrics.For speculative decoding, we evaluate all methods
+using the mean acceptance length τ and decoding speedup
+over the autoregressive baseline. For visual token pruning,
+we report step accuracy following the evaluation protocol of
+SimpAgent [7] at matched historical pruning ratio.
+Experimental Settings.All methods are evaluated using
+SGLang 0.5.17 , with RadixAttention enabled for </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prefix
+caching, on a single NVIDIA A100 80GB GPU in BF16
+precision. We use greedy decoding (T= 0 ) for all methods
+and set the drafter block size to B= 16 . For Drafter-Guided
+Historical Pruning, we use the GUI-adapted (A) drafters, and
+set the temporal weighting parameter γ= 0.2 . Our main
+results are measured at a request concurrency of 1 and a
+maximum generation length of 2,048 tokens. We provide
+implementation details in Appendix E.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PS-SD consistently improves acceptance length and trans-
+lates to speedup.As shown in Table 1, PS-SD substantially
+increases the acceptance length of state-of-the-art diffusion
+drafters. On average, it raises acceptance length from 2.45
+to 3.50 for general-purpose drafters and from 3.95 to 4.40
+for GUI-adapted ones. In particular, PS-SD improves accep-
+tance length by up to 1.68 with Domino (G) for GUI-Owl
+on GUI-Odyssey. These gains translate directly into decod-
+ing speedup. On average, PS-SD accelerates decoding by
+35.0% over general-purpose drafters and 9.2% over GUI-
+adapted ones. Notably, it reaches up to 3.35× speedup over
+autoregressive decoding.
+GUI fine-tuning shifts the gain from actions to reasoning.
+General-purpose drafters underperform on GUI tasks due to
+training distribution mismatch, leaving them at an average
+acceptance length of 2.45. While fine-tuning on </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>52.1 55.9 44.0 59.9 60.2 48.5 51.2 64.5 42.5
+ZOO-Prune 53.3 57.2 45.6 59.7 60.7 48.9 51.8 64.4 44.0
+Drafter-Guided(DFlash) 55.3 58.147.0 61.8 61.6 49.7 52.766.1 44.1
+Drafter-Guided(Domino)55.4 58.1 47.161.6 61.6 49.752.6 66.2 44.3
+History 10%
+Current 100%
+DivPrune 52.9 55.1 45.1 59.8 60.3 48.1 51.5 63.4 43.5
+CDPruner 51.0 55.2 44.0 59.3 59.3 47.8 49.9 63.4 42.7
+ZOO-Prune 51.9 55.0 45.0 58.8 59.9 48.4 50.8 63.4 43.6
+Drafter-Guided(DFlash)54.557.3 46.7 61.0 61.4 49.151.7 65.943.9
+Drafter-Guided(Domino) 54.3 58.546.5 60.9 60.9 49.0 51.965.5 44.2
+Table 3.Phase-wise breakdown of PS-SD.Acceptance length
+improvements (∆τ) and saved verification steps per turn of PS-SD
+on GUI-Owl across reasoning (τr) and action (τa) phases.
+GUI-Ody AITW M2Web
+Methodτ r τa τr τa τr τa
+DFlash (G) 2.37 2.53 2.26 3.10 2.43 3.08
++PS-SD3.90 4.94 3.04 4.69 2.74 4.24
+∆τ(%)+64.6+95.3+34.5+51.3+12.8+37.7
+Saved steps </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>acceptance length by up to 0.72 for
+GUI-Owl and Qwen3-VL, against at most 0.21 on mobile
+benchmarks. Real-world deployments vary widely in user re-
+quests and history compaction, making per-setup fine-tuning
+infeasible. PS-SD bridges this gap without retraining.
+Drafter-guided historical pruning preserves accuracy
+when historical context is compressed.As shown in Ta-
+ble 2, drafter-guided pruning loses only 1.2 and 1.8 per-
+centage points (pp) on average at the 20% and 10% history
+retention ratios, compared with 2.3–3.2 and 3.1–3.9 pp for
+the baselines. Even with 90% of the history pruned, our
+method with Drafter-Guided Historical Pruning preserves
+96.8% of the original accuracy on average. Notably, at a 20%
+history retention ratio, Qwen3-VL with the Domino drafter
+matches its unpruned accuracy on AITW. Across all evalu-
+ated settings, both the DFlash and Domino variants rank first
+or </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ablation on Retrieval Sources.As shown in Table 4,
+both intra- and inter-episode retrieval contribute to the gain
+of SGHD. For DFlash (A), retrieving from the current
+episode raises reasoning acceptance length by 0.09–0.58
+across benchmarks. Incorporating past episodes yields a
+further 0.14–0.39. Figure 4 shows how the total gain evolves
+as history accumulates. Within an episode, the gain grows
+gradually with the number of turns as earlier turns become
+retrievable, from 0.67 at the first turn to 1.07 at the tenth on
+GUI-Odyssey. Across episodes, it rises from 0.62 in the first
+seven to about 1.1 after 200 episodes, then saturates.
+Ablation on Block Allocation.Table 5 compares different
+block allocation strategies. Retrieval-only and Drafter-only
+fill the block solely with retrieved or draft tokens. Retrieval-
+first replaces the draft branch with the retrieved continuation
+upon a suffix </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>match of at least two tokens. On the other
+hand, fixed allocation statically allocates bR block positions
+to the retrieved branch, using the best bR ∈ {1, . . . ,15}
+per benchmark. The oracle selects the optimal bR at each
+verification step given the target model&#x27;s actual output. Both
+are infeasible to achieve in real deployment. Our survival-
+guided allocation consistently outperforms all non-oracle
+baselines. Notably, it achieves 96.6–99.3% of the oracle.
+Preprint. Under Review.
+Table 4.Ablation of retrieval sources.Reasoning-phase accep-
+tance length (τr) of GUI-Owl with DFlash (G) and (A) as turns in
+the current episode and past episodes are cumulatively added.
+GUI-Ody AITW M2Web
+Source(G) (A) (G) (A) (G) (A)
+Baseline 2.37 3.85 2.26 2.49 2.43 2.74
++ Current episode 3.28 4.43 2.63 2.87 2.56 2.83
++ Past episodes 3.90 4.82 3.04 3.25 2.74 2.97
+1 4 7 10+
+T urn </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Number
+0.0
+0.5
+1.0
+Acceptance
+Length Gain
+1 100 200 300
+Episode Number
+GUI-Ody AITW M2Web
+Figure 4. τr gain of PS-SD over DFlash (A) as the number of
+current-episode turns (left) and past episodes (right) grows.
+Table 5.Ablation of block allocation strategies.Reasoning-phase
+acceptance length (τr) of GUI-Owl with DFlash (A) using B= 16
+(% of Oracle). Oracle selects the optimal split per iteration.
+Method GUI-Ody AITW M2Web
+Retrieval only 2.92 (58.5%) 2.13 (64.7%) 1.64 (54.8%)
+Drafter only 3.85 (77.2%) 2.49 (75.7%) 2.74 (91.6%)
+Retrieval first 3.32 (66.5%) 2.44 (74.2%) 1.99 (66.6%)
+Fixed allocation 4.70 (94.2%) 3.19 (97.0%) 2.95 (98.7%)
+Survival-Guided4.82(96.6%)3.25(98.8%)2.97(99.3%)
+Oracle 4.99 (100%) 3.29 (100%) 2.99 (100%)
+Ablation on Temporal Weighting.Table 6 compares uni-
+form (γ= 1 ) and decaying ( γ= 0.2 ) temporal weights
+across historical screenshots under the same history </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reten-
+tion ratio. Decaying weights improve accuracy by 0.3–0.6
+pp across all six benchmarks. While drafter attention identi-
+fies important tokens within each screenshot, temporal decay
+provides complementary gains by allocating more budget
+to recent history. This prioritises recent screenshots that are
+most relevant to the current interaction turn.
+Table 6.Ablation of temporal weighting.Step accuracy (%) of
+drafter-guided pruning (DFlash) averaged over three target models.
+We compare uniform (γ= 1 ) and decaying (γ= 0.2 ) weights at
+history retention ratios of 20% and 10%.
+GUI-Ody AITW M2Web
+History20% 10% 20% 10% 20% 10%
+Uniform (γ= 1) 56.0 55.1 61.5 61.2 46.4 46.1
+Decaying (γ= 0.2)56.6 55.7 61.9 61.5 46.9 46.6
+Joint Prefill-Decoding Speedup.SpecGUI achieves a
+higher end-to-end speedup than accelerating either stage
+alone (Figure 1c). Pruning alone yields only 1.16× as decod-
+ing </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>remains the bottleneck, whereas PS-SD reaches 1.87×,
+thereby shifting the bottleneck to prefill. Through joint opti-
+misation, SpecGUI achieves a 2.37× speedup by mitigating
+bottlenecks across both stages, outperforming DivPrune and
+DFlash alone by 104% and 34.7%, respectively.
+Resource Overhead.Table 7 shows that Phase-Specialised
+Speculative Decoding adds 7.55 ms per turn (0.36% of model
+inference time). Updating the tool-call grammar automa-
+ton during verification is the largest component. In terms
+of memory, no additional GPU allocation is required. On
+the CPU, the compiled grammar and the current-episode
+retrieval state cost 56.4 and 0.6 MB on average, while the
+past-episode corpus grows by 27.9 MB per 100 episodes.
+Since retrieval gains saturate after a few hundred episodes,
+the corpus can be bounded by retaining only recent episodes.
+Drafter-Guided Historical Pruning adds 2.54 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GPU 0 MB
+CPU
+Current episode 0.6 MB
+Past episodes 27.9 MB
+Grammar 56.4 MB
+(b)VTP methods
+Method Latency
+DivPrune 1.11(0.15%)
+CDPruner 1.84(0.25%)
+ZOO-Prune 9.42(1.25%)
+Drafter-Guided2.54(0.34%)</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our evaluation covers two GUI-specific models (GUI-
+Owl-1.5-8B-Think and MAI-UI-8B) and one general VLM
+(Qwen-3-VL-8B-Think), all at the 8B scale. Although no
+component of SpecGUI is tied to model size, changing model
+scale shifts the balance between prefill and decoding latency.
+We expect SpecGUI to remain effective across scales. Even
+when one phase dominates, speculative decoding accelerates
+generation and historical pruning reduces prefill cost.
+A second limitation concerns the scope of drafter-guided
+pruning. This mechanism relies on earlier-turn attention and
+cannot guide pre-LLM pruning of the current screenshot.
+Consequently, single-turn queries and the initial step of a
+trajectory do not benefit from visual pruning.
+In this paper, we focus on co-designing speculative decod-
+ing with visual token pruning. A natural extension is to inte-
+grate SpecGUI with other compression </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inference Setup.All evaluations run on SGLang 0.5.17
+using a single NVIDIA A100 80GB GPU in BF16 preci-
+sion. Main results are measured at request concurrency
+1, context length 32,768, and static memory fraction 0.70.
+We use greedy decoding (T= 0 , top-k=1) for both target
+models and drafters, with a maximum generation length of
+2,048 tokens. RadixAttention is enabled for prefix caching.
+LLM prefill, drafter execution, and target verification use
+the FlashInfer backend (SGLang&#x27;s A100 default), whereas
+the ViT uses sgl-kernel&#x27;s SM80 FlashAttention-3 ker-
+Preprint. Under Review.
+nel to avoid the non-Hopper Triton fallback. Episodes are
+evaluated offline with ground-truth history.
+Benchmarks and Evaluation Protocols.We evaluate on
+the GUI-Odyssey [51] v2 random split test set, as well
+as the SeeClick [ 14] splits of AITW [ 59] and pure-vision
+Mind2Web [17] following SimpAgent [ 7]. Each </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>target
+model uses its official agent prompt and action space. GUI-
+Owl adopts the X-PLUG/MobileAgent v3.5 prompts
+(mobile use and computer use) for mobile and web
+tasks. MAI-UI adopts the Tongyi-MAI/MAI-UI prompt,
+with the AndroidWorld application list replaced by web ac-
+tion definitions for Mind2Web. Qwen3-VL uses the Qwen3-
+VL cookbook mobile prompt together with the OSWorld
+web prompt and multi-turn layout.
+Following SimpAgent&#x27;s visual history setting, we retain
+up to 4 historical screenshots on GUI-Odyssey and AITW,
+and 2 on Mind2Web. For earlier turns, only the textual action
+history is kept. We report step success rate (Step SR) under
+the SimpAgent evaluation protocol, where a step succeeds if
+the predicted action type, arguments, and grounding match
+the ground truth. Specifically, each step is evaluated using
+coordinate distance on GUI-Odyssey, screen-wise action
+matching on </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All PS-SD results use the native resolution of the dataset
+screenshots, rounding them only to the 32 px token grid. We
+measure the mean acceptance lengthτ as the average number
+of accepted tokens per verification iteration across turns. For
+the reasoning-phase (τr) and action-phase (τa) acceptance
+length, each iteration is assigned to its starting phase. Decod-
+ing efficiency is reported via decoding speedup, computed
+as the ratio of pooled time per output token (TPOT) under
+autoregressive decoding to that under speculative decoding.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To ensure a fair comparison, all DGHP experiments fol-
+low the commonly adopted image preprocessing protocol of
+SimpAgent [7, 36, 79] for both historical and current screen-
+shots. Specifically, the longest edge is resized to 512 px on
+GUI-Odyssey and AITW, whereas Mind2Web crops remain
+within the default bounds. We evaluate pruning methods
+by Step SR and history retention ratio. The latter denotes
+the fraction of retained post-merger historical visual tokens
+relative to unpruned input at the same resolution. We eval-
+uate two retention ratios (20% and 10%) whilst keeping
+the current screenshot unpruned. Each DGHP run extracts
+importance scores from its own GUI-adapted (A) drafter.
+All three baselines, including DivPrune [ 2], CD-
+Pruner [85], and ZOO-Prune [31], are evaluated under the
+same history retention ratios. For a controlled comparison,
+all visual token pruning methods are </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +525,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

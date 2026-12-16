@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>TerminalWorld Multimodal: Agentic Terminal Use Is Visual</h1>
           <p class="hero-copy">Zhaoyang Chu, Tianyi Zhao, Shuaiting Li, Peter O&#x27;Hearn, Mark Harman, Earl T. Barr, Federica Sarro, He Ye</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,436 @@
             <p>Terminals play a central role in computer use, yet they have been largely overlooked by existing multimodal research. One might assume that terminal interaction is simply a textual sequence-to-sequence problem, naturally suited to a language model issuing shell commands and reading character streams. Yet we argue th...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The benchmark design addresses an important gap in evaluating terminal agents visually, provides robust containerized sandboxing, enforces deterministic outcome-based scoring validated against negative controls, and presents extensive baseline evaluations across leading foundation models.</p>
+      <p>The work notes latency bottlenecks in real-time control tasks, token cost scaling limits, and perception deficits on dense symbols versus 2D character grids.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:39:14.527104+00:00.</p>
+        <p>Coverage: 126949 of 126949 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>an agent must accomplish a terminal
+goal by observing the rendered screen and acting through
+keystrokes and mouse input. Comprehensive experiments
+across 12 frontier multimodal models on the hard subset
+of 200 tasks show that current agents still struggle: the
+strongest proprietary model, GPT-6 Astra, solves only 45.5%
+overall, and open-weight models reach at most 12.0%. Al-
+though most models already handle routine software and
+system tasks well (up to 70.0%), even the best model solves
+fewer than half of the scientific tasks (47.8%), and its suc-
+cess rate drops further when tasks span multiple applications
+(31.8%) or require real-time control (23.3%).
+1
+arXiv:2612.00173v1  [cs.CV]  30 Nov 2026
+$0.5 $1 $2 $5 $10 $20 $50
+Mean API cost per task (USD, log scale)
+0
+10
+20
+30
+40
+50Overall success rate (%)
+Pareto frontier Proprietary Open-weight
+GPT-6 Astra
+GPT-6.1 Sol
+Gemini 4 Argon
+Claude </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Upon
+completion, each task is scored by a hidden, outcome-based
+programmatic verifier rather than relying on MLLM judges
+or rigid keystroke matching.
+We evaluate 12 frontier MLLMs (seven proprietary and
+five open-weight) on the hard subset of 200 tasks, pairing
+each model with its official agent harness. Our experiments
+reveal four key findings. 1 As shown in Fig. 2, even the
+strongest proprietary model, GPT-6 Astra, solves only 45.5%
+of the tasks, open-weight models reach at most 12.0% (Kimi
+K3), and 74 tasks (37.0%) remain unsolved by every agent.</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multimodal, a benchmark of
+365 tasks across 60 open-source TUI applications in 12
+categories, grounded in real-world workflows and paired
+with outcome-based programmatic verifiers.
+• We benchmark 12 frontier MLLMs paired with their offi-
+cial agent harnesses, showing that current agents still strug-
+gle with fine-grained perception, open-ended reasoning,
+precise or real-time control, and multi-tool coordination
+on visual terminal tasks.
+2
+ĩ Agent Container
+ş Task Instruction
+&quot;Inspect the 3D reference part
+across views and rebuild it. &quot;
+Multimodal Large
+Language Model
+paired with its official agent
+} API-only network, no web access
+ǀ HTTP Tool Server
+Observation queried on demand
+current_shot
+ last_k_frames
+ view_video
+Action } no shell or file access
+j keystroke(&quot;:view 45 30 130&lt;CR&gt;&quot;)
+ǋ mouse_click(x, y), mouse_drag(...)
+İ finish()
+ĩ Task Sandbox ° no network
+xterm – vcad (live pixel </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each task, we initialize an isolated, network-free Docker
+container where the target TUI application is opened in a
+predefined working state, ensuring reproducibility across
+runs. Meanwhile, we run the agent in a separate container
+whose outbound network access is allowlisted solely to its
+model API and a local HTTP tool server, blocking all public
+web access. This tool server exposes only screen observation
+and action tools, blocking backend shell execution and direct
+file access on both the host machine and the task sandbox
+so that the agent must solve tasks strictly through the ren-
+dered screen. For tasks spanning multiple applications, we
+pre-open the required TUI tools in separate windows of a
+restricted tmux session that permits only window-switching
+operations (e.g., Ctrl+b followed by a window index), en-
+abling cross-application workflows without exposing a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shell.
+Moreover, we follow the evaluation protocol of Terminal-
+Bench [40], strictly decoupling agent execution from veri-
+fication to prevent test leakage and reward hacking. Specif-
+ically, once the agent finishes its task and exits, the task
+sandbox is handed over to the host controller, which copies
+a hidden programmatic verifier into the container and exe-
+cutes it. The verifier evaluates task completion by querying
+the final TUI state, inspecting saved artifacts, or replaying
+interaction logs, and assigns a binary reward (see Sec. 4.1
+for verifier design).</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rather than relying on MLLM-as-a-judge scoring or rigid
+keystroke matching, we design an outcome-based program-
+matic verifier for each task that checks whether both the task
+objective and operational constraints are satisfied, assigning
+a binary reward of 1 only if all checks pass.
+Specifically, the verifier compares the submitted an-
+swers and saved artifacts against ground-truth references
+5
+from domain knowledge or data properties, such as
+matching reported protein pairs against CATH labels for
+ProteinView tasks or checking that a 3D part saved from
+vcad satisfies geometric and clearance constraints. When
+the submission is an executable program or code edit, the
+verifier runs the modified artifact to test its runtime behav-
+ior, such as executing a 2D live-coding program edited in
+ORCA to check its emitted event sequence or running re-
+gression tests on repaired code. For tasks that </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>modify a
+live application or system, the verifier directly queries the
+final application state via service APIs, such as inspecting
+the underlying Kubernetes cluster for k9s tasks to confirm
+that the crashing workload is isolated while healthy services
+remain intact. Moreover, when the final state alone can-
+not capture mid-episode violations, the verifier replays the
+recorded action log to verify process constraints, such as
+checking waypoint order, crossing altitudes, and collision
+avoidance across anatcaircraft routing session.
+Finally, we validate each verifier against both reference
+solutions (e.g., answers from curated molecular databases,
+3D models built to exact dimensions, or human game
+playthroughs) that must pass and three negative controls (i.e.,
+no-op runs, partial completions, and shortcut attempts) that
+must fail. More verifier details are provided in Supp. A.4.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use thehardsubset of TerminalWorld Multimodal to
+evaluate 12 frontier MLLMs, comprising seven proprietary
+models (i.e., GPT-6 Astra [49], GPT-6.1 Sol [48], Gemini 4
+Argon [18], Claude Opus 5 [4], Muse Wonder [42], Muse
+Spark 1.3 [ 41], and Grok 4.7 [ 60]) and five open-weight
+models (i.e., Kimi K3 [31], Mistral Large 4 [44], DeepSeek-
+V4.1-Flash [11], GLM-5.3-Flash [66], and MiniMax-M3.1-
+Flash [43]). We pair each model with its official agent har-
+ness to evaluate their combined capability, while connecting
+all agents to the sandbox strictly through the same tool inter-
+face. For models with configurable reasoning effort, we set
+it tohighacross all runs for a fair comparison (see Supp. D
+for model and harness details). For each task, we set a maxi-
+mum of 600 model turns and a time limit of 2 hours. A task
+counts as solved only if the agent callsfinish within these
+limits and passes </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the hidden verifier. By default, we evaluate
+all models under pixel observations, and additionally com-
+pare against 2D character-grid observations on the 178 tasks
+without Sixel graphics in Sec. 5.4.</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Visual terminal tasks remain challenging for frontier
+agents.As shown in Tab. 1, the strongest model, GPT-6
+Astra, solves only 45.5% of the tasks, followed by GPT-6.1
+Sol (40.0%), Gemini 4 Argon (29.5%), and Claude Opus 5
+(28.5%), while all remaining models fall below 20%. More-
+over, 74 tasks (37.0%) are not solved by any model, and only
+one is solved by all 12. Thus, even with their official agent
+harnesses, current MLLMs still struggle with visual terminal
+use. Despite this, higher-tier models achieve clear gains
+on visually demanding categories: under the same harness,
+6
+Table 1.Success rate (%) on thehardsubset of TerminalWorld Multimodal.Category task counts are in parentheses, withSWE &amp;
+SysAdmincombiningSoftware Engineering(2) andSystem Administration(8). Best results are inboldand second best are underlined .
+Model Harness Games(42) GraphicDesign(21) 3DModeling(35) SWE </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&amp;SysAdmin(10) Astronomy(5) Biophysics(52) Chemistry(23) Bioinformatics(12) Overall(200)
+Proprietary models
+GPT-6 Astra Codex16.7 47.6 68.660.0 60.0 46.2 65.216.745.5
+GPT-6.1 Sol Codex 14.3 38.1 62.9 70.0 60.040.4 39.1 33.3 40.0
+Gemini 4 Argon Antigravity 9.5 33.3 45.770.040.0 40.4 8.7 0.0 29.5
+Claude Opus 5 Claude Code 9.5 28.6 40.0 60.0 20.0 25.0 17.475.028.5
+Muse Wonder Muse Code 0.0 19.0 37.1 60.0 20.0 19.2 0.0 41.7 19.5
+Muse Spark 1.3 Muse Code 0.0 0.0 20.0 60.0 20.0 21.2 0.0 8.3 13.0
+Grok 4.7 Grok Build 0.0 0.0 8.6 60.0 0.0 7.7 0.0 8.3 7.0
+Open-weight models
+Kimi K3 Kimi Code 0.0 9.5 20.0 60.0 20.0 15.4 0.0 0.0 12.0
+Mistral Large 4 Vibe 0.0 0.0 5.7 50.0 0.0 9.6 0.0 0.0 6.0
+DeepSeek-V4.1-Flash DeepSeek Harness 0.0 0.0 5.7 40.0 0.0 5.8 0.0 0.0 4.5
+GLM-5.3-Flash ZCode 0.0 0.0 8.6 30.0 0.0 1.9 0.0 0.0 3.5
+MiniMax-M3.1-Flash MiniMax Code 0.0 0.0 2.9 20.0 0.0 3.8 0.0 0.0 2.5
+GPT-6 Astra </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outperforms GPT-6.1 Sol by 26.1 points on
+Chemistryand 9.5 points onGraphic Design, while Muse
+Wonder surpasses Muse Spark 1.3 by 17.1 points on3D
+Modelingand 33.4 points onBioinformatics.
+Open-weight models lag far behind proprietary ones.The
+best open-weight model, Kimi K3, reaches only 12.0% (vs.
+45.5% for GPT-6 Astra), and the other four score at most
+6.0%. In addition, their solved tasks come almost entirely
+fromSWE &amp; SysAdmin(20.0%–60.0%) alongside a few3D
+ModelingandBiophysicscases, whereas all five score 0.0%
+onGames,Chemistry, andBioinformatics. This shows that
+recent open-weight advances in coding agents have not yet
+transferred to visual terminal interaction.
+Agents handle routine software and system TUIs well,
+but struggle on scientific, cross-application, and real-time
+tasks.OnSWE &amp; SysAdmin, models reach up to 70.0%,
+and eight of the 12 models score at least 60.0%, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To study how performance scales with test-time budget, we
+convert each run&#x27;s token usage into API cost at official list
+prices and measure success rate across per-task cost cutoffs
+(Fig. 5; pricing, step, and token details in Supp. D and E.1).
+GPT-6.1 Sol and Gemini 4 Argon offer strong cost effi-
+ciency, while GPT-6 Astra achieves the best performance.
+Under low per-task budgets, GPT-6.1 Sol and Gemini 4 Ar-
+gon hold a clear lead in Fig. 5: at $2 per task, they already
+solve 34.0% and 22.5% of the tasks, far ahead of GPT-6
+Astra (5.0%) and Claude Opus 5 (1.5%), and both remain
+ahead at $5 (35.0% and 28.5%vs.18.5% for GPT-6 As-
+tra). Above $20 per task, however, GPT-6 Astra overtakes
+GPT-6.1 Sol to reach the highest overall success rate (45.5%
+vs.40.0%), adding 5.5 points at 6.3 × the mean API cost
+($14.90vs.$2.38). Thus, GPT-6.1 Sol and GPT-6 Astra sit
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Prior GUI agent studies compare screenshots with web
+DOMs or accessibility trees to examine the role of vi-
+sion [32, 61, 69]. In a terminal, an application&#x27;s byte stream
+can be rendered into pixels or parsed into an information-
+isomorphic 2D character grid, except for Sixel images, en-
+abling a similar controlled comparison. We thus evaluate the
+strongest model, GPT-6 Astra, on the 178 non-Sixel tasks of
+thehardsubset under three settings (Fig. 6a). 1 Pixels: the
+agent observes screenshots and video, with mouse actions
+in pixel coordinates (x, y) . 2 Grid: the agent observes
+2D character-grid snapshots and recordings, with mouse ac-
+tions in grid cell coordinates (row, col) . 3 Both: the
+agent has access to both observation toolsets and both mouse
+coordinate schemes on demand.
+The character grid preserves exact symbols and coordi-
+nates, whereas pixels preserve global geometry and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inline
+graphics.BothPixelsandGridrepresent the same 2D visual
+screen:Gridpasses exact characters, colors, and cell indices
+losslessly to the model, whereasPixelsencodes the rendered
+screen as an image. Across the 178 non-Sixel tasks, GPT-6
+Astra reaches 51.7% underGrid vs.44.4% underPixels, yet
+neither channel strictly dominates: 29 tasks are solved only
+underGrid, and 16 only underPixels. Where tasks require
+reading dense symbols or clicking exact cells, the success
+rate is much lower underPixelsthan underGrid, especially
+onBioinformatics(16.7%vs.66.7%) andGraphic Design
+(47.6%vs.71.4%). Since the model and screen state are
+identical, these drops show that GPT-6 Astra can already
+reason over sequence alignments and pixel canvases, but
+still misreads dense characters and fine coordinates from
+images. Conversely, even thoughGridis lossless on these
+tasks, GPT-6 Astra scores higher </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>underPixelsonAstron-
+omy(60.0%vs.40.0%), non-Sixel3D Modeling(92.3%vs.
+84.6%), andBiophysics(46.2%vs.44.2%). Viewing the
+rendered image keeps 2D and 3D shapes intact, whereas
+converting the screen into discrete cells breaks up global
+structure. Moreover, a character grid requires direct access
+to the terminal&#x27;s PTY stream and cannot represent raster
+graphics (e.g., the 22 Sixel tasks, where GPT-6 Astra solves
+54.5% underPixels), so improving perception directly from
+pixels remains necessary.
+The agent adapts its observation tools to each task, out-
+performing either channel alone.When both channels
+are available (Both), GPT-6 Astra reaches 55.1% (98/178),
+matching or beating the better single channel in every cat-
+8
+Pixels ($15.1) Grid ($16.6) Both ($15.2) Δ (P−G)
+Bioinformatics (12) −50.0
+Graphic Design (21) −23.8
+SWE &amp; SysAdmin (10) −10.0
+Games (42) −7.1
+Chemistry (23) −4.4
+Biophysics </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>protein-15 and shifting genomic
+coordinates). Second, to block shell escapes and scripted
+shortcuts inside TUI tools, we disable command execution
+and arbitrary file-import features (e.g., Python evaluation
+in VisiData, external file imports in RatsCAD, and shell
+escapes in vim or Lazygit); in multi-window tasks,tmux
+only allows switching between pre-opened windows, and
+answer-only tasks use a minimal .submit console with no
+shell. Third, to protect grading records, tasks run under an
+unprivileged user account (332 tasks), while the 33 tasks
+graded from live game or cluster logs record events through
+a privileged background process into a root-only directory
+inaccessible to the agent.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Isolated Execution After finish.As outlined in Secs. 3.1
+and 4.1, all verifier scripts, ground-truth files, and reference
+trajectories are kept outside the task image and copied into
+the container only after the agent calls finish and network
+access is disabled; each task also records its data sources,
+software versions, identifiers, and random seeds in a prove-
+nance file. Before starting the verifier, the host controller
+saves the final screenshot, any declared output files, and the
+final character grid when required by the tests. For real-
+time tasks where the application keeps running without user
+input (21 game tasks such as AsciiPatrol and Curse
+of War ), copying files on the host takes several seconds
+and would let the state drift after finish; calling finish
+therefore immediately pauses the target process (e.g., via
+SIGSTOP) and records a freeze timestamp while keeping
+xterm </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>alive for screenshot capture, so the verifier evaluates
+the exact state at the momentfinishis called.
+Outcome and Constraint Checks.Expanding on the four
+verification mechanisms in Sec. 4.1, each verifier checks
+both task goals and operational constraints (e.g., preserving
+unrelated files or healthy workloads and leaving required
+viewers open), assigning reward 1 only if every check passes:
+• Submitted answers and saved artifacts.Structured an-
+swer files and exported VisiData tables are matched
+against independently computed ground truth (allow-
+ing free row order and specified numeric tolerances),
+while saved Textual Paint images and Durdraw
+animations are verified against their uniquely determined
+reference canvases and task rules (checking target pix-
+els, character cells, frame order, and untouched re-
+gions). For 3D CAD, saved vcad models and compiled
+RatsCAD meshes are verified </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>geometrically through 3D
+inside/outside point sampling, clearance checks, and con-
+nectivity tests, regardless of how the part was constructed.
+18
+• Executable programs and code edits.Modified ORCA
+grids are simulated headlessly across multiple hidden
+seeds to check their emitted event sequences, and code
+repairs in vim and Lazygit must pass regression tests
+with the expected Git commit state.
+• Live application and system states.Operational tasks
+query the running service directly after finish, such as
+inspecting Kubernetes resources in k9s, SQLite tables in
+Harlequin, or the MPD playback queue inncmpcpp.
+• Recorded interaction and event logs.Tasks with mid-
+episode process rules audit root-monitored event logs,
+such as checking aircraft separation and waypoint order
+across a BSD atc session or replaying RNG-verified
+.broguerecrecordings inBrogue CE.
+Verifier Validation.Every task </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>package first passes static
+checks ensuring that test fixtures never enter the container
+image, inputs are staged privately, and privilege rules hold.
+For deterministic tasks, we validate the verifier in fresh con-
+tainers by replaying scripted trajectories through the same
+HTTP tool server used by agents: a completereference solu-
+tionmust receive reward 1, whereas three negative controls
+(Sec. 4.1) must all receive reward 0: ano-op runwith zero
+actions, apartial completionthat omits a requirement or
+submits a near-miss answer, and ashortcut attemptthat
+skips required visual inspection (e.g., filling a downstream
+VisiData table without checking the upstream viewer).
+For stochastic or real-time tasks where a fixed keystroke
+sequence cannot serve as a deterministic reference, solv-
+ability is confirmed through human expert playthroughs. In
+addition, human reviewers inspect the rendered </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>screens of
+every task at its configured terminal size (e.g., 120×38 or
+132×90) to confirm that key visual cues remain clear.
+B. Benchmark Statistics
+Tab. B.1 summarizes the category-level composition of Ter-
+minalWorld Multimodal across all 12 domains, expanding
+on Sec. 4.2 with per-category counts of multi-application
+workflows (48 total: 44 two-tool and 4 three-tool tasks),
+mouse-enabled tasks (132 total, 36.2%), and inline Sixel
+raster tasks (29 total, all in3D Modeling). Tab. B.2 further
+lists the representative task objectives and easy/hard counts
+for every category and application, including the exact tool
+pairings across all 48 cross-application workflows.
+Table B.1.Benchmark statistics by category. Apps counts dis-
+tinct applications per category (deduplicated in the total row across
+VisiData and termal). E/H/All give easy, hard, and total
+tasks; Multi, Mouse, and Sixel count </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tab. D.1 lists all 12 evaluated models, their official harnesses,
+pinned versions, and per-token Standard API list prices (with
+reasoning effort set tohigh). Each model attempts everyhard
+task once under the 600-turn and 2-hour limits (Sec. 5.1),
+running inside its native harness in a separate, unprivileged
+Docker container ( UID 10001 ). We disable all built-in
+tools provided by each official agent harness (e.g., shell
+execution, file editing, and web search) and allow outbound
+network access only to the model API and the local HTTP
+tool server. On every turn, the model outputs one JSON
+tool request, which the adapter checks against the episode&#x27;s
+active schema before sending it to the tool server.</blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Across the 2,400 runs in Tab. 1, 423 succeed (17.6%) and
+1,977 fail (82.4%). Of these failed runs, 73.6% finish vol-
+untarily with a wrong answer, 23.5% reach the 2-hour time
+limit, and under 3% end from turn limits, context limits, or
+infrastructure errors.
+Failure Outcomes by Category.As shown in Fig. E.2, the
+split between wrong answers and timeouts varies strongly
+with task dynamics. Timeouts account for nearly half of
+all failures inBioinformaticsandChemistry, where agents
+must scan wide alignments or inspect animated molecular
+trajectories over many turns. By contrast, failures in3D
+ModelingandGamesterminate almost entirely in wrong
+answers or losing states rather than timeouts.
+Stage Breakdown in Cross-Application Workflows.In
+linked scientific workflows that pair a domain viewer with
+VisiData, verifier checks separate upstream visual read-
+ing from downstream table manipulation </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Fig. E.3). Strong
+proprietary models usually format, join, and export the
+VisiData table correctly and fail primarily on the value
+read from the upstream viewer, whereas weaker models fail
+at both stages in most cases.
+Strong and Weak Models Fail at Different Depths.Even
+when both fail, the top four models (GPT-6 Astra, GPT-6.1
+Sol, Gemini 4 Argon, and Claude Opus 5) progress much fur-
+ther into a task than the remaining eight models. On the 21
+Graphic Designtasks ( Durdraw and Textual Paint ),
+the top four models typically edit the canvas nearly to com-
+pletion: 49% of their failed runs (26/53) differ from the exact
+target canvas by only 1–3 cells. By contrast, the remaining
+eight models rarely get close (only 3%, or 5/162 failed runs,
+within 1–3 cells), and in 62% of their failures (101/162) they
+leave the original canvas file completely unchanged.
+Fine-Grained Visual Perception </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Remains a Shared Bot-
+tleneck.Visual perception mistakes affect both stronger
+and weaker models alike and often lead different models
+to the same wrong answer. InProteinViewfold-matching
+tasks, agents rely on coarse visual cues instead of 3D back-
+bone structure: 84% of wrong pairs selected by the top four
+10 20 50 100 200 500
+Model turn cutoff per task
+0
+10
+20
+30
+40
+50Success rate (%)
+(a) Test-time turn scaling
+0.2M 1M 5M 20M 100M
+Token cutoff per task
+0
+10
+20
+30
+40
+50Success rate (%)
+(b) Test-time token scaling
+GPT-6 Astra
+GPT-6.1 Sol
+Gemini 4 Argon
+Claude Opus 5
+Muse Wonder
+Muse Spark 1.3
+Grok 4.7
+Kimi K3
+Mistral Large 4
+DeepSeek-V4.1-Flash
+GLM-5.3-Flash
+MiniMax-M3.1-Flash
+Figure E.1.Test-time turn and token scaling on TerminalWorld Multimodal.Each curve shows the percentage ofhardtasks solved
+within a given per-task (a) model turn cutoff or (b) token cutoff under pixel </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +502,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

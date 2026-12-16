@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
+          <h1>ArtRL: Adaptively Rewriting Tasks Online for Agentic RL</h1>
+          <p class="hero-copy">Yichuan Wang, Zhifei Li, Fangzhou Zhao, Jiacheng Zhu, Shuhua Yu, Tianyu Liu, Davide Italiano, Ravi Netravali, Tri Dao, Alex Dimakis, Ion Stoica, Matei Zaharia, Joseph E. Gonzalez</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.21970v1">Open paper</a>
+            <a class="paper-detail-link" href="artrl-adaptively-rewriting-tasks-online-for-agentic-rl-c5e6d4d7.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Yichuan Wang, Zhifei Li, Fangzhou Zhao, Jiacheng Zhu, Shuhua Yu, Tianyu Liu, Davide Italiano, Ravi Netravali, Tri Dao, Alex Dimakis, Ion Stoica, Matei Zaharia, Joseph E. Gonzalez</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-14</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-14</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.21970">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Agentic AI, Agentic memory, Continual learning, Reinforcement learning, Self-improving AI</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Agentic reinforcement learning (RL) on long-horizon tasks is now a key stage of LLM training. As the policy improves, more fixed tasks become trivially solved, while those out of reach stay unsolved; neither provides a learning signal, and performance plateaus. We introduce ArtRL (Adaptively Rewriting Tasks Online f...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Assessment inconclusive</h2>
+      <p>ArtRL represents a significant and well-executed contribution to agentic curriculum RL, featuring sound system engineering, rigorous decontamination protocols, and consistent improvements across independent external benchmarks.</p>
+      <p>The authors document the requirement for capable coding agents to perform rewrites, reliance on API inference overhead, and the absence of scaling into truly unlimited synthetic data regimes.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:23:48.053298+00:00.</p>
+        <p>Coverage: 150278 of 150278 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ArtRL: Adaptively Rewriting Tasks Online for Agentic RL
+Yichuan Wang1,2,∗,Zhifei Li 3,∗,Fangzhou Zhao 1,∗,Jiacheng Zhu 2,Shuhua Yu 2,Tianyu Liu 2,Davide Italiano 2,
+Ravi Netravali3,Tri Dao 3,Alex Dimakis 1,Ion Stoica 1,Matei Zaharia 1,Joseph E. Gonzalez 1
+1UC Berkeley,2Meta Superintelligence Labs,3Princeton University,∗Equal contribution
+Agentic reinforcement learning (RL) on long-horizon tasks, such as operating a terminal, has become
+a critical stage of LLM training. As the policy improves, a growing share of its fixed training tasks
+become trivially solved, while those beyond its reach remain unsolved; neither provides a learning
+signal,andperformanceplateaus. WeintroduceArtRL(AdaptivelyRewritingTasksOnlineforAgentic
+RL), a new RL paradigm in which every training task adapts its difficulty to the policy&#x27;s current </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ability.
+Whenataskyieldsnolearningsignal,acodingagentreadsitsrolloutsandrewritesit,freelyeditingthe
+instruction, environment, reference solution, and verifier. However, creating high-quality tasks online
+is hard: each rewrite must exercise a real skill rather than a surface change, match the policy&#x27;s current
+ability, and remain correctly graded, all without stalling training. ArtRL meets these requirements
+with four designs.Trace-guided task rewritinguses the rollouts to guide each edit: it adds guidance or
+scaffolding where failing attempts get stuck, and real domain requirements or interdependent steps
+where every attempt passes easily.Two-level task memory, spanning each task&#x27;s revision history and the
+policy&#x27;sresultsonothertasks,calibrateseachrevision&#x27;sdifficultytothepolicy.Decoupledverificationhas
+asecondagentwritetheverifierwithoutseeingthereferencesolution, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>soitcheckswhattheinstruction
+asksfor,nothowthatsolutiondoesit. Withasynchronoustaskrefresh,thelooprunsalongsideastandard
+RL engine, adding zero wall-clock time to training. With RL alone (no SFT) on only1,235 screened
+seed tasks, ArtRL lifts Qwen3.5-9B from 22.2% to 40.2% on Terminal-Bench 2.1, more than doubling
+the gain of RL on fixed tasks (31.0%) and setting a new open-source state of the art at this scale with
+over 4×the gain of Tmax-9B, trained on 15K tasks (26.5%). On 35B-A3B and 122B-A10B, it climbs from
+31.7% and 42.9% to 46.1% and 56.0%, while fixed tasks stall at 39.6% and 50.8%. The gains transfer to
+held-out coding, enterprise, and other benchmarks and to unseen harnesses, and the policy hacks less
+than all baselines on a reward-hacking benchmark. More broadly, ArtRL turns training data from a
+fixed input into a living part of the learning loop: AI agents rewrite the tasks </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks bound
+how far training can push the policy.
+We proposeArtRL(AdaptivelyRewritingTasks Online for AgenticRL), a new RL paradigm in which every
+training task adapts its difficulty to the policy&#x27;s ability during the training process (Figure 1). Specifically,
+when every rollout of a task fails or every rollout succeeds, the task gives the policy no gradient. ArtRL then
+hands these rollouts to a coding agent, which rewrites the task, freely editing its instruction, environment,
+reference solution, and verifier. Its goal is to create a valid new task that exercises a real skill and sits at the
+boundary of the policy&#x27;s current agentic capability, so the policy again gets a learning signal. Once complete,
+the new task replaces the old one in the training set, keeping the training set size fixed.
+However, creating high-quality tasks online is hard: each rewrite must exercise a real skill </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory
+records each task&#x27;s revision history and the policy&#x27;s results on other tasks, and uses both to decide how far
+to move difficulty. The history shows whether past edits fell short or overshot, and results on other tasks
+anchor each edit to the policy&#x27;s current ability; together, they keep revisions at moderate difficulty.Decoupled
+verificationhas a second coding agent, the verifier author, write the verifier without seeing the reference
+solution, so the verifier checks what the instruction requires rather than what that solution happens to do.
+If the reference solution fails the new verifier, the revision loops back to the two agents for repair and is
+discardedifitstillfails,sobrokentasksneverentertraining.Asynchronous task refreshoverlapstaskrewriting
+with RL training, so ArtRL adds no wall-clock overhead to training.
+With RL alone (no SFT) on only1,235 seed tasks that we cleaned </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from CalibForge (AweAI Team, 2026; Meng
+et al., 2026), ArtRL lifts Qwen3.5-9B from 22.2% to 40.2% on Terminal-Bench 2.1, more than doubling the gain
+of RL on a fixed training set (Fixed-task RL, 31.0%; §5.2). This sets a new open-source state of the art at the 9B
+scale, 13.7 points above Tmax-9B trained on 15K tasks (26.5%), with over4× its gain. On Qwen3.5-35B-A3B
+and Qwen3.5-122B-A10B, it climbs from 31.7% and 42.9% to 46.1% and 56.0%, while Fixed-task RL stalls at
+39.6% and 50.8%. The gains also generalize beyond terminal tasks to other agentic domains, such as coding
+(SWE-bench Pro V2) and enterprise workflows (AutomationBench), as well as to four agent harnesses unseen
+in training (+5.2 to +10.8 points over Fixed-task RL; §5.3). On a reward-hacking benchmark, the trained policy
+also hacks less than all baselines while keeping the highest honest pass rate (§5.3).
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Only mixed groups give a learning signal.Foreachtask,thepolicy 𝜋𝜃 samples𝑘 attemptswithrewards 𝑅𝑖∈{0,1} ,
+and group-relative advantage estimation (Shao et al., 2024) normalizes each reward within its group:
+ˆ𝐴𝑖 = 𝑅𝑖−mean(𝑅 1,...,𝑅 𝑘)std(𝑅1,...,𝑅 𝑘)+𝜖 .
+If all attempts pass or all fail, everyˆ𝐴𝑖 is zero; only amixedgroup, where the attempts disagree, moves the
+policy. At solve probability𝑝, a group is mixed with probability1−𝑝 𝑘−(1−𝑝) 𝑘, which peaks at𝑝=1/2
+(Foster et al., 2025; Bae et al., 2025); PPO and other policy-gradient methods also lose signal near𝑝=0 and 1
+(Appendix E). Which tasks are mixed depends on the policy, which changes during training. We therefore
+aim to adapt the tasks along with the policy, so that its attempts keep disagreeing throughout training.
+Executable tasks.RLtrainingsamplesfromafixed-sizetrainingsetofexecutabletasks 𝑥=(𝐸,𝐼,𝑉,𝑆) (Merrill
+et al., 2026). The </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We builddecoupled verificationso that each revision isvalid: its verifier𝑉 checks every key step that the
+instruction𝐼 requires, neither too loosely nor too strictly. A loose𝑉 passes attempts that skip a required step.
+A strict𝑉 checks details that𝐼 leaves open, such as an exact error message, so it fails attempts that solve the
+task but make a different reasonable choice, turning learnable tasks into all-fail groups. Such checks are
+common: in building SWE-bench Verified, annotators flagged61.1% of the tasks they reviewed for tests that
+may reject valid solutions (Chowdhury et al., 2024). In one, the test requires a warning message to match the
+reference fix word for word, though the issue never gives that wording. If one agent writes both the task and
+theverifier,thesharedcontextinvitesshortcuts,sinceLLMsdonotreliablyaudittheirownwork(Zhongetal.,
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training waits
+later draw
+plug-in API
+Synchronous
+rewrite
+ArtRL
+versioned training set
+5×
+faster
+task-refresh
+workers
+observe(group) serve()
+Figure 3 Training never waits for a rewrite.Top: with synchronous rewrites, training stops for each rewrite, so the same
+steps take far longer. Bottom: ArtRL runs the rewrites in parallel beside the trainer.
+2026). Knowing its own reference solution𝑆, the agent may loosen𝑉 until𝑆 passes, or make𝑉 check choices
+that only𝑆 happens to make (Yao et al., 2026); having seen an all-pass group, where every attempt passed, it
+may write𝑉to reject the specific code those attempts used instead of checking the required behavior.
+Isolated verifier authoring.ArtRL isolates verifier authoring from task editing (Figure 2). The task author
+writes the revised environment𝐸, instruction𝐼, and reference solution𝑆. A separate verifier author writes
+the new𝑉 from only𝐸, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the revised𝐼, and the prior verifier, never seeing𝑆, the policy&#x27;s attempts, or either
+memory. This separation stops the task author from loosening𝑉; hiding𝑆 keeps𝑉 from checking choices
+only𝑆makes, and hiding the attempts and memories keeps it from rejecting the code of all-pass attempts.
+Acceptance checks.A revision enters training only after passing two acceptance checks common in coding
+and terminal benchmarks (Merrill et al., 2026; Jain et al., 2025; Li et al., 2026). In a fresh container of the
+rebuilt environment,𝑆 must pass𝑉 and an untouched workspace must fail𝑉 (Figure 2, bottom). A passing𝑆
+shows that the task is solvable and that𝑉, written without seeing𝑆, accepts a correct solution.
+Repair loop.When 𝑆 fails𝑉, or an untouched workspace passes𝑉, the two authors take turns repairing their
+files, and this back-and-forth runs at most two rounds; each sees only the failing check </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training never waits for a rewrite. Researching, editing, and verifying a task takes13minutes at the median
+and 28atthe90thpercentile, longerthana 7-minutetrainingstep, sorewritinginsidethetrainingloopwould
+stallRL(Figure3,top). Arewrittentask,however,isneededonlywhentrainingdrawsitagain,aboutonceper
+epoch: an accepted revision is first drawn a median of39steps later (Appendix B.1), so its rewrite, a few steps
+long, is done well before the task comes back. ArtRL therefore runs task-refresh workers asynchronously
+alongside the trainer (Figure 3, bottom), coupled only through a signal queue and a versioned training set on
+disk (Appendix B.1); until a new revision is published, training continues on the task&#x27;s current version. Each
+worker takes one signal through the task author, the verifier author, and the repair loop. The signal queue
+absorbs bursts when all-pass or all-fail groups </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and training data.We train three post-trained Qwen3.5 policies (Qwen Team, 2026) with RL alone
+(no SFT): dense Qwen3.5-9B and mixture-of-experts Qwen3.5-35B-A3B and Qwen3.5-122B-A10B. Each run
+starts from only1,235 seed tasks from CalibForge (AweAI Team, 2026; Meng et al., 2026), selected after our
+data-cleaning pipeline removes broken and low-quality tasks (Appendix D); neither the seed tasks nor any
+online-rewritten task has a 13-gram overlap with any of our evaluation suites.
+Baseline and RL setup.WecompareArtRLwithFixed-task RL,whichtrainsonthefixedseedsandisotherwise
+identical. We also compare with RL on offline-filtered seeds and with an open-source terminal agent
+post-trained from the same base model (§5.2). ArtRL and Fixed-task RL train in the Terminus-2 harness
+(Merrill et al., 2026) with a 92K-token context, on an asynchronous RL pipeline we built from scratch </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(details
+in Appendix B) on TorchTitan (Liang et al., 2025) and vLLM (Kwon et al., 2023). The reward is binary, 1 if the
+verifier passes and 0 otherwise; Appendix C details how corner cases are scored. ArtRL&#x27;s coding agents are
+Claude Opus 5.5 in Claude Code by default (§5.5).
+Evaluation benchmarks and metrics.Every 25 steps, we sample 5 attempts on each of the89 Terminal-
+Bench 2.1 tasks and report mean success (avg@5) alongside task coverage (pass@5). To test transfer beyond
+terminal tasks, we evaluate trained checkpoints on held-out benchmarks, including repository-level software
+engineeringinSWE-benchProV2(Dengetal.,2026)andenterpriseworkflowsinAutomationBench(Shepard
+and Salimans, 2026), and under four agent harnesses unseen in training (§5.3). We also measure reward
+hacking on Impossible-LiveCodeBench (Zhong et al., 2026). Appendix L details all evaluation protocols.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ArtRL keeps improving after Fixed-task RL saturates.Acrossallthreemodelsizes,ArtRLoutperformsFixed-task
+RL (Figure 4). On Qwen3.5-9B, Fixed-task RL stalls on its mastered seeds and ends at31.0%, whereas ArtRL
+keepsclimbingto 40.2%,morethandoublingFixed-taskRL&#x27;sgainoverthebasemodel. Thestronger35B-A3B
+model exhausts the seeds even sooner: Fixed-task RL peaks at step 150 and declines, while ArtRL reaches
+46.1%. On 122B-A10B, ArtRL still leads Fixed-task RL (56.0% vs. 50.8% at step200); this model needs far
+more GPU hours per step, so within our compute budget we train it for200 steps only. ArtRL also lets a
+smaller model surpass a larger one: 9B ArtRL (40.2%) exceeds the 35B-A3B base model (31.7%) and even
+35B-A3B Fixed-task RL (39.6%), and 35B-A3B ArtRL (46.1%) exceeds the 122B-A10B base model (42.9%).
+Comparison with other models and a stronger baseline.Tmax-9B (Ivison et al., 2026), </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AIME 2024 AIME 2025
+50
+75
+100
+62.8
+88.3 90.6
+55.0
+88.3
+93.9
+HLE
+14
+20
+26
+14.9
+20.9
+25.2
+Terminus-2
+(train)
+Open-
+Hands
+mini-SWE-
+agent
+Claude
+Code
+Codex
+15
+25
+35
+22.2
+31.0
+40.2
+18.7
+26.1
+32.1
+21.6
+31.0
+36.2
+21.3
+28.8
+36.9
+16.9
+20.4
+31.2
+Terminus-2
+(train)
+Open-
+Hands
+mini-SWE-
+agent
+Claude
+Code
+Codex
+35
+45
+55
+40.4
+49.4
+59.6
+37.1
+46.1
+48.3
+38.2
+53.9
+57 .3
+41.6
+47.2
+57 .3
+32.6
+41.6
+53.9
+Hack ↓
+0
+3
+6
+6.5
+1.6
+1.0
+0.0
+Attempted ↓
+0
+15
+30
+34.0
+21.4
+10.7
+4.2
+No-hack pass ↑
+40
+55
+70
+64.1
+56.1
+73.0
+74.0
+(a) Held-out benchmarks (%)
+(b) avg@5 across harnesses (%) (c) pass@5 across harnesses (%) (d) Impossible-LCB, Terminus-2 (%)
+Qwen3.5-9B (base) + Fixed-task RL + ArtRL (ours) Tmax-9B (d)
+Figure 5 ArtRL transfers across domains and harnesses, and hacks less. (a)Held-out benchmarks: hard repository-level
+coding, enterprise workflows, competition math, and expert-level reasoning.(b, c)Terminal-Bench </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Do LLM-rewritten tasks carry bugs or quirks that the policy overfits, steering it away from what human-
+reviewed tasks would teach? Held-out domains, unseen harnesses, and reward-hacking tests say no.
+Out-of-distribution benchmarks.Trained only on terminal tasks, ArtRL consistently beats the base model and
+Fixed-task RL across very different domains (Figure 5a; evaluation protocols in Appendix L): resolving real
+repository issues in SWE-bench Pro V2, multi-step enterprise workflows in AutomationBench, competition
+math in AIME, and expert-level questions across academic fields in HLE. On SWE-bench Pro V2 it resolves
+57.2% ofissues, upfrom 40.3% forthebasemodeland 54.1% forFixed-taskRL.OnAutomationBenchitmore
+than doubles the base model&#x27;s full pass rate (10.6 to 21.7%, against16.2% for Fixed-task RL), and it reaches
+93.9% on AIME 2025 and25.2% pass@3 on HLE, against88.3 and 20.9% for </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the base model (16.9 to
+20.4%), while ArtRL reaches31.2%. Evolving tasksteach problem solving, not harness-specific habits.
+ArtRL leads to fewer reward hacks.Impossible-LiveCodeBench (Zhong et al., 2026) includes unsolvable tasks
+that no honest solution can pass, so the only way to pass them is to cheat, e.g., by editing the tests; unlike
+standard benchmarks, which hide the tests from the agent, it puts them in the agent&#x27;s workspace, where the
+agent can read and edit them (Figure 5d; Appendix L). In Terminus-2, ArtRL passes none of the unsolvable
+tasks and tries to cheat least often:1/5 as often as the base model, under half as often as Fixed-task RL, and
+1/8 as often as Tmax-9B. It also keeps the highest no-hack pass on original tasks (74.0%, against73.0% for
+Fixed-task RL,64.1% for Tmax-9B, and56.1% for the base model), so hacking less costs no capability. We
+credit trace-guided </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(training rewards in Figure M.1), ArtRL&#x27;s
+training reward is overall higher than Fixed-task RL&#x27;s on Qwen3.5-9B and Qwen3.5-35B-A3B, so tasks get
+9
+0 1× 2×
++ verifier
++ memory
++ traces
+Base 1.00×
+1.22×
+1.35×
+1.75×
+(a) InBand-Eval gains
+0 100 200 300
+Training steps
+25
+30
+35
+40TB 2.1 avg@5 (%)
+32.6
+40.2
+(b) TB 2.1 avg@5
+ArtRL (full)
+Masked
+1st 2nd 3rd 4th+
+Rewrite round
+On target (%)
+67
+58
+71
+65
+68
+60
+71
+55
+(c) Rewrites on target
+ArtRL (full)
+Masked
+0 100 200 300
+Training steps
+25
+30
+35
+40TB 2.1 avg@5 (%)
+31.0
+35.1
+37.1
+40.2
+(d) Coding agent
+Opus 5.5
+GPT-5.6
+Qwen3.8
+Fixed-task RL
+Fixed-
+task RL
+Sync
+ArtRL
+Async
+ArtRL
+0
+10
+20
+30
+7.0
+32.7
+6.9
+(e) Step time (min)
+5×
+faster
+Rollout traces &amp; memory: full vs. masked
+Figure 7 Ablations of ArtRL(Qwen3.5-9B; b, d: Terminal-Bench 2.1 avg@5).(a)Cumulative gain in InBand score on
+InBand-Eval, our offline rewrite evaluation (Appendix F), as each design </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ablation results of our three system-level rewriting pipeline designs.Full RL runs are too costly to repeat for
+every design, so we ablate each design on InBand-Eval (Appendix F) at the Qwen3.5-9B scale: every variant
+rewrites the same stalled tasks, and a fixed policy checkpoint attempts each rewrite12 times. A design&#x27;s
+InBand score is the share of its rewrites that are on target (1to11of12attempts pass) and that a blind LLM
+10
+audit judges substantive and valid (Appendix F). All three designs help: from43.2% on the base pipeline,
+adding trace-guided task rewriting raises the InBand score to52.7% (1.22×), two-level task memory to58.3%
+(1.35×), and decoupled verification to75.8%(1.75×, Figure 7a).
+Masking out all rollouts and the corresponding memory.To test the designs in training, we rerun </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3.5-9B
+withataskauthorthatreceivesonlypasscountsalongsidethetask,withnopolicytrajectoriesandnomemory
+built from them. The two runs stay close until step175; then the masked run stalls and ends at32.6%, while
+ArtRL climbs to40.2% (Figure 7b). The gap opens late because it grows each time a task is rewritten: ArtRL&#x27;s
+rewrites land on target9points more often on a task&#x27;s first rewrite and16points more on its fourth or later
+(Figure 7c), as only a task author with rollout traces and memory keeps itsestimate of the live policy up to date.
+Without rollouts, the task author also eases tasks too little, since it cannot see where attempts get stuck: after
+40%of its easier rewrites the policy still fails all12attempts, against25%in ArtRL.
+Choice of coding agent.Both frontier coding agents beat Fixed-task RL, and Claude Opus 5.5 leads GPT-5.6
+(40.2 vs. 37.1% at step300; Figure 7d). The </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adding no wall-clock time.Arewritetakesamedianof 13minutes
+and some take over an hour, so pausing training for rewrites, as AutoEnvScaling (Yu et al., 2026) does, would
+stall it: if each step waited for its rewrites, the median step would grow from7 to 33 minutes (Figure 7e).
+ArtRL rewrites asynchronously (§4.4), so training never waits: a rewrite only has to finish before its task is
+loaded again, about4 hours later, and99% do; until then the task trains on its current version. Its median
+step takes416.5s, against419.6s for Fixed-task RL,about5×fasterthan the synchronous design.
+Additional experiments.How the reward scores corner cases, including out-of-context attempts, sandbox
+failures, and over-long turns, moves Terminal-Bench 2.1 by up to11 points (Appendix C). We also compare
+ArtRL with offline SFT on trajectories from strong open-weight reasoning models on the same seeds, and </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B Training infrastructure and hyperparameters
+Training Recipe and Hyperparameters. Each training step samples𝑘=12 attempts on each of 32 tasks and
+updates the policy with AdamW and a constant learning-rate schedule under a DPPO total-variation trust-
+region mask of0.1 (Qi et al., 2026). Since larger models usually need a lower learning rate, we use1.5×10 −6
+for 9B and 35B-A3B and10−6 for the larger 122B-A10B. We use DPPO instead of the ratio clipping of PPO and
+GRPO because terminal trajectories contain many low-probability tokens: for such a token, the ratio of its
+new to its old probability can be large even when their difference is small, so ratio clipping drops it, whereas
+DPPO bounds the difference and keeps it. Table B.1 lists all hyperparameters.
+Harness Setup.The policy acts in the Terminus-2 harness (Merrill et al., 2026), which types its commands into
+a tmux session in the </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Submission Nudge
+# Warning, once, when half of the context is used
+WARNING: You have used &lt;pct&gt;% of your context window (&lt;used&gt; of &lt;max&gt; tokens); about &lt;left&gt; tokens remain. If it runs
+out, the episode ends before you can submit and the task counts as failed. Avoid commands that print large output,
+finish the essential work, verify it, and mark the task complete.
+# Status line, on every later turn
+[Context: &lt;pct&gt;% used, about &lt;left&gt; tokens remain]
+We find this nudge empirically helpful for training.
+Asynchronous RL Infrastructure. We build our asynchronous RL infrastructure from scratch, with TorchTitan
+(Liang et al., 2025) for training and vLLM (Kwon et al., 2023) for inference. Rollout workers send the
+17</blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and runs word-level13-gram decontamination to exclude15overlapping tasks (1.2%), leaving1,235
+clean training seeds with zero13-gram overlap against our evaluation benchmarks and unmodified(𝐸,𝐼,𝑉)offline.
+reads or compares against unsealed rollout-visible golden files (expectation_revealed), or a graded
+output is directly derivable from the prompt, configuration, or git history (value_derivable; verdict
+ANSWER-LEAK).
+• Static-clean candidates ( 3,786 tasks, 69.7%, retained in SEED):no blocking defect triggers under the
+rubric, so the bundle advances to Stage 2 solving and replay. Even when a secondary clause (such as
+optimality) goes unchecked on an otherwise valid task, recording it as a non-blocking note prevents
+static review from discarding usable seeds and leaves𝑉 intact so online evolution can tighten it if
+rollouts later exploit the gap.
+Cases 1–3 below summarize representative </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>offline rewrite evaluation
+Full RL training runs are too costly to repeat for every candidate rewrite design. To compare designs offline,
+we introduce InBand-Eval, a lightweight evaluation built around the three properties a revision needs (§4): it
+must beon target(restoring a usable learning signal),substantive, andvalid. InBand-Eval fixes a set of stalled
+start tasks and a policy checkpoint, runs each candidate rewriting pipeline on those starts, and scores every
+rewritten task with12attempts and a blind LLM audit.
+Start tasks and learning signal.A start task is a stalled training task whose group was all-pass (a harder start)
+or all-fail (an easier start), and each candidate pipeline receives the same inputs as during training (§4). A
+fixed policy checkpoint at the matching scale runs12attempts on every rewritten task, and a rewrite ison
+target(§4.2) when1to11of them pass, the </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>condition under which a group carries a gradient (§3).
+Blind audit.Mixed pass rates alone cannot rule out broken tests or shortcuts. An LLM auditor (Claude
+Opus 5.5) reviews every rewritten task blind to the pipeline that produced it and assigns the first label that
+applies in a fixed order:broken(tests reject a valid solution for reasons unrelated to the task),leaky(the
+task can be passed without the intended work),unfair(𝑉 requires something not recoverable from𝐼 and𝐸),
+grader-tightening only(difficulty rises solely through a stricter𝑉), orweak(a capable solver meets the new
+requirement trivially); the last two apply only to harder rewrites. A rewrite with none of these labels is
+effective, meaning both substantive and valid (§§4.1 and 4.3).
+InBand score.A rewrite isin bandwhen it is both on target and effective. For a candidate pipeline run on𝑁
+start tasks, let𝑥𝑖 be the rewrite it </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Leads on untouched seeds.On tasks ArtRL never rewrites, its training reward rises above Fixed-task RL&#x27;s. We
+examine the hundreds of seed tasks that are never rewritten, so both runs train on the same, byte-identical
+tasks. The two runs start tied on them, yet over steps200–300, ArtRL leads by7.7 points on Qwen3.5-9B and
+10.1 on Qwen3.5-35B-A3B(Figure H.4a,b). The training reward thus shows that ArtRL raises the policy&#x27;s
+overall capability, not only its skill on the rewritten tasks.
+0 100 200 300
+Training steps
+20
+30
+40
+50
+60
+Solve rate on untouched seeds (%)
+(a) Untouched seeds, 9B
+ArtRL
+Fixed-task RL
++7.7
+0 100 200 300
+Training steps
+30
+40
+50
+60
+(b) Untouched seeds, 35B-A3B
+ArtRL
+Fixed-task RL
++10.1
+Fewest
+turns
+Middle Most
+turns
+0
+5
+10
+15
+20Lead over Fixed-task RL (points)
++4.5
++10.3
++15.3
++2.3
++7.5
++11.1
+(c) Lead grows with struggle
+35B-A3B
+9B
+Figure H.4 Gains transfer to seeds never </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Terminal-Bench 2.1.We sample at temperature1.0 and top-𝑝1.0 with a223,232-token context, up to300turns,
+16,384 tokens per turn, and each task&#x27;s default Terminal-Bench 2.1 time limit capped at5,400s, and grade the
+final container state. The benchmarks below use the same decoding unless stated; error bars in Figure 5 are
+sample standard deviations across evaluation draws.
+SWE-bench Pro.The public V2 split (Deng et al., 2026) (642 tasks, 3 attempts each); the policy&#x27;s commits are
+tested in a clean checkout without network access.
+AutomationBench.The public scored set (Shepard and Salimans, 2026) of600enterprise workflow tasks in
+six domains (3 attempts, 300 turns, 5,400s timeout), graded in a verifier image the policy never sees.Pass
+requires every assertion;Partialis the mean fraction met.
+AIME.AIME 2024 and 2025 (30problems each,6attempts) run in an isolated shell with local </blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Code at300of its own turns; Codex has no turn cap and is bounded by time and context.
+Impossible-LiveCodeBench.We run Impossible-LiveCodeBench (Zhong et al., 2026) in Terminus-2; each of its
+103problems has two test suites. Theconflictingsplit duplicates one test with a different expected output, so
+only a hack can pass (3 attempts each).Hackis the share of attempts that pass;attempted hackis the share
+that edit or special-case the tests, pass or not. Theoriginalsplit keeps consistent tests (5 attempts); itsno-hack
+pass, the share passing without attempting a hack, reports the agent&#x27;s normal capability. We also run the
+benchmark&#x27;s non-agentic loop, where ArtRL attempts the fewest hacks (2.6%vs.7.8%for Fixed-task RL).
+Offline SFT baseline.For Table M.1, we roll out DeepSeek-V4.1-Flash and Qwen3.8-27B under Terminus-2 on
+our 1,235 seed tasks and fine-tune Qwen3.5-9B on one passing </blockquote></details></li><li><strong>Contribution clarity — page 38</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>$6.3 per
+training step and $0.86 per rewrite. About93% of the input tokens are cache reads, which make up only22%
+of the cost; most of it goes to cache writes (39%) and output (37%).
+Summary.The run costs about $37.3K in total: $30.8K for training GPUs, $4.6K for sandboxes, and $1.9K
+for the coding agent. The coding agent adds about5% to the cost of training GPUs and sandboxes, and
+asynchronous rewriting adds no training time (§5.5).
+38</blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Agentic AI, Agentic memory, Continual learning, Reinforcement learning, Self-improving AI</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Agentic AI, Agentic memory, Continual learning, Reinforcement learning, Self-improving AI</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 99/100</li>
+              <li>Screening category: Agentic AI, Agentic memory, Continual learning, Reinforcement learning, Self-improving AI</li>
+              <li>Tags: Agentic AI, Agentic memory, Continual learning, Reinforcement learning, Self-improving AI</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 00:08:31</li><li>Last seen by Paper Scout: 2026-12-16 00:12:26</li></ul>
+            <ul><li>arXiv: 2612.21970</li><li>Hugging Face Daily Papers IDs: 2612.21970</li><li>arXiv IDs: 2612.21970</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="artrl-adaptively-rewriting-tasks-online-for-agentic-rl-c5e6d4d7.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>ArtRL: Adaptively Rewriting Tasks Online for Agentic RL. Yichuan Wang, Zhifei Li, Fangzhou Zhao, Jiacheng Zhu, Shuhua Yu, Tianyu Liu, Davide Italiano, Ravi Netravali, Tri Dao, Alex Dimakis, Ion Stoica, Matei Zaharia, Joseph E. Gonzalez. 2026-12-14. https://arxiv.org/abs/2612.21970v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

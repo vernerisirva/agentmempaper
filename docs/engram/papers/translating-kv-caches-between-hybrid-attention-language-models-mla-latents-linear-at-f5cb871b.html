@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/translating-kv-caches-between-hybrid-attention-language-models-mla-latents-linear-at-f5cb871b.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Translating KV Caches Between Hybrid-Attention Language Models: MLA Latents, Linear-Attention States and Sparse-Attention Indexers</h1>
           <p class="hero-copy">Povilas Kvedaras, Tomas Rasymas</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,473 @@
             <p>A model that takes over another model&#x27;s conversation must normally re-read the whole history; a text hand-off shortens the re-read only by dropping content. KV-cache translation instead maps the source&#x27;s cache into the target&#x27;s own format, so the target continues from the full context without re-reading it. It works...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This study provides a rigorous, comprehensive exploration of KV-cache translation extending beyond standard GQA to modern hybrid primitives. The experimental design is sound, transparently presents failure modes alongside successes, and provides extensive mechanistic analysis.</p>
+      <p>The manuscript candidly discusses limitations including evaluated model scales (up to 125B checkpoint/48B active) versus 300B+ flagships, single-tokenizer constraints within model families, and the preliminary single-seed rehearsal of sparse-attention indexer transfer.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:30:47.453569+00:00.</p>
+        <p>Coverage: 112587 of 112587 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A model that takes over another model&#x27;s conversation must normally
+re-read the whole history; a text hand-off shortens the re-read only by
+dropping content. KV-cache translation instead maps the source&#x27;s cache
+into the target&#x27;s own format, so the target continues from the full con-
+text without re-reading it. It works for grouped-query attention (GQA),
+but open-weights frontier models now cache compressed latents (MLA),
+sparse-attention indexer keys and fixed-size linear-attention states. We
+replicate KV-Lingo on a GQA pair and then give, for each of these ob-
+jects, where to capture and inject it and a mechanism that reaches native
+quality. We study two hybrid pairs at 16–48B scale in both directions,
+Kimi-VL-A3B↔Kimi-Linear-48B (MLA↔MLA + Kimi Delta Atten-
+tion) and Qwen3.5-27B↔Qwen3.8-27B (Gated DeltaNet hybrids), plus
+a sparse-attention target (Qwen3.8-27B→Qwen3.8-Flash-Next). </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MLA
+latents translate with token-wise linear maps; recurrent states are copied
+with a closed-form correction or synthesised by replaying the target&#x27;s own
+recurrence. Exact long-range recall needs token identity: decoding token
+ids from the source&#x27;s layer-0 MLA latent raises needle recall from 0.09 to
+0.99 at 2–32K and to 0.83–1.00 at 64K, eight times the longest training
+prompt. The hybrid→full-MLA direction is within the paired confidence
+interval of native quality on every task metric, and same-shape GDN hy-
+brids reach the native level in both directions (apart from 6% refusals
+inherited from the source), with time to first token 18.7 and 46.8 times
+shorter than a re-read at 64K tokens. Segment-wise multi-turn transfer
+stays at the re-prefill level; naive re-translation collapses. On the sparse-
+attention target, predicted indexer keys recall the needle as well as the
+target&#x27;s own </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>own mechanism and its own capture point: token-wise maps where the object
+is per token, a copy or a replay of the target&#x27;s own recurrence where it is a state,
+and token identity, read back from the source&#x27;s own MLA cache, where exact
+recall depends on it.
+Contributions.
+1.A capture/injection map for every cache object(§3.2): GQA K/V,
+MLA latent and rotary key, KDA/GDN state and conv window, and
+sparse-attention indexer key. We give the engine-native object, the point
+we capture, where we write, and an ablation of capture point①(pre-norm)
+vs③(the engine&#x27;s own cache) (§6.2).
+2.Per-object recipes with measured evidence(Table 2): token-wise
+mapsforMLAlatents; tokenidentity, decodedfromthesource&#x27;sownlayer-</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>bilinear correction when state geometries match; replay of the target&#x27;s own
+recurrence when the source has no state.
+3
+Switching models mid-conversation without re-reading the prompt
+model S
+reads the long
+prompt
+S&#x27;s cache
+per token: K/V or MLA
+latents
+per prompt: recurrent states
+translator
+token-wise maps · token ids
+from the layer-0 latent · state
+copy + correction or replay
+T&#x27;s cache
+in T&#x27;s own format,
+injected
+model T
+answers
+Pair B (Qwen3.5-27B → Qwen3.8-27B), 32K-token prompt, measured time to first token of T:
+cold re-read 6.8 s
+switch 208 ms (×33)
+Figure 1:Switching models mid-conversation without re-reading the prompt. Model
+S has read the prompt; a translator maps S&#x27;s cache (per-token K/V or MLA latents
+and per-prompt recurrent states) into T&#x27;s format, and T answers. Inset: Pair B at
+32K tokens, time to T&#x27;s first token, cold re-read vs switch (6,823 vs 208ms,×32.8).
+3.Both </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2026
+119/6.5;
+675/41
+✓36 / 61 MLA A source
+(MLA only)
+Nemotron 3 Nano ⋆
+/ Super / Ul-
+tra (NVIDIA,
+2025a)
+Dec
+2025–
+Jun 2026
+30/3.5;
+120/12;
+550/55
+✓ ✓Mamba-2 with 6–12
+GQA layers (2 kv
+heads)
+not rehearsed
+(Mamba-2)
+MiniMax-M3 (Lai
+et al., 2026)
+Jun 2026 428 / 23✓ ✓60 GQA +
+block-sparse indexer
+(MSA)
+Part 1 + C
+(partial)
+MiniMax-M2.5⋆ Feb 2026 229 / 10✓62 GQA Part 1
+Meta Muse
+Glimmer⋆
+Aug 2026 30 / 30✓ ✓39 sliding-window
+(2,048) + 13 global
+NoPE GQA layers, 2
+kv heads
+Part 1 (par-
+tial: window)
+5
+T able 2:Recipes per cache object, with the evidence each rests on.①and③are
+capture points (raw projection output and the engine&#x27;s cached tensor; Figures 2–6).
+&quot;Native level&quot; = the paired 95% CI against the target reading its own cache includes
+0, or the gap is within the SE.
+Object Recipe Evidence (section)
+GQA K/V token-wise linear map per
+layer, closed form + distilla-
+tion; capture①or③
+Part </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1 at native judge level, needle
+1.00 at 2–8K (§5); Pair B③ties①
+to 128K (§6.2)
+MLA latent +
+rotary key
+token-wise map on the pre-
+norm, un-rotated object①;
+inject through the target&#x27;s
+ownnorm(andRoPE,ifany)
+Pair A reverse within the CI of na-
+tiveoneverytaskmetric(oneseed),
+needle 1.00 to 64K (§6)
+Token identity decode token ids from the
+source&#x27;s layer-0 MLA latent
+(or pass ids) and feed the tar-
+get&#x27;s embedding to the maps
+needle 0.09→0.99 (Pair A for-
+ward), 64K 0.00→0.83–1.00 (§6.1)
+Recurrent
+state, same
+geometry
+copy + closed-form bilinear
+correctionASBper head;
+O(1) in length
+Pair B at native level both ways,
+needle 1.00 at 128K,×46.8 at 64K
+(§6, §7)
+Recurrent
+state, no source
+state
+replay the target&#x27;s own re-
+currence over predicted per-
+token inputs; O(n)
+Pair A forward; zero state fails (val
+KL 0.082→0.344) (§9)
+Sparse indexer
+key
+predict from translated K +
+token embedding, or </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>token and layer, five times less,
+and is also mapped token-wise; its first layer additionally identifies the token.
+DSA adds a small indexer key per token that a translator must predict or map,
+or else fall back to dense attention. Linear-attention layers (KDA, GDN) store
+nothingpertoken: onefixed-sizematrixperlayersummarisesthewholeprompt,
+so the only options are to copy it (if the target has the same shape) or to rebuild
+it by running the target&#x27;s own recurrence. The rest of the paper gives one recipe
+per object.
+How we measure fidelity.Throughout the paper the primary measure of a
+translated cache is a Kullback–Leibler (KL) divergence. LetpT (·|C T )be the
+target&#x27;snext-tokendistributionwhenitreadsitsowncacheofaprefix, andp T (·|ˆCT )the same model&#x27;s distribution when it reads the translated cache instead.
+Thevalidation KLisKL(p T (·|C T )∥p T (·| ˆCT ))averaged over the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>continuation
+tokens of held-out chat conversations (§3.6 gives the full expression); 0 means
+the target cannot tell the translated cache from its own, and the same quantity
+is the training loss of Stage 2. We also report thefirst-token KL, the same
+divergence at the first token the target decodes. KL is a model-internal measure,
+so we always pair it with task probes (CoQA, ARC, a needle recall test and a
+chat judge, §4); the rehearsal in §10.1 shows a case where KL alone would have
+hidden a failure.
+Capture points: where an object is read and written.A cached object
+passes through several transformations before the engine stores it, and a trans-
+lator can read or write it at any of them. Following KV-Lingo we name three
+points (Figure 2):①the raw output of the projection that produces the object
+(before any normalisation or positional rotation),②after the normalisation, and
+③the tensor </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 lists, for every object we translate, what we read, where we write, and
+why; the first column names the figure that draws it, and Figure 8 shows the
+full layer stacks.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A linear map of a 576-d latent reproduces thegistof a token but not its exact
+identity; on Pair A forward the translated cache recalls a 6-digit access code
+only 9% of the time without further input (§6.1). The fix uses a property of
+MLA models whose first layer is attention: the layer-0 latent is a deterministic
+function of the token alone (embedding→norm→kv_a_proj), so the token id
+can be read back from the cache itself. Thecache-onlyvariant builds a codebook
+with one row per vocabulary entry (163,840 rows, each the layer-0 latent that
+entry produces, through a fixed 576→128 projection to save memory), finds for
+every cached layer-0 latent its nearest row, and takes that row&#x27;s token id. In
+the example of Figure 7, the latent of the fifth token is nearest to the row of
+&quot;7314&quot;, so the translator knows the token is &quot;7314&quot; without being told. It then
+18</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A recurrent layer&#x27;s cache is one matrix per head,Sh∈R dk×dv, updated at each
+token by a gated delta rule and never expanded back to tokens, plus a short
+conv window (the last 3 inputs). A token-wise map cannot produce it. We
+compare four ways to give the target its state:
+•zero: the target&#x27;s recurrent layers start empty; the translated attention
+layers carry the prompt alone.
+•copy: the source&#x27;s final state and conv window are written into the target,
+when both have the same state geometry (Pair B: 48 heads of128×128
+on both sides).
+•copy + correction: as copy, followed by a closed-form bilinear mapˆSh =
+AhShBh per value head (Ah,Bh ∈R 128×128, fitted by two alternating
+ridge passes on paired source/target states) and an affine map of the conv
+window. This is the Pair B finalist.
+•replay: when the source has no such state (Pair A: Kimi-VL has no KDA
+layers), a map predicts, per token, </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Stage 1 makes each layer&#x27;s object close in least squares, but the target&#x27;s next-
+token distribution is what matters. Stage 2 therefore fine-tunes all translator
+parametersθ(maps, token channel, state maps) end to end against the target
+reading its own cache. Each training conversation is split into a prefix (the
+prompt, up to 8K tokens) and a continuation (the answer). The teacher is T
+with its own cache of the prefix,CT; the student is T with the translated cacheˆCT. At every continuation positioni, both read the same continuation tokens
+cont&lt;i, and the loss is the KL divergence between their next-token distributions,
+L(θ) = 1|cont|∑i KL(pT (·|C T,cont &lt;i)‖‖‖pT (·| ˆCT (θ),cont &lt;i)),
+averaged over continuation tokens and conversations. In the example, the
+teacher reads &quot;The access code is 7314&quot; natively and the student reads the
+translated cache; both are then asked to continue &quot;The </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In an alternating conversation each model keeps its own cache line. At a switch,
+segment-wise transfer translates only the segment the receiving model has not
+seen and appends it; nothing is translated twice (Figure 9). For hybrids the
+recurrent state must also catch up: Pair B copies the source&#x27;s mapped state;
+Pair A replays the target&#x27;s own KDA recurrence over the translated segment.
+Naive re-translationinstead re-translates the whole history at every switch, so
+translated content is translated again.Refresh after turn 4is segment-wise with
+one native re-read at the first catch-up after turn 4.
+20
+Multi-turn protocol: 5 alternating turns, what the answering model&#x27;s cache holds
+turn 1: S answers turn 2: T answers turn 3: S answers turn 4: T answers turn 5: S answers
+re-prefill (ceiling)
+segment-wise
+naive re-translation ×2 ×3 ×2 ×4 ×3 ×2
+refresh after turn 4
+native (own prefill or </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and DeepSeek-V3.2. DeepSeek-V4&#x27;s block-compressed shared K/V is not
+rehearsed by any pair.
+Data.Distillation and validation use chat conversations from Nemotron-SFT-
+Instruction-Following-Chat-v2 (NVIDIA, 2025b), split into prefix and continu-
+ation, with prefixes capped at 8K tokens. Pair A trains on 4,000 conversations
+(2000 steps×batch 8 = 4 epochs) and Pair B on 950 (16.8 epochs). Validation
+KL uses 63 (Pair A) or 64 (Pair B) held-out conversations. All three parts draw
+from the same dataset revision (1a9454ed); Pair C uses Pair B&#x27;s pool.
+Probes and anchors.Every evaluation reports, on the same items:target
+native(T on its own prefill; the quality ceiling and the re-prefill baseline),source
+native,closed form(the Stage-1 map, step 0; for MLA and GQA this is the Heo
+et al. ridge with RoPE stripped), and the distilled translators (seedprogram and
+finalist). Full probe sets: CoQA </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Reddy et al., 2019) 300 (token F1 and gold-in-
+answer, the latter insensitive to answer length), ARC-Challenge (Clark et al.,
+2018) 300, chat 100 held-out prompts (judge: Gemma-4-31B-it FP8, MT-Bench
+single-answer 1–10 (Zheng et al., 2023)), and a needle-in-a-haystack access code
+at 2/4/8/16/32K (20 per length), 64K (12) and, for Pair B, 128K (12). We
+also report first-token KL against T&#x27;s native logits. Decoding is greedy with
+reasoning off. Paired differences use a bootstrap over items (10,000 resamples,
+percentile 95% CI).
+Budgets, seeds, hardware.Finalists are trained for 2000 steps; learning
+curves go to 5000 steps (KV-Lingo&#x27;s budget). Headline forward rows of both
+hybrid pairs have three seeds (the seed fixes data order); the reverse translators
+have three seeds on the in-training subsets and one on the full sets; Part 1 and
+Pair C are single-seed. Kimi-Linear&#x27;s MoE combine was </blockquote></details></li><li><strong>Contribution clarity — pages 23–24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 6 gives the four-anchor full-set results for both hybrid pairs in both direc-
+tions; Figures 10, 11 and 12 show them with 95% CIs, and Figure 13 the paired
+finalist−native differences.
+Same-geometry hybrids transfer at the native level in both directions
+(Pair B).Copying the source&#x27;s GDN states and mapping the 16 attention
+layers token-wise already gives native task quality; the closed-form bilinear cor-
+rection of the state lowers the distributional gap. Forward, the finalist ties the
+23
+T able 6:Four-anchor quality on the full probe sets (mean±SE over items; needle:
+exact recall, 100 items at 2–32K pooled, 12 at 64K and 128K; judge 1–10,n=100).
+2000 steps. Pair A forward uses the deterministic MoE re-run. Rows marked† have
+three seeds: mean±sd over seeds is in Table 7. Other translated rows are single-seed
+on the full sets.
+Anchor val KL CoQA F1 CoQA gold ARC needle 2–32K 64K / </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>128K judge
+Pair A forward: Kimi-VL (MLA)→Kimi-Linear (MLA + KDA)
+target native 0 .726±.020 .803±.023 .900±.017 1.00 1.00 / – 6.02±.35
+source native – .653±.022 .823±.022 .883±.019 1.00 – 4.47±.33
+closed form .364±.029 .213±.015 .427±.029 .827±.022 0.00 – 2.89±.29
+seed (no token identity) .103±.012 .521±.019 .790±.024 .847±.021 0.09±.03 0.00 / – 4.70±.34
+cache-only (L0 codebook)† .082±.011 .526±.020 .813±.023 .850±.021 0.99±.01 0.83±.11 / – 5.15±.36
+token-ID .085±.011 .553±.020 .800±.023 .840±.021 0.99±.01 1.00 / – 5.50±.34
+Pair A reverse: Kimi-Linear (MLA + KDA)→Kimi-VL (MLA)
+target native 0 .642±.022 .823±.022 .883±.019 1.00 1.00 / – 4.26±.33
+source native – .726±.020 .803±.023 .900±.017 1.00 1.00 / – 6.02±.35
+closed form .113±.007 .633±.022 .723±.026 .790±.024 0.42±.05 0.00 / – 3.83±.31
+token-wise (a) .028±.003 .697±.022 .780±.024 .850±.021 1.00 1.00 / – 4.17±.32
+Pair B forward: </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3.5→Qwen3.8 (GDN hybrids)
+target native 0 .766±.020 .793±.023 .967±.010 0.98±.01 ‡ 1.00 / 1.00 5.46±.35
+source native – .795±.019 .817±.022 .973±.009 1.00 – 5.36±.34
+closed form (states copied) .059±.010 .760±.020 .810±.023 .977±.009 1.00 – 5.54±.34
+seed (state copy) .019±.002 .787±.019 .807±.023 .970±.010 1.00 1.00 / 1.00 5.46±.34
+bilinear state corr.† .016±.001 .781±.020 .810±.023 .977±.009 1.00 1.00 / 1.00 5.49±.34
+Pair B reverse: Qwen3.8→Qwen3.5
+target native 0 .795±.019 .817±.022 .973±.009 1.00 1.00 / 1.00 5.36±.34
+source native – .766±.020 .793±.023 .967±.010 0.98±.01 ‡ 1.00 / 1.00 5.46±.35
+closed form .044±.004 .795±.019 .820±.022 .963±.011 1.00 – 5.61±.35
+seed (state copy) .019±.002 .791±.019 .833±.022 .950±.013 1.00 1.00 / 1.00 5.55±.34
+bilinear state corr. .016±.002 .806±.018 .840±.021 .960±.011 0.94±.02 ‡ 1.00 / 1.00 5.63±.34
+‡ every miss is a safety refusal (&quot;I cannot </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(no local mixer, no state input: both variants were tested and gave no gain
+at 400 steps, Appendix Table 14) brings Kimi-VL within the paired CI of its
+native level on every task metric: needle 100/100 at 2–32K and 12/12 at 64K,
+ARC−0.033[−0.077,+0.010], gold-in-answer−0.043[−0.090,+0.003], judge 4.17 vs
+4.26 (−0.09[−0.67,+0.49]). The ARC and gold-in-answer point estimates both
+sit below native, and the full-set row is one seed, so &quot;native level&quot; here means
+&quot;not distinguishable on 300 items&quot;. CoQA F1 is higher than native (+0.055
+[+0.015,+0.094]) because Kimi-VL&#x27;s own answers are long (8.0 tokens) and the
+translated ones short (5.1). Validation KL is 0.028, against 0.082 forward. The</blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KV-Lingo did not study MLA caches and does not use token identity. On our
+MLA→hybrid pair, a translator without it recalls the needle exactly in only 9
+of 100 cases at 2–32K and 0 of 12 at 64K, although it gets about 60% of the
+digits right at every length (it locates the fact but cannot copy it). Adding
+token identity, decoded from the source&#x27;s layer-0 MLA latent or passed as ids,
+restores recall to 0.99 (+0.90[+0.84,+0.96]); at 64K the codebook variant re-
+calls 10/12 (+0.83[+0.58,+1.00]) and the token-ID variant 12/12. Validation
+KL also improves (−0.021[−0.026,−0.015]); CoQA F1 and ARC are ties (+0.005
+[−0.029,+0.038], +0.003[−0.033,+0.040]), and the judge rises from 4.70 to 5.15 (no
+paired CI). On the GQA pair (Part 1), recall was already exact without token
+identity, and on Pair B the copied GDN states suffice to 128K. The gap that to-
+ken identity closes is specific to </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Protocol.Cold TTFT is the target&#x27;s prefill of the prompt plus its first de-
+code step. Switch TTFT is the source-side capture overhead, the transfer, the
+translation (maps, state synthesis or copy, injection) and the target&#x27;s first de-
+code; the source&#x27;s own prefill is not counted, because it has already happened.
+Both arms use the same GPU, kernels and framework (Transformers, bf16,fla
+kernels for the linear-attention layers); medians of 10 runs after 2 warm-ups.
+Pair A forward runs both models on one GPU (the source is unloaded at 32K;
+64K does not fit); Pair A reverse on one GPU (64K sequential); Pair B on two
+GPUs on one PCIe switch. Table 8 and Figure 15 give the timings, Figure 16
+the breakdown of the switch time.
+T able 8:Switch vs cold TTFT (ms, median of 10). For Pair A forward the cold
+arm carries a one-off FP8 expert dequantisation (279ms) of this Transformers path
+that a </blockquote></details></li><li><strong>Contribution clarity — pages 29–30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>serving engine with FP8 GEMMs would not pay; the engine-adjusted speed-up
+removes it. Pair B reverse speed was not measured.
+1K 4K 8K 16K 32K 64K
+Pair A forward (cache-only finalist; one GPU)
+cold / switch 558 / 65 684 / 118 870 / 196 1332 / 347 2511 / 668 did not fit
+speed-up (engine-adj.) 8.6 (4.3) 5.8 (3.4) 4.4 (3.0) 3.8 (3.0) 3.8 (3.3) –
+Pair A reverse (token-wise (a); one GPU, bf16 cold arm)
+cold / switch 99 / 36 194 / 46 372 / 66 889 / 113 2419 / 203 7555 / 404
+speed-up 2.7 4.2 5.6 7.9 11.9 18.7
+Pair B forward (bilinear finalist; two GPUs, PCIe)
+cold / switch 231 / 61 790 / 72 – 3275 / 130 6823 / 208 14911 / 319
+speed-up 3.8 11.0 – 25.1 32.8 46.8
+The state treatment decides how the speed-up scales.With an O(1)
+state copy (Pair B), the switch grows by 4.1ms per 1K tokens against 236ms for
+29
+256 1K 4K 16K 64K
+prompt length (tokens)
+102
+103
+104
+time to first token (ms)
+Pair A →
+256 </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(AUC), and gold-in-answer at turn 5. Catch-up = cumulative
+time the answering models spend bringing their caches up to date.
+Condition t1 t2 t3 t4 t5 AUC gold t5 catch-up ms
+Pair B re-prefill (ceiling) .78 .69 .77 .54 .71 .700 – 201
+segment-wise .78 .67 .74 .61 .68 .695 – 31
+naive re-translation .78 .67 .67 .59 .55 .651 – 31
+refresh after t4 .78 .67 .74 .61 .66 .691 – 29
+Pair A re-prefill (ceiling) .71 .66 .71 .57 .65 .660 .70 950
+segment-wise .71 .52 .65 .46 .60 .588 .68 47
+naive re-translation .71 .52 .57 .38 .22 .481 .26 46
+refresh after t4 .71 .52 .65 .46 .59 .586 .72 45
+Segment-wise transfer stays at the ceiling on content.On Pair B,
+segment-wise translation ties re-prefill (mean F1−0.004[−0.045,+0.043]) at a
+sixth of the catch-up time. On Pair A, its gold-in-answer equals re-prefill over
+the turns (+0.000[−0.048,+0.048]); its F1 gap (−0.072[−0.119,−0.028]) is the for-
+ward </blockquote></details></li><li><strong>Contribution clarity — pages 32–33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>translator&#x27;s answer-length effect (8.7–8.9 tokens at the target&#x27;s turns vs
+4.9–5.9), and it does not grow over turns: the target&#x27;s first-token KL falls from
+1.62 at turn 2 to 0.90 at turn 4.
+Naive re-translation reproduces KV-Lingo&#x27;s collapse.When the whole
+history is re-translated at every switch, translated content passes through the
+maps again. On Pair A, where both directions are lossy, the source answers
+only 26% of turn-5 questions with the gold (re-prefill 70%), F1 falls to 0.22
+(naive−segment at turn 5:−0.380[−0.511,−0.246]), and the target&#x27;s KL at turn
+4 rises to 2.35. This matches Part 1&#x27;s GQA collapse (0.28 at turn 5). On
+Pair B the degradation is milder (F1−0.124[−0.226,−0.024]at turn 5) and is
+32
+1
+src
+2
+tgt
+3
+src
+4
+tgt
+5
+src
+turn (answering model)
+0.25
+0.50
+0.75
+CoQA token F1 (mean, 95% CI)
+Pair B (Qwen3.5 ↔ Qwen3.8), both directions </blockquote></details></li><li><strong>Contribution clarity — pages 33–34</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mation split
+For each prompt we build the translated cache and the target&#x27;s own cache, then
+replace some layers&#x27; objects by the native ones (swap-in) or empty them (split);
+replacing every layer reproduces the native floor (val KL 0.0034 Pair A, 0.0004
+Pair B), so the mixing itself is sound (Figure 19, Table 10).
+•Exact recall lives in a few deep MLA layers.For the Pair A seed (no
+token identity, needle 0.13 on this subset), making the single MLA layer
+33
+T able 10:Swap-in of native objects and the information split (val KL on 63/64
+conversations; needle exact on the 40 frozen needle prompts at 2–32K).
+Condition Pair A finalist val KL Pair A seed needle Pair B finalist val KL
+none (translated) 0.082 0.13 0.0159
+best single MLA / attention layer native 0.070 (L15) 1.00 (L19) 0.0139 (L35)
+all MLA / attention layers native 0.087 (n.s.) 1.00 0.0078
+all recurrent states native 0.096 (n.s.) </blockquote></details></li><li><strong>Contribution clarity — page 39</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>DSA-style models add a third per-token object: the indexer key that decides
+which tokens attention reads. A translator canmapit (if the source has one),
+predictit from what the target already receives,skipit and attend densely over
+the translated prefix (exact up to top-k, where sparse attention is dense anyway,
+but without the decode savings), or combine dense and predicted (Appendix
+Figure 27). The risk is discrete: a small key error can drop the needle&#x27;s block
+out of the top-kentirely.
+We rehearsed this at small scale on one cross-model pair with one seed,
+Pair C: Qwen3.8-27B (GQA + GDN, no indexer)→Qwen3.8-Flash-Next (36
+GDN + 12 QSA layers; QSA selects the top 512 blocks of 4 tokens, at most 2,051
+tokens, bya128-dindexerkeypertoken). Thesourcehasnoindexer, sothekeys
+arepredictedper layer from the translated K and the target&#x27;s token embedding,
+trained only through a KL on the </blockquote></details></li><li><strong>Contribution clarity — pages 39–40</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>target&#x27;s native block-score distribution (top-k
+has no gradient); K/V maps go 16→12 layers and GDN states 48→36 layers
+by relative depth. Our plumbing reproduces the native cache exactly (logit
+difference 0.0, identical selection and greedy tokens at 24 to 56,541 tokens).
+39
+The indexer is not the bottleneck on this pair.On the target&#x27;s own
+cache with only the indexer keys replaced (Figure 24a), predicted keys (Stage-1
+R2 0.60–0.72) select 84% of the native blocks at 4K and 63% at 64K, yet keep
+the needle block selected in at least 99.6% of (layer, step) pairs and match native
+recall on91 of 92items; denseattention matches or exceeds native. Thediscrete-
+selection failure did not appear because the needle block scores far above the
+budget boundary. This is 92 items on one model; it shows that the failure mode
+is not automatic, not that it cannot occur.
+The state is the bottleneck.After </blockquote></details></li><li><strong>Contribution clarity — page 41</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>•Scale.Our pairs fit one machine (16–125B total, 3–27B active); the
+flagships are 6–35×larger in active parameters. Feasibility at 300B+ is
+a hypothesis (§10); the speed extrapolation has no numeric FLOP model
+behind it.
+•One tokenizer per family.Every pair shares a tokenizer. Cross-family
+transfer (e.g. DeepSeek→Kimi) needs a token aligner we have not vali-
+dated.
+•Sparse attention.The indexer was rehearsed only on a QSA target
+(Qwen3.8-Flash-Next), one cross-model pair, one seed, up to 1000 steps,
+with 12–20 needle items per length; its combined score depends on the
+KL reference (0.92 with the pair&#x27;s own step-0 KL, 0.61 with Pair B&#x27;s), the
+closed form&#x27;s needle was not measured at 2K, and the translated cache
+stays below the target at 4K and 8K while the pooled recall ties it. The
+&quot;indexer is not the bottleneck&quot; finding rests on 92 isolation items and 112
+translated-cache items on one </blockquote></details></li><li><strong>Contribution clarity — pages 41–42</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model. DSA on MLA caches, IndexShare
+and low-precision indexer storage are not rehearsed. DeepSeek-V4&#x27;s com-
+pressed multi-token entries are not rehearsed at all.
+•Pair A forward is below native.Chat judge−0.87 (5.15 vs 6.02),
+GSM8K−7.5 points, CoQA F1−0.20 (answer length), ARC−0.05; the
+engine-native capture③fails beyond the 8K training length; and training
+past 1–2K steps moves the answer style away from the target&#x27;s.
+•Behavioural leakage.Translated states can carry the source&#x27;s style and
+safety policy (Pair B reverse: 6% needle refusals); KL and accuracy do
+not detect it. The evidence is two markers on one pair.
+41
+•Seeds and coverage.Part 1, the reverse translators&#x27; full-set rows, the
+multi-turn runs and Pair C are single-seed. The &quot;native level&quot; of Pair A re-
+verse is a one-seed CI that includes 0 while gold-in-answer and ARC point
+0.03–0.04 below native. The judge gap of Pair A </blockquote></details></li><li><strong>Contribution clarity — page 42</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KV-cachetranslationextendsfromGQAtothecacheobjectsofhybrid-attention
+models, but not with one mechanism. MLA latents translate token-wise, best
+fromthepre-norm, un-rotatedcapture; exactlong-rangerecallaftersynthesising
+a recurrent state needs token identity, which the MLA layer-0 latent supplies;
+same-geometry recurrent states can be copied and corrected in closed form at
+O(1) cost; and sparse-attention indexer keys can be predicted without losing
+the needle on the pair we tested. The hybrid→full-MLA direction, which cor-
+responds to handing a conversation from a Flash hybrid to its full-MLA flagship,
+was not distinguishable from native quality on any task metric, with speed-ups
+growing to×18.7 at 64K. Whether these recipes hold at 300B+ scale is the
+hypothesis our evidence supports and the next experiment should test.
+Data and code availability
+The translator code and the trained </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +539,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

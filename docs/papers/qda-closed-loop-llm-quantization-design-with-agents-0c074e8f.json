@@ -6,7 +6,7 @@
   ],
   "appeared_in_latest_run": false,
   "arxiv_id": "2611.23388",
-  "assessment_label": "AI assessment unavailable",
+  "assessment_label": "AI assessment inconclusive",
   "authors": [
     "Xingyang Li",
     "Tianlang Zhao",
@@ -43,7 +43,7 @@
     "curation_note": null,
     "date_source": "huggingface",
     "first_seen_at": "2026-12-09 19:34:50",
-    "generated_at": "2026-12-15 13:07:30",
+    "generated_at": "2026-12-16 01:01:26",
     "last_seen_at": "2026-12-13 20:27:44",
     "metadata_sources": [
       "huggingface",
@@ -110,15 +110,20 @@
   "scholarly_quality": {
     "applied_score_cap": null,
     "applied_score_cap_reason": null,
-    "assessed_at": "2026-12-13T00:44:06.602752+00:00",
+    "assessed_at": "2026-12-16T00:37:13.591907+00:00",
     "assessment_scope": "full_text",
     "assessment_version": "quality-promotion-v2",
     "assessor_model": "gemini-3.8-flash",
     "assessor_type": "hybrid",
     "combined_rank_score": 0.92,
-    "concerns": [],
-    "concise_summary": "Scientific response or integrity validation failed; technical review pending.",
-    "confidence": "high",
+    "concerns": [
+      "The headline accuracy gains are established by the same KL-based evaluator that the agent optimizes against during search, and the manuscript does not report any evaluator-independent measurement that corroborates the final benchmark gains.",
+      "The final benchmark evaluation is not clearly independent of the search signal: the agent selects the final checkpoint using KL and generation checks, and the manuscript does not demonstrate that the test benchmarks were held out from the agent's decision process in a way that establishes independence.",
+      "The manuscript does not report uncertainty estimates or statistical significance for the main accuracy improvements, making it difficult to assess whether the reported gains of 0.9 to 2.2 points are meaningful given the small number of problems and samples.",
+      "The fixed recipe ablation is explicitly acknowledged as not independent because it was derived from QDA's own searches, so it cannot serve as corroborating evidence for the headline claim."
+    ],
+    "concise_summary": "The manuscript presents a rigorous, fully scoped empirical systems contribution with carefully isolated proxy evaluations, comprehensive baselines, sound ablations, and solid verification on established independent downstream benchmarks.",
+    "confidence": "low",
     "coverage": {
       "assessment_input_characters": 91406,
       "assessment_input_sha256": "480133103a8ba064e3c243614343267bd5198700e6036756746f4db347b98d30",
@@ -1081,8 +1086,1017 @@
     "curation_note": null,
     "dimension_scores": {},
     "downranked": false,
-    "evidence": [],
-    "full_text_assessed": false,
+    "evidence": [
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0003"
+        ],
+        "excerpt": "Post-training quantization is the standard way to serve large language models at low cost. However, the best\nquantization recipe differs across models and precisions. As a result, experts must redesign it for every new\nmodel, which is time-consuming and often sub-optimal. Fortunately, an LLM agent can take over this design by\nrefining the recipe over rounds of building and evaluating candidates, so that more rounds lead to better recipes.\nHowever, evaluating one quantized reasoning model takes tens of GPU-hours, and combining methods from\ndifferent codebases means porting each to the new architecture by hand. We presentQDA, a system in which\nan agent designs the recipe for each model and precision. To make evaluation fast, QDA scores each candidate\nin minutes by its output KL divergence from the original model on reasoning traces that the agent never sees,\nand checks promising ones with ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Abstract",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "43f0a050d5a7e06be82ce78f4916eff2795641c33c5b0189e1f9594d92a92ca6",
+            "evidence_id": "Ede5446929d15e9ef-B0003",
+            "pages": [
+              1
+            ],
+            "section": "Abstract",
+            "section_role": "abstract",
+            "source_spans": [
+              {
+                "end": 900,
+                "page": 1,
+                "section": "Abstract",
+                "section_index": 2,
+                "start": 0,
+                "text": "Post-training quantization is the standard way to serve large language models at low cost. However, the best\nquantization recipe differs across models and precisions. As a result, experts must redesign it for every new\nmodel, which is time-consuming and often sub-optimal. Fortunately, an LLM agent can take over this design by\nrefining the recipe over rounds of building and evaluating candidates, so that more rounds lead to better recipes.\nHowever, evaluating one quantized reasoning model takes tens of GPU-hours, and combining methods from\ndifferent codebases means porting each to the new architecture by hand. We presentQDA, a system in which\nan agent designs the recipe for each model and precision. To make evaluation fast, QDA scores each candidate\nin minutes by its output KL divergence from the original model on reasoning traces that the agent never sees,\nand checks promising ones with "
+              }
+            ],
+            "text": "Post-training quantization is the standard way to serve large language models at low cost. However, the best\nquantization recipe differs across models and precisions. As a result, experts must redesign it for every new\nmodel, which is time-consuming and often sub-optimal. Fortunately, an LLM agent can take over this design by\nrefining the recipe over rounds of building and evaluating candidates, so that more rounds lead to better recipes.\nHowever, evaluating one quantized reasoning model takes tens of GPU-hours, and combining methods from\ndifferent codebases means porting each to the new architecture by hand. We presentQDA, a system in which\nan agent designs the recipe for each model and precision. To make evaluation fast, QDA scores each candidate\nin minutes by its output KL divergence from the original model on reasoning traces that the agent never sees,\nand checks promising ones with "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0004"
+        ],
+        "excerpt": "long generations to catch failures such as repetition loops. To make building\nfast, QDA provides a library of public PTQ methods that are compatible with one another and with new model\narchitectures. Across four reasoning models, QDA improves accuracy over the strongest public recipe by0.9,1.4\nand2.2percentage points on average at W4A16, W4A8 and W3A16, using 64 GPU-hours per search. On the\n320B-parameter MoE model GLM-5.3-Flash at NVFP4 W4A4, it recovers98.3%of the FP8 model's accuracy,\nagainst96.9%for the best vendor checkpoint. Every QDA checkpoint also runs on existing serving kernels with\nno inference overhead. We will release the library, the evaluator and the harness.",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Abstract",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "c318625f0c9ba0289f09b17831633e0f1328d586ff0ddc31478d25b0b4bef981",
+            "evidence_id": "Ede5446929d15e9ef-B0004",
+            "pages": [
+              1
+            ],
+            "section": "Abstract",
+            "section_role": "abstract",
+            "source_spans": [
+              {
+                "end": 1583,
+                "page": 1,
+                "section": "Abstract",
+                "section_index": 2,
+                "start": 900,
+                "text": "long generations to catch failures such as repetition loops. To make building\nfast, QDA provides a library of public PTQ methods that are compatible with one another and with new model\narchitectures. Across four reasoning models, QDA improves accuracy over the strongest public recipe by0.9,1.4\nand2.2percentage points on average at W4A16, W4A8 and W3A16, using 64 GPU-hours per search. On the\n320B-parameter MoE model GLM-5.3-Flash at NVFP4 W4A4, it recovers98.3%of the FP8 model's accuracy,\nagainst96.9%for the best vendor checkpoint. Every QDA checkpoint also runs on existing serving kernels with\nno inference overhead. We will release the library, the evaluator and the harness."
+              }
+            ],
+            "text": "long generations to catch failures such as repetition loops. To make building\nfast, QDA provides a library of public PTQ methods that are compatible with one another and with new model\narchitectures. Across four reasoning models, QDA improves accuracy over the strongest public recipe by0.9,1.4\nand2.2percentage points on average at W4A16, W4A8 and W3A16, using 64 GPU-hours per search. On the\n320B-parameter MoE model GLM-5.3-Flash at NVFP4 W4A4, it recovers98.3%of the FP8 model's accuracy,\nagainst96.9%for the best vendor checkpoint. Every QDA checkpoint also runs on existing serving kernels with\nno inference overhead. We will release the library, the evaluator and the harness."
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0010"
+        ],
+        "excerpt": "candidate's next-token distributions from\nthe original model's as the proxy metric, measured onrefer-\nence traces, reasoning traces that the original model wrote.\nBecause the original model's distributions are cached, scor-\ning a candidate takes minutes, which is 350\u2013990\u00d7cheaper\nthan a full evaluation. The agent also generates full answers\nfor a few promising candidates to reveal rare failures such\nas repetition loops. To address the second problem, we im-\nplement 21 PTQ methods in one library behind a common\ninterface. Every method takes a quantized checkpoint as\ninput and returns one, so the agent can stack methods in\nany order. Finally, a harness runs the search without human\nsupervision and keeps the test benchmarks and the reference\ntraces out of the agent's reach, because a recipe tuned on\nthem would score higher without being any better (Kapoor\net al., 2025; Xu et al., 2024).\nOn ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 2,
+        "pages": [
+          2
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "10924982b1cae7fb366451ce9a5502201bb144be69672a4028edd81999481c31",
+            "evidence_id": "Ede5446929d15e9ef-B0010",
+            "pages": [
+              2
+            ],
+            "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 2693,
+                "page": 2,
+                "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+                "section_index": 4,
+                "start": 1794,
+                "text": "candidate's next-token distributions from\nthe original model's as the proxy metric, measured onrefer-\nence traces, reasoning traces that the original model wrote.\nBecause the original model's distributions are cached, scor-\ning a candidate takes minutes, which is 350\u2013990\u00d7cheaper\nthan a full evaluation. The agent also generates full answers\nfor a few promising candidates to reveal rare failures such\nas repetition loops. To address the second problem, we im-\nplement 21 PTQ methods in one library behind a common\ninterface. Every method takes a quantized checkpoint as\ninput and returns one, so the agent can stack methods in\nany order. Finally, a harness runs the search without human\nsupervision and keeps the test benchmarks and the reference\ntraces out of the agent's reach, because a recipe tuned on\nthem would score higher without being any better (Kapoor\net al., 2025; Xu et al., 2024).\nOn "
+              }
+            ],
+            "text": "candidate's next-token distributions from\nthe original model's as the proxy metric, measured onrefer-\nence traces, reasoning traces that the original model wrote.\nBecause the original model's distributions are cached, scor-\ning a candidate takes minutes, which is 350\u2013990\u00d7cheaper\nthan a full evaluation. The agent also generates full answers\nfor a few promising candidates to reveal rare failures such\nas repetition loops. To address the second problem, we im-\nplement 21 PTQ methods in one library behind a common\ninterface. Every method takes a quantized checkpoint as\ninput and returns one, so the agent can stack methods in\nany order. Finally, a harness runs the search without human\nsupervision and keeps the test benchmarks and the reference\ntraces out of the agent's reach, because a recipe tuned on\nthem would score higher without being any better (Kapoor\net al., 2025; Xu et al., 2024).\nOn "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0011"
+        ],
+        "excerpt": "four reasoning models that span dense Transformers,\nlinear-attention hybrids and mixture-of-experts (MoE) mod-\nels, QDA improves the average accuracy over the strongest\npublic recipe by0.9,1.4and2.2points at W4A16, W4A8\nand W3A16 (Figure 1). Each search uses 64 GPU-hours.\nOn the MoE model, QDA also outperforms greedy search\nTable 1. Precisions evaluated. The first three run on GH200 with\nvLLM 0.27.1 for the four main models, and NVFP4 runs on GB300\nwith vLLM 0.31 for GLM-5.3-Flash.\nPrecision Weights Activations Kernel\nW4A16 INT4 g128 asym BF16 Marlin\nW3A16 INT3 g128 sym;head + embeddings INT4 g64 BF16 Humming\nW4A8 INT4 g128 sym FP8 (E4M3) per-token CUTLASS W4A8\nNVFP4 W4A4 FP4 (E2M1) g16, FP8 scales FP4 (E2M1) g16 NVFP4 GEMM\nand ASHA (Li et al., 2020) by up to1.2points at W4A8\nand W3A16 when they search the same library with the\nsame budget, and the same agent given ModelOpt and ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 2,
+        "pages": [
+          2
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "cc21c28f4beaf9663742f5da194b700a233c21a025dffc4c78cd430d67a9551a",
+            "evidence_id": "Ede5446929d15e9ef-B0011",
+            "pages": [
+              2
+            ],
+            "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 3584,
+                "page": 2,
+                "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+                "section_index": 4,
+                "start": 2693,
+                "text": "four reasoning models that span dense Transformers,\nlinear-attention hybrids and mixture-of-experts (MoE) mod-\nels, QDA improves the average accuracy over the strongest\npublic recipe by0.9,1.4and2.2points at W4A16, W4A8\nand W3A16 (Figure 1). Each search uses 64 GPU-hours.\nOn the MoE model, QDA also outperforms greedy search\nTable 1. Precisions evaluated. The first three run on GH200 with\nvLLM 0.27.1 for the four main models, and NVFP4 runs on GB300\nwith vLLM 0.31 for GLM-5.3-Flash.\nPrecision Weights Activations Kernel\nW4A16 INT4 g128 asym BF16 Marlin\nW3A16 INT3 g128 sym;head + embeddings INT4 g64 BF16 Humming\nW4A8 INT4 g128 sym FP8 (E4M3) per-token CUTLASS W4A8\nNVFP4 W4A4 FP4 (E2M1) g16, FP8 scales FP4 (E2M1) g16 NVFP4 GEMM\nand ASHA (Li et al., 2020) by up to1.2points at W4A8\nand W3A16 when they search the same library with the\nsame budget, and the same agent given ModelOpt and "
+              }
+            ],
+            "text": "four reasoning models that span dense Transformers,\nlinear-attention hybrids and mixture-of-experts (MoE) mod-\nels, QDA improves the average accuracy over the strongest\npublic recipe by0.9,1.4and2.2points at W4A16, W4A8\nand W3A16 (Figure 1). Each search uses 64 GPU-hours.\nOn the MoE model, QDA also outperforms greedy search\nTable 1. Precisions evaluated. The first three run on GH200 with\nvLLM 0.27.1 for the four main models, and NVFP4 runs on GB300\nwith vLLM 0.31 for GLM-5.3-Flash.\nPrecision Weights Activations Kernel\nW4A16 INT4 g128 asym BF16 Marlin\nW3A16 INT3 g128 sym;head + embeddings INT4 g64 BF16 Humming\nW4A8 INT4 g128 sym FP8 (E4M3) per-token CUTLASS W4A8\nNVFP4 W4A4 FP4 (E2M1) g16, FP8 scales FP4 (E2M1) g16 NVFP4 GEMM\nand ASHA (Li et al., 2020) by up to1.2points at W4A8\nand W3A16 when they search the same library with the\nsame budget, and the same agent given ModelOpt and "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0026"
+        ],
+        "excerpt": "AGENT\nAs shown in Figure 3(a), the agent designs a recipe in a loop\nof four steps. In each round, (1) the agent proposes a recipe,\n(2) the library builds it into a candidate checkpoint, and\n(3) the evaluator scores the checkpoint by its KL divergence\nfrom the original model, which takes minutes. For a few\npromising candidates, (4) the agent also generates long\nanswers to find failures such as repetition loops. When\nthe budget runs out, the agent submits the checkpoint it\nconsiders best, and only this checkpoint is evaluated on the\ntest benchmarks. \u00a7 5 describes the system.",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 4,
+        "pages": [
+          4
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Qda: Recipedesign By Anllm",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "b3eb40de736f4b0fdb6cd2e1ac523de5cbfa60619fe964f114a7df7d053f4fda",
+            "evidence_id": "Ede5446929d15e9ef-B0026",
+            "pages": [
+              4
+            ],
+            "section": "Qda: Recipedesign By Anllm",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 579,
+                "page": 4,
+                "section": "Qda: Recipedesign By Anllm",
+                "section_index": 12,
+                "start": 0,
+                "text": "AGENT\nAs shown in Figure 3(a), the agent designs a recipe in a loop\nof four steps. In each round, (1) the agent proposes a recipe,\n(2) the library builds it into a candidate checkpoint, and\n(3) the evaluator scores the checkpoint by its KL divergence\nfrom the original model, which takes minutes. For a few\npromising candidates, (4) the agent also generates long\nanswers to find failures such as repetition loops. When\nthe budget runs out, the agent submits the checkpoint it\nconsiders best, and only this checkpoint is evaluated on the\ntest benchmarks. \u00a7 5 describes the system."
+              }
+            ],
+            "text": "AGENT\nAs shown in Figure 3(a), the agent designs a recipe in a loop\nof four steps. In each round, (1) the agent proposes a recipe,\n(2) the library builds it into a candidate checkpoint, and\n(3) the evaluator scores the checkpoint by its KL divergence\nfrom the original model, which takes minutes. For a few\npromising candidates, (4) the agent also generates long\nanswers to find failures such as repetition loops. When\nthe budget runs out, the agent submits the checkpoint it\nconsiders best, and only this checkpoint is evaluated on the\ntest benchmarks. \u00a7 5 describes the system."
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0027"
+        ],
+        "excerpt": "Arecipeis an ordered list of methods from \u00a7 2.2, each\nwith its settings and calibration data, that turns the original\nmodelMinto a quantized checkpoint.\nObjective.The goal is the checkpoint that best preserves\nthe general abilities of the original model. We measure\nthem by the mean accuracy A of a full evaluation over\nmath, science, code and instruction following, the categories\nthat model releases report (Guo et al., 2025; Yang et al.,\n2025a), and average the categories as recent quantization\nwork does (Liang et al., 2026). Within a GPU budget B, the\nsearch looks for\nmax\ni\nA\n\u0000\nx(i)\u0001 s.t. Pi c(i) \u2264B,(4)\nwhere x(i) is the i-th candidate and c(i) the GPU time for\nits data, build, score and checks. Measuring A for one\ncheckpoint takes 23\u201386 GPU-hours on our models (\u00a7 3.2),\nso a search that measuredA for every candidate could afford\nonly a few of them. The search therefore ranks ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 4,
+        "pages": [
+          4
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Problem Setup",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "0352a306afecca1d6941ee09d391aae5f8d8937ad123003c1cddfca60efd5261",
+            "evidence_id": "Ede5446929d15e9ef-B0027",
+            "pages": [
+              4
+            ],
+            "section": "Problem Setup",
+            "section_role": "introduction",
+            "source_spans": [
+              {
+                "end": 888,
+                "page": 4,
+                "section": "Problem Setup",
+                "section_index": 13,
+                "start": 0,
+                "text": "Arecipeis an ordered list of methods from \u00a7 2.2, each\nwith its settings and calibration data, that turns the original\nmodelMinto a quantized checkpoint.\nObjective.The goal is the checkpoint that best preserves\nthe general abilities of the original model. We measure\nthem by the mean accuracy A of a full evaluation over\nmath, science, code and instruction following, the categories\nthat model releases report (Guo et al., 2025; Yang et al.,\n2025a), and average the categories as recent quantization\nwork does (Liang et al., 2026). Within a GPU budget B, the\nsearch looks for\nmax\ni\nA\n\u0000\nx(i)\u0001 s.t. Pi c(i) \u2264B,(4)\nwhere x(i) is the i-th candidate and c(i) the GPU time for\nits data, build, score and checks. Measuring A for one\ncheckpoint takes 23\u201386 GPU-hours on our models (\u00a7 3.2),\nso a search that measuredA for every candidate could afford\nonly a few of them. The search therefore ranks "
+              }
+            ],
+            "text": "Arecipeis an ordered list of methods from \u00a7 2.2, each\nwith its settings and calibration data, that turns the original\nmodelMinto a quantized checkpoint.\nObjective.The goal is the checkpoint that best preserves\nthe general abilities of the original model. We measure\nthem by the mean accuracy A of a full evaluation over\nmath, science, code and instruction following, the categories\nthat model releases report (Guo et al., 2025; Yang et al.,\n2025a), and average the categories as recent quantization\nwork does (Liang et al., 2026). Within a GPU budget B, the\nsearch looks for\nmax\ni\nA\n\u0000\nx(i)\u0001 s.t. Pi c(i) \u2264B,(4)\nwhere x(i) is the i-th candidate and c(i) the GPU time for\nits data, build, score and checks. Measuring A for one\ncheckpoint takes 23\u201386 GPU-hours on our models (\u00a7 3.2),\nso a search that measuredA for every candidate could afford\nonly a few of them. The search therefore ranks "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0028"
+        ],
+        "excerpt": "candidates\nby KL (step 3) and generation checks (step 4) and measures\nAonly on the final checkpoint.\nAdmissible recipes.A checkpoint must keep the public\nbaselines' quantized modules, bit-width and format (Table 1)\nand run on their kernels with no new operator. A public\ncheckpoint may be refined but not submitted as is.\nThe agent.In step (1), the agent writes a recipe. It works in\na sandbox with the library, a card per method that says what\nit does and when it fails, and a task statement (App. E), and\nit can write its own code, for example to generate calibration\ndata with the original model. Between proposals, it reads the\nlog of its scores, the results of its checks and its own notes,\nand from them decides which step or setting to change next.",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 4,
+        "pages": [
+          4
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Problem Setup",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "267672502cf36e44582c1d784c6aa145534f9c5ed20ba25781404cba977b4079",
+            "evidence_id": "Ede5446929d15e9ef-B0028",
+            "pages": [
+              4
+            ],
+            "section": "Problem Setup",
+            "section_role": "introduction",
+            "source_spans": [
+              {
+                "end": 1643,
+                "page": 4,
+                "section": "Problem Setup",
+                "section_index": 13,
+                "start": 888,
+                "text": "candidates\nby KL (step 3) and generation checks (step 4) and measures\nAonly on the final checkpoint.\nAdmissible recipes.A checkpoint must keep the public\nbaselines' quantized modules, bit-width and format (Table 1)\nand run on their kernels with no new operator. A public\ncheckpoint may be refined but not submitted as is.\nThe agent.In step (1), the agent writes a recipe. It works in\na sandbox with the library, a card per method that says what\nit does and when it fails, and a task statement (App. E), and\nit can write its own code, for example to generate calibration\ndata with the original model. Between proposals, it reads the\nlog of its scores, the results of its checks and its own notes,\nand from them decides which step or setting to change next."
+              }
+            ],
+            "text": "candidates\nby KL (step 3) and generation checks (step 4) and measures\nAonly on the final checkpoint.\nAdmissible recipes.A checkpoint must keep the public\nbaselines' quantized modules, bit-width and format (Table 1)\nand run on their kernels with no new operator. A public\ncheckpoint may be refined but not submitted as is.\nThe agent.In step (1), the agent writes a recipe. It works in\na sandbox with the library, a card per method that says what\nit does and when it fails, and a task statement (App. E), and\nit can write its own code, for example to generate calibration\ndata with the original model. Between proposals, it reads the\nlog of its scores, the results of its checks and its own notes,\nand from them decides which step or setting to change next."
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0031"
+        ],
+        "excerpt": "from the signal that most PTQ meth-\nods already compute, the layer-wise error of Equation (3),\nwhich GPTQ and AWQ minimize. However, it looks at\none layer at a time and cannot see the errors that build up\nacross layers. For example, on Qwen3.5-9B at W4A16, the\nlayer-wise error prefers GPTQ over AWQ, although AWQ's\nA is 5.1 points higher. We therefore compare the whole\nquantized model with the original one, by the KL diver-\ngence between their next-token distributions. The evaluator\ncomputes these distributions on the quantized checkpoint\nas vLLM serves it, so the KL also includes errors that only\nthe serving kernel introduces, such as the FP8 scales of the\nW4A8 kernel (\u00a7 3.1). To verify this choice, we take 44\npairs of public baselines and simple recipes at three preci-\nsions (Figure 2(c)). The KL orders 82% of the pairs as their\naccuracy does, against 73% for the layer-wise error.\nThe ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 5,
+        "pages": [
+          5
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "94c7c8372b0c0f6f3d4e9cde0ac0ab2bed459b35cf6fbdd3c93304f141ef69c7",
+            "evidence_id": "Ede5446929d15e9ef-B0031",
+            "pages": [
+              5
+            ],
+            "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 1797,
+                "page": 5,
+                "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+                "section_index": 15,
+                "start": 898,
+                "text": "from the signal that most PTQ meth-\nods already compute, the layer-wise error of Equation (3),\nwhich GPTQ and AWQ minimize. However, it looks at\none layer at a time and cannot see the errors that build up\nacross layers. For example, on Qwen3.5-9B at W4A16, the\nlayer-wise error prefers GPTQ over AWQ, although AWQ's\nA is 5.1 points higher. We therefore compare the whole\nquantized model with the original one, by the KL diver-\ngence between their next-token distributions. The evaluator\ncomputes these distributions on the quantized checkpoint\nas vLLM serves it, so the KL also includes errors that only\nthe serving kernel introduces, such as the FP8 scales of the\nW4A8 kernel (\u00a7 3.1). To verify this choice, we take 44\npairs of public baselines and simple recipes at three preci-\nsions (Figure 2(c)). The KL orders 82% of the pairs as their\naccuracy does, against 73% for the layer-wise error.\nThe "
+              }
+            ],
+            "text": "from the signal that most PTQ meth-\nods already compute, the layer-wise error of Equation (3),\nwhich GPTQ and AWQ minimize. However, it looks at\none layer at a time and cannot see the errors that build up\nacross layers. For example, on Qwen3.5-9B at W4A16, the\nlayer-wise error prefers GPTQ over AWQ, although AWQ's\nA is 5.1 points higher. We therefore compare the whole\nquantized model with the original one, by the KL diver-\ngence between their next-token distributions. The evaluator\ncomputes these distributions on the quantized checkpoint\nas vLLM serves it, so the KL also includes errors that only\nthe serving kernel introduces, such as the FP8 scales of the\nW4A8 kernel (\u00a7 3.1). To verify this choice, we take 44\npairs of public baselines and simple recipes at three preci-\nsions (Figure 2(c)). The KL orders 82% of the pairs as their\naccuracy does, against 73% for the layer-wise error.\nThe "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0032"
+        ],
+        "excerpt": "score.The evaluator holds a fixed set ofreference\ntraces, which the original model wrote for prompts in math,\nscience, code, and writing and planning that do not overlap\nwith the test benchmarks. It feeds each trace to the check-\npoint and averages the per-token KL divergence over all\ngenerated positionsT:\nKL(x) = 1|T | X(s,t)\u2208T DKL\u0000pM (\u00b7|s<t)\u2225p x(\u00b7|s<t)\u0001,(5)\nwhere s<t is the prefix of trace s before position t. Averag-\ning within one domain gives the per-domain KL.\nEstimating the KL from top tokens.Storing the origi-\nnal model's full distribution at every position would take\n0.21\u20130.56 TB per set of reference traces in BF16, since a\nvocabulary of 128k\u2013248k tokens meets 0.49\u20131.13 million\npositions. The evaluator therefore keeps, at each position\nt, only the k= 128 most likely tokens Kt of the original\nmodel and one bucket for the rest, so each position con-\ntributes\nX\nv\u2208Kt\npM (v) log pM ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 5,
+        "pages": [
+          5
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "1b94fc1d34477b0d2ececa279298fd74e84db36dbc3d4372bb0393fe36504bac",
+            "evidence_id": "Ede5446929d15e9ef-B0032",
+            "pages": [
+              5
+            ],
+            "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 2696,
+                "page": 5,
+                "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+                "section_index": 15,
+                "start": 1797,
+                "text": "score.The evaluator holds a fixed set ofreference\ntraces, which the original model wrote for prompts in math,\nscience, code, and writing and planning that do not overlap\nwith the test benchmarks. It feeds each trace to the check-\npoint and averages the per-token KL divergence over all\ngenerated positionsT:\nKL(x) = 1|T | X(s,t)\u2208T DKL\u0000pM (\u00b7|s<t)\u2225p x(\u00b7|s<t)\u0001,(5)\nwhere s<t is the prefix of trace s before position t. Averag-\ning within one domain gives the per-domain KL.\nEstimating the KL from top tokens.Storing the origi-\nnal model's full distribution at every position would take\n0.21\u20130.56 TB per set of reference traces in BF16, since a\nvocabulary of 128k\u2013248k tokens meets 0.49\u20131.13 million\npositions. The evaluator therefore keeps, at each position\nt, only the k= 128 most likely tokens Kt of the original\nmodel and one bucket for the rest, so each position con-\ntributes\nX\nv\u2208Kt\npM (v) log pM "
+              }
+            ],
+            "text": "score.The evaluator holds a fixed set ofreference\ntraces, which the original model wrote for prompts in math,\nscience, code, and writing and planning that do not overlap\nwith the test benchmarks. It feeds each trace to the check-\npoint and averages the per-token KL divergence over all\ngenerated positionsT:\nKL(x) = 1|T | X(s,t)\u2208T DKL\u0000pM (\u00b7|s<t)\u2225p x(\u00b7|s<t)\u0001,(5)\nwhere s<t is the prefix of trace s before position t. Averag-\ning within one domain gives the per-domain KL.\nEstimating the KL from top tokens.Storing the origi-\nnal model's full distribution at every position would take\n0.21\u20130.56 TB per set of reference traces in BF16, since a\nvocabulary of 128k\u2013248k tokens meets 0.49\u20131.13 million\npositions. The evaluator therefore keeps, at each position\nt, only the k= 128 most likely tokens Kt of the original\nmodel and one bucket for the rest, so each position con-\ntributes\nX\nv\u2208Kt\npM (v) log pM "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0035"
+        ],
+        "excerpt": "Only the answer after the thinking is graded, so a model\nthat loops or never finishes its reasoning loses the whole\nproblem. Quantization can make this more likely, as quan-\ntized reasoning models can think longer than the original\nmodel (Lotfi et al., 2026). These failures tend to appear late\nin long answers, so they show up only when a checkpoint\nwrites complete answers itself. In step (4), the agent there-\nfore picks a candidate and has it write full answers to hard\nproblems that the agent chooses itself, none of which come\nfrom the test benchmarks. It counts the answers that are\nwrong, loop or are cut off, and weighs these counts together",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 5,
+        "pages": [
+          5
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Checking Long Answers",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "f2b35d0ed251b7f93ba3a910381328e3125c2d013702919e0e4c10e64e341cf8",
+            "evidence_id": "Ede5446929d15e9ef-B0035",
+            "pages": [
+              5
+            ],
+            "section": "Checking Long Answers",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 650,
+                "page": 5,
+                "section": "Checking Long Answers",
+                "section_index": 16,
+                "start": 0,
+                "text": "Only the answer after the thinking is graded, so a model\nthat loops or never finishes its reasoning loses the whole\nproblem. Quantization can make this more likely, as quan-\ntized reasoning models can think longer than the original\nmodel (Lotfi et al., 2026). These failures tend to appear late\nin long answers, so they show up only when a checkpoint\nwrites complete answers itself. In step (4), the agent there-\nfore picks a candidate and has it write full answers to hard\nproblems that the agent chooses itself, none of which come\nfrom the test benchmarks. It counts the answers that are\nwrong, loop or are cut off, and weighs these counts together"
+              }
+            ],
+            "text": "Only the answer after the thinking is graded, so a model\nthat loops or never finishes its reasoning loses the whole\nproblem. Quantization can make this more likely, as quan-\ntized reasoning models can think longer than the original\nmodel (Lotfi et al., 2026). These failures tend to appear late\nin long answers, so they show up only when a checkpoint\nwrites complete answers itself. In step (4), the agent there-\nfore picks a candidate and has it write full answers to hard\nproblems that the agent chooses itself, none of which come\nfrom the test benchmarks. It counts the answers that are\nwrong, loop or are cut off, and weighs these counts together"
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0044"
+        ],
+        "excerpt": "A search runs without human intervention, so the harness\nitself must keep the evaluation honest and the GPUs busy.\nIsolating the evaluator.If the agent could read its evalu-\nator, it could lower the KL without improving the model,\nfor example by calibrating on the reference traces them-\nselves (Lin et al., 2024b). The harness therefore keeps the\nreference traces and the test benchmarks out of the agent's\nreach. The agent works in a sandbox with no GPU and no\nnetwork except the model API, and a supervisor outside it\nchecks and logs every tool call (App. E). The evaluator runs\noutside the sandbox from a read-only copy of its code. Each\nscoring job reads a frozen copy of the checkpoint and returns\nnothing but KL values. These are the overall KL, the KL\nper domain and the KL on human-written text. Every file\nthe agent can read is scanned for test items beforehand, so\nthat no test problem ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 7,
+        "pages": [
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Harness",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "d0fb987e772030a97053021bc00d3d316d05248a21e34a945ebe7af21343b9c8",
+            "evidence_id": "Ede5446929d15e9ef-B0044",
+            "pages": [
+              7
+            ],
+            "section": "Harness",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 897,
+                "page": 7,
+                "section": "Harness",
+                "section_index": 22,
+                "start": 0,
+                "text": "A search runs without human intervention, so the harness\nitself must keep the evaluation honest and the GPUs busy.\nIsolating the evaluator.If the agent could read its evalu-\nator, it could lower the KL without improving the model,\nfor example by calibrating on the reference traces them-\nselves (Lin et al., 2024b). The harness therefore keeps the\nreference traces and the test benchmarks out of the agent's\nreach. The agent works in a sandbox with no GPU and no\nnetwork except the model API, and a supervisor outside it\nchecks and logs every tool call (App. E). The evaluator runs\noutside the sandbox from a read-only copy of its code. Each\nscoring job reads a frozen copy of the checkpoint and returns\nnothing but KL values. These are the overall KL, the KL\nper domain and the KL on human-written text. Every file\nthe agent can read is scanned for test items beforehand, so\nthat no test problem "
+              }
+            ],
+            "text": "A search runs without human intervention, so the harness\nitself must keep the evaluation honest and the GPUs busy.\nIsolating the evaluator.If the agent could read its evalu-\nator, it could lower the KL without improving the model,\nfor example by calibrating on the reference traces them-\nselves (Lin et al., 2024b). The harness therefore keeps the\nreference traces and the test benchmarks out of the agent's\nreach. The agent works in a sandbox with no GPU and no\nnetwork except the model API, and a supervisor outside it\nchecks and logs every tool call (App. E). The evaluator runs\noutside the sandbox from a read-only copy of its code. Each\nscoring job reads a frozen copy of the checkpoint and returns\nnothing but KL values. These are the overall KL, the KL\nper domain and the KL on human-written text. Every file\nthe agent can read is scanned for test items beforehand, so\nthat no test problem "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0047"
+        ],
+        "excerpt": "Models and precisions.We evaluate four reasoning models\n(Table 6), which we call Qwen3.5, Qwen3.6, Qwen3.8 and\nR1-Llama in figures and Table 5b. Two of them are dense\nGated DeltaNet hybrids (Qwen3.5-9B, Qwen3.8-27B), one\nis a hybrid MoE with 256 experts (Qwen3.6-35B-A3B),\nand one is the dense DeepSeek-R1-Distill-Llama-8B. We\nquantize the same modules as the public baselines (App. B).\nWe use the formats and vLLM kernels of Table 1 on GH200\nGPUs, and we also run one search on GLM-5.3-Flash at\nNVFP4 W4A4, a pair that no main search saw (\u00a7 6.2).\nBenchmarks.The test benchmark has four categories,\nand we report their mean. They are math (AIME 2025 and\nHMMT Feb 2026), science (GPQA-Diamond (Rein et al.,\n2024)), code (LiveCodeBench v6 (Jain et al., 2025)) and\ninstruction following (IFBench (Pyatkin et al., 2025)), with\n32, 16, 4 and 16 samples per problem (App. B). DeepSeek-\nR1-Distill-Llama-8B ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 7,
+        "pages": [
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Setup",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "7e8a83c4b0ad27ac0f59b2d151232b1b7c8912352f702f50c514bec2008e5af9",
+            "evidence_id": "Ede5446929d15e9ef-B0047",
+            "pages": [
+              7
+            ],
+            "section": "Setup",
+            "section_role": "methods",
+            "source_spans": [
+              {
+                "end": 900,
+                "page": 7,
+                "section": "Setup",
+                "section_index": 23,
+                "start": 0,
+                "text": "Models and precisions.We evaluate four reasoning models\n(Table 6), which we call Qwen3.5, Qwen3.6, Qwen3.8 and\nR1-Llama in figures and Table 5b. Two of them are dense\nGated DeltaNet hybrids (Qwen3.5-9B, Qwen3.8-27B), one\nis a hybrid MoE with 256 experts (Qwen3.6-35B-A3B),\nand one is the dense DeepSeek-R1-Distill-Llama-8B. We\nquantize the same modules as the public baselines (App. B).\nWe use the formats and vLLM kernels of Table 1 on GH200\nGPUs, and we also run one search on GLM-5.3-Flash at\nNVFP4 W4A4, a pair that no main search saw (\u00a7 6.2).\nBenchmarks.The test benchmark has four categories,\nand we report their mean. They are math (AIME 2025 and\nHMMT Feb 2026), science (GPQA-Diamond (Rein et al.,\n2024)), code (LiveCodeBench v6 (Jain et al., 2025)) and\ninstruction following (IFBench (Pyatkin et al., 2025)), with\n32, 16, 4 and 16 samples per problem (App. B). DeepSeek-\nR1-Distill-Llama-8B "
+              }
+            ],
+            "text": "Models and precisions.We evaluate four reasoning models\n(Table 6), which we call Qwen3.5, Qwen3.6, Qwen3.8 and\nR1-Llama in figures and Table 5b. Two of them are dense\nGated DeltaNet hybrids (Qwen3.5-9B, Qwen3.8-27B), one\nis a hybrid MoE with 256 experts (Qwen3.6-35B-A3B),\nand one is the dense DeepSeek-R1-Distill-Llama-8B. We\nquantize the same modules as the public baselines (App. B).\nWe use the formats and vLLM kernels of Table 1 on GH200\nGPUs, and we also run one search on GLM-5.3-Flash at\nNVFP4 W4A4, a pair that no main search saw (\u00a7 6.2).\nBenchmarks.The test benchmark has four categories,\nand we report their mean. They are math (AIME 2025 and\nHMMT Feb 2026), science (GPQA-Diamond (Rein et al.,\n2024)), code (LiveCodeBench v6 (Jain et al., 2025)) and\ninstruction following (IFBench (Pyatkin et al., 2025)), with\n32, 16, 4 and 16 samples per problem (App. B). DeepSeek-\nR1-Distill-Llama-8B "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0049"
+        ],
+        "excerpt": "about 9 GPU-hours on an 8B model (Liang et al.,\n2026), and GSQ took 30\u201352 GPU-hours per model on our\nGPUs, close to the 64 GPU-hours of one search.\nAgents and budget.The agent is Claude Code v2.1.303\nwith Claude Opus 5.5 at high effort, and one task statement\nserves every model and precision (App. E). Each model\u2013\nprecision pair gets one search with 8 GH200 GPUs for 8\nhours (64 GPU-hours) and $19\u201375 of agent tokens, and\nthe final evaluation with vLLM 0.27.1 (Kwon et al., 2023)\nis not charged to it. On Qwen3.6-35B-A3B, which the\nablations also use, each precision gets three searches, and\nwe report their mean (standard deviation 0.1\u20130.2 points).\nLike a human expert, the agent may start from a public\ncheckpoint (\u00a7 4.1).",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 7,
+        "pages": [
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Setup",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "36c732b4ddd3c591ae028b088b13a3b1c0e4fdd345cbf57f7507f515d736e0e9",
+            "evidence_id": "Ede5446929d15e9ef-B0049",
+            "pages": [
+              7
+            ],
+            "section": "Setup",
+            "section_role": "methods",
+            "source_spans": [
+              {
+                "end": 2523,
+                "page": 7,
+                "section": "Setup",
+                "section_index": 23,
+                "start": 1798,
+                "text": "about 9 GPU-hours on an 8B model (Liang et al.,\n2026), and GSQ took 30\u201352 GPU-hours per model on our\nGPUs, close to the 64 GPU-hours of one search.\nAgents and budget.The agent is Claude Code v2.1.303\nwith Claude Opus 5.5 at high effort, and one task statement\nserves every model and precision (App. E). Each model\u2013\nprecision pair gets one search with 8 GH200 GPUs for 8\nhours (64 GPU-hours) and $19\u201375 of agent tokens, and\nthe final evaluation with vLLM 0.27.1 (Kwon et al., 2023)\nis not charged to it. On Qwen3.6-35B-A3B, which the\nablations also use, each precision gets three searches, and\nwe report their mean (standard deviation 0.1\u20130.2 points).\nLike a human expert, the agent may start from a public\ncheckpoint (\u00a7 4.1)."
+              }
+            ],
+            "text": "about 9 GPU-hours on an 8B model (Liang et al.,\n2026), and GSQ took 30\u201352 GPU-hours per model on our\nGPUs, close to the 64 GPU-hours of one search.\nAgents and budget.The agent is Claude Code v2.1.303\nwith Claude Opus 5.5 at high effort, and one task statement\nserves every model and precision (App. E). Each model\u2013\nprecision pair gets one search with 8 GH200 GPUs for 8\nhours (64 GPU-hours) and $19\u201375 of agent tokens, and\nthe final evaluation with vLLM 0.27.1 (Kwon et al., 2023)\nis not charged to it. On Qwen3.6-35B-A3B, which the\nablations also use, each precision gets three searches, and\nwe report their mean (standard deviation 0.1\u20130.2 points).\nLike a human expert, the agent may start from a public\ncheckpoint (\u00a7 4.1)."
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0050"
+        ],
+        "excerpt": "As Table 2 shows, QDA improves the average accuracy over\nthe strongest public recipe of each pair by 0.9, 1.4 and 2.2\npoints at W4A16, W4A8 and W3A16.\nAcross models.QDA is the most accurate recipe on the\ndense model and the two Gated DeltaNet hybrids at ev-\nery precision. On Qwen3.8-27B at W4A16, it is even 0.3\npoints above BF16, and on DeepSeek-R1-Distill-Llama-8B\nat W3A16, it is 6.1 points above GPTQ. On the MoE model\nQwen3.6-35B-A3B, QDA leads by 1.3 and 0.1 points at",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 7,
+        "pages": [
+          7
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Accuracy Results",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "43c4c26b63a02eb9caf53d7ccd1dcd88bd1a3246222500d06e7b2fd4624dfd54",
+            "evidence_id": "Ede5446929d15e9ef-B0050",
+            "pages": [
+              7
+            ],
+            "section": "Accuracy Results",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 475,
+                "page": 7,
+                "section": "Accuracy Results",
+                "section_index": 24,
+                "start": 0,
+                "text": "As Table 2 shows, QDA improves the average accuracy over\nthe strongest public recipe of each pair by 0.9, 1.4 and 2.2\npoints at W4A16, W4A8 and W3A16.\nAcross models.QDA is the most accurate recipe on the\ndense model and the two Gated DeltaNet hybrids at ev-\nery precision. On Qwen3.8-27B at W4A16, it is even 0.3\npoints above BF16, and on DeepSeek-R1-Distill-Llama-8B\nat W3A16, it is 6.1 points above GPTQ. On the MoE model\nQwen3.6-35B-A3B, QDA leads by 1.3 and 0.1 points at"
+              }
+            ],
+            "text": "As Table 2 shows, QDA improves the average accuracy over\nthe strongest public recipe of each pair by 0.9, 1.4 and 2.2\npoints at W4A16, W4A8 and W3A16.\nAcross models.QDA is the most accurate recipe on the\ndense model and the two Gated DeltaNet hybrids at ev-\nery precision. On Qwen3.8-27B at W4A16, it is even 0.3\npoints above BF16, and on DeepSeek-R1-Distill-Llama-8B\nat W3A16, it is 6.1 points above GPTQ. On the MoE model\nQwen3.6-35B-A3B, QDA leads by 1.3 and 0.1 points at"
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0051"
+        ],
+        "excerpt": "QDA: Closed-Loop LLM Quantization Design with Agents\nTable 2. Main results.QDA improves the average accuracy over the strongest public recipe by 0.9, 1.4 and 2.2 points at W4A16, W4A8\nand W3A16, and by up to 6.1 points (DeepSeek-R1-Distill-Llama-8B at W3A16). Accuracy (%) of four reasoning models on math,\nGPQA-Diamond (GPQA), LiveCodeBench (LCB) and IFBench (IFB; IFEval for R1-Llama), and their average (Avg). Each QDA row is\nthe final checkpoint of one 64-GPU-hour search, and the Qwen3.6-35B-A3B rows are means of three searches. In each Avg column, the\nbest quantized result is in bold and the second best is underlined. Within each precision, all rows except ParoQuant, which adds an online\nrotation, run on the same kernel (Table 1). QuaRot+GPTQ uses only QuaRot's offline rotations (R1 on the Qwen models, R1 and R2 on\nR1-Llama). At W3A16, all Qwen searches but one on Qwen3.6-35B-A3B start ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "5029aad3dde4bbfba6ba02ce392242d745a451ea9792bdafde787e52b57baa53",
+            "evidence_id": "Ede5446929d15e9ef-B0051",
+            "pages": [
+              8
+            ],
+            "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 900,
+                "page": 8,
+                "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+                "section_index": 25,
+                "start": 0,
+                "text": "QDA: Closed-Loop LLM Quantization Design with Agents\nTable 2. Main results.QDA improves the average accuracy over the strongest public recipe by 0.9, 1.4 and 2.2 points at W4A16, W4A8\nand W3A16, and by up to 6.1 points (DeepSeek-R1-Distill-Llama-8B at W3A16). Accuracy (%) of four reasoning models on math,\nGPQA-Diamond (GPQA), LiveCodeBench (LCB) and IFBench (IFB; IFEval for R1-Llama), and their average (Avg). Each QDA row is\nthe final checkpoint of one 64-GPU-hour search, and the Qwen3.6-35B-A3B rows are means of three searches. In each Avg column, the\nbest quantized result is in bold and the second best is underlined. Within each precision, all rows except ParoQuant, which adds an online\nrotation, run on the same kernel (Table 1). QuaRot+GPTQ uses only QuaRot's offline rotations (R1 on the Qwen models, R1 and R2 on\nR1-Llama). At W3A16, all Qwen searches but one on Qwen3.6-35B-A3B start "
+              }
+            ],
+            "text": "QDA: Closed-Loop LLM Quantization Design with Agents\nTable 2. Main results.QDA improves the average accuracy over the strongest public recipe by 0.9, 1.4 and 2.2 points at W4A16, W4A8\nand W3A16, and by up to 6.1 points (DeepSeek-R1-Distill-Llama-8B at W3A16). Accuracy (%) of four reasoning models on math,\nGPQA-Diamond (GPQA), LiveCodeBench (LCB) and IFBench (IFB; IFEval for R1-Llama), and their average (Avg). Each QDA row is\nthe final checkpoint of one 64-GPU-hour search, and the Qwen3.6-35B-A3B rows are means of three searches. In each Avg column, the\nbest quantized result is in bold and the second best is underlined. Within each precision, all rows except ParoQuant, which adds an online\nrotation, run on the same kernel (Table 1). QuaRot+GPTQ uses only QuaRot's offline rotations (R1 on the Qwen models, R1 and R2 on\nR1-Llama). At W3A16, all Qwen searches but one on Qwen3.6-35B-A3B start "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0052"
+        ],
+        "excerpt": "from the GSQ checkpoint in this table and refine it.\nPrec. Method\nQwen3.5-9B Qwen3.6-35B-A3B Qwen3.8-27B DeepSeek-R1-Distill-Llama-8B\nMath GPQA LCB IFB AvgMath GPQA LCB IFB AvgMath GPQA LCB IFB AvgMath GPQA LCB IFB Avg\nBF16 \u2013 77.0 82.3 70.9 66.7 74.2 86.1 85.4 81.6 66.0 79.8 80.1 82.7 87.2 67.9 79.5 30.5 49.0 38.9 63.8 45.6\nW4A16\nGPTQ 62.5 78.6 53.2 66.7 65.3 82.8 83.9 79.8 64.5 77.7 79.2 81.3 81.6 66.8 77.2 28.3 47.5 36.8 60.9 43.3\nAWQ 72.8 79.6 63.5 65.5 70.4 80.9 83.5 79.5 63.1 76.8 78.3 82.1 85.2 67.6 78.3 28.1 48.1 36.6 59.8 43.1\nParoQuant 73.9 80.2 68.7 64.2 71.8 82.7 84.0 79.2 65.1 77.7 75.6 80.9 83.5 67.6 76.9 28.3 46.7 34.9 62.4 43.0\nQDA74.5 80.0 68.3 65.7 72.184.5 85.0 81.0 65.3 79.082.7 81.9 86.3 68.2 79.827.6 48.1 37.8 62.7 44.1\nW4A8\nGPTQ 52.3 68.7 42.0 65.8 57.2 81.7 83.0 78.7 66.1 77.4 76.7 82.0 83.6 67.6 77.5 28.0 46.9 36.3 60.8 43.0\nAWQ 57.0 68.9 36.2 62.8 56.2 77.8 81.0 ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "968e743be5d1bd3c8f6aae4f3dcd9addffdfb2e1ede49407f56d0ec5a3b70a81",
+            "evidence_id": "Ede5446929d15e9ef-B0052",
+            "pages": [
+              8
+            ],
+            "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 1800,
+                "page": 8,
+                "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+                "section_index": 25,
+                "start": 900,
+                "text": "from the GSQ checkpoint in this table and refine it.\nPrec. Method\nQwen3.5-9B Qwen3.6-35B-A3B Qwen3.8-27B DeepSeek-R1-Distill-Llama-8B\nMath GPQA LCB IFB AvgMath GPQA LCB IFB AvgMath GPQA LCB IFB AvgMath GPQA LCB IFB Avg\nBF16 \u2013 77.0 82.3 70.9 66.7 74.2 86.1 85.4 81.6 66.0 79.8 80.1 82.7 87.2 67.9 79.5 30.5 49.0 38.9 63.8 45.6\nW4A16\nGPTQ 62.5 78.6 53.2 66.7 65.3 82.8 83.9 79.8 64.5 77.7 79.2 81.3 81.6 66.8 77.2 28.3 47.5 36.8 60.9 43.3\nAWQ 72.8 79.6 63.5 65.5 70.4 80.9 83.5 79.5 63.1 76.8 78.3 82.1 85.2 67.6 78.3 28.1 48.1 36.6 59.8 43.1\nParoQuant 73.9 80.2 68.7 64.2 71.8 82.7 84.0 79.2 65.1 77.7 75.6 80.9 83.5 67.6 76.9 28.3 46.7 34.9 62.4 43.0\nQDA74.5 80.0 68.3 65.7 72.184.5 85.0 81.0 65.3 79.082.7 81.9 86.3 68.2 79.827.6 48.1 37.8 62.7 44.1\nW4A8\nGPTQ 52.3 68.7 42.0 65.8 57.2 81.7 83.0 78.7 66.1 77.4 76.7 82.0 83.6 67.6 77.5 28.0 46.9 36.3 60.8 43.0\nAWQ 57.0 68.9 36.2 62.8 56.2 77.8 81.0 "
+              }
+            ],
+            "text": "from the GSQ checkpoint in this table and refine it.\nPrec. Method\nQwen3.5-9B Qwen3.6-35B-A3B Qwen3.8-27B DeepSeek-R1-Distill-Llama-8B\nMath GPQA LCB IFB AvgMath GPQA LCB IFB AvgMath GPQA LCB IFB AvgMath GPQA LCB IFB Avg\nBF16 \u2013 77.0 82.3 70.9 66.7 74.2 86.1 85.4 81.6 66.0 79.8 80.1 82.7 87.2 67.9 79.5 30.5 49.0 38.9 63.8 45.6\nW4A16\nGPTQ 62.5 78.6 53.2 66.7 65.3 82.8 83.9 79.8 64.5 77.7 79.2 81.3 81.6 66.8 77.2 28.3 47.5 36.8 60.9 43.3\nAWQ 72.8 79.6 63.5 65.5 70.4 80.9 83.5 79.5 63.1 76.8 78.3 82.1 85.2 67.6 78.3 28.1 48.1 36.6 59.8 43.1\nParoQuant 73.9 80.2 68.7 64.2 71.8 82.7 84.0 79.2 65.1 77.7 75.6 80.9 83.5 67.6 76.9 28.3 46.7 34.9 62.4 43.0\nQDA74.5 80.0 68.3 65.7 72.184.5 85.0 81.0 65.3 79.082.7 81.9 86.3 68.2 79.827.6 48.1 37.8 62.7 44.1\nW4A8\nGPTQ 52.3 68.7 42.0 65.8 57.2 81.7 83.0 78.7 66.1 77.4 76.7 82.0 83.6 67.6 77.5 28.0 46.9 36.3 60.8 43.0\nAWQ 57.0 68.9 36.2 62.8 56.2 77.8 81.0 "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0053"
+        ],
+        "excerpt": "74.2 64.7 74.4 73.9 80.6 82.8 67.4 76.2 25.7 45.2 33.9 59.2 41.0\nQuaRot+GPTQ 71.5 73.6 59.7 63.4 67.1 81.4 82.4 79.5 64.6 77.0 80.6 80.6 86.2 68.1 78.9 25.6 43.5 36.5 60.6 41.6\nQDA74.6 81.3 68.5 65.1 72.382.2 83.6 79.3 65.0 77.581.8 80.3 86.0 68.3 79.127.5 46.7 36.5 61.5 43.1\nW3A16\nGPTQ 19.3 41.9 9.2 40.6 27.8 61.2 76.6 65.7 53.0 64.1 75.1 75.3 82.7 66.8 75.0 20.3 35.9 27.8 51.4 33.9\nAWQ 2.4 26.7 1.7 31.2 15.5 26.1 56.1 14.6 46.5 35.8 67.5 67.5 69.5 64.6 67.3 10.2 27.4 17.2 41.5 24.1\nGSQ 67.5 70.5 59.3 63.7 65.2 80.5 82.4 76.4 64.5 75.981.9 78.6 83.6 66.7 77.7 14.7 33.0 22.9 38.7 27.3\nQDA70.7 73.5 63.5 59.3 66.881.8 82.2 77.0 62.0 75.7 85.9 79.1 84.7 66.8 79.125.1 42.5 32.4 60.2 40.0\nTable 3. GLM-5.3-Flash at NVFP4.QDA recovers 98.3% of the\nFP8 accuracy on average, against 96.9% and 96.3% for the NVFP4\nreleases of NVIDIA and Red Hat AI. Parentheses give the number\nof problems and ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "0814f1d758f54de6aa7669733ae4120e28247d55ec3d677e832ed3a3126ac613",
+            "evidence_id": "Ede5446929d15e9ef-B0053",
+            "pages": [
+              8
+            ],
+            "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 2693,
+                "page": 8,
+                "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+                "section_index": 25,
+                "start": 1800,
+                "text": "74.2 64.7 74.4 73.9 80.6 82.8 67.4 76.2 25.7 45.2 33.9 59.2 41.0\nQuaRot+GPTQ 71.5 73.6 59.7 63.4 67.1 81.4 82.4 79.5 64.6 77.0 80.6 80.6 86.2 68.1 78.9 25.6 43.5 36.5 60.6 41.6\nQDA74.6 81.3 68.5 65.1 72.382.2 83.6 79.3 65.0 77.581.8 80.3 86.0 68.3 79.127.5 46.7 36.5 61.5 43.1\nW3A16\nGPTQ 19.3 41.9 9.2 40.6 27.8 61.2 76.6 65.7 53.0 64.1 75.1 75.3 82.7 66.8 75.0 20.3 35.9 27.8 51.4 33.9\nAWQ 2.4 26.7 1.7 31.2 15.5 26.1 56.1 14.6 46.5 35.8 67.5 67.5 69.5 64.6 67.3 10.2 27.4 17.2 41.5 24.1\nGSQ 67.5 70.5 59.3 63.7 65.2 80.5 82.4 76.4 64.5 75.981.9 78.6 83.6 66.7 77.7 14.7 33.0 22.9 38.7 27.3\nQDA70.7 73.5 63.5 59.3 66.881.8 82.2 77.0 62.0 75.7 85.9 79.1 84.7 66.8 79.125.1 42.5 32.4 60.2 40.0\nTable 3. GLM-5.3-Flash at NVFP4.QDA recovers 98.3% of the\nFP8 accuracy on average, against 96.9% and 96.3% for the NVFP4\nreleases of NVIDIA and Red Hat AI. Parentheses give the number\nof problems and "
+              }
+            ],
+            "text": "74.2 64.7 74.4 73.9 80.6 82.8 67.4 76.2 25.7 45.2 33.9 59.2 41.0\nQuaRot+GPTQ 71.5 73.6 59.7 63.4 67.1 81.4 82.4 79.5 64.6 77.0 80.6 80.6 86.2 68.1 78.9 25.6 43.5 36.5 60.6 41.6\nQDA74.6 81.3 68.5 65.1 72.382.2 83.6 79.3 65.0 77.581.8 80.3 86.0 68.3 79.127.5 46.7 36.5 61.5 43.1\nW3A16\nGPTQ 19.3 41.9 9.2 40.6 27.8 61.2 76.6 65.7 53.0 64.1 75.1 75.3 82.7 66.8 75.0 20.3 35.9 27.8 51.4 33.9\nAWQ 2.4 26.7 1.7 31.2 15.5 26.1 56.1 14.6 46.5 35.8 67.5 67.5 69.5 64.6 67.3 10.2 27.4 17.2 41.5 24.1\nGSQ 67.5 70.5 59.3 63.7 65.2 80.5 82.4 76.4 64.5 75.981.9 78.6 83.6 66.7 77.7 14.7 33.0 22.9 38.7 27.3\nQDA70.7 73.5 63.5 59.3 66.881.8 82.2 77.0 62.0 75.7 85.9 79.1 84.7 66.8 79.125.1 42.5 32.4 60.2 40.0\nTable 3. GLM-5.3-Flash at NVFP4.QDA recovers 98.3% of the\nFP8 accuracy on average, against 96.9% and 96.3% for the NVFP4\nreleases of NVIDIA and Red Hat AI. Parentheses give the number\nof problems and "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0054"
+        ],
+        "excerpt": "samples per problem. Bold and underline mark\nthe best and second-best NVFP4 results.\nBenchmarkFP8 NVIDIA Red Hat AIQDA\nMath (93,\u00d716) 84.8 80.9 78.883.3\nGPQA-D (198,\u00d712) 86.1 83.384.083.9\nLCB v6 (454,\u00d74) 71.3 69.3 69.270.4\nSuperGPQA (9k,\u00d71) 68.7 67.8 67.467.9\nAvg 77.7 75.3 74.876.4\n% of FP8 100 96.9 96.398.3\nTable 4. QDA beats the same agent with ModelOpt's workflow\nand toolsby 0.5\u20131.3 points on Qwen3.6-35B-A3B, with the same\n64 GPU-hours. Four-category mean accuracy (%).\nPrec.Best public Agent + ModelOptQDA\nW4A16 77.7 78.5 79.0\nW4A8 77.4 76.277.5\nW3A1675.974.5 75.7\nW4A16 and W4A8 and is 0.2 points below GSQ at W3A16.\nAcross precisions.At W4A8, the gain is largest on\nQwen3.5-9B, where default GPTQ and AWQ lose 17\u201318\npoints to BF16. QuaRot+GPTQ recovers 9.9 of them with\na Hadamard rotation, and FP8-aware GPTQ recovers 5.3\n(Figure 2(b)). QDA's recipe adds self-generated data, an\nFP8 scale ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 8,
+        "pages": [
+          8
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "2988726c446f1765b468362e34eb6102af50c0ab103b02338ba1de91540933a0",
+            "evidence_id": "Ede5446929d15e9ef-B0054",
+            "pages": [
+              8
+            ],
+            "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 3592,
+                "page": 8,
+                "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+                "section_index": 25,
+                "start": 2693,
+                "text": "samples per problem. Bold and underline mark\nthe best and second-best NVFP4 results.\nBenchmarkFP8 NVIDIA Red Hat AIQDA\nMath (93,\u00d716) 84.8 80.9 78.883.3\nGPQA-D (198,\u00d712) 86.1 83.384.083.9\nLCB v6 (454,\u00d74) 71.3 69.3 69.270.4\nSuperGPQA (9k,\u00d71) 68.7 67.8 67.467.9\nAvg 77.7 75.3 74.876.4\n% of FP8 100 96.9 96.398.3\nTable 4. QDA beats the same agent with ModelOpt's workflow\nand toolsby 0.5\u20131.3 points on Qwen3.6-35B-A3B, with the same\n64 GPU-hours. Four-category mean accuracy (%).\nPrec.Best public Agent + ModelOptQDA\nW4A16 77.7 78.5 79.0\nW4A8 77.4 76.277.5\nW3A1675.974.5 75.7\nW4A16 and W4A8 and is 0.2 points below GSQ at W3A16.\nAcross precisions.At W4A8, the gain is largest on\nQwen3.5-9B, where default GPTQ and AWQ lose 17\u201318\npoints to BF16. QuaRot+GPTQ recovers 9.9 of them with\na Hadamard rotation, and FP8-aware GPTQ recovers 5.3\n(Figure 2(b)). QDA's recipe adds self-generated data, an\nFP8 scale "
+              }
+            ],
+            "text": "samples per problem. Bold and underline mark\nthe best and second-best NVFP4 results.\nBenchmarkFP8 NVIDIA Red Hat AIQDA\nMath (93,\u00d716) 84.8 80.9 78.883.3\nGPQA-D (198,\u00d712) 86.1 83.384.083.9\nLCB v6 (454,\u00d74) 71.3 69.3 69.270.4\nSuperGPQA (9k,\u00d71) 68.7 67.8 67.467.9\nAvg 77.7 75.3 74.876.4\n% of FP8 100 96.9 96.398.3\nTable 4. QDA beats the same agent with ModelOpt's workflow\nand toolsby 0.5\u20131.3 points on Qwen3.6-35B-A3B, with the same\n64 GPU-hours. Four-category mean accuracy (%).\nPrec.Best public Agent + ModelOptQDA\nW4A16 77.7 78.5 79.0\nW4A8 77.4 76.277.5\nW3A1675.974.5 75.7\nW4A16 and W4A8 and is 0.2 points below GSQ at W3A16.\nAcross precisions.At W4A8, the gain is largest on\nQwen3.5-9B, where default GPTQ and AWQ lose 17\u201318\npoints to BF16. QuaRot+GPTQ recovers 9.9 of them with\na Hadamard rotation, and FP8-aware GPTQ recovers 5.3\n(Figure 2(b)). QDA's recipe adds self-generated data, an\nFP8 scale "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0059"
+        ],
+        "excerpt": "three searches. (b) A fixed recipe that came out of QDA's searches: the pattern that\nfive final recipes follow, applied with fixed settings and no search. It calibrates GPTQ on 640 answers that the original model wrote and\nthen runs two rounds of scale distillation. Four-category mean accuracy (%). In each row, the best quantized result is in bold and the\nsecond best underlined.\n(a) Ablation on Qwen3.6-35B-A3B\nPrec.BF16Greedy ASHA w/o infra. QDA\nW4A16 79.8 78.9 78.9 78.879.0\nW4A8 79.8 76.5 76.3 77.0 77.5\nW3A16 79.8 75.0 75.5 75.5 75.7\n(b) A fixed recipe\nModel Prec. Best public Fixed recipe QDA\nQwen3.5 W4A16 71.8 71.8 72.1\nQwen3.6 W4A16 77.7 78.6 79.0\nQwen3.8 W4A16 78.3 78.4 79.8\nR1-Llama W4A16 43.3 43.7 44.1\nQwen3.5 W4A8 67.1 70.1 72.3\nQwen3.5 W3A16 65.2 61.866.8\nstrongest public recipe's over the 12 pairs, and 1.7 points\nfewer hit the length limit.",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "0a8b0358fb34702e92469f94946baca8de89e79b6d1126ddea5e1ed7196ac026",
+            "evidence_id": "Ede5446929d15e9ef-B0059",
+            "pages": [
+              9
+            ],
+            "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 1756,
+                "page": 9,
+                "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+                "section_index": 27,
+                "start": 895,
+                "text": "three searches. (b) A fixed recipe that came out of QDA's searches: the pattern that\nfive final recipes follow, applied with fixed settings and no search. It calibrates GPTQ on 640 answers that the original model wrote and\nthen runs two rounds of scale distillation. Four-category mean accuracy (%). In each row, the best quantized result is in bold and the\nsecond best underlined.\n(a) Ablation on Qwen3.6-35B-A3B\nPrec.BF16Greedy ASHA w/o infra. QDA\nW4A16 79.8 78.9 78.9 78.879.0\nW4A8 79.8 76.5 76.3 77.0 77.5\nW3A16 79.8 75.0 75.5 75.5 75.7\n(b) A fixed recipe\nModel Prec. Best public Fixed recipe QDA\nQwen3.5 W4A16 71.8 71.8 72.1\nQwen3.6 W4A16 77.7 78.6 79.0\nQwen3.8 W4A16 78.3 78.4 79.8\nR1-Llama W4A16 43.3 43.7 44.1\nQwen3.5 W4A8 67.1 70.1 72.3\nQwen3.5 W3A16 65.2 61.866.8\nstrongest public recipe's over the 12 pairs, and 1.7 points\nfewer hit the length limit."
+              }
+            ],
+            "text": "three searches. (b) A fixed recipe that came out of QDA's searches: the pattern that\nfive final recipes follow, applied with fixed settings and no search. It calibrates GPTQ on 640 answers that the original model wrote and\nthen runs two rounds of scale distillation. Four-category mean accuracy (%). In each row, the best quantized result is in bold and the\nsecond best underlined.\n(a) Ablation on Qwen3.6-35B-A3B\nPrec.BF16Greedy ASHA w/o infra. QDA\nW4A16 79.8 78.9 78.9 78.879.0\nW4A8 79.8 76.5 76.3 77.0 77.5\nW3A16 79.8 75.0 75.5 75.5 75.7\n(b) A fixed recipe\nModel Prec. Best public Fixed recipe QDA\nQwen3.5 W4A16 71.8 71.8 72.1\nQwen3.6 W4A16 77.7 78.6 79.0\nQwen3.8 W4A16 78.3 78.4 79.8\nR1-Llama W4A16 43.3 43.7 44.1\nQwen3.5 W4A8 67.1 70.1 72.3\nQwen3.5 W3A16 65.2 61.866.8\nstrongest public recipe's over the 12 pairs, and 1.7 points\nfewer hit the length limit."
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0060"
+        ],
+        "excerpt": "Table 5 replaces one component of QDA at a time on\nQwen3.6-35B-A3B, where builds cost the most.\nReplacing the agent.To test whether the agent matters,\nwe replace it with two search algorithms, greedy search\nand ASHA (Li et al., 2020), that search the same library\n(App. E). QDA beats both by 0.2\u20131.2 points at W4A8 and\nW3A16, and they come within 0.1 points at W4A16.\nReplacing the infrastructure.To test our library and\nharness, we give the agent public libraries and a plain GPU\nqueue, and it writes the rest of the code itself (App. E). Over\nthree searches, QDA is 0.2\u20130.5 points more accurate on\naverage and varies less (standard deviation 0.1\u20130.2 against\n0.2\u20130.4 points). Without the library, the agent rebuilds parts\nof it, such as an FP8-aware GPTQ, and writes three times\nas much code (3.1k against 1.1k lines on average). It never\ntries a rotation, the step behind QDA's largest gap at ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Ablation Study",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "d399904df95dde76c7202d9ac4b85317e8ef933b8f8012492289cba596daf629",
+            "evidence_id": "Ede5446929d15e9ef-B0060",
+            "pages": [
+              9
+            ],
+            "section": "Ablation Study",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 895,
+                "page": 9,
+                "section": "Ablation Study",
+                "section_index": 28,
+                "start": 0,
+                "text": "Table 5 replaces one component of QDA at a time on\nQwen3.6-35B-A3B, where builds cost the most.\nReplacing the agent.To test whether the agent matters,\nwe replace it with two search algorithms, greedy search\nand ASHA (Li et al., 2020), that search the same library\n(App. E). QDA beats both by 0.2\u20131.2 points at W4A8 and\nW3A16, and they come within 0.1 points at W4A16.\nReplacing the infrastructure.To test our library and\nharness, we give the agent public libraries and a plain GPU\nqueue, and it writes the rest of the code itself (App. E). Over\nthree searches, QDA is 0.2\u20130.5 points more accurate on\naverage and varies less (standard deviation 0.1\u20130.2 against\n0.2\u20130.4 points). Without the library, the agent rebuilds parts\nof it, such as an FP8-aware GPTQ, and writes three times\nas much code (3.1k against 1.1k lines on average). It never\ntries a rotation, the step behind QDA's largest gap at "
+              }
+            ],
+            "text": "Table 5 replaces one component of QDA at a time on\nQwen3.6-35B-A3B, where builds cost the most.\nReplacing the agent.To test whether the agent matters,\nwe replace it with two search algorithms, greedy search\nand ASHA (Li et al., 2020), that search the same library\n(App. E). QDA beats both by 0.2\u20131.2 points at W4A8 and\nW3A16, and they come within 0.1 points at W4A16.\nReplacing the infrastructure.To test our library and\nharness, we give the agent public libraries and a plain GPU\nqueue, and it writes the rest of the code itself (App. E). Over\nthree searches, QDA is 0.2\u20130.5 points more accurate on\naverage and varies less (standard deviation 0.1\u20130.2 against\n0.2\u20130.4 points). Without the library, the agent rebuilds parts\nof it, such as an FP8-aware GPTQ, and writes three times\nas much code (3.1k against 1.1k lines on average). It never\ntries a rotation, the step behind QDA's largest gap at "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0061"
+        ],
+        "excerpt": "W4A8.\nIt launches 50% more jobs and loses twice the GPU-hours\nto failed or cancelled ones (6.6% against 3.1%).\nA fixed recipe.Five of QDA's 12 final recipes follow the\nsame pattern: GPTQ calibrated on self-generated data, then\nscale distillation. To test this pattern alone, we fix its settings\nand apply it as a fixed recipe without a search (Table 5b,\nApp. A). This pattern was found by QDA's searches, so the\nfixed recipe is not an independent baseline. At W4A16, it\nmatches or beats the best public recipe on all four models,\nyet stays below QDA on each. On Qwen3.5-9B, it is 2.2\nand 5.0 points below QDA at W4A8 and W3A16, so even\nthis fixed recipe does not carry over.",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 9,
+        "pages": [
+          9
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Ablation Study",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "80e59545a172495a25782ad0dab7f08b04f34882c912df31c4a83a78d336e25c",
+            "evidence_id": "Ede5446929d15e9ef-B0061",
+            "pages": [
+              9
+            ],
+            "section": "Ablation Study",
+            "section_role": "results",
+            "source_spans": [
+              {
+                "end": 1569,
+                "page": 9,
+                "section": "Ablation Study",
+                "section_index": 28,
+                "start": 895,
+                "text": "W4A8.\nIt launches 50% more jobs and loses twice the GPU-hours\nto failed or cancelled ones (6.6% against 3.1%).\nA fixed recipe.Five of QDA's 12 final recipes follow the\nsame pattern: GPTQ calibrated on self-generated data, then\nscale distillation. To test this pattern alone, we fix its settings\nand apply it as a fixed recipe without a search (Table 5b,\nApp. A). This pattern was found by QDA's searches, so the\nfixed recipe is not an independent baseline. At W4A16, it\nmatches or beats the best public recipe on all four models,\nyet stays below QDA on each. On Qwen3.5-9B, it is 2.2\nand 5.0 points below QDA at W4A8 and W3A16, so even\nthis fixed recipe does not carry over."
+              }
+            ],
+            "text": "W4A8.\nIt launches 50% more jobs and loses twice the GPU-hours\nto failed or cancelled ones (6.6% against 3.1%).\nA fixed recipe.Five of QDA's 12 final recipes follow the\nsame pattern: GPTQ calibrated on self-generated data, then\nscale distillation. To test this pattern alone, we fix its settings\nand apply it as a fixed recipe without a search (Table 5b,\nApp. A). This pattern was found by QDA's searches, so the\nfixed recipe is not an independent baseline. At W4A16, it\nmatches or beats the best public recipe on all four models,\nyet stays below QDA on each. On Qwen3.5-9B, it is 2.2\nand 5.0 points below QDA at W4A8 and W3A16, so even\nthis fixed recipe does not carry over."
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0069"
+        ],
+        "excerpt": "Zhong et al., 2026), which AIRA2 (Hambardzumyan\net al., 2026) counters by hiding its search split from the\nagent. QDA instead scores candidates in minutes with an\nagent-invisible KL evaluator and evaluates only the final\ncheckpoint on the test benchmarks.",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 10,
+        "pages": [
+          10
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Relatedwork",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "e869be18a2d74f27d6f41ec03b4499f82e0498848f70eda4ed80f54fbee6dca6",
+            "evidence_id": "Ede5446929d15e9ef-B0069",
+            "pages": [
+              10
+            ],
+            "section": "Relatedwork",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 2944,
+                "page": 10,
+                "section": "Relatedwork",
+                "section_index": 31,
+                "start": 2689,
+                "text": "Zhong et al., 2026), which AIRA2 (Hambardzumyan\net al., 2026) counters by hiding its search split from the\nagent. QDA instead scores candidates in minutes with an\nagent-invisible KL evaluator and evaluates only the final\ncheckpoint on the test benchmarks."
+              }
+            ],
+            "text": "Zhong et al., 2026), which AIRA2 (Hambardzumyan\net al., 2026) counters by hiding its search split from the\nagent. QDA instead scores candidates in minutes with an\nagent-invisible KL evaluator and evaluates only the final\ncheckpoint on the test benchmarks."
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0070"
+        ],
+        "excerpt": "We present QDA, a system in which an LLM agent designs\nthe quantization recipe for each model and precision, be-\ncause the best recipe differs across them. QDA scores each\ncandidate in minutes by its output KL divergence from the\noriginal model on reference traces that the agent never sees,\nchecks a few promising candidates with long generations,\nand builds them with a library of public PTQ methods that\ncompose and run on new architectures. On four reasoning\nmodels, it improves average accuracy over the strongest\npublic recipe by0.9\u20132.2points. Given ModelOpt's work-\nflow and tools instead, the same agent falls 0.5\u20131.3 points\nbehind. On the 320B-parameter GLM-5.3-Flash at NVFP4,\nit recovers 98.3% of the FP8 accuracy, against 96.9% for\nthe best vendor checkpoint. Every QDA checkpoint adds no\ninference overhead.",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 10,
+        "pages": [
+          10
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Conclusion",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "284d3a8a038fcdc78b3ebed72387ef7e80abde96561034b2b1ec62dca335f3a3",
+            "evidence_id": "Ede5446929d15e9ef-B0070",
+            "pages": [
+              10
+            ],
+            "section": "Conclusion",
+            "section_role": "conclusion",
+            "source_spans": [
+              {
+                "end": 820,
+                "page": 10,
+                "section": "Conclusion",
+                "section_index": 32,
+                "start": 0,
+                "text": "We present QDA, a system in which an LLM agent designs\nthe quantization recipe for each model and precision, be-\ncause the best recipe differs across them. QDA scores each\ncandidate in minutes by its output KL divergence from the\noriginal model on reference traces that the agent never sees,\nchecks a few promising candidates with long generations,\nand builds them with a library of public PTQ methods that\ncompose and run on new architectures. On four reasoning\nmodels, it improves average accuracy over the strongest\npublic recipe by0.9\u20132.2points. Given ModelOpt's work-\nflow and tools instead, the same agent falls 0.5\u20131.3 points\nbehind. On the 320B-parameter GLM-5.3-Flash at NVFP4,\nit recovers 98.3% of the FP8 accuracy, against 96.9% for\nthe best vendor checkpoint. Every QDA checkpoint adds no\ninference overhead."
+              }
+            ],
+            "text": "We present QDA, a system in which an LLM agent designs\nthe quantization recipe for each model and precision, be-\ncause the best recipe differs across them. QDA scores each\ncandidate in minutes by its output KL divergence from the\noriginal model on reference traces that the agent never sees,\nchecks a few promising candidates with long generations,\nand builds them with a library of public PTQ methods that\ncompose and run on new architectures. On four reasoning\nmodels, it improves average accuracy over the strongest\npublic recipe by0.9\u20132.2points. Given ModelOpt's work-\nflow and tools instead, the same agent falls 0.5\u20131.3 points\nbehind. On the 320B-parameter GLM-5.3-Flash at NVFP4,\nit recovers 98.3% of the FP8 accuracy, against 96.9% for\nthe best vendor checkpoint. Every QDA checkpoint adds no\ninference overhead."
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      },
+      {
+        "claim_role": null,
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "dimension": "contribution_clarity",
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0109"
+        ],
+        "excerpt": "QDA: Closed-Loop LLM Quantization Design with Agents\nC DATA, CONTAMINATION AND THE\nEVALUATOR\nCalibration data.The baselines are calibrated on 2,048\ntexts (0.91\u20130.96M tokens), 1,536 from llm-compressor's\ndefault mix and 512 from UltraChat. No 20-gram of these\ntexts occurs in any test benchmark. The agent may build\nits own data only from allow-listed public datasets, from\nwhich every row that holds a test item is removed by 20-\ngram matching before the search. Every file that the agent's\ncontainer can read is then scanned against the test items,\nwith one positive control per benchmark, and a single hit\nstops the search. Every search in this paper passed with no\nhit.\nThe reference traces.The reference traces are two BF16\ncontinuations for each of 48 prompts from AIME 2000\u2013\n2020, SuperGPQA, OpenThoughts and OpenHermes. They\nare checked against every test benchmark and the calibra-\ntion data ",
+        "explanation": "Source integrity verified; scientific judgments are recorded separately.",
+        "page": 17,
+        "pages": [
+          17
+        ],
+        "paraphrase": "Canonical source cited in the scientific promotion review.",
+        "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+        "signal_type": "concern",
+        "source_blocks": [
+          {
+            "content_hash": "2af3eb9d1fcf041b1d81296b871afb581466e76d7f43a9a1e4d73feb54bcb4fb",
+            "evidence_id": "Ede5446929d15e9ef-B0109",
+            "pages": [
+              17
+            ],
+            "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+            "section_role": "body",
+            "source_spans": [
+              {
+                "end": 900,
+                "page": 17,
+                "section": "Qda: Closed-Loop Llm Quantization Design With Agents",
+                "section_index": 47,
+                "start": 0,
+                "text": "QDA: Closed-Loop LLM Quantization Design with Agents\nC DATA, CONTAMINATION AND THE\nEVALUATOR\nCalibration data.The baselines are calibrated on 2,048\ntexts (0.91\u20130.96M tokens), 1,536 from llm-compressor's\ndefault mix and 512 from UltraChat. No 20-gram of these\ntexts occurs in any test benchmark. The agent may build\nits own data only from allow-listed public datasets, from\nwhich every row that holds a test item is removed by 20-\ngram matching before the search. Every file that the agent's\ncontainer can read is then scanned against the test items,\nwith one positive control per benchmark, and a single hit\nstops the search. Every search in this paper passed with no\nhit.\nThe reference traces.The reference traces are two BF16\ncontinuations for each of 48 prompts from AIME 2000\u2013\n2020, SuperGPQA, OpenThoughts and OpenHermes. They\nare checked against every test benchmark and the calibra-\ntion data "
+              }
+            ],
+            "text": "QDA: Closed-Loop LLM Quantization Design with Agents\nC DATA, CONTAMINATION AND THE\nEVALUATOR\nCalibration data.The baselines are calibrated on 2,048\ntexts (0.91\u20130.96M tokens), 1,536 from llm-compressor's\ndefault mix and 512 from UltraChat. No 20-gram of these\ntexts occurs in any test benchmark. The agent may build\nits own data only from allow-listed public datasets, from\nwhich every row that holds a test item is removed by 20-\ngram matching before the search. Every file that the agent's\ncontainer can read is then scanned against the test items,\nwith one positive control per benchmark, and a single hit\nstops the search. Every search in this paper passed with no\nhit.\nThe reference traces.The reference traces are two BF16\ncontinuations for each of 48 prompts from AIME 2000\u2013\n2020, SuperGPQA, OpenThoughts and OpenHermes. They\nare checked against every test benchmark and the calibra-\ntion data "
+          }
+        ],
+        "statement_kind": null,
+        "support_status": null,
+        "support_verification": {}
+      }
+    ],
+    "full_text_assessed": true,
     "full_text_url": "https://arxiv.org/pdf/2611.23388",
     "gate_version": "dual-promotion-v5",
     "manual_override": false,
@@ -1093,6 +2107,56 @@
     "paper_type": "survey_or_review",
     "positive_signals": [],
     "promotion": {
+      "adjudication": {
+        "audit_sample": {
+          "audited": false,
+          "rate_percent": 10,
+          "value": 93,
+          "version": "uncertain-audit-sha256-v1"
+        },
+        "disagreement": true,
+        "mode": "required",
+        "policy": "conditional-adjudication-v1",
+        "status": "completed"
+      },
+      "adjudicator": {
+        "blocking_reasons": [
+          "The headline accuracy gains are established by the same KL-based evaluator that the agent optimizes against during search, and the manuscript does not report any evaluator-independent measurement that corroborates the final benchmark gains.",
+          "The final benchmark evaluation is not clearly independent of the search signal: the agent selects the final checkpoint using KL and generation checks, and the manuscript does not demonstrate that the test benchmarks were held out from the agent's decision process in a way that establishes independence.",
+          "The manuscript does not report uncertainty estimates or statistical significance for the main accuracy improvements, making it difficult to assess whether the reported gains of 0.9 to 2.2 points are meaningful given the small number of problems and samples.",
+          "The fixed recipe ablation is explicitly acknowledged as not independent because it was derived from QDA's own searches, so it cannot serve as corroborating evidence for the headline claim."
+        ],
+        "canonical_id": "arxiv:2611.23388",
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "evaluation_independence": {
+          "concern": "major",
+          "corroboration_direction": "unavailable",
+          "corroboration_summary": "The manuscript does not report any measurement that is independent of the KL evaluator used to optimize the search, such as blinded human assessment, inter-rater agreement, or a separately calibrated judge.",
+          "final_evaluation_signal": "The headline reported outcome is the mean accuracy on math, science, code, and instruction-following benchmarks, measured on the final checkpoint selected by the agent.",
+          "independent_corroboration": "absent",
+          "optimization_signal": "The agent optimizes recipes using the KL divergence between the quantized checkpoint and the original model on reference traces, plus long-generation checks.",
+          "signal_reuse": "materially_reused"
+        },
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0003",
+          "Ede5446929d15e9ef-B0010",
+          "Ede5446929d15e9ef-B0026",
+          "Ede5446929d15e9ef-B0027",
+          "Ede5446929d15e9ef-B0028",
+          "Ede5446929d15e9ef-B0031",
+          "Ede5446929d15e9ef-B0044",
+          "Ede5446929d15e9ef-B0047",
+          "Ede5446929d15e9ef-B0049",
+          "Ede5446929d15e9ef-B0050",
+          "Ede5446929d15e9ef-B0051",
+          "Ede5446929d15e9ef-B0060",
+          "Ede5446929d15e9ef-B0061",
+          "Ede5446929d15e9ef-B0069",
+          "Ede5446929d15e9ef-B0070"
+        ],
+        "promotion_decision": "uncertain",
+        "source_content_hash": "d007a329bfbd0ea0bdc9bb53ad243618dd14b9852e42cee5f8f03483bbb2adc6"
+      },
       "adjudicator_model": "deepseek/deepseek-v4-pro-0813",
       "adjudicator_provider": "openrouter",
       "injection_scan": {
@@ -1113,17 +2177,57 @@
         },
         "version": "model-pair-v1"
       },
-      "outcome": "protocol_failure",
+      "outcome": "success",
+      "primary": {
+        "canonical_id": "arxiv:2611.23388",
+        "claim_evidence_alignment": "Reported gains across target architectures and precisions (0.9 to 2.2 percentage points on average) are directly aligned with the empirical results in Tables 2, 3, and 5.",
+        "context_id": "de5446929d15e9ef0c95246881423cad7d4139e9900af23e82a3cad1b723361e",
+        "decision": "pass",
+        "evaluation_assessment": "The evaluation covers four distinct reasoning architectures (dense, DeltaNet hybrids, MoE) and precisions (W4A16, W4A8, W3A16, NVFP4) against strong baselines (GPTQ, AWQ, QuaRot, ParoQuant, GSQ). It ablates agent versus algorithmic search (greedy, ASHA), tool scaffolding, and fixed recipes, corroborated on external downstream benchmarks (AIME, GPQA, LiveCodeBench, IFBench).",
+        "evaluation_independence": {
+          "concern": "none",
+          "corroboration_direction": "supports",
+          "corroboration_summary": "Final model quality was corroborated via held-out standard benchmarks strictly isolated and decontaminated from the agent's search and proxy scoring reference traces.",
+          "final_evaluation_signal": "Held-out downstream reasoning and task accuracy benchmarks across four categories (AIME/HMMT math, GPQA-Diamond, LiveCodeBench v6, and IFBench/IFEval).",
+          "independent_corroboration": "present",
+          "optimization_signal": "Sandboxed output KL divergence relative to cached unquantized distributions on hidden reference traces, combined with agent-conducted long-generation failure counts.",
+          "signal_reuse": "independent"
+        },
+        "evidence_ids": [
+          "Ede5446929d15e9ef-B0003",
+          "Ede5446929d15e9ef-B0004",
+          "Ede5446929d15e9ef-B0010",
+          "Ede5446929d15e9ef-B0011",
+          "Ede5446929d15e9ef-B0026",
+          "Ede5446929d15e9ef-B0032",
+          "Ede5446929d15e9ef-B0035",
+          "Ede5446929d15e9ef-B0044",
+          "Ede5446929d15e9ef-B0047",
+          "Ede5446929d15e9ef-B0051",
+          "Ede5446929d15e9ef-B0052",
+          "Ede5446929d15e9ef-B0053",
+          "Ede5446929d15e9ef-B0054",
+          "Ede5446929d15e9ef-B0059",
+          "Ede5446929d15e9ef-B0060",
+          "Ede5446929d15e9ef-B0109"
+        ],
+        "limitations": "Limitations are addressed, including search costs (64 GPU-hours per run), the necessity of model-specific adapter tweaks for novel architectures (e.g., GLM-5.3-Flash), and sensitivity of specific quantization steps across diverse model designs.",
+        "method_assessment": "The methodology is thoroughly detailed, describing a 21-method composable PTQ library, a top-k cached output KL divergence evaluator hooked into vLLM, and strict sandboxing preventing agent access to hidden reference traces and evaluation test sets.",
+        "quality_rationale": "The manuscript presents a rigorous, fully scoped empirical systems contribution with carefully isolated proxy evaluations, comprehensive baselines, sound ablations, and solid verification on established independent downstream benchmarks.",
+        "scoped_contribution": "The paper introduces QDA, a closed-loop LLM quantization search framework where a sandboxed LLM coding agent iteratively composes PTQ methods and data recipes guided by an isolated fast KL-divergence proxy and long-generation failure checks.",
+        "source_content_hash": "d007a329bfbd0ea0bdc9bb53ad243618dd14b9852e42cee5f8f03483bbb2adc6"
+      },
       "primary_model": "gemini-3.8-flash",
-      "primary_provider": "google"
+      "primary_provider": "google",
+      "provenance_status": "pass"
     },
-    "rationale": "Scientific response or integrity validation failed; technical review pending.",
+    "rationale": "The manuscript presents a rigorous, fully scoped empirical systems contribution with carefully isolated proxy evaluations, comprehensive baselines, sound ablations, and solid verification on established independent downstream benchmarks.",
     "recommendation": "unknown",
     "rubric_version": "scholarly-rubric-v2",
     "source_content_hash": "d007a329bfbd0ea0bdc9bb53ad243618dd14b9852e42cee5f8f03483bbb2adc6",
     "status": "uncertain",
     "suppressed": false,
-    "uncertainty": "No promotion; review candidates may remain pending indefinitely.",
+    "uncertainty": "Limitations are addressed, including search costs (64 GPU-hours per run), the necessity of model-specific adapter tweaks for novel architectures (e.g., GLM-5.3-Flash), and sensitivity of specific quantization steps across diverse model designs.",
     "verified_promotion": false
   },
   "semantic_scholar_id": null,

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information</h1>
           <p class="hero-copy">Qing Zong, Yue Guo, Zecong Tang, Yisen Gao, Jiayu Liu, Yuxuan Liu, Zhanqiu Zhang, Yiwen Guo, Yangqiu Song</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,589 @@
             <p>World models help large language model agents anticipate action outcomes, but are mostly trained to reproduce the real next observation. When guiding agent decisions, however, such exact predictions waste world-model capacity on irrelevant details that can also bury what the agent needs. We propose CoWISE, which lea...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work presents a well-motivated contribution to LLM agent planning with clear algorithmic formulation and exhaustive empirical validations on standard objective benchmarks. There are no critical methodology flaws or integrity issues.</p>
+      <p>The authors clearly acknowledge evaluations are confined to text-based environments and 7B/9B model scales, and note reliance on an external LLM for generating cold-start transition variations.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:22:59.730884+00:00.</p>
+        <p>Coverage: 103936 of 103936 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>World models help large language model
+agents anticipate action outcomes, but are
+mostly trained to reproduce the real next ob-
+servation. When guiding agent decisions, how-
+ever, such exact predictions waste world-model
+capacity on irrelevant details that can also bury
+what the agent needs. We propose CoWISE,
+which learns the content and form of world-
+model predictions from the agent&#x27;s task out-
+come. A cold start teaches the world model di-
+verse text and code forms. During joint training,
+the agent keeps or revises each action based on
+world-model predictions, so the task outcome
+selects those that help the agent succeed. Un-
+like prior joint training, where the world model
+still reproduces the environment and gains only
+more training data from the improving agent,
+CoWISE lets it adapt what it expresses as the
+agent&#x27;s abilities change. Since both roles share
+one backbone, the agent </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in turn internalizes the
+world model&#x27;s abilities: beyond anticipating
+action outcomes, it also learns to locate im-
+portant world information in real observations.
+With only 7B and 9B backbones, CoWISE out-
+performs all baselines and many frontier API-
+called models on four benchmarks. Analyses
+confirm both effects: the agent performs well
+alone and under noisy observations, and the
+world model&#x27;s preferred forms vary across tasks
+but remain consistent across backbones, show-
+ing that task outcome indeed shapes them. 1</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>so that theyCooperate
+and become &quot;WISE&quot; together. Learning from the
+task outcome raises three questions.
+arXiv:2612.18226v1  [cs.CL]  11 Dec 2026
+First, how can the task outcome tell which world-
+model predictions are useful? In CoWISE, the
+agent proposes an action, the world model predicts
+its outcome, and the agent keeps or revises the ac-
+tion (Figure 1). Since this prediction affects the ex-
+ecuted action, the task outcome rewards predictions
+that help the agent succeed and penalizes those that
+mislead it. Existing methods also jointly train the
+world model with the evolving agent, using sepa-
+rate models (Fang et al., 2025; Liu et al., 2026e)
+or a shared backbone (Lu et al., 2026), but fix its
+objective to reproducing the real environment or
+a predefined form of it (Wang et al., 2025a). The
+world model thus improves mainly from additional
+training data rather than from pressure </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Final
+Action
+Revise
+Action
+Real-Environment Execution and Update
+if needed ≤ K revisions
+Execute Action:
+agent take pencil 1
+from sidetable 1
+Environment Update:
+the pencil 1 was picked up by
+agent from the sidetable 1
+Agent
+Expert
+Environment
+Environment
+Figure 2: Overview of CoWISE training. The cold start (left) teaches the agent to act and review and the world
+model to predict in diverse text and code forms. Joint RL (right) then updates both roles from the task outcome.
+with an environment (Liu et al., 2026a,b,c; Wang
+et al., 2026a). At step t, the agent receives an obser-
+vation ot and conditions on a context ht consisting
+of the task and recent observations and actions. It
+generates a textual action at ∼π θ(· |ht), and
+the environment returns the next observation ot+1.
+Each episode yields a trajectory τ and a binary
+outcomeR(τ)∈ {0,1}indicating task success.
+Group Relative </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each rollout step has three parts: the agent pro-
+poses a candidate action, the world model predicts
+its outcome, and the agent keeps or revises it.
+Candidate Action.At step t, the agent uses the
+default agent prompt, the same one used when it
+acts alone, to generate its reasoning and a candidate
+actiona (0)t ∼π θ(· |ht).
+World-Model Prediction.Given the task, the
+current observation ot, and a candidate action a(k)t ,
+the world model predicts the outcome e(k)t of the
+action. It freely chooses the content and form of the
+prediction at every step, either writing it directly as
+text or obtaining it by executing code.
+Text Prediction.The world model directly de-
+scribes the predicted next state. Its prompt suggests
+five forms: (i) the full next state, (ii) the incremen-
+tal changes caused by the action, (iii) structured
+facts about relevant objects, properties, and rela-
+tions, (iv) </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the program fur-
+ther computes the next state of the candidate action,
+yielding a textual predictione (k)t .
+The world model generates a response
+y(k)t ∼π θ(︁· |x, ot, wt, a(k)t )︁,(2)
+and the prediction e(k)t is either the text in y(k)t or
+the output of the executor running the program.
+Keep-or-Revise Decision.The agent then re-
+views the candidate action a(k)t with its predicted
+outcomee (k)t :(︁
+d(k)t , a(k+1)t )︁ ∼π θ(︁· |ht, a(k)t , e(k)t )︁,(3)
+where d(k)t ∈ {KEEP,REVISE}is its decision and
+a(k+1)t is the revised action when d(k)t is REVISE.
+For a revised action, the world model again pre-
+dicts its outcome, and the agent can revise at most
+K times per step. Only the final action is executed
+in the environment, and the workspace from the
+world model&#x27;s prediction for this action is carried
+to the next step. On HotpotQA, answer actions end
+the episode and are executed directly </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is the real next world
+state that the candidate leads to in the environment.
+World-Model Data.World-model targets are
+built from the real transitions(ot, at, ot+1) on these
+trajectories and cover six categories: the five text
+forms (i)–(v) in Section 4.1, and code predictions.
+Text Predictions.We give a rewriting LLM, GPT-</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sequence, and the real observations before and after
+each action, and prompt it to rewrite the next state
+observation into the five forms.
+Code Predictions.To teach the world model to
+initialize, update, and directly use the program in its
+workspace, we prompt the rewriting LLM to con-
+struct three types of input-output pairs, which take
+(a) the initial scaffold and build a program from it,
+(b) an existing program with a relevant limitation
+and revise it, and (c) an existing program that suits
+the step and use it unchanged. Each program is
+executed in a sandbox and reviewed against the
+real next state, and only those that run successfully
+with supported predictions are retained.
+To let the world model freely choose between
+code and text at every step of a trajectory, whether
+its workspace is empty or not, we sample three
+equally sized groups of world-model data: (1) code
+predictions of </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The cold start gives the world model diverse ex-
+pressions of world information without specifying
+which one to use. Joint reinforcement learning then
+lets the task outcome make this choice while up-
+dating both roles. For each task, we sample N
+trajectories following Section 4.1. Each generation
+of either role is a training sample, and each trajec-
+toryτ i receives the advantageA i from Eq. (1).
+Task Credit.Agent generations, which propose
+or review actions, receive the trajectory advantage,
+and world-model generations receive a scaled ad-
+vantage when the agent reviews their predictions:
+˜Ag =
+{︄
+Ai,agent generation,
+λAi,reviewed world-model generation,
+(4)
+where g is a generation in τi and λ∈(0,1] scales
+the world-model credit. Within a group, world-
+model predictions that help the agent keep good
+candidates or replace poor ones appear more often
+in successful trajectories and receive </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>higher credit.
+This credit alone encourages the world model to
+focus its predictions on what matters for the task,
+even without comparison to the real observation,
+and lets the task outcome select the content and
+form of its predictions. As the agent improves, the
+world-model predictions useful to it also change, so
+the agent changes what the world model is trained
+for, not only the data it is trained on.
+Rollout Penalties.We further apply four penal-
+ties during rollouts, starting with the most severe.
+(1)Invalid generation: a generation receives an
+advantage of −1 in place of its task credit if it is an
+agent output with an incorrect format or no usable
+action, or a world-model output with an incorrect
+format or a program that fails to run. The other
+penalties subtract small values from the task credit.
+(2)Environment rejection: if the environment re-
+jects the action executed at a </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>step, all generations of
+both roles at that step are penalized, since neither
+role prevented it. (3)Unchanged revision: a RE-
+VISE that repeats the current candidate is penalized.
+(4)Revision: an agent generation whose candidate
+is replaced by a REVISE is penalized. The last two
+penalties encourage the agent to propose a correct
+action at the first attempt, internalizing the ability
+to anticipate action outcomes rather than relying
+on repeated revisions. The final advantage ofgis
+ˆAg =
+{︄
+−1,ifgis invalid,
+˜Ag −p g,otherwise, (5)
+where pg ≥0 sums the last three penalties that
+apply tog, with values given in Appendix C.
+Joint Objective.Both roles are optimized with
+the GRPO objective in Section 3, using ˆAg as the
+advantage of every token in generation g and the
+cold-start model as the KL reference. To keep
+long trajectories, frequent revisions, or either role
+from dominating the update, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the loss of each role
+is averaged over its tokens within each trajectory
+and then over the trajectories containing this role:
+Lr(θ) =− 1|Tr| ∑︂τ∈T r 1|Sτ,r | ∑︂(g,ℓ)∈Sτ,r fg,ℓ(θ),(6)
+fg,ℓ(θ) = min
+(︁
+ρg,ℓ ˆAg,clip(ρ g,ℓ,1±ϵ) ˆAg)︁
+−βKL g,ℓ,(7)
+where Tr is the set of trajectories containing role
+r, Sτ,r is the set of tokens generated by role r in τ,
+ρg,ℓ is the probability ratio of token ℓ in generation
+g between the current policy and the policy that
+sampled the rollouts, KLg,ℓ is its KL estimate, and
+the clipping range ϵ and KL coefficient β are given
+in Appendix C. The losses of the two roles are
+summed with equal weight, L(θ) =L agent(θ) +
+LWM(θ), so both roles updateθin one step.
+Shared Capabilities.Sharing the backbone lets
+the agent not only internalize the ability to antici-
+pate action outcomes, but also reuse what the world
+model learns about which world information mat-
+ters </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks.We evaluate CoWISE on four rep-
+resentative interactive-agent benchmarks:ALF-
+World (A W)(Shridhar et al., 2021) for text-based
+household planning,ScienceWorld (SW)(Wang
+et al., 2022) for multi-step scientific reasoning,
+WebShop (WS)(Yao et al., 2022) for e-commerce
+navigation over long and noisy web pages, andHot-
+potQA (HP)(Yang et al., 2018) for retrieval-based
+multi-hop question answering. Descriptions and
+test set sizes are given in Appendix D.
+Models.We evaluate GPT-6 Sol (OpenAI,
+2026b), GPT-6 Luna (OpenAI, 2026a), DeepSeek
+V4.1 Flash (DeepSeek-AI, 2026b), and DeepSeek
+V4 Pro (DeepSeek-AI, 2026a) through API calls
+without parameter updates. For CoWISE and
+the trainable baselines, we use Qwen2.5-7B-
+Instruct (Qwen Team et al., 2025) and Qwen3.5-
+9B (Qwen Team, 2026) as backbones. Training and
+inference settings are given in Appendix C, and the
+training and inference </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>costs in Appendix E.
+Baseline Methods.Our prompting baselines in-
+clude direct prompting, CoT (Wei et al., 2022), Re-
+Act (Yao et al., 2023), and Reflexion (Shinn et al.,
+2023), with native thinking additionally evaluated
+for Qwen3.5-9B. Training-based baselines include
+GRPO (Shao et al., 2024) and GiGPO (Feng et al.,
+2025), as well as GRPO + PaW and GiGPO + PaW,
+which incorporate auxiliary world-model supervi-
+sion (Lu et al., 2026). We also compare with world-
+model-based agent methods WKM (Qiao et al.,
+2024) and COMAP (Liu et al., 2026e). Details of
+these baselines are given in Appendix F.
+Type Method ALFWorld (A W) ScienceWorld (SW) WebShop (WS) HotpotQA (HP) Avg.
+Seen Unseen Overall Seen Unseen Overall Score Success EM F1
+API-Called Models
+GPT-6 Sol / 90.71 89.55 90.15 85.57 81.52 83.46 44.76 27.34 46.09 60.22 61.76
+GPT-6 Luna / 64.29 67.16 65.69 74.23 73.93 74.07 44.52 24.22 39.06 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>55.79 50.76
+DeepSeek V4.1 Flash / 68.57 76.87 72.63 84.02 80.09 81.98 53.40 27.34 47.66 62.85 57.40
+DeepSeek V4 Pro / 65.71 67.16 66.42 73.20 76.30 74.81 49.09 23.44 46.88 61.52 52.89
+Backbone Model: Qwen2.5-7B-Instruct
+Prompting
+/ 13.57 10.45 12.04 5.67 6.64 6.17 10.59 5.47 21.09 29.63 11.19
+CoT 29.29 29.85 29.56 6.70 6.16 6.42 32.75 11.72 29.69 41.09 19.35
+ReAct 27.14 33.58 30.29 11.86 8.53 10.12 30.11 13.28 37.50 47.03 22.80
+Reflexion 44.29 42.54 43.43 19.07 12.32 15.56 43.19 18.75 40.63 48.16 29.59
+Training
+WKM 77.86 72.39 75.18 41.75 33.65 37.53 76.12 53.91 38.28 49.48 51.23
+COMAP 91.43 84.33 87.96 42.27 41.23 41.73 83.00 61.72 43.75 54.66 58.79
+GRPO 74.29 70.90 72.63 56.70 45.97 51.11 85.84 71.88 46.88 58.36 60.63
+GiGPO 93.57 86.57 90.15 63.92 50.71 57.04 84.90 73.44 42.97 55.80 65.90
+GRPO + PaW 76.43 80.60 78.47 59.79 48.34 53.83 87.81 76.56 46.88 57.73 63.94
+GiGPO + PaW 89.29 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>87.31 88.32 62.37 54.03 58.02 85.96 75.00 39.06 53.02 65.10
+CoWISE (Ours) 97.86 88.06 93.07 67.53 67.77 67.65 92.38 85.16 49.22 61.95 73.78
+Backbone Model: Qwen3.5-9B
+Prompting
+/ 22.86 21.64 22.26 27.84 23.70 25.68 42.48 15.63 35.16 48.41 24.68
+CoT 39.29 35.82 37.59 36.08 21.80 28.64 46.18 17.19 37.50 49.65 30.23
+Native Thinking 41.43 43.28 42.34 44.33 40.76 42.47 51.44 18.75 44.53 55.92 37.02
+ReAct 45.00 39.55 42.34 19.59 16.59 18.02 45.50 28.91 38.28 47.76 31.89
+Reflexion 59.29 52.24 55.84 37.63 28.91 33.09 55.26 35.94 51.56 60.71 44.11
+Training
+WKM 76.43 73.88 75.18 56.70 44.08 50.12 78.98 57.81 45.31 57.75 57.11
+COMAP 85.71 83.58 84.67 58.25 54.50 56.30 84.65 67.19 46.09 58.44 63.56
+GRPO 77.86 76.87 77.37 74.23 63.98 68.89 82.81 73.44 50.00 62.26 67.43
+GiGPO 90.00 89.55 89.78 73.20 63.98 68.40 90.88 80.47 51.56 64.50 72.55
+GRPO + PaW 77.14 79.85 78.47 70.10 68.72 69.38 86.26 75.00 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>48.44 63.18 67.82
+GiGPO + PaW 88.57 85.07 86.86 75.77 72.04 73.83 93.06 83.59 47.66 62.53 72.99
+CoWISE (Ours) 93.57 91.79 92.70 77.32 79.62 78.52 95.55 88.28 54.69 69.87 78.55
+Table 1: Results on four benchmarks. AW and SW report success rates, WS reports task score and success rate, and
+HP reports exact match (EM) and F1, all in percent.
+ and
+ mark prompting and training-based methods. Avg.
+averages AW and SW overall success, WS success, and HP EM. The best result for each backbone is inbold.
+Inference.By default, CoWISE uses the full in-
+teraction between the agent and the world model,
+with at most three revisions per step.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 compares CoWISE with all baselines on
+the four benchmarks.
+(1) CoWISE consistently outperforms all base-
+lines.It achieves the best results on all bench-
+marks with both backbones, raising the average
+over the strongest baseline by 7.9 and 5.6 points
+with Qwen2.5-7B-Instruct and Qwen3.5-9B, re-
+spectively. The gains are largest on ScienceWorld
+and WebShop, where ScienceWorld tasks require
+long interactions and WebShop pages are long and
+noisy, so much of each observation is irrelevant.
+This matches our motivation, since learning which
+world information matters helps most when the
+relevant information is hard to find.
+(2) Adding a world model alone does not bring
+such gains.PaW trains the world model within the
+same backbone to predict the real next observation,
+and adding it to GRPO or GiGPO yields small
+and inconsistent gains. WKM and COMAP, which
+also use world models, even </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fall below GRPO on
+average. In contrast, CoWISE builds on the same
+group-relative advantage as GRPO but improves
+over it by a large margin with both backbones. This
+suggests that the benefit comes from letting the task
+outcome determine what the world model learns.
+(3) With only 7B or 9B parameters, CoWISE
+outperforms many frontier API-called models.
+With both backbones, it surpasses all API-called
+models on ALFWorld, WebShop, and HotpotQA
+as well as on average, and trails only on Science-
+World. It is the only method that beats all API-
+called models on ALFWorld with both backbones.
+This suggests that learning which world informa-
+tion matters lets even a small model act better than
+frontier models in interactive environments.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Clean Noisy Clean Noisy Clean Noisy
+60
+80
+100Success Rate (%)
+GRPO CoWISE
+(Agent-only)
+CoWISE
+(Agent+WM)
+ALFWorld · Qwen2.5-7B-Instruct
+Δ 9.85
+72.63
+62.78
+Δ 0.3693.43
+93.07 Δ 6.93
+93.07
+86.14
+Clean Noisy Clean Noisy Clean Noisy
+50
+75
+100Success Rate (%)
+GRPO CoWISE
+(Agent-only)
+CoWISE
+(Agent+WM)
+WebShop · Qwen3.5-9B
+Δ 28.91
+73.44
+44.53
+Δ 3.1282.81
+79.69
+Δ 2.3488.28
+85.94
+Figure 3: Success rates (%) of GRPO and CoWISE with clean and noisy observations. Agent-only lets the agent act
+alone, and Agent+WM uses world-model predictions with up to three revisions per step. ∆ is the drop under noise.
+Benchmark GRPO
+CoWISE (Ours)
+Agent-only Agent+World Model</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>R1 R2 R3
+Qwen2.5-7B-Instruct
+ALFWorld 72.63 93.43 93.80 94.16 93.07
+ScienceWorld 51.11 60.99 66.17 67.16 67.65
+WebShop 71.88 85.16 83.59 85.16 85.16
+HotpotQA 46.88 47.66 49.22 48.44 49.22
+Qwen3.5-9B
+ALFWorld 77.37 91.97 91.24 92.34 92.70
+ScienceWorld 68.89 75.56 75.06 76.30 78.52
+WebShop 73.44 82.81 85.94 87.50 88.28
+HotpotQA 50.00 54.69 53.91 53.91 54.69
+Table 2: Results (%) of CoWISE with and without
+world-model predictions at test time, compared with
+GRPO. Rk allows up to k revisions per step. HotpotQA
+reports EM, and the others report overall success.
+time revisions, and to examine whether the agent
+internalizes the world model&#x27;s ability to anticipate
+action outcomes, we let the agent act alone, directly
+executing its action. We compare it with joint in-
+ference (Table 2). Acting alone retains most of
+CoWISE&#x27;s gains over GRPO, and in several set-
+tings even matches or exceeds joint </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To examine which content and form of world in-
+formation the task outcome selects, we classify
+world-model predictions in successful trajectories
+after the cold start (SFT) and joint RL (Figure 5),
+with details in Appendix H.
+After the cold start, the world model largely fol-
+lows its diverse training mixture and uses code in
+several settings. Joint RL reshapes this distribution.
+Code predictions almost disappear in most settings,
+0% 25% 50% 75% 100%
+Output proportion (%)
+Qwen2.5-7B-Instruct  SFT
+Qwen2.5-7B-Instruct  RL
+Qwen3.5-9B  SFT
+Qwen3.5-9B  RL
+21.2
+34.1
+40.9
+48.8
+31.5
+36.7
+16.6
+22.5
+13.7
+22.6
+7.6
+11.2
+13.2
+18.0
+13.3
+16.9
+7.4
+22.2
+0.38%
+0.59%
+0.03%
+0.25% 0.33%
+ALFWorld
+0% 25% 50% 75% 100%
+Output proportion (%)
+Qwen2.5-7B-Instruct  SFT
+Qwen2.5-7B-Instruct  RL
+Qwen3.5-9B  SFT
+Qwen3.5-9B  RL
+37.6
+9.9
+29.6
+47.4
+41.4
+44.1
+22.5
+37.3
+24.1
+31.5
+10.4
+15.4
+15.9
+9.0
+8.4
+5.53% 4.60% </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.18%
+4.37% 0.54%
+0.31%
+0.23%
+ScienceWorld
+0% 25% 50% 75% 100%
+Output proportion (%)
+Qwen2.5-7B-Instruct  SFT
+Qwen2.5-7B-Instruct  RL
+Qwen3.5-9B  SFT
+Qwen3.5-9B  RL
+9.1
+8.7
+62.6
+31.6
+61.1
+37.1
+17.6
+9.3
+14.3
+19.0
+30.6
+16.7
+23.1
+21.6
+17.8
+5.56% 6.06%
+1.66% 6.31%
+0.11% 0.11%
+WebShop
+0% 25% 50% 75% 100%
+Output proportion (%)
+Qwen2.5-7B-Instruct  SFT
+Qwen2.5-7B-Instruct  RL
+Qwen3.5-9B  SFT
+Qwen3.5-9B  RL
+40.9
+46.2
+69.3
+31.2
+89.0
+7.7
+8.5
+21.2
+12.9
+23.1
+22.2
+9.7
+10.4
+1.92%
+5.38%
+0.65%
+HotpotQA
+33.33% 13.32% 13.39% 13.42% 13.24% 13.30%
+Code Text
+Cold-start training data
+Code prediction Full next state State changes Structured facts Task-relevant summary Mixed / new form
+Figure 5: Forms of world-model predictions. The left bar shows the cold-start training data averaged over eight
+settings. Each panel shows all world-model predictions in successful trajectories after SFT and RL.
+Variant ALFWorld </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WebShop
+Seen Unseen All Score Succ.
+Full CoWISE97.86 88.06 93.07 95.55 88.28
+w/o Shared Backbone 95.00 84.33 89.78 92.84 82.81
+w/o Diverse WM 95.00 85.07 90.15 91.17 78.91
+w/o WM Task Reward 94.29 85.07 89.78 92.98 79.69
+w/o Joint RL 83.57 73.13 78.47 70.69 44.53
+Table 3: Ablation results (%) on ALFWorld (Qwen2.5-
+7B-Instruct) and WebShop (Qwen3.5-9B).
+as programs often fail and get penalized whereas
+text rarely fails to parse. The world model thus
+settles on the forms favored by the task outcome
+rather than reproducing the cold-start mixture.
+Among text predictions, the preferred forms vary
+across environments but agree across backbones.
+On ScienceWorld, where tasks involve changing
+object states, the world model mainly predicts the
+full next state and state changes. On WebShop,
+where the agent checks product attributes against
+the instruction, structured facts and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To verify the contribution of each design, we re-
+move them one at a time on ALFWorld and Web-
+Shop, using joint inference with up to 3 revisions
+per step (Table 3).w/o Shared Backboneuses sep-
+arate models for the two roles.w/o Diverse WM
+trains the world model to only predict the real next
+observation.w/o WM Task Rewardremoves the
+reward for world-model generations.w/o Joint RL
+evaluates the cold-start model.
+Separate models perform worse on both bench-
+marks, showing that the agent benefits from sharing
+parameters with the world model, as observed in
+Section 5.3. Removing either the diverse forms
+or the world-model reward hurts performance, es-
+pecially on WebShop. Without diverse forms, the
+world model can only reproduce the real observa-
+tion, and without the reward, the task outcome no
+longer shapes its predictions. These results show
+that the gains require both a broad space of </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our experiments only cover four text-based envi-
+ronments. However, CoWISE does not depend on
+a particular form of world-model predictions, so fu-
+ture work can extend it to multimodal environments
+with visual observations. We also only evaluate 7B
+and 9B backbones due to limited compute. Since
+the gains are consistent across the two backbones
+and even the 7B model surpasses many frontier
+API-called models, we expect CoWISE to also ben-
+efit larger models, which we leave for future work.
+Finally, since our backbones are relatively small,
+we use a stronger LLM, GPT-6 Luna, to rewrite real
+transitions into diverse forms to ensure the quality
+of the cold-start data. The rewriting follows the
+forms specified in our prompts rather than relying
+on the diversity of GPT-6 Luna itself, and CoWISE
+also outperforms GPT-6 Luna after training. When
+the backbone being trained is strong enough to </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training both
+roles in one backbone (Full CoWISE) brings clear
+further gains in clean success and sharply reduces
+the drop under noise on both benchmarks. This
+confirms that sharing parameters with the world
+model helps the agent internalize which world in-
+formation matters in real observations.
+H World-Model Prediction Analysis
+Classification Details.In Figure 5, code pre-
+dictions are identified directly from &lt;prediction
+source=&quot;code&quot;/&gt;, and text predictions are clas-
+sified by GPT-6 Luna into the five text categories
+according to their dominant organization using the
+prompt in Figure 17. If a prediction mainly reports
+a state change with only a brief remark on task
+progress, it is labeled asState changes, and vice
+versa forTask-relevant summary. When multiple
+styles make equally substantial contributions with
+no single dominant organization, it is labeled as
+Mixed / new form, which </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +655,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +671,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-14 20:33:39</li><li>Last seen by Paper Scout: 2026-12-14 20:36:54</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-14 20:33:39</li><li>Last seen by Paper Scout: 2026-12-16 00:10:33</li></ul>
             <ul><li>arXiv: 2612.18226</li><li>Hugging Face Daily Papers IDs: 2612.18226</li><li>arXiv IDs: 2612.18226</li></ul>
           </section>
           <section class="detail-panel">

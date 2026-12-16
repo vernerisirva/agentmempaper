@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>Energy-Based Reasoners: Your Recurrent Reasoner Should Be an Energy-Based Model</h1>
           <p class="hero-copy">William Xingxu Chen, Alexi Gladstone, Zeyu Michael Li, Heng Ji, Yilun Du</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,337 @@
             <p>Looping is a powerful inductive bias for reasoning. By repeatedly iterating a recurrent block, looped models can scale their effective depth and enable multi-step reasoning in latent space. However, existing looped models are not inherently guided by an explicit measure of progress, making it difficult to determine...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The work provides a clearly formulated, technically sound framework connecting energy-based models with recurrent reasoning. Empirical evaluations are thorough and include multi-seed runs, FLOP comparisons, and ablations isolating individual components.</p>
+      <p>The authors document the increased training overhead stemming from second-order derivatives and parallel rollouts, the necessity for hyperparameter tuning, sensitivity to dataset scale (e.g. modest gains on unaugmented Maze-Hard), and the current restriction to structured algorithmic tasks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:49:18.874587+00:00.</p>
+        <p>Coverage: 72873 of 72873 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looping is a powerful inductive bias for reasoning. By repeatedly iterating a
+recurrent block, looped models can scale their effective depth and enable multi-step
+reasoning in latent space. However, existing looped models are not inherently
+guided by an explicit measure of progress, making it difficult to determine when
+to stop looping and how to improve upon the current state. To enable this, we
+introduce Energy-Based Reasoners (EBRs), which learn an energy function over
+latent reasoning states and formulate looped updates as gradient descent on this
+energy. The energy scores latent states, while its gradient guides refinement and
+provides a signal for stopping. To train EBRs effectively, we further introduce
+exploration-based training to discover additional modes and to better shape the
+energy landscape over a broader set of states. Across four algorithmic reasoning
+benchmarks, EBRs </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>match or outperform prior recurrent reasoning models, achiev-
+ing 99.9% accuracy on Sudoku-Extreme while using 345× less inference compute
+than the next-best model and maintaining comparable training compute. On all
+multi-solution benchmarks, EBRs achieve state-of-the-art coverage of distinct valid
+solutions while maintaining near-100% single-sample accuracy. These results
+suggest that energy-based models are a promising approach for strong reasoning
+performance.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>guides the reasoning process,
+decides when to stop, and verifies which candidates are best?
+We argue that energy-based models offer a natural way to connect these capabilities. Prior work has
+demonstrated the potential of energy-based models for assessing uncertainty through learned energy
+scores [20], generating diverse samples via Langevin dynamics [21], and enabling iterative refinement
+through energy minimization [22–24]. Building on these ideas, we introduce Energy-Based Reasoners
+(EBRs), which formulate reasoning as optimization over a learned energy landscape. Given a problem
+x, an EBR learns an energy function Eθ(z;x) over latent reasoning states z, assigning lower energy
+to states that produce better predictions. At inference time, reasoning proceeds by iteratively refining
+the latent state through gradient descent on this energy function. Importantly, the same learned
+energy </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>also determines which predictions to select and when to stop refining them. Among multiple
+candidate solutions, an EBR selects the lowest-energy prediction without requiring a separate verifier.
+Meanwhile, the norm of the energy gradient provides a convergence signal, allowing each trajectory
+to stop once further refinement is no longer needed rather than relying on a fixed iteration budget. In
+this way, EBRs unify iterative refinement, candidate evaluation, and adaptive stopping within a single
+learned objective.
+In order to generate diverse solutions, EBR must learn an energy landscape that captures multiple
+solution modes. Recent generative reasoning approaches, including Flow Reasoning Models and
+Looped Flows [25, 26], demonstrate the potential of generative modeling for recurrent reasoning.
+However, conventional generative frameworks, such as diffusion models, can suffer from </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Segment-wise supervision.An EBR is trained on trajectories generated by its own energy using
+deep supervision (fig. 2 and algorithm 1). Each segment Z= (z 0, . . . , zn) contains n descent steps.
+The initial state z0 is sampled from noise or obtained by detaching the endpoint of the previous
+segment. To bound memory usage, we use truncated backpropagation through time. This retains the
+gradients only through the final H steps of each segment. The preceding n−H steps are computed
+without gradient tracking. Since each update depends on the energy gradient, differentiating through
+the dynamics requires second-order derivatives ofE θ.
+Let ℓθ(zt, y)denote the loss at state zt, where ℓθ(zt, y)defines the stablemax cross-entropy loss
+following prior works [12, 18, 38]. The finalHstates are supervised with,
+L(Z, y) =
+nX
+t=n−H+1
+wt ℓθ(zt, y) +λLconv(Z, y),(3)
+where the weightsw t increase toward </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the endpoint andλcontrols the convergence loss.
+Convergence supervision.Convergence alone does not imply correctness, as recurrent dynamics can
+settle at fixed points that produce incorrect predictions [18, 28]. We therefore introduce a convergence
+loss that encourages stationarity to coincide with prediction correctness. We measure convergence
+using the average relative change in latent states over the finalHsteps of each segment,
+rn = 1H
+nX
+t=n−H+1
+∥zt −z t−1∥
+∥zt−1∥ .(4)
+5
+We then convert this residual into a convergence scorepn =σ((δ−r n)/κ), where δ is the convergence
+threshold and κ &gt;0 controls the sharpness of the score. We supervise this score with the correctness
+of the final prediction,
+Lconv(Z, y) = BCE
 
-        <ul></ul>
+pn,1[byθ(zn) =y]
+
+.(5)
+This encourages trajectories producing correct predictions to converge, while discouraging incorrect
+predictions from becoming stationary. During </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>𝑧(1)0 ··· 𝑧(1)𝑛
+𝑧(𝑘)0 ··· 𝑧(𝑘)𝑛
+𝑧(𝐾)0 ··· 𝑧(𝐾)𝑛
+no gradient
+𝑧0 ··· 𝑧𝑛−𝐻+1 ··· 𝑧𝑛 L
+arg min
+𝑘,𝑗
+ℓ (𝑧(𝑘),𝑦(𝑗) )
+select min loss as
+the backprop signal
+Figure 3:State-based XM. K candidate trajec-
+tories are rolled out without gradients, and the
+trajectory–target pair with the lowest prediction
+loss is selected. The selected trajectory is replayed,
+with gradients propagated through its final H steps
+(fig. 2).
+Training on a single trajectory only supervises the
+energy along a limited region of the latent space, leav-
+ing other regions of the energy landscape unexplored.
+Moreover, when a problem admits multiple valid so-
+lutions, supervising every trajectory against the same
+target can discourage alternative correct predictions.
+To address these limitations, we extend Explorative
+Modeling (XM) [27] from independent predictions
+to reasoning trajectories based on energy minimiza-
+tion. Our </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>state-based variant (SXM) maintains K
+parallel descent trajectories per input across training
+segments. At each segment, all K trajectories are
+advanced, but only the trajectory best matched to a
+valid solution is supervised. Importantly, unselected
+trajectories continue evolving and remain eligible for
+selection in later segments. Over S segments, SXM
+therefore explores up to K×S states while super-
+vising only one trajectory per segment. This allows
+training to progressively shape the energy landscape
+along different descent paths, while accommodating
+distinct modes that correspond to different solutions.1
+More concretely, letz(k)n denote the endpoint of thek-
+th trajectory at a given training segment. We consider
+two directions for matching trajectories to targets.
+Forward SXM (F-SXM)selects the lowest-loss trajec-
+tory for a given target y, whereasreverse SXM (R-SXM)selects the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>best-matching target from the
+available valid solutionsY(x)for a given trajectory,
+k⋆F(y) = arg min1≤k≤K ℓθ(z(k)n , y), y ⋆R(k) = arg miny′∈Y(x) ℓθ(z(k)n , y′).(6)
+When both the trajectory and target are free to vary, we select the pair with the lowest prediction loss.
+In practice, we apply the two directions sequentially, i.e., forward SXM selects the trajectory, and
+reverse SXM then selects its target (section A.4). The set Y(x) also does not need to include all valid
+solutions. We study the effect of training on incomplete solution sets in section E. The matching
+procedure is illustrated in fig. 3.
+1This progressive refinement resembles hierarchical exploration methods such as CHIMLE [37] and Discrete
+Distribution Networks [39]. SXM differs from these previous works by exploring within the model&#x27;s latent state
+rather than over independent candidate predictions.
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1:Accuracy on Sudoku-Extreme and Maze-Hard.EBRs achieve strong single-sample accuracy on
+both benchmarks while using the fewest parameters. For multiple samples, the number of samples, N, is shown
+in parentheses. EBRs select the lowest-energy solution, while baseline results are taken from their papers and
+follow their respective evaluation protocols.
+Method # Params Sudoku-Extreme (↑) Maze-Hard (↑)
+Single sample (%)
+TRM [12] 5–7M 87.4 85.3
+EqR [18] 5–7M 93.0 –
+FPRM [17] 7M 94.2 87.0
+GRAM [19] 10M 86.6±2.2–
+Looped Flows [26] 5–7M 97.9±0.486.7±1.1
+EBR (Ours) 1.8M 99.4±0.1 87.4±1.1
+Multiple samples (%)
+PTRM [16] 5–7M 98.8 (100) 86.7 (100)
+EqR [18] 5–7M 99.8 (128) –
+GRAM [19] 10M 96.1±0.9(20) –
+Looped Flows [26] 5–7M 99.3±0.2(5) 86.9±1.5(5)
+EBR (Ours) 1.8M 99.9±0.1(5) 88.3±0.3(5)</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At inference time, an EBR initializes its latent state from Gaussian noise and refines it through energy
+descent. We introduce an early stopping criterion that terminates when the tangent gradient norm
+∥∇MEθ(z;x)∥ falls below a threshold τ, or after S segments of n descent steps. In practice, both
+the gradient norm and the residual work as early stopping criteria, as shown in fig. 6. The inference
+procedure is summarized in algorithm 2.
+The energy function also provides a criterion for selecting among candidates generated by independent
+trajectories. As shown in fig. 6, the learned energy distinguishes solved from unsolved boards. An
+EBR therefore selects the lowest-energy endpoint and returns its decoded prediction.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al. [19],
+and EqR is its reported accuracy [18]. Convergence-based stopping allows EBRs to maintain high accuracy with
+10.8×less inference computation compared to EBRs with fixed iterations.
+Benchmark performance.Table 1 compares EBRs against existing recursive reasoning models on
+both benchmarks. All baseline results in table 1 are taken from the original papers. With a single
+sample, EBRs achieve 99.4% on Sudoku-Extreme and 87.4% on Maze-Hard, outperforming every
+compared method with only 1.8M parameters. EBRs also show stronger multi-sample accuracy,
+achieving 99.9% and 88.3% with significantly fewer samples than previous state-of-the-art methods.
+Figure 4b highlights this sample efficiency: EBRs approach peak accuracy with only a few samples,
+whereas competing methods improve more gradually. On Sudoku-Extreme, EBRs surpass EqR
+with just three samples, achieving 99.85% accuracy </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1 2 4 8
+Number of samples (N)
+99.4%
+99.6%
+99.8%
+100%
+Exact accuracy
+Any correct (oracle)
+Lowest energy (ours)
+Lowest ‖∇E‖
+Top-1 converged
+Figure 7:Energy-based selection closely approaches
+oracle accuracy.Sudoku-Extreme exact accuracy when
+selecting one of N independently generated samples
+using the lowest energy, lowest gradient norm, or con-
+vergence criterion. Oracle uses test label.
+Adaptive stopping.We next investigate
+whether convergence provides a reliable signal
+for stopping early. The descent curves in fig. 6
+show that correct predictions approach station-
+ary points, while incorrect predictions tend to
+maintain larger gradients (fig. 6b) and continue
+changing (fig. 6c). This suggests that conver-
+gence can provide a useful signal for determin-
+ing when further iterations are needed. Based
+on this observation, EBRs stop each trajectory
+when the projected energy-gradient norm </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>falls
+below a thresholdτ. With τ= 0.2 , EBRs main-
+tain 99.9% exact accuracy on Sudoku-Extreme
+while using 10.8× fewer inference FLOPs than
+a fixed-iteration budget (fig. 5b and table C.2).
+At comparable accuracy, EBRs require up to
+345×fewer FLOPs than EqR.
+Energy-based solution selection.While small gradient norms or residuals can indicate convergence,
+they do not guarantee correctness, as trajectories may also settle at spurious minima. The learned
+energy provides an additional signal, since solved trajectories end at lower energy than incorrect ones
+(fig. 6a). Selecting the lowest-energy endpoint among independent candidates therefore picks the
+correct answer more often than selecting the most converged one, and comes close to oracle selection
+(fig. 7).</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We evaluate the ability of EBRs to generate multiple valid solutions on the N-Queens and
+Graph Coloring benchmarks of GRAM [ 19]. N-Queens provides partial boards with 5–7 queens
+removed in the 8×8 setting and 7–9 removed in the 10×10 setting. Graph Coloring uses three-
+colorable Erd˝os–Rényi graphs with eight or ten vertices. For each input, we draw 20 independent
+samples and measure their validity and their coverage of distinct valid solutions (table 2).
+Validity and diversity.Across all four benchmarks, EBRs achieve near-perfect validity while
+recovering more diverse solutions than prior methods. With a single sample, EBRs reach 100% and
+99.51% accuracy on 8×8 and 10×10 N-Queens, respectively, and zero conflicts on both Graph
+Coloring tasks, outperforming GRAM even with 20 samples on the latter. With 20 samples, EBRs
+maintain near-perfect validity while achieving higher </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>coverage of distinct valid solutions across all
+2GRAM&#x27;s code caps coverage at 20 solutions per input (the most 20 samples can find) on N-Queens but not
+on Graph Coloring. Applying the intended cap, our Graph Coloring coverage is 89.0% and 85.3%, which we
+encourage future work to report (section C).
+9
+Table 2:Evaluation on N-Queens and Graph Coloring. N=1 is a single sample. For N=20, EBRs keep
+the lowest-energy of 20 samples, and the baselines use majority vote. Cov@20 is the fraction of distinct valid
+solutions found with 20 samples per input. Conflict is the number of violated edges summed over the test graphs.
+Baseline results are from Baek et al. [19].2
+N-Queens Graph Coloring
+8×8 10×108-vertex 10-vertex
+Method # ParamsNAcc.↑Cov@20↑Acc.↑Cov@20↑Conflict↓Cov@20↑Conflict↓Cov@20↑
+Looped TF 7M – 68.1±7.423.6±1.950.0±7.66.2±3.2136.0±16.120.5±1.5157.3±9.07.2±0.7
+HRM 27M – </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>78.7±2.926.7±1.337.8±0.74.7±0.1109.7±1.521.8±0.3164.3±21.68.9±1.7
+TRM 7M – 66.8±5.622.6±0.817.5±11.22.0±1.3109.3±3.122.3±0.6170.7±17.96.8±0.3
+GRAM 10M 1 99.5±0.3– 89.7±2.7– 8.3±2.5– 31.3±15.0–20 100.0±0.089.7±1.7100.0±0.057.5±3.42.7±2.185.8±0.53.3±1.551.3±2.8
+1 100±0 – 99.51±0.5 – 0±0 – 0±0 –EBR (Ours) 7M 20 100±0 98.1±0.2 99.99±0.01 92.0±0.9 0±0 88.6±0.1 0±0 54.5±0.5
+four benchmarks. The improvement is particularly significant on 10×10 N-Queens, where coverage
+increases from 57.5% for GRAM to 92.0% for EBRs.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3:Sudoku-Extreme training ablations.Each
+row changes one component of the EBR ( K=1); the
+bottom rows add SXM with K candidates. q-head se-
+lects smallest last step.
+Variant N=1↑N=5↑
+EBR (K=1) 98.96 99.79
+−energy head 60.05 76.59
+−randomizedα97.59 99.39
+−convergence loss 45.32 63.12
+convergence loss→q-head 92.42 95.56
++SXM (K=2)99.36 99.90
++SXM (K=3) 99.17 99.78
++SXM (K=4) 99.27 99.70
+Table 4:SXM ablationson 8×8 N-Queens and 8-vertex
+Graph Coloring (N=1). Each row adds to the one above,
+and the last row is the model of table 2.
+NQ8×8GC 8-vertex
+Variant Acc.↑Cov.↑Conflict↓Cov.↑
+EBR (no XM) 65.40 75.9 18 83.4
++F-SXM (K=2) 72.18 87.5 3 86.1
++R-SXM100 97.9 0 88.5
+Energy-based recurrence.To isolate the role
+of energy descent, we replace EBR&#x27;s gradient-
+based updates with a directly learned recurrent
+transition (table 3). This reduces single-sample
+accuracy on Sudoku-Extreme from </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>While EBRs achieve strong performance, energy-based recurrence introduces additional computa-
+tional overhead. Training through energy descent requires second-order derivatives, making each
+update more expensive than a directly learned recurrent transition. SXM further increases training
+cost by rolling out K candidate trajectories per training segment. We measured this overhead by
+comparing training FLOPs to previous models in section B, and on Sudoku-Extreme EBRs are
+more accurate than the baselines at every training budget (fig. 5a). To address these computational
+requirements, we optimized our implementation for computing second-order gradients, which re-
+quired additional engineering such as custom GPU kernels (which are provided in our codebase).
+Nevertheless, we demonstrate that the accuracy gains justify the additional compute and obtain
+better results using less inference </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>compute (fig. 5b). Hence, developing more compute efficient
+energy-based models is an important direction for future work.
+Training energy-based models also introduces additional hyperparameters, such as the step size,
+the noise scale and the number of descent steps (section A.3 and table A.2). Unlike prior energy-
+based models, which are often sensitive to these choices, we found them broadly transferable across
+benchmarks. Still, these additional hyperparameters add further complexity in configuring and
+training EBRs.
+We also note that SXM, and XM in general, tends to benefit from larger training sets. On Maze-Hard,
+SXM brought no gain, so we train it with K= 1 (table A.2). Maze-Hard provides only 1,000 training
+mazes without augmentation, whereas Sudoku-Extreme augments its 1,000 training puzzles, resulting
+in roughly one million training boards. With little data, the additional </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectories explored by SXM
+have few distinct examples to cover, and we believe this limits both SXM and the overall gains on
+Maze-Hard (section D).
+Our experiments are also currently limited to structured algorithmic reasoning tasks, leaving open
+whether energy-based recurrence can scale to larger models and more general reasoning problems.
+With the recent renewed interest in looped architectures, an important direction is exploring whether
+learned energies can guide recurrent computation in tasks such as reasoning problems for language
+modeling or planning in world models.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table B.1 compares the training FLOPs and single-sample results of EBRs and GRAM [ 19]. We
+measure the forward and backward computation of each training step, including second-order
+gradients through the descent steps of EBRs and the K candidate rollouts used by SXM. With
+PyTorch&#x27;s FLOP counter, we count matrix multiplications and attention products at two FLOPs
+per multiply-add, excluding elementwise operations, normalization, and optimizer updates. For
+EBRs, we use the configurations and training lengths in table A.2, averaging per-step costs over the
+randomized descent lengths. For GRAM, we use its training implementation and derive the total
+training steps from its dataset sizes, batch sizes, and number of epochs. Intermediate evaluations are
+excluded from both counts.
+Table B.1:Training compute and single-sample results of EBRs and GRAM.Total training FLOPs of the
+full run and </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>theN=1result, as in tables 1 and 2. GRAM reports no Maze-Hard results.
+Training steps Total EFLOPsN=1result
+Task EBR GRAM EBR GRAM EBR GRAM
+Sudoku-Extreme 60k 65.1k 1.92 2.26 99.41±0.1286.6±2.2
+Maze-Hard 50k – 1.16 – 87.37±1.1–
+N-Queens8×830k 47.0k 2.45 1.08 100±099.5±0.3
+N-Queens10×1045k 140.8k 5.82 4.74 99.51±0.4589.7±2.7
+Graph Coloring, 8-vertex 70k 45.5k 2.46 0.67 0±08.3±2.5
+Graph Coloring, 10-vertex 70k 87.6k 3.98 1.77 0±031.3±15.0
+On Sudoku-Extreme, EBRs use 15% fewer training FLOPs than GRAM. On N-Queens and Graph
+Coloring, EBRs require 1.2–3.7 × more total training FLOPs, primarily due to SXM candidate
+rollouts. In exchange, EBRs outperform GRAM on every shared task, with zero conflicts on both
+Graph Coloring tasks, and their coverage improvements are reported in Table 2.
+Evaluating EqR.Evaluating EqR at its full inference budget is expensive. Their inference configura-
+tion for </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their main results uses 128 samples and 64 iterations, so each Sudoku-Extreme puzzle costs
+about 210 TFLOPs, and the full test set of 422,786 puzzles would take 89 EFLOPs, or around 120
+GPU-hours on an NVIDIA H200. We therefore compare against EqR&#x27;s paper results in table 1 and
+fig. 5b: 93.0% with one sample and 99.8% with 128 samples [18]. For the sample-scaling curve in
+fig. 4b, we run their released checkpoint with EqR&#x27;s own evaluation on Sudoku-Lite, the first 2,048
+test puzzles. EqR&#x27;s points in fig. 4b are therefore lower than its full-test results: 99.2% with 128
+samples and 87.9% with one sample. However, the sample comparison in the same figure compares
+EBRs against EqR&#x27;s reported accuracy of 99.8%.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>proper 3-colorings of x
+up to color permutation. We use the same definition on both tasks.
+Differences from GRAM&#x27;s code.GRAM&#x27;s code [ 19] computes coverage differently on the two
+tasks, and neither matches eq. (9) on inputs with more than 20 solutions. On Graph Coloring, it
+divides by Px|S(x)| without the cap. A graph with more than 20 colorings can then never be fullycovered, so no method can exceed 99.6% coverage on 8-vertex graphs or 63.9% on 10-vertex graphs.
+On N-Queens, it caps the denominator at 20 but replaces S(x) by the first 20 solutions, so finding
+a solution outside these 20 earns no credit. On N-Queens, the two definitions agree on inputs with
+at most 20 solutions, which covers all 8×8 inputs and 6,494 of the 6,513 10×10 inputs. On the
+remaining 19 inputs, GRAM&#x27;s definition lowers our 10×10 coverage from 92.0±0.9% to 89.3±1.0%.
+The GRAM results in table 2 are taken from </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their paper and use their definitions. To match them, the
+table reports our Graph Coloring coverage without the cap (88.6% and 54.5%). With the cap, it is
+89.0±0.1% and 85.3±0.8%.
+Inference compute.Table C.1 reports the accuracy and per-iteration inference cost underlying
+fig. 5b following the evaluation format of GRAM&#x27;s Table 12 [19]. 3 FLOPs are counted per puzzle
+with PyTorch&#x27;s FLOP counter. One iteration is one supervision step, and for an EBR it is one
+segment of 21 descent steps, each a forward and a backward pass of the energy. With early stopping
+at ∥∇MEθ∥&lt;0.2 , EBRs preserve the accuracy of the 16- and 64-iteration configurations while
+reducing their inference costs to 0.060±0.002and 0.076 ±0.008TFLOPs per puzzle, respectively. The
+five-sample cost is 0.380±0.039TFLOPs per puzzle.
+Table C.1:Accuracy (%) on Sudoku-Extreme as a function of recursion iterations, with the </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +403,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

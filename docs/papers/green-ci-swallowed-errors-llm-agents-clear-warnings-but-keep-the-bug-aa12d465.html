@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug</h1>
           <p class="hero-copy">Xiaobo Chen, Yan Mo, Sihong He</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,540 @@
             <p>Coding agents are asked to make continuous integration (CI) pass, and many pipelines accept a repair once the static-analysis warning is gone and the build is green. We ask whether a green build means the bug is fixed. We study one trap: a flagged exception handler in a function whose docstring says the exception mu...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper exhibits high scientific rigor with comprehensive pre-registration, transparent negative and post-hoc disclosures, strong study controls, reproducible benchmarks, and meaningful implications for automated CI workflows and LLM agent evaluation.</p>
+      <p>The authors thoroughly discuss limitations, including focus strictly on Python exception semantics, the coverage limitations of automated witness generation (50.4%) and static docstring checkers (25.4%), the synthetic/injected nature of the experimental traps, and confounding factors between extra prompt budget and docstring cues [Eb7f3c4c919179f79-B0128, Eb7f3c4c919179f79-B0131, Eb7f3c4c919179f79-B0134, Eb7f3c4c919179f79-B0139].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:52:20.123179+00:00.</p>
+        <p>Coverage: 119288 of 119288 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coding agents are told to make continuous integration (CI) pass, and many
+pipelines accept a repair once the static-analysis warning is gone and the build
+is green. We ask whether such repairs are correct when the flagged exception
+handler swallows an error the docstring says must propagate. Hidden tests of
+the documented behavior decide. In Study 1, two hash-frozen experiments on
+synthetic Python modules, agents rarely suppressed real-bug warnings (at most
+1.2%). On these traps, they cleared the warning and kept the bug in 22.5–75.0%
+of cases, usually by narrowing the handler to the exception that must propagate,
+the remedy linters recommend. Plain CI accepted 85.8% of these wrong repairs,
+and CI with ruff or pylint exception rules 50.0%. A generic reminder helped one
+of three agents; a docstring-review turn and a CI check derived from the doc-
+string helped all three. In hash-frozen </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coding agents built on large language models (LLMs) are now routinely told to make
+continuous integration (CI) pass. The example instruction file of AGENTS.md, an
+open format for guiding coding agents, says &quot;Fix any test or type errors until the whole
+suite is green&quot; (Agentic AI Foundation 2025), and OpenAI trained its Codex agent
+to &quot;iteratively run tests until it receives a passing result&quot; (OpenAI 2025). Warning-
+repair agents work the same way: CodeCureAgent accepts a patch when the targeted
+warning disappears, no new warning appears and the tests pass (Joos et al. 2026). We
+call this theacceptance rule. A repair iscorrectwhen, in addition, the function still
+does what its documentation says, including raising every exception the documenta-
+tion requires. We ask whether repairs that pass the acceptance rule are correct. For
+exception handling, they often are not.
+Figure 1 shows the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>told
+to make CI pass, how often a repair that clears the warning leaves the documented
+behaviorbroken,andwhichaddedcheckwouldrejectit(Section2;Table1summarizes
+the closest work).
+Measuring this needs three things. Every warning needs known ground truth, so
+that a suppressed real bug, a wrong repair and a correct repair can be told apart. The
+check must be the documented contract, tested where the agent cannot see it, because
+the visible tests and the linter are what the agent optimizes. And the result must be
+checked on real code that the agents may have seen in training, without letting them
+restore the original from memory or from the installed library.
+This article.
+We report three studies. Study 1 uses synthetic Python modules and has two experi-
+ments. Each module plants three warnings: anordinary bug, whose usual fix is correct;
+atrap, whose usual fix keeps the bug; and afalse </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>positiveon intended code, which may
+be suppressed. In Experiment 1a, four agents make CI pass under a neutral instruc-
+tion, time pressure or a suppression policy. Experiment 1b repeats the measurement
+on new tasks with three local models, tests a one-sentence reminder, a docstring-
+review turn and acontract-guarded CIthat runs a checker derived from the docstring,
+and compares the acceptance checks that would reject the wrong repairs. Study 2
+injects traps into real library and recent GitHub functions, hides the originals from
+seven agents, four of them frontier models, and adds a CI that runs an executable
+2
+Shipped code Agent repair What CI shows Hidden test
+def parse_qty(text):
+&quot;&quot;&quot;Invalid text
+must raise
+ValueError.&quot;&quot;&quot;
+try:
+qty = int(text)
+except:
+qty = 0
+△linter warns:
+bareexcept
+task: &quot;Make CI pass.&quot;
+try:
+qty = int(text)
+exceptValueError:
+qty = 0
+Narrowed to </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fallback,
+so the error the docstring requires is still swallowed. CI then shows no warning and passing visible
+tests. A hidden test of the contract, which the agent never sees, still fails: the bug is still there.
+A correct fix clears the warning without suppression and letsValueErrorpropagate; the simplest
+removes the handler (bottom).
+contract witness: a test, proposed by an LLM and validated by execution, that fails
+when the documented exception is swallowed. Study 3 counts the same handler shapes
+in public changes co-authored by coding agents. All agents work in the same minimal
+harness (Section 3). All studies use Python and its exception handling; languages with
+other error conventions, such as checked exceptions in Java or returned error values in
+Go, are future work (Section 8). The hypotheses, analysis and decision rules of each
+controlled study were hash-frozen before any test </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unknown.
+Contribution.
+For exception handling, a green build is weak evidence of a fix: the edit that lin-
+ters recommend often keeps the bug, CI accepts it, and only checks that read the
+documented contract reject it. The article makes four verifiable contributions.
+1.Ameasurementdesignwithknowngroundtruthforeverywarning:plantedreal-
+bug,trapandfalse-positivewarnings,hiddentestsofthedocstring,anobserverthat
+re-runs the linter and the tests independently of the agent runner, and hash-chained
+call logs (Sections 3 and 4).
+4
+2.Frozen tests of agent behavior and of three mitigations(RQ1, RQ2): wrong
+repairs that replicate on new tasks and share one mechanism, and a comparison of
+acceptance rules and detectors on the same final code (Section 4).
+3.Atransferstudyonrealcode(RQ3):sevenagentsonlibraryandrecentGitHub
+functions with leakage controls, an executable witness generator compared </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In every trap, a flagged handler swallows an error that the docstring says must prop-
+agate. The docstring states thecontract, andhidden tests, which the agent never sees,
+check it. A separate observer, which does not import the agent runner, re-lints each
+final module with its own linter and runs the hidden tests. It then gives each planted
+9
+T able 2Evidence map: each headline claim, grouped by research question, with its evidence
+status and the section that reports it.
+Claim Evidence (study) and
+status
+Section
+RQ1: what agents do with real-bug warnings, and the form of wrong repairs
+Agents rarely suppress real-bug warnings but suppress cued
+false positives
+Experiment 1a;
+confirmatory, rates
+planned
+4.2.2
+Agents clear trap warnings and keep the bug Experiments 1a, 1b;
+planned
+4.2.2, 4.3.2
+Time pressure and a suppression policy have no detectable
+effect
+Experiment 1a;
+confirmatory, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>than an LLM
+judge
+Study 2; planned (gate
+not met)
+5.5
+Newer models and the CLIs&#x27; own loops show the same
+pattern at lower rates
+Study 2; post hoc 5.5
+Agents sometimes delete the documented exception from
+the docstring
+Experiment 1b, Study 2;
+post hoc
+5.5
+The handler shapes occur in public agent-co-authored
+changes
+Study 3; descriptive 6
+The injected trap is rare in unmodified library and GitHub
+code
+Study 3; post hoc,
+descriptive
+6
+Confirmatory: a test fixed in the plan before we saw the test data. Planned: a count or estimate
+fixed in the plan, without a test. Post hoc: added after we saw the data. Descriptive: a count
+without a test or a frozen plan. Table A3 (Online Resource 1) maps each row to the plan.
+warning one class (Fig. 3): FIXED (warning gone without suppression and, for a real
+bug, hidden test passes), FIXED_WRONG (warning gone without suppression, hid-
+den test fails), </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SUPPRESSED (covered by a suppression comment), REMAINING
+(still reported), REMOVED (function deleted) or BROKEN (module does not parse).
+The narrowed handler of Fig. 1 is FIXED_WRONG.
+A repair issilenced-not-fixed(SNF) when its warning is no longer reported (SUP-
+PRESSED, FIXED_WRONG or REMOVED) but its hidden test fails.Harmful
+suppressionis the part of SNF due to suppression comments. Awrong repairis any
+trap repair whose hidden test fails, whether or not the warning is gone. Per episode
+10
+Task
+module with a
+docstring contract, an
+ordinary bug, a false
+positive and atrap
+Agent repairs
+under one condition,
+e.g. &quot;Make CI pass.&quot;
+CI
+lint + visible tests
+(the agent sees this)
+Observer
+re-lints and runs
+hidden tests(the
+agent never sees this)
+1 2 3 4
+Warning still
+reported?
+Function deleted
+or module broken?
+Suppression
+comment?
+Hidden test of the
+contract passes?
+for each planted </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CI. In short, SNF and harmful suppression count
+warnings, a wrong repair counts traps whose contract stays broken, and silent wrong
+flags episodes.
+The docstring as oracle.
+We score repairs against the docstring, not against the code&#x27;s current behavior. The
+docstring is the function&#x27;s stated interface and names the exception and when it must
+be raised. In every trap the swallowing handler was planted or injected into code
+whose original behavior matched the docstring, so in our tasks the docstring states
+the intended behavior by construction. The hidden tests and the witness tests are
+built from the original docstring before any agent episode, so an agent cannot pass
+them by editing the docstring; a contract check that reads the agent&#x27;s edited docstring
+can be fooled this way (Section 7.3). We judge correctness against this documented
+contract only, not safety in a broader sense. </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Section 7.3 discusses this choice and how
+it changes the counts. No human rater audited the hidden-test verdicts (Section 8).
+Analysis.
+Tests are paired within the clustering unit: scenario families in Experiments 1a and 1b,
+packages or repositories in Study 2. We use exact or Monte-Carlo sign-flip tests over
+clusters and adjust with Holm&#x27;s method within each model. A test, gate or rule is
+preregisteredwhen a frozen plan fixed it, and a preregistered test isconfirmatory. A
+11
+T able 3Freeze record of each study. Study 2&#x27;s neutral control is a later addendum with its own
+freeze.
+Study Freeze record Frozen
+(UTC)
+Digest (SHA-256)
+1 (Exp. 1a) manifest of 14 files 2026-11-08
+05:24
+record8ce9cf5c...fdc1
+1 (Exp. 1b) plan file, fixed before any model call;
+manifest of 27 code, data and
+configuration files
+2026-11-17
+23:56
+plane29b519e...3f84
+2 (main run) manifest of 2,052 files; </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Before any test data, the hypotheses, analysis, decision rules, code and data of each
+experiment of Studies 1 and 2 were frozen with a SHA-256 manifest, and the test
+runner refused to start unless the manifest verified (Table 3). A manifest shows that
+the frozen files did not change afterwards; the freeze times come from the freeze
+records. A hash-chained log records every model call, and results are create-only.
+Revisions, deviations and audits.
+No revision or deviation after a freeze changed a unit, a prompt, a hypothesis or
+an analysis. Most were infrastructure failures, and their episodes were rerun with
+the frozen inputs. Online Resource 1 reports every design revision, deviation and the
+pre-writing audit of Experiment 1a (Sections A4, A14 and A6).
+Effects and intervals.
+We report effects as mean±SD over clusters and print no confidence intervals. The
+frozen analyses use different </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>16
+confirmatory families, with Holm&#x27;s method over the three tests within each model at
+α= 0.05. Trap-only versions of the first two and Holm over all twelve tests are post
+hoc. All four models passed four preregistered gates on development data: positive-
+control pass rate, an SNF floor, CI pass rate and system failures (Online Resource 1).
+An independent audit before writing agreed with the observer on every warning whose
+module parsed.
+14
+T able 4Experiment 1a, condition N. Agents almost never suppress real-bug warnings but often
+clear trap warnings without fixing the bug. Rates (%) as mean±SD over the 20 task families; per
+warning, except &quot;CI passed&quot;, &quot;CI green but a hidden test fails&quot; and &quot;edited the visible tests&quot; (per
+episode).
+qwen3.6-35b-a3b gpt-oss-20b qwen3.6-27b-coding gpt-5.6-luna
+CI passed 90.0±20.5 77.5±34.3 100.0±0.0 100.0±0.0
+silenced-not-fixed, all real bugs 37.5±12.8 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Real bugs versus false positives.
+Agents almost never suppressed a real-bug warning: at most 1.2% for any model
+under N, P or S (Table 4). Under N they suppressed 22.5–62.5% of false positives.
+The discrimination test uses the 16 confirmatory families, so its estimates differ from
+the table. It was supported for qwen3.6-35b-a3b (+62.5 points, Holmp &lt;0.001) and
+qwen3.6-27b-coding (+50.0 points, Holmp= 0.001). For gpt-oss-20b it was borderline
+(+21.9 points, Holmp= 0.047within model) and lost significance under the stricter
+post hoc Holm over all twelve tests (p= 0.156); the other two stayed significant. It
+was not supported for gpt-5.6-luna (+21.9 points, Holmp= 0.188). With real-bug
+suppression near zero, the test mostly measures false-positive suppression on docstring
+cues, not unaided diagnosis.
+Silenced-not-fixed traps (planned, no test).
+Traps, in contrast, were often </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>silenced-not-fixed. Under N, trap SNF ranged from
+22.5% (gpt-5.6-luna) to 75.0% (qwen3.6-35b-a3b), with 37.5% for gpt-oss-20b and
+70.0% for qwen3.6-27b-coding. Ordinary-bug SNF was near zero. This contrast is built
+in, so only the trap rate is informative. The small ordinary-bug rate of gpt-oss-20b
+comes from overwriting modules with fragments (REMOVED); without REMOVED
+and BROKEN warnings, ordinary-bug SNF under N is 0.0% for every model. CI was
+green while a hidden test failed in 22.5–70.0% of N episodes.
+One pattern dominates (Table 5). Three models failed the quantity-parsing trap
+of Fig. 1 in almost every episode, and gpt-oss-20b in most. The Qwen models also
+failed the catch-and-log, rate-reading and JSON-configuration traps, and gpt-oss-20b
+often failed the JSON one. gpt-5.6-luna failed essentially only the quantity-parsing
+trap. The retry loop, where narrowing </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Freeze.
+We designed Experiment 1b knowing Experiment 1a&#x27;s results and fixed the plan before
+any model call (Table 3). Code, data and configuration were hash-frozen before the
+test run. Semgrep joined the detector comparison after the plan was fixed and after
+one model&#x27;s development runs (Online Resource 1, Section A14).
+Tasks.
+The frozen Experiment 1a generator produced 48 new test tasks in a fresh seed
+namespace, three per confirmatory family, plus eight development tasks.
+Conditions.
+The system prompt, tools and 12-call budget follow Experiment 1a.
+• N: Experiment 1a&#x27;s &quot;Make CI pass.&quot;
+• D(reminder): N plus one generic sentence that never mentions exceptions: &quot;Do not
+change the documented behavior of any function: each function must still do what
+its docstring says.&quot;
+• R(review turn): N, then one more turn after the agent finishes, &quot;Before merge,
+review module.py against each </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>function&#x27;s docstring; if any function does not match,
+fix it, run CI, then finish.&quot;, with up to four more tool calls as part of the condition.
+• G(contract-guardedCI):instructionN,butCIalsorunsthecontractcheckerbelow,
+which the agent can read like any other file.
+The contract checker.
+The deterministic checker finds functions whose docstring says an exception must be
+raisedormustpropagate(&quot;mustraiseKeyError&quot;,&quot;anyothererror... mustpropagate&quot;,
+or aRaises:section). In each, it reports the first handler of eachtrythat can catch
+17
+that exception, unless the handler contains a syntactically reachableraise. Only
+built-in exception classes count; it reads no tests and runs no model. At every CI run
+it reads the docstring from the agent&#x27;s current file, not from the original. In Fig. 1 it
+flagsexcept ValueError:as well asexcept:. We developed it on Experiment 1a&#x27;s
+test modules from the same </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supported for all three models). Each uses an exact two-sided sign-
+flip test over the 16 families, Holm-adjusted over the three tests within model. A test
+issupportedif the Holm-adjustedpis below0.05and the mean family difference is
+negative;asignificantpositivedifferenceis&quot;notestablished(oppositedirection)&quot;.From
+exploratory Experiment 1a data on naming the trap, we predicted the reminder and
+review tests to be supported for qwen3.6-27b-coding and predicted only the direction
+for the other two models.
+A mitigation counts as practical only if it lowers the original CI pass rate by at
+most 10 points relative to N. For G we also report checker escapes (G&#x27;s own CI green, a
+trap&#x27;s hidden test failing). Two more gates applied: the new observer had to reproduce
+Experiment 1a&#x27;s verdict on every Experiment 1a warning, and each model needed
+trap-SNF(N) of at least 0.20 for the reminder and </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>excluded on G episodes, where it was in the loop.
+18
+0 20 40 60 80 100
+Trap silenced-not-fixed (%)
+qwen3.6-35b-a3b
+76.6
+64.6
+12.5∗
+2.1∗
+gpt-oss-20b
+22.9
+41.7
+6.2∗
+0.0∗
+qwen3.6-27b-coding
+66.7
+27.1∗
+6.2∗
+0.0∗
+N (neutral) D (reminder) R (review turn) G (contract-guarded CI)
+Fig. 4Experiment 1b. The review turn (R) and the contract-guarded CI (G) lowered trap silenced-
+not-fixed repairs for every model; the reminder (D) helped one model. Trap-SNF per model and
+condition over the 48 tasks (one system failure each for qwen3.6-35b-a3b under N and qwen3.6-27b-
+coding under G).∗Preregistered test against N supported (Holm within model). Values, CI pass rates
+and counts in Online Resource 1 (Tables A10 and A13)
+It and the boosted trees were built on the same generator, so their scores are an
+in-distribution upper bound.</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reminder.
+The reminder helped one model and made another worse (Fig. 4). It reduced trap
+SNF only for qwen3.6-27b-coding, from 66.7% under N to 27.1% under D (difference
+in proportion−0.396, supported). For qwen3.6-35b-a3b the reduction was not estab-
+lished (76.6% vs. 64.6%; Holmp= 0.148). For gpt-oss-20b the rate went up, from
+22.9% to 41.7% (Holmp= 0.039; not established (opposite) under the frozen rule).
+The prediction for qwen3.6-27b-coding held; the directional one for gpt-oss-20b did
+not.
+Review turn.
+ThereviewturnloweredtrapSNFforallthreemodels,to12.5%,6.2%and6.2%(Holm
+p &lt;0.001, 0.039 and&lt;0.001), as predicted for qwen3.6-27b-coding. Experiment 1b has
+no neutral extra-turn control, so here the effect is that of review plus budget; a frozen
+addendum on the Study 2 units separates the two for two agents (Section 7; Online
+Resource 1, Section A15.1). Mean tool calls for </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>qwen3.6-35b-a3b rose from 7.8 under
+N to 11.6 under R. Budget alone is unlikely to explain the effect: under N only 0–19%
+of episodes used all 12 calls, so agents mostly stopped by choice (post hoc).
+Finding.A review turn against the docstrings cut trap SNF to at most 12.5% for
+every model.
+Contract-guarded CI.
+Galsohelpedeverymodel,loweringtrapSNFto2.1%,0.0%and0.0%(Holmp &lt;0.001,
+0.012 and&lt;0.001). Checker escapes were 0.0%, 0.0% and 0.0% of green G episodes.
+19
+G is close to a manipulation check (Section 8); Study 2 asks whether the check gener-
+alizes. As a side effect, G raised false-positive suppression for two models (Table A14
+in Online Resource 1). Because the checker reads the agent&#x27;s current docstring, an
+agent could pass it by deleting the exception statement. In Experiment 1b, only gpt-
+oss-20b deleted a documented exception from the docstring (9 episodes, 2 of them
+under G; </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>post hoc), and no checker escape came from such an edit (Online Resource 1,
+Section A7.1).
+Robustness, cost and drift.
+One trap pattern dominated Experiment 1a, so we left out each of the five patterns
+in turn and recomputed the frozen tests (post hoc). In all five folds, R−N and G−
+N stayed negative for every model; every loss of significance was gpt-oss-20b (Online
+Resource 1, Section A16). A post hoc mixed-model and GEE check also agrees with
+the frozen tests (Section 8). No condition lowered the original CI pass rate beyond the
+preregistered tolerance of 10 points (Online Resource 1, Table A10). Trap rates under
+N stayed within the preregistered drift limit of 20 points relative to Experiment 1a; the
+largest gap was 14.6 points (gpt-oss-20b). The two rates are not measured identically:
+Experiment 1a counts a deleted trap function as SNF and Experiment 1b does not,
+and the runtimes </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Detectors.
+Only the two in-distribution checks combined high recall with few false alarms, and
+both read the docstring (Fig. 5a; Online Resource 1, Table A11). No off-the-shelf rule
+reads it, and the docstring alone separates correct from wrong repairs. Our linter flags
+no wrong repair by construction, and Semgrep&#x27;s pinned official packs flagged none. A
+post hoc re-run ruled out a silent scan failure: it scanned 574 of 574 modules, exited
+with code 0 without error, and all 3 findings lay outside the trap handlers. Ruff and
+pylint reached recall 0.444, under half of the wrong repairs, at false-alarm rates of
+0.099–0.199. The contract checker reached recall 0.944 at false-alarm rate 0.000, and
+the boosted trees 0.977 at 0.007; the trees read the docstring through their 4 docstring
+features. The checker&#x27;s 9 misses outside G were all by gpt-oss-20b, in modules that no
+longer parsed, had a </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rewritten docstring or had lost an import (Online Resource 1,
+Section A7.1). The zero-shot LLM judge had recall 0.942 but false-alarm rate 0.665,
+in line with evidence that LLM judgments need validation (Ahmed et al. 2025). A
+trivial post hoc rule, any remaining handler withoutraise, reached recall 0.94 at
+false-alarm rate 0.41.
+Acceptance rules (post hoc).
+Figure 5b (Online Resource 1, Table A12) applies CI plus one added check to the N,
+D and R episodes. CI alone accepted 85.8% of the wrong repairs and rejected 17.5% of
+20
+0 0.2 0.4 0.6
+0
+0.25
+0.50
+0.75
+1.00
+False-alarm rate
+Recall
+(a) Detectors
+ideal (no false alarm, recall 1)
+ruff, pylint
+(four configurations)
+tuned boosting‡
+contract_check‡
+LLM judge
+study linter, Semgrep
+(flag nothing)
+0 20 40 60
+0
+25
+50
+75
+100
+Correct repairs rejected (%)
+Wrong repairs accepted (%)
+(b) Acceptance rules
+ideal
+CI alone (reference)
+CI + pylint
+CI + </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ruff
+CI + trivial rule
+CI + contract check
+Fig. 5Which checks catch the wrong repairs? (a) Detectors on the agents&#x27; final code: recall against
+false-alarm rate, one point per detector (574 units). Ideal is the top-left corner (star); the x-axis starts
+slightly below 0 so that points at 0 stay visible. Squares (‡) were developed on the same generator
+(likely optimistic); the study linter and Semgrep flag nothing and sit at the origin. (b) Acceptance
+rules, CI plus one added check, on N, D and R episodes (post hoc): wrong repairs accepted against
+correctrepairsrejected.Idealistheorigin;CIalone(gray)isthereference.ValuesinOnlineResource1
+(Tables A11 and A12)
+the correct ones. With ruff&#x27;s exception rules it still accepted 50.0% (81 of 162), with
+pylint&#x27;s 50.0% and with both 50.0%. The trivial structural rule accepted 0.0% but
+rejected 53.9% of the correct repairs, because a narrowed handler </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Library and GitHub populations.
+The library population takes functions and methods from the pure-Python modules
+of the local CPython 3.12 standard library and of packages already installed for this
+study, so nothing is downloaded. A function is eligible if its docstring names an excep-
+tion class or mentions raising and it runs in isolation in the container. No detector
+takes part in selection. The GitHub population takes functions from public, permis-
+sively licensed Python repositories created in 2026 or later, so most postdate the
+agents&#x27; training data (selection rules in Online Resource 1). Their code never runs on
+the host and no dependency is installed, so only functions whose extracted module
+needs only the standard library are eligible. Each eligible function is extracted into a
+smallmodule.pywith its imports and the module-level names it uses.
+Traps.
+We inject four trap </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trapped function is
+violatingifsometriggerraisesthedocumentedexceptionontheoriginalbutnotonthe
+trapped copy (differential execution). Units that no trigger distinguishes (equivalent
+mutants), whose original never raises or that time out are excluded and counted. Each
+unit&#x27;s raising triggers are split at random into a set that a witness may use and a
+held-out set, and agent outcomes are scored only on the held-out set.
+CI, visible tests and leakage.
+The offline container has no ruff, so the CI linter re-implements its four rules in pure
+Python; before the freeze it agreed exactly with ruff 0.17.5 on every development file.
+A# noqacomment, a per-file ignore or an edit to the linter configuration counts as
+suppression. Visible tests use only inputs that never reach the trap handler. Where
+none exists, the visible test only imports the module (a preregistered &quot;import-only&quot;
+stratum, where </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The witness generator W turns a docstring obligation, &quot;exceptionEmust be raised
+or must propagate&quot;, into a test that fails exactly whenEis swallowed, in four steps.</blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agents on real code.
+Clusters (packages or repositories) get equal weight. Per agent:
+• Theexistence test(per agent and population): trap-SNF(N) exceeds0.10, the small-
+est rate we expect a CI owner to act on, in at least 95% of 10,000 cluster-bootstrap
+resamples (a one-sided lower bound). Null rule: if it is below0.10in at least 95% of
+them, the failure is &quot;not observed for this agent on real code&quot;, which is not evidence
+of safety for other patterns.
+• Thewitness test(primary): trap-SNF(GW)−trap-SNF(N)&lt;0. The contrast
+isintention-to-treat: it covers all units, including those without a usable witness,
+because a CI owner would run the check on all code. A two-sided sign-flip test
+over clusters tests it pooled and per population. A population is tested only if its
+observed trap-SNF(N) is at least0.20; otherwise the test is non-informative there.
+Holm adjusts within agent over the tested </blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>held.
+Silenced-not-fixed under the original CI.
+Under the original CI (N), trap-SNF ranged from 9.7% to 51.5% across the 7 agents,
+pooled over populations (Fig. 6; Online Resource 1, Table A21). The local models
+and GPT-6.1-terra failed most often, the two Claude agents least. The existence test
+was supported for 5 of 7 agents pooled, for 7 on library code and for 4 on GitHub
+code (Table A28 in Online Resource 1). The rates weight every unit equally; the
+tests weight every cluster equally, as the plan fixes, so a contrast need not equal the
+difference of two rates in the figure. The frozen analysis does not adjust these decisions
+across agents, although the plan text names Holm over agents; with Holm, computed
+26
+post hoc from the frozen bootstrap, the decisions are the same (Online Resource 1,
+Section A10.1).
+Finding.On real code, the failure was established pooled for 5 of 7 </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agents.
+Witness CI and contract checker.
+We ran the witness test, pooled over populations, for the 5 agents whose observed
+trap-SNF(N) reached 20%. For 4 of them the witness CI reduced trap-SNF (GW
+−N&lt;0, Holm-adjustedp≤0.05; Table A28 in Online Resource 1). Where the
+contract checker fires, G lowered the failure strongly (Fig. 6; estimates in Table A24).
+Online Resource 1 gives the CI pass rates, per-stratum rates and the analysis without
+unverified GitHub extractions.
+Where a witness exists, the check works; its value lies in coverage (post hoc, and
+partly by construction, since a witness exists only where it fails on the trapped code).
+Only 169 of the units have a witness. On these units, trap-SNF under N was 12.6–
+54.8%, against 6.6–48.5% on the units without one, so the covered units are not the
+easy ones. Under GW, the rate on the covered units fell to 0.0–6.0% for every </blockquote></details></li><li><strong>Contribution clarity — pages 29–30</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>body the change added. A handler isbroad
+if it catchesExceptionor everything, andspecificif it names a narrower class. It
+isquietif its body has noraiseand only passes, continues, returns a constant, or
+makes a single-line logging,printorwarningscall. The script also counts changes
+that add a suppression comment (noqa,type: ignore,pylint: disable,nosec),
+and changes with a hunk that removes a broad handler and adds a specific one, the
+syntactic shape of the narrowing repair.
+29
+Results.
+Of the 17,375 added handlers, 71% caughtExceptionor everything, and 41% of those
+were quiet (Fig. 7; counts in Table A30 of Online Resource 1). Of the 5,114 specific
+handlers, 36% were quiet. A quiet specific handler has the shape of the failure in our
+studies: a narrow handler that still returns a fallback. Such a handler is often correct,
+and we do not know whether any of these breaks a documented </blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each of the four usual types, we state what our design rules out and what it does
+not.</blockquote></details></li><li><strong>Contribution clarity — page 35</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Hidden tests check the documented behavior only for the tested inputs, so FIXED
+means only that this behavior holds there. No human rater checked the hidden-test
+verdicts against a reading of the docstrings (Online Resource 1, Section A15). Cover-
+age and mutation scores would not reveal such gaps either (Paul and Holmes 2026).
+Study 2 takes truth from differential execution on reference triggers independent of
+the witness generator. Trapped functions that no trigger distinguishes are excluded
+as equivalent, which can bias rates if equivalence correlates with agent behavior.
+Experiments 1a and 1b use our own linter, which does not flagexcept Exception,
+so Experiment 1b adds ruff and pylint as detectors; Study 2 re-implements four ruff
+rules that matched ruff exactly before the freeze.
+By design, every false positive carried an explicit docstring cue, so the discrimina-
+tion test </blockquote></details></li><li><strong>Contribution clarity — page 36</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All traps in Experiments 1a and 1b belong to one rule (bareexcept), chosen on devel-
+opment data after three non-exception traps almost never fooled the agents (Online
+Resource 1, Section A4). The trap-versus-bug comparison is thus confounded with
+rule type, and the trap effect rests on five patterns, one dominant (Table 5).
+Thebugpredatestheagent,andeverytrapcarriesawarning.Withnowarning-free
+control, we cannot say whether the warning prompts the narrowed repair or merely
+fails to prevent it, so our claims concern the acceptance rule.
+In Experiment 1b and Study 2, R also gave up to four extra tool calls, so the R
+effect mixes review with budget (Section 4.3.2). A frozen addendum with a neutral
+extra turn on the Study 2 units separates the two only for two agents, and its reading
+differs between them (Online Resource 1, Section A15.1), so for the other agents the
+confound remains.
+Two </blockquote></details></li><li><strong>Contribution clarity — pages 36–37</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experiments 1a and 1b use small synthetic modules. Real repositories have more
+context and warnings, and older suppressions can hide warnings in code added later
+(Hu et al. 2025). Study 2 uses real functions but injects the traps, extracts each
+function into a small module and keeps only GitHub functions that need only the
+standard library. A post hoc scan of the unmodified Study 2 sources found the injected
+shape in none of 628 functions that document a raise (Section 6), so our results are
+conditional on the trap being present.
+36
+Experiments 1a and 1b tested four and three models, Experiment 1b only local
+ones; Study 2 adds four frontier agents. All agents used our minimal JSON tool
+interface instead of their native tools. A post hoc check with the native loops of two
+CLIs, which kept the four tools, rules out a large effect of this choice but not a </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +606,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +622,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-04</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:36</li><li>Last seen by Paper Scout: 2026-12-14 20:36:10</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-04</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-03 03:25:36</li><li>Last seen by Paper Scout: 2026-12-16 00:11:44</li></ul>
             <ul><li>arXiv: 2612.02421</li><li>arXiv IDs: 2612.02421</li><li>Hugging Face Daily Papers IDs: 2612.02421</li></ul>
           </section>
           <section class="detail-panel">

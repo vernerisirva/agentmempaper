@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>NucEngram: Conditional n-gram Memory for DNA Language Models</h1>
           <p class="hero-copy">Ke Ding, Brian Parker, Jiayu Wen</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,535 @@
             <p>Genomic language models add capacity by adding dense computation at every nucleotide, yet much of what they must learn, such as transcription-factor motifs, splice signals and CpG-associated patterns, consists of short sequences that recur throughout the genome and can be looked up rather than recomputed. We introdu...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a well-motivated architectural adaptation with rigorous controlled comparisons against identical-objective baselines, extensive ablations validating the underlying hypothesis, and clear documentation.</p>
+      <p>The authors explicitly acknowledge limitations, including pretraining strictly on the human reference genome (GRCh38) without multi-species extension, and evaluating mechanistic fine-tuning primarily at the base model size.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-16T00:48:05.774469+00:00.</p>
+        <p>Coverage: 49245 of 49245 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Genomiclanguagemodelsaddcapacitybyaddingdensecom-
+putation at every nucleotide, yet much of what they must
+learn, such as transcription-factor motifs, splice signals and
+CpG-associated patterns, consists of short sequences that re-
+cur throughout the genome and can be looked up rather than
+recomputed. We introduce NucEngram, to our knowledge
+the first bidirectional DNA encoder with conditionaln-gram
+memory: overlappingn-grams are mapped by frozen hashes
+tolearnedlookuptables,andtheretrievedrowsaregatedinto
+shallow layers. We test it systematically against no-memory
+backbonespretrainedonthesamecorpus,objectiveandlength
+curriculum at four model sizes. The memory more than dou-
+bles the encoder&#x27;s parameters while adding about2%to its
+arithmetic per token. With limited labelled data, fine-tuned
+on0.5–10%of the training set on most of the18Nucleotide
+Transformer tasks, NucEngram raises mean </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MCC by8–15%
+overtheno-memorybackbone,andwithhalfthelabelsitstill
+exceeds that backbone. Under the published protocols, Nu-
+cEngram performs competitively with larger models across
+three benchmark suites, including NT-v2500M on the Nu-
+cleotideTransformerbenchmarkandthe2.5B-parameterNu-
+cleotide Transformer on GUE. Ablations show that the mem-
+ory sharply reduces the model&#x27;s reliance on its first backbone
+layer and that accuracy depends on what the tables learn in
+pretraining.Explicitsequencememoryisthusaninexpensive
+way to add capacity to genomic language models.
+Code— https://github.com/FreakingPotato/NucEngram</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the form
+of that idea with no index to search and no addressing to
+learn: capacity is added to the table, not to the computation
+each token goes through.
+We bring conditionaln-gram memory to a bidirectional
+DNA encoder and measure what it adds to genomic pre-
+diction.NucEngramhashesoverlappingn-gramsofseveral
+ordersintofixed-sizetables,readsthembylookup,andgates
+the result into the residual stream at two shallow layers, so
+thebackbonecanspenditsdensecomputationoncontextual
+composition while the table supplies recurring primitives.
+Our contributions are as follows.
+•AsystematictestofconditionalmemoryinaDNAen-
+coder.Toourknowledge,thisisthefirstsystematictestof
+conditionaln-gram memory in a bidirectional DNA en-
+coder.AtfourmodelsizeswepretrainNucEngramalong-
+sideno-memorybackbonesonthesamecorpus,objective
+and length curriculum, and compare the two by frozen
+probing, by fine-tuning at </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>five label budgets and by re-
+moving backbone layers; redrawing the tables tests what
+thememorystores.Theonlypriorgenomicadaptationwe
+knowof,Gengram(Xuetal.2026),attachesmemorytoa
+causalmixture-of-expertsdecoderandevaluatesafrozen
+backbone with zero-shot probes.
+•Label efficiency: higher accuracy with fewer labels.
+Fine-tuned on0.5–10%of the training set on most of
+the18Nucleotide Transformer tasks, NucEngram raises
+mean MCC by8–15%over the no-memory backbone,
+with the gain significant at every label budget. With half
+the labels it still exceeds that backbone, and its frozen
+pretrained representation is better in11of12size–stage
+pairs.
+•Parameter efficiency: competitive with larger models.
+With229M parameters, NucEngram performs compet-
+itively under the published protocols with larger mod-
+els on the Nucleotide Transformer benchmark, GUE and
+Genomic Benchmarks, including NT-v2500M, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Backbone.We use a bidirectional masked encoder—a
+standard modernised BERT stack (Warner et al. 2025)
+with rotary embeddings and alternating local and global
+attention—with a byte-level tokenizer over{A,C,G,T,N}
+(|V|= 9including special tokens), trained with a masked-
+language objective on the GRCh38 human reference assem-
+bly(NavarroGonzalezetal.2021)underalengthcurriculum
+from1024to8192nucleotides, holding out chromosome22
+for validation. We pretrain four sizes:mini(14M backbone
+parameters),base(93M),pro(227M) andmax(404M).
+These are backbone parameters; the memory adds a further
+134Minlookuptablesateverysize,plus1.5–3.9Minprojec-
+tions that scale with width. Unless otherwise stated, down-
+stream and mechanistic experiments use thebasemodel.
+Backbone layers are numbered </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>from0throughout.
+Memory.Thememorymodule(Figure1)followsEngram
+(Chengetal.2026):multi-headmultiplicative-XORhashing
+into prime-sized per-order tables, a normalised dot-product
+gate, a short dilated depthwise convolution, and residual in-
+jection at shallow layers.
+Letx 1:T be the input token ids andO={3,4,5,6,8}
+then-gram orders. For orderoand headk∈ {1, . . . , K}
+(K= 4),thelength-owindowendingatpositiontishashed
+to a table slot by
+ho,k(t) =
+ o−1M
+j=0
+xt−j ·m o,k,j
 
-        <ul></ul>
+modp o,k,(1)
+where L is bitwise XOR, the multipliersmo,k,j are fixed
+random odd integers and the modulipo,k are distinct primes
+equal to the table sizes. Both are frozen buffers, not learned,
+so an address is a deterministic function of the surface se-
+quence; positions witht &lt; oare left-padded with the pad
+id.Each(o, k)ownsanembeddingtableE o,k ∈R po,k×dmem</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pretraining
+stages: NucEngram is ahead of its no-memory control in11of12size–stage pairs.
+(dmem = 48), and the retrieved vectors are concatenated
+across all orders and heads,
+et =
+
+o∈O
+
+
+K
+k=1 Eo,k
+
+ho,k(t)
+
+∈R |O|Kd mem ,(2)
+whichisR 960inallourconfigurations.Equations(1)–(2)are
+the only place where memory capacity enters, and they con-
+tain no matrix multiplication: reading the memory is|O|K
+integerhashesandonegather,independentoftablesize.Be-
+causetheaddressisasinglewindowendingatt,theretrieved
+vectore t is a deterministic function of the local sequence at
+t. The tables hold4to16slots per possibleACGTn-gram,
+and noACGTn-gram shares its slot with another in all four
+heads (Appendix Table 4).
+The retrieved memory is admitted to the residual stream
+throughacontext-dependentgate.Writingh (ℓ)t forthehidden
+state entering injection layerℓ,
+st =
+
+RMSNorm(h(ℓ)t ),RMSNorm(W </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ket)√
+d
+,(3)
+gt =σ
+
+sign(st)
+p
+|st|/ τ
+
+∈(0,1),(4)
+vt =g t Wvet, δ (ℓ)t =v t + DWConv(v)t,(5)
+withW k, Wv ∈R d×960,temperatureτ= 1,andDWConva
+zero-initialiseddepthwiseconvolutionofkernel4dilatedby
+maxO, which lets a position combine memory reads from
+neighbouringn-gramwindows.Thegateg t isasinglescalar
+per position: the backbone decides how much memory to
+admit, not which coordinates of it. The layer input becomes
+˜h(ℓ)t =h (ℓ)t +δ (ℓ)t . Memory is injected atL={1,4}, each
+layer owning its own tables; the module is pretrained jointly
+with the backbone under the same masked-language objec-
+tive.
+During masked-language pretraining the hasher reads the
+same corrupted token ids as the backbone, so the lookup
+cannot leak the identity of a masked nucleotide; span cor-
+ruptiontouches22%of3-gramand40%of8-gramwindows
+(Appendix Table 4).
+Capacity without arithmetic.Atbase, the two </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>memory
+blocks add136M parameters to a93M backbone, corre-
+spondingtoa147%increase.Almostalloftheseparameters
+reside in lookup tables (Figure 1b), of which a token reads
+one48-dimensional row per order, head and injection layer,
+so95M of the229M parameters are active per token. The
+additionalarithmeticcomesonlyfromW k,W v,andthecon-
+volution, amounting to3.94M FLOPs per token compared
+with184.5M for the backbone, or2.1%. Because table size
+is set by then-gram universe rather than backbone width,
+the tables contribute the same134M parameters frommini
+0.35
+0.40
+0.45
+0.50
+0.55
+0.60mean test MCC (18 tasks)
+NucEngram, 1,500 seqs/task
+vs no-memory, 3,000: +0.021
+the gap (NucEngram − baseline)
+NucEngram (with memory)
+no-memory baseline
+5% 10% 25% 50% 100%
+training data used
+0.00
+0.05
+0.10
+paired Δ
+equal budgets, 95% CI, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate whether NucEngram improves both pretrained
+representations and downstream genomic prediction across
+GENCODE biotype classification, the Nucleotide Trans-
+formerbenchmark(Dalla-Torreetal.2025),GUE(Zhouetal.
+2024),andGenomicBenchmarks(Grešováetal.2023).Full
+evaluationprotocolsandoptimisationdetailsareprovidedin
+Appendix C.
+Withhalfthelabels,NucEngramexceedstheno-memory
+backbone.We compare NucEngram with a backbone that
+contains no memory module and is pretrained on the same
+corpuswiththesametokenizer,objective,lengthcurriculum,
+and architecture. The comparison covers all18Nucleotide
+Transformertasksatfivelabelbudgets,150to3,000training
+sequences per task (5%to100%of a fixed pool, and0.5%
+to10%of the full training set for15of the18tasks), under
+a controlled fine-tuning protocol: both arms from the4kb-
+stage checkpoints used for this comparison, at </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>most1,000
+testsequencespertask,onelearningrate,20epochsandtwo
+seeds. Table 1 follows the published protocol instead: full
+training sets, the final checkpoint, and five learning rates×
+three seeds selected on validation.
+Fine-tuned on1,500sequences per task, NucEngram
+reaches a mean test MCC of0.528; the no-memory back-
+bonereaches0.508with3,000(Figure2a).Witheachtask&#x27;s
+two seeds averaged, the paired difference is+0.021(95%
+CI[+0.001,+0.041]), NucEngram is higher on14of the18
+tasks, and a two-sided Wilcoxon signed-rank test over tasks
+givesp= 0.024(Appendix Table 2).
+At equal budgets NucEngram is ahead at all five, by
+8–15%of the no-memory mean MCC: the paired gain is
++0.058±0.017MCC (+14.8%) at150sequences per task
+and+0.048±0.008(+9.5%) at3,000(±is the standard
+error over tasks). Paired95%confidence intervals exclude
+zero at all five budgets, and Wilcoxon signed-rank tests </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>give
+p≤0.008.
+Thelargestgainsoccurontasksdefinedbycrisplocalmo-
+tifs (Figure 2b). At the5%budget, the mean improvement
+is+0.14MCC for splice-site tasks, compared with+0.08
+for promoters,+0.03for histone marks, and+0.02for en-
+hancers. With both arms at3,000sequences, NucEngram
+improves17ofthe18tasks,withamediantask-levelgainof
++0.048MCC (Figure 2c).
+Memory improves the frozen pretrained representation.
+Using a frozen-representation probe for GENCODE bio-
+type classification, NucEngram outperforms the paired no-
+memorybackbonein11of12backbone-sizeandcurriculum-
+stagepairs,withamediangainof+0.008weightedF 1 (Fig-
+ure 1c).
+CompetitivewithlargermodelsontheNucleotideTrans-
+former benchmark.NucEngram, with a93M backbone,
+95M active and229M total parameters, reaches an un-
+weighted mean MCC of0.672on the18tasks (Table 1),
+against0.663for NT-v2500M, which has more than twice
+as many parameters, </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and0.664for NucEL, a93M single-
+0 3 6 9 12 15 18 21
+backbone layer removed
+0.0
+0.1
+0.2
+0.3
+0.4
+|drop| in test MCC
+(mean ±1 SE over 4 probe tasks)
+0.331 vs 0.004
+mean |ΔMCC|
+memory injected here
+summed over all 22 layers:
+2.053 vs 0.869 (2.4×)
+no-memory baseline
+NucEngram
+0.1
+0.2
+0.3
+0.4label discriminability d′
+splice dinucleotide
+(AG / GT at 298-302 bp)
+donor (GT),  peak d′ 0.36
+acceptor (AG),  peak d′ 0.27
+100 200 300 400 500
+position in sequence (bp)
+0.0
+0.5
+1.0
+‖δ‖ injected
+flat across the sequence (CV ≤  1.3%)
+0 5 10 15 20
+fine-tuning epoch
+1
+4
+7
+11backbone layer
+NucEngram peak 0.54
+pretrained MCC 0.76
+0 5 10 15 20
+fine-tuning epoch
+NucEngram peak 0.84
+random init MCC 0.57
+0 5 10 15 20
+fine-tuning epoch
+no-memory peak 0.51
+pretrained MCC 0.70
+0 5 10 15 20
+fine-tuning epoch
+no-memory peak 0.91
+random init MCC 0.61
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+relative L2 drift from epoch 0
+shared scale; </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pale = barely moved
+(c)
+(a) (b)
+Figure 3:Layer removal, injection discriminability and fine-tuning drift atbase. (a)Mean absolute change in test MCC
+over the four probe tasks when each backbone layer of the fine-tuned model is replaced by the identity.(b)Discriminability
+d′(t) =∥µ 1(t)−µ 0(t)∥/σ(t)ofthelayer-1injectiononthesplice-sitetasks,whereµ y(t)isitsmeanatpositiontoversequences
+oflabely(200perlabel)andσ(t)itsstandarddeviationattoverbothlabels.(c)RelativeL 2 driftofeachlayer&#x27;srepresentation
+during fine-tuning, starting from1kb-stage checkpoints or from random initialisation, averaged over the four probe tasks.
+nucleotide encoder without memory. It is ahead of NT-v2
+500M on12of the18tasks.
+Competitive on GUE and Genomic Benchmarks.On
+GUE and Genomic Benchmarks, each scored under its own
+convention,NucEngramreachesanaverageof75.47onGUE
+and a mean accuracy of0.906on Genomic </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks,
+against75.16and0.899forNucELand72.94onGUEforthe
+2.5B-parameter multi-species Nucleotide Transformer (Ap-
+pendix Tables 8 and 9).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Removing the first backbone layer changes test MCC by
+0.331in the no-memory model but by0.004in NucEngram
+(meanabsolutechangeoverthefourprobetasks;Figure3a).
+Summedoverall22layers,theno-memorybackboneis2.4×
+moresensitivetolayerremoval.Theasymmetryreplicatesin
+independentlypretrainedpairsatothersizes:removinglayer
+0changes MCC by0.640versus0.109atminiand0.510
+versus0.015atpro.
+Redrawing only the two tables before fine-tuning, at their
+initialisation scale or at their trained scale, keeps sensitivity
+to removing layer0low (mean absolute change0.028MCC
+or less) but lowers the full model&#x27;s MCC. With tables re-
+drawn at the trained scale, removing layer0changes MCC
+by0.006, against0.004with the trained tables, while </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>full-
+modelMCCfallsonallfourprobetasks,from0.771to0.581
+onaverage(meandrop0.190,SE0.050;AppendixTable3).
+Lowsensitivitytofirst-layerremovalandaccurateprediction
+thereforeseparate:thefirstsurvivesredrawingthetables,the
+second depends on their pretrained contents.
+Duringfine-tuning,thefirstthreeNucEngramlayersmove
+about half as much as those of the no-memory backbone,
+withmeanrelativeL 2 driftof0.133versus0.242(Figure3c;
+per task in Appendix Figure 8). The reduction persists from
+random initialisation, so it is a property of the memory ar-
+chitecture.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>HyenaDNA DNABERT-2 NT-v2 NT-HumanRef NT-v2 NucEL NucEngram
+Task32kb ctx 117M 100M 500M 500M 93M 93M †
+Histone marks
+H2AFZ 0.467 0.490 0.492±0.0120.465±0.0110.4930.508±0.0070.506±0.021
+H3K27ac 0.421 0.491 0.487±0.0160.457±0.0100.492 0.470±0.0060.500±0.020
+H3K27me3 0.550 0.599 0.595±0.0130.589±0.0090.6130.611±0.0160.596±0.013
+H3K36me3 0.553 0.637 0.617±0.0060.594±0.0040.642 0.584±0.0070.651±0.002
+H3K4me1 0.423 0.490 0.485±0.0110.468±0.0070.4970.480±0.0110.497±0.015
+H3K4me2 0.515 0.558 0.551±0.0100.527±0.0110.564 0.546±0.0100.589±0.015
+H3K4me3 0.6030.6460.633±0.0150.622±0.0130.636 0.621±0.0190.624±0.005
+H3K9ac 0.4870.5640.538±0.0150.524±0.0130.539 0.550±0.0110.561±0.005
+H3K9me3 0.419 0.443 0.445±0.0170.433±0.0090.475 0.474±0.0130.492±0.016
+H4K20me1 0.590 0.655 0.648±0.0080.634±0.0130.658 0.640±0.0090.672±0.011
+Enhancer
+Enhancer 0.476 0.517 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.507±0.0090.515±0.0190.5240.578±0.0050.542±0.014
+Enhancer types 0.445 0.476 0.465±0.0090.477±0.0140.4980.536±0.0020.504±0.013
+Promoter
+Promoter (all) 0.698 0.754 0.753±0.0050.734±0.0130.7780.762±0.0050.758±0.005
+Promoter (no TATA) 0.729 0.769 0.766±0.0140.738±0.0080.7740.769±0.0070.769±0.010
+Promoter (TATA) 0.666 0.784 0.826±0.0190.831±0.0220.878 0.922±0.0040.928±0.005
+Splice site
+Splice acceptor 0.808 0.837 0.947±0.0030.941±0.0040.944 0.960±0.0030.966±0.002
+Splice (all) 0.907 0.855 0.960±0.0050.939±0.0030.9670.962±0.0040.965±0.002
+Splice donor 0.915 0.861 0.947±0.0080.952±0.0030.9600.970±0.0020.968±0.002
+Mean (18 tasks)0.593 0.635 0.648 0.636 0.663 0.6640.672
+Table 1: Test MCC on the 18 Nucleotide Transformer benchmark tasks. Best results per task are shown in bold. Values for
+HyenaDNA,DNABERT-2,NT-v2andNT-HumanRefaretakenfromSupplementaryTable7ofDalla-Torreetal.(2025);NucEL
+is the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>published value of Ding, Parker, and Wen (2026), a93M single-nucleotide encoder without memory.±is the standard
+deviation over fine-tuning seeds: as published for the baselines, and over three seeds at the validation-selected learning rate for
+NucEngram(AppendixC). †Backboneparameters;thememorymodule(134Mintables,136Minall)bringsthetotalto229M.
+thefinalrepresentation1.45×moreatdonorsplicejunctions
+than at positions more than40bp away (0.431versus0.298;
+permutationp= 2×10 −4; Appendix Figure 7).
+In a linear probe on frozen embeddings, switching the
+memoryoffcostsmostonsplice-sitetasks,reducingMCCby
+0.106,against0.014onhistone-markand0.006onenhancer
+tasks (Appendix Figure 5).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NucEngram is pretrained only on the human reference
+genome. Extending it to multi-species and population-scale
+datamayfurtherimproveitscoverageofconservedandvari-
+able regulatory elements. The benchmark comparisons and
+themechanisticanalysesusebase,exceptthelayer-skiptest,
+which also coversminiandpro; the frozen-representation
+probe covers all four sizes. Extending the downstream and
+mechanistic analyses across model size, memory capacity
+and pretraining data is the natural next step.
+NucEngram adds capacity to a DNA encoder through
+hash-addressedlookupratherthanwiderdensecomputation:
+atbase, the memory more than doubles the parameters and
+adds2.1%to the arithmetic per token. With limited labelled
+dataitraisesmeanMCCby8–15%overano-memoryback-
+bonepretrainedonthesamecorpus,andwithhalfthelabelsit
+still exceeds that backbone. Under the published protocols </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A Code and Released Weights
+Code, pretraining configurations and the released check-
+point are available at https://github.com/FreakingPotato/
+NucEngram. The repository holds the model and its Deep-
+Speed pretraining code with the configuration of every pre-
+trainingruninthispaper,thefine-tuningandprobingscripts,
+theanalysiscodebehindthelayer-skip,tablere-initialisation,
+driftandinjectionresults,andtheper-runrecordsfromwhich
+the benchmark tables and the controlled comparisons are
+computed. The released checkpoint is thebaseNucEngram
+encoder after the full curriculum, the model of Table 1.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory configuration.OrdersO={3,4,5,6,8},K=
+4heads per order,d mem = 48, givinge t ∈R 960. Tables
+are sized per order with distinct primes and total1,397,012
+rows per injection layer; each injection layer owns its own
+tables. The depthwise convolution has kernel4and dilation
+maxO= 8is causal, and is zero-initialised, so the convo-
+lution branch starts at zero. The injection is implemented as
+a forward pre-hook, so backbone parameter names are un-
+changed and the same checkpoint loads with or without the
+module. Injection layers areL={1,4}, numbered from0.
+Backbonesizes.mini384×8,base512×22,pro768×24,
+max1024×24(hidden×layers), with measured backbone
+parameter counts of14.3M,92.6M,227.1M and403.8M
+respectively.
+C Fine-Tuning Protocols
+Benchmark protocol.Benchmark results (Table 1, GUE
+and Genomic Benchmarks) use the final pretrained check-
+point, the full training sets,fp32, AdamW </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(weight decay
+0.01),3%warmup then linear decay,10epochs, mean pool-
+ing and a linear head, over a5×3learning-rate×seed
+grid ({1,3,5}×10 −5 ∪ {1,2}×10−4). The learning rate is
+selected on validation data and test performance is averaged
+over the three seeds;±in Table 1 is the standard deviation
+over those seeds.
+Controlled protocol.The controlled data-efficiency com-
+parison (Figure 2, Tables 2 and 6) uses20-epoch fine-tunes
+at learning rate5×10 −5 with two seeds, on a fixed pool of
+3,000trainingandatmost1,000testsequencespertask,with
+botharmsatthe4kb-stagecheckpointsusedforthiscompar-
+ison. The causal analyses—layer removal, the re-initialised-
+table control and representation drift—use the same fine-
+tuning recipe with one seed on four probe tasks (two Nu-
+cleotide Transformer and two GUE tasks: splice acceptor,
+promoter TATA, GUE splice and GUE promoter TATA);
+their±values are </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>standard errors over those tasks. Layer
+removal and the re-initialised-table control start from the
+same4kb-stage checkpoints as the controlled comparison;
+representation drift starts from1kb-stage checkpoints.
+Table 2 gives the absolute levels behind Figure 2a.
+D Re-Initialised-Table Control
+Before fine-tuning, only the two row-embedding tables are
+redrawn;thepretrainedbackbone,gate,projectionsandcon-
+datan tr NucEngram no-mem.∆(95% CI)
+5% 150 0.448 0.390 +0.058[+0.021,+0.094]
+10% 300 0.447 0.414 +0.033[+0.009,+0.058]
+25% 750 0.497 0.451 +0.046[+0.017,+0.075]
+50% 1,500 0.528 0.479 +0.049[+0.027,+0.071]
+100% 3,000 0.556 0.508 +0.048[+0.031,+0.066]
+1,500vs.3,0000.528 0.508 +0.021[+0.001,+0.041]
+Table2:MeantestMCCoverthe18NucleotideTransformer
+tasks under the controlled protocol (Appendix C), NucEn-
+gram against the no-memory backbone;ntr is the number
+of training sequences per task. The </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>impractical to index directly. On
+clean DNA it behaves almost like direct indexing (Table 4).
+ACGT all-id table ACGTn-grams collide in windows touched by
+ordero n-grams windows9 o sizep o,k po,k/4o displaced (%) all4heads MLM corruption (%)
+3 64 729 1,009–1,021 15.8 1.6–6.2 0 22.2
+4 256 6,561 4,099–4,129 16.0 2.7–4.3 0 26.0
+5 1,024 59,049 16,411–16,427 16.0 2.4–3.2 0 29.6
+6 4,096 531,441 65,537–65,551 16.0 2.7–3.4 0 33.1
+8 65,536 43,046,721 262,147–262,187 4.0 11.3–11.7 0 39.5
+Table 4: Hash tables of the trainedbasememory, computed with the model&#x27;s own hasher over every ACGTn-gram, for both
+injection layers (K= 4heads per order in each).Displacedis the fraction of ACGTn-grams that do not obtain a slot of their
+own in a given head,(N−distinct slots)/N; the range is over heads and layers. No ACGTn-gram shares its slot with another
+n-gram in all four heads, so every ACGTn-gram retrieves a </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>normalisations and the depthwise convolution, together1.5–3.9M. The memory&#x27;s per-token
+arithmetic relative to the backbone falls from10.4%to1.0%as the backbone grows. FLOPs count the backbone&#x27;s attention
+projections and feed-forward blocks against the memory&#x27;s two projections and convolution.
+Human tasks Other species
+Model TF-H PD CPD SSP TF-M EMP CVC Avg.
+DNABERT (3-mer) 64.43 84.63 72.96 84.14 57.73 49.54 62.23 67.95
+DNABERT (4-mer) 64.41 82.99 71.10 84.05 59.58 48.59 59.87 67.23
+DNABERT (5-mer) 50.46 84.04 72.03 84.02 54.85 48.62 63.64 65.38
+DNABERT (6-mer) 64.17 81.70 71.81 84.07 56.43 49.10 55.50 66.11
+NT-500M-human 50.82 85.51 66.54 79.71 45.24 45.35 57.13 61.47
+NT-500M-1000g 58.92 86.58 69.13 80.97 49.31 47.68 52.06 63.52
+NT-2500M-1000g 61.99 86.61 68.17 85.78 56.82 50.86 66.73 68.14
+NT-2500M-multi 63.3288.1471.62 89.36 67.01 58.0673.0472.94
+DNABERT-2 (117M)70.1084.21 70.52 </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.7940.9730.899
+NucEngram (93M) 0.959 0.976 0.7620.9240.9430.812 0.9670.906
+Table9:ComparisononGenomicBenchmarks.Accuracy;Avg.isthemeanovertheseventasksshown.Baselinesaretranscribed
+fromthepublishedcomparisonandNucELfromDing,Parker,andWen(2026)(fiveseeds,checkpointwiththelowestvalidation
+loss); NucEngram selects the learning rate on validation and averages three seeds.
+0.00 0.05 0.10 0.15
+Δ MCC when the memory is ablated
+splice acceptors
+splice donors
+splice all
+H4K20me1
+H3K36me3
+H3K4me2
+H3K9ac
+H3K9me3
+enhancers
+H3K27ac
+H3K27me3
+promoter all
+enhancers types
+H3K4me1
+H2AFZ
+promoter no tata
+H3K4me3
+promoter tata
+a
+Per-task causal importance of the memory
+splice promoterenhancer histone
+0.00
+0.02
+0.04
+0.06
+0.08
+0.10mean Δ MCC
+b
+Splice tasks depend on it most
+−0.05 0.00 0.05
+Δ MCC, ablate L1 only
+−0.08
+−0.06
+−0.04
+−0.02
+0.00
+0.02
+0.04
+0.06
+0.08
+Δ MCC, ablate L4 only
+c
+Division of </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -88,7 +607,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -92,6 +92,56 @@ class PublicExportTest(unittest.TestCase):
                 convert(self.path, for_git=True, threshold=1, row_threshold=1)
             self.assertEqual(self.path.read_bytes(), original)
 
+    def test_pages_pack_is_lossless_idempotent_and_matches_read_only_measurement(self):
+        root = self.path.parent.parent
+        for path, obj in ((self.path, [dict(self.paper, number=1.0, flags=[1, True, None])]),
+                          (self.card, dict(self.paper, excerpt="α\n  a  b", lone=chr(0xd800)))):
+            path.write_text(json.dumps(obj, indent=2))
+        page = root / "index.html"
+        page.write_text("<pre>  preserve  whitespace  </pre>")
+        other = self.path.with_name("coverage.json")
+        other.write_text('{"keep":  1}')
+        files = [self.path, self.card, page, other]
+        before = [f.read_bytes() for f in files]
+        expected = check_pages_size(root)
+        self.assertEqual(before, [f.read_bytes() for f in files])
+        self.assertLess(expected, sum(map(len, before)))
+        self.assertEqual(expected, check_pages_size(root, pack=True))
+        after = [f.read_bytes() for f in files]
+        self.assertEqual(expected, sum(map(len, after)))
+        self.assertEqual(before[2:], after[2:])
+        for old, new in zip(before[:2], after[:2]):
+            self.assertEqual(json.dumps(json.loads(old)), json.dumps(json.loads(new)))
+        self.assertEqual(expected, check_pages_size(root, pack=True))
+        self.assertEqual(after, [f.read_bytes() for f in files])
+
+    def test_pack_refuses_unexpanded_or_ambiguous_downloads(self):
+        convert(self.path, for_git=True, threshold=1)
+        with self.assertRaisesRegex(ValueError, "expanded"):
+            check_pages_size(self.path.parent, pack=True)
+        for bad in ([{ROW_MARKER: "x"}], [{"value": float("nan")}]):
+            self.path.write_text(json.dumps(bad))
+            with self.assertRaises(ValueError):
+                check_pages_size(self.path.parent, pack=True)
+        self.path.write_text('[{"a":1,"a":2}]')
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            check_pages_size(self.path.parent, pack=True)
+        self.path.write_text("[]")
+        self.path.with_name("unexpected").symlink_to(self.card)
+        with self.assertRaisesRegex(ValueError, "symbolic"):
+            check_pages_size(self.path.parent, pack=True)
+
+    def test_card_must_be_complete_and_numbers_cannot_lose_precision(self):
+        for value in (json.dumps({ROW_MARKER: "x"}),
+                      json.dumps({"scholarly_quality": {MARKER: "x"}}),
+                      '{"fraction":1.00000000000000001}', '{"fraction":1e-500}',
+                      '{"fraction":1e500}', '[]'):
+            self.card.write_text(value)
+            for pack in (False, True):
+                with self.assertRaises(ValueError):
+                    check_pages_size(self.card.parent, pack=pack)
+                self.assertEqual(value, self.card.read_text())
+
     def test_oversized_expanded_site_cannot_advance_history(self):
         with self.path.open("wb") as stream:
             stream.truncate(1_000_000_000)
@@ -124,6 +174,10 @@ class PublicExportTest(unittest.TestCase):
             actions = "\n".join(s.get("run", s.get("uses", "")) for s in steps)
             self.assertLess(actions.index("export_index git"), actions.index("check_generated_file_sizes.py"))
             self.assertLess(actions.index("git push"), actions.rindex("export_index pages"))
+            self.assertLess(actions.rindex("export_index pages"), actions.index("export_index pack"))
+            self.assertLess(actions.index("export_index pack"), actions.index("actions/upload-pages-artifact"))
+            step = next(s for s in steps if "export_index pack" in s.get("run", ""))
+            self.assertNotIn("if", step)  # deployment-only runs must pack, too
             self.assertLess(actions.rindex("export_index pages"), actions.index("actions/upload-pages-artifact"))
             if name == "paper-scout.yml":
                 self.assertLess(actions.index("export_index pages"), actions.index("check_paper_scout_site.py"))

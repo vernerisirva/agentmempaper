@@ -4,6 +4,7 @@ The site builder and the Pages download both use the complete JSON array.
 Only the Git copy of a large array uses references, always within its track.
 """
 import argparse
+from decimal import Decimal
 import hashlib
 import json
 from pathlib import Path
@@ -108,23 +109,74 @@ def convert(path: Path, *, for_git: bool, threshold=INDEX_THRESHOLD, row_thresho
         print(f"{path} {'indexed' if for_git else 'restored'} {changed} public assessments")
 
 
-def check_pages_size(root):
-    """Measure the complete Pages download, before any Git-only indexing."""
-    used = sum(p.stat().st_size for p in root.rglob("*") if p.is_file())
-    print(f"Expanded public site: {used:,} bytes")
+def _unique_object(pairs):
+    value = dict(pairs)
+    if len(value) != len(pairs):
+        raise ValueError("Duplicate key in public JSON")
+    return value
+
+
+def _exact_float(token):
+    value = float(token)
+    if not Decimal(token).is_finite() or Decimal(str(value)) != Decimal(token):
+        raise ValueError("Public JSON number would lose precision")
+    return value
+
+
+def _compact_download(path):
+    """Preserve complete ordered records, including non-ASCII text and typed JSON."""
+    obj = json.loads(path.read_bytes(), object_pairs_hook=_unique_object, parse_float=_exact_float)
+    rows = obj if path.parent.name == "data" else [obj]
+    if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+        raise ValueError("Unexpected public JSON shape")
+    for row in rows:
+        if ROW_MARKER in row or MARKER in (row.get("scholarly_quality") or {}):
+            raise ValueError("Git references must be expanded before publishing")
+    try:
+        return json.dumps(obj, ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode()
+    except UnicodeEncodeError:
+        # Legacy strings can contain unpaired UTF-16 code units.
+        return json.dumps(obj, ensure_ascii=True, allow_nan=False, separators=(",", ":")).encode()
+
+
+def check_pages_size(root, *, pack=False):
+    """Measure the same complete files before persistence and in the final Pages workspace."""
+    original = saved = files = 0
+    for path in root.rglob("*"):
+        if path.is_symlink():
+            raise ValueError("Unexpected symbolic link in the public site")
+        if not path.is_file():
+            continue
+        size = path.stat().st_size
+        original += size
+        if size >= 1_000_000_000:
+            raise ValueError("Individual file exceeds GitHub Pages capacity")
+        if not ((path.name == "papers.json" and path.parent.name == "data")
+                or (path.parent.name == "papers" and path.suffix == ".json")):
+            continue
+        compact = _compact_download(path)
+        if len(compact) >= size:
+            continue
+        saved += size - len(compact)
+        files += 1
+        if pack:
+            path.write_bytes(compact)
+    used = original - saved
+    print(f"Expanded public site: {original:,} bytes")
+    print(f"Pages payload: {used:,} bytes after saving {saved:,} bytes across {files:,} JSON files")
     if used >= 1_000_000_000:
-        raise ValueError("The expanded site exceeds GitHub Pages capacity")
+        raise ValueError("The published site exceeds GitHub Pages capacity")
     if used >= 750_000_000:
-        print("::warning::Expanded site is above 75% of Pages capacity. Plan additional hosting capacity.")
+        print("::warning::Published site is above 75% of Pages capacity. Plan additional hosting capacity.")
     return used
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("git", "pages", "measure"))
+    parser.add_argument("mode", choices=("git", "pages", "measure", "pack"))
     args = parser.parse_args()
-    if args.mode == "measure":
-        check_pages_size(Path("docs"))
+    if args.mode in {"measure", "pack"}:
+        check_pages_size(Path("docs"), pack=args.mode == "pack")
         raise SystemExit(0)
     for track in ACTIVE_TRACKS:
         convert(Path("docs") / TRACK_SITES[track][1] / "data/papers.json", for_git=args.mode == "git")

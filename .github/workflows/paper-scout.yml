@@ -391,6 +391,9 @@ jobs:
         if: ${{ success() && !inputs.deploy_only }}
         run: python -m paper_scout.export_index pages
 
+      - name: Compact complete public JSON for Pages only
+        run: python -m paper_scout.export_index pack
+
       - name: Configure GitHub Pages
         if: success()
         uses: actions/configure-pages@v5

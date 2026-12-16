@@ -700,13 +700,19 @@ For active tracks at or above 64 MiB, the Git copy stores large assessment
 The index marks those rows with `scholarly_quality.detail_quality_sha256`.
 When the indexed metadata reaches 80 MiB (or a full array that large has
 no evidence to compact), Git stores ordered card references with a
-`public_row_sha256` fingerprint. Both publishers check the full expanded
-site, warn at 750 MB and stop at 1 GB. Unpaid backfill checks capacity
+`public_row_sha256` fingerprint. Both publishers measure the complete site
+using the final JSON sizes, warn at 750 MB and stop at 1 GB. Unpaid backfill checks capacity
 before saving progress. Paid assessments persist independently of publication.
 Run `python -m paper_scout.export_index pages` from the repository root to
 reconstruct the complete arrays locally. This verifies the card identity and
 original assessment contents and needs no private state or API credentials.
 Run `python -m paper_scout.export_index git` to return to the compact form.
+
+After Git staging and restoration, both workflows run `python -m paper_scout.export_index pack`
+only in the disposable Pages workspace. This removes formatting overhead in
+paper cards and complete library JSON arrays. All fields, array ordering,
+search pages and URLs remain available. Use `python -m paper_scout.export_index measure`
+on a restored site to check its deployment size without modifying any files.
 
 `python3 -m paper_scout build-site --track deep_research` generates the same static dashboard shape under:
 

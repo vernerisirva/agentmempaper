@@ -204,7 +204,7 @@ class RunBudget:
             if type(usage.get(key)) is int and usage[key] >= 0:
                 row[key] += usage[key]
         cost = usage.get("cost_usd")
-        if type(cost) in (float, int) and 0 <= cost <= DEFAULT_OPENROUTER_RUN_CEILING_USD:
+        if type(cost) in (float, int) and math.isfinite(cost) and cost >= 0:
             row["known_cost_usd"] += cost
         else:
             row["unpriced"] += 1

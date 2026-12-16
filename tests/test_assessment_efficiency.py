@@ -65,6 +65,15 @@ class TransportTest(unittest.TestCase):
         self.assertEqual(budget.router_responses["other"]["unpriced"], 1)
         self.assertEqual(budget.router_responses["other"]["cached_prompt_tokens"], 10)
 
+    def test_anomalous_charge_stays_visible_without_changing_guard(self):
+        budget = RunBudget()
+        for value in (3.01, float("nan"), -1, True):
+            budget.record_router_response({"usage": {"cost_usd": value}}, 0)
+        row = budget.router_responses["unattributed"]
+        self.assertEqual(row["known_cost_usd"], 3.01)
+        self.assertEqual(row["unpriced"], 3)
+        self.assertEqual(budget.remaining_usd, 3.00)
+
 
 class AcquisitionTest(unittest.TestCase):
     def test_both_header_and_stream_limits_have_the_same_typed_failure(self):

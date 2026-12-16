@@ -59,6 +59,14 @@ class BlindAdjudicationTests(unittest.TestCase):
         primary, adjudicator = (json.loads(c['payload']['messages'][1]['content']) for c in models.calls)
         self.assertEqual(set(adjudicator), {'canonical_id', 'source_content_hash', 'context_id',
                                             'coverage', 'manuscript'})
+        # Compare every original value after independently decoding the two
+        # columnar tables. Neither table may carry extra fields or hidden columns.
+        for key in ("sections", "selected_sections"):
+            table = adjudicator["coverage"][key]
+            self.assertEqual(set(table), {"columns", "rows"})
+            self.assertEqual(table["columns"], list(primary["coverage"][key][0]))
+            adjudicator["coverage"][key] = [
+                dict(zip(table["columns"], values, strict=True)) for values in table["rows"]]
         self.assertEqual(adjudicator, primary)
         self.assertNotIn('Scoped scientific judgment', models.calls[1]['payload']['messages'][1]['content'])
 

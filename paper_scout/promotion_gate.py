@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import re
+from time import monotonic
 from urllib.error import HTTPError
 from urllib.parse import urlsplit
 import uuid
@@ -83,6 +84,19 @@ def settings_from_env():
     return pair if all(pair) else None
 
 
+def _wire_coverage(coverage):
+    """Encode repeated section keys once. Retain every value, row and column in order."""
+    result = dict(coverage)
+    for key in ("sections", "selected_sections"):
+        rows = coverage.get(key)
+        if not isinstance(rows, list) or len(rows) < 2 or not isinstance(rows[0], dict):
+            continue
+        columns = list(rows[0])
+        if columns and all(isinstance(row, dict) and list(row) == columns for row in rows):
+            result[key] = {"columns": columns, "rows": [list(row.values()) for row in rows]}
+    return result
+
+
 def request_payload(role, settings, context, coverage, *, retry=False):
     if retry and role != 'adjudicator':
         raise ValueError('only adjudication has a contract retry')
@@ -136,9 +150,19 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
 """
     content = {'canonical_id': context.canonical_id, 'source_content_hash': context.source_hash,
                'context_id': context.context_id, 'coverage': coverage, 'manuscript': context.text}
+    # Keep the primary byte-identical for resuming historical Gemini receipts.
+    # Keep the complete evidence namespace and manuscript. Put the three exact
+    # identifiers the reviewer must return together after the long document.
+    if role == 'adjudicator' and settings.model == ADJUDICATOR_MODEL:
+        content = {'coverage': _wire_coverage(coverage), 'manuscript': context.text,
+                   'canonical_id': context.canonical_id, 'source_content_hash': context.source_hash,
+                   'context_id': context.context_id}
+        user_text = json.dumps(content, ensure_ascii=False, separators=(',', ':'))
+    else:
+        user_text = json.dumps(content, ensure_ascii=False)
     payload = {'model': settings.model, 'temperature': 0, 'max_tokens': MAX_OUTPUT_TOKENS,
                'messages': [{'role': 'system', 'content': instruction},
-                            {'role': 'user', 'content': json.dumps(content, ensure_ascii=False)}],
+                            {'role': 'user', 'content': user_text}],
                'response_format': {'type': 'json_schema', 'json_schema': {
                    'name': 'promotion_' + role + '_v2', 'strict': True, 'schema': schema(role)}}}
     # Both providers express the same contract: no hidden reasoning is requested,
@@ -236,6 +260,16 @@ def call_model(role, settings, context, payload, client, calls, run_id):
             'request_sha256': digest(json.dumps(payload, ensure_ascii=False, sort_keys=True))}
     call['billing'] = _billing(settings.provider, call['usage'])
     calls.append(call)
+    timed = settings.provider == 'openrouter' and budget is not None
+    started = monotonic() if timed else None
+    try:
+        return _send_and_validate(role, settings, context, payload, client, call, run_id)
+    finally:
+        if started is not None:
+            budget.record_router_response(call, monotonic() - started)
+
+
+def _send_and_validate(role, settings, context, payload, client, call, run_id):
     try:
         raw = client.post_json(settings.base_url + '/chat/completions', payload,
                                headers={'Authorization': 'Bearer ' + settings.api_key})

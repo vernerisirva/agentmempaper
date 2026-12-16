@@ -182,6 +182,32 @@ class RunBudget:
     usage_probe: Any = field(default=None, repr=False, compare=False)
     tight_route_probe: Any = field(default=None, repr=False, compare=False)
     tight_route_status: str | None = None
+    router_responses: dict = field(default_factory=dict, repr=False, compare=False)
+
+    def record_router_response(self, call, seconds):
+        """Public aggregates only. Do not retain request identifiers or response bodies."""
+        name = call.get("openrouter_provider")
+        # Never copy arbitrary provider response strings into public metrics.
+        if name not in ("Baidu", "Wafer", "DigitalOcean", "DeepInfra", "DeepSeek",
+                        "Alibaba", "CoreWeave", "Nebius", "Parasail", "Pearl Research"):
+            name = "other" if name else "unattributed"
+        row = self.router_responses.setdefault(name, dict(
+            calls=0, success=0, contract_failures=0, other_failures=0,
+            elapsed_ms=0, prompt_tokens=0, cached_prompt_tokens=0, completion_tokens=0,
+            known_cost_usd=0.0, unpriced=0))
+        row["calls"] += 1
+        outcome = {"success": "success", "contract_failure": "contract_failures"}
+        row[outcome.get(call.get("status"), "other_failures")] += 1
+        row["elapsed_ms"] += round(seconds * 1000)
+        usage = call.get("usage") or {}
+        for key in ("prompt_tokens", "cached_prompt_tokens", "completion_tokens"):
+            if type(usage.get(key)) is int and usage[key] >= 0:
+                row[key] += usage[key]
+        cost = usage.get("cost_usd")
+        if type(cost) in (float, int) and math.isfinite(cost) and cost >= 0:
+            row["known_cost_usd"] += cost
+        else:
+            row["unpriced"] += 1
 
     @classmethod
     def from_env(cls, environ: dict | None = None) -> "RunBudget":
@@ -370,6 +396,7 @@ class RunBudget:
             "prior_daily_spend_usd": round(self.prior_daily_spend_usd, 8),
             "openrouter_calls": self.openrouter_calls,
             "tight_route_status": self.tight_route_status,
+            "router_responses": self.router_responses,
             "gemini_calls": self.gemini_calls,
             "gemini_input_tokens": self.gemini_input_tokens,
             "gemini_output_tokens": self.gemini_output_tokens,

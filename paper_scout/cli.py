@@ -682,6 +682,7 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
             # Nominated from the ranking but absent from the store. Count it, or the walk
             # audit silently loses a nomination: not walked, not skipped, not failed.
             metrics.papers_walked += 1
+            metrics.queue_results[candidate.queue]["walked"] += 1
             metrics.nominees_missing_from_store += 1
             record_skip(candidate, "absent_from_store")
             continue
@@ -698,6 +699,8 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
                 note_not_walked(remaining, "cost_ceiling_exceeded")
             return
         metrics.papers_walked += 1
+        lane_results = metrics.queue_results[candidate.queue]
+        lane_results["walked"] += 1
         attempted_identities.update(identities)
         stats = QualityRunStats()
         try:
@@ -775,6 +778,7 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
         metrics.deepseek_input_tokens += usage["openrouter_input"]
         metrics.deepseek_output_tokens += usage["openrouter_output"]
         metrics.deepseek_cost_usd += usage["openrouter_usd"]
+        lane_results["known_openrouter_usd"] += usage["openrouter_usd"]
         metrics.gemini_calls += usage["gemini_calls"]
         metrics.gemini_input_tokens += usage["gemini_input"]
         metrics.gemini_output_tokens += usage["gemini_output"]
@@ -785,8 +789,10 @@ def _assess_selected(selected, configs, budget, metrics, summaries=None) -> None
             budget.stop_for_unknown_cost()
         _tally_adjudication(assessment, metrics)
         if outcome == "success":
+            lane_results["completed"] += 1
             metrics.papers_successfully_assessed += 1
             if assessment.quality_status == "pass":
+                lane_results["promoted"] += 1
                 metrics.promoted += 1
             else:
                 metrics.non_promoted += 1

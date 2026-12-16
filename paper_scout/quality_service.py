@@ -13,7 +13,10 @@ from paper_scout.promotion_protocol import (
     ASSESSMENT_VERSION, CONDITIONAL_GATE_VERSIONS, DEFERRED_OUTCOME, DUAL_PROMOTION_GATE_VERSIONS,
     GATE_VERSION, identity_from_document)
 from paper_scout.curation import QualityCuration, quality_curation_for_paper
-from paper_scout.full_text import FullTextDocument, fetch_and_extract_pdf, locate_full_text_urls, select_assessment_text
+from paper_scout.full_text import (
+    FullTextDocument, ManuscriptTooLarge, arxiv_pdf_key, fetch_and_extract_pdf,
+    locate_full_text_urls, select_assessment_text,
+)
 from paper_scout.models import ClassificationResult, PaperCandidate
 from paper_scout.quality import assess_quality_deterministically, should_suppress_quality
 from paper_scout.operational_preflight import credential_preflight
@@ -91,11 +94,17 @@ def assess_and_store_candidate(
     document: FullTextDocument | None = None
     extraction_errors: list[str] = []
     if config.full_text.enabled and not no_full_text:
+        oversized = set()
         for url in locate_full_text_urls(candidate, direct_pdf_url or _direct_pdf_url(candidate)):
+            arxiv_key = arxiv_pdf_key(url)
+            if arxiv_key in oversized:
+                continue
             try:
                 document = fetch_and_extract_pdf(url, config.full_text, refresh=force)
                 break
             except Exception as exc:  # noqa: BLE001 - full-text enrichment is optional.
+                if isinstance(exc, ManuscriptTooLarge) and arxiv_key:
+                    oversized.add(arxiv_key)
                 extraction_errors.append(f"{candidate.title}: {exc}")
                 LOGGER.info("Full-text enrichment unavailable for %s via %s: %s", candidate.title, url, exc)
     selected = select_assessment_text(

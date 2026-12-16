@@ -453,6 +453,9 @@ class OperationalMetrics:
     assessment_candidates: int = 0
     papers_attempted: int = 0
     queue_attempts: dict[str, int] = field(default_factory=lambda: {"recent": 0, "trending": 0, "backlog": 0})
+    queue_results: dict = field(default_factory=lambda: {
+        lane: dict(walked=0, completed=0, promoted=0, known_openrouter_usd=0.0)
+        for lane in ("recent", "trending", "backlog")})
     papers_walked: int = 0
     skipped_before_model: int = 0
     nominees_missing_from_store: int = 0
@@ -557,6 +560,7 @@ class OperationalMetrics:
                 "papers_walked": self.papers_walked,
                 "papers_attempted": self.papers_attempted,
                 "attempts_by_queue": dict(self.queue_attempts),
+                "results_by_queue": self.queue_results,
                 "skipped_before_model": self.skipped_before_model,
                 "nominees_missing_from_store": self.nominees_missing_from_store,
                 "nominees_not_walked": self.nominees_not_walked,

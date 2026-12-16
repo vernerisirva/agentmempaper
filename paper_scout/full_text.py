@@ -138,6 +138,16 @@ def locate_full_text_urls(candidate: PaperCandidate, direct_pdf_url: str | None 
     return result
 
 
+class ManuscriptTooLarge(ValueError):
+    """This particular download exceeds the configured byte ceiling."""
+
+
+def arxiv_pdf_key(url: str) -> str | None:
+    """Only the two canonical arXiv PDF spellings identify the same download."""
+    match = re.fullmatch(r"https://arxiv\.org/pdf/([0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?)(?:\.pdf)?", url)
+    return match[1] if match else None
+
+
 def fetch_and_extract_pdf(url: str, settings: FullTextSettings, refresh: bool = False) -> FullTextDocument:
     _validate_http_url(url)
     cache_path = _cache_path(settings.cache_dir, url)
@@ -351,10 +361,10 @@ def _download_pdf(url: str, timeout_seconds: int, max_pdf_megabytes: int) -> tup
         with opener.open(request, timeout=max(1, timeout_seconds)) as response:
             content_length = response.headers.get("Content-Length")
             if content_length and int(content_length) > limit:
-                raise ValueError(f"PDF exceeds the configured {max_pdf_megabytes} MB limit")
+                raise ManuscriptTooLarge(f"PDF exceeds the configured {max_pdf_megabytes} MB limit")
             payload = response.read(limit + 1)
             if len(payload) > limit:
-                raise ValueError(f"PDF exceeds the configured {max_pdf_megabytes} MB limit")
+                raise ManuscriptTooLarge(f"PDF exceeds the configured {max_pdf_megabytes} MB limit")
             return payload, str(response.headers.get("Content-Type") or "")
     except (HTTPError, URLError, TimeoutError) as exc:
         raise RuntimeError(f"full-text download failed: {exc}") from exc

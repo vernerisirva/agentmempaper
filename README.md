@@ -785,6 +785,12 @@ An overlapping [arXiv API](https://info.arxiv.org/help/api/user-manual.html) loo
 
 **Revision policy.** Keep first publication, the observed version history, immutable content hashes, receipts and spending. Match strong identifiers across all libraries before updating metadata. A title alone cannot authorize an overwrite. Record changes to normalized title or abstract as possible material revisions. A later version does not inherit the previous manuscript's verified promotion. Preserve the earlier assessment and show that the revision is unreviewed. A metadata edit, citation change or version increment alone never triggers another paid review. Reassessment of a completed manuscript requires a separate decision after verifying a changed manuscript hash and substantive changes to claims, methods, results or limitations. No automatic re-review is enabled.
 
+### Assessment efficiency
+
+The DeepSeek request carries the full manuscript and all evidence IDs. It sends uniform coverage records as ordered columns and rows to avoid repeating field names. Gemini requests stay byte-compatible with prior deferred receipts. The scientific instructions, response validation, blind independence, audit policy and cost ceilings apply unchanged. After the configured download size limit rejects an arXiv PDF, acquisition skips only a second spelling of the same version during that attempt. Transport failures still allow alternate URLs.
+
+Operational reports include attempts and outcomes per queue. The budget summary lists aggregate OpenRouter response counts, failures, prompt and cache tokens, known charges and total elapsed milliseconds by provider. Timing covers dispatch through response validation, including failed calls. Divide elapsed time by calls for a mean. An unknown provider stays unattributed or grouped as other. Unknown costs still stop the run and hold the reservation.
+
 ### Discovery coverage
 
 [Coverage](https://vernerisirva.github.io/agentmempaper/coverage.html) and its [aggregate download](https://vernerisirva.github.io/agentmempaper/data/coverage.json) use verified, distinct 2026 submission dates. The latest rolling observation replaces earlier overlapping windows. A complete historical recovery supplies the cross-library new and known counts. The recovery planner skips verified rolling dates checked at least seven UTC days after submission. Future dates, unscanned dates, incomplete scans and confirmed empty days have different meanings. Revision observations never fill a submission day.

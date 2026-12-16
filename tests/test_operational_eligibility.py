@@ -675,6 +675,8 @@ class AcquisitionWalk(unittest.TestCase):
         self.assertEqual(metrics.papers_attempted, 1)
         self.assertEqual(metrics.papers_successfully_assessed, 1)
         self.assertEqual(metrics.promoted, 1)
+        self.assertEqual(metrics.to_dict()["assessment"]["results_by_queue"]["recent"],
+                         dict(walked=3, completed=1, promoted=1, known_openrouter_usd=.03))
         # Only the model-consuming paper counts against the frozen per-track bound.
         self.assertEqual(budget.assessed_per_track, {"agent_memory": 1})
         self.assertEqual([s["outcome"] for s in summaries["agent_memory"].skipped_before_model],

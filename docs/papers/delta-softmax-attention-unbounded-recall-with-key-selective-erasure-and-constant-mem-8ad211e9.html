@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling</h1>
           <p class="hero-copy">Ping Guo, Tiantian Zhang, Rui Zhang, Xiaotian Song, Xi Lin, Mingxuan Yuan</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,423 @@
             <p>Long-context reasoning must keep persistent facts accessible while discarding overwritten states and closed drafts. Yet append-only attention grows memory linearly, fixed-size recurrences hit a strict rank ceiling, and decaying attention weakens persistent facts. We present \textbf{Delta-Softmax Attention}, making f...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides an exceptionally detailed, theoretically backed, and empirically validated architectural innovation addressing KV cache growth. All methods, derivations, and experimental setups are transparently documented with sufficient rigor.</p>
+      <p>The authors explicitly discuss constraints, noting the fundamental information-theoretic capacity limit where instantaneous irreducible active state exceeds the physical pool budget, as well as the tendency of unsupervised pretraining to concentrate erasure primarily at document boundaries rather than intra-document spans.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-16T15:25:20.339539+00:00.</p>
+        <p>Assessed: 2026-12-17T11:04:50.676985+00:00.</p>
         <p>Coverage: 98556 of 98556 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-context reasoning must keep persistent facts
+accessible while discarding overwritten states
+and closed drafts. Yet append-only attention
+grows memory linearly, fixed-size recurrences hit
+a strict rank ceiling, and decaying attention weak-
+ens persistent facts. We presentDelta-Softmax
+Attention, making full attention key-selectively
+erasable. A thresholded cosine kernel gives ex-
+ponential interference-free capacity with exact
+zero decay on co-aged facts. Page-aligned erasure
+and Survival-Time RoPE convert training decay
+into physical page removal, unlocking 0.0B/tok
+3:1 hybrids and doubling the test-time scaling
+log-slope. Delta-Softmax solves super-rank over-
+writing and lowers pretraining perplexity at re-
+duced KV memory. For frozen models, Zero-
+LoRA self-distillation and Reinforcement Learn-
+ing for Selective Erasure (RLSE) adapt Qwen3.5-
+9B with 0.38% parameters, beating full </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>super-rank
+extrapolation. Reducing to standard softmax without era-
+sure, Delta-Softmax combines (Table 1) native pretraining
+with frozen-backbone adaptation via Zero-LoRA andRein-
+forcement Learning for Selective Erasure (RLSE).
+Our main contributions are fourfold:
+• Key-Selective Erasure.Thresholded cosine erasure
+gives exponential interference-free capacity with zero
+decay on co-aged facts (Theorems 3.1 and 3.2).
+1
+arXiv:2612.20844v2  [cs.LG]  15 Dec 2026</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Delta-Softmax adds a page-level log-survival bias directly
+to standard softmax attention (Figure 2):
+ot =
+∑︂
+i∈It
+softmaxi
+(︃ q⊤t ki√
+d
++ℓ pi (t)
+)︃
+vi.(1)
+Here qt, ki, vi ∈R d are query, key, and value vectors for
+active tokens It ⊆ {1, . . . , t}in length- B pages ( pi =
+⌈i/B⌉) with per-KV-head log-survival bias ℓp(t)≤0 (head
+index h omitted). Like static logit gates (Gu et al., 2026),
+ℓp(t) acts inside the normalizer to redistribute suppressed
+mass, yet evolves overt &gt; pBto erase overwritten pages.
+Thresholded Cosine Kernel.Learned projections into
+Rde map each token to a unit-norm erasure query ˆuτ and
+each page to a unit-norm key ˆwp. Erasure activates only
+when their cosine similarity exceeds a margin κ∈(0,1)
+(ˆu⊤τ ˆwp &gt; κ). Each completed page p &lt;⌈t/B⌉ accumulates
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Q K V
+MatMul
+Scale
++
+Softmax
+MatMul
+O
+Linear Page Pool Write Gate Erase Rate
+Cosine Adaptiveκ
+ThresholdedReLU 2 ×
+Causal CumSum
+ˆuτ ˆwp
+γp βτ
+∆Eτ,p
+˜ℓpi (t)
+(a)Delta-Softmax attention
+1
+ 0
+ 1
+Cosine Similarity u wp
+0
+0.5
+1
+Erasure Kernel
+Exact 0-decay C1 at
+wp
+u
+2D cosine cone
+Delta-Softmax Raw ReLU
+50% leak (b)Thresholded cosine kernel
+Figure 2.Delta-Softmax Attention and thresholded cosine kernel.(a) Learned token and page projections inject causal log-survival
+biasesℓ pi (t)into logits. (b) Unlike rawReLU, our thresholdedReLU 2 kernel keeps exact zero decay on[−1, κ]withC 1 onset.
+its log-survival bias ˜ℓp(t)after its final token:
+˜ℓp(t) =−
+t∑︂
+τ=pB+1
+∆Eτ,p ≤0,
+∆Eτ,p =β τ γp
+(︄
+ReLU
+(︁
+ˆu⊤τ ˆwp −κ )︁
+1−κ
+)︄2
+,
+(2)
+where βτ ≥0 is a learned erasure rate and γp ∈[0,1) is a
+learned write gate. Starting at τ=pB+ 1 preserves causal-
+ity and leaves the current page untouched (˜ℓ⌈t/B⌉(t) = </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Streaming Removal.At inference (Hard Evict), stream-
+ing decoding permanently drops completed pages whose
+survival weight falls below a cutoff ε∈(0,1) , bound-
+ing output error by O(ε) (Theorem 3.3). In Equation (1),
+each key–value head&#x27;s log-survival bias ˜ℓh,p(t) scales page
+p&#x27;s attention weight by a non-increasing survival weight
+exp(˜ℓh,p(t))∈(0,1] . Once every key–value head drops
+below ε (maxh ˜ℓh,p(t)&lt;lnε ), page p never revives and
+is removed from It, leaving surviving pages At ={p &lt;
+⌈t/B⌉: max h ˜ℓh,p(t)≥lnε}.
+Survival-Time RoPE.Extending cache reindexing (Xiao
+et al., 2024; Yao et al., 2024; Zhu et al., 2026) to evicted
+pages, Survival-Time RoPE keeps phases contiguous. Delet-
+ing pages under wall-clock RoPE (Su et al., 2024) leaves
+position gaps that push surviving anchors past the training
+horizon. Indexing the Pact =|A t| surviving pages chrono-
+logically by n∈ {0, . . . , </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Pretraining Objective.Over a length- T sequence, pre-
+training minimizes a three-term objective (Appendix B.4):
+Lpre =L CE +λ cold Rcold +λ budget Lbudget.(5)
+• Cross-entropy (LCE).Next-token cross-entropy drives
+selective erasure when outdated states hurt prediction.
+• Covariance whitening ( Rcold).Whitening penalizes
+∥µ∥22 +∥Σ− 1de Ide ∥2F on the empirical mean µ and sec-ond moment Σ of ˆut,ˆwp so erasure vectors stay isotropic.
+• Sparsity budget (Lbudget).A hinge penalty Lbudget =
+1
+Lfull
+∑︁Lfull
+l=1 ReLU(¯rl −r target) keeps each layer&#x27;s
+smooth surviving-page fraction ¯rl ∈(0,1) (relaxing the
+share of completed pages with maxh ˜ℓl,h,p(T)≥lnε )
+below target retention ceilingr target ∈[0,1).
+Pretraining Scheme.Pretraining pairs parallelSoft Read
+(ℓp(t) = ˜ℓp(t), retaining all pages for smooth gradients)
+with a two-stage schedule on λbudget. During the main
+phase, we keepλbudget = 0 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Zero-LoRAadapts any frozen Transformer or hybrid model
+in two stages without updating backbone weights. We at-
+tach only lightweight erasure modules θE (Equation (3)) to
+the Lfull full-attention layers and use the unmodified full-
+memory model πfull as a frozen teacher. Stage 1 learns se-
+lective self-erasure via budgeted self-distillation, and Stage
+2 calibrates write gates for watermark eviction so one check-
+point deploys across any capacityC phys (Appendix B.5).
+Stage-1 Self-Distillation.Stage 1 trains the erasure policy
+πθE via on-policy self-distillation (Agarwal et al., 2024)
+against the frozen teacher πfull on student trajectories y∼
+πθE by minimizing:
+LOPD =E y∼πθE
+[︄ T∑︂
+t=1
+DKL
+(︁
+πθE ,t ∥π full,t
+)︁
+]︄
++λ cold Rcold +λ budget Lbudget.
+(6)
+Here Lbudget contracts state while distilling against πfull
+keeps needed pages and prevents constant-gate collapse (Gu
+et al., 2026), andR </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cold whitens the subspace.
+Stage-2 RLSE.Stage 2 locks (W qE, WkE) to preserve zero
+background decay and calibrates the write gate γh,p and
+erasure rate βh,t (Equation (3)) under congested pools via
+Reinforcement Learning for Selective Erasure (RLSE),
+minimizing the loss as follows:
+LRLSE =−E
+[︂
+min
+(︁
+ρ ˆA,clip(ρ,1−ϵ,1+ϵ) ˆA)︁]︂
++β KL DKL
+(︁
+πev ∥π ref
+)︁
++λ attn Lattn.
+(7)
+Following critic-free eviction GRPO (Shao et al., 2024;
+Dong et al., 2026), we fix the token trajectory while πev
+samples excess pages to drop past a pool cap from logits
+combining erasure decay and γh,p. Across G rollouts per
+sequence, group-standardized advantages ˆA reward drops
+preserving low-entropy teacher log-likelihoods, with ratio
+ρ=π ev/πold and reset Stage-1 referenceπ ref.
+Unlike external eviction rankers (Dong et al., 2026), Lattn
+co-optimizes dense page-level supervision directly on the
+in-softmax write </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Delta-Softmax Attention
+Table 2.Controlled synthetic mechanism benchmarks and zero-shot filler-horizon extrapolation.Models ( 2 layers, 2 heads, dk = 32,
+total linear rank Rtot = 128) evaluate Soft Read and Hard Evict from the same trained checkpoint per task. Recall reports accuracy (%,
+↑) and Kept (%) reports terminal retained page ratio (↓).
+MQAR-Overwrite (K= 32) MQAR-Overwrite (K= 256 = 2R tot) Scoped Scratchpad
+0.5K (1×) 3.8K (8×) 3.8K (1×) 15.4K (4×) 30.7K (8×)1×4×
+Model Cold/Hot Overall Kept (%) Cold/Hot Overall Kept (%) Cold/Hot Kept (%) Acc. Acc. Kept (%)
+Transformer++100.0/100.00.0 100.0100.0/100.01.7 100.0 1.3/1.6 100.0100.053.5 100.0
+FoX100.0/100.052.5 100.0100.0/100.061.6 100.0 100.0/3.2 100.0100.096.9 100.0
+Differential Transformer100.0/100.01.3 100.0 99.6/99.6 1.6 100.0 1.9/1.0 100.0100.057.4 100.0
+Gated DeltaNet 99.9/100.0100.0Linear 63.7/64.4 63.7 Linear 63.3/64.4 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We establish three formal guarantees for Delta-Softmax: ex-
+ponential interference-free erasure capacity (Theorems 3.1
+and 3.2), streaming equivalence under physical removal
+(Theorem 3.3), and doubled asymptotic test-time scaling
+efficiency (Proposition 3.4). Complete proofs of all results
+appear in Appendix A.
+Erasure Capacity.A cosine margin κ &gt;0 on unit keys
+raises interference-free erasure capacity from linear to ex-
+ponential in de (Hu et al., 2024) while generalizing scalar
+forgetting.
+Theorem 3.1(Exponential Interference-Free Capacity vs.
+Nonnegative Rank Bound).Any nonnegative bilinear kernel
+˜q⊤˜k with ˜q,˜k∈R r≥0 admits at most r mutually interference-
+free erasure channels. Conversely, forℓ2-normalized keys
+in Rde with cosine margin κ∈(0,1) , there exist N≥
+exp( 14 deκ2) keys such that exact erasure of any target key
+induces identically zero decay (∆E≡0 ) on all </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Delta-Softmax Attention
+Table 3.Native 125M-scale pretraining on FineWeb-Edu (4K context, matched Dff = 2,048).Ours rows reportSoft/HardPPL pairs
+(Soft Read vs. Hard Evict at ε= 0.01 ) from the same checkpoint; KV Mem. reports terminal active attention KV memory on packed 4K
+FineWeb-Edu relative to12-layer Transformer++ (Delta-Softmax-H interleaves 9 GDN and 3 Delta-Softmax layers; parameter breakdown
+in Appendix C.1), and Training (4K) measures single-GPU peak memory and throughput on an idle NVIDIA A800-80GB.
+Evaluation (4K) Training (4K)
+Method Params Valid PPL↓KV Mem.↓Peak Mem. (GiB)↓K tok/s↑
+Transformer++ (FlashAttention-2) 124.7M 19.80 100.0%16.0 173.0
+Gated DeltaNet 143.7M 18.57 Linear 16.9 144.7
+Delta-Softmax (Ours,B=1) 129.5M 19.77/19.77 72.8% 44.0 51.8
+Delta-Softmax (Ours,B=16) 129.5M 20.14/20.14 46.7% 17.3 80.9
+Delta-Softmax-H (Ours, 3:1,B=16) 140.2M 18.51/18.51 10.5% 17.0 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>123.4
+Table 4.Matched-backbone 345M-scale pretraining on FineWeb-Edu (24L, D= 1,024 , Dff = 2,816, 7.52B tokens at 4K).Ours
+reportsSoft/Hard( ε= 0.01 , B= 16 ) from one checkpoint; PG19 uses the 100-book official test split, and KV Mem. is terminal packed
+4K KV vs. Transformer++ (Appendix D.2).
+FineWeb (4K) Downstream LM &amp; Zero-Shot PG19 Test PPL (↓) RULER (%,↑)
+Method Params Valid PPL↓KV Mem.↓Wiki. PPL↓LMB. PPL↓8-Task Acc.↑4K 16K (4×) S-NIAH 16K MK-NIAH 8K
+Transformer++ 336.1M 13.05 100.0% 31.54 59.68 44.7 22.45 46.62 0.0 2.0
+Gated DeltaNet 424.8M 12.53 Linear 29.4945.42 45.6 20.14 19.85 14.613.0
+Delta-Softmax (Ours) 348.9M 13.16/13.16 49.2% 31.20/31.19 54.74/54.80 44.7/44.7 21.49/21.58 27.22/23.74 0.2/0.5 9.4/11.6
+Delta-Softmax-H (Ours, 3:1) 405.8M 12.45/12.45 11.9% 29.20/29.13 47.56/47.58 45.6/45.6 22.14/22.07 22.70/22.62 5.2/5.0 13.4/13.2
+pairs persistent cold keys with co-aged hot </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experimental Setup.All matched-backbone models train
+on identical FineWeb-Edu (Penedo et al., 2024) 4K streams
+(2.15B tokens at 125M; 7.52B at 345M) and validate on
+a disjoint unseen shard with zero overlap (Appendix C.3).
+FineWeb-Edu evaluates 512 packed 4K sequences (2.10M
+tokens), while PG19 test (Rae et al., 2020) ( 100 books;
+11.13M tokens) and ten downstream LM and zero-shot tasks
+run on full official splits. At 345M, RULER (Hsieh et al.,
+2024) evaluates the needle-retrieval subset (S-NIAH 1–3
+and MK-NIAH-1) with 500 prompts per subtask and length.
+Overall Results.Across 125M and 345M pretraining,
+Delta-Softmax matches Transformer++ quality at half the
+packed KV , while Delta-Softmax-H achieves the lowest per-
+plexity (Tables 3 and 4). Delta-Softmax ( B= 16 ) stays
+within 0.11–0.34 FineWeb PPL of Transformer++ while
+matching zero-shot scores and improving downstream LM
+and 16K </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Flat 17.6 GiB
+(0.0 B/tok)
+(a)Allocated GPU VRAM
+4K 64K 128K 192K 256K
+Context Length (tokens)
+0
+2
+4
+6
+8Active State (GiB)
+43.8% slope
+(Unlimited)
+Flat 689 MB (12.0× smaller) (b)Active sequence state
+4K 64K 128K 192K 256K
+Context Length (tokens)
+25
+28
+31
+34
+37Throughput (tok/s)
+3.0% to 2.8%
+vs. Full Memory (c)Decode throughput (BF16)
+Figure 3.Constant-memory scaling of Qwen3.5-9B-DeltaSoftmax over 4K–262K synthetic random tokens on a single A800-80GB
+(shared paged BF16 engine).(a) Static pools hold VRAM flat as full memory grows linearly. (b) Uncapped erasure reduces state growth
+while static pools enforce a fixed ceiling. (c) All erasure modes sustain flat decode speed near full memory.
+Table 5.Frontier-scale validation of Qwen3.5-9B-DeltaSoftmax ( 100% frozen backbone, 0.38% erasure parameters).(a) Official
+EvalScope reasoning and instruction suites, where peak 8-layer attention KV </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stays below 1,032MB on GPQA-D/IFEval/IFBench and
+reaches 2,069MB on 64K HMMT. (b) LongBench v2 (503 items; 32K CoT; mean 93.4K / max 160.8K tokens), where fixed caps hold
+0.0B/tok and Peak is8-layer attention KV (excluding GDN).
+(a) Official EvalScope Suite Reasoning &amp; Instruction Benchmarks (%,↑) Summary
+Model Configuration GPQA-D HMMT Feb25 HMMT Nov25 IFEval IFBench 5-Task Avg.
+Qwen3.5-9B (Original, Full Memory) 81.82 73.3380.00 91.5061.33 77.60
+Qwen3.5-9B-DeltaSoftmax (Unlimited) 82.32 83.33 80.00 91.31 63.67 80.13
+Qwen3.5-9B-DeltaSoftmax (2048MB) 82.32 80.00 76.67 91.31 64.00 78.86
+(b) LongBench v2 Suite Attention State Memory Congested Long-Context Accuracy (%,↑)
+Model Configuration Pool Cap Peak (Mean/Max) Short (180) Med. (215) Long (108) Overall (503)
+Qwen3.5-9B (Original, Full Memory) Unbounded2,918/5,024MB 61.11 49.77 47.22 53.28
+Qwen3.5-9B (StreamingLLM, 640MB) 640 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MB638/640MB 49.44 30.70 37.04 38.77
+Qwen3.5-9B-DeltaSoftmax (Unlimited) Unlimited 3,003/5,183MB 61.67 53.95 48.15 55.47
+Qwen3.5-9B-DeltaSoftmax (2048MB) 2048 MB 1,745/2,048MB 62.22 51.63 49.07 54.87
+Qwen3.5-9B-DeltaSoftmax (640MB) 640 MB 638/640MB 61.67 36.28 43.52 46.92
+At inference,Hard Evict( ε= 0.01 ) matchesSoft Readon
+4K FineWeb and zero-shot tasks without fine-tuning while
+lowering16K PG19 PPL from27.22to23.74(Table 4).
+Long-Range Retrieval.On RULER retrieval (Table 4
+and Appendix D.2), Delta-Softmax preserves exact recall
+under physical page removal without aliasing on diverse
+text. On diverse 4K essays, Delta-Softmax ( 41.6%) and
+Delta-Softmax-H (62.0%) far outperform Gated DeltaNet
+(11.2%), which works only on repetitive text. Across 4K–
+16K, Hard Evict closely tracks Soft Read, while extending
+single-document erasure past the pretraining window moti-
+vates supervised </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3.5-9B-DeltaSoftmaxadds 33.96M (0.38%) erasure
+parameters across the 8 full-attention layers of the frozen
+model via Zero-LoRA and RLSE (Appendix C.4). Stage 1
+distills on-policy rollouts on 2,000 open prompts across
+math, code, and document tasks, while Stage 2 trains on the
+613prompts with at least4K tokens.
+Memory and Throughput.Over 4K–262K random to-
+kens, Qwen3.5-9B-DeltaSoftmax sustains constant memory
+and flat decode speed (Figure 3 and Appendix D.3). Un-
+capped erasure cuts state growth by 43.8% (5,292MB at
+262K), while static pools hold 0.0B/tok (12.0× smaller)
+within3.1%speed at262K (≤4.5%over4K–262K).
+Reasoning and Instructions.Selective erasure improves
+accuracy over full memory across five official EvalScope
+benchmarks (Rein et al., 2024; Balunovi´c et al., 2025; Zhou
+et al., 2023; Pyatkin et al., 2025). Uncapped erasure lifts the
+five-task mean from 77.60% to 80.13%, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Delta-Softmax Attention
+Table 6.Stage-2 adaptation comparison ( 2048MB pool).Full RLSE (S2-v2; 140 Dual-Clip steps, bγ reset, dynamic caps, Lattn)
+matches the 120-step GRPO-only baseline (S2-v1) on EvalScope (one HMMT Nov25 item apart) while lifting LongBench v2 Medium
+and Long accuracy.
+EvalScope Reasoning &amp; Instructions (%) LongBench v2 (%)
+Variant (2048MB Pool) GPQA-D HMMT Feb HMMT Nov IFEval IFBench 5-Task Avg. Med. Long Overall
+Qwen3.5-9B-DeltaSoftmax (Full RLSE, S2-v2) 82.32 80.00 76.67 91.31 64.00 78.86 51.63 49.07 54.87
+GRPO-only Baseline (S2-v1) 82.32 80.00 80.00 92.98 62.67 79.59 46.98 46.30 52.09
+Long-Context Congestion.Under fixed memory caps,
+selective erasure beats full memory at 2048MB and sliding
+windows at 640MB (Table 5b, Appendix D.3). On Long-
+Bench v2 (Bai et al., 2025), it reaches 55.47% uncapped
+and 54.87% in 2048MB , beating full memory ( 53.28%).
+At 640MB , it </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>beats StreamingLLM (Xiao et al., 2024) on
+LongBench v2 ( 46.92% vs. 38.77%) and 128K RULER
+(68.49%vs.27.90%).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RLSE vs. GRPO-Only.Full RLSE (S2-v2) improves con-
+gested long-context accuracy over120-step GRPO-only (S2-
+v1; λattn=0) while matching short-context reasoning (Ta-
+ble 6). At 2048MB , it raises LongBench v2 from 52.09%
+to 54.87% on Medium and Long splits while matching
+EvalScope (78.86%vs.79.59%).
+Margins and Write Gates.Adaptive floors keep mar-
+gins positive (κh ∈[0.324,0.474] ) across all eight attention
+layers (Appendix D.4), while learned write gates and the
+thinking-span boost hold γh,p lower on cold prefixes than
+on open reasoning spans (Layers4–28).</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Frozen-Model Retrofitting.Given any frozen causal model πfull with Lfull full-attention layers and Hk key–value heads,
+Zero-LoRA freezes all backbone weights and attaches one erasure module θ(l)E (Equations (3) and (9)) per full-attention
+layer. Initializing the erasure-rate bias negatively keeps ˜ℓh,p(t)≈0 at step zero so the augmented policy πθE starts aligned
+withπ full, while reasoning-delimiter channels (Appendix B.1) clear closed thinking spans.
+Stage-1 Budgeted Distillation.Because the full-memory teacher πfull applies zero erasure (and raw language-modeling
+loss on a frozen backbone favors constant no-op softmax gates (Gu et al., 2026)), Stage 1 pairs on-policy reverse-KL
+self-distillation (Agarwal et al., 2024) and covariance whitening Rcold with an active-state sparsity budget Lbudget in
+Equation (6) to drive non-trivial erasure. Across chunked forward passes, let ¯Nact = </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BLfull ∑︁Lfulll=1 ∑︁p maxh exp(˜ℓl,h,p)denote mean expected surviving tokens across active completed pages relative to target active budget Ntarget. Stage 1
+penalizes excess retention via
+Lbudget =
+(︃ ReLU( ¯Nact −N target)
+Ntarget
+)︃2
+,(12)
+augmented by a write-gate openness hinge λopen ReLU(γopen −¯γ)2 that prevents trivial gate closure (γp →0 ). At turn-end
+&lt;|im end|&gt; delimiters, the parameterization βτ = 16 +gsoftplus(b end) already enforces βτ ≥16 directly. Training
+begins under parallel Soft Read while κadapth warms up and then enables online threshold removal (maxh ˜ℓh,p &lt;lnε ) under
+a reducedλ budget soπ θE adapts to physical slot removal before Stage 2.
+Stochastic Eviction Policy.Stage 2 locks all orthogonal projections (W qE, WkE) and calibrated floors κadapth from Stage 1,
+optimizing only the write gate γh,p, erasure rate βh,t, and auxiliary gate scalars (salience, delimiter, </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Delta-Softmax Attention
+Dual-Clip PPO Objective.Stage 2 updates the gate parameters across G stochastic eviction rollouts per sequence by
+combining the low-entropy spike-penalized eviction GRPO reward of ForesightKV (Dong et al., 2026) with Dual-Clip
+PPO (Ye et al., 2020). Comparing each rollout&#x27;s token negative log-likelihood ℓ(g)t against the frozen teacher&#x27;s ℓfullt over the
+lowest-entropy token fraction qent ∈(0,1] (denoted Tlow, with weight wt =α ans ≥1 on answer tokens and 1 elsewhere)
+definesδ (g)t =ℓ fullt −ℓ (g)t and rollout reward:
+R(g) =− 1∑︁
+t∈Tlow wt
+∑︂
+t∈Tlow
+wt
+(︂
+ReLU
+(︁
+−δ(g)t )︁ + (︁δ(g)t )︁2I[︁δ(g)t &lt; τspike]︁)︂,(14)
+standardized within each group into advantage ˆA(g). Across PPO epochs, replaying each sampled action set evaluates
+per-action ratios ρ(g)e =π ev(a(g)e | C)/πold(a(g)e | C)under the full candidate softmax (with log-ratios clamped to [−4,4] )
+alongside </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Module Implementation.Qwen3.5-9B-DeltaSoftmax attaches page-aligned erasure modules exclusively to the 8 full-
+attention layers while leaving all 24 Gated DeltaNet layers and 8.95B backbone parameters frozen (Tables 7 and 10). Each
+full-attention layer pairs &lt;think&gt;-span write-gate boosting with turn-end ( &lt;|im end|&gt;) carrier closure and applies
+contiguous Survival-Time RoPE (Equation (4)) over frozen rotary frequencies. Because runtime pool capacity Cphys acts
+purely as a watermark ceiling in Algorithm 1, the same 130MB checkpoint deploys across arbitrary memory budgets
+without retraining.
+Adaptation Corpora and Tuning.Both stages discard all third-party assistant outputs and train strictly on self-generated
+rollouts scored against the frozen Qwen3.5-9B teacher over a benchmark-disjoint 2,000-prompt bank (Table 10). Stage 1
+pairs 1,000 math/code/instruction prompts from Open-MOPD-Data </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(50% token share) with 200 tool-calling prompts from
+Hermes-Function-Calling-v1 (Apache-2.0; 10% share). For long-context state management, it adds 500 multi-hop QA
+prompts from DocQA-RL-1.6K (Apache-2.0; mean 11.9K tokens) and 300 resolved multi-edit trajectories (≥3 edits per file;
+27.5K–52.2K tokens) from SWE-rebench-openhands (CC-BY-4.0). All 2,000 prompts pass benchmark-source filtering and
+13-gram overlap filtering against GPQA, HMMT, IFEval/IFBench, LongBench v2, and the underlying HotpotQA/SQuAD v2
+corpora of RULER QA (zero exact or ≥50% question matches; rare single-13-gram hits stem solely from standard prompt
+formatting instructions). To avoid materializing full 248K-vocabulary logits across 64K tokens simultaneously, Stage 1
+offloads teacher hidden states to host memory and evaluates exact full-vocabulary reverse-KL self-distillation (Equation (6))
+in 512-token chunks. </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Uncapped Qwen3.5-9B-
+DeltaSoftmax cuts steady-state memory slope by 43.8% from 32.0 to 17.97KiB/tok (5,292MB at 262K), whereas the
+GRPO-only baseline (S2-v1) erases more aggressively without a cap (6.48KiB/tok , 2,380MB ) because teacher-attention
+supervision penalizes anchor decay while delegating filler reclamation to γh,p (Equation (16)). Static pools enforce a
+content-independent 0.0B/tok ceiling for the released checkpoint while matching full-memory decode speed within 3.1% at
+262K (≤4.5%across4K–262K).
+LongBench v2 Telemetry.LongBench v2 pool telemetry reveals a sharp division of labor between thresholded cosine
+erasure and watermark write-gate eviction (Table 16). Uncapped Qwen3.5-9B-DeltaSoftmax reclaims 78.5 pages per
+trajectory by thresholded cosine erasure to reach 55.47%, while watermark eviction ranked by supervised ¯γp accounts for
+over 99.8% of reclaimed pages in 2048MB </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over unbounded horizons T→ ∞whenever
+the reachable sufficient causal state fits inside the fixed pool budget Bpool (log2 |St| ≤Bpool for worst-case lossless storage,
+or with bounded failure probability under average-case entropy). By the pigeonhole principle, no fixed-byte pool can
+losslessly store an unbounded number of simultaneously live, mutually independent random facts; tasks whose instantaneous
+irreducible state exceedsB pool require expandingC phys or offloading cold pages to hierarchical storage.
+Intra-Document Pretraining Sparsity.Under 4K packed unsupervised pretraining without teacher-attention supervision,
+pure Delta-Softmax 125M–345M models keep mean write gates near unity (γp ≈0.98 ) and concentrate high-rate erasure at
+document-boundary tokens. Consequently, terminal active KV drops to 46.7%–49.2% on packed FineWeb-Edu streams
+while remaining 83.3%–90.7% within </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -98,7 +505,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-15</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 00:09:47</li><li>Last seen by Paper Scout: 2026-12-16 15:16:49</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-15</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 00:09:47</li><li>Last seen by Paper Scout: 2026-12-17 10:56:50</li></ul>
             <ul><li>arXiv: 2612.20844</li><li>arXiv IDs: 2612.20844</li><li>Hugging Face Daily Papers IDs: 2612.20844</li></ul>
           </section>
           <section class="detail-panel">

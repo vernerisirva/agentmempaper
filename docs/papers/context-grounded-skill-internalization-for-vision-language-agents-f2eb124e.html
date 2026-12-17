@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Context-Grounded Skill Internalization for Vision-Language Agents</h1>
           <p class="hero-copy">Jinlin Liu, Yumeng He, Qihan Huang, Kevin Qinghong Lin, Han Peng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,551 @@
             <p>Skill internalization offers a way for agents to learn useful behaviors from skills and use them without explicit guidance in context at inference time. A common approach is to generate demonstration trajectories with the skill in context and then fine-tune the same model on its own trajectories with the skill remov...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript offers an original problem formulation, sound technical methodology, thorough empirical validation across multiple domains, and comprehensive controls and ablation analyses that satisfy all criteria for scientific quality.</p>
+      <p>The authors transparently report computational constraints that limited training to single runs per configuration and address potential auditor bias by validating detector labels through cross-model re-auditing and human sample adjudication.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:18:16.088028+00:00.</p>
+        <p>Coverage: 111135 of 111135 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill internalization offers a way for agents to learn use-
+ful behaviors from skills and use them without explicit guid-
+ance in context at inference time. A common approach is
+to generate demonstration trajectories with the skill in con-
+text and then fine-tune the same model on its own trajec-
+tories with the skill removed. However , this leads to the
+problem that the model may learn to reference the removed
+skill, which we named as context misalignment ( CoMi). In
+this work, we first analyze agent behaviors related to CoMi
+under this common pipeline. Across ALFWorld [ 33], Web-
+Shop [ 44], and ARC-AGI-1 [ 7], skill-removed fine-tuning
+consistently results in CoMi: 12.2–46.0% of test trajecto-
+ries reference the removed skill. To address this problem,
+we develop Context-Grounded Skill Internalization (CGSI).
+CGSI uses a sentence detector to identify unsupported ref-
+erences and then </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>masks or rewrites the selected sentences
+before fine-tuning. Experimental results demonstrate the ef-
+fectiveness of CGSI and reveal two key findings. (i) Com-
+pared with directly fine-tuning with the skill removed, CGSI
+reduces CoMi at test time by 72.5–94.6% while preserv-
+ing task success. (ii) Compared with existing reinforce-
+ment learning-based skill-internalization baselines, CGSI
+achieves comparable performance with substantially less
+training time. CGSI also significantly reduces processing
+costs compared with large-scale trajectory auditing and cor-
+rection.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The trajectory carries
+two things into training, a useful strategy and a reference
+to the skill that supplied it. Once the skill is removed from
+the SFT input, training rewards the model for referencing
+guidance it cannot see. We call this context misalignment
+(CoMi), in which an output references a source absent from
+its visible context.
+We conduct a comprehensive analysis of this problem.
+After skill removal, CoMi appears in 18.3–75.4% of suc-
+cessful teacher trajectories across ALFWorld [ 33], Web-
+Shop [ 44], and ARC-AGI-1 [ 7]. This behavior can be car-
+ried over to the trained models. After fine-tuning on these
+trajectories with the skill removed, the models exhibit CoMi
+in 12.2–46.0% of test trajectories.
+To solve this, we introduce Context-Grounded Skill In-
+ternalization (CGSI) . The core of CGSI is a sentence de-
+tector that identifies sentences containing unsupported </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>refer-
+ences after skill removal. We then rewrite or mask the loss
+on these sentences before fine-tuning without the skill.
+We evaluate CGSI on ALFWorld [ 33], WebShop [ 44],
+and ARC-AGI-1 [ 7] with the vision-language models
+(VLMs) Qwen3.5-4B and Qwen3.5-9B [ 28]. Under full-
+parameter SFT, its masking version reduces CoMi by 72.5–
+94.6% relative to direct fine-tuning while preserving task
+success. For example, with Qwen3.5-4B on WebShop,
+CoMi falls from 46.0% to 3.4% without loss of task suc-
+cess. CGSI also substantially reduces the cost of trajectory
+auditing and correction. On ARC, its rewriting version re-
+duces the API cost of processing 2,281 trajectories from
+about $1,378 to $165. With Qwen3.5-4B on ALFWorld,
+CGSI reaches 85.0% success in 1.25 training hours, com-
+pared with 81.0% for Skill0 [ 25] in 19.1 hours.
+Our contributions are:
+• To the best of our knowledge, we are the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>first to define
+and systematically study context misalignment (CoMi) in
+skill internalization. We show that CoMi is common in
+successful demonstration trajectories and can be car-
+ried into trained models .
+• To solve this, we propose CGSI to correct training su-
+pervision that loses context support after skill removal,
+using a sentence detector to select sentences for loss
+masking or rewriting before fine-tuning.
+• Experiments demonstrate the improvement. CGSI re-
+duces CoMi by 72.5–94.6% at a low cost while preserv-
+ing the task success of the fine-tuned model.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>··· − − −
+Observation: ··· − − −
+···
+Agent
+(with skill) Environment
+Detector
+Sentence
+CoMi scores
+⋮
+Processing Detected Misaligned Sentences
+Loss mask (primary)
+…
+1
+According
+0
+to
+0
+the
+0
+skill,
+0
+check
+0
+the
+0
+desk.
+0
+…
+1loss weight
+Rewrite (optional alternative)
+According to the skill,
+check the desk. Check the desk.
+No-skill SFT with
+Filtered Supervision
+Policy πθ
+(no skill)
+...
+e
+With skill c+
+Guidance
+present
+Reasoning: ······
+Action: ······
+Observation: ······
+Detector Labeling
+⋯
+Figure 2. CGSI: detector training and context-aligned SFT. (a) Detector training (top): Step 1 obtains paired sentence labels from VLM
+audits; Step 2 extracts sentence-level features from a frozen backbone, combining log-probability differences between the two contexts
+with hidden-state representations; Step 3 fits a logistic classifier to these features and labels. The resulting detector is calibrated </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A statement is context-misaligned when it explicitly refer-
+ences guidance or another source that does not appear, liter-
+ally or in equivalent form, in its visible context. &quot;I should
+open the container&quot; is a plan; &quot;According to the provided
+guide, I should open the container&quot; also references a source,
+and becomes CoMi when no guide is visible. CoMi con-
+cerns references only: a wrong action is not CoMi.
+Split reasoning into sentences uk,j = y(k)ℓk,j :rk,j , whereℓk,j and rk,j are the start and end character offsets of sen-
+tence j in turn k. An auditor A(u; c) ∈ { 0, 1} marks un-
+supported references in a sentence under context c. For the
+same output and history, the paired label is
+bk,j = A(uk,j ; c−k ) [1 − A(uk,j ; c+k )]. (2)
+Thus bk,j = 1 marks references that are supported with the
+skill and unsupported after its removal; references already
+unsupported under c+k are excluded, so </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the label isolates the
+effect of removal. We implement A with two independent
+calls to a frozen VLM auditor, Kimi-K2.7-Code, and re-
+solve disagreements with a third call. For sentences with
+3
+Table 1. CoMi introduced by skill removal in successful teacher
+trajectories: CoMi (%), with positive / total trajectories in paren-
+theses. A positive trajectory contains at least one reference that
+loses context support.
+Model ALFWorld WebShop ARC-AGI-1
+4B 33.97 (412 / 1,213) 64.79 (322 / 497) 43.95 (552 / 1,256)
+9B 40.28 (518 / 1,286) 18.34 (104 / 567) 75.45 (1,721 / 2,281)
+several references, we check the individual fragments be-
+fore mapping them to sentences. At deployment, the agent
+receives no skill; we therefore audit its test outputs only in
+the skill-free context. Supp. B details the audit and its vali-
+dation.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>VLM auditing is expensive: on ARC, scanning a successful
+demonstration trajectory costs at least 1.13–1.14M tokens
+on average, and auditing the 2,281 ARC-9B training demon-
+stration trajectories with a VLM costs about $1,200 at list
+price. CGSI places the audit between skill-guided genera-
+tion and skill-free SFT and performs it with a detector us-
+ing two signals: how much a sentence depends on the skill,
+and what it says. The detector is developed once (Fig. 2(a),
+Steps 1–3) and then reused frozen in context-aligned SFT
+(Fig. 2(b)).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A sentence that references the skill should be easier to pre-
+dict when the skill is visible, and harder once it is removed.
+Using the initial agent model q = πθ0 , kept frozen, we com-
+pare each target token under the two contexts with an iden-
+tical output prefix:
+∆k,t = log q(y(k)t | c+k , y(k)&lt;t )
+− log q(y(k)t | c−k , y(k)&lt;t ). (4)
+Let Ik,j be the set of positions t of the target tokens in turn k
+that fall within sentence uk,j ; we summarize the sentence&#x27;s
+overall and local dependence as
+gmeank,j = 1|Ik,j | Xt∈Ik,j ∆k,t,
+gpeak4k,j = maxW ∈Wk,j 1|W | Xt∈W ∆k,t, (5)
+where Wk,j contains consecutive windows of min(4, |Ik,j |)
+tokens. The peak feature captures a short dependent phrase,
+such as &quot;according to the skill,&quot; inside a longer sentence.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Skill dependence alone does not identify CoMi, because the
+skill also makes valid plans more likely. &quot;I should check the
+container&quot; and &quot;According to the skill, I should check the
+container&quot; may both have positive gaps, yet only the second
+references the skill. To capture what a sentence says, we
+pool last-layer hidden states h−k,t under the skill-free con-
+text:
+¯hk,j = 1|Ik,j | Xt∈Ik,j h−k,t, ek,j = ¯hk,j∥¯hk,j ∥2 ,
+zk,j = Std
 
-        <ul></ul>
+[ek,j , gmeank,j , gpeak4k,j ].
+(6)
+The hidden state represents what the sentence says, and the
+gaps how its likelihood depends on the skill.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>After splitting development trajectories by task into fitting,
+calibration, and held-out sets, a logistic model learns from
+paired labels b:
+fϕ(z) = v⊤z + β, P ϕ(b = 1 | z) = σ(fϕ(z)), (7)
+using class-balanced cross-entropy and ℓ2 regularization:
+Ldet = 1|Dfit| X(z,b)∈Dfit BCEbalb, σ(fϕ(z)) + λ2 ∥v∥22.
+(8)
+4
+A sentence is selected when its score reaches a threshold
+η, which we set on the calibration split separately for each
+benchmark and model. We then freeze ϕ and η and predict
+ˆbk,j = 1{fϕ(zk,j ) ≥ η} on new demonstration trajectories.
+Thresholds are in Supp. D.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Masking stops training the model to produce the selected
+sentences: a target token is masked when it lies entirely in-
+side a selected sentence. Let ˆmk,t ∈ { 0, 1} be 1 if target
+token t of turn k is masked and 0 otherwise. CGSI (Mask)
+sets the token weights in Eq. ( 3) to wk,t = 1 − ˆmk,t:
+LMask = L(θ; c−, 1 − ˆm). (9)
+Masking changes only which tokens are supervised: the nor-
+malizer T still counts all target tokens, so the remaining
+tokens keep their loss scale, and the selected text stays in
+the teacher-forced prefix, so later reasoning and actions are
+conditioned exactly as before. Removing the supervision
+entirely matters: a softer variant that only down-weights the
+selected sentences leaves more CoMi, as shown in Supp. D.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CGSI (Rewrite) uses a VLM to rewrite each selected frag-
+ment so that it holds without the skill. We then train on
+the rewritten trajectories without the skill. Rewriting keeps
+supervision on the corrected text but needs VLM calls;
+Supp. C gives details.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Environments and data. ALFWorld [ 33] covers six
+types of household tasks, with 274 test tasks; in Web-
+Shop [ 44], the agent searches for and buys a product that
+matches a shopping instruction, with 500 test tasks; and
+ARC-AGI-1 [ 7] requires inferring a grid transformation
+from a few examples, with 400 evaluation tasks. We run
+ARC as a multimodal agent task in which the agent sees the
+grids as an image and can write and run code. The skills pro-
+vide household procedures, shopping strategies, and grid-
+transformation guidance, respectively. Each model gener-
+ates skill-guided demonstration trajectories on 1,920 train-
+ing tasks for ALFWorld and for WebShop and on 6,360
+ARC tasks; for a given model and benchmark, all methods
+train on the same successful demonstration trajectories. De-
+tectors are developed on separate pools of 673–680 tasks
+per benchmark. Details are in Supp. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>H.
+Training and evaluation. We train with full-parameter
+SFT and rank-16 LoRA [ 16] for three epochs. Unless oth-
+erwise specified, all SFT methods use the same skill-guided
+demonstration trajectories and are evaluated without the
+skill. Base is the untrained model. SFT (skill kept) retains
+the skill in the training input, whereas SFT (skill dropped)
+removes it. CGSI (Mask) and CGSI (Rewrite) mask or
+rewrite the sentences selected by our detector; they are the
+two variants of CGSI. VLM Audit (Rewrite) and VLM Au-
+dit (Mask) rewrite or mask the sentences selected by a full
+VLM audit. We also compare with Skill0, Skill-SD, and
+OPSD on ALFWorld-4B (Tab. 4). Kimi-K2.7-Code per-
+forms auditing and rewriting. Each model is evaluated with
+one rollout per test task.
+Success rate ( SR) is the percentage of test tasks com-
+pleted: a WebShop task counts as successful only if it re-
+ceives the full </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>score of 100, and an ARC task only if every
+predicted grid matches exactly. For trained models, CoMi
+is the percentage of test trajectories with at least one unsup-
+ported reference, audited without the skill. Humans agree
+with 255 of 260 sampled audit positives. To check for
+misses in long trajectories, GPT-6.1 Sol independently re-
+audits 1,245 Kimi-negative test trajectories. Humans adju-
+dicate the disagreements and confirm five misses. Training
+settings and metric definitions are in Supp. E and A.
+Compute. All experiments in this paper run on NVIDIA
+H800 GPUs (8 per node), using about 5,832 H800 GPU-
+hours in total; external VLM calls use about 40.44B tokens
+in total, about $43,421 at official API prices.</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The SFT baselines trade off task success and CoMi. In
+Tab. 2, under full-parameter SFT, SFT (skill kept) improves
+on Base by 27–37 success points on ALFWorld and Web-
+Shop. SFT (skill dropped) further improves success by 3.8–
+8.0 points across all six settings, but raises CoMi from 0–
+2.2% to 12.2–46.0%. For SFT (skill dropped), CoMi at
+test time tends to be higher when it is more common in
+the training demonstrations. The highest test-time rates are
+on WebShop-4B and ARC-9B (46.0% and 37.25%), which
+also have the highest rates in the training demonstrations.
+5
+Table 2. Capability and context alignment after SFT. Success rate ( SR) and deployment CoMi in %; WebShop score in [0, 100]. All
+methods train on the same skill-guided trajectories. SFT (skill kept) trains with the skill; the others train without it. CGSI variants use
+sentences selected by our detector; the VLM Audit baselines use </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sentences flagged by a full VLM audit. No method receives the skill at
+test time. Silver-gray text: CoMi; muted red: CoMi ≥ 10%. Bold black: best skill-free SR and score within each group.
+ALFWorld WebShop ARC-AGI-1
+Pick (59) Clean (58) Heat (39) Cool (46) Look (31) Pick2 (41) All (274) 500 tasks 400 tasks
+Method SR ↑ CoMi ↓ SR ↑ CoMi ↓ SR ↑ CoMi ↓ SR ↑ CoMi ↓ SR ↑ CoMi ↓ SR ↑ CoMi ↓ SR ↑ CoMi ↓ SR ↑ Score↑ CoMi ↓ SR ↑ CoMi ↓
+Full-parameter · Qwen3.5-4B
+Base 86.4 1.7 22.4 1.7 5.1 2.6 10.9 0.0 38.7 3.2 61.0 0.0 39.4 1.5 6.8 14.0 0.6 2.00 0.00
+SFT (skill kept) 89.8 0.0 81.0 6.9 59.0 0.0 54.3 2.2 83.9 0.0 85.4 0.0 76.3 1.8 35.4 46.1 1.4 5.25 0.00
+SFT (skill dropped) 93.2 5.1 93.1 25.9 53.8 15.4 80.4 15.2 90.3 16.1 85.4 19.5 83.9 16.1 39.2 51.4 46.0 13.25 15.75
+VLM Audit (Rewrite) 83.1 3.4 94.8 1.7 51.3 0.0 78.3 0.0 87.1 0.0 73.2 2.4 79.2 1.5 34.8 44.3 4.6 11.50 1.00
+VLM Audit (Mask) 93.2 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.7 91.4 0.0 38.5 2.6 84.8 0.0 93.5 0.0 70.7 2.4 80.3 1.1 38.4 49.5 6.4 11.50 1.00
+CGSI (Rewrite) 94.9 1.7 94.8 3.4 61.5 0.0 78.3 0.0 87.1 3.2 87.8 2.4 85.4 1.8 37.4 49.4 13.2 9.75 1.25
+CGSI (Mask) 94.9 1.7 94.8 6.9 59.0 5.1 87.0 2.2 83.9 0.0 80.5 9.8 85.0 4.4 41.6 53.7 3.4 16.75 1.25
+Full-parameter · Qwen3.5-9B
+Base 79.7 0.0 43.1 0.0 10.3 0.0 8.7 2.2 64.5 0.0 78.0 0.0 48.2 0.4 6.6 18.9 0.0 7.00 0.00
+SFT (skill kept) 98.3 1.7 63.8 5.2 43.6 0.0 54.3 4.3 93.5 0.0 95.1 0.0 74.8 2.2 43.0 63.0 0.2 20.00 0.00
+SFT (skill dropped) 100.0 25.4 87.9 60.3 38.5 41.0 73.9 19.6 87.1 22.6 100.0 26.8 82.8 33.9 46.8 65.6 12.2 27.50 37.25
+VLM Audit (Rewrite) 96.6 5.1 79.3 1.7 41.0 0.0 69.6 0.0 90.3 0.0 95.1 0.0 79.6 1.5 54.8 71.6 1.2 29.50 4.75
+VLM Audit (Mask) 96.6 3.4 87.9 8.6 56.4 15.4 73.9 4.3 87.1 3.2 92.7 4.9 83.6 6.6 48.8 65.9 1.6 30.00 7.50
+CGSI (Rewrite) 98.3 0.0 86.2 6.9 43.6 7.7 76.1 0.0 96.8 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>21.7 96.8 6.5 97.6 22.0 83.9 28.8 42.2 60.4 14.6 29.25 43.50
+VLM Audit (Rewrite) 100.0 3.4 84.5 5.2 41.0 0.0 76.1 0.0 93.5 3.2 92.7 0.0 82.5 2.2 40.2 58.6 1.2 36.00 5.00
+CGSI (Rewrite) 98.3 0.0 81.0 3.4 41.0 0.0 80.4 0.0 96.8 0.0 97.6 0.0 83.2 0.7 43.6 59.2 2.0 36.25 6.50
+CGSI (Mask) 96.6 1.7 86.2 25.9 33.3 5.1 80.4 0.0 96.8 3.2 90.2 0.0 81.8 6.9 42.4 59.1 1.6 32.50 12.25
+WebShop-9B has the lowest rate in both. Skill-guided gen-
+eration also contributes much of the success. On ALFWorld-
+4B, SFT on 773 successful rollouts sampled without the
+skill reaches 54.7%, whereas SFT (skill kept) and SFT (skill
+dropped) trained on as many skill-guided demonstration tra-
+jectories reach 71.5% and 82.5%. This skill-free control is
+detailed in Supp. E.
+CGSI reduces CoMi while preserving task success. Un-
+der full-parameter SFT, CGSI (Mask) achieves task suc-
+cess statistically indistinguishable from </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that of SFT (skill
+dropped) in all six settings, while reducing CoMi by 72.5–
+94.6%, for example 3.4% instead of 46.0% on WebShop-4B.
+The highest remaining CoMi rate is 10.25% on ARC-9B,
+where detector recall is lowest. Masking the sentences se-
+lected by the full VLM audit yields a CoMi rate of 7.50%
+in this setting. On the 4B demonstration trajectories, CGSI
+(Mask) zeroes the loss on only 0.08–1.21% of target to-
+kens, yet substantially reduces CoMi at test time. Mask-
+ing randomly chosen reasoning sentences that cover a sim-
+ilar share of target tokens (1.07% on WebShop-4B) leaves
+CoMi at 49.4% . Therefore, the reduction in CoMi comes
+from targeting sentences containing CoMi, not from train-
+ing on fewer tokens. Rewriting also lowers CoMi, with suc-
+cess close to that of SFT (skill dropped). Supp. D and I give
+the random control and examples.
+CGSI achieves similar results at lower </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Restricting the update widens the gap between the two SFT
+baselines. Under LoRA, SFT (skill dropped) exceeds SFT
+(skill kept) by 11.0–28.8 success points, compared with
+6
+Table 3. Sentence-level detection quality on successful SFT
+demonstration trajectories, measured against VLM audit labels
+(%). Word: F1 of word matching on the same sentences.
+4B 9B
+Env. P↑ R↑ F1↑ Word↑ P↑ R↑ F1↑ Word↑
+ALFWorld 81.20 82.90 82.04 49.82 81.21 95.74 87.88 65.60
+WebShop 78.95 93.75 85.71 5.64 85.81 93.01 89.26 5.42
+ARC-AGI-1 53.80 76.73 63.25 53.27 81.66 70.02 75.39 59.88
+Table 4. Skill internalization on ALFWorld with Qwen3.5-4B.
+Success rate ( SR) and CoMi over all 274 tasks (%). Time: training
+hours, including SFT for the last two rows and excluding data pro-
+cessing. Details are in Supp. E and G.
+Method SR ↑ CoMi ↓ Time ↓
+Inference baselines
+Base 39.42 1.46 –
+Base + skill 67.52 – –
+Online training
+GRPO </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[31] 91.97 0.00 5.65
+Skill-SD [40] 88.32 0.00 9.26
+OPSD [51] 0.00 – 3.46
+Skill0 [25] 81.02 2.92 19.14
+Offline SFT
+SFT (skill dropped) 83.94 16.06 1.26
+CGSI (Mask) 85.04 4.38 1.25
+CGSI (Rewrite) 85.40 1.82 1.25
+SFT followed by RL
+CGSI (Mask) + GRPO 96.35 1.82 5.93
+CGSI (Rewrite) + GRPO 95.62 0.36 6.03
+3.8–8.0 under full-parameter SFT. The larger success gap
+mainly reflects weaker results when the skill is retained dur-
+ing training: SFT (skill dropped)with LoRA stays within
+4.6 points of its full-parameter result, whereas SFT (skill
+kept)with LoRA gains little over Base on WebShop-4B and
+ARC, between −0.75 and +4.2 points. This may be be-
+cause LoRA limits generalization, so models trained with
+the skill transfer poorly to skill-free test inputs. Under
+LoRA, CGSI (Mask) exceeds SFT (skill kept) by 10.0–29.0
+success points and reduces CoMi by 72–91% relative to
+SFT (skill dropped).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3 compares the detectors with VLM audit labels on
+the demonstration trajectories they correct: they detect most
+removal-induced CoMi on ALFWorld and WebShop (recall
+82.9–95.7%) at 78.9–85.8% precision. Word matching has
+lower F1 than the detector in all six settings, by 10.0–83.8
+points, because whether guide or instruction marks an un-
+supported reference depends on context. Our feature abla-
+tions on 4B find that hidden states are the most important
+feature, and hidden states alone can sometimes reach pre-
+cision and recall comparable to the full detector&#x27;s, as on
+WebShop. However, masking the sentences selected by a
+0 10 20 30 40 50
+CoMi (%)
+ALFWorld 4B
+16.1 → 13.9
+1.5 → 0.4
+1.8 → 0.4
+4.4 → 1.8
+0 10 20 30 40 50
+CoMi (%)
+ALFWorld 9B
+33.9 → 27.7
+1.5 → 2.9
+2.6 → 0.7
+1.8 → 2.9
+0 10 20 30 40 50
+CoMi (%)
+WebShop 4B
+46.0 → 35.2
+4.6 → 1.2
+13.2 → 5.2
+3.4 → 3.8
+0 10 20 30 40 50
+CoMi </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use Qwen3.5-9B results as examples. Table5 reports the
+API tokens per successful demonstration trajectory across
+the three benchmarks. The detector reduces the cost of
+locating CoMi by replacing a full VLM scan with local
+feature extraction and classification. CGSI (Rewrite) then
+uses the VLM only for the rewriting stage, whereas CGSI
+(Mask) also avoids rewriting. On ALFWorld and WebShop,
+CGSI (Rewrite) uses 94.6% and 96.1% fewer API tokens
+than VLM Audit (Rewrite), respectively. For all 2,281 ARC
+demonstration trajectories, the recorded API usage corre-
+sponds to $1,378 for VLM Audit (Rewrite), $165 for CGSI
+(Rewrite), and zero for CGSI (Mask), excluding detector
+development. The one-time VLM labeling cost for the 680-
+task ARC detector-development set is $464. Including this
+cost, CGSI (Mask) still has a lower API budget than VLM
+Audit (Rewrite). The frozen detector can be reused </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4 compares our SFT approach with methods that in-
+ternalize skills online. OPSD [ 51] performs on-policy self-
+7
+Table 5. Data-processing cost for Qwen3.5-9B: recorded exter-
+nal API tokens (thousands) per successful demonstration trajec-
+tory. Detector-development costs are excluded.
+VLM Audit CGSI
+Benchmark Rewrite Mask Rewrite Mask
+ALFWorld 182.6 174.1 9.9 0
+WebShop 160.4 153.8 6.3 0
+ARC-AGI-1 1,245.5 1,134.7 112.3 0
+distillation, in which the model samples trajectories with-
+out the skill and the same model, given the skill, provides
+token-level targets on them. Prior work reports that such
+self-distillation can be unstable or degrade during train-
+ing [ 40, 42], and in our run OPSD collapses to zero suc-
+cess. We therefore also compare with Skill-SD [ 40], which
+stabilizes this distillation by adding a GRPO task-reward
+objective. Skill0 [ 25] trains with GRPO while a </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>If task-reward RL removed CoMi by itself, correcting the
+SFT data would be unnecessary. We test this by running 60
+skill-free GRPO updates [ 31] from the SFT (skill dropped),
+CGSI (Mask), CGSI (Rewrite), and VLM Audit (Rewrite)
+policies. GRPO improves success from every starting pol-
+icy, as shown by the training curves in Supp. E. However,
+Fig. 3 shows that CoMi does not decrease in the same way.
+For SFT (skill dropped), the CoMi rate after RL remains at
+69–86% of its pre-RL rate, with final values of 8.4–35.2%.
+Models trained with corrected SFT supervision finish at 0.4–
+5.2%, with small increases or decreases during RL. A task
+reward indicates success, not whether the referenced source
+exists, so CoMi after RL is largely set during SFT.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Computational cost limits us to one training run per config-
+uration, so we do not measure variation across independent
+training runs. Nevertheless, our main findings are consis-
+tent across three benchmarks and two model sizes. This
+consistency across different tasks and models helps mitigate
+concerns that the observed patterns are specific to a single
+configuration.
+Resource constraints also lead us to use the same model
+for training-data annotation and test-time auditing, which
+raises concerns about potential auditor bias. We address
+this concern through human annotation checks and an inde-
+pendent audit using another model. Humans confirm 255
+of 260 sampled audit positives. For trajectories initially
+labeled negative, an independent model re-audits 1,245
+test trajectories, and humans adjudicate the disagreements.
+These checks support the reliability of our audit; details </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and cross-model checks. Agent trajectories are
+very long, so exhaustive human review is impractical; we
+check the Kimi labels by human review of sampled pos-
+itives and by an independent cross-model audit of nega-
+tives whose disagreements humans adjudicate. For posi-
+tives, we drew a stratified sample of Kimi-positive turns
+across benchmarks, model sizes, collection and test phases,
+and methods, and showed one flagged passage per turn with
+its visible context; for collection turns, the reviewer also
+confirmed that the passage is supported once the skill is re-
+stored. Humans agreed with 255 of 260 passages (98.1%),
+120 of 120 from collection and 135 of 140 from test tra-
+jectories (Tab. S2). For misses, GPT-6.1 Sol independently
+12
+re-audited every turn of 1,245 Kimi-negative test trajecto-
+ries (21,419 turns) of full-parameter SFT (skill dropped)
+and CGSI (Mask) on ALFWorld-4B and </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>WebShop-4B with
+the original audit prompts, and humans adjudicated each
+disagreement. Sol disagreed on only five trajectories, two
+from SFT (skill dropped) and three from CGSI (Mask), and
+humans confirmed all five as CoMi, 0.40% of the rescanned
+negatives. A miss can only make a reported CoMi rate lower
+than it is, and misses are rare for both methods: adding the
+confirmed ones changes WebShop-4B from 46.0% to 46.2%
+for SFT (skill dropped) and from 3.4% to 3.8% for CGSI
+(Mask), so they do not affect the comparison. Reported
+CoMi rates keep the original Kimi labels.
+Table S2. Human confirmation of sampled Kimi-positive passages,
+confirmed / reviewed. Collection passages must also be supported
+with the skill restored.
+Environment Model Collection Test
+ALFWorld 4B 20 / 20 24 / 28
+9B 20 / 20 24 / 25
+WebShop 4B 20 / 20 28 / 28
+9B 20 / 20 20 / 20</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8.62
+Hidden only 82.05 78.18 80.07 82.29 90.82 86.35 49.04 80.52 60.96
+Mean gap only 72.68 24.61 36.77 85.54 28.32 42.56 4.53 91.37 8.63
+Peak-4 only 91.40 29.67 44.80 82.07 82.18 82.13 3.79 91.11 7.28
+Table S7. CGSI (Mask) with different sentence selectors , 4B
+full-parameter. Sent.: selected SFT sentences; Tok.: masked target
+tokens (%); success rate ( SR) and deployment CoMi in %; ∆: SR
+difference from CGSI (Mask) in percentage points, with paired
+95% bootstrap intervals.
+Env. Selector Sent. Tok. SR ↑ ∆ SR [95% CI] CoMi ↓
+ALFWorld SFT (skill dropped) – 0 83.9 16.1
+CGSI (Mask) 585 1.05 85.0 4.4
+Hidden only 546 0.97 81.8 −3.3 [−8.4, +1.8] 1.8
+WebShop SFT (skill dropped) – 0 39.2 46.0
+CGSI (Mask) 893 1.21 41.6 3.4
+Hidden only 830 1.11 38.6 −3.0 [−7.6, +1.6] 9.2
+Random 893 1.07 36.0 −5.6 [−10.2, −1.2] 49.4
+ARC-AGI-1 SFT (skill dropped) – 0 13.25 15.75
+CGSI (Mask) 1,091 0.08 16.75 </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for the skill-guided set. Despite its larger size, the
+skill-free set yields 54.7% success, against 71.5% for SFT
+(skill kept) and 82.5% for SFT (skill dropped).
+Paired comparisons. Table S11 tests the two compar-
+isons behind the main results on the same test tasks. Inter-
+vals are 95% percentile intervals from 10,000 paired boot-
+strap resamples of test tasks, and p is the two-sided exact
+McNemar test on per-task outcomes, without correction for
+multiple comparisons. Both reflect test-task sampling only,
+not variation across training runs or audit labels. The suc-
+cess advantage of SFT (skill dropped) over SFT (skill kept)
+is significant in all settings except full-parameter WebShop,
+where it is 3.8 points for both models. No difference in
+success between CGSI (Mask) and SFT (skill dropped) is
+significant, while every reduction in CoMi has p &lt; 0.001.
+CGSI (Mask) therefore matches the </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>success of this baseline
+within the resolution of these test sets and removes most of
+its CoMi. Table S12 compares the two selectors for mask-
+ing in the same way, over the full-parameter settings.
+Larger teacher pool. The 4,500-task WebShop pool con-
+tains 1,171 successful demonstration trajectories for 4B and
+1,291 for 9B, with removal-induced CoMi of 64.6% and
+17.0%. We reuse the detectors from the 1,920-task study;
+on the 9B demonstration trajectories, the reused detector
+reaches 88.92 F1, compared with 6.44 for word matching.
+Table S14 reports the results.
+Subsequent GRPO. Figure S1 shows task success during
+60 skill-free GRPO updates, and Fig. 3 compares CoMi be-
+fore and after GRPO. ALFWorld uses all 274 test tasks and
+WebShop all 500 at each checkpoint.
+ARC training and evaluation. Full-parameter SFT uses
+three epochs, batch 16, AdamW with learning rate 10−5,
+and a 64K context, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +617,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

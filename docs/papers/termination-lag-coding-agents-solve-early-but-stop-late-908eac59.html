@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Termination Lag: Coding Agents Solve Early but Stop Late</h1>
           <p class="hero-copy">Musa Cim, Burak Topcu, Mahmut Taylan Kandemir</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,324 @@
             <p>Coding agents can solve a task well before they stop working on it. We characterize termination lag--the number of steps between an agent&#x27;s first correct patch and the end of its run--across five models, two agent frameworks, and three SWE-bench datasets by recording and testing every distinct repository patch gener...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This empirical study addresses an important gap in agent evaluation by systematically decoupling patch generation from stopping decisions using rigorous step-by-step external ground-truth evaluation without circular feedback to the agent.</p>
+      <p>The authors explicitly note limitations including single-run evaluations per task, step counts serving as an indirect proxy for exact token/compute costs, rule-based tool categorization, and smaller sample size on SWE-bench Pro due to lower solve rates.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:16:33.946675+00:00.</p>
+        <p>Coverage: 32123 of 32123 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coding agents can solve a task well before they
+stop working on it. We characterizetermination
+lag—the number of steps between an agent&#x27;s
+first correct patch and the end of its run—across
+five models, two agent frameworks, and three
+SWE-bench datasets by recording and testing
+every distinct repository patch generated during
+execution. Our analysis reveals that 38–82%
+of successful runs achieve a correct solution on
+their initial source-code edit. However, agents
+continue to expend substantial effort after cor-
+rect patches, with post-solution steps account-
+ing for a median of 35–37% for Qwen3-Coder
+and 54–60% for Laguna-XS.2 in successful
+runs on SWE-bench Verified and Multilingual.
+Agents spend most of these additional steps
+verifying their work and exploring the reposi-
+tory. In a small fraction of cases (1–8%), this
+continued activity leads agents to undo their
+earlier correct </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>breaking
+code that already works. Yet some verification is
+necessary, since the agent cannot see the bench-
+mark tests and must rely on its own evidence to
+judge whether the patch is correct. Characterizing
+stopping behavior thus requires knowing when a
+correct patch first exists, how many post-solution
+steps follow, and what these steps actually do to
+the patch.
+To address these questions, we conduct an em-
+pirical analysis of agent trajectories, tracking each
+run from the first source-code edit, through the gen-
+eration of the correct patch, to final termination.
+We refer to the number of steps until the patch first
+passes benchmark tests astime to first correct patch
+(TTFCP), and the steps the agent takes after that
+point astermination lag(TL). We record the repos-
+itory patch after every agent step and evaluate each
+distinct patch offline against the official benchmark
+tests, which </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the agent never sees, so the measure-
+ment does not influence its behavior. Our core
+evaluation covers Qwen3-Coder and Laguna-XS.2
+on SWE-bench Verified and Multilingual; we fur-
+1
+arXiv:2611.14960v1  [cs.AI]  11 Nov 2026
+ther test generalization with Claude Haiku 5.5 and
+GPT-6 Luna on Verified, with Seed-OSS on SWE-
+bench Pro, and additionally with the Mini-SWE
+agent framework.
+Correct patches appear early: on SWE-bench
+Verified, Qwen3-Coder&#x27;s first source-code edit al-
+ready passes the benchmark tests in 82% of runs
+that reach a correct patch, and the rate is 38–82%
+across all settings. Agents then keep working well
+past this point: in successful runs, a median of
+35–60% of steps come after the first correct patch
+in our core settings. This termination lag also ap-
+pears for Claude Haiku 5.5 and GPT-6 Luna, for
+Seed-OSS on SWE-bench Pro, and under a second
+agent framework. Agents spend </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To determine when a correct patch first appears,
+we save the current patch after each agent step,
+encompassing the model&#x27;s reasoning, its selected
+action, and any resulting tool execution. A logging
+proxy between the agent and the model endpoint
+records the patch before forwarding the next model
+request, while the agent is waiting for a response.
+Each recorded patch contains the difference be-
+tween the current repository state and the task&#x27;s
+base commit. We construct each patch using a
+temporary Git index, leaving the agent&#x27;s working
+repository unchanged. After execution, we eval-
+uate the recorded patches in isolated containers
+using the benchmark&#x27;s official evaluation proce-
+dure, evaluating identical patches only once. The
+agent receives no feedback from this retrospective
+evaluation, allowing us to track correctness without
+influencing its subsequent decisions.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Termination Lag
+We use two metrics to characterize when a cor-
+rect patch appears relative to when execution ends:
+Time to First Correct Patch (TTFCP) and Termina-
+tion Lag (TL). For a trajectory containing S agent
+steps, let F denote the earliest step whose patch
+passes the official benchmark evaluation; we define
+TTFCP, measured in agent steps, as
+TTFCP =F.(1)
+We define termination lag, the number of additional
+steps executed after the first correct patch appears,
+as
+TL =S−F.(2)
+To compare trajectories of different lengths, we
+define Normalized Termination Lag, the fraction
+of execution occurring after the first correct patch
+appears, as
+NTL = S−FS .(3)
+Here, S is the step at which the agent stops on
+its own. Table 1 reports these metrics for trajecto-
+ries that end with a correct patch. We also define
+the first patch as the patch recorded after the first
+source-code edit and count </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coding agents approach software tasks through re-
+peated cycles of code inspection, editing, and test-
+ing before deciding when to stop. During this pro-
+cess, a correct patch may emerge before the agent
+considers its work complete. We investigate the
+3
+Figure 1: First correct patch and agent stop by step, Qwen3-Coder-30B, SWE-bench Verified.
+relationship between these two milestones by ex-
+amining when correct patches first appear and how
+much execution continues before termination. For
+solved trajectories, we compare the step at which
+correctness is first achieved with the final step of
+execution. Figure 1 presents this comparison for
+Qwen3-Coder on SWE-bench Verified. At each
+step, the blue curve shows the percentage of tasks
+for which a correct patch has already appeared,
+while the orange curve shows the percentage for
+which execution has already ended with a correct
+patch. The blue </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>curve rises earlier than the orange
+curve, indicating that correct patches often appear
+well before execution ends. Among solved tasks,
+the median termination lag is 16 steps, and the me-
+dian normalized termination lag is 35%. Thus, a
+substantial portion of these trajectories occurs after
+the agent has already produced a correct patch.
+We next examine whether this separation ap-
+pears with other models and benchmarks. On
+SWE-bench Multilingual, Qwen3-Coder exhibits
+a median termination lag of 18 steps and a median
+normalized termination lag of 37% (Appendix A,
+Figure 4). For Laguna-XS.2, these values reach
+57 steps and 60% on Verified (Appendix A, Fig-
+ure 5), and 56 steps and 54% on Multilingual (Ap-
+pendix A, Figure 6). The separation also appears
+in the commercial models. For Claude Haiku 5.5
+on Verified, the median first-correct-patch step is
+9, while the median termination lag is </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>10 steps
+and the median normalized termination lag is 54%
+(Appendix A, Figure 2). GPT-6 Luna exhibits a
+median termination lag of 6 steps and a median
+normalized termination lag of 36% on the same
+benchmark (Appendix A, Figure 3). The same
+pattern appears for Seed-OSS-36B on SWE-bench
+Pro (Appendix A, Figure 7). To test another agent
+framework, we repeat the Qwen3-Coder evaluation
+on Verified using mini-SWE-agent. This setting
+yields a median termination lag of 12 steps and a
+median normalized termination lag of 37% (Ap-
+pendix A, Figure 8 and Table 4). To quantify the
+potential benefit of earlier termination, we consider
+an oracle that stops each run at its first correct
+patch, leaving runs that never reach correctness un-
+changed. Among solved runs, this would eliminate
+a median of 35% and 37% of each trajectory&#x27;s steps
+for Qwen3-Coder on Verified and Multilingual, re-
+spectively, 60% </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and 54% for Laguna-XS.2, and
+54% for Haiku on Verified, while preserving every
+originally solved task. These results highlight the
+potential of closing the gap between producing a
+correct patch and terminating.
+Answer to RQ2:Across three benchmarks, five
+models, and two agent frameworks, agents consis-
+tently keep working well after their first correct
+patch: in successful runs, roughly a third to more
+than half of the steps come after it.
+Table 1: Termination lag in the core settings. All rows
+below Solved are medians over solved runs; TTFCP,
+TL and NTL follow Eqs. 1–3. Context growth: relative
+increase in the model&#x27;s input context, in tokens, from the
+first correct patch to the final step,(ctxS −ctx F )/ctxF .
+Qwen3-Coder Laguna-XS.2
+Verif. Multi. Verif. Multi.
+Solved (%) 43.8 22.3 56.0 48.0</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NTL (%) 35 37 60 54
+Context growth (%) +30 +28 +78 +55
+4
+Table 2: From the first patch to the first correct patch, in runs that reach a correct patch. First patch: the first step
+that edits the repository&#x27;s source. Attempts: distinct patches up to and including the first correct one.
+ModelQwen3-C. Laguna-XS.2 GPT-6 Luna Seed-OSS
+BenchmarkVerified Multi. Verified Multi. Verified Pro
+First patch (median step) 30 34 36 45 9 17
+First correct patch (median step) 30 34 38 51 9 26
+First patch already correct 82% 66% 70% 48% 80% 38%
+Attempts until correct (mean) 1.3 1.7 1.9 2.8 1.7 3.6
+Table 3: What agents do after their first correct patch. Top: share of the steps after the fix, by kind. Bottom: what
+happens to the patch in runs that reach a correct patch.
+ModelQwen3-Coder Laguna-XS.2 GPT-6 Luna Seed-OSS
+BenchmarkVerified Multi. Verified Multi. Verified Pro
+Steps after the fix
+Verify 63% 62% </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>59% 48% 55% 50%
+Explore 21% 15% 29% 29% 22% 22%
+Edit the source again 2% 5% 4% 6% 5% 19%
+Wrap-up 6% 7% 6% 9% 12% 7%
+Think, other 7% 12% 3% 8% 6% 3%
+The patch after the fix (share of runs)
+Stays correct to the end 96% 82% 84% 61% 88% 79%
+Breaks, correct again 3% 10% 11% 31% 8% 17%
+Breaks, run ends unsolved 1% 8% 5% 8% 4% 4%</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>appear, the proportion of first
+patches that are already correct, and the mean num-
+ber of distinct patches produced up to and includ-
+ing the first correct one. Among trajectories that
+reach a correct patch, Qwen3-Coder&#x27;s first patch
+is already correct in 82% of runs on Verified and
+66% on Multilingual. The corresponding propor-
+tions are 70% and 48% for Laguna-XS.2, 80% for
+GPT-6 Luna on Verified, and 38% for Seed-OSS
+on Pro. Across these settings, agents produce an
+average of 1.3–3.6 distinct patches before reach-
+5
+ing correctness, including the first correct patch
+itself. For Qwen3-Coder, the median first-patch
+and first-correct-patch steps coincide at 30 on Ver-
+ified and 34 on Multilingual; for GPT-6 Luna on
+Verified, both medians are 9. For Laguna-XS.2, the
+corresponding medians are 36 and 38 on Verified
+and 45 and 51 on Multilingual, while Seed-OSS on
+Pro records medians of 17 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and 26. Together with
+the first-patch correctness rates, these results show
+that many trajectories reach correctness with their
+initial source-code edit, although further revisions
+are needed in a substantial proportion of runs.
+Answer to RQ1:Agents make their first source-
+code edit at a median step of 9–45. In runs that
+reach a correct patch, this first edit is already cor-
+rect in 38–82% of cases, and agents need 1.3–3.6
+distinct patches on average to reach correctness.
+Where the Steps Go.Verification is the largest
+activity category in every evaluated setting, ac-
+counting for 48–63% of steps during termination
+lag (Table 3). These results show that agents devote
+much of their continued execution to additional
+verification after a benchmark-correct patch has al-
+ready appeared. Exploration accounts for another
+15–29% of steps during termination lag, as agents
+continue inspecting </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>files, searching code, and re-
+viewing repository changes. Source-code editing is
+less frequent for Qwen3-Coder, Laguna-XS.2, and
+GPT-6 Luna, representing 2–6% of steps across
+their evaluated settings. Seed-OSS on SWE-bench
+Pro has a source-code editing share of 19% (Ta-
+ble 3).
+Answer to RQ3:Verification (running tests, writ-
+ing checks, building) takes 48–63% of the steps
+after the first correct patch, and exploration an-
+other 15–29%. Further source edits are rare (2–
+6%), except for Seed-OSS on SWE-bench Pro
+(19%).
+What Happens to the Correct Patch.We next
+examine how patch correctness evolves after the
+first correct patch appears. We distinguish three out-
+comes after a correct patch first appears: it remains
+correct through the end, later becomes incorrect
+but is repaired before termination, or later becomes
+incorrect and the run ends without recovering the
+earlier correct </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solution. Across the evaluated set-
+tings, 61–96% of trajectories that reach a correct
+patch maintain correctness throughout the remain-
+ing execution (Table 3). A correct patch becomes
+incorrect and is subsequently repaired in 11% of
+Laguna-XS.2 trajectories on Verified, 31% on Mul-
+tilingual, and 17% of Seed-OSS trajectories on Pro
+(Table 3). Across the evaluated settings, 1–8% of
+trajectories that reach a correct patch ultimately
+end with an incorrect patch. In these cases, stop-
+ping at the first correct patch would have preserved
+benchmark success.
+Answer to RQ4:Once a patch passes the bench-
+mark tests, further work cannot improve its bench-
+mark correctness but may introduce regressions:
+61–96% of runs that reach a correct patch keep
+it to the end, while 1–8% break it and end with
+an incorrect patch that stopping at the first correct
+patch would have avoided.
+Putting It </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measured when coding agents first produce a
+correct patch and how long they continue after-
+ward. Across three benchmarks, five models and
+two agent frameworks, a consistent gap separates
+solving a task from stopping: in our core settings, a
+median of 35–60% of each solved run&#x27;s steps come
+after the first correct patch, spent mostly on verifi-
+cation and exploration, and later edits sometimes
+break the fix. Stopping behavior is therefore a dis-
+tinct part of agent performance, to be evaluated by
+when correctness is reached and whether it is kept
+until the end of the run.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our evaluation covers three benchmarks, five mod-
+els, and two agent frameworks, with each task run
+once, and may not transfer to other settings. The
+few solved runs that reach the step or context limit
+(1–4% per setting) are counted at their final step,
+and we measure execution in steps, which approxi-
+mates but does not directly measure computational
+cost. Step categories are assigned by rules over the
+recorded tools and their arguments, and Seed-OSS
+on SWE-bench Pro solves few tasks, so its statistics
+rest on a small sample.
+6</blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A.3.1 mini-SWE-agent: Qwen3-Coder-30B, SWE-bench Verified
+We repeat the Qwen3-Coder Verified run with a second agent framework, mini-SWE-agent (bash only, its
+own SWE-bench prompt).
+12
+Figure 8: First correct patch and agent stop by step, mini-SWE-agent, Qwen3-Coder, Verified.
+Table 4: OpenHands vs. mini-SWE-agent, Qwen3-Coder, Verified (500 tasks).
+OpenHands mini-SWE-agent
+Solved 43.8% 32.4%
+First correct step, median (solved runs) 30 22
+Agent&#x27;s own stop, median (solved runs) 48 37
+Steps after the fix, median / p90 16 / 22 12 / 23
+Share of the trajectory after the fix, median 35% 37%
+Steps per task, median 53 52
+Uncached compute tokens per task, median 39.0K 22.2K
+Context at the last step, median (tokens) 42.9K 20.5K
+B Actions After the Fix
+Figure 9: Share of actions after the first correct patch, by kind (solved runs).
+13</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +390,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

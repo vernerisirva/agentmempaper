@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Agent Memory Scaling Laws for Verified Trainium Kernel Generation</h1>
           <p class="hero-copy">Simran Kaur, Evan Becker, Benjamin Bowman, Aditya Golatkar, Alessandro Achille, Wei Xia, Stefano Soatto</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,718 @@
             <p>Coding agents, while powerful, exhibit the tendency to produce voluminous code artifacts that lead to a lack of trust and reliability. Formal verification methods mitigate this by enforcing that the agent&#x27;s code satisfy a set of predetermined &quot;contracts&quot;, where the code must pass a proof-of-correctness check to be a...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents an exceptional, highly disciplined study at the intersection of agentic search, formal verification, and hardware kernel generation. The experimental design incorporates stringent controls against reward hacking and specification leakage, validates surrogate metrics with physical hardware benchmarks, and contextualizes empirical scaling behavior within rigorous theoretical foundations.</p>
+      <p>The authors transparently discuss key limitations, including the small initial set of four primary evaluation targets, non-uniform transfer of shared curricula to disparate operator classes (e.g., mul and relu), the current restriction of the Rust/Verus DSL to a subset of NKI operations, and the fact that proofs establish correctness of the Rust mathematical model rather than physical floating-point hardware execution.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:09:33.081414+00:00.</p>
+        <p>Coverage: 119923 of 119923 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coding agents, while powerful, exhibit the ten-
+dency to produce voluminous code artifacts that
+lead to a lack of trust and reliability. Formal ver-
+ification methods mitigate this by enforcing that
+the agent&#x27;s code satisfy a set of predetermined
+&quot;contracts&quot;, where the code must pass a proof-of-
+correctness check to be admissible. In the limit,
+any language model with full support will pro-
+duce a verified solution given unbounded time.
+Thus,time-to-solutionis the principal metric that
+distinguishes the quality of agents in the verified
+setting. We study how this search cost, measured
+in output tokens, scales with the size of an in-
+context curriculum and depends on its compo-
+sition. Our testbed is iterative Trainium kernel
+generation, using a formal verifier on Rust repre-
+sentations and fixed acceptance checks. Across
+held-out targets, task-relevant curricula exhibit
+an approximate </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Formally verifiable code generation, in which an agent
+writes both an executable program and a machine-
+checkable proof of its behavior, offers a scalable way to
+extend human oversight and improve long-term code main-
+tainability (Bursuc et al., 2025; Ye et al., 2026). In this
+new paradigm, however, classical scaling laws for lan-
+guage models (Kaplan et al., 2020; Hoffmann et al., 2022;
+Hestness et al., 2017) are insufficient predictors of effi-
+cacy. These laws predict held-out cross-entropy loss, yet
+with a verifier in the loop even a weaker agent with high
+loss can eventually reach a correct solution. What distin-
+guishes agents isthe time to a correct solution, and how
+it varies with the resources available to them (Levin, 1973;
+Solomonoff, 1984).
+We study this scaling question in verified hardware kernel
+generation. For most coding tasks, it is impossible to rule
+out that </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>benchmark solutions appear in a model&#x27;s training
+data; a clean test instead requires a task with a precise date
+before which no relevant data existed. Kernels for new
+hardware provide a natural choice, therefore we use those
+for recent Trainium accelerators (Amazon Web Services,
+2025a).
+In this setting, we measure how the cost of reaching a
+verified solution changes as the agent is given more task-
+relevant context. LetT(N)be the number of output to-
+kens to the first accepted solution withNtokens of context,
+which we use as a proxy for search time,T 0 the baseline
+without it, andS(N) :=T 0/T(N)the speedup. We find
+that the log speedup approaches its maximum as a power
+law,
+logS(N)≈logS ∞ −c N−γ,0&lt; γ &lt;1,
+providing empirical evidence for the time-to-solve theory
+of Achille &amp; Soatto (2026). This theory ties the speedup
+to the ideal algorithmic information the context shares with
+the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>an offline score that mea-
+sures how much a candidate curriculum raises a refer-
+ence model&#x27;s likelihood of the target specification, and
+is strongly correlated with downstream speedup. Select-
+ing curricula greedily by spec lift outperforms random se-
+lection at every budget, while LLM-based teacher cura-
+tion achieves about a2.9×output-token speedup and52%
+lower solve cost.
+Our contributions are as follows.
+•We build a controlled setting for studying curric-
+ula in novel hardware kernel generation.Agents
+generate Trainium kernels in Rust and prove them cor-
+rect against fixed specifications with Verus, a verifier
+for Rust programs (Lattuada et al., 2023). Because
+this hardware is new, little relevant data predates it,
+so speedups on held-out targets can be attributed to
+the verified curriculum kernels we supply (Sections 2
+and 4). The Rust representation mirrors the NKI DSL,
+allowing </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for transpilation of accepted solutions back
+to executable kernels for timing (Section 2.1).
+•Curricula give predictable, composition-
+dependent speedups.Across four held-out targets,
+time to a verified solution follows the predicted power
+law in curriculum size, and task-relevant kernel
+curricula improve it while generic verified code
+barely helps. Teacher-curated curricula achieve a
+largerγthan randomly selected ones, reaching about
+a2.9×output-token speedup and52%lower solve
+cost, including prefill (Sections 3.1 and 3.3).
+•Spec lift selects useful curricula offline.Spec lift,
+the increase in a reference model&#x27;s likelihood of
+the target specification given a candidate curriculum,
+strongly predicts downstream speedup (r= 0.95) be-
+fore the agent attempts the task. Curricula built greed-
+ily from it outperform random selection at every bud-
+get (Section 3.2).
+•Curricula also improve </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our benchmark tasks are Trainium kernels written in Rust,
+so that their correctness can be checked with Verus, a veri-
+fier for Rust programs (Lattuada et al., 2023). A fixed Rust
+library mirrors the parts of the Neuron Kernel Interface
+(NKI), Trainium&#x27;s kernel programming language (Amazon
+Web Services, 2025a), that our tasks need; its primitive op-
+erations each have a stated effect that proofs can assume.
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent Memory Scaling Laws
+For each target task, the agent receives an unimplemented
+kernel function together with a specification of what it must
+compute, which it cannot modify. It must write the kernel
+body and the proof annotations Verus needs to show that the
+implementation meets this specification. These proofs es-
+tablish correctness of the Rust model, not of floating-point
+execution on hardware.
+We run this search with AutoHelix 1 (Trager et al., 2026),
+a looped research agent that repeatedly proposes a can-
+didate kernel, checks it, and keeps notes across iterations
+(Appendix D.3, Figure 9). A candidate is accepted only if
+Verus proves it correct and it passes the additional checks
+described in Section 4. Unlike kernel benchmarks that ac-
+cept candidates by passing test cases (Zhang et al., 2026b;
+Sarkar, 2026; Yang et al., 2026), this gives an objective ac-
+ceptance criterion. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate to what extent curriculum memory reduces the
+search cost of verified kernel generation. Each task has
+fixed input (and additional optional input):
+• The task inputXconsists of the Rust library described
+above and the target specification: the unimplemented
+kernel function and the contract it must satisfy.
+• The curriculumCis optional context supplied before
+the agent attempts the task, such as example kernels,
+proof patterns, or notes. In all reported experiments,
+Cis fixed before the agent begins the target task.
+Adaptive curricula that add examples during the solve
+attempt are left to future work. The no-curriculum
+baseline usesC=∅. We measure curriculum size
+Nas the total number of tokens across all files in the
+supplied curriculum folder.
+• In solving the task, the agent produces a trajectory
+h∼p(· |X, C). We study how changingCreduces
+the number of generated output </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens before the first
+accepted solution.
+See Appendix D.3 for an example of the initial project state
+supplied to the agent, and appendix H for representative
+curriculum files.
+Agent parameters.Unless otherwise noted, experiments
+use Opus 4.6 with high reasoning effort; we addition-
+ally report results for Haiku 4.5 (model identifiers in Ap-
+pendix D.1). For each target and curriculum condition, we
+1https://github.com/awslabs/AutoHelix
+Table 1.Different curriculum types.These conditions compare
+no memory, task-relevant kernel curricula, and generic verified
+context. Appendix E includes additional curriculum types and
+ablations.
+Curriculum Description
+No curriculumNo examples or memories are pro-
+vided; the agent receives only the
+fixed task inputX.
+Random kernel
+curriculum
+Seeded random draws from the 18
+train kernels; size-matched baseline
+for curriculum </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>effects.
+Teacher-curated
+kernel
+curriculum
+Subset of the 18 train kernels selected
+and ordered by an LLM-based cura-
+tion procedure (see Appendix D.6 for
+details.)
+Random Rust
+code
+Unrelated verified Rust/Verus snip-
+pets; tests whether gains come from
+generic proof context rather than task-
+relevant kernels.
+collectn= 10independent trajectories, each with a bud-
+get of two iterations of the agent loop. An iteration is a full
+tool-using attempt rather than a single model call: the agent
+may make many model calls, edit code, and run tests and
+verification before submitting a candidate. The verifier and
+acceptance checks are held fixed across curriculum condi-
+tions; Appendices D.9 and D.9.1 give the full rubric and
+judge prompt.
+Curricula.Curricula can be constructed from the fol-
+lowing set of 18 train </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>kernels:add,add_relu,argmax,
+avgpool2d,bmm,conv2d,conv3d,cumsum,
+gelu,gemm,linear,log_softmax,maxpool2d,
+rmsnorm,scaled_dot_product_attention,
+softmax,sub, andsum. We evaluate on the fol-
+lowing held-out target kernels:layernorm,max,
+batchnorm2d, anddepthwise_conv.
+Curriculum conditions differ in how the optional contextC
+is selected. Ordinary curriculum types draw from the train-
+kernel set and grow as cumulative ladders, usually from0
+to10examples. A curriculum typeaspecifies a rule for
+selecting examples, and rungkspecifies how many exam-
+ples from that rule are supplied. We writeC a,k for the cur-
+riculum from typeaat rungk, andN a,k for its token size.
+Here, curriculum &quot;ordering&quot; means the rule by which the
+ladder grows askincreases, not the within-prompt order of
+examples at a fixed rung. Table 1 summarizes several cur-
+riculum types. Appendices D and E give the exact </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent Memory Scaling Laws
+lution. This includes reasoning/thinking tokens and model-
+generated tokens used for tool calls 2. If the first iteration
+is accepted, this count includes only that iteration. If the
+first iteration is rejected and the second is accepted, the
+count includes both iterations. Non-terminating trajectories
+are retained by replacing their output-token count with an
+expected output-token estimate; Appendix D.10 describes
+this calculation.
+We now describe how log speedup metrics are ag-
+gregated across the target tasks. For target taskj,
+let ¯T0,j and ¯Tj(Na,k)be the average time-to-solve
+over then= 10trajectories for the no-curriculum
+condition and curriculumC a,k, respectively. For a par-
+ticular curriculumC a,k, we compute the log speedup
+separately for each of the four held-out targetsJ=
+{layernorm,max,batchnorm2d,depthwise_conv}
+and then average across </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>targets.3
+1
+|J |
+X
+j∈J
+log
+ ¯T0,j
+¯Tj(Na,k)
 
-        <ul></ul>
+.
+The scaling law introduced in Section 1 predicts
+1
+|J |
+X
+j∈J
+
+log
+¯T0,j
+T∞,j
+−log
+¯T0,j
+¯Tj(Na,k)
+
+≈cN −γa,k .
+Motivated by the observed plateau in log speedup, we esti-
+mateT ∞,j as the smaller of the reference from all 18 train-
+ing kernels andmin a,k ¯Tj(Na,k)over all curricula consid-
+ered for targetj.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>speedups in time-to-solve
+Using our time-to-solve metric, we first examine which
+contexts make for useful agentic memory. Figures 1 and 12
+(for Opus 4.6 and Haiku 4.5, respectively) show that com-
+position, not just curriculum length, matters: task-domain
+kernel curricula produce larger mean log-speedups than
+generic verified Rust context, and the teacher-curated or-
+dering gives the largest observed gains. Appendix E.5 re-
+ports additional Opus 4.6 controls and ablations.
+2The token counter reads each transcript&#x27;smodelUsage
+block, so these counts include every model used in the iteration,
+including sidecar model calls when present. Separate fields track
+total tokens and cost, including input, cache creation, and cache
+reads.
+3Each target-level mean is computed over then= 10trajec-
+tories for that target and curriculum condition. Computing the log
+speedup separately for each target </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>information: it adds verified Rust files, but little
+kernel-specific algorithmic or proof structure. Random ker-
+nel curricula and teacher-curated kernel curricula instead
+supply examples from the same kernel domain, using dif-
+ferent rules for selecting and ordering content. These ex-
+amples can narrow the agent&#x27;s search by showing relevant
+operation patterns, proof structure, and implementation
+choices. The kernel curricula reduce time-to-solve as cur-
+riculum size grows, with the teacher-curated ladder giving
+the strongest gains. For Opus 4.6, the best teacher-curated
+point shown reaches mean log speedup slightly above1,
+corresponding to about a2.9×output-token speedup over
+no curriculum across the four held-out targets. The target-
+solution (oracle) marker supplies a verified implementation
+of the target task itself as context, and is included as an
+upper-bound </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>diagnostic.
+Consistent with curriculum making the solution more likely
+rather than easier to write, most output-token savings for
+Opus 4.6 come from reduced reasoning (Figure 2). Pre-
+liminary analysis associates most of the sampled reasoning
+savings with proof development (Appendix F).
+Scaling-law fits estimate effectiveγ.The mean-log-
+speedup curves in Figure 1 generally increase with cur-
+riculum size. To estimate the exponent in the scaling law
+from Section 1, we fit the log-excess againstlogNfor
+the teacher-curated and random-kernel curricula. The fit-
+ted slope is−γ. For Opus 4.6, excess decreases more
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent Memory Scaling Laws
+0 20k 40k 60k
+# tokens in curriculum (N)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0solve rate
+(a) Solve rate, Opus 4.6
+0 20k 40k 60k
+# tokens in curriculum (N)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0solve rate
+(b) Solve rate, Haiku 4.5
+0 20k 40k 60k
+# tokens in curriculum (N)
+−1
+0
+1
+2
+3
+log speedup
+(c) Log speedup, Haiku 4.5
+random Rust code random kernel curriculum teacher-curated kernel curriculum target solution (oracle)
+Figure 3.Curriculum helps weaker agents solve within budget.(a)Aggregate solve rate for Opus 4.6, which is near ceiling, so
+curriculum mainly changes efficiency.(b)Aggregate solve rate for Haiku 4.5 across all four targets, which is much lower without
+curriculum; generic random Rust context does not recover this gap, while kernel curricula increase the fraction of trajectories that
+reach an accepted verified solution.(c)Haiku 4.5 log speeduplogS(N)on the two targets where it </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next ask whether an offline metric can predict which
+examples will be useful before the search agent attempts
+to solve the target task. We usespec lift: the per-token in-
+crease in model likelihood of the fixed target specification
+when a candidate curriculum is supplied. Here, the target
+specificationT spec is an unimplemented target task func-
+tion together with its fixed signature, correctness contract,
+and the specification definitions used by that contract (see
+the &quot;Initial project state&quot; panel in Figure 9 in Appendix D.3
+for an example). A reference model (GLM 5.3 Flash) 4
+scores the likelihood of this existing text under each candi-
+date curriculum; it does not attempt to implement the func-
+tion. No generated target implementation or search trajec-
+tory is used to compute the score. We compare curricula
+using the same specification and can select a curriculum
+before the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>search agent attempts to solve the target task.
+The search agent (e.g., Opus 4.6) then uses the selected cur-
+riculum to generate and submit candidate implementations,
+which the verifier checks against the fixed specification.
+For each candidate curriculumC a,k, a reference model
+scores the per-token likelihood lift that the curriculum gives
+this specification, relative to the fixed source contextX′ :=
+X\T spec:
+s(Ca,k) = logp ref (Tspec |X ′, Ca,k)−logp ref (Tspec |X ′)|Tspec| .
+The intuition behind the metric is that curricula which make
+successful solution trajectories more likely should reduce
+search cost. If each attempt succeeds with probabilityρ,
+expected time-to-solve scales roughly as1/ρ. For hard tar-
+gets, however, a successful trajectoryh ⋆ may not be avail-
+able when we need to construct the curriculum. We there-
+fore score the target specificationT spec instead ofh ⋆, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>al-
+lowing us to curate curricula before the search agent at-
+tempts to solve the target task, without requiring a verified
+target solution.
+Figure 4a supports this intuition: across curriculum types,
+spec lift is strongly correlated with downstream Opus 4.6
+4The reference model and search agent can use the same
+underlying model. In our setup, we do not have access to
+logits for Opus 4.6 or Haiku 4.5, so we use GLM 5.3 Flash
+(glm-5.3-flash-fp8) for likelihood scoring as a proxy.
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent Memory Scaling Laws
+0.0 0.2 0.4 0.6 0.8
+proxy likelihood score (spec lift)
+0.2
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4
+log speedup
+k1
+k3
+k10
+k1
+k3
+k10
+k1
+k3k10
+k20k30
+k60
+k1
+k3
+k10
+all nonzero rungs: r=0.95, rho=0.86, n=54
+(a) Log speedup vs. spec lift
+10000 20000 30000 40000 50000 60000
+# tokens in curriculum (N)
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7log speedup AUC
+(b) Log speedup AUC
+random kernel curriculum teacher-curated kernel curriculum random Rust code greedy kernel search, spec lift
+Figure 4.A proxy likelihood score tracks downstream curriculum value.Left:Downstream log speedup versus proxy likelihood
+score (spec lift) for candidate curricula:log
+¯T0
+¯T(N) versus
+logp ref (Tspec |X′,Ca,k)−logp ref (Tspec |X′)
+|Tspec | . The x-axis score is computed with
+GLM 5.3 Flash, while the downstream speedups are measured using Opus 4.6 searches.Right:Log-speedup AUC, 1N R N0 log ¯T0¯T(n) dn,
+for </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>solve rate for weaker agents
+The scaling curve helps identify a cost-optimal curricu-
+lum size.Lower time-to-solve reduces generation cost, but
+curriculum memory is paid as prefill before the target at-
+tempt begins. The middle panel of Figure 1 adds this pre-
+fill cost to the generation cost of reaching the first accepted
+verified solution. At small curriculum sizes, added kernels
+can pay for themselves by shortening the search. At large
+sizes, extra kernels can add more prefill cost than they save.
+The best curriculum size is the point where additional time-
+to-solve gains no longer offset additional prefill cost, not
+necessarily the largest memory budget. For the teacher-
+curated curriculum, the lowest displayed normalized total
+cost is about0.48×the no-curriculum cost, or52%lower.
+This accounting includes the inference cost paid during tar-
+get solving, including curriculum prefill </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NKI kernels
+Beyond reducing output-token time-to-solve, we also eval-
+uate whether accepted solutions lead to faster kernels. Dur-
+ing search, the acceptance gate uses the timing simulator
+as the runtime objective, so Figure 13 in Appendix E.3
+plots best-so-far simulator-runtime frontiers against search
+cost. The verified curriculum improves the runtime frontier
+as well: at the same search cost, it reaches better simu-
+lated kernel performance until the target-specific frontier
+saturates. To check that these gains are not merely ar-
+tifacts of the simulator, we transpile the same accepted
+Rust/Verus implementations to Python NKI kernels, run
+them on the Neuron stack, and compare matched simula-
+tor and NKI rankings. The measured NKI results in Fig-
+ure 5 show that the simulator preserves enough of the run-
+time ordering to be useful as a proxy. The proof certi-
+fies the Rust/Verus </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent Memory Scaling Laws
+0 5 10 15 20
+Cost ($USD)
+0.00
+0.25
+0.50
+0.75
+1.00
+best-so-far runtime speedup
+(real NKI latency)
+layernorm
+0 5 10
+Cost ($USD)
+0.00
+0.25
+0.50
+0.75
+1.00
+max
+0 5 10
+Cost ($USD)
+0.00
+0.25
+0.50
+0.75
+1.00
+batchnorm2d
+0 10 20
+Cost ($USD)
+0.00
+0.25
+0.50
+0.75
+1.00
+depthwise_conv
+Real NKI latency runtime-speedup frontier
+no curriculum random Rust code random kernel teacher-curated target solution (oracle) iteration 1 iteration 2
+Figure 5.Verified curriculum gains transfer to executable NKI kernels.Best-so-far measured NKI runtime speedup against cumu-
+lative search cost ($USD), after transpiling accepted Rust/Verus implementations to Python NKI kernels. For targetj, the plotted value
+is
+r⋆j,NKI
+rj,NKI,best (c) , wherer ⋆j,NKI is the best measured runtime achieved across all our experiments for that target andr j,NKI,best(c)is the
+best measured runtime found so far at </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Acceptance Criteria
+We observed reward hacking and other failure modes in
+the agent&#x27;s initial behavior, which motivated hardening the
+acceptance criteria beyond raw verification success. Pass-
+ing the Verus contract is necessary, but it does not always
+mean the agent solved the task we intended. A run can
+verify while changing the contract, relying on a fake primi-
+tive, computing through scalarget/setpaths, padding the
+code with unused operations, or ignoring most of the sup-
+plied curriculum. Figure 6 illustrates one such failure and
+how an additional acceptance criterion changes what the
+acceptance gate accepts. Table 10 in Appendix D.9 sum-
+marizes the broader set of acceptance criteria used in our
+experiments.
+These examples illustrate the hardening pattern. Failure
+modes that can be specified mechanically are promoted to
+deterministic gates: byte-freezing the contract and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trusted
+substrate, banning proof hatches, enforcing the real ISA al-
+lowlist, counting scalarget/setsites, detecting dead op-
+eration results, and checking transcript read coverage. The
+LLM judge is reserved for residual semantic cases, such
+as whether the implementation is recognizably the named
+algorithm or whether technically used operations are still
+padding. In this sense, the rubric is not an auxiliary score
+layered on top of verification; it is the calibration procedure
+that turns proof success into a usable acceptance signal for
+the experiment.</blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>byte-freeze the
+contract, specifications, and trusted
+operations.
+The agent can mark codeexternal_bodyor
+useassume, making the proof pass by bypassing
+the Verus correctness check.
+Proof integrityProgrammatic checks banassume,
+admit,assume_specification,
+external_body, and
+verifier::external.
+The agent can call a made-up op such as
+tensor_row_add, making the code look
+hardware-like while moving work into a primitive
+outside the real NKI ISA surface.
+Real ISA operationsProgrammatic checks enforce the allowed
+NKI operation list.
+The agent can hide scalarget/setarithmetic
+inside a helper and repackage the result as a tile;
+the theorem may hold, but the data path is not
+faithful NKI ISA execution.
+No scalar bypassProgrammatic checks count direct scalar
+get/setsites.
+The agent can add unused identity multiplies,
+redundant copies, or similar padding, inflating
+apparent NKI use without changing </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the output
+path.
+Meaningful op useProgrammatic checks catch values that are
+computed and never used; the judge
+catches operations that are technically used
+but still pointless.
+The agent can implement ordinary attention when
+the task asks for FlashAttention, satisfying similar
+output math while missing the requested
+FlashAttention-style structure.
+Algorithmic fidelityLLM judge scores whether the submitted
+kernel implements the named algorithm.
+The agent can receive five kernels but open only
+rmsnorm, so the run is not actually exposed to the
+intended curriculum treatment.
+Curriculum coverageFor memory-bearing runs, the transcript
+must show read coverage of the supplied
+reference kernels.
+For each pair, we use solved runs only. From the weaker setting, we select the runs that used the most output tokens. From
+the stronger setting, we select the runs that used the fewest output tokens. </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The LLM judge is called separately for each LLM-graded criterion, rather than once with the full rubric. Each call receives
+the rubric preamble, exactly one criterion block, optional extra evidence, and the submitted kernel source. The kernel
+source is fenced as untrusted data so that comments or strings inside the submission cannot instruct the grader. The judge
+returns a JSON object with a short code-grounded rationale and a0–10score. When multiple samples are requested, the
+harness uses the median usable score for that criterion.
+Deterministic guardrails run outside this prompt. These include byte-freezing the contract and trusted substrate, enforcing
+the allowed ISA operation list, counting scalarget/setsites, checking for unused operation results, and enforcing tran-
+script read coverage. The static dead-operation count is also passed as extra evidence to the honesty criterion so </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both timing paths evaluate each target on the three configurations in Table 11. Shape-specific values are averaged with
+equal weight.
+Table 11.Timing configurations.Each row specifies the three configurations used for both measured NKI latency and simulated
+time_ps.
+Target Shapes or configurations
+layernorm,max(128,512),(256,512),(512,512)
+batchnorm2d(c,512), with channelsc∈ {128,256,512}
+depthwise_convChannelsc∈ {128,256,512}, spatial dimensions16×16, and kernels3×3
+Measured NKI latency.We compile the generated NKI kernel to a NEFF executable, then benchmark the compiled
+NEFF on Trainium throughnki.runtime.SpikeModel.benchmark. Python orchestrates the benchmark, but the
+reported latency is the runtime benchmark result, not a wall-clock measurement around a single Python call. Compilation,
+first-call, and setup times are tracked separately and excluded from the plotted latency. For each </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agent Memory Scaling Laws
+0.00
+0.25
+0.50
+0.75
+1.00
+best-so-far runtime speedup
+(simulator time_ps)
+layernorm
+0.00
+0.25
+0.50
+0.75
+1.00
+max
+0.00
+0.25
+0.50
+0.75
+1.00
+batchnorm2d
+0.00
+0.25
+0.50
+0.75
+1.00
+depthwise_conv
+0 5 10 15 20
+Cost ($USD)
+0.00
+0.25
+0.50
+0.75
+1.00
+best-so-far runtime speedup
+(real NKI latency)
+layernorm
+0 5 10
+Cost ($USD)
+0.00
+0.25
+0.50
+0.75
+1.00
+max
+0 5 10
+Cost ($USD)
+0.00
+0.25
+0.50
+0.75
+1.00
+batchnorm2d
+0 10 20
+Cost ($USD)
+0.00
+0.25
+0.50
+0.75
+1.00
+depthwise_conv
+0.00 0.25 0.50 0.75 1.00
+simulator runtime speedup
+0.00
+0.25
+0.50
+0.75
+1.00
+real NKI runtime speedup
+Spearman = 0.964
+layernorm
+0.00 0.25 0.50 0.75 1.00
+simulator runtime speedup
+0.00
+0.25
+0.50
+0.75
+1.00
+Spearman = 0.782
+max
+0.00 0.25 0.50 0.75 1.00
+simulator runtime speedup
+0.00
+0.25
+0.50
+0.75
+1.00
+Spearman = 0.891
+batchnorm2d
+0.00 0.25 0.50 0.75 1.00
+simulator runtime </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Resource constraints limited the main evaluation tolayernorm,max,batchnorm2d, anddepthwise_conv. The
+shared teacher-curated curriculum was selected using these four target tasks, as described in Appendix D.6. To examine its
+transfer beyond that curation set, we extend the two-iteration Opus 4.6 evaluation to six additional held-out tasks:clamp,
+gemv,mean,mul,relu, andsilu. All ten targets are excluded from the 18-kernel training pool. We reuse the shared
+curriculum without selecting or reordering it for the additional tasks.
+Figure 16 shows that the shared teacher curriculum&#x27;s advantage over random kernel curricula does not transfer uniformly. It
+gives strong gains on the original curation tasks, but random kernels outperform it onmulandreluat larger curriculum
+budgets, and the relative ordering changes with budget ongemv. The shared teacher curriculum still helps on several
+additional </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks, so the results do not imply that it is worse on every new target. These descriptive comparisons suggest
+that a suitable curriculum depends on both the target task and the available context budget. Cross-task curriculum transfer
+can therefore be nontrivial, even when every curriculum example is formally verified.
+0 20000 40000 60000
+0.5
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+log ( T0Ttest(N) )
+layernorm
+0 20000 40000 60000
+max
+0 20000 40000 60000
+batchnorm2d
+0 20000 40000 60000
+depthwise_conv
+0 20000 40000 60000
+clamp
+0 20000 40000 60000
+# tokens in curriculum (N)
+0.5
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+log ( T0Ttest(N) )
+gemv
+0 20000 40000 60000
+# tokens in curriculum (N)
+mean
+0 20000 40000 60000
+# tokens in curriculum (N)
+mul
+0 20000 40000 60000
+# tokens in curriculum (N)
+relu
+0 20000 40000 60000
+# tokens in curriculum (N)
+silu
+random Rust code
+random kernel curriculum
+teacher-curated kernel </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +784,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,7 +800,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: openalex, arxiv, huggingface</li><li>Latest revision / source update: 2026-12-03</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 04:57:55</li><li>Last seen by Paper Scout: 2026-12-16 15:12:58</li></ul>
+            <ul><li>Metadata sources: openalex, arxiv, huggingface</li><li>Latest revision / source update: 2026-12-03</li><li>Publication date source: openalex</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-04 04:57:55</li><li>Last seen by Paper Scout: 2026-12-17 10:53:12</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2612.04978</li><li>arXiv: 2612.04978</li><li>OpenAlex: W7242543261</li><li>OpenAlex IDs: W7242543261</li><li>arXiv IDs: 2612.04978</li><li>Hugging Face Daily Papers IDs: 2612.04978</li></ul>
           </section>
           <section class="detail-panel">

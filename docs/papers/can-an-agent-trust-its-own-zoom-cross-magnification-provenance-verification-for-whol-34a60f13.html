@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Can an Agent Trust Its Own Zoom? Cross-Magnification Provenance Verification for Whole-Slide Images</h1>
           <p class="hero-copy">Yan Wang, Yiran Song, Zizhuo Gong, Jianxiang Qi, Zhongxing Xu, Lingfei Qian, Minquan Lin</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,466 @@
             <p>Visual agents navigate whole-slide images through magnified observations associated with claimed locations. However, a visually plausible observation does not necessarily originate from its claimed location, particularly across magnifications and in regions with similar tissue structures. We formulate cross-magnific...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents an important, clearly formulated problem in digital pathology visual agents, supported by a massive benchmark, a sound training-free methodology, thorough ablations, and candid analyses of external generalization bottlenecks. The study design, controls, and reporting adhere to high scientific standards.</p>
+      <p>The authors clearly document key limitations, including degraded retrieval recall and wide localization residual tails under domain shift (CAMELYON16), sensitivity to calibration thresholds, and variable downstream benefits in visual agent pipelines.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:15:14.332197+00:00.</p>
+        <p>Coverage: 42841 of 42841 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Visual agents navigate whole-slide images through magni-
+fied observations associated with claimed locations. How-
+ever, a visually plausible observation does not necessar-
+ily originate from its claimed location, particularly across
+magnifications and in regions with similar tissue structures.
+We formulatecross-magnification provenance verification
+(CMPV)to evaluate whether visual evidence supports a
+claimed spatial association, recover the source when pos-
+sible, and abstain when evidence is insufficient. We intro-
+ducePyraFault, a benchmark of 3.06 million coordinate-
+supervised examples from 2,200 cases across five TCGA co-
+horts, covering within-context substitutions, absent-source
+faults, and geometric perturbations. We further propose
+ZoomTrace, a claim-independent verifier that estimates the
+observation&#x27;s source before evaluating its agreement with
+the claimed location. It </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>combines physical-scale alignment,
+visual retrieval, geometric refinement, and reliability es-
+timation using spatially disjoint competing matches. On
+503,320 test examples, ZoomTrace achieves 0.969 AUPRC
+and 0.987 AUROC, compared with 0.789 and 0.903 for Effi-
+cient LoFTR. Further evaluations reveal trade-offs in relia-
+bility estimation and limitations in vision-language models,
+cross-dataset retrieval, and calibration. Integrating Zoom-
+Trace into visual agent tool paths reduces exposure to cor-
+rupted observations and silent failures, while downstream
+accuracy improvements depend on the agent and verifica-
+tion threshold. Our code and data are released at GitHub1.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>may be absent.Repeated tis-
+sue structures support competing locations, connecting
+provenance verification to ambiguity in visual place recog-
+nition [22, 35].Sources may lie outside the context, else-
+where on the same slide or on another slide, even when an
+in-context match appears plausible. Therefore, verification
+must assess spatial agreement and permit abstention when
+evidence is insufficient.
+We formulatecross-magnification provenance verifica-
+tion (CMPV): given a magnified query, lower-magnification
+context, and claimed location, evaluate the spatial claim, re-
+cover the source within the context when possible, and ab-
+stain under uncertainty.PyraFaultprovides 3.06 million ex-
+amples from 2,200 cases across five TCGA cohorts. Pyra-
+mid coordinates and slide identities establish true sources
+independently of claims. PyraFault includes controlled
+provenance faults, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tion
+Inputs and supervision.LetCbe a context image cov-
+ering a slide regionB c at physical resolutionm c, measured
+in micrometers per pixel. A queryQis acquired at finer
+resolutionm q &lt; mc and is claimed to originate from box
+ℓ. The verifier receives(C, Q, ℓ, Bc, mc, mq). The bench-
+mark additionally records the true source slide and boxB ∗,
+which are not available to the verifier. A correct claim iden-
+tifies the true source; a provenance fault changes the source
+while retaining the claim. Image perturbations are recorded
+separately and do not change the underlying source label.
+The context and its coordinate frame are trusted; actual
+query extraction coordinates are unavailable. Source recov-
+ery is defined only for sources inside the context.
+Independent source estimation.A verifier estimates a
+source box bBand reliabilityrfrom the images:
+( bB, r) =f(C, Q;Bc, mc, mq).(1)
+The </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>claimed boxℓis excluded because its correctness is be-
+ing evaluated. Estimating the source independently allows
+the verifier to identify spatial mismatches and recover an
+alternative source when one exists within the context.
+Selective decisions.For an estimated box, define its dis-
+crepancy from the claim as
+d( bB, ℓ) =∥c( bB)−c(ℓ)∥ 2
+wq
+,(2)
+wherec(·)denotes the box center andw q is the query foot-
+print width in the slide coordinate frame. A reliability
+thresholdτand spatial toleranceδproduce the decision
+a=
+
+
+
+unverifiable, r &lt; τ,
+verified, r≥τ, bB̸=∅, d≤δ,
+mismatched,otherwise.
+(3)
+A missing estimate withr≥τyields a mismatch, while
+r &lt; τyields abstention. The ground truth remains binary;
+unverifiabledenotes the model&#x27;s decision to abstain. For
+a mismatched query localized within the context, the esti-
+mated box also supports source correction.
+Calibration.Each method fitsδto </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the 99th percentile of
+clean localization residuals and selects the lowest candidate
+τthat verifies at most 1% of incorrect calibration claims.
+Thresholds remain fixed on test. Supplementary Section A
+gives threshold enumeration and edge cases.
+Table 1. The five-cohort PyraFault release. Splits are assigned by
+case. Examples represent query–claim pairs.
+Property Count or setting
+TCGA cohorts / organ groups 5 / 4
+Cases 2,200
+Total examples 3,057,732
+Development / calibration 2,076,456 / 477,956
+Test 503,320
+Cases: development / calibration / test 1,540 / 330 / 330
+Context image2048 2 at2.0µm/px
+Query image512 2 at0.5µm/px</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PyraFault uses TCGA-LUAD, LUSC, LGG, BLCA, and
+UCEC [24], spanning four organ groups. Image-pyramid
+coordinates and slide identity determine the true source in-
+dependently of the claim. Faults retain the requested loca-
+tion while substituting the source. Cases are separated into
+development, calibration, and test splits (Table 1), prevent-
+ing case leakage. A512 2 query at0.5µm/px has a128 2
+footprint in a2048 2 context at2.0µm/px.
+Provenance faults.Threewithin-contextfaults permit lo-
+cal source recovery: adjacent drift (0.25–6 query widths),
+random within-context substitution, and hard within-
+context substitution mined for appearance similarity using
+frozen features. Substitutions use nonoverlapping alterna-
+tives. Fourabsent-sourcefaults use ordinary or appearance-
+mined hard alternatives outside the context on the same
+slide, or on another slide. Together with clean pairs, </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ZoomTrace estimates the source and reliability before con-
+sulting the claim (Figure 2), using frozen visual models.
+Physical-scale alignment.A query with side lengthH q
+occupiesh=H qmq/mc context pixels. We downsample
+it to this footprint before retrieval and matching. At the
+Verified
+r ≥ τ, boxes agree
+Mismatched
+r ≥ τ, otherwise
+Unverifiable
+r &lt; τ
+(a) Source discovery
+query Q · 0.5 µm/px
+scale alignment
+512² → 128²
+̄Q · 2.0 µm/px
+context C · 2.0 µm/px
+frozen UNI retrieval · top K = 10
+LoFTR + RANSAC
+(b) Competing spatial hypotheses
+Best match
+refined → ̂B
+Overlapping
+excluded from rivals
+Disjoint rival
+sets r
+r = max (0, 1 − srivalsbest)
+a margin against alternatives, not a match score
+(c) Provenance verification
+ℓ
+claim enters only here
+compare
+selective decision
+̂B, r
+ℓ is not an input to (a) or (b)
+Figure 2.Claim-independent source estimation and verification in ZoomTrace.(a) The </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>providing an initialization for geometric refinement.
+Cosine similarity between frozen UNI descriptors of the
+aligned query and each window ranks candidates. The top
+ten windows form the candidate setK. Context descriptors
+can be reused for subsequent queries from the same refer-
+ence. For the evaluated context geometry, the bank contains
+961 windows; only the ten retrieved candidates undergo ge-
+ometric matching. This separates a reusable representation
+of the context from query-specific correspondence estima-
+tion. The retrieval grid covers the context independently of
+the claimed location.
+Geometric refinement.For each retrieved window,
+LoFTR [29] establishes correspondences with the aligned
+query using frozen outdoor-pretrained weights. We fit a
+homography from window coordinates to query coordi-
+nates using RANSAC with a three-pixel threshold and score
+the candidate by its inlier </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fractions j. We selectj ∗ =
+arg maxj∈K sj. If the winning window has origino j∗ and
+the fitted homography has translation entriestj∗, the refined
+box has origino j∗ −t j∗ and retains the aligned query&#x27;s side
+lengthh. The subtraction follows the window-to-query di-
+rection of the fitted transform. We round the refined origin
+to context pixels and map the box into slide coordinates us-
+ing the known context origin and pixel-to-slide scale. A
+failed homography returns no source box.
+Reliability from competing sources.A strong geometric
+match is less informative when another location fits almost
+equally well. We compare the winner against candidates
+with nonoverlapping windows:
+R={j∈ K:W j ∩W j∗ =∅}.(4)
+Fors j∗ &gt;0and a nonempty rival set, reliability is
+r= max
 
-        <ul></ul>
+0,1− maxj∈R sj
+sj∗
+
+.(5)
+We assign zero reliability when the winning score is zero.
+With a positive score but no disjoint </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieved rival, the im-
+plementation assignsr= 1. Reliability therefore measures
+separation within the retrieved candidate set. The rival set is
+defined against the winning retrieval window; its members
+can overlap one another.
+Overlapping windows can represent the same source at
+shifted origins. Excluding them focuses the margin on
+competition between spatially distinct locations: a disjoint
+candidate with a similar score lowers reliability. Equa-
+tion 5 reuses the geometric matching scores, requiring no
+additional matcher calls or learned confidence model. The
+claimed box enters only in Eq. 3, which combines reliability
+with spatial agreement. A reliable estimate away from the
+claim supplies both a mismatch decision and a local source
+correction. Low reliability defers the decision even when
+the estimate overlaps the claim.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup and metrics.We evaluate nine frozen-model
+verifiers on all 503,320 test pairs: ZoomTrace; Ef-
+ficient LoFTR [30], SuperPoint + LightGlue [9, 20],
+MatchAnything–ELoFTR [14], RoMa [10], and MINIMA–
+LightGlue [27]; retrieval uncertainty methods SUE [35]
+and Statistical Uncertainty [22]; and NCC [17]. All share
+claim-independent estimation and calibration; a direct claim
+scorer is added in Section 6.2. For continuous discrimina-
+tion,
+v=rIoU( bB, ℓ), v= 0if bB=∅.(6)
+AUPRC (average precision) and AUROC use all pairs, in-
+cluding abstentions, with correct claims positive. Decision
+coverage is the non-abstaining fraction; balanced accuracy
+(BA) is conditional on that subset. Localization uses me-
+dian source IoU and the number of returned in-context es-
+timates, independently of abstention. Protocols are in Sup-
+plement A.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ures
+Discrimination and source recovery.ZoomTrace com-
+bines strong claim discrimination with broad source recov-
+ery (Table 2). It achieves AUPRC 0.969 and AUROC 0.987,
+versus 0.789 and 0.903 for Efficient LoFTR. Median source
+IoU is 0.799 over all 251,660 in-context examples; Effi-
+cient LoFTR reaches 0.962 on 208,334 estimates. Recov-
+ery recall instead counts missing estimates as failures on
+all 188,745 incorrect claims with in-context sources. At
+IoU≥0.5, ZoomTrace recovers 97.26%, versus 82.75% for
+Efficient LoFTR (Supplement C.3). On 210,647 shared es-
+timates, ZoomTrace also leads in discrimination: AUPRC
+0.976 versus 0.926 and AUROC 0.987 versus 0.977 (Sup-
+plement C.2).
+Selective decisions.At independently calibrated operat-
+ing points, ZoomTrace has BA 0.985 at 34.39% coverage;
+Efficient LoFTR has BA 0.998 at 36.14%. Figure 3 com-
+pares equal-sized subsets ranked by each </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scale and geometric localization.Scale alignment and
+geometric refinement both improve source localization and
+claim discrimination. Removing scale alignment reduces
+AUPRC to 0.201 and median IoU to zero (Table 4). Remov-
+ing geometric refinement reduces these metrics to 0.920 and
+0.590: returning a retrieved window restricts the estimate to
+the candidate grid.
+Candidate diversity and residual tails.WithK= 1,
+retrieval remains active and median IoU is 0.787, but clean
+residual p99 increases from 0.387 to 5.464 query widths.
+The resulting tolerance and reliability calibration yield zero
+test coverage despite AUPRC 0.932. Fixingδto the full
+model&#x27;s value givesK= 1full-coverage BA 0.958 versus
+Table 2. CMPV on 503,320 test examples. Bold/underlined values denote best/second-best per metric; coverage and counts are unranked.
+AUPRC/AUROC use continuous scores; BA is conditional on answering. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>IoU is median source overlap overN loc returned in-context
+estimates. R@.5 is the fraction of all 188,745 incorrect in-context claims localized at IoU≥0.5, counting missing estimates as failures
+regardless of abstention. SUE and Statistical Uncertainty share retrieval. For the claim-conditioned baseline, R@.5 reflects overlap of
+the unchanged claimed box with the true source, not independent recovery. Dashes mark undefined BA and inapplicable independent
+localization. Full coverage for LightGlue/MINIMA includes missing-box mismatches (Supplement C.4).
+Method AUPRC↑AUROC↑Coverage BA↑IoU↑N loc R@.5↑
+ZoomTrace (ours) 0.96860.9872 0.3439 0.9847 0.7987 251,6600.9726
+Efficient LoFTR 0.7885 0.9026 0.3614 0.9977 0.9616 208,334 0.8275
+SUE 0.6999 0.8672 0.0122 0.5127 0.5022 251,660 0.5034
+Statistical Uncertainty 0.6487 0.8630 0.0109 0.5295 0.5022 251,660 0.5034
+NCC 0.5940 0.7589 0.0099 0.5008 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>aggregate discrimination, while dis-
+joint competition gives more uniform coverage across geo-
+metric perturbations. We compare three reliability rules on
+identical source estimates: the winning inlier fraction, its
+normalized margin over the strongest other candidate, and
+its margin over the strongest disjoint candidate (Table 5).
+Each fitsτon the same calibration predictions and spatial
+tolerance; the caption distinguishes the runs.
+Excluding overlapping candidates raises the margin&#x27;s
+AUPRC from 0.521 to 0.969 (paired slide-bootstrap mean
+gain 0.448; 95% CI[0.438,0.459]). Overlapping windows
+can represent the same source, so treating them as alterna-
+tives penalizes strong matches to that region. The winning
+score achieves higher AUPRC (0.982), AUROC (0.992),
+and conditional BA (0.986 at 46.09% coverage), using the
+same ten matches.
+With calibrated thresholds fixed across perturbation </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>holds con-
+text and query fixed and verifies that changing only the
+claim preserves the source box and reliability (Eq. 1).
+Direct verification at the claim.Claim-conditioned
+LoFTR alignsQand matches only the claimed crop using
+ZoomTrace&#x27;s matcher. This single match yields AUPRC
+0.884 and AUROC 0.990 (Table 2). ZoomTrace improves
+AUPRC by 0.085 (paired slide-bootstrap mean; 95% CI
+[0.079,0.090]), while the direct baseline has higher AU-
+ROC. Adjacent drift is its most difficult fault, with AU-
+ROC 0.956 against clean; the other six faults achieve 0.988–
+0.999, including random and hard within-context substitu-
+tions. Its unchanged claimed boxes reach source IoU≥0.5
+Table 4. Component and reliability variants on all 503,320 test items, each calibrated separately. BA is conditional on answering (undefined
+at zero coverage). Calls count geometric matches per query; decoy adds 128.
+Variant </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AUPRC AUROC Cov. BA IoU Calls
+Full ZoomTrace0.96860.9872 0.3439 0.9847 0.798710
+No scale alignment 0.2012 0.5712 0.0105 0.5005 0.0000 10
+K= 1candidate 0.9317 0.9703 0.0000 – 0.7868 1
+No refinement 0.9204 0.9825 0.1415 0.9543 0.5904 10
+Decoy statistic 0.9521 0.98880.45190.98580.7986 138
+Table 5. Reliability on identical source estimates for 503,320 test items. Rules shareδ= 0.3756and fit separateτ. This separate lo-
+calization/calibration run differs from Table 2 (δ= 0.3872), giving disjoint-margin coverage 0.4203 rather than 0.3439. (a) Aggregate
+discrimination and selective decisions; Range is maximum minus minimum coverage over four perturbation levels. (b) Coverage / condi-
+tional BA at those fixed thresholds. Top-two allows overlapping alternatives; Disjoint excludes them.
+(a) Aggregate results
+Rule AUPRC↑AUROC↑Cov. BA↑Range↓
+Best score0.9820 0.99160.46090.98610.1655
+Top-two 0.5206 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.8274 0.4753 0.9702 0.1371
+Disjoint 0.9686 0.9872 0.4203 0.9856 0.0228
+(b) Coverage / conditional BA by geometric perturbation
+Rule None Mild Moderate Severe
+Winning score 0.5232 /0.98620.5141 /0.98650.4485 / 0.9861 0.3577 / 0.9851
+Top-two 0.4203 / 0.9581 0.4318 / 0.9666 0.4916 / 0.9729 0.5574 / 0.9737
+Disjoint margin 0.4078 / 0.9845 0.4211 / 0.9855 0.4306 /0.98620.4218 /0.9863
+on only 0.73% of incorrect in-context claims, through resid-
+ual overlap with the true source (Supplement C.3).
+To apply the shared decision rule, this baseline sets
+bB=ℓ, making spatial discrepancy zero. This adapter can
+verify or abstain but cannot produce a mismatch or recover
+an alternative source. Moreover, 1.44% of incorrect calibra-
+tion claims attain the maximum score of 1, exceeding the
+1% false-verification budget. Calibration therefore selects
+τ= 1 + 10−9, giving zero test coverage. For </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Viewing perturbations.Selective decision accuracy re-
+mains high across geometric perturbations, although lo-
+calization precision declines. ZoomTrace&#x27;s coverage stays
+within 0.321–0.361 and conditional BA within 0.983–
+0.985, while median IoU falls from 0.990 to 0.607. Effi-
+cient LoFTR&#x27;s coverage falls from 0.476 to 0.103. Refine-
+ment improves ZoomTrace&#x27;s IoU at every level; without it,
+median IoU ranges from 0.605 to 0.569 (Supplement E).
+Table 6. Claim-free localization on the same 2,000 items (11.8%
+positive). Direct uses images; Grid adds an8×8reference grid.
+Method Input AUPRC AUROC
+ZoomTrace Images0.9622 0.9857
+Efficient LoFTR Images 0.7490 0.8897
+Qwen3-VL-8B Grid 0.1188 0.5020
+Lingshu-32B Direct 0.1196 0.5041
+Claude Sonnet 5.5 Grid 0.1511 0.5546
+Claim-free VLM localization.Claim-free source local-
+ization remains difficult for the tested VLMs. Seven models
+receive the same </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2,000 context–query pairs directly or with
+an8×8reference grid. Table 6 includes Qwen3-VL [3],
+medical model Lingshu [33], and Sonnet [1]. The five
+open models have near-chance AUROC (0.497–0.511); API
+models show modest discrimination. ZoomTrace achieves
+AUPRC 0.962 on the same items. Full results and response
+diagnostics appear in Supplement F.2.
+Calibration within TCGA.Localization tails affect cov-
+erage even within TCGA. Clean residual p99 is 4.595 query
+widths for LGG, versus 0.283–0.315 for other cohorts with
+similar central residuals. Fittingδat p99 lets these fail-
+Table 7. CAMELYON16 (68,400 test items). Source-specific cal-
+ibration is refitted forK= 50. BA is conditional on answering;
+IoU uses returned in-context estimates.
+Method AUPRC AUROC Cov. BA IoU
+ELoFTR 0.7849 0.89790.31540.9983 0.9610
+ZT,K= 100.6761 0.8096 0.0129 0.5008 0.6536
+ZT,K= 500.79180.8835 0.0109 0.5027 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.7442
+ures widen spatial agreement, requiring a higher reliability
+threshold to control false verification (Supplement G.1).
+External-source evaluation.CAMELYON16 uses the
+same geometry, fault taxonomy, and split protocol, with
+68,400 test items. Efficient LoFTR outperforms Zoom-
+Trace at the standardK= 10setting (Table 7). Zoom-
+Trace&#x27;s AUPRC decreases to 0.676 and median IoU to
+0.654; source-specific calibration yields coverage 0.013 and
+BA 0.501. The fraction of clean calibration queries local-
+ized more than one query width from the true source rises
+from 0.9% on TCGA to 39.9% on CAMELYON16. Two
+diagnostics separate retrieval from calibration effects.
+First, retrieval misses true-source candidates. On 4,000
+clean calibration queries per source, recall of windows with
+source IoU at least 0.5 is 81.7% on TCGA and 35.9% on
+CAMELYON16 atK= 10. Widening toK= 50raises
+CAMELYON16 AUPRC to </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.792 and IoU to 0.744, with
+median localization time increasing from 150 to 535 ms.
+Second, clean residual p99 remains 12.618 query widths
+atK= 50, versus 13.731 atK= 10. This wide tolerance
+requires a high reliability threshold to control false verifica-
+tion, leaving coverage at 0.011. Reliability still correlates
+with residual (−0.658Spearman); only 0.7% of misplaced
+queries score above 0.5. Applying both TCGA thresholds
+to unchangedK= 10predictions gives coverage 0.175 and
+BA 0.983. These transferred thresholds are not fitted to the
+target-source constraint; the diagnostic separates calibration
+from retrieval (Supplement G.3).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Intervention and operating points.Verification reduces
+agent exposure to corruption, with verdict gains depend-
+ing on the agent and operating point. ZoomTrace sits be-
+tween crop extraction and observation delivery. It with-
+holds mismatched observations and passes verified or un-
+verifiable ones, so abstention still allows corrupted content
+to reach the agent. We compare the benchmark threshold
+τb ≈0.501, controlling false verification, withτ w = 0, se-
+lected under a 1% budget for withholding clean views. The
+latter has calibration false-withhold rate 0.009. Both retain
+the same spatial tolerance;τ w = 0can withhold spatial dis-
+agreements thatτ b leaves unverifiable. Reference contexts
+Table 8. Paired agent outcomes; ranks compare cor-
+rupted/protected paths within each agent, excluding the clean ref-
+erence. E: fault exposure; S: silent failure (unflagged delivered
+corruption); A: </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>verdict accuracy. E/S use all paired episodes; A
+uses episodes returning a verdict.τ b = 0.5009controls false veri-
+fication;τ w = 0controls clean withholding.
+Agent (N) Tool path E↓S↓A↑
+Claude (78) Clean 0.000 0.000 0.987
+Corrupted 1.000 0.769 0.521
+Protected,τ b 0.936 0.667 0.579
+Protected,τ w 0.538 0.423 0.756
+Codex (79) Clean 0.000 0.000 0.987
+Corrupted 1.000 0.7850.987
+Protected,τ b 0.937 0.734 0.987
+Protected,τ w 0.519 0.392 0.987
+DeepSeek (106) Clean 0.000 0.000 0.915
+Corrupted 1.000 0.481 0.755
+Protected,τ b 0.972 0.443 0.689
+Protected,τ w 0.453 0.179 0.829
+use the benchmark resolution.
+Exposure, silent failures, and verdicts.Paired evalua-
+tions connect Claude Code [2], Codex [25], and DeepSeek
+Harness [8] to the same visual tool server, using 78, 79,
+and 106 common valid episodes per arm. A silent failure
+occurs when corruption is delivered and the agent answers
+without </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>flagging it or re-requesting the location. Atτ w,
+exposure falls from 1.000 to 0.538, 0.519, and 0.453 (Ta-
+ble 8); silent failures decrease from 0.769/0.785/0.481 to
+0.423/0.392/0.179, respectively.
+Claude Code&#x27;s verdict accuracy improves from 0.521 to
+0.756, with 19 corrected versus 3 newly incorrect verdicts
+(exact McNemarp= 8.6×10 −4). DeepSeek improves nu-
+merically from 0.755 to 0.829, with 20 corrected versus 12
+newly incorrect (p= 0.22); Codex remains at 0.987. Silent-
+failure reductions are significant for Claude and DeepSeek
+(p= 3.5×10 −6 and2.1×10 −5). The benchmark thresh-
+old produces smaller exposure reductions and no uniform
+accuracy benefit: DeepSeek&#x27;s accuracy is 0.689 atτ b, ver-
+sus 0.755 without protection.
+Practical execution.The PathAgent bridge measures
+2.3 s for reading a reference context, 5.7 s for constructing
+its descriptor bank, and 0.5 s for verification. </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CMPV and PyraFault make it possible to evaluate whether
+visual agents can trust the spatial origins of their magni-
+fied observations. ZoomTrace&#x27;s independent localization
+supports claim discrimination and source correction; direct
+claim matching offers strong discrimination at lower cost.
+Reliability experiments reveal a trade-off between winning-
+score discrimination and more uniform coverage from dis-
+joint competition. Tool-path verification reduces exposure,
+with verdict gains depending on the agent and threshold.
+Retrieval under source shift and calibration sensitivity to
+large residuals remain the main constraints on broader use.
+LLM Usage Statement
+OpenAI Codex assisted with improving the clarity and pre-
+sentation of the manuscript draft and refining the LaTeX
+layout. Claude Code assisted with implementing experi-
+mental protocols and writing the corresponding evaluation
+code. </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +532,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

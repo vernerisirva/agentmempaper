@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>ResiSight: Adapting Decoders to Visual Token Compression via On-Policy Self-Distillation</h1>
           <p class="hero-copy">Jiatong Si, Zhengyang Liang, Zhihan Zhang, Lizi Liao</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,374 @@
             <p>Visual-token compression speeds up vision-language models, but the discarded tokens can hold evidence the model needs. Adapting the decoder to the retained tokens helps, yet supervised fine-tuning learns only from reference responses, not from the errors a compressed model makes in its own generations. On-policy sel...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study addresses an important concrete trade-off in visual token pruning and distillation, presents sound theoretical justification for PHR and CBCG, conducts rigorous controlled experiments, and corroborates improvements across diverse benchmarks and architectures.</p>
+      <p>The work focuses on decoder adaptation under fixed token compressors rather than end-to-end token pruner training, and evaluates primarily up to 9B parameter scales.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-16T00:30:07.491779+00:00.</p>
+        <p>Assessed: 2026-12-17T11:04:56.689610+00:00.</p>
         <p>Coverage: 105312 of 105312 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Visual-token compression speeds up vision-language models, but the discarded tokens can hold
+evidence the model needs. Adapting the decoder to the retained tokens helps, yet supervised
+fine-tuning learns only from reference responses, not from the errors a compressed model makes in
+its own generations. On-policy self-distillation (OPSD) supervises these generations with a teacher
+that sees all visual tokens, but its targets can depend on evidence the student no longer has, which
+can teach the student to hallucinate. We present ResiSight, an OPSD framework that adapts one
+decoder across visual-token budgets while regulating this guidance. Our key idea is to query the
+same teacher on each student prefix with all visual tokens and with only the retained ones: since the
+two views differ only in visual input, their disagreement indicates reliance on removed evidence. A
+Cross-Budget </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Compatibility Gate (CBCG) turns this disagreement into a soft weight on full-view
+supervision, and Paired Hellinger Rescue (PHR) focuses distillation on response positions whose
+predictions the image stabilizes. On Qwen3.5-9B at11.1% token retention, ResiSight outperforms
+the compressed model and six training-based baselines on four benchmarks, even with FastV and
+PyramidDrop rankings unseen in training. At1% retention, it improves basic OPSD on three
+hallucination benchmarks and affirms absent objects less often.
+Date:November 28, 2026
+Email:jiatongsi@smu.edu.sg, zhengyang.l.2025@phdcs.smu.edu.sg
+Homepage:https://liang-zhengyang.github.io/resisight/
+*Equal contribution.
+1
+arXiv:2612.16368v1  [cs.CV]  10 Dec 2026</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>targets encourages
+the student to assert visual details unsupported by its retained tokens, leading to hallucination. Nevertheless,
+full-view targets also carry corrections that the retained tokens cannot provide, as the M3CoT gap above shows,
+and should therefore be regulated by the evidence the student retains, neither accepted nor removed wholesale.
+Existing OPSD methods, including those for compressed inputs, apply full-view targets uniformly and leave this
+regulation unaddressed.
+WeintroduceResiSight,anOPSDframeworkthatadaptsonedecoderacrossvisual-tokenbudgetswhileregulating
+full-view guidance in this way. Our key insight is that the teacher itself can reveal which of its targets depend on
+removed evidence: ResiSight queries the same EMA teacher twice on each student prefix, once with all visual
+tokens and once with exactly the student&#x27;s retained tokens. The two views share </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameters, gold reference and
+prefix and differ only in visual input, so their disagreement indicates how sensitive a prediction is to the removed
+evidence. At each response position, theCross-Budget Compatibility Gate (CBCG)maps the Jensen–Shannon
+divergence between the views through a sigmoid to a weight on full-view supervision, which stays nearly full
+where the views agree and falls where they diverge, as on &quot;dog&quot; versus &quot;pet&quot; in the example. A positive floor
+keeps part of this guidance, because disagreement can also accompany a useful correction of the student, and
+retained-view supervision stays ungated. Unlike gating on teacher–student disagreement, CBCG keeps corrections
+of student errors that the retained evidence also supports, and it adds no parameters to the model and leaves
+inference </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unchanged.
+CBCGdecideshowmuchtotrusteachfull-viewtarget,butnotwhichresponsepositionsmatterforvisuallearning.
+Manypositionsarepredictablefromtextalone, andbecausebothteacherviewsseethegoldreference, theirtargets
+there may follow the reference rather than the image. Uniform weighting thus dilutes visual supervision.Paired
+Hellinger Rescue (PHR)instead weights each response position by how much intact visual evidence stabilizes its
+prediction: it masks the same preceding response tokens in answer-free EMA predictions under the intact image
+and under a content-neutral degraded image, and gives greater weight where the intact image reduces the resulting
+prediction shift. Positions whose predictions the intact image does not stabilize thus receive low weight. Both
+distillation losses use these weights. Like CBCG, PHR acts during training, adds no parameters to the model and
+leaves inference </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>unchanged.
+On Qwen3.5-9B, one decoder trained across budgets with VisPruner-based selection transfers to FastV- and
+PDrop-derived rankings without retraining. At11.1% retention, it improves the compressed frozen model on four
+general benchmarks (M3CoT, VQAv2-Lite, MME and GQA) under all three rules and outperforms six trained
+baselines, including SFT, GRPO and basic OPSD. With VisPruner-based ranking, it also affirms absent objects on
+GQA existence questions less often than SFT and basic OPSD. In a stress test at1%retention, adding CBCG to
+basic OPSD improves accuracy on POPE Adversarial, HallusionBench, and AMBER under all three rules, and the
+complete framework improves it further, with POPEYesanswers declining mainly for objects missing from the
+retained evidence. Adapters for Qwen3.5-4B [34] and LLaVA-OneVision-1.5-4B-Instruct [3] also exceed their
+frozen bases on the four general </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ResiSight SMU Research
+(a) OPSD framework gradienttraining onlyfrozentrainable
+retained patches
+Vision
+encoder
+VN
+Training-free
+compressor
+budget sampled per update
+VK
+Shared EMA teacher
+Full view
+Retained view
+gold reference
+Question: What animal is shown? Student LoRA
+EMA
+It has a mane … answer: zebra
+prefix ht (own rollout) next token
+TN,t
+TK,t
+CBCG
+full-view KL
+retained-view KL
+×γt ×wN,t
+×wK,t
+PHR
+answer CE
+backprop: LoRA only
+(b) Cross-Budget Compatibility Gate (CBCG)
+Full view TN,t
+.78
+zebra
+.12
+horse
+.10
+other
+Retained view TK,t
+.18
+zebra
+.65
+horse
+.17
+other
+disagreement
+Jt = JS(TN,t, TK,t)
+1
+γmin
+γt
+Jt
+keep
+attenuate
+full-view KL ×γt
+retained-view KL ×1
+(c) Paired Hellinger Rescue (PHR) random masks; first token always masked
+prefix ht It has a mane and a long tail. Final answer: ?
+masks 2–4
+full prefix masked prefix prediction shift
+intact
+degraded
+next token: zebra horse other </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ResiSight SMU Research
+can therefore correct the student, but they can also rely on details absent from its input. Strongly encouraging
+the student to imitate such predictions may teach it to assert visual details it cannot verify, increasing the risk
+of hallucination. CBCG balances this trade-off. It uses disagreement between the two views as a soft proxy for
+this evidence mismatch and attenuates full-view supervision accordingly, while a positive floor keeps part of the
+guidance from the additional visual tokens. At each response position, it computes Jensen–Shannon divergence on
+the raw full-vocabulary distributions, before support truncation:
+𝐽𝑡 =JS (︁𝑇𝑁,𝑡,𝑇𝐾,𝑡 )︁,(3)
+𝛾𝑡 =𝛾 min+(1−𝛾 min)𝜎
+(︃𝜖𝑔−𝐽𝑡
+𝜏𝑔
+)︃
+.(4)
+Here𝜎 is the logistic sigmoid,𝜖𝑔 is the transition point,𝜏𝑔 &gt;0 controls its width, and0&lt; 𝛾 min &lt;1 is the
+attenuation floor. Greater disagreement reduces full-teacher supervision. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PHR aims to identify visually grounded response positions by using relative prediction stabilization as a proxy for
+visual dependence. Intact visual evidence can buffer the loss of linguistic context caused by a prefix perturbation.
+Comparing the same perturbation under intact and degraded visual inputs measures this buffering effect, which
+PHR uses to allocate distillation across response positions. For𝐵∈{𝑁,𝐾} , let𝑝𝐼𝐵,𝑡 and 𝑝˜︁𝐼𝐵,𝑡 be answer-free
+EMA next-token distributions with intact and content-neutral degraded visual evidence. SuperscriptM𝑚 denotes
+the same prefix mask in both views. Using Hellinger distance𝐻(𝑝,𝑝′)=∥ √𝑝−√𝑝′∥2/√2, define
+𝐸𝐼𝐵,𝑡,𝑚 =𝐻(𝑝 𝐼𝐵,𝑡,𝑝 𝐼,M𝑚𝐵,𝑡 ),(5)
+𝐸˜︁𝐼𝐵,𝑡,𝑚 =𝐻(𝑝 ˜︁𝐼𝐵,𝑡,𝑝 ˜︁𝐼,M𝑚𝐵,𝑡 ),(6)
+𝑆𝐵,𝑡 = 1𝑀 𝑀∑︁𝑚=1 𝐸˜︁𝐼𝐵,𝑡,𝑚−𝐸 𝐼𝐵,𝑡,𝑚𝐸˜︁𝐼𝐵,𝑡,𝑚+𝐸 𝐼𝐵,𝑡,𝑚+𝜖 ,(7)
+𝑤𝐵,𝑡 =𝜂+(1−𝜂) [𝑆𝐵,𝑡]+[𝑆𝐵,𝑡]++𝑐 .(8)
+Here[𝑠]+ =max(𝑠,0) ,𝜖 &gt;0 stabilizes the score,𝑐 &gt;0 controls saturation, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Onthestudent&#x27;sgeneratedprefixes, 𝐷𝑁 transfersfull-viewteacherguidanceregulatedbyCBCG.Full-viewtargets
+can correct the student&#x27;s errors but may also rely on details it cannot verify, so CBCG attenuates𝐷𝑁 where the
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>target. Set𝐿𝐴=0 when the semantic target is unavailable. Implementation details are
+in Sec. A.2 of the supplement.
+For a batch of𝑛examples with requested retentions𝑟𝑖, minimize
+L= 1𝑛 𝑛∑︁𝑖=1 [︂𝐷(𝑖)𝑁 +1{𝑟𝑖&lt;1}𝜆𝐾𝐷(𝑖)𝐾 +𝜆 𝐴𝐿(𝑖)𝐴 ]︂.(10)
+ResiSight uses𝜆𝐾 =1 for the general benchmarks and𝜆𝐾 =0.25 in the fixed-1%hallucination study (Sec. 4.3.1),
+with𝜆𝐴=0.5 in both, and all𝑛 examples remain in the mean. At requested full retention, we omit the duplicate
+retained-token branch and retain full-evidence PHR with the gate evaluated at𝐽𝑡 =0 . Gradients update only
+LoRA, and the EMA follows successful updates. Inference uses the adapted student and compressor.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ResiSight SMU Research
+Table 1.Training-free visual-token selection with decoder adaptation on Qwen3.5-9B. Benchmarks use requested11.1%
+retention; Avg. columns cover each requested rate. None is the compressed frozen base.Bold/underlined: best/second
+distinct displayed score per block and column; ties share marks. Parentheses: gain over None in points (MME: score points).
+†Semantic scoring.‡Mean of M3CoT, VQAv2-Lite and GQA scores and MME question accuracy. Supp. Table 2: other rates
+and the full-token reference.↑: higher is better.
+Requested11.1%retention Avg. ‡↑at requested retention
+Decoder adaptation M3CoT↑VQAv2-Lite †↑MME↑GQA †↑11.1% 22.2% 33.3%
+Training-free selection: FastV-derived ranking
+None (training-free) 36.02 57.20 1442.1 44.70 52.90 58.57 63.46
++SFT 48.45 (+12.42)60.60(+3.40)1761.4(+319.3)54.32(+9.62)59.81(+6.91)66.16(+7.59)70.68(+7.22)
++GRPO </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>37.06(+1.04)59.40(+2.20)1476.2(+34.0)47.11(+2.42)54.51(+1.61)60.11(+1.54)65.24(+1.78)
++TCD 45.30(+9.28)59.60(+2.40)1809.3(+367.2)50.45(+5.76)59.37(+6.47)65.10(+6.53)69.60(+6.14)
++LCD 45.38(+9.36)60.00(+2.80)1768.3(+326.1)51.95(+7.25)59.71(+6.81)65.28(+6.71)69.38(+5.92)
++EM-KD 40.94(+4.92)63.20(+6.00)1659.3(+217.2)51.88(+7.19)58.74(+5.84)64.25(+5.68)68.91(+5.45)
++OPSD 44.69(+8.67)69.00 (+11.80)1852.3 (+410.1)55.55 (+10.85)63.11 (+10.21)67.99 (+9.42)72.49 (+9.03)
++ResiSight (ours) 51.68(+15.66)70.40(+13.20)1928.7(+486.5)55.63(+10.93)65.29(+12.39)70.34(+11.77)74.45(+10.99)
+Training-free selection: PDrop-derived ranking
+None (training-free) 38.01 66.60 1806.8 52.30 59.18 61.38 63.89
++SFT 52.93 (+14.93)70.00(+3.40)1998.3(+191.5)59.46(+7.16)65.84(+6.66)68.12(+6.74)70.72(+6.83)
++GRPO 37.06(-0.95)69.60(+3.00)1847.1(+40.4)54.93(+2.63)60.61(+1.43)63.56(+2.18)65.52(+1.63)
++TCD </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>47.97(+9.97)65.00(-1.60)2062.3 (+255.5)56.34(+4.04)63.82(+4.64)66.95(+5.57)69.11(+5.22)
++LCD 48.88(+10.87)68.60(+2.00)2029.3(+222.5)58.20(+5.91)65.16(+5.98)67.84(+6.46)69.69(+5.80)
++EM-KD 43.44(+5.44)72.40(+5.80)1993.9(+187.2)58.47(+6.17)64.61(+5.43)67.12(+5.74)68.78(+4.89)
++OPSD 47.28(+9.28)74.40 (+7.80)2057.3(+250.6)60.38 (+8.09)67.07 (+7.89)70.30 (+8.92)72.21 (+8.32)
++ResiSight (ours) 54.96(+16.95)74.60(+8.00)2124.9(+318.1)61.28(+8.98)69.11(+9.93)71.88(+10.50)74.01(+10.12)
+Training-free selection: VisPruner-based ranking
+None (training-free) 40.98 80.80 2138.2 60.76 66.90 69.55 71.37
++SFT 58.97(+17.99)78.00(-2.80)2197.4(+59.2)62.58(+1.82)71.11(+4.21)74.02(+4.47)76.82(+5.45)
++GRPO 39.69(-1.29)83.20(+2.40)2145.7(+7.5)62.40(+1.65)67.74(+0.84)70.64(+1.09)72.45(+1.08)
++TCD 53.28(+12.30)76.80(-4.00)2239.0 (+100.8)59.72(-1.03)69.56(+2.66)73.61(+4.06)76.47(+5.10)
++LCD </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>48.88(+7.89)77.60(-3.20)2217.9(+79.7)62.15(+1.39)69.07(+2.17)73.85(+4.30)76.76(+5.39)
++EM-KD 46.29(+5.31)83.20(+2.40)2197.9(+59.7)62.58(+1.82)69.81(+2.91)73.21(+3.66)74.83(+3.46)
++OPSD 60.79 (+19.80)84.20 (+3.40)2235.4(+97.2)65.02 (+4.26)74.34 (+7.44)77.41 (+7.86)79.44 (+8.07)
++ResiSight (ours) 63.11(+22.13)85.20(+4.40)2300.9(+162.7)65.11(+4.36)75.27(+8.37)78.21(+8.66)79.77(+8.40)
+on-policy self-distillation from the full-view teacher with uniform weights. Secs. C.5 and C.6 of the supplement
+detail the SFT and GRPO configurations. FastV and PDrop supply rankings for input-token compression.
+Benchmarks and metrics.The comparison with existing methods uses four general benchmarks: M3CoT [6],
+VQAv2-Lite [11,53], MME [9], and GQA [20]. M3CoT reports accuracy, and MME sums category-level Acc
+and Acc+ scores. VQAv2-Lite and GQA use Gemini 3.6 Flash [10] as the semantic judge, with prompts </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To answer Q1, Table 1 compares decoder adaptations at requested11.1% retention under each selection rule, with
+results at33.3% and 22.2% in Table 2 of the supplement. ResiSight improves over None in all 12 combinations
+of selection rule and benchmark at11.1%, whereas SFT, GRPO, TCD, and LCD do not. For example, with
+PDrop-derived ranking, VQAv2-Lite semantic accuracy increases from66.60% to 74.60%, and GQA from
+52.30% to 61.28%. EM-KD and OPSD also improve all 12 combinations, but their gains are smaller than those
+of ResiSight in each combination. These results support adapting the decoder to retained visual evidence across
+the evaluated compression settings.
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ResiSight SMU Research
+At 11.1%, ResiSight has the highest displayed score among the compared configurations in all 12 combinations,
+and the highest average at every requested retention under each selection rule. At11.1%, its average reaches
+65.29%, 69.11%, and75.27% with FastV-derived, PDrop-derived, and VisPruner-based rankings, exceeding the
+strongest baseline, OPSD, at63.11%, 67.07%, and74.34% by 2.18, 2.04, and0.93 points. Its gains over None on
+all four benchmarks with FastV- and PDrop-derived rankings, used without retraining, support transfer to these
+twotestedrankings. Undertheserankings,itsaveragegainsat 11.1% reach 12.39 and 9.93 pointsandevenexceed
+the 8.37-point gain under the VisPruner-based ranking used in training, where None starts higher (66.90% vs.
+52.90%and59.18%). The corresponding gain summary is in Table 3 of the supplement.
+ResiSight&#x27;s average gain over None </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2.Hallucination study on Qwen3.5-9B at
+requested 1% retention: accuracy (%; metrics in
+Sec.4.1). MarksasinTable1,perblock. Parentheses:
+gain over OPSD (points).↑: higher is better.
+Decoder
+adaptation POPE↑HallusionBench↑AMBER↑
+Training-free selection: FastV-derived ranking
+OPSD 54.57 43.95 51.58
++CBCG 55.43(+0.87)46.58 (+2.63)56.49 (+4.92)
++𝐷𝐾 55.50(+0.93)46.27(+2.31)55.87(+4.29)
++PHR55.87(+1.30)50.47(+6.52)64.14(+12.57)
+Training-free selection: PDrop-derived ranking
+OPSD 57.17 45.85 51.69
++CBCG 60.00(+2.83)47.11 (+1.26)56.65(+4.96)
++𝐷𝐾 60.23(+3.07)46.58(+0.74)56.79 (+5.10)
++PHR60.60(+3.43)53.52(+7.68)64.05(+12.36)
+Training-free selection: VisPruner-based ranking
+OPSD 61.23 45.85 52.76
++CBCG 62.27(+1.03)47.00 (+1.16)60.74(+7.97)
++𝐷𝐾 63.40(+2.17)46.69(+0.84)64.14 (+11.37)
++PHR63.77(+2.53)51.63(+5.78)67.62(+14.86)
+For Q2, Table 2 reports four Qwen3.5-9B adapters trained at </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>re-
+quested 1%retention. Therowsaddcomponentsinturn: OPSD
+usesfull-teacherdistillationwithuniformweights,+CBCGadds
+the gate, +𝐷𝐾 adds retained-view distillation (𝐷𝐾 in Eq. 10),
+and +PHR, the complete ResiSight, adds PHR. Sec. B.2 of the
+supplement details these configurations.
+Adding CBCG improves OPSD in all nine combinations of
+selection rule and benchmark, suggesting that attenuating full-
+viewguidancewherethetwoteacherviewsdisagreehelpsunder
+scarce visual evidence.
++𝐷𝐾 keepstargetsatthestudent&#x27;sbudgetwhereCBCGweakens
+full-view supervision (Sec. 3.4). It improves POPE accuracy
+under all three rankings, while its changes on HallusionBench
+and AMBER are small and mixed. A plausible reason is that
+the retained-view teacher also sees the gold reference. With
+about 1% of the visual tokens, it may rely on the reference&#x27;s
+description of the image rather than on its visual input, </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ResiSight SMU Research
+OPSD answersYesto 74.90% of its questions, so most of its errors are falseYesanswers. A student that answers
+Nomore often, regardless of what its two to four retained tokens show, can correct many of these errors at the cost
+of fewer correctYesanswers, raising accuracy without better use of the evidence. Using the COCO boxes [27], we
+group the analyzed VisPruner-based POPE questions by the queried object:retained, present and overlapped
+by at least one retained token;pruned, present but overlapped by none; andabsent, not in the image. Figure 3
+shows the absent-objectYesrate and the retained-minus-pruned gap inYesrates. Since retained and pruned
+objects are both present, a larger gap is consistent with greater sensitivity to whether visual evidence survives
+compression. </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Togetherwithalowerabsent-objectYesrate,thispatternsupportsCBCG&#x27;saimofreducingfull-view
+supervision when the teacher views disagree and PHR&#x27;s emphasis on positions where intact visual evidence
+stabilizes predictions under prefix perturbation. Supplementary Sec. B.3 gives all contrasts and a stricter rule,
+under which an object is retained if its box contains the center of a retained token.
+0 20 40 60
+Yes rate (%)
+OPSD
++CBCG
++DK
++PHR
+(a) Absent objects ↓
+63.7
+34.6
+41.2
+23.2
+0 10 20 30
+Retained–pruned (points)
+(b) Gap ↑
+9.3
+24.3
+23.8
+32.3
+Figure 3.YesratesofTable2&#x27;sVisPruner-basedPOPEpre-
+dictions (Sec. 4.3.2). (a) Absent objects (1,500 questions).
+(b) Gap: retained minus pruned present objects (602 and
+749).↓/↑: lower/higher is better. Dashed lines: OPSD.
+First, +CBCG nearly halves the absent-objectYesrate,
+turning 461 of OPSD&#x27;s 955 falseYesanswers for absent
+objects intoNowhile adding </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>only 25, and widens the
+gap (planned image-clustered probit contrast,𝑝=0.041 ).
+The gate itself follows this pattern. With the training
+prompt, it averages0.24 at the answer token for pruned
+and 0.41 for retained objects (image-clustered bootstrap,
+𝑝 &lt;10−4). Thesharedreferenceleadsbothteacherviews
+to the same answer for91% of pruned objects, but the
+retained view is less confident (𝑃(Yes) of 0.69 versus
+0.90), so the gate stays nearly open for only10%of them.
+For absent objects, both views confidently answerNoand
+the gate stays largely open (0.86), passing theirNotarget to the student (Supplementary Sec. B.3). These are
+answer-token associations.
+Second, +𝐷𝐾, whose retained-view teacher still supplies targets where CBCG attenuates full-view supervision,
+keeps the gap of +CBCG but raises the absent-objectYesrate, plausibly because this teacher also sees the gold
+reference and, with so </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For Q4, Figure 4 examines object hallucination on GQA by the adapters of Sec. 4.2 with VisPruner-based ranking.
+From the same64 of 280 visual tokens (requested22.2% retention), SFT describes &quot;a man carrying a bag&quot; and
+OPSD&quot;abagonthegroundneartheman&#x27;sfeet&quot;,bothansweringYesalthoughthefullimagehasnobag. ResiSight
+instead reports &quot;no visible cars or bags&quot;. This selected example reflects a pattern on1,124 GQA existence
+questions: for absent objects, ResiSight has the lowestYesrate at every retention (panel c),1.56 to 3.97 points
+belowOPSD,whileitspresent-objectYesrateisthehighest, sofewerfalseaffirmationsdonotreflectabiastoward
+No. On POPE (Sec. 4.3.2), +PHR (ResiSight) likewise affirms absent objects least often. This supports the role of
+CBCG and PHR in discouraging the student from asserting visual content absent from its input. Supplementary
+Sec. E illustrates both.</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 3.Backbone generalization at requested1%retention
+(VisPruner-based). Base: frozenmodel.†Semanticaccuracy.
+Parentheses: gain over Base (MME: points).↑: higher is
+better.
+Qwen3.5-4B LLaVA-OneVision-1.5-4B
+Metric Base ResiSight Base ResiSight
+M3CoT↑33.22 43.87(+10.66)26.96 41.50(+14.54)
+VQAv2-Lite†↑41.40 48.20(+6.80)47.20 48.40(+1.20)
+MME↑956.9 1348.3(+391.5)1229.2 1332.2(+103.1)
+GQA†↑36.44 40.51(+4.06)39.50 41.49(+2.00)
+Finally, to answer Q5, we train fresh decoder adapters
+with the complete fixed-1% configuration of Sec. 4.3
+for Qwen3.5-4B [34] and LLaVA-OneVision-1.5-4B-
+Instruct [3], keeping each backbone&#x27;s native visual fea-
+tures and positional encodings. At this training budget,
+ResiSight exceeds Base on all four general benchmarks
+for both backbones (Table 3). For Qwen and LLaVA,
+M3CoT rises by10.66 and 14.54 points and MME by
+391.5 and 103.1; VQAv2-Lite and GQA gain1.20 </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retention,
+usingthesameadaptertrainedwithVisPruner-basedselec-
+tion. ColumnsabbreviateVisPruner-based,FastV-derived,
+andPDrop-derivedrankings. Gainsarepercentagepoints,
+except MME score points.†Semantic accuracy.‡Avg. as
+defined in Sec. C.1. Independently rounded gains follow
+the source table.
+Metric VisPruner FastV PDrop
+M3CoT +22.13 +15.66 +16.95
+VQAv2-Lite† +4.40 +13.20 +8.00
+MME +162.7 +486.5 +318.1
+GQA† +4.36 +10.93 +8.98
+Avg.‡ +8.37 +12.39 +9.93
+Semantic judge and inputs.We use Gemini 3.6
+Flash [10] (gemini-3.6-flash) to assess the semantic
+correctness of extracted final answers on VQAv2-Lite and
+GQA.Eachrequestsuppliesthebenchmark-specificprompt
+below as the system instruction and a JSON object as the
+user message. The judge receives the original public ques-
+tion,thereferenceanswer(s),andthemodel&#x27;sextractedfinal
+answer. Images, generated reasoning, model identity, reten-
+tion </blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answers that are neither
+yesnorno.
+Requested𝑟Adapter Absent↓Present↑Acc.↑Other
+11.1%SFT 31.26 78.35 70.28 93
+OPSD 32.30 79.82 69.40 125
+ResiSight30.74 83.30 74.2973
+22.2%SFT 28.32 79.08 72.33 89
+OPSD 29.19 79.08 70.73 122
+ResiSight26.60 80.92 75.2774
+33.3%SFT 28.50 79.27 71.71 92
+OPSD 29.36 78.90 70.37 126
+ResiSight25.39 80.73 75.8076
+Existencequestions.Panel(c)ofFigure4usesall 1,124
+GQA Test-Dev balanced questions whose official detailed
+type is an existence question. For579of them the queried
+object is absent from the scene graph (referenceNo), and
+for 545itispresent(referenceYes). Wecountfinalanswers
+that begin withyes. On absent objects this is the rate of
+affirming an absent object (lower is better). On present
+objectsitistherateofrecognizingapresentone(higheris
+better). Missing final answers and answers that are neither
+yesnornocount as notyes, and denominators include
+all </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -98,7 +456,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv, openalex, huggingface</li><li>Latest revision / source update: 2026-12-10</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-11 20:39:56</li><li>Last seen by Paper Scout: 2026-12-16 15:16:53</li></ul>
+            <ul><li>Metadata sources: arxiv, openalex, huggingface</li><li>Latest revision / source update: 2026-12-10</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-11 20:39:56</li><li>Last seen by Paper Scout: 2026-12-17 10:56:54</li></ul>
             <ul><li>DOI: 10.48550/arxiv.2612.16368</li><li>arXiv: 2612.16368</li><li>OpenAlex: W7250277062</li><li>arXiv IDs: 2612.16368</li><li>OpenAlex IDs: W7250277062</li><li>Hugging Face Daily Papers IDs: 2612.16368</li></ul>
           </section>
           <section class="detail-panel">

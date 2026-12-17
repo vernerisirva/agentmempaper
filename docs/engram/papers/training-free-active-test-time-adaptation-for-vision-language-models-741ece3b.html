@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/training-free-active-test-time-adaptation-for-vision-language-models-741ece3b.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Training-Free Active Test-Time Adaptation for Vision-Language Models</h1>
           <p class="hero-copy">Jihwan Bang, Sumyeong Ahn, Hwanjun Song, Jae-Gil Lee</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,346 @@
             <p>Test-time adaptation (TTA) for vision-language models (VLMs) is usually studied in a fully unsupervised regime, where adaptation relies on pseudo-labels, confidence scores, or entropy computed by the model itself. This is a severe restriction on hard shifted samples: the model is asked to repair its own uncertain pr...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper introduces a well-scoped problem formulation, provides robust algorithmic and mathematical descriptions, and conducts rigorous empirical validation across multiple architectures and 15 datasets with comprehensive controls and ablation studies.</p>
+      <p>The authors clearly acknowledge limitations regarding performance under noisy human labels, severely imbalanced streams, and heavy reliance on Top-K plausibility once the query budget is exhausted.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:27:10.077781+00:00.</p>
+        <p>Coverage: 92860 of 92860 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Test-time adaptation (TTA) for vision-language models (VLMs) is usually studied
+in a fully unsupervised regime, where adaptation relies on pseudo-labels, confi-
+dence scores, or entropy computed by the model itself. This is a severe restric-
+tion on hard shifted samples: the model is asked to repair its own uncertain pre-
+dictions without any external evidence. At the other extreme, supervised online
+adaptation assumes labels can directly train or correct the model. We study the
+intermediate deployment regime between these two extremes. InActive Test-time
+Adaptation for VLMs(Active VLM-TTA), a pretrained VLM may spend an ex-
+plicit labeling budget on selected test samples, but the prediction for the current
+sample must be emitted before its label can be used; queried labels are therefore
+costed, delayed evidence for future samples rather than free correction for the
+present one. Under </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>this future-only constraint, the central question is how to reuse
+sparse labels conservatively. We instantiate this setting withACTive VLM-TTA
+forOnlineRetrieval (ACTOR), a training-free plug-in module that routes uncertain
+samples among base prediction, label query, and memory-based correction using a
+consistency-and-reliability check over previously queried labels. Across ten cross-
+domain benchmarks and a domain-transfer benchmark based on ImageNet,ACTOR
+consistently improves strong VLM-TTA baselines on ResNet and ViT backbones
+with negligible inference overhead. Our implementation is publicly available at
+https://github.com/kaist-dmlab/ACTOR.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We study a deployment setting in which the fully unsupervised assumption is relaxed, but only in
+a controlled way. The model may occasionally query ground-truth labels for incoming test samples
+under a limited budget. Crucially, the queried label is not available for revising the current prediction:
+the model must predict first, and any queried supervision can be used only for future samples. The
+label budget is therefore an explicit resource, and the queried labels are delayed evidence rather than
+free corrections. We formulate this setting asActive VLM-TTA, a streaming test-time adaptation
+protocol for frozen vision-language models withfuture-only supervision.
+Definition 2.1(Active VLM-TTA).For each test samplex t ∈D test arriving at timet, a pretrained
+VLM must first output a prediction forx t. It may then optionally query the ground-truth labely t
+under a labeling budgetB. Ifx t is </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>queried, its label is returned after a latency∆ t ≥1. Until then,
+the queried sample is stored in a pending set rather than in the usable labeled memory. At timet, the
+labeled memory is updated only with labels whose latency has expired:
+Dl(t+ 1) =D l(t)∪ {(xs, ys) :s+ ∆ s ≤t+ 1, x s was queried}.
+Thus, the queried label forx t cannot affect the prediction onx t and becomes available only for
+samples arriving after its return time.
+Active VLM-TTA differs from standard online active learning in that the objective is not to im-
+prove a continually updated classifier through label-efficient training, but to improve online test-
+time inference while preserving a frozen VLM. It also differs from prior active test-time adaptation
+for conventional classifiers [11], which relies on online parameter updates. This makes the setting
+complementary to label-free VLM-TTA: the question is not whether </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>labels help, but how a small,
+explicitly costed set of queried labels should be reused under streaming constraints.
+3
+𝑥! 𝑥!&quot;(Referrer)
+𝑥!#(Verifier)
+Cons𝑥!|R,V=0
+Rel𝑥!|R,V=	high
+(a)
+𝑥!&quot;
+𝑥!#
+𝑥!
+Cons𝑥!|R,V=1
+Rel𝑥!|R,V=	low (b)
+𝑥!&quot;
+𝑥!# 𝑥!
+Cons𝑥!|R,V=1
+Rel𝑥!|R,V=	high (c)
+Figure 3:Conceptual illustration of retrieval-augmented correction. (a)Low consistency.(b)
+High consistency, but low reliability.(c)High consistency, and high reliability.ACTORoperates under
+the philosophy of reflecting predictions based on proximity to a given test sample, provided the
+labels between neighboring samples are consistent.
+3ACTOR: ACT ive VLM-TTA for Online Retrieval
+The key challenges of Active VLM-TTA are (1) deciding which uncertain samples are worth spend-
+ing the label budget on and (2) reusing the resulting labels without over-propagating them to un-
+related future samples.ACTORis designed as a </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>conservative training-free baseline for this protocol:
+it changes neither the VLM parameters nor the base TTA method, and intervenes only when de-
+layed labeled evidence is sufficiently local and consistent. Its process is summarized as follows (see
+Appendix B for the full design).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We first choose the samples that the model is most likely to misclassify. For the test samplex t, we
+first compute the base TTA prediction probabilityq t =T ξ(xt;f img, ftxt). IfT ξ outputs logits, we
+apply softmax normalization to obtainq t. We then calculate entropy as
+H(qt) =−
+X
+c∈C
+qt,c logq t,c.(4)
+Since the entropy is a measure ofhow uncertain a model is in its prediction for a given sample,
+a sample with a high-entropy value is more likely to be predicted incorrectly by the model [12].
+Therefore, we conduct retrieval-augmented correction only for high-entropy samples.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We employ a retrieval-augmented correction strategy that leveragesD l(t)to correct predictions
+made by the base TTA method. However, a sparse queried label is useful only within the part of
+the embedding space where it remains trustworthy; applying nearest-neighbor correction to every
+uncertain sample can easily introduce new errors. We therefore use two criteria before accepting
+a memory-based correction:consistency, which checks whether the labeled samples nearest to a
+test sample agree in label space, andreliability, which measures how close those labeled samples
+are to the test sample. Intuitively, if the nearest labeled samples share a label and are close to the
+current sample, their shared label is more plausible as delayed evidence for the current prediction.
+For simplicity, we refer to the first and second nearest labeled samples as aReferrerR = (x Rt , yRt )
+and aVerifierV = (x </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Vt , yVt ), respectively.
+Figure 3 depicts three common cases for the Referrer-Verifier interactions. In Figure 3a, the Referrer
+and Verifier disagree on the label, so no retrieval-augmented correction is applied. In Figure 3b, the
+labels match, but the Verifier is far from the test sample, making its endorsement of the Referrer&#x27;s
+label less trustworthy. In contrast, Figure 3c shows both high consistency (same label) and high
+4
+reliability (all close), thus allowing retrieval-augmented correction to proceed confidently. Based on
+these common cases, we now provide the detailed mathematical formulation as follows.
+Consistency.To ensure that the candidate label from the Referrer is reliable, we define theconsis-
+tencymetric to check whether the Verifier&#x27;s label agrees with the Referrer&#x27;s. Formally, it is defined
+as
+Cons(xt|R,V) =1{y Rt =y Vt },(5)
+where1{·}is the indicator function. A value </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of 1 indicates full agreement between the Referrer
+and the Verifier, thus confirming the candidate label. This check is motivated by a simple design
+principle: agreement between two nearby labeled anchors is less likely to reflect an isolated retrieval
+error than relying on a single nearest neighbor alone.
+Reliability.To quantify the joint proximity of the Referrer and Verifier to a test samplex t, we
+define reliability as the average cosine similarity between the test sample and its two nearest labeled
+neighbors. Formally, this metric is given by
+Rel(xt|R,V) = 12 cosfimg(xt), fimg(xRt ) + cosfimg(xt), fimg(xVt ). (6)
+The reliability threshold further restricts this agreement to local neighborhoods in the VLM embed-
+ding space, reducing the chance that a queried label is propagated too far from the region where it is
+informative.
+Overall correction criterion.The condition for </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval-augmented correction is formulated as
+C(x t |R, V) = Cons(xt |R, V)·Rel(x t |R, V).(7)
+This multiplicative formulation ensures that if the Verifier disagrees with the Referrer, i.e.,Cons(xt |
+R, V) = 0, no retrieval-based correction is applied. Taken together, the consistency check sup-
+presses locally noisy retrievals, while the reliability threshold restricts correction to nearby labeled
+evidence. This motivates our conservative routing rule, which activates retrieval-based correction
+only when both conditions are satisfied.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Once the labeling budgetBis exhausted, no additional human feedback can be obtained. In this
+regime,ACTORretains the consistency-and-reliability correction rule in Section 3.2 and applies a
+relaxed Top-Kplausibility check as a fallback when the original criterion is not satisfied. Letq t be
+the class-probability vector predicted by the base TTA model for samplex t, and lety Rt denote the
+label suggested by the Referrer. We accepty Rt only if it belongs toTop-K(q t), the set of classes
+with theKlargest probabilities underq t:
+ˆpt =
+one_hot(yRt ),ify Rt ∈Top-K(q t),
+qt,otherwise. (8)
+This fallback is a label-space plausibility check after the annotation budget is exhausted, not the
+full spatial reliability test used before budget exhaustion. It avoids unrestricted nearest-neighbor
+correction by accepting the retrieved label only when it appears among theKhighest-confidence
+labels of the </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>base TTA predictionqt. We setK= 5across all datasets, following the standard Top-5
+criterion in large-scale image classification [13].</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We provide details of the experimental setup, including datasets, baselines, and implementation
+details, in Appendix C due to space constraints. This section focuses on CLIP-based main results
+and ablations; Appendix D includes results on BLIP-2 [4] and SigLIP [14], as well as an ablation
+over uncertainty metrics. Since Active VLM-TTA explicitly allows a limited amount of delayed
+human supervision, we report the labeling budget as part of the protocol rather than treating labels as
+free. Unless otherwise stated, all ablations use CLIP-ResNet-50 with a fixed validation-free setting:
+τu = 0.2,τ r = 0.85,N= 5,∆ t = 1, and a 10% labeling budget. Other backbones are explicitly
+indicated where used.
+5
+MethodIN IN-A IN-V2 IN-R IN-S Avg (All5) Avg(OOD)
+ResNet-50
+Zero-shot 56.47 26.96 50.83 55.87 31.50 44.33 41.29
++ACTOR 57.66±0.06 28.11±0.19 50.76±0.07 56.93±0.07 36.94±0.04 46.08 43.18
+TPT </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>60.68±0.0125.12±0.0754.33±0.2359.11±0.0435.29±0.0446.91 43.46
++ACTOR 61.20±0.10 26.28±0.05 54.34±0.02 59.65±0.18 39.67±0.18 48.23 44.98
+C-TPT 60.42±0.0623.25±0.0654.13±0.1357.72±0.0134.76±0.0146.05 42.46
++ACTOR 61.10±0.11 24.76±0.30 53.88±0.03 58.66±0.12 39.62±0.02 47.60 44.23
+TDA† 57.78±0.0127.84±0.0151.10±0.0357.01±0.0133.85±0.1145.52 42.45
++ACTOR 58.64±0.01 28.73±0.28 51.31±0.09 57.84±0.06 39.00±0.01 47.10 44.22
+TDA 61.72±0.0430.59±0.2155.10±0.2662.76±0.0438.05±0.0449.64 46.62
++ACTOR 62.06±0.04 31.00±0.15 54.99±0.29 63.25±0.12 42.73±0.10 50.80 47.99
+ViT-B/16
+Zero-shot 63.52 54.65 59.80 75.36 44.05 59.48 58.47
++ACTOR 65.90±1.03 55.85±0.74 59.69±0.14 76.33±0.02 50.29±0.13 61.61 60.54
+TPT 68.76±0.0152.99±0.0663.20±0.0476.97±0.1047.86±0.0261.95 60.25
++ACTOR 69.27±0.12 54.89±0.05 61.94±1.49 77.18±0.08 51.30±0.94 62.91 61.32
+C-TPT 68.31±0.0150.71±0.0462.50±0.0475.68±0.0847.46±0.0660.93 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>59.08
++ACTOR 69.09±0.01 53.09±0.17 62.14±0.03 76.39±0.13 52.13±0.01 62.57 60.94
+TDA† 65.81±0.8155.42±0.0660.06±0.1375.99±0.1346.01±0.0860.66 59.37
++ACTOR 67.48±0.03 56.49±0.20 60.09±0.12 76.70±0.08 51.23±0.02 62.40 61.13
+TDA 70.08±0.8860.13±0.3364.41±0.1680.52±0.0650.96±0.0665.22 64.01
++ACTOR 70.88±0.11 60.73±0.60 64.54±0.10 80.83±0.11 55.01±0.07 66.40 65.28
+Table 1:Results on the out-of-distribution benchmark.All the compared methods are built upon
+CLIP-ResNet-50 or CLIP-ViT-B/16 baselines. The two average metricsAll 5andOODare calcu-
+lated by taking the mean accuracy across all five datasets and four OOD datasets excluding ImageNet
+(IN). Note that theboldtype represents the best performance overall.†indicates that the method
+uses theunifiedprompt template (i.e.,a single &quot;a photo of a {class}.&quot;) that is shared with TPT and
+C-TPT, rather than TDA&#x27;s original per-dataset hand-crafted </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Consistent gains under costed delayed labels.ACTORcan be integrated into any VLM-TTA
+pipeline, yielding consistent improvements under the same future-only labeling protocol. As shown
+in Table 1, addingACTORto a baseline VLM-TTA method improves top-1 accuracy on the OOD
+benchmark, especially on ImageNet-S (50.96%→55.01%), which raises the Avg(OOD) score
+(64.01%→65.28%). On the cross-domain benchmark in Table 2,ACTORalso delivers consistent
+gains, with a particularly large improvement on Flowers102 (71.62%→82.28%). These results
+should be interpreted as the value of explicitly budgeted, delayed label reuse in Active VLM-TTA,
+not as a label-free replacement for unsupervised TTA.
+Architecture-agnostic efficacy.ACTORis effective across different backbone architectures. On both
+the OOD and cross-domain benchmarks, integratingACTORconsistently improves performance re-
+gardless of whether the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>base model is ResNet-based or Transformer-based. For the OOD benchmark
+in Table 1, applyingACTORto TDA with a ResNet-50 backbone improves the average accuracy
+across all five datasets (49.64%→50.80%), while the ViT-B/16 backbone shows a comparable gain
+(65.22%→66.40%). Likewise, on the cross-domain benchmark in Table 2, the ResNet-50 model
+enjoys a substantial accuracy gain (60.78%→66.16%), and the ViT-B/16 model achieves a similar
+boost (68.14%→72.66%). These results indicate thatACTORis a robust enhancement for both CNN-
+and Transformer-based VLM backbones.
+Streaming comparison with online CoOp-style prompt tuning under matched supervision.To
+verify thatACTOR&#x27;s gains are not merely due to access to queried labels, we compare it with two
+supervised prompt-tuning baselines under the same Active VLM-TTA protocol. Online-CoOp per-
+forms at most one gradient update per queried sample, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whereas Replay-CoOp reuses accumulated
+labeled samples for subsequent updates. Both baselines share the same queried labels, labeling bud-
+get, and future-only constraint asACTOR, but rely on gradient-based prompt optimization rather than
+training-free retrieval memory. As shown in Table 3,ACTORimproves accuracy across 15 datasets
+by 2.50 and 2.45 percentage points (pp) over Online-CoOp and Replay-CoOp, respectively. These
+results indicate thatACTOR&#x27;s gains cannot be explained solely by label access or repeated label reuse.
+Inference cost.For a fair comparison, we run all experiments on Intel Xeon Gold 6326 CPUs with a
+single NVIDIA RTX 4090. After a warm-up with 100 samples, we measure the time taken to process
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MethodAircraft Caltech101 Cars DTD EuroSAT Flowers102 Food101 Pets SUN397 UCF101 Average
+ResNet50
+Zero-shot 15.30 80.61 56.27 37.53 25.89 56.44 73.45 80.46 58.16 59.16 54.33
++ACTOR 18.16±0.25 84.61±0.26 57.54±0.42 43.35±1.05 74.16±1.12 72.55±0.06 73.73±0.08 81.71±0.11 59.41±0.08 70.15±0.62 63.53
+TPT 16.02±0.4785.36±0.4057.95±0.1639.69±0.3728.04±0.0360.22±0.4073.63±0.0278.39±0.1259.86±0.1260.77±0.3455.99
++ACTOR 18.60±0.25 87.73±0.83 60.31±0.52 45.16±0.50 62.16±0.69 70.61±0.40 73.89±0.04 80.86±0.02 61.45±0.13 69.20±0.52 62.99
+C-TPT 13.70±0.1585.82±0.2056.51±0.0640.58±0.2923.13±0.4561.29±0.2173.13±0.0480.04±0.1359.54±0.0459.31±0.0255.30
++ACTOR 16.65±0.51 87.59±0.69 59.35±0.11 45.89±0.96 60.76±0.78 73.02±1.23 73.64±0.03 81.85±0.38 61.28±0.45 69.83±0.25 62.98
+TDA† 15.93±0.8185.13±0.0357.17±0.0839.34±0.2936.71±1.0159.24±0.1174.62±0.0480.69±0.1059.68±0.1160.75±0.2656.92
++ACTOR 17.75±0.74 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>85.52±0.23 58.48±0.09 44.18±0.79 70.81±1.08 71.64±0.66 74.63±0.19 81.84±0.06 60.40±0.04 68.86±0.98 63.41
+TDA 16.79±0.2389.36±0.4357.36±0.1743.91±0.0841.66±0.6168.17±0.2877.78±0.1186.29±0.2762.48±0.0164.03±0.1560.78
++ACTOR 19.01±0.02 89.57±0.01 58.67±0.33 48.17±0.08 71.08±1.29 77.19±0.63 77.28±0.20 86.62±0.50 62.81±0.11 71.27±1.12 66.16
+ViT-B/16
+Zero-shot 22.59 85.76 65.61 40.60 44.25 64.07 82.68 83.81 63.68 66.30 61.94
++ACTOR 27.33±0.71 90.31±0.12 67.77±0.25 47.94±0.42 80.63±0.54 80.53±0.20 83.57±0.06 87.10±0.13 65.30±0.03 76.28±0.54 70.67
+TPT 23.43±0.0893.21±1.0766.52±0.2046.33±1.1042.69±0.1668.25±0.9383.94±1.1884.42±0.9865.19±0.4767.62±0.4164.16
++ACTOR 25.56±0.47 93.37±0.08 67.97±0.04 49.53±0.01 73.03±0.33 74.63±0.80 83.54±0.04 85.96±0.16 66.49±0.06 72.67±0.23 69.27
+C-TPT 24.09±0.2592.98±0.6965.24±0.7845.01±1.2142.28±0.1070.36±0.7583.22±0.1187.82±0.7264.07±0.5965.58±0.7964.06
++ACTOR </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>27.78±0.47 93.27±0.18 66.88±0.37 50.59±0.17 74.72±0.79 77.49±0.43 83.73±0.05 87.70±0.02 66.22±0.05 74.65±0.64 70.30
+TDA† 23.48±0.2888.54±0.0866.59±0.1142.97±0.6754.82±0.7765.27±0.4983.82±0.0885.12±0.2765.14±0.0169.63±0.1564.54
++ACTOR 25.74±0.21 90.41±0.43 67.94±0.04 49.41±0.34 75.40±0.54 79.20±0.49 84.20±0.06 87.37±0.10 66.18±0.01 76.01±0.62 70.18
+TDA 25.29±0.3094.06±0.0866.39±1.7245.48±0.7963.95±0.9271.62±0.2386.14±0.0689.85±0.1367.70±0.0470.94±0.2868.14
++ACTOR 27.84±0.08 94.06±0.03 68.76±0.13 51.63±0.88 79.61±1.40 82.28±0.54 86.09±0.06 90.75±0.18 68.20±0.11 77.38±1.01 72.66
+Table 2:Results on the cross-domain benchmark.TheAverageis calculated by taking the mean
+accuracy across all ten datasets. Note that theboldtype represents the best performance overall.†
+indicates that the method uses theunifiedprompt template (i.e.,a single &quot;a photo of a {class}.&quot;) that
+is shared with TPT and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>C-TPT, rather than TDA&#x27;s original per-dataset hand-crafted templates.
+Method Cross (10) OOD (4) OOD (5) Avg. (15)
+CLIP (Zero-shot) 61.94 58.47 59.48 61.12
+CLIP + Online-CoOp 67.43 58.61 60.58 65.15
+CLIP + Replay-CoOp 69.03 56.24 57.54 65.20
+CLIP +ACTOR(Train-free) 70.67 60.54 61.61 67.65
+Table 3:Label-matched comparison with online CoOp base-
+lines (ViT-B/16).Cross and OOD denote average accuracy
+across 10 and 4/5 datasets, respectively. Online-CoOp performs
+one update per queried label, while Replay-CoOp reuses accu-
+mulated labels. All label-using methods share identical queried
+labels under future-only supervision (See Appendix D.3).
+ACTORZero-shot TPT C-TPT TDA
+✗10.07 509.87 511.33 10.84
+O10.16 510.22 511.55 11.27
+Rel. +0.9% +0.07% +0.04% +4.0%
+Table 4:Per-sample cost anal-
+ysis.ACTORintroduces less than
+0.5 ms of additional computational
+overhead across the evaluated </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TTA
+methods.
+the next 100 samples, as reported in Table 4. This table measures computational inference overhead;
+human labeling cost is accounted for separately through the explicit budget and latency analyses.
+Training-based TTA methods (e.g.,TPT, C-TPT) incur an additional cost of roughly 500 ms per
+sample over train-free methods (e.g.,TDA). In contrast,ACTORintroduces only a negligible compu-
+tational overhead ofbelow 1 msper sample.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in Figure 8(left)) are cor-
+rected to align with the ground truth (circles in Figure 8(right)).
+Conservative reuse reduces harmful corrections.Table 5 isolates the effect of different label reuse
+rules by fixing the test stream, queried samples, returned labels, labeling budget, and annotation
+latency across all methods, while varying only the retrieval-based correction rule. Using TDA with
+CLIP-ViT-B/16, we evaluate average accuracy across Flowers102, DTD, Caltech101, IN-S, and IN-
+V2. The full consistency-and-reliability rule achieves 69.50% accuracy, improving upon base TDA
+(65.31%) by 4.19 percentage points (pp) and the strongest plain kNN baseline, 5-NN majority voting
+(67.22%), by 2.28 pp. It also reduces the harmful-correction rate, defined as the fraction of applied
+corrections that turn a correct base prediction into an incorrect one (13.68%→5.28%), an 8.40 pp
+reduction </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>relative to 5-NN majority voting. Consistency-only reuse improves accuracy to 68.78% but
+retains a relatively high harm rate of 11.99%, while reliability-only reuse yields limited improvement
+(67.30% accuracy and 13.56% harm).
+8
+Figure 8:Visualization of retrieval-augmented prediction correction on EuroSAT.Circles (◦)
+indicate correctly classified samples, while crosses (×) indicate misclassified samples. Black out-
+lines denote samples queried and labeled byACTOR.
+Hyperparameter sensitivity.ACTORintroduces two hyperparameters,τ u andτ r, that decide
+whether a sample should undergo retrieval-augmented correction. First,τ u dictates how many sam-
+ples rely on TTA predictions. Specifically, loweringτ u makes more samples appearuncertain, di-
+verting them away from direct TTA-based decisions, whereas raisingτ u increases the likelihood
+of accepting TTA outputs. Second,τ r governs which of </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>enabling
+retrieval-augmented correction for subsequent samples while explicitly modeling human label delay.
+Vision-language models.Large-scale image–text pretraining has produced a family of VLMs in-
+cluding CLIP [1], ALIGN [25], BLIP/BLIP-2 [3, 4], LiT [26], SigLIP [14], and FILIP [27], which
+align images and text in a shared embedding space and support zero-shot classification. Beyond
+zero-shot use, prior work has adapted VLMs with offline labeled support through prompt learning
+9
+Reuse rule Avg.(↑)Harm.(↓)
+Base TDA 65.31±0.26–
+Hard 1-NN 67.00±0.3814.98±0.96
+5-NN majority 67.22±0.2813.68±0.04
+Weighted 5-NN 67.21±0.2813.69±0.06
+Consistency only 68.78±0.2311.99±0.98
+Reliability only 67.30±0.3413.56±0.67
+ACTOR(both) 69.50±0.32 5.28±0.26
+Table 5:Effect of correction reuse rules under
+a shared memory.Average accuracy (Avg.)
+and harmful-correction rate (Harm.) across five
+datasets using TDA </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Active VLM-TTA is intended to complement, rather than replace, label-free TTA, because it ex-
+plicitly models deployment scenarios where limited delayed human feedback is available.ACTORis
+designed for settings in which queried annotations are reliable and the labeled memory can provide
+local evidence for future samples. Although our latency and budget analyses show that the method
+remains robust across the tested ranges, its effectiveness may decrease when the returned labels
+are noisy, the stream provides highly uneven class coverage, or the annotation budget is exhausted
+and correction must rely more heavily on Top-Kplausibility. ExtendingACTORwith noise-aware
+memory filtering, class-balanced querying, distance-aware fallback, and stream-order-aware mem-
+ory management is an important direction for future work.
+10</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fromP(t)intoD l(t)
+qt ← Tξ(xt;f img, ftxt)
+Normalizeq t with softmax if needed
+u← H(qt)from Equation 4
+ˆpt ←q t
+query←False
+#Uncertain sample: ApplyACTOR
+ifu≥τ u then
+#Warm-up: Construct labeled memory
+if|D l(t)|&lt; Nthen
+ifQ(t)&lt;Bthen
+query←True
+end
+else
+RetrieveR,V∈D l(t)
+ComputeC(x t|R,V)from Equation 7
+# Retrieval-augmented correction▷Section 3.2
+ifC(x t|R,V)&gt; τ r then
+ˆpt ←one_hot(y Rt )
+else ifQ(t)&lt;Bthen
+query←True
+else
+# Correction after budget exhaustion▷Section 3.3
+Computeˆpt using Equation 8
+end
+end
+end
+# Emit prediction before requesting annotation
+Emit(ˆpt)
+ifquerythen
+Request annotationHuman(x t)
+Add the request toP(t)with return timet+ ∆
+Q(t+ 1)←Q(t) + 1
+end
+16</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>labeling budget is explicitly accounted for as a queried cost.
+We therefore fix a single set of hyperparameters(τu, τr, N,B/|Dtest|) = (0.2,0.85,5,10%)before
+seeing any benchmark-specific performance and use exactly this configuration on all 15 datasets (5
+OOD + 10 cross-domain), both ResNet-50 and ViT-B/16 backbones, and all baselines (Zero-shot,
+TPT, C-TPT, TDA). The sensitivity study in Figure 9 then shows that, for any choice within a reason-
+able range around these defaults,ACTORstill consistently outperforms the underlying TTA baseline,
+which suggests that the reported gains are not an artifact of a narrow, carefully tuned operating point.
+D Further Analyses</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +412,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

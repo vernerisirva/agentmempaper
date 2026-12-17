@@ -1,18 +1,18 @@
 # Latest Paper Scout Digest
 
-Latest daily digest: [2026-12-16](2026-12-16.md).
+Latest daily digest: [2026-12-17](2026-12-17.md).
 
-# Paper Scout Digest - 2026-12-16
+# Paper Scout Digest - 2026-12-17
 
 ## Run Summary
 
-- **Run ID:** 177
-- **Candidates fetched:** 137
+- **Run ID:** 178
+- **Candidates fetched:** 138
 - **New unique papers:** 127
-- **Relevant:** 14
-- **Maybe relevant:** 6
-- **Irrelevant:** 117
-- **Source summary:** arxiv: 37, openalex: 100, semantic_scholar: 0
+- **Relevant:** 17
+- **Maybe relevant:** 7
+- **Irrelevant:** 114
+- **Source summary:** arxiv: 38, openalex: 100, semantic_scholar: 0
 
 ## Source Warnings
 
@@ -28,74 +28,94 @@ Latest daily digest: [2026-12-16](2026-12-16.md).
 
 ## Highly Relevant
 
-### [An AI scientist for verifiable wireless communications research](https://arxiv.org/abs/2612.23943v1)
+### [Emergent Effective Physics Inside Frozen Neural World Models](https://arxiv.org/abs/2612.25794v1)
 
-- **Authors:** Yuan Guo, Zixiang Ren, Xianghao Yu, Han Hu, Liang Hong, Jie Xu
-- **Date:** 2026-12-15
+- **Authors:** Teng Cao, Yu Deng, Kristian Kersting
+- **Date:** 2026-12-16
 - **Source:** arxiv
 - **Relevance:** relevant (93/100)
 - **Reason:** Studies AI-scientist or scientific-discovery agents.
 - **Tags:** ai-scientist, deep-research-agents
-- **Abstract summary:** Automating wireless communications research requires mathematically and physically consistent models, realistic channel simulations, and verifiable results. Here we present WiScientist, a wireless AI scientist that autonomously identifies open problems in the literature, conducts studies, and produces manuscripts ac...
+- **Abstract summary:** If an AI scientist lived inside a frozen world model, what physics would it discover---and could it tell when the simulator was lying? Across five recurrent, Transformer, and diffusion paradigms, we pair an exact Bayesian laboratory with blind scientists. We show that a world model's engineering choices silently bec...
 
-### [An AI scientist for verifiable wireless communications research](https://arxiv.org/abs/2612.23943)
+### [Kosmos analysis reports and trajectories for the microProteomEx study (18 runs)](https://doi.org/10.5281/zenodo.25297527)
 
-- **Authors:** Yuan Guo, Zixiang Ren, Xianghao Yu, Han Hu, Liang Hong, Jie Xu
+- **Authors:** Shuchang Zhao, Yiu Angela, Andrew D. White, Samuel G. Rodriques, Ludovico Mitchener, Kiryl D. Piatkevich
 - **Date:** 2026-12-15
 - **Source:** openalex
 - **Relevance:** relevant (93/100)
 - **Reason:** Studies AI-scientist or scientific-discovery agents.
 - **Tags:** ai-scientist, deep-research-agents
-- **Abstract summary:** Automating wireless communications research requires mathematically and physically consistent models, realistic channel simulations, and verifiable results. Here we present WiScientist, a wireless AI scientist that autonomously identifies open problems in the literature, conducts studies, and produces manuscripts ac...
+- **Abstract summary:** This deposit contains the complete output of all 18 Kosmos runs performed for the study "Super-Resolution Visual ProteomEx for Hard Tissues and Clinical Samples" (microProteomEx). Kosmos (version 0.2.1; Mitchener et al., arXiv:2511.02824) is an AI scientist that performs iterative cycles of data analysis, literature...
 
-### [SolubilityAI: Autonomous LLM-Driven Research for Aqueous Solubility Prediction](https://doi.org/10.21203/rs.3.rs-11850058/v1)
+### [Opportunities, Challenges, and Future Trends in AI-Driven Academic and Scientific Research](https://doi.org/10.5281/zenodo.25301902)
 
-- **Authors:** Avani Jha, Dhruv Kumar, Murari Mandal, Naga Rajiv Lakkaniga
-- **Date:** 2026-12-15
+- **Authors:** Vasudha S. Nandanwar
+- **Date:** 2026-12-18
 - **Source:** openalex
-- **Relevance:** relevant (91/100)
-- **Reason:** Studies autonomous or deep research agents.
-- **Tags:** deep-research-agents
-- **Abstract summary:** Aqueous solubility is a critical physicochemical property in drug discovery, influencing drug absorption and the development of orally administered therapeutics. Herein, we present molecular solubility prediction models developed using large language model (LLM)-based autonomous research agents. Two approaches were...
+- **Relevance:** relevant (93/100)
+- **Reason:** Studies AI-scientist or scientific-discovery agents.
+- **Tags:** ai-scientist, deep-research-agents
+- **Abstract summary:** Artificial Intelligence (AI)—particularly machine learning, deep learning, and large language models (LLMs)—is fundamentally reshaping how academic and scientific research is conducted. From automated literature synthesis and hypothesis generation to protein structure prediction and autonomous experimentation, AI ac...
 
-### [Marketing-Bench: Evaluating Frontier Models and Agents on Real-World Marketing Capabilities](https://arxiv.org/abs/2611.32012v2)
+### [PharmAgents2: Towards Autonomous End-to-End Drug Discovery](https://arxiv.org/abs/2611.07653v1)
 
-- **Authors:** Sumanth Balaji, Siddharth Gupta, Ameet Deshpande, Vishvak Murahari, Karthik Narasimhan
-- **Date:** 2026-11-24
+- **Authors:** Haichuan Tan, Bowen Gao, Tao Huang, Jiaxin Tan, Xin Hong, Baoguo Yao, et al.
+- **Date:** 2026-11-05
 - **Source:** arxiv
+- **Relevance:** relevant (25/100)
+- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
+- **Tags:** untagged
+- **Abstract summary:** Drug discovery requires continuous scientific decision-making across a vast research space. We introduce PharmAgents2, an autonomous system for end-to-end drug discovery that combines knowledge-enhanced decision-making with organized large-scale exploration. Paper2Skill extracts transferable scientific decision know...
+
+### [PharmAgents2: Towards Autonomous End-to-End Drug Discovery](https://arxiv.org/abs/2611.07653v1)
+
+- **Authors:** Haichuan Tan, Bowen Gao, Tao Huang, Jiaxin Tan, Xin Hong, Baoguo Yao, et al.
+- **Date:** 2026-11-05
+- **Source:** openalex
+- **Relevance:** relevant (25/100)
+- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
+- **Tags:** untagged
+- **Abstract summary:** Drug discovery requires continuous scientific decision-making across a vast research space. We introduce PharmAgents2, an autonomous system for end-to-end drug discovery that combines knowledge-enhanced decision-making with organized large-scale exploration. Paper2Skill extracts transferable scientific decision knowledge from public sources and, together with expert-developed skills, supports research decisions. S...
+
+### [Recursively Self-Improving Electromagnetic Spectrum Agents: Architecture and Operation](https://arxiv.org/abs/2611.09318v1)
+
+- **Authors:** Baolin Chong, Dongfang Xu, Qiaosi Wang, Fuhui Zhou, Qihui Wu
+- **Date:** 2026-11-06
+- **Source:** arxiv
+- **Relevance:** relevant (25/100)
+- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
+- **Tags:** untagged
+- **Abstract summary:** Electromagnetic spectrum agents (ESAs) must contend with changing environments and task requirements during sustained autonomous operation, yet their existing capabilities may not remain suitable for new operating conditions. This article proposes recursively self-improving electromagnetic spectrum agents (RSI-ESAs)...
+
+### [SmartBloch-Agent: An Agentic Framework for Automated MRI Sequence Design and Optimization](https://arxiv.org/abs/2611.09413v1)
+
+- **Authors:** Jiakai Yang, Haoye Zheng, Yixiao Yue, Qinqin Yang, Zhong Chen, Shuhui Cai, et al.
+- **Date:** 2026-11-06
+- **Source:** openalex
+- **Relevance:** relevant (25/100)
+- **Reason:** Peripheral candidate: mentions research, but not autonomous research agents or citation-grounded workflows.
+- **Tags:** untagged
+- **Abstract summary:** Magnetic resonance imaging (MRI) pulse sequences organize radiofrequency excitation, gradient encoding, and signal acquisition, determining magnetization evolution and image formation. Sequence research requires translating imaging objectives into executable protocols meeting physical and acquisition constraints, refined via physical simulation, signal reconstruction, and scientific evaluation. Sequence constructi...
+
+### [Agent-R$^2$: Scaling Agents for Realistic Productivity Work via Real-Source Data Synthesis](https://arxiv.org/abs/2611.08219v1)
+
+- **Authors:** Teng Pan, Zixuan Wang, Yuchen Yan, Qifei Wu, Yao Chen, Yingqi Qu, et al.
+- **Date:** 2026-11-05
+- **Source:** openalex
 - **Relevance:** relevant (10/100)
-- **Reason:** Excluded: not clearly about autonomous research agents or source-grounded research workflows.
-- **Tags:** excluded-research-sense
-- **Abstract summary:** As frontier AI models and agents are deployed more broadly in the real world, marketing is emerging as one of their largest applications. Marketing teams use AI models to produce brand assets like website copy and social media posts, while consumers' agents autonomously discover products, research purchases, and navigate websites. However, evaluating marketing capability is difficult because unlike areas like soft...
+- **Reason:** Does not clearly address autonomous research agents or AI-assisted scientific discovery workflows.
+- **Tags:** untagged
+- **Abstract summary:** Large language models have made rapid progress in agentic reasoning and tool use, raising expectations for agents that can take over realistic productivity work from humans. However, current agents still struggle to finish such tasks, where success requires following long-horizon professional workflows, understanding heterogeneous file contexts, and producing usable deliverables under fine-grained requirements. A...
 
 ## Maybe Relevant
 
-### [Collaborative Autonomy under Limited Communication: Planning, Reasoning, and Multi-Agent Coordination](https://arxiv.org/abs/2612.23458v1)
+### [Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring](https://arxiv.org/abs/2612.25928v1)
 
-- **Authors:** Liangqi Yuan, Jonah McFadden, Stanislav Ponomarev, Christopher G. Brinton
-- **Date:** 2026-12-14
+- **Authors:** Zhangchi Feng, Yangyifei Luo, Zhuoxiao Yang, Yuen Zeng, Wenhao Fang, Peilin Li, et al.
+- **Date:** 2026-12-16
 - **Source:** arxiv
 - **Relevance:** maybe (45/100)
-- **Reason:** Review candidate: adjacent to research-agent workflows, but not clearly a deep research system.
-- **Tags:** research-adjacent
-- **Abstract summary:** Teams of unmanned aerial vehicles (UAVs), ground robots, and autonomous vehicles increasingly undertake missions that no single agent can complete. Such teams traditionally follow plans built within expert-defined constraints and rely on communication to stay coordinated. In remote or disaster-stricken areas, howeve...
-
-### [How Communication Resource Disparities Hinder Cooperation and Coordination among Autonomous LLM Agents](https://arxiv.org/abs/2612.24761v1)
-
-- **Authors:** Keita Nishimoto
-- **Date:** 2026-12-15
-- **Source:** arxiv
-- **Relevance:** maybe (45/100)
-- **Reason:** Review candidate: adjacent to research-agent workflows, but not clearly a deep research system.
-- **Tags:** research-adjacent
-- **Abstract summary:** Multi-agent systems increasingly employ large language models (LLMs) as the decision-making mechanisms of autonomous agents that communicate to accomplish tasks cooperatively. This raises the question of whether such agents can readily establish cooperative relationships in real-world environments. Much prior work a...
-
-### [Multi-agent large language models for automated protein purification rescue](https://doi.org/10.1186/s12859-026-06796-3)
-
-- **Authors:** Jeffery Ye, Amy E. DeRocher, Monique Khim, Sandhya Subramanian, Lisabeth Cron, Peter John Myler, et al.
-- **Date:** 2026-12-15
-- **Source:** openalex
-- **Relevance:** maybe (45/100)
-- **Reason:** Review candidate: adjacent to research-agent workflows, but not clearly a deep research system.
-- **Tags:** research-adjacent
-- **Abstract summary:** Recent advances in Large Language Models (LLMs) present new opportunities for automating critical bottlenecks in scientific workflows such as literature reviews or protocol design. One such bottleneck is the purification of recombinant proteins, a vital aspect of biomedical research that frequently fails. To improve...
+- **Reason:** Review candidate: research-adjacent system, but the agentic research workflow evidence is limited.
+- **Tags:** citation-grounding
+- **Abstract summary:** In open-ended bioinformatics research, several analyses can support defensible conclusions. Evaluating an autonomous agent therefore requires assessing how it justifies its claims, even when no single reference answer exists. We introduce Codar-Bio-Bench, a benchmark of 20 studies on public datasets (0.39 MB-16.4 GB...

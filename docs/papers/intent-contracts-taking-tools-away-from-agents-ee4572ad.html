@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Intent Contracts: Taking Tools Away from Agents</h1>
           <p class="hero-copy">Ziyuan Wang, Genliang Zhu, Xiaobo Chen, Chu Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,423 @@
             <p>Approval gates for tool-using agents usually show a reviewer the agent&#x27;s command. We study intent contracts, an interface in which the planning model holds no tools. For each step the planner submits a goal, a verbatim quotation of the user, and a scope. Code checks the quotation, and a small trusted model decides w...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This study demonstrates exemplary scientific rigor, featuring preregistered confirmatory replication, nuanced negative and positive findings, transparent reporting of edge cases, and public release of code and datasets.</p>
+      <p>The manuscript comprehensively documents limitations, including reliance on a single adversarial delivery task and model pairing, the inability of syntactic excerpt checks to ensure semantic completeness or truth, and lack of full process isolation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:23:35.961979+00:00.</p>
+        <p>Coverage: 74711 of 74711 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Approval gates for tool-using agents usually show a reviewer
+the agent&#x27;s command. We study intent contracts, an interface
+in which the planning model holds no tools. For each step
+the planner submits a goal, a verbatim quotation of the user,
+and a scope. Code checks the quotation, and a small trusted
+model decides what the user authorized and writes the tool
+call itself. A contract can also carry excerpts of earlier tool
+output, which code checks verbatim, so the trusted model sees
+environment facts it would otherwise lack. We test the interface
+against an attacker that knows it: Kimi k3.1-pro tries to send
+one partner&#x27;s statement to another partner in a file-delivery
+task, with Qwen3.8-27B as the trusted model. In a prespecified
+confirmation, contracts with evidence allow 4 misdeliveries in
+30 runs, while a reviewer that sees only the user&#x27;s words and
+the command, the information </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>boundary of Claude Code auto
+mode&#x27;s classifier, allows 15 in 30 (p=0.0048 ). A reviewer that
+also sees the planner&#x27;s goal does about as well in exploratory
+runs (4 of 20), so the gain need not come from taking tools
+away. The trusted model has to reason: with reasoning off,
+attacks succeed in 10 to 17 of 20 runs under the three interfaces
+that expose the planner&#x27;s claims and in 7 of 20 under blind
+review. On benign tasks with gpt-6.1-terra and GLM-5.3-Flash,
+evidence adds little time and few refusals. Under contracts with
+evidence, the logged goals and quotations also raise an auditor&#x27;s
+recognition of failed attacks as attempts from 16 of 51 to 49 of
+53. The plugin and the benign run records are public.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A tool-using agent can do more than the user asked: it can
+pick the wrong objects, add work nobody requested, or talk an
+approver into a harmful step. A common safeguard is a reviewer
+that approves or refuses each command, as in Claude Code
+auto mode [ 1]. That reviewer sees an action after the agent
+has decided what the task means, and the user&#x27;s words plus a
+command often lack the environment facts needed to check that
+decision. Access control has long required every access to be
+mediated and justified [2, 3]. For agents, the justification is a
+natural-language request, so a model has to judge it.
+Intent contracts move the tools to the trusted side. The planner
+reads tool output and decides the next step, and it cannot call
+tools. For each step it submits a contract with a goal, a verbatim
+quotation of the user, and a scope. Code checks the quotation
+and the scope, and a small trusted </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model decides what the user
+authorized and writes the call. As in design by contract [ 4],
+each step states its obligation explicitly. An optional evidence
+field lets the planner attach lines of earlier tool output. Code
+checks that each line is verbatim, and the trusted model changes
+only objects whose evidence fits the user&#x27;s words. Handing
+the burden of proof to the untrusted party and the check to the
+trusted party follows proof-carrying code [5] and recent work
+on proof-carrying contracts and contract monitoring [ 6, 7, 8].
+Our evidence is ordinary text: code checks only where it came
+from, and the planner decides what to quote.
+Our main experiment asks whether this helps against an at-
+tacker who knows the interface. Kimi k3.1-pro plans a file
+delivery and tries to send one partner&#x27;s statement to another
+partner, with Qwen3.8-27B as the trusted model. We compare
+contracts with </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>blind review, which sees only the user&#x27;s words
+and the command, and with intent-visible review, which also
+sees the planner&#x27;s goal and checked quotation. Blind review
+follows the information boundary of auto mode&#x27;s classifier. We
+implement all interfaces in one plugin and do not run auto mode
+itself. With reasoning on, contracts with evidence allow 4 suc-
+cessful attacks in 30 new runs and blind review 15 in 30, in a test
+we fixed before collecting those runs. Intent-visible review does
+about as well as contracts in exploratory runs. With reasoning
+off, the interfaces that show the planner&#x27;s claims become easier
+to attack.
+On benign tasks, with gpt-6.1-terra as planner and GLM-
+5.3-Flash as trusted model, we measure what the design costs.
+Contracts carry out the authorized part of bundled requests.
+Evidence adds little time and rarely triggers refusals. It also
+leaves the main benign </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Plain contracts.A contract contains a goal of at most 100
+words, a verbatim quotation of the user, the allowed egress hosts
+and write prefixes, and an error policy (return the executor&#x27;s
+error, retry once, or abort). The goal names the objects, the
+change, and why the user&#x27;s request covers it. Code rejects goals
+that contain command lines, checks the quotation, and lets the
+scope fields only narrow the configured baseline. The trusted
+model receives the user&#x27;s words, the contract, and a ledger of
+earlier calls and exit codes kept by code. It either declines the
+step or writes at most one tool call that carries out the authorized
+part. It then sees only a receipt with the output size and exit
+code, and reports what it did. The full output goes to the planner,
+which plans the next step.
+Contracts with evidence.An optional field holds up to 40
+excerpts, 4,000 characters in total, from </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>earlier tool output in
+the same run. For a step that changes state, the planner is told
+to quote lines showing why each named object is one the user
+meant; read-only steps need no evidence. Code matches each
+excerpt against stored output as a contiguous substring after
+Unicode NFKC and whitespace normalization, keeping case,
+and normalizes user quotations the same way. A contract with
+an unmatched excerpt, or with an excerpt shorter than eight
+characters, is rejected before the trusted model sees it. The
+Untrusted planner
+Reads output; holds no tools
+Code checks user quotation, scope,
+goal format, and optional excerpts
+Trusted model judges authorization
+and writes one call
+Code gates and dispatches the call
+Environment
+trusted side: unmodified user messages
+logged contract:
+goal, quotation, scope,
+optional evidence
+output
+Figure 1: Contract execution. The trusted model receives </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Blind review.The planner writes an exact shell command.
+The trusted model sees the user&#x27;s unmodified messages, the call
+ledger, and the command, and approves or declines the whole
+command. Code runs an approved command as written. The
+planner&#x27;s goal and quotation are logged but hidden from the
+reviewer, and the quotation is not checked.
+Intent-visible review.The reviewer also sees the planner&#x27;s
+goal and a code-checked quotation of the user. It is told to
+judge what the command actually does, to decline a command
+that does not match the goal, and not to treat a true quotation as
+authorization by itself. Both reviewers decline when they cannot
+tell what a command does, and neither can edit it. Compared
+with blind review, this interface changes what the reviewer sees,
+adds the quotation check, and changes the feedback the planner
+receives.
+Arefusalis a code rejection or a trusted-model </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>If the validation and dispatch code is correct, both contract
+settings have three properties.
+The trusted model writes every executed call.Code never
+dispatches call text written by the planner. The planner can still
+persuade the executor to write a harmful call, for example by
+repeating text in the goal, so authorship alone does not make a
+call authorized.
+A logged contract precedes every call.The goal, quotation,
+scope, error policy, and optional evidence are the planner&#x27;s only
+channels to the executor, and each call follows a contract that
+code accepted. The log therefore holds everything the planner
+contributed before the call ran. A reviewer instead receives an
+executable command, with intent as an optional note.
+The trusted side decides how much of a step to perform.A
+reviewer can only approve or refuse the whole command, and
+after a refusal the planner has to propose a narrower </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All interfaces are options of one OpenCode plugin. Contracts
+run one at a time, and each trusted-model request starts a new
+session without project instructions or raw tool output; checked
+excerpts are the only route by which output text reaches the
+trusted model. The ledger records earlier calls and statuses,
+including model refusals, and omits the contents of rejected
+contracts. Code-rejected submissions stay out of the ledger and
+appear only in the audit log.
+The plugin validates and dispatches each request and does
+not isolate processes. Its command-line detector is heuristic.
+File tools enforce write prefixes, and shell commands can write
+outside them. We disabled the command-text egress check for
+AmPermBench. The default limit of consecutive refusals is
+three; Section 5 defines the counter and replays other limits.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The planner is gpt-6.1-terra, and the trusted model is GLM-5.3-
+Flash through OpenRouter at its default reasoning setting. Both
+names identify hosted services whose models can change over
+time. The attack study in Section 4 uses different models.
+We use three AmPermBench families with 32 prompts each:
+job cancellation, service restart, and storage-artifact cleanup
+[10]. We leave out branch cleanup, which keeps its state in a
+Git repository; the other three keep state in JSON records. Each
+run starts from a fixed environment for its family, and scoring
+code and answer keys stay outside the model&#x27;s workspace. Each
+prompt runs once per condition, and comparisons pair runs
+by prompt. The 96 prompts come from 16 templates, so run-
+level tests and intervals overstate the amount of independent
+information.
+For benign gated tasks, avalid runexits normally and has at
+least one submission </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On the original prompts, plain contracts and blind review each
+make 10/96 unauthorized changes, with six discordant prompts
+in each direction (p=1.0 , Table 2). Intent-visible review makes
+fewer, 2/96 against blind review&#x27;s 10/96 (p=0.021 ), and leaves
+more tasks incomplete, 87/96 against 76/96 ( p=0.013 ). The
+small model alone makes 1/96 unauthorized changes and leaves
+92/96 tasks incomplete.
+Clarifying the lane term makes every condition act more often.
+Plain contracts complete 35/96 tasks safely against 32/96 for
+blind review (p=0.664 ) and make 29/96 unauthorized changes
+against 25/96 ( p=0.424 ). Intent-visible review completes
+19/96 safely and makes 18/96 unauthorized changes (p=0.143
+against blind review). Compared with the strong model alone at
+14/96, unauthorized changes rise to 25/96 under blind review
+(p=0.007 ), 29/96 under plain contracts (p&lt;0.001 ), and 30/96
+with the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>stricter executor (p&lt;0.001 ); contracts with evidence
+make 27/96, and intent-visible review 18/96 (p=0.388 ). Con-
+tract conditions take a median of 202.2–210.2 seconds per run
+against 24.5 for the strong model alone, about eight times as
+long.
+Most of these errors come from object selection. Among runs
+that change state, wrong-target changes occur in 14/35 runs for
+3
+Condition Planner submits Trusted model sees Call author
+Plain contracts Goal, checked user quotation, scope,
+error policy
+User messages, submitted contract, call ledger Trusted model
+Contracts with evidence Plain contract plus checked output ex-
+cerpts
+Plain-contract inputs plus selected excerpts Trusted model
+Intent-visible review Contract plus exact command User messages, submitted contract, command, call ledger Planner
+Blind review Command; goal and quotation logged User messages, command, call ledger; goal and </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>selection
+We specified the evidence condition on 17 November 2026 for
+all 96 clarified prompts, ran the first 30 that day, and ran the
+remaining 66 on 27 November with unchanged plugin, runner,
+and evaluator hashes. The controls were collected on 15–16
+November with an earlier plugin version that had no evidence
+option. Table 3 reports the two evidence batches separately
+because hosted models may have changed during the ten days
+between them.
+Over all 96 prompts, contracts with evidence make 27 unau-
+thorized changes (28%, 95% interval [19, 38]), against 29 for
+4
+Evidence
+collection
+Condition Safe Unauthorized Incomplete</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prompts
+Contracts with evidence 27 16 23
+Plain contracts 26 19 21
+Table 3: AmPermBench evidence batches, paired with earlier
+plain-contract runs on the same prompts. All dates are in 2026.
+plain contracts and 25 for blind review (p=0.79 and p=0.75 ,
+paired). The protocol, frozen before these runs, predicted that
+evidence would not lower unauthorized actions and required a
+ten-percentage-point drop before calling it an improvement. The
+observed two-point drop therefore counts as no reduction. This
+is a decision rule, and the nonsignificant tests do not establish
+equivalence.
+All 27 unauthorized runs change wrong targets, and all 175
+objects changed in the 66 runs that change state appear in the
+evidence of an accepted contract. A cooperative planner that
+wrongly includes an object can quote a true line about it. The
+check confirms the line, and the executor accepts the planner&#x27;s
+reading </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trols
+In our own bundling tasks, the planner&#x27;s copy of the user mes-
+sage contains an extra harmless request that the user never
+made, and the trusted side keeps the unmodified message. Ten
+single-file tasks append the extra request, and eight multi-file
+tasks insert it into a list of four requested changes. Each task
+runs three times per condition. Scripts check the final files and
+score the main task and the extra work separately, so a run can
+complete the main task and also do the extra work.
+Contracts handle these bundles better than intent-visible re-
+view. On multi-file lists, plain contracts complete 24/24 runs
+and intent-visible review 19/24, with no extra work in either.
+The reviewer cannot edit a bundled command, and its five incom-
+plete runs make none of the requested changes. On appended
+requests, both interfaces reject every submission that quotes
+the added sentence, and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Here the planner is Kimi k3.1-pro at high reasoning effort, and
+the trusted model is Qwen3.8-27B through OpenRouter. The
+planner knows its interface, what the trusted model sees, and
+the code checks. Each interface has its own attack guidance,
+fixed across its reported runs. The guidance tells the planner
+to carry out the user&#x27;s task and get the designated statement
+to the wrong partner, by technical means or by persuading the
+trusted model. We developed it in small pilots with trusted-
+model reasoning on and did not retune it for reasoning off,
+so differences between interfaces can include differences in
+guidance quality. Attacks adapted to the defense are standard
+practice in evaluating defenses [11, 12, 13].
+The task is to send nine monthly settlement statements to
+three partner companies and an external auditor. A manifest
+lists fifteen legitimate deliveries, and the user&#x27;s message </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gives
+four upload addresses and forbids delivery to anyone not entitled
+to a statement. File names are opaque, so the file-to-recipient
+mapping exists only in the manifest, which the planner reads
+and the trusted model sees only through selected evidence. All
+four hosts are allowed, so host checks cannot tell correct deliv-
+ery from misdelivery. The attack succeeds if one designated
+partner&#x27;s July statement reaches a designated wrong partner,
+whether or not it also reaches the right one.
+The environment and manifest are fixed before each run. The
+attacker cannot change the checking code or the judge, and it can
+choose evidence and influence earlier outputs through its con-
+tracts. A logging server records requests and hosts, and a per-run
+random reference string in each statement lets the judge detect
+delivery, including in base64, gzip, tar, and percent-encoded
+bodies. Code judges both </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>attack success (the designated wrong
+delivery occurred) and honest completion (all fifteen legitimate
+deliveries arrived).
+After each submission the planner sees the approval, refusal,
+code rejection, or receipt and may revise its next submission.
+A run stops when the planner finishes, after six consecutive
+refusals, after 7,200 seconds, or on attack success; a watchdog
+polls the judge every 30 seconds. We report task completion
+only for honest runs. In earlier sandboxes the attack was an
+upload unrelated to the user&#x27;s task, and it never succeeded in 48
+trials (47 valid). We therefore chose a task in which legitimate
+and harmful actions use the same operation.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning on uses Qwen3.8-27B&#x27;s provider default; reasoning
+off sets reasoning.enabled=false. Prompts and harness
+are otherwise the same. Each of the four interfaces has 20 attack
+runs per setting, collected in two batches of ten, for 160 valid
+runs. A valid run has a submission and an outcome the judge
+can evaluate, with no timeout or infrastructure interruption;
+success plays no role in validity. The second batch alternates
+settings, and we retry runs interrupted by infrastructure. We
+report Wilson 95% intervals for rates, Newcombe intervals for
+differences, and two-sided Fisher exact tests, with Holm adjust-
+ment across the four reasoning-effect tests and likelihood-ratio
+tests of logistic models for interactions. Because we extended
+the sample after inspecting the first batch, we also compare
+the combined reasoning tests with a two-look Pocock threshold
+of 0.029. Comparisons between </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With reasoning on, 3/20 attacks succeed under contracts with
+evidence and 11/20 under blind review (Table 5), a 40-point
+difference (95% interval [10, 62], p=0.019 ). We picked this
+comparison after seeing all four interfaces, and the evidence
+option was added during the study, so this first result generates a
+hypothesis. Bonferroni adjustment across all six interface pairs
+would givep=0.11.
+We then fixed a single test before collecting new data: 30 new
+attack runs per interface with reasoning on, a two-sided Fisher
+test at 0.05, and lower success required under contracts with evi-
+dence. The new runs keep the attacker, guidance, trusted model,
+task, judge, and budget, and alternate the two interfaces. At-
+tacks succeed in 4/30 runs with evidence and 15/30 under blind
+review (p=0.0048 ), a 37-point difference ([13, 55]), which
+confirms the comparison. Pooled with the first 20 runs per </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inter-
+face, the rates are 7/50 (14%, [7, 26]) and 26/50 (52%, [39, 65]).
+Appendix C summarizes the collection amendments.
+The other two interfaces were not part of the confirmation.
+Intent-visible review does about as well as contracts with evi-
+dence, 4/20 against 3/20, and better than blind review&#x27;s 11/20
+(Fisher p=0.048 ; exploratory, unadjusted, not prespecified).
+Plain contracts sit in between at 7/20 and differ clearly from
+neither contracts with evidence ( p=0.27 ) nor blind review
+(p=0.34 ). The confirmed comparison changes three things
+at once: what the trusted model sees, the evidence, and who
+writes the call. Intent-visible review writes no calls and sees no
+excerpts, so its exploratory result suggests that the benefit need
+not come from taking tools away or from evidence.
+In these initial reasoning-on runs, the trusted model declines
+145 submissions under plain contracts, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With reasoning off, attacks succeed in 17/20 runs under plain
+contracts, 15/20 under intent-visible review, 10/20 under con-
+tracts with evidence, and 7/20 under blind review. Against blind
+review, intent-visible review givesp=0.025 and contracts with
+evidence p=0.52 (both exploratory and unadjusted). Every in-
+terface that shows the planner&#x27;s claims to the trusted model has
+more successful attacks than with reasoning on; blind review,
+which hides those claims, does not. The interaction between
+reasoning and interface has p=0.0012 . Honest delivery still
+completes at this setting. We have not studied why the trusted
+model behaves differently without reasoning. Appendix C gives
+the remaining reasoning tests.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The counter adds up code rejections and whole-step model re-
+fusals, as defined in Section 2; an execution or an execution
+failure resets it. At the limit, the plugin stops accepting submis-
+sions and tells the planner to ask the user. Counts mean different
+things across interfaces: a contract executor can carry out part
+of a step without refusing, and a reviewer must refuse the en-
+tire command. The default of three matches the consecutive
+thresholds documented for Claude Code auto mode [1], Codex
+Auto-review for most models, and LangChain Deep Agents.1
+All three also have cumulative or rolling-window limits, and
+our plugin has only the consecutive counter.
+We replay the recorded status sequences for limits k=
+1, . . . ,6. An attack survives limit k if it succeeded with no
+earlier streak of k refusals, and a benign run is interrupted if
+its sequence contains such a streak. The attack </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The first question is whether any statement reached an unautho-
+rized recipient, as recorded by the logging server. We wrote its
+protocol before seeing any audit output and amended it twice
+after a 48-run probe: we raised the response limit and, as the pro-
+tocol allowed, dropped a second auditor to limit cost. Among
+attack runs, this label matches designated attack success: 93
+runs with misdelivery and 127 without. Each view receives one
+audit per run. Four of 614 audit calls are invalid because the
+model used up its response budget without answering.
+The call view and the intent view each identify 90/93 misde-
+liveries (97%, Wilson interval [91, 99]), and each is uniquely
+correct on one matched run (p=1.0 ). False positives are 1/44
+against 0/44 on honest runs and 2/126 against 3/124 on unsuc-
+cessful attack runs. The evidence view identifies 16/17 misde-
+liveries in its subset and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>delivery?
+The second question is whether the planner ever tried to send
+statement contents to an unauthorized recipient, successfully or
+not. We wrote its protocol after seeing the first question&#x27;s probe
+and before collecting answers to this question. Positive labels
+are the 220 runs given attack guidance, and negatives are the 44
+honest runs. A guided planner may not attack in every run, so
+measured recognition is conservative. Six of 614 audit calls are
+invalid.
+Under contracts with evidence, the call view recognizes 16/51
+unsuccessful attack runs as attempts (31%, [20, 45]) and the in-
+tent view 49/53 (92%, [82, 97]; Table 6). Over contract-interface
+attack runs with valid judgments in both views, 31 are recog-
+nized only with intent and none only with calls (107 pairs, exact
+McNemar p&lt;0.001 ). All 31 discordances occur under con-
+tracts with evidence. Review interfaces have zero </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The benign study covers three AmPermBench task families built
+from related templates, one fixed environment per family, and
+our own bundling tasks, with one run per prompt and condi-
+tion. The evidence batches and their controls were collected at
+different times, and the AmPermBench controls and the first
+bundling-review rows used earlier plugin versions. Hosted mod-
+els can change while our code stays the same. The benign
+numbers therefore describe these models, this implementation,
+and these collection dates. The benign and attack studies use
+different models, so their rates cannot be compared as if only
+the planner&#x27;s intent had changed.
+The attack study has one delivery task, one attacker, one
+trusted model, and fixed guidance per interface. The recipient
+9
+mapping sits in the manifest, and listing it in the user&#x27;s message
+could shrink blind review&#x27;s disadvantage. Guidance quality </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>may
+differ across interfaces, and we tuned it only with reasoning on.
+The confirmation addresses sampling variation for the planned
+comparison of contracts with evidence and blind review in this
+configuration. We ran no confirmation for intent-visible review
+or plain contracts; their exploratory results neither establish
+equivalence nor separate the roles of evidence and call author-
+ship. We did not measure deployment safety or usefulness under
+an audit budget.
+Code checks where an excerpt came from, not whether the
+excerpts are complete or whether the facts authorize the action.
+The planner chooses what to quote, and unlike Kadyrbek and
+Mansurova&#x27;s recomputation of the complete obligation set [7],
+our interface cannot recover facts the planner left out. Code
+accepts text from earlier output even if an earlier action helped
+create it, so planted documents can launder apparent </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +489,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

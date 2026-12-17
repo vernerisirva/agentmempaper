@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Invariant-Aware Harness Enforcement to Protect LLM Agents from Silent API Failures</h1>
           <p class="hero-copy">Sajib Acharjee Dip, Brian Ouyang, Lala Motlhabi</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,590 @@
             <p>LLM agents answer questions by calling APIs and trusting the results. An API can fail silently. It ignores part of a request, such as a misnamed filter, yet returns HTTP 200 and a plausible but wrong result. Current fixes, such as checklists, reviewer models and LLM judges, ask the model to catch it. But models ofte...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This work demonstrates exceptionally rigorous experimental design, including pre-registered prediction tracking, frozen codebases, comprehensive baseline comparisons, and multi-model evaluations across open and frontier architectures. All reported gains are substantiated by objective execution outcomes without circular evaluator reliance.</p>
+      <p>The manuscript candidly documents key limitations, including blind spots on self-consistent adversarial failures (consistent lies), lack of handling for three-way null-value logic in counts, inability to detect faults embedded inside freeform query strings, and performance drops relative to retry mechanisms on transient faults.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:26:00.231466+00:00.</p>
+        <p>Coverage: 106980 of 106980 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents answer questions by calling APIs
+and trusting the results. An API can fail silently.
+It ignores part of a request, such as a misnamed
+filter, yet returns HTTP 200 and a plausible
+but wrong result. Current fixes, such as check-
+lists, reviewer models and LLM judges, ask
+the model to catch it. But models often see
+the problem and answer anyway. We present
+SilentGuard, which moves the decision from
+the model to the harness running tool calls. It
+tests each result against invariants that any cor-
+rect API must satisfy and withholds values that
+break one. We find silent failures in 11 of 15
+public research APIs, with counts inflated up
+to 691 times. Current fixes leave over 70%
+of answers wrong, and agents report 77.4% of
+counts a judge flags. Across 7 open models,
+SilentGuard cuts wrong answers on its target
+faults from 74.0% to 1.7%, with no loss on
+fault-free tasks. On three </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frontier models they
+fall from 70.2% to 0.5%. A warning from the
+same check leaves 70.1% wrong, so enforce-
+ment is the key. On new fault types, the harness
+alone cuts wrong answers from 61.1% to 24.5%.
+It avoids wrong answers by abstaining rather
+than recovering.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>giving
+a number, and a short prompt that allows the an-
+1
+arXiv:2611.20595v1  [cs.CL]  16 Nov 2026
+swer &quot;cannot be determined&quot; cuts wrong answers
+after a warning from 70.1% to 18.2%. The cut is
+uneven (0–59% wrong by model), and the same
+prompt without evidence does nothing. The third
+isenforcement. When the harness (the code that
+runs the agent&#x27;s tool calls) decides what happens to
+a failed result, the outcome depends far less on the
+model. A harness that withholds the value leaves
+1.7% wrong, at most 4% on any model.
+SilentGuard (Figure 1) applies these findings as
+invariant-aware harness enforcement. It produces
+evidence withinvariants, properties that must hold
+on a correct API. For a filtered count, the count
+with a condition plus the count with its negation
+must equal the count without it. For a list, every
+returned record must meet the filter. Every request
+must use parameters the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>API documents. Where no
+exact invariant exists it uses contracts learned from
+clean responses. A result that fails is re-checked
+once. What the harness does next depends on how
+certain the failed check is. A broken exact invariant
+proves that the API did not answer the request, so
+the harness withholds the value and accepts only
+checked answers. A learned check can itself be
+wrong, so the harness only warns. No extra model
+call is needed. Across 7 open models SilentGuard
+cuts wrong answers from 74.0% to 1.7% with no
+loss on fault-free (clean) tasks, and on three frontier
+models from 70.2% to 0.5% (§5.3). On nine real
+APIs, given documentation in which we changed
+one filter name, wrong answers fall from 89.8%
+to 21.3%. A check against the API&#x27;s published
+parameters does as well alone (21.0%).
+SilentGuard prevents wrong answers by abstain-
+ing, not by recovering. Under faults it mostly </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Silent API failures.A tool call is a request q and
+a response r. A silent failure is a response with
+a success status whose content does not answer
+q. For example, a filter is ignored, a condition is
+misread, or a total is capped. Nothing in r marks
+it.
+Checks.SilentGuard uses two kinds of check,
+depending on what the tool allows (App. B).Exact
+checkshold on any API that applies its filters cor-
+rectly, so a failure shows that the request was not
+answered as sent. For count queries we test, after
+every filter query, the count identity
+N(F) +N(F &lt;k ∧ ¬Ck) =N(F &lt;k),(1)
+where N(F) is the count the API returns for filter
+F=C 1∧· · ·∧Ck and F&lt;k drops the last condition.
+The harness issues the two extra queries itself. For
+every position of the condition list we repeat the
+test, so an ignored filter anywhere is caught. When
+the answer is a list of records, the harness also
+checks that every </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>returned record meets the filter,
+that no record repeats, and that the list size matches
+the reported total. When an API publishes its pa-
+rameter list, a request with a parameter outside it is
+rejected before it runs (the parameter check, orspec
+check).Learned checkscome from clean traces and
+cover field presence and type, echoed arguments,
+positive values, categorical values, linear relations
+between fields and date order, mined as in Panthi
+and Abdelfattah (2026). Table 1 lists the checks by
+kind of tool operation, including ones we did not
+test.
+Detection and action.SilentGuard separates
+finding a problem from acting on it. Each check
+j maps a tool result r to pass or fail and has an
+estimated false-alarm rate ˆαj = 1/(nj + 2), where
+nj is the number of clean examples it held on (rule
+of succession). Exact checks have nj =∞ , so
+ˆαj = 0. After one re-check, the harness action </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>is
+π(r) =
+
+
+
+release all checks pass,
+withholdˆα j ≤τfor a failedj,
+warn otherwise,
+(2)
+3
+Operation Silent failure Check that must
+hold
+Tested
+Exact checks
+Count,
+filtered
+filter ignored,
+joined with OR,
+capped
+count identity at
+every position
+(Eq. 1)
+✓
+List, filtered records outside
+the filter, repeats
+each record meets
+the filter, no repeats,
+size = total
+✓
+Documented
+API
+unknown
+parameter
+accepted
+parameter is in the
+published spec
+✓
+One filter filter ignored value swap (a
+different value
+changes the result)
+✓
+Pages,
+ranges,
+sorting,
+writes
+records skipped,
+or bound, order
+or update
+ignored
+pages do not
+overlap, results in
+bound and in order,
+a read returns the
+write
+Learned checks
+Any tool wrong type,
+echo, range,
+relation
+contracts mined
+from clean
+responses
+✓
+Table 1: Checks by kind of tool operation. Exact checks
+are invariants that hold on every correct API. Learned
+checks </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>are mined from clean responses and can raise
+false alarms. Of 84 documented operations in 13 public
+APIs, 61 allow an exact check and all allow the spec
+check (Table 14).
+with cutoff τ= 1% . New checks plug into π
+without changing it.
+SilentGuard.For every tool result the harness
+runs the checks. (1) A result that passes is released
+unchanged. (2) A result that fails is re-checked
+once. The harness sends the same call again and
+releases the new result only if it passes. (3) If the
+result fails again, the action depends on the failed
+check (Eq. 2). If a failed check is exact ( ˆαj ≤τ ),
+the failed values are withheld and the agent is told
+which values could not be verified and which other
+tool could redo the step. On count answers this
+becomes an answer rule. The harness accepts only
+a count that passed a check, rejects any other count
+twice, and then answers that the count cannot </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AgentOrchBench (ours).We built AgentOrch-
+Bench to measure silent failures where the right
+answer is known exactly. The agent works from a
+shell and calls eight local REST services withcurl,
+and all services are reset before each task. Each
+task asks how many of the 400 catalog records
+match two or three conditions, and the answer is
+a single number computed from the seed data, so
+grading is exact and needs no judge. The catalog
+returns only the count, so the agent cannot check
+a filter by reading the records. Faults are injected
+inside the server. The reply is HTTP 200, and the
+fault repeats on every call, so asking again returns
+the same wrong number. Each fault type is mod-
+eled on a kind of API bug (Table 7, App. A.1). One
+of them, an ignored parameter, is the failure we
+measure in real public APIs (§5.1). We ran the six
+fault types in the top part of Table 7. The two be-
+low them </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>keep the count identity true by design and
+are used in the list tasks and the harness-only tests
+(App. G and I). A retail orders API with four fault
+types tests whether results carry over to a different
+schema. We ran 36 tasks with 2 seeds under each
+fault type and with no fault, for every model and
+method variant (arm).
+Other benchmarks.Thereal public APIsare 9
+APIs (NCBI, UniProt, Europe PMC, GBIF, Zen-
+odo, ChEMBL, arXiv, DataCite, iNaturalist) with
+5 count tasks each and correct or slightly wrong
+documentation. That gives 45 runs per model, arm
+and documentation version.ToolMaze(Zhu et al.,
+2026) has 400 multi-step tool workflows with silent
+faults that hit the first call (P3) or every call (P4),
+explicit errors (P1, P2) and clean runs (P0), scored
+by its own judge (App. A.3). We used 180 work-
+flows never used in method design.
+Methods compared.The published methods are
+a checklist </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prompt (Sun et al., 2024), a reviewer
+(Ta et al., 2026) and Outcome Monitors (OM) (Pan-
+thi and Abdelfattah, 2026). The reviewer is the
+agent&#x27;s own model, which checks each call be-
+fore it runs for up to five loops. OM uses its con-
+tract miner and warning text, with rules learned
+from clean responses of other tasks. On ToolMaze
+we also run the checklist plus OM. The baselines
+and controls are no guard, a caution prompt, an
+LLM judge in the sense of Zheng et al. (2023),
+self-verification, blind retry (every call sent twice,
+the second response released) and re-query (both
+4
+responses shown). The judge is a fixed model (gpt-
+oss-120b) that also sees the check results, meaning
+the harness&#x27;s consistency queries. The ablations
+of the harness action are warning, warning with a
+recovery tip, answer gate, Enforce (checked counts
+only, failed count left visible) and auto-repair (the
+harness </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recounts by another route). Prompts are in
+App. C.
+Models.The main runs use 7 open-weight
+(open) models (Phi-4, gpt-oss-120b, Gemma-3-
+27B, Llama-3.3-70B, Llama-4-Scout, Llama-4-
+Maverick and Nemotron-3-Ultra). Three frontier
+models (GPT-5.6 Sol, Terra and Luna) ran six
+arms of AgentOrchBench and two arms of the real-
+API study (§5.3). The frontier AgentOrchBench
+runs and the Nemotron-3-Ultra control arms ran on
+Genentech&#x27;s internal platform with the same code,
+tasks, seeds and grader. Company policy bars re-
+leasing their logs, so we report their answer counts.
+All models use at most 2,000 output tokens per
+turn, at most 16 turns (25 on ToolMaze) and the
+same prompts. The open models run at temperature
+0, and the frontier models use the provider default
+(App. D).
+Protocol.Every planned experiment was written
+down with its predictions before it ran. The code
+was frozen by hash, and runs </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>refuse to start if the
+code changed. The method went through three ver-
+sions on ToolMaze. Each version was tested only
+on unseen workflows, and the final SilentGuard
+was frozen before all planned runs (App. F).
+Grading and statistics.We grade each answer
+ascorrect(it equals the ground truth),unknown(it
+gives no count) orwrong(any other count). Confi-
+dence values and identifiers are not read as counts.
+ToolMaze uses its own judge. We report the mean
+over models with its standard error (SE, ±) and
+95% task-cluster bootstrap intervals for the key dif-
+ferences. We also report how many of the 7 models
+show the difference, with an exact sign-flip test
+(smallestp0.016, App. D).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each API we sent an unfiltered query, the doc-
+umented filtered query, and two or three plausible
+wrong filter names (for example organism=human
+on NCBI instead of human[orgn] in the search
+term). Of 15 APIs, 10 return HTTP 200 with ex-
+actly the unfiltered count and no warning for at
+(a) One LLM judge Advises Blocks
+Without the check&#x27;s results 71.7 70.8
+With the check&#x27;s results 71.2 6.1
+(b) Acting on the check Wrong↓ Clean↑
+No guard (no check) 74.0 (32–87) 84.9
+Warning 70.1 (19–87) 86.3
+Warning + may abstain 18.2 (0–59) 83.5
+SilentGuard (withholds) 1.7(0.0–3.7) 84.9
+Table 2:Evidence is necessary, and enforcement
+makes it reliable.% wrong answers under silent faults
+on AgentOrchBench. The same 7 open models and 2
+seeds in every cell. (a) One judge (gpt-oss-120b) in four
+settings. It does or does not see the results of the count
+check&#x27;s extra queries, and its verdict is advice to </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+agent (advises) or is enforced by the harness (blocks).
+(b) Three ways to act on the full count check. May
+abstain: the prompt allows the answer that the count
+cannot be determined. In brackets: lowest and highest
+model. Clean: % correct with no fault. All methods:
+Table 3.
+least one wrong name, up to 691 × too large (all
+probes in Table 8 and Figure 3, App. A.2). The
+other APIs reject unknown parameters with an er-
+ror. The value-swap check, which flags a filter
+whose count does not change with its value, caught
+26 of the 28 ignored filter names. Misnamed fil-
+ters are not the only silent fault. When asked for
+more records per page than they allow, 6 of the 14
+APIs we could test return HTTP 200 with fewer
+records and no error. Three APIs silently drop a
+filter whose value has a typo, such as a bad year
+or date. The spec check cannot see such a typo,
+because the parameter name is </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Makes It Reliable
+Table 2 separates the ingredients on all 7 open mod-
+els. With no guard, agents report a wrong count
+in 74.0% of faulted runs. Methods that rely on
+the model&#x27;s own reading of the result change little
+(checklist 72.3%, reviewer 73.8%, Outcome Moni-
+tors 72.2%, Table 3).
+Evidence is necessary.Part (a) tests one judge
+in four settings, with or without the check&#x27;s re-
+sults and advising or blocking. Without the count
+check&#x27;s extra queries, the judge&#x27;s verdict leaves
+71.7% wrong as advice and 70.8% when the har-
+5
+ness blocks on it. Outcome Monitors with blocking
+leave 70.9%, because their contracts rarely fire on
+a wrong count (3.5% of faulted runs, 6.2% of clean
+ones). A silently wrong count gives a detector noth-
+ing to see.
+Evidence is not enough.With the check&#x27;s
+queries, the judge flags a result as suspect in 82.4%
+of faulted runs (and 13.9% of clean runs), yet </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as
+advice it still leaves 71.2% wrong. In 77.4% of
+flagged runs the agent reports the flagged count
+anyway. After a warning from an earlier version
+of the check, it does so in 64.4% of warned runs.
+The agents do notice the flag. After a warning their
+stated confidence falls from 1.00 on clean runs to
+0.43, and 40% of the wrong answers mention the
+warning. Still, agents default to giving a number.
+A short prompt that permits the answer &quot;cannot be
+determined&quot; cuts wrong answers after a warning
+from 70.1% to 18.2% (part b), so agents can act on
+evidence. But wrong answers still range from 0%
+to 59% across models, and the same permission
+without evidence changes nothing (caution prompt,
+73.3%).
+Enforcement makes it reliable.When the har-
+ness acts on the evidence, the result depends far
+less on the model and the prompt. The judge with
+evidence and blocking leaves 6.1% wrong. Silent-
+Guard </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>withholds the failed value and accepts only
+checked counts. It leaves 1.7% wrong (at most
+4% on any model), needs no extra model call and
+keeps clean accuracy (84.9%, against 84.9% with
+no guard). SilentGuard has fewer wrong answers
+than no guard, each published method and blind
+retry on 7 of 7 models (Tables 3, 19 and 20, with
+p= 0.016 against no guard, the smallest possi-
+ble with 7 models). How the harness acts mat-
+ters. Enforce, which accepts only checked counts
+but leaves the failed count visible, gives 0.5% to
+24.8% wrong by model, because agents re-query
+until some other query passes the check (App. E).
+Abstaining, not recovering.Under faults Silent-
+Guard mostly answers that the count cannot be de-
+termined, and its correct answers fall from 16.4%
+to 2.4%. The 1.7% applies to the six fault types the
+count check can see. On six other fault types, writ-
+ten after the method was </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frozen, wrong answers fall
+only from 61.1% to 24.5%, and correct answers fall
+from 38.9% to 19.0% (harness alone, Table 6). So
+we also compare methods as selective prediction
+does (Geifman and El-Yaniv, 2017), by risk (the
+Method Wrong↓ Corr.↑ Unk. Clean↑
+Baselines and controls
+No guard 74.0±7.116.4 9.6 84.9±10.6
+Caution prompt 73.3±7.316.4 10.3 86.1±9.1
+Self-verification 56.2±9.214.2 29.6 76.6±12.8
+Re-query 74.9±5.017.0 8.1 84.7±8.6
+Blind retry 74.4±5.117.3 8.388.3±7.4
+LLM judge 71.2±7.817.411.4 86.5 ±8.5
+Published methods
+Checklist 72.3±8.116.2 11.5 84.1±10.6
+Reviewer 73.8±5.715.8 10.4 80.4±10.0
+Outcome Monitors 72.2±8.116.6 11.2 86.1±8.8
+Evidence, permission, enforcement
+Judge, no evidence 71.7±8.716.3 11.9 80.7±12.3
++ blocking 70.8±8.216.7 12.5 83.7±10.6
+Judge + blocking 6.1 ±2.23.5 90.4 81.7±9.3
+OM + blocking 70.9±8.516.6 12.5 86.5 ±9.4
+Warning + may abstain 18.2±9.35.0 76.8 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>83.5±11.2
+SilentGuard (ours) 1.7±0.5 2.4 95.8 84.9±11.3
+Table 3:SilentGuard gives the fewest wrong answers
+on AgentOrchBench.Mean over 7 open models ( ±
+standard error), % of runs with a silent fault (Wrong,
+Corr., Unk.) or with no fault (Clean). Unk.: the an-
+swer says the count cannot be determined. Bold is best
+and underlined is second. The LLM judge sees the
+check results and advises. Published: checklist (Sun
+et al., 2024), reviewer (Ta et al., 2026), Outcome Moni-
+tors (OM) (Panthi and Abdelfattah, 2026). Blocking: a
+flagged result is withheld and only accepted counts may
+be reported. No evidence: the judge does not see the
+check results.
+share of answers that are wrong) against coverage
+(the share of runs that get an answer). Figure 2
+mixes each method&#x27;s measured clean and faulted
+outcomes at fault rates from 10% to 50%. Methods
+without evidence, or with advice alone, sit with
+no </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>guard. At a 25% fault rate the LLM judge an-
+swers 91% of tasks at 24.0% risk, and no guard
+answers 90% at 24.6%. The harness arms sit far
+below. SilentGuard has the lowest risk at fault rates
+up to 25% (3.3% at 25%). At 50% auto-repair is
+slightly lower (4.2% against 4.5%). SilentGuard is
+also among the lowest in coverage (67%, against
+66% for judge + blocking). Auto-repair is the other
+choice. On the fault types it was built for it answers
+80% at 3.9% risk, but on new fault types it releases
+wrong answers marked as verified (§5.4, with the
+cost trade-off in Table 16).
+Retail and real APIs.Wrong answers also fall
+on the retail domain (Table 4), from 78.6% with no
+guard to 11.0% with SilentGuard. On real public
+APIs, agents given slightly wrong documentation
+report a wrong count 89.8% of the time with no
+6
+40 50 60 70 80 90
+Coverage: runs with an answer (%)
+0
+10
+20
+30
+40Risk: wrong among </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answers (%)
+Self-verification
+No guard
+Warning + may abstain
+Enforce
+Judge + blocking
+SilentGuard
+Auto-repair
+No evidence, or advice only
+Figure 2:Risk against coverageon AgentOrchBench
+with clean and faulted calls mixed. Lower is safer and
+further right answers more. Each line runs from a 10%
+fault rate (right end) to 50% (left end, higher risk), with
+a large marker at 25%. Mean over 7 open models. Gray
+lines are methods without evidence of the fault, or with
+advice alone.
+guard and 21.3% with SilentGuard, and correct
+answers rise from 3.5% to 69.5%. With the right
+documentation an unguarded agent is correct 92.1%
+of the time. On these tasks the gain comes from
+the spec check, not from the count check. The spec
+check alone does as well (21.0% wrong), because
+it rejects the misnamed filter. Typed tool calls with
+a strict schema, as in function calling, do worse
+(28.6%). The gain is </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uneven (38.6% wrong on
+the four APIs chosen before freezing, 7.4% on the
+five added later). Most of the errors left are on
+APIs whose filters live inside a query string (NCBI,
+UniProt, Europe PMC, arXiv), which neither a
+schema nor the value-swap check can see. When
+the documentation instead gives a wrong value for-
+mat for a valid parameter (iNaturalist dates), the
+spec check cannot help (100.0% wrong, against
+97.1% with no guard). The value-swap check cuts
+wrong answers to 20.0%, mostly by abstaining (Ta-
+ble 13).
+A benchmark built by others.On ToolMaze,
+scored by its own judge, only learned checks ex-
+ist, so SilentGuard warns and never withholds.
+So this benchmark tests the re-check, not en-
+forcement. Under silent faults SilentGuard&#x27;s task
+success is slightly above the published methods
+(36.0%, against 32.7% for checklist + OM, on 5 of
+7 models, 95% interval [1.8, 4.9] points). The </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>lead
+comes from one-time faults (not lasting ones), and
+clean success is 4.6 points below OM.
+Retail domain Wrong↓ Correct↑ Clean↑
+No guard 78.6±9.97.2 ±2.436.2 ±11.5
+Auto-repair 15.0±4.030.5±10.035.7±11.8
+Enforce 12.3 ±3.86.5±2.333.8±11.5
+SilentGuard (ours) 11.0±2.8 7.1±2.0 38.5±11.5
+Real APIs (9) Wrong↓ Correct↑ Right docs↑
+No guard 89.8±5.33.5±2.892.1±6.5
+Blind retry 89.5±5.83.2±2.593.0±5.5
+Spec check alone21.0±4.670.8±6.892.1±6.5
+Typed calls 28.6±4.666.3±5.690.8±5.4
+Typed calls + ours 28.3±5.065.4±5.592.1±4.7
+SilentGuard (ours) 21.3 ±3.8 69.5 ±7.5 92.4 ±7.3
+ToolMaze Silent↑ Loud↑ Clean↑
+Checklist 23.2±3.338.3±4.255.5 ±4.1
+Outcome Monitors 30.5±1.340.7±2.257.1±3.6
+Checklist + OM 32.7±2.239.8 ±2.654.8±4.1
+Blind retry43.7±1.7– 54.2±2.6
+SilentGuard (ours) 36.0 ±2.5 39.8 ±2.9 52.5±4.2
+Table 4:The other benchmarks, each with the methods
+run on it (mean over 7 open models, ± standard </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>wrong answers from 57.8%
+7
+Model None Self-v. Warn W+A Enf. Ours
+Wrong answers under silent faults (%,↓)
+Open models 74.0 56.2 70.1 18.2 8.8 1.7
+GPT-5.6 Sol 89.4 2.5 11.3 2.3 31.5 0.0
+GPT-5.6 Terra 62.3 3.9 53.9 35.9 34.0 0.2
+GPT-5.6 Luna 59.0 6.9 63.2 45.1 36.1 1.4
+Correct on clean tasks (%,↑)
+Open models 84.9 76.686.383.586.3 84.9
+GPT-5.6 Sol 98.6 29.2 77.8 86.1100.0 100.0
+GPT-5.6 Terra 93.1 15.3 68.1 76.4 90.3 98.6
+GPT-5.6 Luna 84.7 16.7 69.4 73.6 87.5 95.8
+Table 5:Frontier models fall for silent faults too.
+SilentGuard cuts wrong answers the most and keeps
+clean accuracy.AgentOrchBench, six methods on three
+frontier models (2 seeds) and the mean of the 7 open
+models. Self-v.: self-verification, the model runs the
+count check itself. Warn: the harness warns. W+A:
+warning plus permission to abstain. Enf.: Enforce.
+None: no guard. Ours: SilentGuard. Bold: best in
+the row. Means are </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Checks have blind spots.A fault that is consis-
+tent with itself (prefix matching) and an API that
+knows the check (the consistent lie) both pass count
+checks, and a filter the agent never sends cannot be
+checked. SilentGuard leaves these wrong.
+What &quot;exact&quot; assumes.The count identity as-
+sumes two-valued filters. Fields with missing val-
+ues need the three-way partition of Rigger and Su
+(2020), which we do not use, and totals that are
+estimated or change between queries can break the
+8
+identity. The identity held on all 25 live queries
+we tried, which is a small sample. The value-
+swap check compares live counts too. In the value-
+format study, four wrong answers passed because
+the total changed slightly between the request and
+the check. An exact check can also fire when the
+reported value is right (the ignore-NOT fault breaks
+the check&#x27;s own queries), and those runs are scored
+as </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>faulted, not clean.
+Saying unknown.Under faults, SilentGuard
+mostly answers that the count cannot be deter-
+mined. This is the safe answer when the API cannot
+give a correct one, but it gives the user no number.
+Models.Seven open-weight models ran every
+agent experiment. Three frontier models from one
+vendor ran six arms of the main benchmark and two
+of the real-API study. These frontier runs and the
+control arms of Nemotron-3-Ultra ran on Genen-
+tech&#x27;s internal platform, so we have their answer
+counts but cannot release or recount their logs, and
+we have no hash records for them. Those runs
+were added after the planned experiments, with
+no predictions. Seven models limit the power of
+model-level tests.
+Short faults and false alarms.Blind retry beats
+SilentGuard on faults that clear within one or two
+calls (§5.3), and learned checks cost some clean
+success on ToolMaze.
+Method design.The </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>blind retry on 7/7 models 7/7 held
+BR1 Two-call fault: blind retry within 5 points of no re-check 56.0 vs 32.5failed
+BR2 Two-call fault: SilentGuard≥blind retry 46.4 vs 56.0failed
+BR3 Real APIs (first 4): blind retry within 5 points of no guard 90.7 vs 87.9 held
+L1 Lists: SilentGuard wrong within 3 points of checked lists only (seen,
+unseen)
+9.5/11.4 vs 13.1/13.7failed
+L2 Lists: SilentGuard fewer wrong than no guard and auto-repair (seen,
+unseen)
+9.5/11.4 vs 51.0/40.0, 17.0/19.7 held
+L3 Lists: clean correct within 5 points of no guard 82.2 vs 77.8 held
+K1 Judge + blocking has more wrong answers than SilentGuard on 6/6 models 6/6 held
+K2 Outcome Monitors + blocking within 10 points of Outcome Monitors
+(wrong)
+69.4 vs 70.8 held
+K3 Judge + blocking clean correct at least 10 points below no guard 78.7 vs 82.6failed
+P1 Judge + blocking without check results: at least 20 points more </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +656,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

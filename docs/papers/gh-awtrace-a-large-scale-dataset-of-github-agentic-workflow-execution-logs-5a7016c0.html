@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>GH-AWTrace: A Large-Scale Dataset of GitHub Agentic Workflow Execution Logs</h1>
           <p class="hero-copy">Jasem Khelifi, Hao Li, Ali Ouni, Mohammed Sayagh, Mohamed Aymen Saied</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,357 @@
             <p>Agentic workflows enable AI agents to perform recurring repository tasks on schedules or in response to repository events. Existing studies examine workflow definitions and outputs, but provide limited evidence of what happens during execution. We present GH-AWTrace, a dataset linking 25,014 verified GitHub Agentic...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>As a dataset and infrastructure paper, it provides a sound, reproducible curation methodology and clear schema documentation addressing an ephemeral data loss problem in agentic software engineering.</p>
+      <p>The authors explicitly acknowledge data limitations, including GitHub retention boundaries, missing or empty archives, and that logs represent partial execution traces rather than full agent reasoning or complete prompts.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:20:45.354106+00:00.</p>
+        <p>Coverage: 20229 of 20229 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GH-AWTrace: A Large-Scale Dataset of GitHub
+Agentic Workflow Execution Logs
+Jasem Khelifi
+´ETS Montreal, University of Quebec
+Montreal, Canada
+jasem.khelifi.1@ens.etsmtl.ca
+Hao Li
+Queen&#x27;s University
+Kingston, Canada
+hao.li@queensu.ca
+Ali Ouni
+´ETS Montreal, University of Quebec
+Montreal, Canada
+Ali.Ouni@etsmtl.ca
+Mohammed Sayagh
+´ETS Montreal, University of Quebec
+Montreal, Canada
+Mohammed.Sayagh@etsmtl.ca
+Mohamed Aymen Saied
+Laval university
+Quebec city, Canada
+mohamed-aymen.saied@ift.ulaval.ca
+Abstract—Agentic workflows enable AI agents to perform
+recurring repository tasks on schedules or in response to repos-
+itory events. Existing studies examine workflow definitions and
+outputs, but provide limited evidence of what happens during
+execution. We present GH-A WTrace, a dataset linking 25,014
+verified GitHub Agentic Workflows across 5,051 repositories
+to 4,112,526 run records and </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>562,877 nonempty execution log
+archives. The dataset preserves execution evidence subject to
+GitHub&#x27;s log-retention limits and links it to repository metadata
+and generated workflow configurations. Illustrative cases show
+how the logs expose tool denials, provider failures, changes
+in an agent&#x27;s approach, and delegation among agents. These
+observations enable research on execution failures, tool use, and
+the relationship between reported run outcomes and visible task
+progress. Coverage varies across workflows, and the logs provide
+partial observations rather than complete agent trajectories.
+Video: https://youtu.be/KIlfmZhHxtA.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>perspectives on workflow specifica-
+tions, outputs, and security. However, workflow definitions de-
+scribe intended behavior, while run-level outcomes summarize
+execution without explaining the intervening actions. Execu-
+tion logs provide additional evidence of tool interactions, ac-
+cess restrictions, infrastructure failures, and recovery attempts.
+Preserving and linking this evidence is particularly important
+because GitHub&#x27;s retention limits make it unavailable over
+time.
+To support research on agentic workflow execution, we
+release GH-AWTrace, linking 25,014 verified gh-aw work-
+flows from 5,051 repositories to 4,112,526 run records and
+562,877 nonempty execution log archives. Its contributions are
+threefold: (1) an archive of execution logs that may otherwise
+become unavailable under GitHub&#x27;s retention policies; (2)
+linked workflow, repository, run, and log metadata that </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>support
+traceable analyses; and (3) illustrative use cases showing how
+the data can support studies of failures, tool interactions, and
+within-run agent coordination.
+II. DATASETCOLLECTION ANDCURATION
+We construct GH-AWTrace in three stages: 1) identifying
+generated gh-aw workflows, 2) collecting their run metadata,
+and 3) archiving available execution logs. Figure 1 summarizes
+coverage across these stages.
+A. GitHub Agentic Workflow Identification
+First, we search for gh-aw generated workflows through the
+GitHub REST API code search [12] using the following search
+query on both.ymland.yamlfiles separately:
+&quot;This file was automatically generated by gh-aw&quot;
+path:.github/workflows extension:yml fork:true
+size:0..393216
+GitHub returns at most 1,000 code-search results per query
+[12]. To reach files beyond this limit, we search non-
+overlapping file-size ranges in bytes. When a range </blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reported
+arXiv:2611.06866v1  [cs.SE]  4 Nov 2026
+the maximum allowed 1,000 matches, we split it in half and
+searched both smaller ranges. We retrieve every page from the
+final ranges and remove duplicate files using the repository ID
+and exact file path.
+Upon further investigation, we notice that the target phrase
+could appear as a quoted text rather than a generator comment.
+We fetched each file at the blob revision returned by search
+and accepted it only when the generator phrase appeared in
+an opening Y AML comment before any configuration key.
+Of 25,227 candidate files in 5,059 repositories, 63 lacked the
+required header, and 150 indexed blobs could not be retrieved.
+This process yielded 25,014 verified gh-aw workflow files
+across 5,051 repositories.
+B. GitHub Agentic Workflow Runs Collection
+We use the GitHub REST API to collect runs for each gh-
+aw workflow, querying by workflow ID </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and saving all data
+fields returned by the run listing API [13]. We link runs to
+the Y AML revision indexed during discovery by repository
+ID and exact path. This revision may differ from the one used
+by a run if the workflow changed. The run metadata retains
+itshead_sha. This phase yields 4,112,526 run records dated
+August 14, 2025, through September 21, 2026, since GitHub
+retention policy deletes runs after 400 days [14].
+C. Log Collection
+Finally, GitHub automatically deletes public workflow ex-
+ecution logs after at most 90 days [14]. We therefore select
+2,453,263 run records created from June 23 through September
+21, 2026, the 90 days before our run cutoff. For these
+runs, we download and save 1,633,215 execution log archives
+(56.1 GB), one ZIP per downloaded attempt [13]. A run has
+one GitHub run ID. Each rerun keeps that ID and receives
+a new attempt number, so we identify an </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>archive by run ID
+and attempt number. We check each ZIP&#x27;s integrity and record
+its SHA-256 hash and file list. Of the selected runs, 821,672
+have no downloaded archive, which may reflect retention,
+deletion, access restrictions, or an unfinished run. Among the
+downloaded ZIPs, 1,070,338 contain no files and 562,877
+contain log files. The 562,877 archives with files belong to
+561,367 runs, and 18,337 archives come from attempts after
+the first. In an early audit of 2,900 empty ZIPs with saved
+job metadata, 2,699 show only skipped jobs in the available
+pages and 195 list no jobs. We cannot determine the cause of
+every empty ZIP. Figure 1 summarizes workflow, run-record,
+and log-archive coverage.
+III. DATASETCHARACTERISTICS
+A. Schema and Stored Files
+Figure 2 shows how repositories, gh-aw workflows, runs,
+and log archives are linked. A repository can contain one or
+more gh-aw workflows, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>linked throughrepo_id. When a
+workflow executes, it has one or more runs, linked through
+repo_idand its exact Y AMLpath. A run may have
+no downloaded log archive or an archive linked through
+run_id. If a run is rerun, each downloaded attempt archive
+is distinguished by itsattemptnumber.
+Phase A: Workflows
+Phase B: Runs
+Phase C: Logs
+25,014
+Verified workflows
+11,396
+With runs
+13,618
+No recorded runs
+4,112,526
+Run records
+2,453,263
+Within 90 days
+1,659,263
+Outside 90 days
+1,631,591
+With log archive
+1,633,215 ZIPs
+821,672
+Without log archive
+562,877
+With log files
+1,070,338
+Empty archive
+Fig. 1. Workflow, run, and log coverage across the three collection phases.
+The final split counts attempt ZIPs, including reruns.
+B. Available Content
+The JSON fields retain additional GitHub metadata, in-
+cluding each run&#x27;s event, actors, branch, commit SHA, and
+timestamps. CSV indexes support direct </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>joins, while the raw
+Y AML, API responses, and ZIPs preserve the underlying
+content. A download row records whether an archive was
+saved or unavailable; a saved ZIP can still contain zero files.
+Its receipt lists each member and checksum. Runs skipped
+because of age have no downloaded archive.
+C. Execution Distributions
+Figure 3 shows the distribution for the 6,040 workflows
+with logs. The median is 16 logs per workflow (interquartile
+range: 6–60). Each downloaded execution attempt contributes
+one log archive.
+Table I groups nonempty log archives by their run&#x27;s
+recorded event. The workflow column counts verified work-
+flows with at least one log under that event. A workflow
+can appear under multiple events, so workflow counts are not
+additive. Percentages use the 6,040 workflows with logs and
+562,877 nonempty archives in the fixed 90-day window.
+IV. ANALYSIS&amp; POTENTIALUSECASES
+The </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>excerpts below reproduce text from each cited run&#x27;s
+archived attempt-1 agent job log. We omit repeated leading
+UTC timestamps. Colors are editorial, and ellipses mark
+omitted text or intervening lines.
+A. Agentic Workflow Failure Analysis
+Of 562,877 nonempty log archives, 178,151 (31.7%) are
+linked to run records with afailureconclusion. This does
+Repository Workflow Run Attempt log
+id integer
+full_name text
+stars integer
+fetched_at time
+metadata JSON
+repository.json
+repo_id integer
+path text
+workflow_id integer
+name text
+sha text
+verified boolean
+state text
+metadata JSON
+discovered_at time
+source .yml / .yaml
+id integer
+repo_id integer
+path text
+created_at time
+status text
+conclusion text
+attempts integer
+verification text
+metadata JSON
+run-page JSON / run.json
+run_id integer
+attempt integer
+kind text
+state text
+path text
+bytes integer
+sha256 text
+files integer
+error text
+logs.zip / </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TABLE I
+WORKFLOWS AND NONEMPTY LOGS BY OBSERVED RUN TRIGGER.
+Trigger Workflows Logs
+schedule 4,766 (78.91%) 252,691 (44.89%)
+pull request target 59 (0.98%) 73,594 (13.07%)
+pull request 365 (6.04%) 61,224 (10.88%)
+issue comment 171 (2.83%) 58,312 (10.36%)
+workflow dispatch 971 (16.08%) 46,165 (8.20%)
+issues 304 (5.03%) 26,719 (4.75%)
+workflow run 156 (2.58%) 18,944 (3.37%)
+check suite 3 (0.05%) 12,061 (2.14%)
+pull request review comment 23 (0.38%) 6,351 (1.13%)
+push 101 (1.67%) 3,375 (0.60%)
+check run 5 (0.08%) 2,063 (0.37%)
+discussion 11 (0.18%) 617 (0.11%)
+deployment status 13 (0.22%) 425 (0.08%)
+pull request review 5 (0.08%) 201 (0.04%)
+release 13 (0.22%) 56 (0.01%)
+discussion comment 8 (0.13%) 46 (&lt;0.01%)
+repository dispatch 3 (0.05%) 21 (&lt;0.01%)
+create 3 (0.05%) 12 (&lt;0.01%)
+Total with logs 6,040 (100.00%) 562,877 (100.00%)
+not attribute every run failure to its agent. Examples 1 and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2
+show a blocked task and a provider failure, respectively.
+Example 1: ISSUE TRIAGERun 30125677266 [15]
+✗issue_read (MCP: github) · method: &quot;get&quot;, ...
+⌞MCP server &#x27;github&#x27;: McpError: MCP error 0: [Filtered]
+filtered by integrity policy (Resource
+... I cannot read its content to perform triage.
+•report_incomplete (MCP: safeoutputs) · reason: ...
+Example 2: FAILURE SCANNERRun 35294030895 [16]
+New, stable QUIC failure. I&#x27;ll pair ...
+Authentication failed with provider at
+http://172.30.0.30:10002 (HTTP 403).
+[copilot-harness] attempt 1: provider authentication
+failed after partial execution - will retry once ...
+[copilot-harness] attempt 2: authentication failed ---
+not retrying
+##[error]Process completed with exit code 1.
+The scanner&#x27;s two attempts are retries inside one GitHub
+run. Such paired messages allow studies of task, access-policy,
+and infrastructure failures, including whether </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>recovery was
+attempted.
+B. Visible Agent Decision Traces
+Agent-job logs can record a prompt-file path and size,
+visible agent messages, tool calls, and responses. In the cases
+below, the full prompt text is absent, so these traces should
+not be treated as complete prompts or private reasoning. In
+Examples 3 and 4, one agent changes its publishing command
+after a tool denial, while another inspects a dependency update
+before posting its verdict.
+In these Copilot runs, the generated Y AML labels the
+execution stepExecute GitHub Copilot CLIwith
+id: agentic_execution. Its job log prints[INFO]
+Executing agent command...before the harness
+starts. The ZIP member *_agent.txtis a whole job log,
+not a role label for each message.
+Example 3: ISSUE TRIAGERun 35351834895 [17]
+•Read issue-context.md
+✗Publish triage summary for issue #50643 (shell)
+⌞Permission to run this tool was denied due to </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+following rules: &#x27;shell(cat)&#x27;
+Let me use a different approach:
+Perfect! The triage summary has been successfully
+published.
+Example 4: DEPENDENCY CHECKRun 33057082627 [18]
+Now I need to check the diff between 2.4.1 and 2.5.0 for
+async_blocking and security, and check the PR link.
+•Get diff between 2.4.1 and 2.5.0 (shell)
+Now I have all the info needed. Let me compile the
+verdicts:
+•add_comment (MCP: safeoutputs) · body: ...
+⌞{&quot;result&quot;:&quot;success&quot;,&quot;temporary_id&quot;:&quot;aw_k0yXps72&quot;,
+&quot;comment&quot;:&quot;#aw_k0yXps72&quot;}
+These sequences support studies of tool selection, adaptation
+after denial, and how evidence is turned into an action. The
+logged task statements are agent output, not a substitute for
+the complete prompt.
+C. Multi-Agent Coordination
+Example 5 shows a review run that dispatched three back-
+ground reviewers and used agreement between the two re-
+spondents to select findings. It shows </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>within-run delegation
+and synthesis, while providing no evidence of memory shared
+across runs.
+Example 5: EXPERT CODE REVIEWRun 31484611735 [19]
+[7]♦This is a documentation-only PR (4 files, all
+docs/README). Now dispatching 3 parallel expert
+reviewers.
+[8]✓task(name: reviewer-1, description: Reviewer 1:
+deep reasoning review, ...)
+[10]✓task(name: reviewer-3, description: Reviewer 3:
+alternative perspective revi..., ...)
+[97]✓read_agent(agent_id: reviewer-2, timeout: 180,
+wait: true)
+[101]♦Reviewer 3 produced no response→2-reviewer
+mode. Both completed reviewers agree (2/2) ...
+This trace supports analysis of division of labor, missing
+responses, and how agreement among agents changes a final
+review.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented GH-AWTrace, a dataset linking 25,014 ver-
+ified GitHub Agentic Workflows across 5,051 repositories
+to 4,112,526 run records and 562,877 nonempty execution
+log archives. By preserving execution evidence alongside
+workflow and run metadata, the dataset supports analyses
+that cannot be conducted from workflow definitions or run
+conclusions alone. Illustrative cases reveal access restrictions,
+provider failures, changes in agent actions, and within-run
+delegation.
+The dataset provides partial observations of execution. Log
+availability is constrained by retention and retrieval coverage,
+and nonempty archives do not necessarily contain complete
+agent traces. Analyses should therefore distinguish workflow
+runs from execution attempts, reported outcomes from ob-
+served task completion, and agent behavior from infrastruc-
+ture failures. Concrete research directions include </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>developing
+failure taxonomies, examining recovery after tool denials, and
+investigating agreement between run conclusions and visible
+task progress. GH-AWTrace provides preserved evidence for
+pursuing these questions, while broader claims require system-
+atic sampling and validation.
+DATAAVAILABILITY
+GH-AWTrace, including its linked data tables, nonempty log
+archives, schema, and access instructions, is publicly available
+at https://huggingface.co/datasets/jaykay9999/GHAWTrace. A
+Python example joins the tables, reproduces the 31.7% result,
+and extracts a cited agent log.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +423,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

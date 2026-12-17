@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Replay, Don&#x27;t Resample: Off-Policy Consolidation of Long-Horizon RL Experts</h1>
           <p class="hero-copy">Zhenrui Yue, Gongxiaohui Chen, Huimin Zeng, Honglei Zhuang, Jiashuo Sun, Zhen Han, Dong Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,485 @@
             <p>Frontier post-training follows a common recipe: train one expert per domain with reinforcement learning (RL), then consolidate the experts into one model via multi-teacher on-policy distillation (MOPD). Such consolidation is expensive: the student samples in every environment again, an expert scores every sampled to...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a clear conceptual insight supported by solid mathematical framing, rigorous multi-benchmark evaluations with deterministic and execution-based verifiable rewards, and detailed ablation and efficiency studies.</p>
+      <p>The authors explicitly disclose dependencies on shared initialization between experts and student, evaluation restricted to 4B scale dense models across three domains, and the open question of transferability to mixture-of-experts or differing architectures.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:24:42.748732+00:00.</p>
+        <p>Coverage: 82732 of 82732 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Frontier post-training follows a common recipe:
+train one expert per domain with reinforcement
+learning (RL), then consolidate the experts into
+one model via multi-teacher on-policy distillation
+(MOPD). Such consolidation is expensive: the
+student samples in every environment again, an
+expert scores every sampled token, and the student
+inherits the drift of the final experts. Yet we argue
+that the experts&#x27; RL runs have already produced
+what consolidation needs: rollouts with their sam-
+pling probabilities and rewards, in the order the
+experts learned from them. We propose multi-
+expert replay policy distillation (MRPD), which
+replays these training logs through the student in
+the experts&#x27; order. At each step, the policy gradi-
+ent is recomputed on these scored trajectories, and
+the final experts&#x27; distributions are distilled at the
+logged prefixes. Following the experts&#x27; own tra-
+jectory </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reduces the training-inference mismatch
+and keeps the student within the clip range, so the
+replay is off-policy in origin but quasi-on-policy
+throughout consolidation. MRPD samples noth-
+ing and calls no environment or reward model: the
+trainer is the sole process, and consolidating the
+experts costs only about a seventh of the compute
+used to train them. On three long-horizon agen-
+tic domains (reasoning, search and SQL), MRPD
+yields the best student model, substantially out-
+performing online RL baselines, and surpassing
+MOPD from the same experts at a fraction of
+MOPD&#x27;s cost. Our analysis on the same logs
+shows that the replayed trajectories carry most of
+the gain, and that both the policy gradient and the
+distillation term add to it. Most interestingly, the
+order of the logs matters more than their amount
+or rewards, suggesting that expert training logs
+are a curriculum, not a data </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whether they can be pooled. Our key observation is
+thatwhen the student starts from the same initialization as
+the experts and learns on the logs in the experts&#x27; order, it
+stays close to the policies that sampled them.
+Building on this observation, we proposemulti-expert replay
+policy distillation (MRPD), which replays the experts&#x27; logs
+to train the student in the experts&#x27; order (Figure 1). Two
+design choices answer the three challenges and distinguish
+MRPD from both MOPD and offline distillation on pooled
+data. First, the logs area schedule rather than a dataset:
+at step k, the student learns on each expert&#x27;s step-k batch,
+and the policy gradient is recomputed on these scored tra-
+jectories. Following the experts&#x27; own trajectory reduces the
+training-inference mismatch and keeps the student within
+the clip range, with at most 4% of the tokens clipped (Sec-
+tion 4.4). Thus, the replay is </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>off-policy in origin butquasi-
+on-policythroughout consolidation. Second, the sampled-
+token signal is replaced bya dense target: at every logged
+prefix, the final expert of the domain provides its next-token
+distribution, and the student minimizes the KL divergence
+to it.1 As a result, consolidation is fast: each step is cheap,
+since MRPD samples nothing and calls no environment, and
+every step is informative, since every token is supervised by
+its expert rather than by sparse per-response rewards. On
+three long-horizon agentic domains (reasoning, search and
+SQL), MRPD yields the best student model, outperform-
+ing MOPD from the same experts at a fraction of its cost.
+Furthermore, our analysis on the same logs shows that the
+replayed trajectories carry most of the gain, with the policy
+gradient and the dense target both adding to it, and that the
+order of the logs matters more than </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We consider D domains, each with an environment, a tool
+and a binary reward R∈ {−1,+1}. A shared supervised
+checkpoint πref initializes every model. For each domain
+d, an expert is trained by RL from πref for K steps, and
+πdT denotes the final expert ( T for teacher). At each step
+k, the expert&#x27;s run samples a batch of trajectories from its
+sampling policy πdk,old, executes the tools and scores the
+outcomes, and then updates the expert πdk on this batch. For
+every sample, it stores the tokens(x, y), the loss mask M of
+the model-generated tokens (tool outputs are excluded), the
+reward R, and the sampling log-probabilities logπ dk,old(yt |
+x, y&lt;t). We call these records the expert&#x27;straining log
+Dd ={D dk}Kk=1, where Ddk is the batch of step k (Figure 2);
+the experts&#x27; logs together serve as the student&#x27;s replay buffer,
+and we use the two terms interchangeably. The goal is to
+train a single </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MRPD trains the student for K steps. At each step k∈
+{1, . . . , K}, it takes one optimizer step on the aggregated
+batch Dk = SDd=1 Ddk collected from the domain experts&#x27;
+k-th training step. The student thus processes expert trajec-
+tories in chronological order: early on, from policies close
+to πref, and later, from policies approaching the final experts.
+In doing so, it consumes the exact sequence of experience
+that produced the final experts. Whenever an objective in-
+volves an importance ratio, the ratio is evaluated against the
+corresponding logging policy:
+rt = πθ(yt |x, y&lt;t)πdk,old(yt |x, y&lt;t) .(1)
+This is the importance ratio of the expert&#x27;s own clipped
+update, πdk/πdk,old, with the student πθ in place of the expert
+πdk. Crucially, replaying the experts&#x27; trajectories in order
+keeps the student close to πdk,old: the training-inference
+mismatch stays largely within the clip range </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MRPD combines two per-token terms: the policy gradient,
+recomputed on the logged trajectories and rewards (the PG
+term), and the distillation of the final domain expert at the
+logged prefixes (the KL/distillation term).
+Policy-Gradient Term.As in GRPO (Shao et al., 2024),
+the advantage is the group-normalized reward of a prompt&#x27;s
+g samples, ˆA= R− ¯RσR+ϵ, and the per-token term is the clippedsurrogate
+−min
 
-        <ul></ul>
+rt ˆA,¯rt ˆA,¯r t = clip(rt,1−ϵ lo,1 +ϵ hi),
+with rt from Equation (1) and no KL penalty. Prompts
+whose samples all succeed or all fail yield no gradient.
+Distillation Term.At every logged prefix st = (x, y&lt;t)
+with t∈ M, the distillation term pulls the student toward
+3
+Replay, Don&#x27;t Resample: Off-Policy Consolidation of Long-Horizon RL Experts
+Rewards
+Off-Policy Expert ConsolidationExpert Training
+Prompts Domain 1
+Policy Gradients
+Prompts Domain 2
+Rollouts
+Expert 1
+Expert </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reward (Xiao
+et al., 2026; Lu &amp; Lab, 2025); the estimate enters the advan-
+tage with a negative sign and passes through the importance
+ratio and the clip of the PG term. At thevocabulary level, it
+is computed in closed form from the two next-token distri-
+butions and directly minimized without clipping. We call
+the two the sampled-token and the dense KL. By default,
+MRPD uses the dense KL, computed over the top-k tokens
+and a tail atom with the remaining mass, with k= 256 and
+β= 1 unless stated otherwise; more details are reported in
+Appendix A.
+Objective.Together, MRPD at stepkmaximizes
+JM RP D(θ) =E (x,{yi}gi=1)∼Dk
+ 1
+g
+gX
+i=1
+1
+|Mi|
+X
+t∈Mi
+
+min
+
+ri,t ˆAi,¯ri,t ˆAi
+−βKL
+
+πθ(· |si,t)
+
+
+ πdT (· |si,t),
+(3)
+where a prompt x and its group of g logged responses are
+from the batch Dk of the replay buffer rather than from
+πθ; they were sampled by πdk,old when the log was writ-
+ten, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets &amp; Models.We experiment on three agentic do-
+mains.Reasoningis competition mathematics with a Python
+sandbox in the ReTool setting (Feng et al., 2026), with up
+to 16 code turns and 16k-token responses.Searchis open-
+domain QA using an E5 retriever over Wikipedia in the
+Search-R1 setting (Jin et al., 2025), with up to 8 search
+turns.SQLis Spider and BIRD (Yu et al., 2018; Li et al.,
+2023) with a read-only SQLite tool and up to 8 turns, scored
+by execution. The training prompts are DAPO-Math-17k
+for reasoning, NQ and HotpotQA for search, and the Spider
+training set for SQL (Yu et al., 2026; Jin et al., 2025; Yu
+et al., 2018). All models start from πref: Qwen3-4B (Yang
+et al., 2025) after a supervised cold start on ReTool&#x27;s SFT
+data. The experts are single-domain GRPO runs (Shao
+et al., 2024) from πref with 64 prompts × 8 samples per
+step, learning rate 10−6, clip (0.2,0.28) and no </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KL penalty,
+trained asynchronously for K= 300 steps. The replayed
+batch is 3×64×8 = 1536 samples per step, and the student
+takes 300 steps with the experts&#x27; hyperparameters.
+Baselines.We compare with three groups of baselines.
+Thetraining-freebaselines are πref and the merged experts:
+the uniform soup (Wortsman et al., 2022) averages the ex-
+perts&#x27; deltas from πref, and TIES (Yadav et al., 2023) merges
+them (density 0.2, λ= 1 ). Theonline RLbaselines train
+πref on the three environments at once, with 24 prompts
+× 8 samples per domain and step (576 in total to keep
+online sampling affordable) for 300 steps: RAFT (Xiong
+0 10 20 30 40
+Hours for 300 Steps
+MOPD
+PPO
+GRPO
+MRPD
+MRPD*
+29.4 h
+24.1 h
+22.1 h
+9.2 h
+3.7 h
+0 1000 2000
+Max Step Time (s)
+878 s
+1887 s
+626 s
+173 s
+98 s
+Figure 4.Cost on eight H100s: the wall-clock time of the full
+training (left) and the longest single step (right). MOPD </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluated on its own domain.
+Evaluation.We evaluate on sixteen held-out sets af-
+ter 300 steps: AIME 2024 &amp; 2025 and AMC 2023 by
+accuracy averaged over 32 samples per problem, and
+Minerva (Lewkowycz et al., 2022), OlympiadBench (He
+et al., 2024) and MATH-500 (Hendrycks et al., 2021;
+Lightman et al., 2023) over 4; NQ (Kwiatkowski et al.,
+2019), TriviaQA (Joshi et al., 2017), PopQA (Mallen et al.,
+2023), HotpotQA (Yang et al., 2018), 2WikiMultiHopQA
+(2WikiMQA) (Ho et al., 2020), MuSiQue (Trivedi et al.,
+2022) and Bamboogle (Press et al., 2023) by exact match;
+Spider dev and Spider test (Yu et al., 2018) and BIRD
+dev (Li et al., 2023) by execution accuracy at 4 samples
+(evaluation details reported in Appendix B).</blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training Reward.Figure 3 shows the reward every run
+trains on: the experts&#x27;, whose average is the reward of the
+batch MRPD replays at that step, and the online baselines&#x27;
+rewards on their own rollouts. All curves start from the re-
+ward of πref, about −0.4. The two MOPD runs rise fastest
+and pass 0.2 within about 30 steps, since the final experts
+provide token-level learning signals from the first step; the
+replayed logs record the experts while they were still learn-
+ing and pass 0.2 only after about 75 steps. Over the last 50
+5
+Replay, Don&#x27;t Resample: Off-Policy Consolidation of Long-Horizon RL Experts
+Table 1.Main results after 300 steps: five of the six reasoning sets (AIME 2024, AIME 2025 and AMC 2023 at 32 samples per problem,
+OlympiadBench and MATH-500 at 4), five of the seven search sets (exact match, one sample) and the three SQL sets (execution accuracy,
+4 samples); the other </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sets are in Appendix C. Average is the mean overallevaluation sets of the domain, and Overall denotes the mean
+of the three domain averages. Bold: the best trained student; underline: the second best. The domain experts are single-domain RL
+references and are not ranked, with the GRPO experts being the teachers and providing training logs.
+Dataset
+Training-Free Online RL / Distillation MRPD
+(Ours)
+Domain Experts
+SFT
+Init.
+Uniform
+Soup
+TIES
+Merging RAFT GRPO PPO MOPD MOPD +GRPO PPO GRPO
+Reasoning (Average over all six sets)
+AIME 2024 26.9 39.0 47.0 41.0 40.3 39.5 48.1 48.6 50.443.8 53.8
+AIME 2025 20.3 31.4 38.0 32.4 32.8 31.942.440.7 40.7 44.6 42.5
+AMC 2023 66.6 78.8 84.2 78.9 76.0 77.787.887.6 87.5 89.1 90.3
+OlympiadBench 50.4 59.4 62.2 60.1 47.1 54.167.366.1 67.0 66.5 66.3
+MATH-500 81.3 87.8 87.9 88.1 74.5 82.0 92.393.092.8 93.0 93.4
+Average 47.3 56.6 60.0 57.2 50.3 53.163.863.4 63.7 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>63.6 65.2
+Search (Average over all seven sets)
+NQ 17.0 23.838.629.3 35.7 32.7 37.0 38.4 38.3 36.3 39.6
+TriviaQA 44.8 52.466.059.6 64.6 62.4 62.6 64.6 64.4 62.4 65.1
+HotpotQA 19.2 25.8 40.6 31.7 37.9 36.0 40.6 40.042.140.2 42.3
+2WikiMQA 26.2 31.6 44.4 34.9 41.0 39.8 42.3 43.544.541.4 44.2
+Bamboogle 24.8 35.248.040.0 44.0 44.8 44.8 46.4 47.2 42.4 50.4
+Average 22.4 29.442.634.1 39.7 38.3 40.6 41.4 42.0 39.8 43.0
+SQL (Average over the three sets)
+Spider dev 17.3 61.7 76.1 72.3 76.0 75.1 80.1 79.680.779.7 80.3
+Spider test 20.0 63.9 77.8 73.3 77.2 76.680.179.9 79.8 79.1 80.0
+BIRD dev 7.5 31.8 49.1 43.9 49.1 47.3 49.4 49.6 49.947.8 48.6
+Average 14.9 52.5 67.7 63.2 67.4 66.3 69.9 69.770.168.8 69.6
+Overall28.2 46.1 56.8 51.5 52.5 52.6 58.1 58.2 58.657.4 59.3
+steps the three are level at about 0.34: MOPD, which does
+not train on the reward, ends level with MOPD + GRPO and
+with MRPD (i.e., </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PPO 290s.
+A step of MRPD takes 110s: the update 79s, the experts&#x27;
+forward 24s and 6s reading the next step&#x27;s log. Over 300
+steps, MOPD + GRPO takes 29 hours, online GRPO 22,
+online PPO 24 and MRPD 9. The experts took 30, 32
+and 4.5 hours for the 300 steps we replay, so consolidating
+them costs 14% of the compute used to train them, about
+a seventh. In the data-matched setting (576 samples per
+step), a step of MRPD reduces to 44s and the full training
+only takes 3.7 hours: an eighth of MOPD + GRPO&#x27;s and a
+sixth of online GRPO&#x27;s and PPO&#x27;s. No step of MRPD takes
+longer than 173s, while the longest step of each online run,
+a slow rollout, takes 626 to 1887s. Appendix E shows the
+step times over training with more detailed explanations.
+Benchmark Performance.Table 1 reports the main re-
+sults of MRPD and all baseline methods. Overall, MRPD
+yields the best student model: 58.6 on average, and </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+only student in the top two on every domain. Our observa-
+tions: (1)Online RL: RAFT, GRPO and PPO reach 51.5,
+52.5 and 52.6 after 300 steps, far below the single-domain
+GRPO and PPO experts (59.3 and 57.4); MRPD is at least
+six points above each. (2)On-policy distillation: MOPD
+and MOPD + GRPO from the same experts reach 58.1 and
+6
+Replay, Don&#x27;t Resample: Off-Policy Consolidation of Long-Horizon RL Experts
+Table 2.Variants of MRPD on the same logs: the policy-gradient (PG) term crossed with the distillation (KL) term to the final experts,
+after 100, 200 and 300 steps. The KL term is the sampled-token estimate or the dense (k+ 1) -atom KL, in the reverse or the forward
+direction; without the PG term, the rewards are zeroed. The losses without the KL term are in Table 3. Domain averages over all sets and
+their mean (Overall). We mark the best of each column in bold and underline the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>second best.
+After 100 Steps After 200 Steps After 300 Steps
+PG KL Term Reasoning Search SQL Overall Reasoning Search SQL Overall Reasoning Search SQL Overall
+✗sampled-token 57.6 40.6 69.0 55.7 58.3 39.9 69.1 55.7 62.9 40.8 69.5 57.7
+✓sampled-token 55.1 40.2 67.5 54.3 60.7 40.7 69.0 56.8 63.5 41.5 69.7 58.2
+✗dense, reverse63.040.9 69.8 57.9 63.4 41.8 69.9 58.463.5 41.6 69.5 58.2
+✓dense, reverse 62.641.169.2 57.6 63.1 41.4 69.0 57.863.7 42.0 70.1 58.6
+✗dense, forward 62.9 40.8 69.5 57.7 63.441.3 69.5 58.1 63.4 41.7 69.9 58.3
+✓dense, forward 62.0 40.9 68.9 57.3 62.5 41.5 69.3 57.7 62.7 41.4 69.5 57.8
+0 50 100 150 200 250
+Step
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Share at Turn Limit
+Search Expert
+MOPD</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in
+training (41.4 on search). At MOPD + GRPO&#x27;s loss and 576
+samples per step, the replay is 0.5 behind (57.7, Table 4) and
+reaches 58.5 with the dense KL term. (3)Merging: without
+training, the uniform soup and TIES lift πref from 28.2 to
+46.1 and 56.8. The soup collapses on search and SQL (29.4
+and 52.5); TIES has the best search average of any student
+(42.6 against 42.0 for MRPD) but is five points below the
+reasoning expert (60.0), and MRPD is above both merges
+overall. (4)Experts: MRPD is 0.7 below the GRPO experts
+whose logs it replays and 1.2 above the PPO experts. The
+GRPO experts are stronger than the PPO experts in every
+domain, although the PPO experts&#x27; rollouts are shorter on
+average in reasoning and search and comparable in SQL.
+Table 3.Different replay setups without the KL term, replayed
+in the experts&#x27; original order or with the 300 steps shuffled. We
+compare negative </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>log-likelihood on all logged responses (SFT) or
+only correct ones (RAFT), while using the PG term alone yields
+offline GRPO. On shuffled logs,PG only (offline GRPO)is the
+closest counterpart to REGEN (Chen et al., 2026) in our setting.
+Setting Reasoning Search SQL Overall∆
+SFT on the logs
+in order 62.6 40.5 69.3 57.5 –
+steps shuffled 57.7 38.3 65.1 53.7−3.8
+RAFT on the logs
+in order 62.8 41.0 69.1 57.6 –
+steps shuffled 59.4 38.8 66.9 55.0−2.6
+PG only (offline GRPO)
+in order 62.6 41.0 69.6 57.7 –
+steps shuffled 58.4 39.6 65.8 54.6−3.1</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Replayed Trajectories Carry Most of the Gain.Ta-
+bles 2 and 3 vary the loss on the same logs. With both
+terms removed (Table 3), the objective reduces to negative
+log-likelihood: SFT on all logged samples, or RAFT on
+the correct ones. Both replay variants surpass online RL,
+scoring 57.5 and 57.6 respectively. The cleanest comparison
+is offline RAFT (Table 3) versus online RAFT in Table 1,
+which achieves 57.6 on the logs compared to 51.5 on the
+student&#x27;s own rollouts. This is not a matter of sample count
+(Section 4.4); rather, at every step, the logged trajectories
+come from experts that are further ahead on their respec-
+tive tasks than the multi-domain student. While training
+on expert-generated data is a classical recipe (Kim &amp; Rush,
+2016), our key distinction is replaying these logs in order as
+free byproducts of expert RL, requiring no extra rollout.
+Policy Gradient and </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Distillation Both Add to It.On
+top of SFT on the logs, the distillation term adds the most:
+alone, the sampled-token KL reaches 57.7 and the dense
+KL 58.2. Adding the PG term lifts them to 58.2 and 58.6,
+so MRPD ends 1.2 above SFT, two thirds of the way to
+7
+Replay, Don&#x27;t Resample: Off-Policy Consolidation of Long-Horizon RL Experts
+0 50 100 150 200 250
+Step
+0.000
+0.025
+0.050
+0.075
+0.100
+0.125Training-Inference LogP Diff 0 50 100 150 200 250
+Step
+0.00
+0.02
+0.04
+0.06Clip Fraction
+MRPD (In Order)
+MRPD (Data Matched)
+MRPD (Steps Shuffled)
+MRPD (PG + Sampled-Token KL)
+MRPD (PG Only)
+MOPD
+Figure 6.Training-inference mismatch. Left: the mean absolute difference between the student&#x27;s and the logged sampling log-probabilities
+on the training tokens, for the ordered replay, its data-matched variant (576 samples per step, dashed), the same replay with the sampled-
+token KL, with the PG term alone </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(offline GRPO), the shuffled replay, and MOPD (whose mismatch stems from the one-step lag in
+asynchronous training and training-inference engine discrepancies). Right: the clip fraction of the PG term. The ordered replay climbs,
+then decreases toward MOPD&#x27;s level; the shuffled replay stays high on both. The sampled-token term peaks lower but clips more: it passes
+through the ratio, the dense term does not. The PG-only MRPD stays near MOPD&#x27;s level throughout: the KL term is what opens the gap.
+Table 4.Ablations of the weight β of the KL term, the amount
+of the logs (24 of the 64 prompts of each expert&#x27;s step, i.e., 576
+samples per step) and their order (the 300 steps shuffled), for
+the dense and the sampled-token KL, both with the PG term. ∆:
+the change of the overall average from the default (β= 1 , 1536
+samples per step, in order).
+Setting Reasoning Search SQL∆
+Dense KL (MRPD)
+default </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Weight of the Distillation Term.Table 4 varies the
+weight β of the distillation term around 1. The dense term
+loses 0.5 at β= 3 , 0.5 at β= 0.3 and 0.7 at β= 0.1 . With
+the KL term alone ( β=∞ , Table 2), performance also
+drops. Therefore, equal weights on both terms (β= 1 ) are
+the best setting we tried, and a factor of three either way
+costs about half a point.
+Quasi-On-Policy Throughout.Figure 6 tracks how far
+the student deviates from the logging policy: the mismatch
+(left), i.e., the mean absolute difference between the stu-
+dent&#x27;s and the logged log-probabilities, and the fraction of
+tokens the PG term clips (right). The mismatch starts at
+0.012 due to the inference engine&#x27;s numerical difference
+from the trainer. With the PG term alone (offline GRPO), it
+never exceeds 0.026 and the clip fraction 0.003: replaying
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>logging policy stays within the clip range, at most
+4% of the tokens are clipped, and the gap closes as the logs
+reach the final experts. Only the shuffled replay consistently
+stays at a high level, as discussed below.
+Order Matters More than Amount or Rewards.Shuf-
+fling with the samples unchanged costs 0.6 with the dense
+term and 1.0 with the sampled-token term (Table 4). Shuf-
+fling does not slow the student down but caps it: after 200
+steps the shuffled runs are level with or ahead of the ordered
+ones (58.1 against 57.8 with the dense KL, 56.9 against 56.8
+with the sampled-token KL), and then stall (−0.1 and +0.3
+over the last 100 steps), while the ordered runs gain 0.8
+and 1.4. In the shuffled replay the student meets batches
+from every stage of the experts&#x27; training, so its mismatch
+and clip fraction stay high (Figure 6). The amount of data
+and the rewards matter less: keeping 24 </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MOPD + GRPO
+0–50 1% 4.4k 1.8M 89 177 199
+60–175 80% 7.4k 2.6M 38 419 427
+250–300 14% 7.7k 2.5M 77 209 270
+and three), and Overall is the mean of the three domain
+averages. Treating the traces of Table 6 as independent, the
+binomial standard error of Overall is about 0.3. All numbers
+are single runs; a second run of MRPD on the same replayed
+batches reaches 58.5 against 58.6 (by set in Appendix C).
+Graders.In reasoning, the final boxed answer is com-
+pared with the reference by a symbolic and numeric equiv-
+alence check (the grader of OAT, built on Math-Verify); a
+response without a boxed answer is wrong. In search, the
+answer in the final &lt;answer&gt; tag, lower-cased and with
+punctuation and articles removed, must equal one of the gold
+answers: the normalized exact match of Search-R1, which
+is also the training reward, with no partial credit for format
+or retrieval. In SQL, the final query </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Shared initialization.Every run in this paper starts from
+one SFT checkpoint, πref: the experts are trained from
+it, and the student replays their logs from it. The replay
+relies on this. At the first step the student is the policy that
+sampled the logged batch, and following the experts&#x27; order
+keeps it close to the logging policies afterwards, which is
+why the importance ratio stays largely within the clip range
+(Section 4.4). We have not measured how sensitive MRPD
+is to this condition: neither a student initialized from another
+checkpoint, nor experts trained from checkpoints other than
+the student&#x27;s, has been tried. The shuffled replay gives a
+partial indication of what happens when the student is not
+close to the logging policies: the mismatch stays high, and
+the student loses 0.6 points with the dense KL and 2.6 to 3.8
+points without the KL term (Tables 3 and 4). We </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>therefore
+expect the dense KL, which does not pass through the ratio,
+to matter more as the initializations move apart, but this
+remains to be tested.
+Scale.Compute constraints limit the study to a 4B dense
+student with experts of the same size, three domains and 300
+steps, and to a single run of each configuration (a second run
+of MRPD reaches 58.5 against 58.6, Appendix B). Whether
+the findings carry to larger models and to mixture-of-experts
+models, where consolidation is used in practice, remains
+to be shown: that the replay stays quasi-on-policy, that it
+surpasses MOPD at a third of its cost per step, and that the
+order of the logs matters more than their amount or rewards.
+A replay step involves no generation and no tool call, so we
+expect its cost advantage to hold at scale, while the effect of
+model size and architecture on the mismatch is unknown.
+19</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +551,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

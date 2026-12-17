@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/rpeg-training-reasoning-language-models-scalably-and-cost-effectively-e007c0a0.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>RPEG: Training Reasoning Language Models Scalably and Cost-Effectively</h1>
           <p class="hero-copy">Maciej Besta, Leonard Schmidt, Pierre Pang, Patrik Okanovic, Robert Gerstenberger, Torsten Hoefler</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,616 @@
             <p>Reinforcement learning (RL) is now central to training Reasoning Language Models (RLMs), but RLM pipelines are difficult to scale and costly to run because each RL step couples multiple large models, heterogeneous stages, cross-step state, and complex asynchronous dependencies. Existing systems typically optimize on...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This systems research paper provides a clear conceptual abstraction, robust analytical formulation, reproducible open-source software implementation, and extensive empirical validation across multiple high-performance computing platforms.</p>
+      <p>The work explicitly documents assumptions regarding GPU-resident training rather than CPU offloading, model architecture approximations (e.g., standard transformer layers and dominant parameter counts), and potential layout resharding overheads.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:20:26.481313+00:00.</p>
+        <p>Coverage: 210505 of 210505 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1
+RPEG: Training Reasoning Language Models
+Scalably and Cost-Effectively
+Maciej Besta ∗†, Leonard Schmidt †, Pierre Pang †, Patrik Okanovic, Robert Gerstenberger, Torsten Hoefler
+Department of Computer Science, ETH Zurich
+Abstract—Reinforcement learning (RL) is now central to train-
+ing Reasoning Language Models (RLMs), but RLM pipelines
+are difficult to scale and costly to run because each RL step
+couples multiple large models, heterogeneous stages, cross-step
+state, and complex asynchronous dependencies. Existing systems
+typically optimize only parts of this design space. We address this
+complexity by jointly optimizing the pipeline structure as well as
+its execution using a novel data-centric graph intermediate repre-
+sentation called RLM Pipeline Execution Graph (RPEG). RPEG
+exposes structural choices such as bounded asynchrony and
+actor–critic sharing together with execution </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optimizations such
+as stage fusion, fine-grained scheduling, and multi-dimensional
+model parallelism. It is coupled with a comprehensive analytical
+performance model for RLM training, jointly capturing compute,
+communication, memory, and hierarchical rack-, node-, and
+GPU-level effects. Across systems with up to 256 GH200 GPUs,
+our distributed runtime engine implementing RPEG improves
+performance by up to 2×over ReaL and reduces step latency by
+up to 2.48×over verl, while increasing hardware utilization by up
+to 30%. Overall, RPEG provides a graph-driven foundation for
+next-generation training pipelines for frontier reasoning LLMs.
+Code:https://github.com/spcl/RPEG</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>interaction
+becomes even more important on hierarchical supercomputers,
+where communication costs differ substantially within a node,
+across nodes, and across racks. Finally, maximizing throughput
+alone may still leave expensive hardware poorly utilized.
+Taken together, these couplings make it difficult to achieve
+both high performance and high hardware utilization while
+respecting communication and memory constraints.
+We address this challenge by optimizing not onlyhow
+an RLM pipeline executes, but also selected aspects ofthe
+pipeline structure itself(contribution 1). We represent both
+arXiv:2611.09207v1  [cs.DC]  6 Nov 2026
+2
+Simple Established Baselines
+RPEG
+Relevant Baseline Schedules
+Asynchronous RPEG
+prefill bubbles Time
+Devices
+Devices
+sync
+weights
+fine-grained
+assessment
+shadow copy
+of actor
+bounded
+asynchronous rollouts
+...
+individual
+rollouts
+genera�on
+length </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>structure and cross-step
+state semantics, including structural variants such as bounded
+asynchrony and actor–critic (AC) sharing [17]; the execution
+planPspecifies per-invocation hardware mapping, multi-
+dimensional model parallelism, and microbatching. Thus, the
+pipeline itself becomes an optimization variable rather than
+merely a fixed graph to be mapped onto hardware.
+We realize this abstraction in theRLM Pipeline Execution
+Graph (RPEG), a data-centric graph intermediate representa-
+tion and optimization framework (contribution 2). Inspired
+by property graphs from the graph database domain [9–
+11], RPEG is property-rich rather than a bare dependency
+graph, compactly attaching rich data (e.g., the model, role,
+staleness, execution semantics) needed for subsequent opti-
+mization. A staged graph-transformation pipeline materializes
+execution refinements such as stage fusion and </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fine-grained
+sub-invocation execution, and converts each candidate configu-
+rationCinto a schedulable hardware-aware graph. This allows
+the optimizer to evaluate structural and execution choices
+jointly without directly searching a fully materialized multi-
+step graph. We showcase RPEG execution plans in Figure 1.
+We further develop a distributed-memory runtime
+(contribution 3) that executes the selected RPEG plans
+faithfully on supercomputers, connecting the graph-level
+optimization decisions to their physical execution.
+RPEG is coupled with a calibrated comprehensive an-
+alytical performance model for end-to-end RLM training
+(contribution 4). The model jointly captures compute, com-
+munication, and memory costs of heterogeneous RLM opera-
+tors, including resharding, pipeline bubbles, optimizer traffic,
+co-resident model state, and hierarchical GPU-, node-, rack-,
+and inter-rack </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>communication. Automated hardware calibra-
+tion replaces reliance on nominal vendor peaks, enabling rapid
+evaluation of large numbers of candidate plans.
+Finally, we comprehensively evaluate RPEG from analytical
+modeling to large-scale distributed execution (contribution 5).
+We validate the performance and memory models, study
+optimizer stability and ablations, and execute RPEG plans
+on up to 256 GH200 GPUs. Optimized synchronous plans
+are 1.250–1.471×faster than their executable fully colocated
+inputs; against ReaL, RPEG improves end-to-end performance
+by up to 2×; and in the controlled synchronous comparison
+with separate actor and critic models, RPEG achieves up to
+2.477×lower time per step thanVERL(median 1.488×).
+RPEG also improves hardware utilization by up to 30%,
+while experiments with AC sharing, stage fusion, and bounded
+asynchrony expose further performance gains and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>configurationC= (G ◦, P);G ◦
+captures the pipeline structure whilePspecifies its execution
+plan. Symbols used in the paper are listed in Table I.
+The graphG ◦ captures the steady-state algorithmic struc-
+ture of one RL step and cross-step semantics. Its vertices are
+operators, i.e., individual model invocations in specific roles
+such as generation, inference, or training. Its edges encode
+how data and updated model state flow between them within
+and across steps. The representation is richer than a bare de-
+pendency graph. Operators carry their role, associated model,
+and declared input/output sets used for consistency checks,
+while edges distinguish within-step dataflow from cross-step
+model-state publication and carry typed data containers.
+The execution planPspecifies how each operator
+is mapped to hardware through device allocation, multi-
+dimensional model parallelism, and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>microbatching.
+Duringstaged graph transformation,Cis progressively
+refined. For example, a model invocation may be decomposed
+into finer-grained executable phases, while communication
+and redistribution implied by the selected hardware mapping
+become explicit graph nodes. Thus, the same graph-centric
+abstraction evolves from a compact logical description into a
+detailed executable representation that specifies the operations,
+data movement, and resource requirements on a given cluster
+(Figure 2). This transformation consists of the following steps:
+C
+UNROLL
+− − − − →¯G LOWER− − − − →ˆG LOCALEVAL− − − − − − →Φ(ˆG) SCHEDULE+SCORE− − − − − − − − − →Score(C).
+Unrolling
+1 expands the cyclic steady-state graph IR
+over a finite horizonK eval, yielding an acyclic graph ¯Gin
+which cross-step publication dependencies become explicit.
+By representing bounded-staleness publication already at </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+compact IR level, this stage exposes asynchronous inter-step
+overlap while keeping the search space compact.Lowering
+2
+then combines ¯Gwith the execution planPand produces a
+hardware-aware executable DAG ˆG, inserting explicit COMM
+and RESHARDnodes whenever the selected mapping requires
+communication or redistribution. Lowering also materializes
+finer-grained executable units, such as response-length phases,
+when they enable scheduling below a whole model invocation.
+Local evaluation
+3 assigns analytical cost semantics to ˆG:
+it produces a node-level time mapTand estimates memory
+requirements under the selected hardware mapping, without
+yet resolving global resource contention. We denote the result-
+ing graph, annotated with time/memory estimates, byΦ( ˆG).
+Scheduling
+4 then constructs a resource-aware execution or-
+der under precedence and device-reservation constraints, yield-
+ing </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the predicted makespanMS( ˆG)and scheduled resource
+usage. Finally, theoptimizerscores
+5 the configuration using
+steady-state throughput or, optionally, a throughput–utilization
+objective, together with a soft penalty for memory-infeasible
+candidates. The optimizer treats this score as a search signal
+and iterativelyupdates
+6 bothG ◦ andP. In this way, the
+framework jointly optimizes pipeline structure and execution
+mapping rather than treating the RLHF graph as fixed.
+After optimization, theruntimereconstructs the selected
+configuration and its physical mapping andexecutes
+7 it
+on persistent distributed workers. Operations start only when
+their actual predecessors have completed, the required model
+versions are available, and the necessary resources are free.
+Runtime traces verify the executed dependencies, model ver-
+sions, transfers, and resource ownership.
+IV. RPEG </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>communication remains intra-node,
+crosses nodes within a rack, or crosses racks.
+B. Joint Structural and Execution Configuration
+Crucially,G ◦ is itself part of the optimization space rather
+than a fixed workload graph. The current optimizer explicitly
+searches structural variants defined by AC sharing and the per-
+model staleness mapτ. AC sharing changes the model struc-
+ture and associated dependencies, while changingτchanges
+the cross-step state dependencies and hence the admissible
+degree of asynchronous overlap. For every such structural can-
+didateG ◦, the optimizer searches its execution plan variants
+P.G ◦ andPare thus evaluated jointly rather than optimizing
+only a hardware mapping for one fixed pipeline.
+Additional execution refinements are materialized during
+lowering. Stage fusion can realize multiple operations through
+a composite fine-grained execution structure, while </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>allocation. For analytical
+scheduling,σ(x)denotes the GPUs reserved by an executable
+nodex: the assigned GPUs forOpnodes and the destination
+(and optionally source) GPUs forComm/Reshardnodes.
+Lowering also realizes the principal mechanisms behind
+fine-grained overlapandasynchrony. First, when generation
+and downstream inference are placed on disjoint devices,
+generation can be split into quantile-based sub-nodes and
+inference into matching sub-nodes using a profiled response-
+length distribution. Inference for early-finishing responses can
+then overlap with later generation phases. Second, lowering
+detectsshadow pairs: if a trainable model is consumed asyn-
+chronously (τ(m)&gt;0) and its producer and consumer use
+disjoint allocations, the two sides retain distinct parameter
+copies and intra-step resharding can be avoided, enabling
+cross-step overlap. For non-shadow pairs, lowering </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inserts
+Reshardnodes when layouts differ on the same devices,
+or precedence edges and explicit model-state transfers when
+mappings use different device sets. Transfers also account for
+partially overlapping source and destination allocations.
+E. Scoring and Scheduling
+A schedule assigns a start time to every node of the
+executable DAG. Formally, it is a functions: ˆV→R ≥0;
+the finish-time function isf(v) =s(v) +T(v), where the
+analytical model of Section V suppliesT. Precedence requires
+f(u)≤s(v)for every(u, v)∈ ˆE. Resource exclusivity
+requires that nodes with overlapping reserved GPU sets,
+σ(u)∩σ(v)̸=∅, do not execute concurrently. The predicted
+makespan is
+MS( ˆG) = max
+v∈ ˆV
+f(v).
+We construct this schedule with a greedy scheduler, whose
+input is the DAG, a mapT, and GPU reservationsσ(v)defined
+during lowering, and whose output is the start/finish times of
+each node. At each step, </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We now describe the performance model for RLM training.
+Given the executable DAG ˆGproduced by unrolling and
+lowering, we assign each node an analytical execution-time
+estimate and check whether the resulting configuration is
+memory-feasible. The performance model therefore consists
+of(1)a node-level time mapT: ˆV→R ≥0, and(2)
+a memory-feasibility predicateMemFeasible(C)withC=
+(G◦, P)being a given configuration. Together, these model
+the runtime consequences of different placement strategies,
+multi-dimensional parallelism, microbatching, communication
+effects such as resharding, bounded asynchrony, and co-
+residency on a hierarchical supercomputing machine.
+Due to space constraints, we focus on key aspects specific to
+RL post-training; detailed derivations appear in Appendix D,
+while calibration, modeling assumptions, and implementation
+details appear in Appendix C.
+A. Model </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uses the trans-
+ferred bytes. Collective costs are zero forp= 1.
+2) Model Input:The model is parameterized by three input
+groups. Theworkloadspecifies batch sizeB, rollouts per
+promptR, average prompt lengthL p, and average rollout
+lengthL r. Then, for each modelm∈ M, themodel archi-
+tecturespecification provides layer count, hidden dimension,
+feed-forward dimension, vocabulary size, head dimension, and
+working precisions b (i.e., the number of bytes per scalar
+in the runtime tensor format, e.g.,s b = 2for BF16). The
+hardwaredescription consists of a hierarchical device space
+D= [N r]×[N n]×[N g], withN r racks,N n nodes per rack, and
+Ng GPUs per node, plus calibrated performance parameters.
+TABLE II: Communication estimates forpparticipating GPUs;M
+is the message size;(α, β)are calibrated for the primitive and
+communication tier.
+Primitive Time Application
+AllReduce2(p−1)α+ 2 p−1p M </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>βTP partial-result aggregation
+AllGather(p−1)α+ p−1p M βZeRO-2 weight gather
+ReduceScatter(p−1)α+ p−1p M βZeRO-2 gradient reduce
+AlltoAll(p−1)α+M βRESHARDnodes
+P2Pα+M βPP send/recv, COMMnodes
+3) Hardware Calibration:Rather than relying on vendor
+peak numbers, we calibrateeffectivehardware parameters on
+the target system. These include workload-effective compute
+throughputF peak, HBM bandwidthBW mem, separate(α, β)
+parameters for collective and point-to-point communication
+at all three tiers, GEMM efficiency constantsγ M , γK, and
+GPU memory capacityM GPU. This distinction is impor-
+tant because both compute and communication are strongly
+topology-dependent on modern hierarchical systems, and be-
+cause NCCL collectives and P2P transfers can differ substan-
+tially in achieved bandwidth.
+B. Intra-Model Runtime
+For each operator nodev∈ ˆV, we model runtime under the
+evaluated 3D (DP/PP/TP) </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strategy(P d, Pp, Pt)and microbatch
+countmbby the decomposition
+Top(v) =T gemm(v)+T bubble(v)+T comm(v)+T non-gemm(v)+T opt(v),
+where the five terms capture GEMM execution, pipeline bub-
+bles, intra-operator communication, non-GEMM overheads,
+and optimizer traffic. The dominant GEMM compute term is
+obtained from the operator workW(v), i.e., the total FLOP
+count induced by the operator role and model type. For
+an operator with execution strategy(P d, Pp, Pt), we define
+PdPpPt =|σ(v)|as the number of GPUs allocated to that
+operator. Assuming balanced sharding across this 3D mesh,
+the GEMM work is divided across these devices, giving
+Tgemm(v) = W(v)PdPpPt Feff (v) ,
+The denominator states that the devices allocated tovexe-
+cute its data, pipeline, and tensor shards concurrently (other
+operators may use disjoint allocations at the same time if the
+schedule permits).F eff (v)is the achieved </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per-GPU GEMM
+throughput forvafter accounting for arithmetic intensity and
+calibrated GEMM shape efficiency. Thus,W(v)specifies how
+much computation the operator performs, whileF eff (v)spec-
+ifies how fast that computation can be sustained in practice.
+We modelF eff (v)with a roofline-style throughput cor-
+rected for both bandwidth limits and calibrated GEMM shape
+under-utilization. This captures inefficient GEMM execution at
+small local batch sizes or narrow tensor-parallel dimensions.
+The separate termsT non-gemm andT opt account for layer
+operations whose latency does not decrease proportionally
+with tensor parallelism (e.g., normalization, residual additions,
+positional embeddings, attention softmax, activation functions)
+and memory-bandwidth-bound optimizer traffic. Concretely,
+Feff (v) = min(F peakη(v), I(v)BWmem);I(v)is the opera-
+tor&#x27;s arithmetic intensity andη(v)is a calibrated </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GEMM shape
+efficiency factor. In our implementation,η(v)decreases for
+8
+small local batch/sequence dimensions and for narrow tensor-
+parallel hidden dimensions, parameterized byγ M andγ K.
+The work termW(v)is itself role- and model-specific:
+generation, inference, and training have different FLOP counts,
+and actor/reference, critic/value, and reward operators differ
+further through their output heads and whether backward
+and recomputation phases are present; optimizer traffic is
+accounted for separately. Finally, generation receives an ad-
+ditional RLM-specific refinement by splitting its work into
+a compute-oriented prefill phase and a memory-bandwidth-
+bound decode phase sensitive to weight and KV-cache traffic,
+which is essential to capture long-response reasoning work-
+loads. We use work terms for different RLM model roles as
+presented in a recent extensive work–depth analysis </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[17].
+C. Inter-Model Communication and Resharding
+Explicit communication and redistribution nodes are com-
+puted separately from operator nodes. If a COMMnode
+transfers containerabetween operatorsuandv, its runtime is
+α+ |a|s(a)min(|σ(u)|,|σ(v)|) β;σ(u)is the device allocation of operator
+u,|σ(u)|is its size in #GPUs (forα−β, the tier-specific
+point-to-point values are used). The division by the smaller
+allocation reflects the limiting side in concurrent send/recv. If a
+RESHARDnode transforms weights between two incompatible
+layouts on the same device set, we model it as an all-to-all
+over that allocationT A2A
 
-        <ul></ul>
+Wmsb
+|σ(u)| ,|σ(u)|
+
+, whereW msb is the
+full parameter size of a given model in bytes andT A2A(M, p)
+is the collective all-to-all cost for per-GPU message sizeM
+acrosspGPUs. Together with the operator-node formulas from
+Section V-B, these define the complete time mapTover </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ˆG.
+D. Memory Model
+Many configurations that look attractive under the time
+model are infeasible in practice as they exceed HBM capacity.
+We thus use an analytical memory model both to exclude
+clearly infeasible candidates during search and to softly penal-
+ize memory-violating candidates instead of discovering OOMs
+only at runtime. We assume mixed-precision training [33] with
+BF16 parameters and FP32 Adam [27] optimizer state, and
+activation checkpointing [19]. Optimizer state and gradients
+are sharded across data-parallel ranks via ZeRO-2 [39].
+We target high-throughput RLM training on GPU-rich HPC
+systems, where 3D parallelism and ZeRO-2 sharding enable
+GPU-resident execution [34, 39]. CPU offloading primarily
+addresses insufficient GPU memory [40, 41], but introduces
+host–device transfers and potentially CPU-side optimizer work
+that can reduce throughput and disrupt the pipeline </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>overlap
+targeted by RPEG [46].
+1) Parameter and Persistent-State Accounting:We use the
+dominant parameter counts derived in a recent work [17]
+and retain the placement-specific byte accounting required
+here. LetW shard(v)denote the maximum per-GPU parameter
+shard size of invocationv, accounting for its pipeline and
+tensor partitioning and any replicated embeddings or heads.
+For device-level accounting,W shard(m, d)denotes the corre-
+sponding parameter shard of modelmon GPUdunder the
+relevant execution layout.
+The persistent footprint depends on how each GPU uses the
+model. A training GPU retains FP32 master weights and two
+Adam moment arrays, sharded acrossP d data-parallel ranks
+under ZeRO-2 (12 bytes per parameter before sharding). Its
+BF16 weights are instead materialized on demand. A GPU
+serving a trainable model withτ(m)&gt;0on an allocation
+disjoint from training retains a persistent </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BF16shadow copy;
+frozen models such as reference and reward likewise retain
+BF16 weights. If training and serving allocations overlap, no
+additional shadow copy is needed. Synchronous serving-only
+allocations retain no persistent weights between invocations.
+Thus, the per-model persistent footprintS(m, d)is
+S(m, d) =
+
+
+
+12W shard(m, d)/Pd,training,
+Wshard(m, d)sb,shadow/frozen,
+0,no persistent copy.
+Here,P d is the training layout&#x27;s data-parallel degree, ands b
+is the BF16 scalar size in bytes.
+2) Transient-State Accounting:In addition to persistent
+state, each invocationvrequires a peak transient alloca-
+tionA(v), including activations, generation KV cache, BF16
+weights materialized on demand, training gradients, and local
+working buffers. Under ZeRO-2, the sharded BF16 gradient
+term isW shard(v)sb/Pd(v). State already included inS(m, d)
+is excluded fromA(v)to avoid double </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>counting. Since invo-
+cations sharing a GPU cannot execute simultaneously, only
+the largest transient allocation on that device needs to be
+considered.
+3) Co-Residency-Aware Device Peaks:The key inter-model
+issue is that RL pipelines place multiple models on the same
+physical devices. A GPU may participate, for example, in actor
+generation, reference inference, and actor training within one
+overlapping steady-state schedule. Thus, memory cannot be
+evaluated operator by operator in isolation.
+We thus definedevice-level peak memoryas persistent co-
+resident state plus the largest transient term among operators
+mapped to that device:
+peak(d) =
+X
+mplaced
+ond
+S(m, d)
+| {z }
+persistent
++ max
+vplaced
+ond
+A(v)
+| {z }
+worst transient
+.(1)
+To account for runtime memory not explicitly captured
+by the analytical model (e.g., allocator reservations, commu-
+nication workspaces, fragmentation) we </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>time/memory
+model, schedule quality, improvements over prior systems, and
+optimizer efficiency &amp; stability.
+Experiments use two HPC platforms: an A100 system with
+eight 40-GB GPUs, intra-node NVSwitch, and four 200-Gb/s
+InfiniBand interfaces per node; and a GH200 system with four
+GPUs and four Slingshot-11 interfaces per node. Due to space
+constraints, further setup details are in Appendix B.
+A. Model Validation
+We first validate both execution-time and peak-memory
+predictions against measurements on NVIDIA GH200 GPUs.
+The study covers 123 configurations spanning three LLaMA
+model sizes (3B, 7B, 13B), batch sizesB∈ {32, . . . ,2048},
+GPU counts from 1 to 128, and 25 distinct(P d, Pp, Pt)strate-
+gies, including DP-only, TP-only, PP-only, and 3D-hybrid
+configurations. We fixL p = 512,L r = 128, andR= 1.
+All runs use BF16, FlashAttention-2, activation checkpointing</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>components within its runtime.
+103 104
+Measured (ms)
+103
+104
+Predicted (ms)
+MAPE=13%
+ρ=0.945
+n=34
+Generation
+102 103 104
+Measured (ms)
+MAPE=15%
+ρ=0.974
+n=51
+Inference
+103 104
+Measured (ms)
+MAPE=19%
+ρ=0.913
+n=38
+Training
+1-GPU DP TP PP 3D
+Fig. 4:Predicted vs. measured operator latency.Each point is
+one (workload, strategy) configuration. Marker shape indicates the
+parallelism strategy. The solid line denotes exact agreement and
+the shaded band marks±25%error. Overall MAPE is 15.5% with
+Spearmanρ= 0.990(n= 123), correctly ranking 95.4% of all
+configuration pairs.
+for training, and ZeRO-2 gradient sharding forP d &gt;1.
+Hardware parameters come from the automated calibration
+suite described in Section V-A3.
+Execution Time.Figure 4 compares predicted and mea-
+sured operator latency for generation, inference, and training.
+The model attains 15.5% mean absolute percentage error
+(MAPE) and </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>effect of joint optimization of placement, paral-
+lelism, overlap, and bounded asynchrony from runtime-system
+overheads. We compare to two baselines: thegreedy baseline
+chooses a feasible strategy for each invocation on the full
+GPU set and executes invocations sequentially; theconcurrent
+baselineassigns independent invocations disjoint allocations.
+1) Weak Scaling:The weak scaling results are in Figures 6
+and 7; we increase actor size, critic/reward size, or both as
+101 102
+Measured (GB)
+101
+102
+Predicted (GB)
+MAPE=19%
+ρ=0.991
+n=34
+Generation
+100 101
+Measured (GB)
+MAPE=14%
+ρ=0.987
+n=51
+Inference
+101 102
+Measured (GB)
+MAPE=14%
+ρ=0.941
+n=38
+Training
+1-GPU DP TP PP 3D
+Fig. 5:Predicted vs. measured peak GPU memory.The model
+achieves 15.1% MAPE with Spearmanρ= 0.972, correctly ordering
+memory use for 93.7% of configuration pairs. The remaining un-
+derprediction in inference and generation </blockquote></details></li><li><strong>Contribution clarity — pages 13–14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Existing Systems:We first evaluate
+RPEG against two existing systems under synchronous PPO,
+without bounded asynchrony. On A100 GPUs, we compare
+RPEG against ReaL(Figure 10), using models from 7B to
+70B. RPEG is faster in 11 of the 13 jointly executable con-
+figurations and comparable in two (7B/16 GPUs and 32B/32
+GPUs). Throughput improves by1.4×–2×, with up to 30%
+higher effective GPU utilization. For 32B/16 GPUs, RPEG
+also finds and executes a memory-feasible plan where ReaL
+finds none. On GH200 GPUs, we compareRPEG against
+14
+The greedy heuris�c minimizes individual operator �mes under a fully colocated
+alloca�on, but executes them sequen�ally
+Theconcurrentheuris�c overlaps
+operators, but spli�ng GPUs among them
+increase their individual execu�on �mes,
+largely nega�n the benefit of overlap
+Minimizing individual operator �mes or maximizing overlap alone is insufficient;
+the </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>objec�ve must be the global
+schedule makespan, as in RPEG
+Fig. 9:Predicted per-operator wall-time breakdownfor LLaMA-2
+13B PPO on 16, 32, and 64 GPUs;B= 1024,L p = 128, andL r =
+384. The greedy heuristic (left) executes all operators sequentially.
+The concurrent heuristic (center) partitions GPUs but does not reduce
+makespan significantly. The optimizer (right) reduces makespan by
+17–22% via GPU partitioning, gen-inf overlap, and asynchronous
+execution.
+100
+500
+1000Time (s) ↓
+LLaMA-2
+7B / 7B
+LLaMA-2
+13B / 13B
+Qwen2.5
+32B / 3B
+LLaMA-2
+70B / 7B
+ReaL
+RPEG
+100
+500
+Throughput
+(tokens/s) ↑
+8 16 32 64 128 16 32 64 128 16 32 64 128 64 128
+Number of GPUs
+0
+50
+100
+GPU occupancy
+(%) ↑
+Fig. 10:RPEG versus ReaL. System: A100s.
+VERL(Figure 11), using Llama 3.1 8B and Llama 3.3 70B
+with separate actor/critic models. RPEG achieves1.024×–
+2.477×speedup (median1.488×).
+2) Joint Pipeline-Structure and </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3.3
+70B / 70B
+Throughput (tokens/s) ↑
+8 16 32 64 128 256
+Number of GPUs
+0
+50
+100
+Llama 3.1
+8B / 8B
+Llama 3.3
+70B / 70B
+GPU occupancy (%) ↑
+Fig. 11:RPEG versusVERL. System: GH200s.
+their respective baselines by1.250×–1.471×(mean1.365×),
+reducing graph execution time by approximately 20–32%. This
+establishes the benefit of optimization within each structural
+variant, independently of switching variants.
+TABLE V:Benefits of RPEG optimization within fixed actor–
+critic architectures. Model: Llama 3.1 8B. System: GH200s.
+Nodes AC structure Baseline time[seconds/step] RPEG time[seconds/step] Speedup</blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>functions;
+bounded asynchrony only changes parameter freshness. Fol-
+lowing the evaluation methodology of AsyncFlow, we compare
+RPEG&#x27;s asynchronous execution (τ= 1) against synchronous
+VERLin terms of mean rollout reward and response length, us-
+ing comparable PPO hyperparameters (including update rate,
+batch size, learning rate, and maximum sequence lengths),
+generation settings, and old-policy log-probability computa-
+tion. RPEG achieves a mean reward on the final rollout within
+0.47% relative difference of theVERLbaseline, providing
+empirical evidence of comparable training outcomes under the
+evaluated settings.
+D. Optimizer Efficiency and Stability
+A richer optimization space is only useful if it can still be
+searched efficiently. RPEG remains practical because candi-
+date evaluation is analytical and heavily cached.
+Search Cost.A convergence study spanning 256–2048
+GPUs (Figure 12, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +682,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

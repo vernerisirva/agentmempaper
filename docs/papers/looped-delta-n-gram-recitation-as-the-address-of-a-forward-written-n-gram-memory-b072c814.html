@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Looped Delta N-gram: Recitation as the Address of a Forward-Written N-gram Memory</h1>
           <p class="hero-copy">Hao Wu</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,537 @@
             <p>Delta N-gram (arXiv:2610.31125) showed that a language model can write new facts into a sparse N-gram table with forward passes alone while keeping backbone weights frozen; the challenge is reading a fact back without repeating its write-time phrasing. We close the loop by using autoregressive generation as the memo...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This study satisfies all high-standard research requirements: well-specified methods, thorough theoretical backing, transparent negative results alongside positive gains, rigorous controls, and deep diagnostic analysis explaining the mechanisms of both success and failure.</p>
+      <p>The manuscript devotes a comprehensive multi-page section and unified root-cause attribution table to four causal layers of limitations: architecture-intrinsic lexical constraints, write-rule overwrite dynamics, training-distribution vocabulary collapse, and single-seed/multi-factor scope.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:07:02.991721+00:00.</p>
+        <p>Coverage: 123319 of 123319 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Delta N-gram [38] showed that a language model can write new facts into a sparse N-gram
+table with forward passes alone while keeping backbone weights frozen; the challenge is reading
+a fact back without repeating its write-time phrasing. We close the loop by using autoregressive
+generation as the memory address. InLooped Delta N-gram, a frozen backbone encodes evidence
+in 128-token blocks and writes bounded vectors into normalized 1–3-gram rows under a frequency-
+scaled radial cap and a differentiable frequency-priced quadratic program with budgetB. At
+question time, with no evidence in context, a recite-then-answer readout restates supporting
+facts; each generated token forms the next 1–3-gram address before decoder layer 2, pulling
+stored continuations into the residual stream. We formalize the discounted least-squares write
+family, the budget&#x27;s cross-row competition Jacobian, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Bucket-Delta as bucket-local linear delta-
+attention, and a frozen expert-code fallback via binary cosine equivalence and a bivariate-normal
+surrogate. On frozen Qwen3-8B across 3,095 unseen questions, Mean-Slot answers 499/1,307
+memory questions vs. 21 closed-book and 916 full-context (53.4% of full-context memory gain),
+outperforming direct readout by 17.5 pp and full context on two-hop bAbI QA2 (66.7% vs.
+40.0%), with unwritten-text drift within check lines overall (0.0037 nats/token, 2.16% flips).
+Frozen-checkpoint diagnostics reveal a single-write vs. 16-round overwrite trade-off (Bucket-Delta
+95.8% vs. Mean-Slot 25.0%) and isolate the three-condition failure boundary on natural text
+(HotpotQA, LoCoMo, 35,000-write chain). On Qwen3.8-Flash-Next&#x27;s native table, the loop
+lifts memory answers from 38 closed-book to 135/1,307 (9.1% of the 1,065 net full-context gain
+from 38 to 1,103), </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a direct-answer readout never
+types.
+To bound high-frequency rows without hand-crafted stopword lists, we pair a per-key frequency-
+scaled radial cap with an onlinefrequency-priced write budgetsolved after every block. The budget
+is a strictly convex box-constrained quadratic program (QP) whose KKT multiplier prices each row
+by its natural-text segment frequencyˆpj, guaranteeing∑︁j ˆpjmj≤B and inducing exact cross-row
+gradient competition through the active set. To test whether a bucket can separate distinct facts
+that share an exact N-gram key, we also derive Bucket-Delta, which replaces the single running
+mean in each bucket with a fast/slow pair of contextual delta-rule state matrices equipped with a
+symmetric occupancy tracker and an augmented adjoint baseline. Finally, on both backbones, we
+evaluate a zero-shot inference-onlyexpert-code fallbackthat borrows active rows on exact </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>running mean, bias-corrected exponential averages, and native EMA in one discounted least-
+squares family (Proposition 1); cast the frequency-priced budget as a strictly convex box-QP
+whose active-set Jacobian is a scaled orthogonal projector of rank|A|− 1with a rank-1 cross-
+row coupling term (Proposition 2); prove that Bucket-Delta is mathematically equivalent to
+bucket-local partition-of-unity linear delta-attention with an exact PSD occupancy invariant and
+first-order coinciding-key separation (Proposition 4); establish the exact sparse-cosine equivalence,
+bivariate-normal surrogate, finite-width gap bound, and receiver-relative projection rule for frozen
+expert codes (Proposition 3); and separate what is guaranteed by construction from what must
+be measured empirically (Proposition 5).</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Qwen3-8B over 3,095 unseen test questions (normalized EM), Mean-Slot R answers 499/1,307
+memory questions against 21 closed-book and 916 full-context (recovering 53.4% of the full-context
+memory gain), raising ten-stratum macro accuracy from 42.86 to 58.24 (+15.38pp [13.53, 17.08]).
+Recitation beats direct readout X by+17.52pp on memory questions (499 vs. 270), beats full
+2
+context on two-hop bAbI QA2 (66.7% vs. 40.0%,+26.7pp), and keeps unwritten natural-text
+drift within our check lines overall (0.0037 nats/token, 2.16% top-1 flips; HotpotQA worlds reach
+0.0122).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fact is answered only when (i) its key is unique, (ii) the readout types it, and (iii) the frozen
+backbone decodes the row into the target vocabulary. Controlled write-history stratification
+(16.8% on single-write rows vs. 4.7% after≥ 2later writes), HotpotQA&#x27;s opposite sign under
+R (−10.3pp) vs. X (+9.3pp), verbatim case studies, and frozen-checkpoint RTX 4090 causal
+ablations directly verify all three conditions. In particular, a2× 2entity×value ablation isolates
+trigger failure (0/8→ 8/8with a supplied Recall: prefix) from narrow-vocabulary readout
+collapse (0/8even with the prefix), while a 16-round continuous overwrite stress test uncovers
+a sharp trade-off predicted by Proposition 4: Mean-Slot wins single-write fidelity, whereas
+Bucket-Delta dominates repeated overwrites (95.8% vs. 25.0% at round 16).
+4. Transfer to a native table, long chains, and unified attribution (Sections 6, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8 and 9).
+On Qwen3.8-Flash-Next&#x27;s native PLE table, the loop raises memory accuracy from 38/1,307
+closed-book to 135/1,307 (+7.4pp, recovering 9.1% of the 1,103/1,307 full-context gain), while
+weak 2%-step writes, replicated HotpotQA derailment (38→ 29/97,−9.3pp), and controlled
+absent fabrication (232→ 87/300) pull overall macro from 57.28 to 52.91 (−4.37pp) with
+above-line drift (0.0211 / 5.89%); inference-only expert-code fallback adds only+0.25validation
+macro on Qwen3-8B and+0.50on Qwen3.8. On a 35,000-write seven-task chain and LoCoMo
+conversations, exact-key addressing acquires no free-generation gain even when 8B teacher-forced
+reference NLL drops by 0.53 nats/token. Section 9 consolidates all failure modes and empirical
+boundaries into a single four-layer causal attribution separating architecture-intrinsic limits,
+write-rule dynamics, training-distribution bottlenecks, and </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Figure 1 and Algorithm 1 summarize Looped Delta N-gram. Throughout, every parameter of
+the pretrained language model backbone is strictly frozen. Trainable parameters live solely in a
+lightweight writer, two scalar excess back-attention pooling constants, and—for Bucket-Delta—a
+contextual key network; all are trained offline. At deployment, new evidence is written into a sparse
+memory table by forward passes alone, with no gradients, labels, or optimizer state, and every
+4
+W rite path(forward-only, no gradients) capC j = min(cmax,ϵ/ˆpj); budget
+∑︁
+ˆpjmj≤B
+Read path(exact longest-match injection before decoder layer 2 at every token)
+Evidence block
+&quot;John picked up the football.
+John went to the kitchen.&quot;
+Frozen LM
+reads memory
+→H t,E st
+Writer + Cap
+va = capCj (·)
+scorez a
+Sparse N-gram T able
+keyfootball↦→∆ j1
+keyjohn went to↦→∆ j2
+ϕt mean / QP
+Question only
+&quot;Where is the </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Within a block, all write events observe the pre-block state. If two distinct keys hash to the same
+physical bucket inside one block, only events for the last key in text order are kept; if a bucket holds
+a different key from an earlier block, its state(∆j,nj,zj)resets to zero under the new key. Events
+for the winning key are averaged within the block and folded into a running mean across blocks:
+¯vj = 1|a→j| ∑︂a→jva,∆ j←(︂1− 1nj + 1)︂∆j + 1nj + 1 ¯vj, n j←n j + 1. (7)
+7
+Block-mean scores ¯zj = 1|a→j|∑︁a→jza update with the identical1/(nj + 1)weight so that every
+block&#x27;s contribution tozj matches its share of∆j.
+Proposition 1(Discounted least-squares write family and norm invariance).For any discount
+α∈ (0, 1], prior pullλ0≥ 0, and sequence of block targetsf1,...,f n∈R d, the unique minimizer of
+the discounted ridge objective
+∆n = arg min
+∆∈Rd
+λ0αn∥∆∥22 +
+n∑︂
+k=1
+αn−k∥∆−f k∥22 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A per-row capCj bounds each individual residual, yet writing many common keys still raises the
+total rate at which unrelated text hits memory. After every block, we compute table-wide masks
+m∈[0,1] R across allRoccupied rows:
+mj(q) = clip
+(︄
+z′j−qˆpj
+T ,0,1
+)︄
+, z ′j =z j−sg(︁mini zi)︁ +T, T= sg (︁max(std(z),1) )︁,(10)
+choosing the smallest multiplierq≥0such that ∑︁Rj=1 ˆpjmj(q)≤B(B= 10on Qwen3-8B; on flat
+saturated plateaus, bisection returns an equivalent feasible multiplier yielding the identical mask
+m⋆). Because ˆpj is the smoothed calibration-segment occurrence frequency of keyj,∑︁j ˆpjmj≤B
+bounds the expected mask-weighted count of active candidate rows appearing in a calibration
+128-token segment (an upper bound on longest-match selections, since longer active keys shield
+shorter suffixes). Any row whose solved mask equals0is physically evicted fromM along with its
+key, count, </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and score; a future write of that key starts fresh atnj = 1.
+8
+Proposition 2(Convex QP characterization and cross-row competition Jacobian).For any finite
+scores z∈R R, frequencies ˆp∈ (0, 1]R, and budget B≥ 0, the mask vector m⋆ = m(q⋆)of
+Equation(10)is the unique global minimizer of the strictly convex quadratic program
+min
+m∈[0,1]R
+T
+2
+R∑︂
+j=1
+m2j−
+R∑︂
+j=1
+z′jmj subject to
+R∑︂
+j=1
+ˆpjmj≤B.(11)
+Specifically:
+(a) Non-binding regime:Since z′j≥T &gt; 0for all j, mj(0) = 1; thus if∑︁j ˆpj≤B , thenq⋆ = 0
+andm ⋆ =1.
+(b) Binding regime and active-set solution:If∑︁j ˆpj &gt; B, letA ={j : 0 &lt; m⋆j &lt; 1} and
+U ={j :m⋆j = 1}. WheneverA̸ =∅, q⋆&gt; 0satisfies complementarity ∑︁j ˆpjm⋆j =B and takes
+the exact closed form
+q⋆ =
+∑︁
+j∈A ˆpjz′j +T (︁∑︁j∈U ˆpj−B)︁∑︁
+j∈A ˆp2j .(12)
+(c) Cross-row competition:On a fixed non-degenerate active setA, holding the detached shift
+and temperature(minizi,T )fixed, the exact </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>readout.Each occupied bucket
+j and headh maintains: (i) an augmented state˜︁Sj,h = [Sj,h; ρj,h]∈R 130×32 comprising main matrix
+Sj,h ∈R 129×32 and scalar adjoint rowρj,h ∈R 1×32, (ii) a bias-corrected baselineµj,h ∈R 129
+(Proposition 1(b) with rateβh), and (iii) a detached symmetric occupancy matrixOj,h∈R 32×32.
+On a write event with unit directionc∈S 31 and value ˜u∈R129, defineαh =βh/(1 +√1−β h)and
+update:
+Oj,h←(I−α hcc⊤)Oj,h (I−α hcc⊤) +βhcc⊤, γ= sg
+(︄
+βh
+clamp(c⊤Onewj,h c, βh,1)
+)︄
+,(20)
+Sj,h←S j,h(I−γcc ⊤) +γ˜uc⊤, ρ j,h←ρ j,h(I−γcc ⊤) +γc⊤.(21)
+At a reading positiont hitting rowj with query directionsdt,h∈S 31, each head outputs an affine
+combination of its delta state and baseline, followed by convex head mixing and a final cap:
+yt,h =µ j,h +
+(︁
+Sj,h−µj,hρj,h
+)︁
+dt,h, r t =m j capCj
+(︂
+˜︂Wg t[︁wtyt,0 + (1−w t)yt,1]︁)︂.(22)
+Block scores merge across blocks by their maximum (since a </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>matrix row can retain multiple facts).
+Bucket-Delta has 5,855,717 trainable parameters; full equations are collected in Section C.
+Proposition 4(Bucket-Delta as bucket-local linear delta-attention).Consider n sequential writes
+(c1,˜u1),..., (cn,˜un)with unit directions ci∈S 31 into bucket j, head h, initialized atO(0) = 0,
+S(0) = 0,ρ (0) = 0. LetD j,h ≜S j,h−µj,hρj,h. Then:
+(a) PSD occupancy invariant and directional bias correction.Because(1−αh)2 = 1−βh,
+the occupancy matrix satisfies0⪯O (t)⪯I for allt≥ 0. For any novel orthogonal direction
+ct⊥range (O(t−1)), c⊤t O(t)ct =βh so γt = 1(full first write). Along a fixed directionc1 =··· =
+cn =e, e⊤O(n)e = 1− (1−βh)n, yieldingγn = βh1−(1−βh)n—identical to the bias-corrected EMA
+step of Proposition 1(b).
+(b) Exact partition-of-unity linear delta-attention.Unrolling Equation(21)gives, for every
+query d∈S 31 (with the matrix product ordered </blockquote></details></li><li><strong>Contribution clarity — pages 15–16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adapted online via Equation (14).
+15
+Unseen test set, metric, and eight-group protocol.All main evaluations use a frozen unseen
+test set of 3,095 questions across 1,291 worlds in 437 independent source groups disjoint from training
+and validation (excluding the first 5,306 development questions and their source groups; at most
+two questions per world and stratum). Ten strata span memory, absent, and common questions for
+QA1, QA2, and controlled worlds (300 each, except 288 QA2 common and 610 controlled memory),
+plus 97 HotpotQA memory questions (1,307 memory, 900 absent, 888 common). Decoding is greedy
+up to 256 new tokens. Following standard SQuAD/HotpotQA evaluation [29, 45], our sole primary
+metric isnormalized exact match(normalized EM) on the finalAnswer: field (lowercasing, removing
+ASCII punctuation and articlesa/an/the, collapsing whitespace; outputs not ending at EOS </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>score
+zero).Macroaverages the ten strata equally; 95% confidence intervals come from 10,000 paired
+bootstrap resamples over the 437 source groups (seed 17).
+On Qwen3-8B we evaluate all eight arms: for both R and X,closed book(empty memory, bit-
+identical to the frozen backbone), Bucket-Delta, Mean-Slot, andfull context(the frozen backbone
+given the world&#x27;s raw source text in prompt). All checkpoints are fixed training endpoints (48,322
+updates on 8B; 24,161 on 3.8); a 320-question validation split monitors training only.
+Unwritten natural-text drift.Following Remark 1, we write 16 validation worlds—two from
+each of eight families (bAbI QA1, bAbI QA2, HotpotQA, and five synthetic fact families)—and
+evaluate 16 unseen natural 128-token probe segments per world (32,768 tokens total). We report
+token-weighted meanKL(pbase∥pmem)and top-1 argmax flip rate against pre-registered check lines
+of </blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 1 and 2 and Figure 2 present the eight-group test results on Qwen3-8B; complete per-stratum
+counts appear in Section B.
+Forward-written memory recovers over half of the full-context memory gain.Under the
+recite-then-answer readout R, Mean-Slot answers 499 of 1,307 unseen memory questions (38.2%),
+against 21 (1.6%) for the frozen closed-book backbone and 916 (70.1%) for full context—recovering
+53.4% of the net memory gain achieved by placing the full world in context. Ten-stratum macro
+rises from 42.86 to 58.24, a paired gain of+15.38percentage points [13.53, 17.08]. Every one of
+the 499 correct answers adheres strictly to the trainedRecall:→Answer: grammar (strict and
+normalized EM coincide at 499/1,307). On bAbI worlds whose facts cannot exist in pretraining,
+Mean-Slot R reaches 81.0% on QA1 and 66.7% on two-hop QA2.
+Recitation unlocks evidence that direct readout cannot </blockquote></details></li><li><strong>Contribution clarity — pages 16–17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reach.Although X achieves
+a higher raw macro score (66.78 vs. 58.24), Table 1 shows why that raw difference is entirely a
+16
+Table 1: Unseen test set on Qwen3-8B (3,095 questions, normalized EM). Macro weights all ten
+strata equally; brackets give 95% paired bootstrap intervals over 437 source groups.∆Macro is the
+paired gain over each readout&#x27;s own closed-book baseline (percentage points).
+Arm Condition Macro (%)∆Macro Memory (1,307) Mem. (%) Absent (900) Common (888)
+R
+Closed book 42.86[41.27, 44.49]— 21 1.6 323 888
+Bucket-Delta 52.27[50.18, 54.10]+9.41299 22.9 387 858
+Mean-Slot58.24[56.35, 59.97]+15.38499 38.2382 857
+Full context 69.65[67.34, 71.99]+26.79916 70.1 773 497
+X
+Closed book 60.25[59.51, 60.97]— 8 0.6 900 871
+Bucket-Delta 65.91[64.32, 67.34]+5.66224 17.1 834 874
+Mean-Slot66.78[65.26, 68.31]+6.53270 20.7815 871
+Full context 70.78[68.41, 73.16]+10.54798 61.1 872 500
+Table 2: </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory questions by task family on Qwen3-8B (normalized EM: correct / total and %).
+Arm Condition bAbI QA1 (300) bAbI QA2 (300) Controlled (610) HotpotQA (97)
+R
+Closed book 0 (0.0%) 1 (0.3%) 0 (0.0%) 20 (20.6%)
+Bucket-Delta 187 (62.3%) 70 (23.3%) 29 (4.8%) 13 (13.4%)
+Mean-Slot243(81.0%)200(66.7%)46(7.5%) 10 (10.3%)
+Full context 260 (86.7%) 120 (40.0%) 471 (77.2%) 65 (67.0%)
+X
+Closed book 0 (0.0%) 0 (0.0%) 0 (0.0%) 8 (8.2%)
+Bucket-Delta 181 (60.3%) 27 (9.0%) 0 (0.0%) 16 (16.5%)
+Mean-Slot214(71.3%)39(13.0%) 0 (0.0%)17(17.5%)
+Full context 254 (84.7%) 153 (51.0%) 335 (54.9%) 56 (57.7%)
+closed-book abstention baseline effect: under X, the frozen base model abstains on all 900/900
+absent questions (closed macro 60.25), whereas under R the frozen base model attempts to recall
+something and abstains on only 323/900 (closed macro 42.86). Measured by paired gain over each
+arm&#x27;s own closed book, </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mean-Slot R gains+15.38pp macro versus+6.53pp for X, and on the 1,307
+memory questions the ordering reverses decisively: R answers 499 (38.2%) versus 270 (20.7%) for
+X, a paired advantage of+17.52pp [13.48, 21.75]. The gap concentrates wherever the answer sits
+behind a key absent from the question: on two-hop QA2, R answers 200 vs. 39 for X; on controlled
+relation worlds, R answers 46 vs. 0 for X (Section 7).
+Mean-Slot versus Bucket-Delta on the unseen test set.Mean-Slot leads Bucket-Delta
+by+5 .98macro points [4.49, 7.60] under R (+15.30pp on memory questions, 499 vs. 299) and
+is statistically indistinguishable under X (+0.87pp [−0.66, 2.50]). Nearly all of the R advantage
+comes from bAbI (QA1: 243 vs. 187; QA2: 200 vs. 70). On controlled worlds, where multiple facts
+share keys and Bucket-Delta&#x27;s contextual key network was designed to help, the two are statistically
+indistinguishable </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(46 vs. 29;+2.79pp [−2.09, 7.79]) and solve nearly disjoint question subsets: only
+1 question is answered by both, 45 by Mean-Slot alone, and 28 by Bucket-Delta alone. As we show
+in Section 7, this reflects a deeper trade-off between single-write readout fidelity (where Mean-Slot
+excels) and repeated-overwrite resistance (where Bucket-Delta dominates).
+Comparison with full context.Full context leads Mean-Slot by 11.41 macro points under R
+and by 69.67 pp on controlled memory (471 vs. 46), where inspecting the raw text in prompt lets
+attention directly read the latest dated statement. Remarkably, on two-hop bAbI QA2, Mean-Slot R
+17
+bAbI QA1
+(n=300)
+bAbI QA2
+(n=300)
+Controlled
+(n=610)
+HotpotQA
+(n=97)
+All Memory
+(n=1,307)
+-20
+0
+20
+40
+60
+80
+100EM Gain vs. Own Closed Book (pp)
++81.0
++66.3
++13.0
++7.5
++9.3
++36.6
++20.1
+MS R beats Full R
+by +26.7 pp
+Sign flip
+(-10.3 vs +9.3)
+Mean-Slot R - Closed </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>R Bucket-Delta R - Closed R Mean-Slot X - Closed X Full Context R - Closed R
+Figure 2: Paired normalized EM gains over each readout&#x27;s own closed-book baseline across the four
+memory families and overall (Qwen3-8B, 95% source-group bootstrap intervals). Recite-then-answer
+(Mean-Slot R) recovers 53.4% of full-context memory gain overall, beats direct readout X by+53.3
+pp on two-hop bAbI QA2, surpasses full context on QA2 by+26.7pp, and flips sign relative to X
+on natural HotpotQA paragraphs (−10.3vs.+9.3pp).
+beatsfull-context R by+26.67pp [16.13, 36.86] (66.7% vs. 40.0%): with the entire story in context,
+the frozen backbone frequently loses track of the two-hop chain among distracting movements,
+whereas the trained R loop recites the two supporting sentences in order. Full context also drops to
+56.0% on unrelated common questions because prepending an irrelevant story causes the </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frozen
+model to conservatively answerunknown(276/888 under R, 332/888 under X); memory questions
+(1,307) are therefore the clean comparison of stored factual capacity.
+Absent and common questions.Under R, Mean-Slot raises overall abstention on absent
+questions from 323 to 382/900 (lifting bAbI QA1/QA2 absent from 148 to 269/600), but lowers
+abstention on controlled absent questions from 175 to 113/300 (Section 7). Under X, writing memory
+lowers absent abstention from 900 to 815/900. On common questions, Mean-Slot R retains 857/888
+(96.5%,−3.5pp vs. closed book) and Mean-Slot X retains 871/888 (98.1%, zero loss vs. closed
+book).
+Unwritten-text drift.Table 3 reports empirical drift across all 16 validation worlds. Overall, all
+four Qwen3-8B checkpoints stay well inside both check lines (KL 0.0022–0.0037 vs. 0.01; top-1 flips
+1.92–2.16% vs. 5%). Breaking down by world family, only HotpotQA </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>worlds—the sole natural-prose
+family, carrying the highest density of common English n-grams—exceed the 0.01 KL check line
+under R (Mean-Slot 0.0122, Bucket-Delta 0.0106) while staying below 5% top-1 flips (4.08%, 3.61%);
+we analyze the drift mechanism jointly with Qwen3.8 and long-chain probes in Section 9.2.
+Zero-shot expert-code fallback on validation.Evaluating the inference-only dense-MLP
+expert-code switch (Equation (15),36× 32 = 1,152excess neurons, fixedτ = 269) on Qwen3-8B
+18
+Table 3: Drift on unwritten natural text: meanKL(pbase∥pmem)(nats/token) / top-1 flip rate (%)
+over 16 validation worlds (2 per family, 32,768 probe tokens total). Check lines: 0.01 nats/token
+and 5%. Native column from Section 6.
+Qwen3-8B Qwen3.8 native
+World family Mean-Slot R Mean-Slot X Bucket-Delta R Bucket-Delta X Mean-Slot R
+bAbI QA1 .0008 / 1.27 .0008 / 1.42 .0008 / 1.42 .0008 / 1.61 .0116 / </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Test-set transfer to the native PLE table.Writing directly into Qwen3.8-Flash-Next&#x27;s
+pretrained PLE N-gram table transfers the closed-loop recall mechanism without training a separate
+embedding structure (Table 4). Against Qwen3.8&#x27;s own frozen closed-book baseline (38/1,307
+memory—all 38 on HotpotQA and 0/1,210 on synthetic worlds), the native table lifts memory
+accuracy by+7.42pp [4.66, 10.35] to 135/1,307 (10.3%), adding 78/300 on QA1 and 28/300 on
+two-hop QA2 and recovering 9.1% of Qwen3.8&#x27;s full-context net memory gain (38→ 1,103/1,307;
+full-context macro 85.15 [83.32, 86.96]), compared with 53.4% recovery on Qwen3-8B. Common
+knowledge is preserved at 861/888 (97.0%,−1.5pp vs. closed book 874/888, whereas full context
+drops to 739/888, 83.2%). Across all ten strata, however, native macro falls by−4.37pp [−6.36,
+−2.43] from closed book (57.28→ 52.91, and 5.33 points [3.06, 7.63] </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>below 8B Mean-Slot R). Two
+exact-key failure modes observed on Qwen3-8B replicate directly on Qwen3.8 and outweigh its
+weaker synthetic memory gains: HotpotQA drops from 38/97 (39.2%) closed book to 29/97 (29.9%;
+gaining 3, losing 12;−9.3pp [−17.31,−1.90], matching 8B R&#x27;s−10.3pp), and controlled absent
+abstention drops from 232/300 (77.3%) to 87/300 (29.0%; overall absent 715→ 519/900). On
+memory questions themselves, the native model still outputsunknown460 times (204/300 on QA1)
+versus 70 on Qwen3-8B (and 1,041 closed book).
+19
+Table 4: Three-arm R-readout comparison on the identical 3,095 unseen test questions: Qwen3-8B
+dedicated table vs. Qwen3.8-Flash-Next native PLE table (normalized EM: ten-stratum macro with
+95% source-group bootstrap interval, paired∆Macro vs. each backbone&#x27;s own closed book, and
+correct counts by group).
+Memory (1,307)
+Backbone Condition Macro (%)∆Macro Mem. </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>By Equations (1) and (7), a fact written into memory is answered correctly if and only if three
+conditions hold jointly:
+(i) Key uniqueness (or separability):some 1–3-gram key preceding the fact was written
+exclusively with that fact (or separated by contextual direction in Bucket-Delta), rather than
+diluted by conflicting continuations;
+(ii)Address emission:the readout actually types that key before predicting the answer; and
+(iii) Readout decodability:the frozen backbone decodes the injected layer-2 residual into the
+target answer token(s).
+Every empirical win, failure mode, and architectural trade-off on Qwen3-8B follows directly from
+these three conditions.
+Condition (ii): recitation carries the bridge key.In two-hop bAbI QA2 (&quot;John picked up
+the football&quot;; later&quot;John went to the kitchen&quot;; question&quot;Where is the football?&quot;), the prompt types
+football—reaching the row that </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>identifiesJohn—but never typesJohn, behind which the room is
+stored. Reciting the first supporting sentence emitsJohn and John went to , unlocking the second
+row (Figure 1). On the 300 unseen QA2 memory questions, Mean-Slot R answers 200 vs. 39 for
+X (179 solved only by R, 18 only by X); measured against each arm&#x27;s own closed book, R&#x27;s gain
+exceeds X&#x27;s by+53.3pp [43.5, 62.1]. Similarly, on controlled relation worlds—where the answer
+follows a person name and relation phrase absent from the direct-answer boundary—X answers
+0/610 while R answers 46/610. The verbatim transcripts in Table 6 directly exhibit this bridge-key
+loop (experimental scope of the R vs. X contrast is noted in Section 9.4), and explain why Mean-Slot
+R beats full-context R on QA2 (66.7% vs. 40.0%): recitation linearizes the two hops in exact causal
+order, whereas full context often tracks the wrong movement </blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>event.
+Condition (i): shared-key overwrites vs. multi-token decoding.In controlled worlds,
+updating a person&#x27;s residence or workplace reuses the same relation trigram with different invented
+place names, diluting the running mean of Equation (7). Stratifying the 607 resolved controlled
+memory questions into four mutually exclusive write-history buckets (Table 5, Figure 4(a)) shows
+a sharp drop as soon as a key is shared: Mean-Slot R solves 16.8% (23/137) on single-write rows,
+falling to 4.4% (9/203) when prior writes already occupy the row, 5.4% (11/203) after 1 later write,
+and 4.7% (3/64) after≥ 2later writes (overall: 16.8% at 1 total write vs. 2.1% at≥ 4writes).
+21
+Budget pressure is not the culprit: 168 identical questions evaluated across three distractor-pressure
+levels score 15, 16, and 15.
+Yet overwrites alone do not explain the gap between Mean-Slot R (23/137) and full </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context
+(100/137) onsingle-writerows. On the 27 single-write controlled validation questions, supplying
+the exact goldRecall: prefix makes the correct first place token the model&#x27;s top-1 choice in 17/27
+cases (mean probability 40.8%), compared with 7/27 in free generation: free decoding must first
+type the exact relation phrase (condition (ii)) and then chain multiple invented subword tokens
+sequentially. Zeroing the next-token projectionPE (xt+1)of Equation (4) on those rows lowers
+the correct first token&#x27;s log-probability by 1.20 nats on average, confirming that much of a row&#x27;s
+payload is a direct next-token push from its key.
+Fabrication on absent questions and derailment on natural prose.The exact same lookup
+mechanics explain two failure modes where memory hurts accuracy. On controlledabsentquestions
+(querying an unstated relation for an existing person), Mean-Slot R drops </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>abstention from 175 to
+113/300: typing the person&#x27;s name and relation phrase hits active rows written for that person
+or relation and pulls a stored place into the answer (Table 6, Case 4). On HotpotQA natural
+paragraphs, R and X flip sign completely (Figure 2): Mean-Slot R drops from 20/97 closed book to
+10/97 (gaining 1, losing 11;−10.3pp [−17.3,−3.9]; 4 vs. 12 on the 86 bridge questions; only 2/11
+losses are truncations), whereas Mean-Slot Ximprovesfrom 8/97 to 17/97 (gaining 11, losing 2;
++9.3pp [2.3, 16.5]). Natural Wikipedia prose is dense in common n-grams and sparse in unique
+keys; forcing a long recitation causes the generation to deviate from exact source phrasing, hitting
+unrelated rows that override the backbone&#x27;s own parametric knowledge (Table 6, Case 3), whereas
+X touches only entity keys in the prompt without steering a long trajectory.
+Single-write fidelity versus </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>multi-round overwrite resistance (Bucket-Delta vs. Mean-
+Slot).Why did Bucket-Delta trail Mean-Slot on the unseen test set (299 vs. 499; single-write
+controlled 13 vs. 23; supplied-prefix top-1 on 27 validation single-writes 8/27 at 16.5% mean
+probability vs. 17/27 at 40.8%), despite Proposition 4(c) predicting single-head geometric overwrite
+dominance? Our frozen-checkpoint RTX 4090 stress test (Figure 3(a)) resolves the paradox cleanly.
+Mapping four entities and six suitcase colors via a fixed codebook into bAbI&#x27;s in-distribution format
+(NAME moved to the PLACE. ), both frozen checkpoints score 48/48 (24/24 paired counterfactuals)
+after one write—versus 0/48 in raw color prose. We then continuously overwrite all four entities for
+16 consecutive rounds (64 blocks per sequence, 6 sequences,n = 24queries per checkpoint round;
+active table saturates at 49 rows from round 4 onward). </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mean-Slot drops from 24/24 (100%) at
+rounds 1–2 to 15/24 (62.5%) at round 4, 19/24 (79.2%) at round 8, and 6/24 (25.0%) at round 16
+(with 6 stale previous-round answers and 5 unmappable outputs), consistent with1/n mean dilution
+(1/16 = 6.25%when a row receives one un-evicted block per round). By contrast, Bucket-Delta
+holds 24/24 (100%) through rounds 1, 2, 4, and 8, and finishes at23/24 (95.8%)at round 16 (1
+previous-round error), outperforming Mean-Slot on every single one of the six sequences. Together,
+Table 1 and Figure 3(a) establish a genuine architectural trade-off: Mean-Slot&#x27;s un-gated single vector
+offers stronger single-write decoding fidelity on diverse unseen strings, whereas full Bucket-Delta (its
+fast/slow delta heads, read gates, and cap acting together, consistent with Proposition 4(c) though
+without a fast-head-only ablation) provides dramatically superior resistance </blockquote></details></li><li><strong>Contribution clarity — pages 22–23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to repeated same-key
+overwrites once values lie inside the trained readout distribution.
+Causal isolation of trigger failure (ii) vs. vocabulary collapse (iii).Two additional frozen-
+checkpoint RTX 4090 probes dissect why open-domain free recall fails even on single-write facts
+22
+1
+(4 blk)
+2
+(8 blk)
+4
+(16 blk)
+8
+(32 blk)
+16
+(64 blk)
+Overwrite Rounds / Entity (T otal Blocks)
+0
+20
+40
+60
+80
+100Latest-Value Accuracy (%)
+62.5%
+79.2%
+25.0%
+95.8%
+(a) 16-Round Continuous Overwrite (n=24/pt)
+Bucket-Delta R (fast β0 = 0.8)
+Mean-Slot R (wn = 1/n)
+bAbI name
+× bAbI place
+New name
+× bAbI place
+bAbI name
+× New place
+New name
+× New place
+0
+20
+40
+60
+80
+100Accuracy (%, n=8 per cell)
+8/8 8/8
+0/8
+8/8
+0/8 0/8 0/8 0/8
+Cond. (ii): stored,
+key not typed
+Cond. (iii): readout
+vocab collapse
+(13/16 MS, 15/16 BD)
+(b) 2×2 Entity × Value Ablation (MS = BD)
+Free generation Supplied Recall prefix
+Figure 3: </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Frozen-checkpoint causal diagnostics on Qwen3-8B (step 48,322, RTX 4090, no retraining).
+(a)16-round continuous overwrite over 4 mapped entities× 6 values across 6 sequences (49 active
+rows from round 4 onward;n = 24/point): full Bucket-Delta (consistent with its fast delta head
+β0 = 0.8, Proposition 4(c)) retains 95.8% (23/24) at round 16 while Mean-Slot collapses to 25.0%
+(6/24).(b)2 × 2entity×value ablation (NAME moved to the PLACE. , n = 8/cell, identical on
+Mean-Slot and Bucket-Delta): unseen names fail free generation (0/8) but jump to 8/8 when the
+Recall:prefix is supplied (isolating condition (ii)), whereas unseen places stay 0/8 even with the
+prefix (isolating condition (iii), narrow-vocabulary readout collapse).
+(Figure 3(b); full tables in Section D):
+• 2× 2entity×value ablation.Using the exact training templateNAME moved to the PLACE.
+and prompt Give the current location of </blockquote></details></li><li><strong>Contribution clarity — page 23</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>NAME. (n = 8per cell, empty-memory control
+0/8 everywhere), both Mean-Slot and Bucket-Delta produce identical scores: (1) bAbI names×
+bAbI places: 8/8 free, 8/8 supplied prefix; (2)newnames (Hazel, Rohan, Elsa, Tobias)× bAbI
+places:0/8 free → 8/8 with suppliedRecall: prefix—proving the fact is stored cleanly and
+fails purely on condition (ii) because unseen names do not trigger recitation; (3) bAbI names× 8
+newplaces (attic, basement, garage, etc.):0/8 free and 0/8 even with the supplied prefix,
+with 13/16 (Mean-Slot) and 15/16 (Bucket-Delta) outputs collapsing onto one of the 6 bAbI
+rooms (e.g., writingMary moved to the attic. yieldsbedroomon Mean-Slot andgardenon
+Bucket-Delta)—proving condition (iii) narrow-vocabulary readout collapse. Auditing the training
+schedule confirms the cause: 74,928 of 116,722 memory QA exposures (64.2%) are bAbI stories
+spanning just 4 QA1 names and 6 room </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We next stress-test the loop in two settings far outside the training distribution where exact-key
+conditions (i)–(iii) are hard to satisfy: the 35,000-write seven-task continual-learning chain of our
+earlier papers [38, 39] and the LoCoMo long-conversation benchmark [21]. All runs use the R
+readout prompt.
+Seven-task chain: shared keys prevent acquisition.Following Wu[38, 39], we write 5,000
+short templated examples for each of seven morphological and translation tasks sequentially into
+one persistent memory (35,000 writes total) and evaluate 64 unseen test and 64 seen probes per
+task (448 total each). Every model completes all 35,000 writes without instability, yet none acquires
+the tasks (Table 7): Qwen3-8B test probes fall from 45 to 35 (Mean-Slot) and 32 (Bucket-Delta),
+while Qwen3.8 stays essentially flat (114→ 116; seen 86→ 89, per-task shifts at most three). The
+three-condition </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Across our five evaluation suites—the 3,095-question unseen test on Qwen3-8B, native-table transfer
+on Qwen3.8-Flash-Next, 16-world unwritten-text drift, the 35,000-write seven-task chain and
+LoCoMo conversations, and RTX 4090 frozen-checkpoint probes—every limitation, trade-off, and
+failure mode decomposes into four orthogonal causal layers:
+Layer I:Architecture-intrinsic boundariesfixed by layer-2 exact-key lookup and block-
+level non-causal writing (Section 9.1);
+Layer II:Write-rule dynamics and output driftfixed by per-row update weights, caps,
+and nonlinear propagation (Section 9.2);
+Layer III:Training-distribution and optimization bottlenecksthat are causally separable
+from the architecture (Section 9.3); and
+Layer IV:Experimental-scope boundariesdelineating what this study did not vary or
+measure (Section 9.4).
+Table 9 summarizes all ten failure and boundary phenomena together </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with the diagnostic evidence
+that isolates each cause.</blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Finally, three boundaries belong strictly to experimental scope rather than to the model:
+• Multi-variable R versus X contrast.Readout arms R and X vary prompt template, target
+format, and generation length together (on the 3,095-question test set, Mean-Slot R averages
+28.1 vs. 2.8 generated tokens for X; median 23 vs. 2). Their macro and memory-question gap
+is therefore a system-level readout contrast rather than a single-variable ablation; bridge-key
+attribution rests jointly on this contrast, the two-hop and controlled subgroup splits (Table 2),
+and the verbatim transcripts in Table 6.
+• Single training seed.Each model was trained once with random seed 17. All 95% confidence
+intervals in Tables 1 and 4 and Figure 2 come from 10,000 paired bootstrap resamples across the
+437 unseen source groups and quantify test-set sampling uncertainty, not across-seed training
+variance.
+• Paradigm </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +615,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,7 +631,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 15:12:56</li><li>Last seen by Paper Scout: 2026-12-16 15:16:58</li></ul>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 15:12:56</li><li>Last seen by Paper Scout: 2026-12-17 10:54:13</li></ul>
             <ul><li>arXiv: 2612.24932</li><li>Hugging Face Daily Papers IDs: 2612.24932</li><li>arXiv IDs: 2612.24932</li></ul>
           </section>
           <section class="detail-panel">

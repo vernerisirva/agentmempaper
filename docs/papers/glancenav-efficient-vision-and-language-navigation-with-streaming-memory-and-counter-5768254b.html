@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>GlanceNav: Efficient Vision-and-Language Navigation with Streaming Memory and Counterfactual Rewind</h1>
           <p class="hero-copy">Anh Dao, Quan-Dung Pham, Danh Vinh Le, Tuyen Pham Le, Quan Nguyen, Yuzhang Shang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,346 @@
             <p>Multimodal large language models (MLLMs) have become strong policies for vision-and-language navigation (VLN). However, most of them encode a sample of past frames again at every decision and are trained on isolated decisions, so computation is redundant and the usable history is short. They also learn from their ow...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work presents a clear, well-scoped architectural and reinforcement learning contribution with detailed formulation, extensive empirical ablations, and solid benchmarking within standardized simulator and real-world environments.</p>
+      <p>The manuscript acknowledges smaller gains on RxR-CE due to non-shortest path trajectories clashing with shortest-path rewind experts, and notes slight latency overheads due to unfused scoring kernels.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:18:39.560451+00:00.</p>
+        <p>Coverage: 65798 of 65798 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multimodallargelanguagemodels(MLLMs)havebecomestrongpoliciesforvision-and-languagenavigation(VLN).
+However, most of them encode a sample of past frames again at every decision and are trained on isolated decisions,
+socomputationisredundantandtheusablehistoryisshort. Theyalsolearnfromtheirownmistakesthroughoutcome
+rewards that give one scalar to a whole episode. We ask whether a navigator can encode each frame only once, at a
+constantcostperstep,andstillrememberwhatmattersandlearnefficientlyfromitsmistakes. WepresentGlanceNav,
+a streaming navigator built on a hybrid MLLM. Its Gated DeltaNet layers carry a recurrent state through the whole
+episode,whileitsattentionlayerskeepashortwindowofrecentobservationsandasmallbankofkeyframes,selected
+by how much each frame changes the recurrent state. This constant-size memory keeps the cost per step fixed and
+allows training on whole episodes with </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>step 230 ms / step
+8 sampled past frames current
+MLLM × T forward passesper episode
+(b) GlanceNav (ours) each frame is encoded once 104 ms / step
+keyframes: largest state change recent window
+Hybrid MLLM recurrent state: absorbs every frame, never evicted, fixed size
+1 forward pass per episode supervises all T actions
+(c) R2R-CE val-unseen SR (%) single-RGB navigators
+GlanceNav 4B
+(ours)
++11.3 +8.2
+SFT + DAgger + CoRe
+52.4 63.7 71.9
+Trained on R2R-CE + RxR-CE only
+ReflectVLN 2×3B 62.8
+SACA 8B 60.3
+BudVLN 7B 57.6
+StageVLN 4B 56.3
+AdaGeoVLN 4B+1B 55.7
++9.1
+Trained with external data
+Efficient-VLN 8B 73.2
+Qwen-RobotNav 4B 66.9
+FutureNav 4B+1B 65.4
+CorrectNav 7B 65.1
+DualVLN 7B 64.3
+StreamVLN 7B 56.4
+50 55 60 65 70 75
+Figure 1.GlanceNav at a glance. (a)Step-wisenavigatorsrepeatedlyencodesampledhistoricalframesateachdecision.(b)GlanceNav
+encodes each frame once, maintaining a recurrent state </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fixed-size recurrent state, and only a few are softmax attention. The
+wholeepisodeisthereforealwayssummarizedinthestate. Thesummaryislossy,sothefewattentionlayersstillneedexact
+tokens, but only as a complement. The memory question thus changes from which part of the history to keep to which few
+frames shouldalsobe kept exactly.
+GlanceNav (Fig. 1b) answers this question with the state itself. Its attention layers see a window of the most recent
+observations and a small bank of olderkeyframes, selected by astate-change score: the relative change that a frame causes
+intherecurrentstateoftheGDNlayerbelow. Aframethatthestatealreadypredictschangesitlittle,whereasaframewith
+new content, such as a new room, changes it more and is kept. The score has no parameters. Two properties follow. The
+memoryhasaconstantsize: eachframeisencodedonce,andastepcoststhesamethroughoutanepisode. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Itisalsocausal:
+keyframesareselectedfromthepastonly,sothememoryofeverystepcanbebuiltinsideoneforwardpassoveranepisode,
+and GlanceNav is trained on whole episodes with its test-time memory instead of on isolated decisions.
+Theconstantsizealsoaddressesthesecondproblem: asnapshotoftheagent&#x27;sentirememorytakes136MiBand1.4ms
+to copy, at any step, so a rollout can be rewound to any earlier decision. Our Counterfactual Rewind (CoRe) detects when
+a rollout starts to move away from the goal, restores the simulator and the agent&#x27;s memory at the rollout&#x27;s closest approach
+to the goal, lets a shortest-path expert redo a few actions, and lets the policy finish. The difference in outcome between
+this branch and the original rollout then credits the policy&#x27;s continuation, and the expert&#x27;s actions only when the branch
+did better. A drifting rollout thus yields a contrast between two outcomes from the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same state, instead of one scalar for the
+whole episode.
+We train GlanceNav in three stages, using only the R2R-CE and RxR-CE training splits: episode-level supervised
+fine-tuning (SFT), DAgger, and CoRe on 1,000 instructions. With a 4B backbone, GlanceNav reaches 71.9% success rate
+(SR)onR2R-CEval-unseenand73.6%onRxR-CE(Fig.1c,Tab.1). OnR2R-CE,thisis9.1pointsabovethebestprevious
+single-RGB method trained without external data, and among all single-RGB methods that we compare with, only an 8B
+model trained with additional data scores higher. GlanceNav runs at 104ms per step, less than half the step time of a
+step-wise navigator with a backbone of the same size (Tab. 2).
+Our contributions are:
+•We propose a constant-size streaming memory for hybrid MLLM navigators, which keeps keyframes selected by a
+parameter-free state-change score, and an episode-level training scheme that matches </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>change𝛿𝑠 (Eq. (2)). On leaving the recent window, they compete for a layer-specific top-𝐹bank.(c)CoRe (training
+only). After the main rollout ends, CoRe restores the pose and full memory at𝑘★, the closest checkpoint before the first drift trigger𝑡†.
+An expert supplies at most𝐻corrective actions before the policy resumes. The branch–main return difference,𝑅𝑏−𝑅 𝑚, determines
+positive-only expert credit and signed policy credit.
+Recent window.Each attention layer keeps the exact KV rows ofPand of the𝑊most recent groups, with their visual
+and action tokens.
+Keyframe bank.When a group leaves the window, its action tokens are dropped and its𝑁𝑣 visual rows become a
+candidate for the bankB(ℓ) of each attention layerℓ, which holds at most𝐹frames. We rank frames by how much they
+changedtherecurrentstateoftheGDNlayerdirectlybelowℓ(Fig.2b). Let[𝑏 𝑠,𝑒𝑠]bethetokenspanofobservation𝑠and
+𝑆𝑖 the state of </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that GDN layer (all heads) after token𝑖. Thestate-change scoreof frame𝑠is
+𝛿(ℓ)𝑠 =
 
-        <ul></ul>
+
+𝑆𝑒𝑠−𝑆 𝑏𝑠−1
+
+𝐹
+max
+
+𝑆𝑏𝑠−1
+
+𝐹, 𝜀ℓ,(2)
+where𝜀 ℓ is a small constant that only matters for the first frames, when the state is still small. The score is computed once,
+when the frame is encoded. The bank keeps the𝐹frames ofB(ℓ)∪{𝑠}with the highest scores, and the other frame is
+deleted. Kept rows retain their original positions, so nothing is re-encoded. A query of step𝑡in attention layerℓattends to
+V(ℓ)𝑡 =P∪B (ℓ)𝑡 ∪G 𝑡−𝑊+1∪···∪G 𝑡,(3)
+causally withinG𝑡. Each attention layer has its own bank, because useful frames may differ across depth.
+What the score measures.Unrolling Eq. (1) over a frame gives, for each head,
+𝑆𝑒−𝑆 𝑏−1 =(𝐴−1)𝑆 𝑏−1
+|          {z          }
+forgetting
++˝𝑒𝑖=𝑏 ¯𝛼𝑖𝛽𝑖𝑘𝑖𝑒⊤𝑖|             {z             }
+new writes
+,(4)
+with𝐴= ˛𝑒𝑖=𝑏𝛼𝑖 and¯𝛼𝑖 = ˛𝑒𝑗=𝑖+1𝛼𝑗. A frame scores high if the state could </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>P 1 2 3 4 5 6 7 8 9
+𝑡=1
+𝑡=2
+𝑡=3
+𝑡=4
+𝑡=5
+𝑡=6
+𝑡=7
+𝑡=8
+𝑡=9
+key step
+prefixP
+keyframe bank (top-𝐹by𝛿)
+recent window
+current step (causal)
+not visible
+Figure 3.Attention mask of episode-level trainingfor one
+attentionlayer(schematic,𝑊=3,𝐹=2). Row𝑡showsthegroups
+that step𝑡attends to. A group that leaves the window competes
+for the bank with its state-change score𝛿𝑠 (top), so every row
+is known before the layer runs, and one forward pass trains all
+steps of the episode with the memory used at test time.
+serializeafullexpertepisodewithteacher-forcedresponses𝑟 ★𝑡 andrunasingleforwardpass. Adetachedsidepasscomputes
+the scores and the bank of every step, and each attention layer applies the block-sparse mask𝑀𝑖𝑗 =1[𝑗∈V (ℓ)𝑡(𝑖) ∧𝑗≤𝑖],
+where𝑡(𝑖)is the step of token𝑖(Fig. 3). The loss averages the cross-entropy of the𝑇responses:
+LSFT=− 1𝑇 𝑇∑︁𝑡=1 1|𝑟★𝑡| |𝑟★𝑡|∑︁𝑗=1 log𝜋 𝜃 𝑟★𝑡,𝑗 |𝑥 &lt;(𝑡,𝑗) ;𝑀 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.(5)
+Gradients flow through every GDN recurrence and through attention over the selected rows. Only the discrete selection is
+notdifferentiated. Unlikestep-wisetraining, whichbuildsonesampleperdecisionandre-encodesitssampledhistory, one
+forward pass supervises every decision of an episode and encodes each frame once (Tab. 3).
+DAgger.To expose the policy to its own mistakes, we follow common practice [40, 48] and collect on-policy data with
+the Stage-1 policy. A shortest-path expert takes over after clear failures. We keep the executed actions in the input stream,
+so that the memory is that of the rollout, but label every visited state with the expert&#x27;s action and train on these episodes
+together with the expert demonstrations (Sec. 4.3).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Base algorithm.We follow the multi-turn GRPO recipe of ActiveVLN [55]. For each instruction, the policy samples
+𝐺mainrollouts𝜏 1:𝐺. Rollout𝜏 𝑔 receives a terminal reward𝑅𝑔, which is zero unless the agent stops within the success
+radius and otherwise decreases linearly with its final distance to the goal. All its decisions share the advantageˆ𝐴𝑔 =
+(𝑅𝑔−mean𝑅)/(std𝑅+𝜖)within the group. In navigation, this signal is coarse, since one scalar covers every decision of
+a long episode. It also vanishes when all rollouts of a group fail, and merely ranks their stop distances when all succeed;
+such groups become common as the policy improves (Sec. 4.4).
+Closest approach.Let𝑑 𝑘 be the geodesic distance to the goal before decision𝑘, which the simulator provides, as for the
+reward. A main rollout istriggeredat the first decision at which it is a margin𝜂farther from the goal than its best so far
+(Fig. </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2c):
+𝑡†=min{𝑡:𝑑 𝑡≥min𝑘&lt;𝑡 𝑑𝑘+𝜂},
+𝑘★=arg min
+𝑘&lt;𝑡†
+𝑑𝑘. (6)
+Decision𝑘 ★ is the rollout&#x27;s closest approach to the goal.
+Counterfactual branch.While a main rollout runs, we copy the agent&#x27;s memory whenever𝑑𝑘 reaches a new minimum,
+until the rollout is triggered. Because the memory has a constant size, a copy is cheap and costs the same at every step. If
+the rollout is triggered, we restore the simulator pose and the memory at𝑘★ after it ends. A shortest-path expert then takes
+at most𝐻actions, which are written into the agent&#x27;s own memory as its responses, and the policy continues with fresh
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GlanceNav: Efficient Vision-and-Language Navigation with Streaming Memory and Counterfactual Rewind
+Algorithm 2One CoRe update
+Require:policy𝜋 𝜃, instructions{𝐼𝑛}, group size𝐺
+1:foreach𝐼 𝑛 and𝑔=1,...,𝐺do
+2:roll out𝜏 𝑔∼𝜋 𝜃; until the trigger, copy memory and pose at each new minimum of𝑑𝑘 ⊲O(1)
+3:compute𝑅 𝑔; if triggered (Eq. (6)), the last copy is the one at𝑘★
+4:end for
+5:re-roll all-fail groups, then computeˆ𝐴𝑔
+6:foreach triggered main rollout𝑚do
+7:restore pose and memory at𝑘 ★
+8:expert acts for at most𝐻actions, written into memory
+9:policy continues;Δ 𝑏←(𝑅 𝑏−𝑅 𝑚)/𝑠
+10:end for
+11:one update on Eq. (7): mainsˆ𝐴, expert[Δ𝑏]+, continuationΔ𝑏
+samples for as many decisions as the main rollout had left at𝑘★. Let𝑅𝑏 be the return of branch𝑏and𝑅𝑚 that of its main
+rollout.
+Counterfactual credit.The branch is scored against its main rollout,Δ𝑏 =(𝑅 𝑏−𝑅 𝑚)/𝑠, where𝑠=max(𝜎 𝑅,𝑠 min),𝜎 𝑅
+is the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>standard deviation of the main returns in the batch, and the floor𝑠min prevents division by a vanishing spread. Each
+response token(𝑡,𝑗)then receives a weight𝑤 𝑡,𝑗 . Tokens of a main rollout𝜏𝑔 keep its advantage ˆ𝐴𝑔. In a branch, the
+policy&#x27;s continuation receivesΔ𝑏, and the expert&#x27;s actions receive[Δ𝑏]+=max(0,Δ 𝑏), so a correction is imitated only if
+its branch obtained a higher return than the main rollout, a counterfactual Q-filter [24]. The prefix that the branch shares
+with its main rollout receives𝑤𝑡,𝑗 =0.Δ 𝑏 contrasts two outcomes from the same state: it credits the correction and the
+continuation as a whole, not each action. The objective is
+LCoRe=− 1𝑍 ∑︁(𝑡,𝑗) 𝑤𝑡,𝑗 log𝜋 𝜃 𝑦𝑡,𝑗 |𝑥 &lt;(𝑡,𝑗) ,(7)
+where𝑦 𝑡,𝑗 isresponsetoken𝑗atdecision𝑡,conditionedonthefullstream𝑥 &lt;(𝑡,𝑗) beforeit,and𝑍isthenumberofresponse
+tokens of the main rollouts, as in the baseline. We optimize it with the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmarks and metrics.We evaluate on the val-unseen splits of R2R-CE [18] (1,839 episodes) and RxR-CE [20]
+(3,669 English episodes) in Habitat [28] with Matterport3D scenes [4]. The agent observes480×640RGB images, moves
+forward 0.25m or turns15◦ per action, and succeeds if it stops within 3m of the goal. Following standard practice, we
+reportnavigationerror(NE),oraclesuccess(OS),successrate(SR)andsuccessweightedbypathlength(SPL)[2],andon
+RxR-CE also normalized dynamic time warping (nDTW) [14].
+Model.We instantiate GlanceNav with Qwen3.5-4B [26], whose language model has𝑁=8blocks of three GDN layers
+and one attention layer. The frozen vision encoder maps each frame to𝑁𝑣=300tokens. The memory keeps𝑊=4recent
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>8B✓4.57 64.9 60.3 55.1 4.90 60.3 49.8 62.1✗
+ReflectVLN [32] 2×3B✓4.19 67.3 62.8 58.5 3.98 66.0 57.2 –✗
+GlanceNav (ours) 4B ✓ 3.32 78.6 71.9 63.7 3.55 73.6 59.6 70.7 ✗
+steps and𝐹=4keyframes per attention layer, so attention reads at most 4,784 KV rows per layer, and the recurrent state
+occupies 48MiB.
+Training.AllthreestagesuseonlytheR2R-CEandEnglishRxR-CEtrainingsplits(30,815episodeswith3.13Mactions).
+Stage 1 trains for one epoch, which takes 13.5h on four H100 GPUs. Stage 2 collects DAgger episodes with the Stage-1
+policy on the same instructions and trains for one more epoch with the same recipe. Stage 3 runs CoRe on 1,000 training
+instructions, 500 from R2R-CE and 500 from RxR-CE. Each update uses𝐺=4rollouts per instruction, and one pass over
+the 1,000 instructions takes 125 updates, or 12.5h on two RTX PRO 6000 GPUs. CoRe uses a trigger margin𝜂=1m and
+at most𝐻=16expert actions. Full </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Navigation performance.GlanceNav reaches 71.9 SR and 63.7 SPL on R2R-CE val-unseen (Tab. 1). Among single-
+RGB methods that use only the R2R-CE and RxR-CE training splits, the best previous SR that we are aware of is 62.8
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GlanceNav: Efficient Vision-and-Language Navigation with Streaming Memory and Counterfactual Rewind
+Table 2.Inference cost per stepatbatchsize1: peakVRAM(GiB)
+andsteptime(ms). Onestepisonepolicycall(StreamVLNmayemit
+up to four actions per call). Baseline numbers on the two desktop
+GPUs are from [7]; the Jetson numbers are measured with the same
+protocol. OOM: out of memory (32GB; the other devices have 96
+and 64GB).
+RTX 5090 RTX PRO 6000 Jetson AGX Orin
+Method GiB↓ms↓GiB↓ms↓GiB↓ms↓
+JanusVLN [48] OOM OOM 35.73 481.3 35.7 7389.8
+NaVILA [5] 17.47 365.2 17.47 383.1 17.5 3531.0
+StreamVLN [40] 17.48 233.4 17.48 209.8 17.6 2135.5
+StageVLN [7] 10.24 304.5 10.24 229.8 10.2 2175.8
+GlanceNav 8.68 135.7 8.68 103.9 8.9 839.1
+Table 3.Step-wisevs. episode-level trainingof a Qwen3.5-
+4B navigator for one epoch on the same data (30.8K episodes,
+3.13M actions). The step-wise model is the uniform-8 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>914MiB at𝑡=100and
+3,502MiB at𝑡=400, and a re-encoding policy would have to re-encode its history after each rewind.
+Training cost.Table 3 compares episode-level training with the step-wise training used by most MLLM navigators, on
+the same backbone and data. The step-wise model encodes, for every decision, the current frame and up to eight sampled
+historyframes,27.0Mframesperepoch. Theepisode-levelmodelencodeseachofthe3.13Mframesonce,8.6×fewer,and
+supervises about 100 decisions per forward pass, so one epoch takes 13.5h instead of 42.6h. It also reaches a higher SR
+(52.4vs. 46.5), although the step-wise model comes from a separate code base, so this compares two systems and does not
+isolate the training scheme.
+Agreement of training and inference.We replay real episodes of 64 and 128 steps with the same actions through the
+trainingpassandthroughthestreamingpathoftheStage-1model. </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Thetwopathsagreeonthemostlikelyresponsetokenin
+99.5to100%ofthecasesandon99.4to99.7%ofthebankrows, andtheirlogitsdifferbyarootmeansquareof0.03. The
+remaining differences are consistent with the different numerical kernels that the two paths use for the GDN recurrence.
+8
+GlanceNav: Efficient Vision-and-Language Navigation with Streaming Memory and Counterfactual Rewind
+Table 5.Selecting the bank(Stage 1, R2R-CE val-unseen). Each row
+is a separately trained model with𝑊=4. A bank holds the visual rows
+of four frames (𝐵=1,200rows) per attention layer: token rules keep the
+1,200 highest-scoring visual rows, frame rules keep four whole frames.
+𝑒,𝑣,𝛽: residual,valueandwritestrengthofEq.(1),averagedoverheads
+unless noted. Cosine error: one minus the cosine between𝑣𝑖 and its
+prediction by the state. Bottom: learned rankers.
+Memory Unit Selection rule SR SPL
+Window only – – 48.7 45.0
+Window + bank </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Streaming memory.Table 5 trains a Stage-1 model for each memory. Adding a bank of four keyframes to the four-step
+window raises SR from 48.7 to 52.4. The gain depends on what the bank holds. Averaging the token scores of a frame
+gives 49.3, close to the window alone, and under an earlier training schedule, a bank of randomly chosen tokens did not
+help at all, whereas a scored bank of the same size raised SR from 46.3 to 49.3 (Tab. 6). Among the better scores, the
+differencesaresmall. Keepingtokensbytheircommittedwrite,asinHOLA[6],orbyalearnedrankergives51.7,andour
+frame-level score is not significantly better (𝑝=0.59, exact McNemar test). We use𝛿𝑠 because it keeps whole frames, has
+no parameters, and has the clear reading of Eq. (4).
+Scoring rule.Table 5 compares ten parameter-free scores read from the GDN layer below each attention layer, and two
+learned rankers trained to predict a </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.Every RL run starts from the Stage-2 model and makes one pass over 1,000 instructions. GRPO and CoRe see the
+same instructions in the same order, with the same seed: the first 500 of the R2R-CE list and of the RxR-CE list released
+with ActiveVLN [55], without any selection. This is 3% of our training instructions and an eighth of those that ActiveVLN
+uses. GRPO follows the recipe of ActiveVLN, and CoRe adds its branches to it. We report one training run per setting.
+Training stages.Table 9 shows that every stage helps. DAgger raises SR from 52.4 to 63.7. This requires labeling every
+visited state with the expert&#x27;s action; supervising the executed actions instead leaves SR unchanged (Tab. 8). CoRe then
+adds 8.2 points in 12.5h on two GPUs. RxR-CE improves with every stage as well, from 56.6 to 67.2 and 73.6 SR.
+CoRevs. GRPO.From the same instructions, CoRe gains more than GRPO in </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>both settings that we ran: 71.9 against
+66.8 SR with the mixed instructions (Tab. 9), and 68.7 against 64.3 with R2R-CE instructions only (Tab. 10). On the full
+RxR-CE val-unseen split, GRPO and CoRe reach 72.4 and 73.6 SR, 59.6 and 59.6 SPL, and 70.3 and 70.7 nDTW. Both
+improve the Stage-2 model (67.2 SR, 54.8 SPL, 65.7 nDTW) by more than five points of SR, and CoRe is 1.2 points ahead
+of GRPO. This margin is smaller than on R2R-CE. A likely reason is that the trigger of CoRe measures the distance to the
+goal and its expert follows the shortest path, whereas RxR-CE routes are not shortest paths: a branch can start on a correct
+detour and teach a shortcut.
+Why CoRe learns more from the same instructions.GRPOlearnsfromthecontrastbetweentherolloutsofaninstruction,
+and as the policy improves, fewer groups contain both a success and a failure: 64% in the first quarter of training, 36% in
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GlanceNav: Efficient Vision-and-Language Navigation with Streaming Memory and Counterfactual Rewind
+Table 9.Training stages(val-unseen). RL rows: one pass over
+1,000instructionsfromStage2,withthesameinstructions,order
+and seed for both methods.
+R2R-CE RxR-CE
+Method SR↑SPL↑OS↑NE↓SR↑
+Stage 1: episode-level SFT 52.4 48.7 58.0 5.71 56.6
+Stage 2: + DAgger 63.7 56.7 70.6 4.23 67.2
+Stage 3: + GRPO [55] 66.8 60.0 74.4 3.85 72.4
+Stage 3: + CoRe (ours) 71.9 63.7 78.6 3.32 73.6</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Q1 Q2 Q3 Q4
+30
+40
+50
+60
+70
+80
+CoRe
+GRPO
+59
+36
+78
+64
+quarter of training
+groups with a contrast (%)
+(a) Training signal
+0 50 100
+CoRe
+GRPO
+Stage 2
+71.9
+66.8
+63.7
+17.5
+20.3
+27.0
+4.3
+5.4
+2.6
+share of episodes (%)
+(b) Where episodes end
+success left the goal area
+never reached it out of steps
+Figure 5.Analysis of CoRe with 1,000 RL instructions(runs of
+Tab. 9).(a)Instruction groups with an outcome contrast: main
+rollouts that differ in success, or a branch whose return differs from
+thatofitsmainrollout.(b)Outcomeofthe1,839R2R-CEval-unseen
+episodes (goal area: within 3m).
+Table 10.Ablation of CoRe(R2R-CE val-unseen). RL uses
+1,000 R2R-CE instructions; each entry is a single run. Bottom:
+SR for other trigger margins𝜂and expert horizons𝐻.
+Method SR SPL OS
+GRPO,𝐺=4[55] 64.3 57.3 72.4
+GRPO,𝐺=5(same compute) 66.5 58.7 75.2
+Self-rewind: the policy acts in the branch 67.3 59.6 74.2
+Branch at the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All-fail groups carry no signal. In all-success groups, half of all groups, returns differ only through a
+stop distance that varies by 0.23m, yet group normalization gives them half of the total advantage. A branch contrasts two
+outcomes from the same state. CoRe keeps about 60% of the groups informative, 75% of its branches succeed, and they
+rescue 53% of the failed main rollouts.
+Where the gain comes from.In Fig. 5b, the Stage-2 model stops without ever coming within 3m of the goal in 27.0% of
+the episodes. CoRe lowers this share to 17.5% and GRPO to 20.3%, while 6 to 8% of the episodes still reach the goal area
+and leave it. CoRe thus mainly helps the agent reach the goal area, and does not change how reliably it stops.
+Design of CoRe.Table 10 varies one design choice at a time, with 1,000 R2R-CE instructions. Its entries are single </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>runs,
+andrunsofoneconfigurationdifferbyabouttwopoints. GRPOwithafifthrolloutperinstructionmatchesthetrainingtime
+of CoRe and is 2.2 points worse, so the gain does not come from the additional rollouts. Where a branch starts matters: at
+the trigger, 80% of the expert&#x27;s actions are turns (57% at𝑘★), the policy learns to spin, its paths grow from 11.2 to 13.0m,
+andSRis2.0pointslower. Whoactsmattersless: ifthepolicyresamplesfrom𝑘 ★ itself,SRis1.4pointslower. Thecredit
+on the expert&#x27;s corrections carries most of the gain: without it, SR falls by 3.8 points, close to GRPO, and imitating every
+correction regardless of its outcome costs 1.7 points. Among the trigger margins,𝜂=1m is best. A shorter expert horizon
+changes little (69.1 for𝐻=4), whereas𝐻=32costs 2.2 points.
+Design study.Figure 6a counts the instruction groups that carry a training signal in the runs of Tab. 10. As GRPO
+improves, </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We deploy GlanceNav on a Unitree G1 humanoid robot equipped with a chest-mounted ZED X Mini camera, using only
+the left RGB stream. A workstation with an RTX 5090 runs the navigation policy and receives observations over Wi-Fi.
+All real-world experiments are conducted without fine-tuning on real-world data.
+Theinstructionsfallintotwocategories: (i)T1 (Moderate-length Navigation),whichrequirestherobottodistinguish
+visuallysimilarobjectsandusetheirspatialorsequentialrelationshipstoidentifythecorrectstoppinglocation; and(ii)T2
+(Long-range Navigation),whichrequireslandmarkrecognitionandnavigationdecisionsatmultiplepointsalongtheroute.
+Figure 7 shows one successful episode of each category, in which the robot recognizes the landmarks and stops at the
+described location. More real-world results are in App. A.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +412,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

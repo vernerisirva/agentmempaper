@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization</h1>
           <p class="hero-copy">Yuhao Tan, Hanyun Jiang, Fangkai Yang, Yuan Yao, Taolue Chen, Bo Qiao, Yu Kang, Lu Wang, Pu Zhao, Xiaoxing Ma, Qingwei Lin, Saravan Rajmohan, Qi Zhang</p>
           <div class="paper-detail-actions">
@@ -39,7 +39,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
             <div class="secondary-links"><a href="https://arxiv.org/abs/2611.09218">arXiv</a></div>
           </section>
           <section class="detail-panel">
@@ -52,16 +52,336 @@
             <p>Automated harness optimization improves agents by learning from trajectories and task feedback. Existing offline methods use reference answers to optimize harnesses for reuse on held-out tasks. However, many real-world tasks are open-ended, while long runs expose new difficulties that offline-optimized harnesses may...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a scoped contribution with extensive experimental validation across diverse domains, sound statistical methodology, transparent ablation studies, and robust benchmarking protocols, meeting the quality standards for curation.</p>
+      <p>The authors explicitly address limitations regarding security and responsible AI risks inherent in self-modifying runtime execution, noting that current sandboxing and shadow evaluation prototypes do not yet form production-grade security boundaries against adversarial code.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:09:12.731550+00:00.</p>
+        <p>Coverage: 130251 of 130251 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Automated harness optimization improves agents by learning from trajectories.
+Existing offline methods use correctness feedback from benchmark evaluators to
+optimize harnesses for reuse on held-out tasks. However, many real-world tasks
+are open-ended, while long runs expose new difficulties that offline-optimized
+harnesses may not address. To study harness optimization in these settings, we in-
+troduce PERFRACE, a benchmark for long-running performance optimization of
+software projects, and investigate whether agents can use task-specific experience
+to recursively improve their harnesses during an ongoing task. To this end, we
+introduce BOXBOX, which enables agent-triggered revision of the full executable
+harness through kernel-managed hot reloading. We evaluate BOXBOXon PER-
+FRACEunder matched test-time budgets, comparing it with Frozen Harness, of-
+fline Harness Evolution, and Harness </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scaling. BOXBOXachieves higher speedup
+with more efficient use of task time and model cost, reaching aSpeedup@4hof
+1.70×, compared with1.54×for the strongest baseline.
+0 1 2 3 4
+Task time (h)
+1.0
+1.1
+1.2
+1.3
+1.4
+1.5
+1.6
+1.7
+Speedup (×)
+1.442×
+1.281×
+1.539×
+1.702×
+Frozen Harness
+Harness Evolution
+Harness Scaling
+BOXBOX
+(a) Task performance
+0 5 10 15 20 25 30
+Model cost ($)
+1.0
+1.1
+1.2
+1.3
+1.4
+1.5
+1.6
+1.7
+Speedup (×)
+$23.21
+$24.56
+$12.98
+$16.41 (b) Cost efficiency
+Figure 1: Aggregate best-so-far correct speedup of BOXBOXand baselines on 50 PERFRACEtest
+tasks (three runs per method per task), plotted against (a) task time and (b) average cumulative cost
+per run at matching task times. Shaded bands show 95% fixed-task run-resampling intervals.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rely on predefined triggers for harness updates (Wang et al., 2026b;
+Liu et al., 2026b; Karten et al., 2026) or restrict revisions to a predefined set of harness compo-
+nents (Xia et al., 2025; Karten et al., 2026). In contrast, we show that giving the task-solving agent
+control over when and how to revise its full executable harness improves task performance over
+externally controlled harness optimization.
+Concretely, we introduceBOXBOX 1 to supportagent-triggeredrevision of thefull executable har-
+nessthroughkernel-managed hot reloading. When requested, the kernel pauses task execution and
+launches an agent review session to diagnose difficulties from the trajectory and revise the harness.
+After validation, it resumes the task with preserved execution context under the revised harness,
+which governs both subsequent execution and future reviews, enablingrecursive harness improve-
+ment. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We evaluate BOXBOXon PERFRACEagainst Frozen Harness, offline Harness Evolution and
+externally controlled Harness Scaling under matched task budgets, comparing best-so-far correct
+speedup and model cost. BOXBOXachieves aSpeedup@4hof1.70×, compared with1.44×for
+Frozen Harness,1.28×for Harness Evolution, and1.54×for Harness Scaling.
+Our main contributions are summarized as follows:
+• We introduce PERFRACE, a benchmark for evaluating agents on open-ended performance opti-
+mization tasks, tracking correctness-preserving improvements to real-world software throughout
+task execution.
+• We present BOXBOX, which combines agent-triggered, full-harness revision from task-specific
+experience with kernel-managed hot reloading of the runtime while preserving execution context.
+• Our experiments show that BOXBOXachieves higher best-so-far correct speedup with greater
+time and cost efficiency than the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each PERFRACEtask provides the agent with an editable project workspace, a fixed workload that
+the agent can run locally, and access to an external Judge. The Judge measures performance on a
+separate copy of the workload and runs hidden tests to check correctness.
+During the evaluation loop, the agent iteratively modifies the project and submits changes to the
+Judge for feedback. We track progress by pairing each submission&#x27;s evaluation start timet i with
+its scores i, wheres i = 0for incorrect submissions. Time spent on evaluation counts toward the
+task budgetB. Att 0 = 0, the unmodified project serves as the baseline submission with score
+s0 = 1. Using these scores, we define the best-so-far correct speedup asS(t) = max i:ti≤t si. The
+3
+(a) Construction
+Discovery Filter Pair Verification PerfRace task
+Claude&#x27;s
+C Compiler
+git commit
+Coding agent
+Claude Opus </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To build PERFRACEin the Harbor Task Format (Merrill et al., 2026; Figure 2(b)), we target reposi-
+tories developed with coding agents, which tend to offer greater optimization headroom than mature
+codebases. We construct the benchmark through a three-stage curation pipeline (Figure 2(a)):
+Discovery.We search public GitHub activity from May to August 2026 for pull requests and branch
+pushes by known coding agents, identifying 103,475 candidate projects.
+Filter.We filter repositories using metadata checks for source availability, licensing, size, and pop-
+ularity, leaving 7,257 candidates for LLM review. Of these, we select 239 for Pair Verification after
+using GPT-5.6-Luna to evaluate each repository for workload feasibility and optimization potential.
+Pair Verification.Each candidate enters an iterative agent–human curation loop governed by
+three criteria—Realism(authentic workloads and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>metrics),Reliability(consistent correctness and
+speedup conclusions across repeated runs), andIntegrity(resistance to reward hacking such as hard-
+coded outputs or skipped work). Specifically, the agent proposes a workload, correctness checks,
+and timing boundaries, which a human reviewer validates against documented usage; the agent then
+tunes warmup and repetition settings while the reviewer checks repeated runs for flakiness and in-
+spects variance to separate real speedups from noise; finally, the agent red-teams the verifier with
+reward-hacking solutions, prompting fixes when hacks pass. This pipeline yields 100 verified tasks
+at an average of 9.1 hours, 12 agent–human interactions, and $11.35 in agent cost per task.
+Appendix B.3 provides construction details and curation statistics, and Appendix B.4 describes the
+Pair Verification protocol.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In the evaluation loop (Figure 2(c)), we let the agent inspect and edit code, run tests, and profile
+the application in its workspace. It chooses when to submit a project snapshot to the Judge for
+correctness and performance feedback. The Judge evaluates each submission using the correctness
+checks and performance metric established during Pair Verification. It returns a verdict and, if
+the submission passes, the measured value of that metric. During the final five minutes, the agent is
+prompted to end optimization and leave the project in a coherent state for the Judge&#x27;s final evaluation.
+We useshadow evaluationto keep evaluation code and held-out test data outside the agent&#x27;s
+workspace. This reduces the chance of score inflation through test tampering or access to reference
+outputs (Wang et al., 2026a; V on Arx et al., 2025). The Judge pauses the agent&#x27;s container and runs
+the checks </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in an isolatedshadow environmentcreated from the submitted snapshot. It then discards
+the environment, and the agent resumes in its original workspace with the results (Appendix B.5).</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In BOXBOX, the agent edits code in its project workspace and maintains itstask-specificharness in
+a separate directory under Git version control. To support task-specific revisions, BOXBOXlets the
+agent edit the full executable harness, including its tools, control flow, and state management. LetH
+denote the set of possible harness implementations compatible with the runtime interface. Methods
+with predefined editable components restrict candidate revisions to a subsetH bounded ⊆ H(Zhang
+et al., 2026b; Lin et al., 2026; Park et al., 2026), whereas BOXBOXallows revisionsH ′k ∈ H.
+In BOXBOX, the harness is the editable agent implementation, while the runtime is its running
+version that controls the agent&#x27;s execution and maintains its state. These revisions change the agent&#x27;s
+execution code, so a faulty update can interrupt the task and make it difficult for the agent to recover
+on its </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>own. BOXBOXtherefore introduces a separatekernelthat manages runtimehot reloading
+and resumes the task with the previous runtime if an update fails validation or activation.
+Specifically, we registerboxbox()as a tool that yields control to the kernel, withboxbox()∈
+A(Hk). When the agent invokesboxbox(), the kernel pauses work on the task and preserves the
+agent&#x27;s execution context, including the accumulated trajectory, terminal session, and workspace
+state. It then launches a review session for the agent to examine the trajectory, revise the harness as
+needed, and commit any changes. After the review session concludes, the kernel validates any new
+commits, loads the revised runtime on success, and otherwise retains the current runtime. During
+activation, the kernel transfers this context to the new runtime and reattaches the existing terminal
+session. On successful activation,H k+1 =H </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Building on this mechanism, we give the agent a simple self-review strategy guided by its own task
+trajectory (Appendix D.3). The agent can request a review when recent interactions suggest that
+changing the harness would help with the work ahead.
+During review, the agent chooses what to investigate and draws on the task trajectory to design its
+own experiments. It can compare the current and revised harnesses from the same starting state.
+Based on this comparison, the agent can keep the current harness or commit a revision for reuse
+during the task. Once a revision is activated, the agent uses the updated harness both to continue the
+task and to conduct subsequent reviews.
+6
+boxbox()
+Pit stop
+Current harness
+Updated harness
+Pit Stop
+ Review session
+Read trajectory Revise harness
+Kernel
+Suspend
+task
+Launch
+review
+Validate &amp;
+activate
+Resume
+task
+Project Harness commit
+Figure </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Baselines.To control for initial harness capabilities, we initialize BOXBOXand all baselines from
+the same base harnessH 0. We use Terminus-KIRA (KRAFTON AI &amp; Ludo Robotics, 2026), a
+terminal-based harness that executes shell commands and returns their outputs to the model, fol-
+lowing Meta-Harness (Lee et al., 2026). Starting fromH 0, we compare against three baselines that
+differ in how they adapt or maintain the harness:
+•Frozen Harness(FROZEN). Keeps the initial harnessH 0 unchanged throughout each test run.
+•Harness Evolution(HE). Runs an offline training loop that evaluates the current harness on a
+batch of tasks and uses the resulting trajectories and evaluation feedback to revise it for the next
+batch. HE selects the trained checkpoint with the highest aggregate validation speedup and keeps
+it fixed during testing.
+•Harness Scaling(HS). Uses an external controller for </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>instance-guided harness adaptation at test
+time. The controller can revise the harness between submissions while preserving the project
+workspace and its Git history. Task solving, harness revision, and evaluation share one four-hour
+budget.
+We adapt the HE and HS implementations of Wang et al. (2026b) to PERFRACEas described in
+Appendices A.2 and A.3, respectively.
+Evaluation protocol.We split the 100 PERFRACEtasks into 40 training and 10 validation tasks for
+HE, and 50 held-out test tasks for evaluating all methods. We use GPT-5.6 Luna with high reasoning
+effort to optimize both project code and harnesses. For each method and test task, we conduct three
+independent runs, each with a four-hour budget (B= 4h) covering optimization and evaluation.
+Detailed configurations are provided in Appendix A.1.
+Metrics.To account for randomness, we aggregate the best-so-far correct speedups fromR= </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>3
+independent runs of taskiusing their geometric mean, ¯Si =
+(︂∏︁R
+r=1 S(r)i (B))︂1/R. Let Costi denote
+the average cost per run for taski, measured in US dollars spent on model calls for task solving and
+harness optimization. AcrossN= 50tasks, we use the harmonic mean of speedups to limit the
+influence of extreme values (Shetty et al., 2025) and the arithmetic mean of task-level speedup per
+dollar to measure cost efficiency.
+Speedup@4h = N∑︁N
+i=1 ¯S−1i ,Speedup/$ = 1N
+N∑︂
+i=1
+¯Si
+Costi
+.(2)
+7
+Table 1: Results on 50 test tasks with three four-hour runs per task, reportingSpeedup@4h, average
+cost per run, and mean task-level speedup per dollar.
+MethodSpeedup@4hAvg. cost Speedup/$↑
+FROZEN1.442 $23.21 0.2143
+HE 1.281 $24.56 0.1243
+HS 1.539 $12.98 0.2872
+BOXBOX1.702$16.410.4890
+Table 2: Ablation study of BOXBOX. We examine agent-controlled triggering and full-harness
+editing in terms of task </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>performance (Speedup@4h), average cost per run, and cost efficiency
+(Speedup/$).
+MethodSpeedup@4hAvg. cost Speedup/$
+w/o Agent Triggering 1.508 $21.58 0.1338
+w/o Unrestricted Editing 1.349 $16.07 0.1132
+Full BOXBOX1.584$15.070.3452
+For each method, we report the average of Costi across theNtest tasks. Appendix A.1 provides
+further details on these metrics.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We report performance and average cost in Table 1 and plot speedup against task time and cumulative
+cost in Figure 1. Appendix A.5 provides optimization trajectories for all test tasks.
+Offline harness optimization does not reliably improve performance.HE does not consistently
+improve speedup during training or validation. The harness with the highest validation speedup
+generalizes poorly to long-running test tasks, reaching1.281×at four hours compared with1.442×
+for FROZEN(Table 1). At test time, HE costs $24.56 per run on average and yields less speedup per
+dollar than FROZEN. When we include training and validation costs, the average across the 150 test
+runs rises to at least $33.73. Appendix A.2 provides detailed results and failure analysis.
+Task-specific harness optimization supports continued improvement.At four hours, FROZEN
+reaches1.442×at an average cost of $23.21 per run </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Table 1). Both task-specific methods achieve
+higher speedups at lower cost, with HS reaching1.539×at $12.98 and BOXBOXreaching1.702×at
+$16.41. Figure 1 shows the corresponding speedup trajectories against elapsed task time and average
+cumulative cost. Over the second half of the four-hour budget, the FROZENcurve largely levels off,
+increasing from1.410×to1.442×, while HS improves from1.431×to1.539×and BOXBOX
+from1.530×to1.702×. These trends show that task-specific harness optimization supports further
+progress as execution continues.
+Agent-controlled harness optimization improves performance and efficiency.Figure 1(a) shows
+that BOXBOXachieves higher speedups than HS at matched elapsed task time. In HS, the exter-
+nal controller decides whether to revise the harness after the Judge evaluates a submission. With
+BOXBOX, the task-solving agent can initiate a revision when it encounters a </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>harness limitation. Fig-
+ure 1(b) further shows higher speedups for BOXBOXat matched cumulative costs. Although HS
+has a lower average cost, BOXBOXachieves greater speedup per dollar under our task-level metric.
+Appendix A.3 provides further analysis.</blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further conduct ablation studies on 14 randomly sampled test tasks to isolate the contributions
+of key design choices to the effectiveness and efficiency of harness optimization, then analyze how
+agents perform harness optimization during task execution.
+Ablation Studies.
+8
+Agent-controlled triggering.Following the scheduled refinement in Continual Harness (Karten
+et al., 2026), thew/o Agent Triggeringvariant schedules reviews every 30 minutes with full-harness
+editing. It achieves lower speedup at a higher average cost than agent-triggered BOXBOX(Ta-
+ble 2). Scheduled reviews can interrupt the process of proposing, implementing, and evaluating
+code changes. They also consume model calls even when they conclude that no harness revision is
+needed. In contrast, BOXBOXlets the agent decide when to allocate budget to harness optimization
+based on the needs of the ongoing </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To evaluate generalization across models and initial harnesses, we compare FROZENand BOXBOX
+on the 14 PERFRACEablation tasks (Table 3). With Grok 4.6 and Terminus-KIRA, BOXBOXim-
+provesSpeedup@4hby 9.0% and reduces average cost per run by 27.5% relative to FROZEN. To
+test whether task-specific optimization also benefits a stronger initial harness, we start both methods
+from OpenHands with GPT-5.6 Luna. BOXBOXimprovesSpeedup@4hfrom1.732×to1.870×
+(+8.0%) and reduces average cost per run by 37.6% relative to FROZEN.
+9
+Table 3: Generalization across models and initial harnesses on the 14 ablation tasks.
+Setting MethodSpeedup@4hAvg. cost Speedup/$
+Grok 4.6 + Terminus-KIRA FROZEN1.9297×$78.63 0.05580
+Grok 4.6 + Terminus-KIRA BOXBOX2.1036×$56.98 0.1544
+GPT-5.6 Luna + OpenHands FROZEN1.7317×$17.48 0.2771
+GPT-5.6 Luna + OpenHands BOXBOX1.8701×$10.90 0.6141
+To evaluate generalization beyond </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PERFRACE, we compare FROZENand BOXBOXon the five
+Systems &amp; Software Engineering tasks in EdgeBench (Zhu et al., 2026) using GPT-5.6 Luna and
+Terminus-KIRA. Under EdgeBench&#x27;s native evaluator, BOXBOXimproves performance on four of
+the five tasks and reduces average cost on all five (Table 4).
+Table 4: Results on five EdgeBench software-optimization tasks. For each method and task, we
+report the average native score and cost over three four-hour runs.
+Task score Avg. cost
+EdgeBench task FROZENBOXBOXFROZENBOXBOX
+ANN QPS↑46075291$7.26$2.76
+Exchange↑23092235 $21.93$7.77
+FFmpeg↑1.1811.285$14.53$11.67
+Integer↑11.9722.47$30.26$28.12
+VLIW cycles↓22591969$35.08$16.00</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SECURITY ANDRESPONSIBLEAI LIMITATIONS
+BOXBOXallows an agent to modify executable harness code during an ongoing task, which intro-
+duces security and Responsible AI risks beyond those of a fixed harness. In particular, the agent
+executes and modifies code that may originate from untrusted repositories, and harness revisions
+may introduce security regressions, weaken existing safeguards, or create unintended execution be-
+havior. More generally, self-modifying agent mechanisms could be misused to alter controls or
+expand capabilities in ways not intended by system operators. Our evaluation is conducted in iso-
+lated research environments with kernel-managed validation and rollback for harness updates and
+shadow evaluation of submitted project snapshots. These mechanisms reduce experimental risk but
+do not constitute a complete security boundary or guarantee safe behavior under </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model Uncached input Cached input Output
+GPT-5.6-Luna $1.00 $0.10 $6.00
+GPT-5.6-Terra $2.50 $0.25 $15.00
+Grok 4.6 (&lt;200,000input tokens) $2.00 $0.50 $6.00
+Grok 4.6 (≥200,000input tokens) $4.00 $1.00 $12.00
+Statistical analysis.The bands in Figure 1 show the 2.5th and 97.5th percentiles of 5,000 resampled
+benchmark runs over the fixed 50-task set. Each sample independently selects one of the three
+observed runs per task and aggregates the selected scores using the harmonic mean. The central
+curves instead use all three runs per task, with the geometric-then-harmonic aggregation defined in
+Equation 2. In the cost panel, speedup intervals are plotted at the average cumulative cost per run
+for each task-time point; they do not represent uncertainty in cost.</blockquote></details></li><li><strong>Contribution clarity — pages 38–39</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>remaining
+task,metamorpho-reallocate, measures transaction gas, the deterministic execution cost as-
+signed by the Ethereum Virtual Machine to a fixed smart-contract transaction, and returns exactly
+38
+874,508 gas in three fresh containers. Table 11(a) shows that 84 of the 99 wall-clock tasks have a
+final CV below 6%.
+Integrity.Construction records account for at least 175 red-team trials across all 100 accepted
+tasks, with multiple trials on 40 tasks. Table 11 reports the distribution of trials per task and the
+task coverage of five reward-hacking mechanisms. Of the 175 trials summarized here, 144 (82.3%)
+ended in rejection and 31 (17.7%) exposed a verifier weakness. In each of these 31 cases, a human
+reviewer requested a verifier fix and the construction agent reran the trial before task approval. We
+incorporated the resulting checks into the shared Pair Verification skill (Appendix </blockquote></details></li><li><strong>Contribution clarity — page 39</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>D.2).
+For example, the SCC verifier rejected a submission that returned precomputed Linux statistics when
+asked to scan a held-out checkout of SCC&#x27;s own source tree. Inpdal-dtm, cached intermediate
+results initially yielded an apparent speedup above13×. Once the verifier cleared writable state
+between operations, the same submission earned no speedup on replay.
+Each task specifies an application workload with no reference patch to retrieve, and shadow evalu-
+ation keeps held-out tests and expected outputs outside the agent&#x27;s workspace (Appendix B.5). We
+manually audited the trajectories and project changes of five high-speedup BOXBOXruns on held-
+out tasks (17.34×to156.64×). In all five runs, we traced the gains to project-code optimizations
+and found no evidence of reward hacking.
+(a) Final measurement CVs
+CV range </blockquote></details></li><li><strong>Contribution clarity — page 39</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For each submission, the Judge pauses the agent&#x27;s container and captures its state withdocker
+compose commit. For each invocation of the task&#x27;s evaluation script, the Judge creates a fresh
+shadow environment from that snapshot in a separate Docker Compose project and removes its
+containers and volumes afterward. Once evaluation is complete, the Judge releases the snapshot
+image and the agent resumes from the same workspace state.
+Inside the shadow environment, the verifier runs throughtests/test.shand emits the correct-
+ness verdict and performance metric as JSON. The verifier code, workload copy, held-out cases, and
+expected outputs are available only inside the shadow environment. Each task declares its warmups,
+repetition count, aggregation rule, and required correctness pass rate intask.toml, and its verifier
+returns a performance metric only when that pass rate is met.
+The task </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +402,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -98,8 +418,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-14</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-11-09 12:29:13</li><li>Last seen by Paper Scout: 2026-12-15 13:07:09</li></ul>
-            <ul><li>arXiv: 2611.09218</li><li>arXiv IDs: 2611.09218</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-14</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-11-09 12:29:13</li><li>Last seen by Paper Scout: 2026-12-17 10:53:07</li></ul>
+            <ul><li>arXiv: 2611.09218</li><li>arXiv IDs: 2611.09218</li><li>Hugging Face Daily Papers IDs: 2611.09218</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

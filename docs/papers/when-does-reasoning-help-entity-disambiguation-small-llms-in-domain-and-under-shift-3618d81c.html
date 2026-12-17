@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>When Does Reasoning Help Entity Disambiguation? Small LLMs In-Domain and Under Shift</h1>
           <p class="hero-copy">Samy Haffoudhi, Fabian M Suchanek, Nils Holzenberger</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,508 @@
             <p>Entity disambiguation (mapping ambiguous mentions in text to entities in a knowledge base) is a foundational step in tasks such as knowledge graph construction, question answering, and information extraction. Recent work has applied LLMs to this problem, achieving stateof-the-art performance. Notably, reasoning LLMs...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This study provides a rigorous, well-designed benchmark and analytical framework answering when reasoning justifies test-time compute in entity disambiguation. The experimental methodology is transparent and supported by strong empirical data across settings, architectures, and objectives.</p>
+      <p>The authors explicitly address limitations regarding scope (models limited to 0.6–4B backbones, English language focus, single-seed runs due to compute constraints) and specific domain characteristics of Wikia benchmarks.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:26:26.953053+00:00.</p>
+        <p>Coverage: 97893 of 97893 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Entity disambiguation (mapping ambiguous
+mentions in text to entities in a knowledge base)
+is a foundational step in tasks such as knowl-
+edge graph construction, question answering,
+and information extraction. Recent work has
+applied LLMs to this problem, achieving state-
+of-the-art performance. Notably, reasoning
+LLMs have been shown to perform entity dis-
+ambiguation in a true zero-shot fashion, gener-
+alizing across knowledge bases and domains.
+However, it is unclear whether this capability
+survives, or remains competitive, with smaller
+LLMs, where entity disambiguation has typ-
+ically relied on reranking rather than reason-
+ing. We ask when reasoning is worth its cost
+at small scale. We compare pointwise, listwise,
+and reasoning-based candidate-selection com-
+ponents within a classical coarse-to-fine entity
+disambiguation pipeline, across the classical,
+few-shot and true zero-shot </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>settings. The rea-
+soning paradigm is trained with distillation and
+reinforcement learning recipes. The benefit of
+reasoning grows with domain shift: negligible
+in-domain, decisive in the true zero-shot setting.
+We show that two distinct factors are at work:
+the reranker&#x27;s uncertainty over the candidates
+locateswherethe paradigms disagree, while
+shift governswhichis right when they do. 1,2</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inference cost
+over the classical two-stage pipeline. Hence, it
+is unclear whether reasoning-based selection re-
+mains viable, or even beneficial, at small scales,
+and how those different paradigms compare in the
+other ED settings. Meanwhile, a growing body of
+work studies how to elicit reasoning in language
+models through knowledge distillation and rein-
+forcement learning (Guo et al., 2025; Muennighoff
+et al., 2025; Shao et al., 2024; Li et al., 2025a),
+but whether such methods transfer to the ED task
+remains largely unexplored. Two questions follow:
+(1) given a small LLM backbone, which selection
+paradigm — pointwise reranking, direct listwise
+selection, or reasoning-based selection — is best
+suited to each ED setting? (2) Can ED reasoning ca-
+pabilities be transferred to small models, and which
+training paradigm — knowledge distillation or rein-
+forcement learning — does so most </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>effectively? To
+answer these questions, we conduct a systematic
+study of small LLM backbones (0.6–4B) for ED
+across the classical, few-shot and true zero-shot 3
+settings (see Figure 1). First, we determine which
+candidate selection paradigm maximizes perfor-
+mance in each ED setting, and at what inference
+cost. Second, we find that the more uncertain the
+reranker is over its top-1 prediction, the more it is
+worth resorting to a reasoning model. Finally, we
+show that domain shift matters because it drives
+that uncertainty up, and independently changes
+which candidate selection paradigm is right.</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Approaches
+Given the potentially millions of entities in a
+KB, ED is typically tackled in two stages (Wu
+et al., 2020):candidate generation, producing a
+set C(m, E)⊆E of nc candidates for a men-
+tion m; andcandidate selection, choosing an en-
+tity ˆe∈C(m, E). We fix the retrieval stage and
+compare three LLM-based selection paradigms,
+all sharing an initial pointwise reranking pass that
+produces a top- k shortlist C(k)m (Haffoudhi et al.,
+2026b) (Figure 2). Prompts are given in Ap-
+pendix A. Summaries of the paradigm and training
+objective characteristics are provided in Table 7 in
+the Appendix and Table 8 (Appendix B).
+Pointwise reranking.Each candidate is scored
+independently by an LLM-based reranker (Zhang
+et al., 2025). We set the query to the context T
+(with m highlighted) and the document d to the
+title and description of a candidate e, and compute
+score(T, e) =σ
 
-        <ul></ul>
+ℓyes −ℓ </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>no
+
+,(1)
+where ℓyes, ℓno are the logits for a yes/no relevance
+judgment and σ the logistic function. The pre-
+diction is the arg-max over the full candidate set,
+ˆe= arg maxe∈C(m,E) score(T, e). This stage re-
+quires nc forward passes per mention and sees ev-
+ery candidate, but scores them in isolation, without
+cross-candidate comparison.
+Direct selection.The top- k shortlist C(k)m is
+passed to an instruction-tuned LLM in a multiple-
+choice formulation: the prompt contains the con-
+text T with m highlighted and the k candidates as
+an indexed list of (name, description) pairs. The
+model emits a single index ˆȷ∈ {1, . . . , k}and we
+predict ˆe=C (k)m [ˆȷ]. Unlike reranking, the model
+compares candidates jointly in one pass.
+Test-time Scaling-based selection (TTS).This
+paradigm uses the same multiple-choice setup but
+generates an explicit chain-of-thought r before its
+answer, producing a </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>completion y= (r,ˆȷ) . At
+test time we draw n independent completions and
+aggregate their predicted indices by majority vote4:
+ˆe=C (k)m
+h
+arg max
+j
+Pn
+l=1 1[ˆȷ(l) =j] i.(2)
+Reasoning and self-consistency add cross-
+candidate deliberation and test-time compute, at a
+cost ofnlong-form generations per mention.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reranking and direct selection.The pointwise
+reranker is trained with a binary cross-entropy loss
+over its relevance score score(T, e), one example
+per candidate, labelled positive iff e is the gold
+entity. The direct selector is trained by super-
+vised fine-tuning (SFT): with j∗ the gold index
+in the shortlist, we minimize the cross-entropy
+−logp θ(j∗ |T, m, C(k)m )on the answer token.
+TTS-based selection.We compare:
+RLVR.We optimize the selector using
+GRPO (Shao et al., 2024), with a binary
+correctness reward R(y) =1[ˆȷ=j ∗]. For
+4Ties are broken by sampled-completion order.
+&quot;[Mercury]com-
+pletes an orbit in
+88 days. &quot;
+Candidates:
+Mercury (planet)
+Mercury (element)
+Freddie Mercury
+. . .
+Pointwise
+Reranker
+score(x, e)
+Scored shortlistC (k)m
+Mercury (element) 0.88
+Mercury (planet)0.61
+Freddie Mercury 0.44
+. . .top-kcutoff
+1⃝ Pointwise
+Reranking
+(arg maxe score)
+2⃝ Direct
+Selection
+(MCQA </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>→ˆȷ)
+3⃝ Selection (TTS)
+((r,ˆȷ)→ maj. vote)
+✗ Mercury
+(element)
+✓ Mercury (planet)
+Figure 2: The three candidate-selection paradigms, left to right. A pointwise reranker scores the retrieved candidates
+(nc passes) and keeps the top-k, yielding the scored shortlist C (k)m . Here the reranker ranks the gold entitysecond.
+The three paradigms then differ: 1⃝ Pointwise Rerankingtakes the top-scored candidate via arg max and inherits
+the error; 2⃝ Direct Selectionis fed the whole shortlist and returns an index ˆȷ, so it can recover the gold entity;
+3⃝Selection (TTS)generatesnchain-of-thought completions(r,ˆȷ)and majority-votes.
+each prompt we sample a group of G comple-
+tions and form group-normalized advantages
+A(g) = (R(y (g))−µ)/σ , where µ, σare the
+within-group reward mean and standard deviation.
+The full objective is given in Appendix B.3.
+Distillation.Both distillation variants are </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in-
+stances of Generalized Knowledge Distillation
+(GKD) (Agarwal et al., 2023), which minimizes
+a divergence between teacher and student token
+distributions over a mixture of teacher- and student-
+generated trajectories:
+LGKD(θ, λ, β) = (1−λ)EπT
+
+DβJSD(pT ∥pθ)
++λE πθ
+
+DβJSD(pT ∥pθ), (3)
+where λ∈[0,1] controls the on-policiness and
+DβJSD is the generalized Jensen–Shannon diver-
+gence, recovering the forward KL DKL(pT ∥pθ)
+as β→0 and the reverse KL DKL(pθ∥pT ) as
+β→1 (Huszár, 2015) (Appendix B.1). Our main
+comparison focuses on two natural endpoints.Off-
+policy distillation (λ, β)=(0,0)trains the student
+on the teacher&#x27;s traces under the forward KL.On-
+policy distillation (OPD) (λ, β)=(1,1) samples
+trajectories from the student and scores them with
+the teacher under the reverse KL (Gu et al., 2023).
+The explicit forms of both terms are given in Ap-
+pendix B.2. We also ablate </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>All selectors are trained from a shared pool of men-
+tions, each with its gold entity e∗ and candidate
+set; a base reranker scores the candidates and the
+top k are kept as the shortlist C(k), shuffled to
+remove position bias. From this pool we derive
+the training set. Forreranking, we flatten each
+shortlist into k binary examples (positive iff the
+candidate is e∗); fordirect selection, each exam-
+ple is a (context, shortlist, gold-index) tuple. For
+the TTS paradigms, we roll out nout completions
+per mention and filter them by correctness. Both
+distillation variants share the same mention filter.
+Off-policy distillation then trains on those teacher
+traces directly; on-policy distillation instead rolls
+out the student on the same mentions and scores
+it with the teacher.RLVRkeeps mentions whose
+student success rate lies within a band [pmin, pmax],
+discarding the trivially easy and the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We experiment with theQwen3-0.6B,Qwen3-1.7B,
+Qwen3-4B models (Yang et al., 2025), the
+Qwen3-Reranker-0.6B and Qwen3-Reranker-4B
+reranker variants (Zhang et al., 2025) 5 and
+the gemma-4-E2B-it and gemma-4-E4B-it mod-
+els (Team et al., 2026), spanning two model fami-
+lies. In the results that follow, we group all of those
+models into three 0.6B, 1.7-2B and 4B groups for
+fair comparison. We use thegemma-4-26B-A4B-it
+model as a teacher for distillation6 (see Appendix G
+for additional results). We used the trl7 library
+for training andvllm8 for inference. We trained all
+models using LoRA (Hu et al., 2021) and report
+training parameters in Appendix C and compute in
+5No 1.7B variant available.
+6Here, for Qwen students, off-policy distillation reduces
+to SFT on the gemma teacher&#x27;s completions.
+7https://github.com/huggingface/trl
+8https://github.com/vllm-project/vllm</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>BenchmarkZELDA (Milich and Akbik, 2023)
+groups established Wikipedia-based ED bench-
+marks. It aims at allowing for a fair comparison
+of supervised methods by mapping all mentions to
+the same Wikidata KB and by providing a common
+Wikipedia-based train set and candidate dictionary
+to be used across benchmarks and methods.
+Configuration.We use the provided candidates
+and entity descriptions, and accuracy as the eval-
+uation metric. We build our training pool from
+the ZELDA Wikipedia training split, which pro-
+vides prior-based candidate dictionaries, and derive
+the per-paradigm training sets as described in Sec-
+tion 3.4, using k= 10 for the reranked shortlist and
+nout = 10 rollouts per mention for the reasoning
+paradigms (Appendix C). We additionally report
+results for the baselines from Févry et al. (2020);
+Yamada et al. (2022); De Cao et al. (2021); Wang
+et al. (2024); Milich and Akbik </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(2023).
+Results.Results are reported in Table 2. All
+trained configurations at 1.7B and above match or
+outperform FusionED, and the best 4B configura-
+tions exceed LELA with our 26B teacher. Reason-
+ing does not pay off in this setting: with abundant
+in-domain supervision, pointwise reranking is the
+best configuration at 4B. Reasoning only leads at
+the 0.6B scale, and on the adversarialShadowlinks-
+Shadowand-Topsplits where mention priors are
+deliberately misleading; two symptoms of the same
+condition, reasoning paying off only where the
+pointwise stage is itself unreliable (see Section 4.5).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark.ZESHEL (Logeswaran et al., 2019)
+is a benchmark for evaluating ED methods in a
+zero-shot setting, built from Wikia9, a Wikipedia-
+like Web site for subjects such as fictional universes
+or sports. ZESHEL consists of 8 Wikia domains
+for training, 4 for validation, and 4 for testing. The
+test has a total of 10,000 mentions. For each men-
+tion, the dataset provides 64 candidates retrieved by
+BM25. Entities correspond to Wikia pages, where
+the entity name is the title of the page and the entity
+description is its content. The candidate retrieval
+has a recall of 68% on the test set.
+Configuration.Following previous work (Lo-
+geswaran et al., 2019; Xu et al., 2023; Li et al.,
+2022), we consider thenormalized accuracyas the
+evaluation metric on ZESHEL, which is defined as
+the accuracy on the subset of mentions for which
+the correct entity is among the candidates. We
+use the provided </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model AIDA Twki R-Post R-Cmnt W-CWEB W-Wiki S-Tail S-Shdw S-Top Avg
+Baselines
+FusionED 80.1 81.4 93.9 92.3 73.6 89.0 98.3 41.5 57.9 78.7
+LELA w/
+gemma-4-26B-A4B 86.9±1.0 80.8±2.6 88.5±2.4 87.6±2.6 71.9±0.8 88.2±0.8 97.2±1.1 50.6±3.3 67.8±3.1 80.0±0.7
+Qwen3-0.6B72.6 ±1.3 73.3±3.0 74.0±3.3 72.1±3.5 58.7±0.9 76.5±1.0 97.1±1.1 43.5±3.2 60.0±3.2 69.7±0.8
+Qwen3-1.7B82.2 ±1.1 77.3±2.8 84.4±2.7 83.9±2.9 63.8±0.9 82.8±0.9 97.1±1.1 44.8±3.2 62.2±3.2 75.4±0.8
+Qwen3-4B84.0 ±1.1 77.3±2.8 82.9±2.8 82.5±3.0 66.3±0.9 85.1±0.9 97.1±1.1 48.2±3.3 65.0±3.1 76.5±0.5
+Pointwise Reranking &amp; Direct Selection
+Qwen3-Rerank-0.6B81.6 ±1.1 81.5±2.6 95.3±1.6 92.6±2.0 73.7±0.8 87.7±0.8 97.3±1.1 41.6±3.2 56.8±3.2 78.7±0.7
+Qwen3-Rerank-4B86.9 ±1.0 82.3±2.6 94.9±1.6 94.7±1.8 75.0±0.8 90.3±0.7 97.2±1.1 44.1±3.2 63.9±3.1 81.0±0.7
+Qwen3-0.6B79.1 ±1.2 78.4±2.8 89.8±2.3 88.1±2.5 69.2±0.9 87.0±0.8 97.2±1.1 41.9±3.2 57.2±3.2 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>76.4±0.7
+Qwen3-1.7B84.2 ±1.1 80.5±2.7 91.6±2.1 90.1±2.3 71.1±0.9 88.7±0.8 97.2±1.1 43.8±3.2 61.0±3.2 78.7±0.7
+Qwen3-4B84.7 ±1.1 81.4±2.6 90.6±2.2 90.3±2.3 72.6±0.8 88.9±0.8 97.2±1.1 46.2±3.3 63.8±3.1 79.5±0.7
+Selection (Test Time Scaling)
+RLVR
+Qwen3-0.6B82.3 ±1.1 80.2±2.7 93.5±1.8 93.3±2.0 72.3±0.8 82.5±0.9 97.1±1.1 40.7±3.2 58.0±3.2 77.8±0.7
+Qwen3-1.7B86.4 ±1.0 82.7±2.5 93.0±1.9 94.7±1.8 73.7±0.8 87.7±0.8 97.1±1.1 42.8±3.2 59.9±3.2 79.8±0.7
+Qwen3-4B86.7 ±1.0 81.4±2.6 91.5±2.1 91.5±2.2 73.8±0.8 88.6±0.8 97.3±1.1 47.9±3.3 65.8±3.1 80.5±0.7
+On-Policy Distillation
+gemma-4-E2B-it85.8 ±1.0 83.0±2.5 92.0±2.0 92.6±2.0 73.5±0.8 87.0±0.8 97.2±1.1 44.3±3.2 60.7±3.2 79.6±0.7
+gemma-4-E4B-it87.3 ±1.0 81.9±2.6 88.8±2.3 90.4±2.3 73.0±0.8 88.4±0.8 97.2±1.1 48.1±3.3 65.3±3.1 80.1±0.7
+Off-Policy Distillation
+Qwen3-0.6B86.1 ±1.0 80.5±2.7 92.6±1.9 91.9±2.1 73.7±0.8 87.9±0.8 97.2±1.1 44.3±3.2 60.1±3.2 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>79.4±0.7
+gemma-4-E2B-it86.7 ±1.0 81.2±2.6 91.9±2.0 91.5±2.2 73.0±0.8 87.9±0.8 97.3±1.1 45.2±3.3 61.6±3.2 79.6±0.7
+gemma-4-E4B-it87.5 ±1.0 81.7±2.6 89.6±2.3 90.1±2.3 73.6±0.8 88.6±0.8 97.2±1.1 49.6±3.3 65.7±3.1 80.4±0.7
+Table 2: ZELDA accuracy.Bold: best within size group; underline: not significantly worse (Holm-corrected
+α=0.05; paired McNemar per dataset, document-level paired randomization for Avg; baselines excluded). Addi-
+tional results: Table 12a, Appendix G.
+We reuse the checkpoints from Section 4.2 and eval-
+uate them directly on the test domains, matching
+the true zero-shot setting.
+Results.Results are reported in Table 3 (per-
+category results in Appendix H). On ZESHEL,
+prompted small backbones collapse under domain
+shift, and training is what makes them viable at
+all. The classical ordering then reverses: off-policy
+distillation is best in every size group, and at 4B </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>it
+alone breaks away from the cluster of other variants,
+coming within about a point of the 26B teacher it
+distills from. RLVR transfers particularly poorly
+at 0.6B, falling below direct selection. Where the
+classical setting made reasoning optional, domain
+shift makes its training recipe consequential. Addi-
+tional true zero-shot results on biomedical acronym
+disambiguation (GLADIS; Chen et al., 2023a) are
+reported in Appendix I: the same ordering holds,
+with off-policy distillation best in every size group.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Benchmark.We evaluate on the four ZESHEL
+test domains, as for the true zero-shot setting.
+Configuration.For each of the four domains, we
+sample 100 mentions for training and test on the
+remaining ones, following Li et al. (2022). Of
+the 100, we hold out 10 for validation. We fine-
+tune a separate model per domain, initialized from
+the corresponding Wikipedia checkpoint of Sec-
+tion 4.2, and train for more epochs than in the
+classical setting (see Appendix C) given the small
+mention sets. For the TTS paradigms the initializa-
+tion is the off-policy-distilled checkpoint, follow-
+ing the standard two-stage LLM-reasoning training
+recipe (Guo et al., 2025). The listwise paradigms
+consume shortlists from the unadapted ZELDA
+reranker (Section 4.2).
+Results.Results are reported in Table 4. Limited
+in-domain supervision reverses the picture once
+more: RLVR, which transferred worst under </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>shift,
+is now the best in every group. The reason is a
+ceiling. The distillation variants converge to the
+teacher, whereas RLVR is the one recipe to exceed
+a 26B model that is itself zero-shot. The pointwise
+stage recovers as well, gaining more from adapta-
+tion at 4B than any selection paradigm. Distilling
+from a 31B teacher in-domain does not improve the
+Method F. Realms Lego Star Trek YuGiOh Macro Acc.
+Baselines
+BLINK (Wu et al., 2020) 84.11 74.45 72.22 66.30 74.27
+LELA (Haffoudhi et al., 2026b)
+w/gemma-4-26B-A4B-it 90.29±1.84 83.76±2.32 80.93±1.46 84.75±1.56 84.93±0.91
+w/Qwen3-0.6B10.01 ±1.86 9.66±1.86 17.13±1.40 13.88±1.50 12.67±0.83
+w/Qwen3-1.7B36.64 ±2.99 26.21±2.77 35.91±1.78 29.57±1.98 32.08±1.22
+w/Qwen3-4B80.08 ±2.48 67.73±2.94 65.03±1.77 58.26±2.13 67.78±1.18
+Pointwise Reranking
+Qwen3-Reranker-0.6B77.60 ±2.59 61.40±3.06 65.03±1.77 59.81±2.12 65.96±1.22
+Qwen3-Reranker-4B84.50 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TTS: RLVR
+Qwen3-0.6B56.80 ±3.08 41.68±3.10 49.66±1.86 44.86±2.15 48.25±1.30
+Qwen3-1.7B81.80 ±2.40 70.94±2.86 70.77±1.69 66.15±2.05 72.42±1.15
+Qwen3-4B84.90 ±2.22 73.82±2.77 76.88±1.57 76.18±1.84 77.95±1.07
+TTS: On-Policy Distillation
+gemma-4-E2B-it81.30 ±2.42 66.43±2.97 65.64±1.76 64.00±2.08 69.34±1.18
+gemma-4-E4B-it85.90 ±2.16 74.64±2.74 76.19±1.58 74.67±1.88 77.85±1.07
+TTS: Off-Policy Distillation
+Qwen3-0.6B82.60 ±2.35 70.33±2.87 74.51±1.62 70.92±1.97 74.59±1.13
+gemma-4-E2B-it85.30 ±2.20 74.44±2.74 77.09±1.56 76.04±1.85 78.22±1.07
+gemma-4-E4B-it88.50 ±1.98 81.52±2.44 82.76±1.40 81.98±1.66 83.69±0.95
+Table 3: Normalized accuracy on the test domains of ZESHEL in the true zero-shot setting. The best configuration
+is significantly better than every other in its group. Additional results: Table 12b (Appendix G).
+student (Table 13, Appendix G), suggesting teacher
+capacity is not the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Uncertainty locates disagreement.Reranking
+and reasoning fail on much the same mentions, but
+which system is right when they disagree changes
+across settings (Table 5). In the classical setting,
+reasoning breaks slightly more correct reranker pre-
+dictions than it repairs; under true zero-shot shift,
+it repairs three times as many as it breaks. Writing
+z1 −z 2 for the log-odds gap between the reranker&#x27;s
+top two candidates, disagreement falls steeply as
+this margin grows, while low-margin mentions be-
+come more frequent under shift (Figure 4a,c).
+Domain shift favors reasoning.To distinguish
+changes in uncertainty from changes in which
+paradigm succeeds, we reweight each setting&#x27;s mar-
+gin bins to the classical margin distribution. This
+reduces true-zero-shot disagreement from12.40%
+to 5.40%, but reasoning still repairs about twice
+as many predictions as it breaks. Thus, the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>greater
+frequency of uncertain mentions largely accounts
+for the increased disagreement, but does not fully
+explain its direction (Figure 4b). The margin also
+discriminates reranker correctness more strongly
+than it identifies the correct system when exactly
+one succeeds: AUCcorr ranges from 0.78 to 0.85,
+versus 0.61 to 0.68 for AUCroute (Table 5). Con-
+sistent with this limited routing signal, even test-
+optimized margin routing gains at most 1.1 accu-
+racy points over the better standalone method, and
+only 0.29 under true zero-shot shift. Standardiza-
+tion and routing details are given in Appendix J.
+Gains concentrate in lexical ambiguity.At 4B
+on ZESHEL, off-policy distillation improves over
+pointwise reranking by 8.7 percentage points on
+Multiple Categoriesmentions, compared with 4.0
+onLow Overlapand at most 1.2 on the other cate-
+gories (Appendix H).Multiple </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Categoriesmentions
+match the entity title apart from a disambiguation
+phrase, suggesting that reasoning is particularly
+useful when surface-form matching alone leaves
+the referent ambiguous. It is also the category
+where scaling the reranker buys the least.
+Equal accuracy, unequal cost.Beyond accu-
+racy, the training recipes lead to different output
+distributions (Figure 5). Under RLVR, majority vot-
+ing recovers no more than a single sample: correct
+Method F. Realms Lego Star Trek YuGiOh Macro Acc.
+Pointwise Reranking→Pointwise Reranking
+Qwen3-Reranker-0.6B 81.87±2.49 72.76±2.93 72.28±1.68 74.79±1.91 75.42±1.15
+Qwen3-Reranker-4B 86.97±2.18 83.86±2.42 79.66±1.51 84.58±1.59 83.77±0.98
+Direct Selection→Direct Selection
+Qwen3-0.6B 82.74±2.45 70.63±2.99 69.31±1.73 73.88±1.93 74.14±1.16
+Qwen3-1.7B 84.15±2.36 73.32±2.91 74.08±1.65 74.59±1.91 76.53±1.13
+Qwen3-4B 85.67±2.27 82.40±2.50 77.57±1.57 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pays for this with far longer traces that lengthen
+as training proceeds, in all three settings, and at 2B
+degrade on-policy accuracy (Appendix L).
+Adaptation at the cost of forgetting.Domain
+adaptation comes with a caveat that per-domain
+accuracy cannot show. Adapting with in-domain
+RLVR degrades source-domain accuracy on AIDA
+by 2.0 to 5.8 percentage points, whereas both dis-
+tillation variants limit the loss to at most 1.4 points
+(Table 17, Appendix M). The recipe that best ex-
+ploits target supervision is thus the one that spe-
+Trajectory source Forward KL Reverse KL
+(β= 0) (β= 1)
+Teacher (λ= 0) 83.69 82.68
+Student (λ= 1) 83.76 77.85
+Table 6: Macro normalized accuracy on true-zero-shot
+ZESHEL, crossing trajectory source and KL direction.
+cializes into it. Where a single model must serve
+several domains, distillation is the safer adaptation
+step even where RLVR scores higher on the </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>No single paradigm dominates, and the setting
+taxonomy alone does not say which one to use.
+Reranker uncertainty is a second, partly inde-
+pendent axis: it locates the mentions where the
+paradigms diverge (examples in Appendix N),
+while the setting decides which of them is right
+there. That uncertainty has a lexical counterpart
+in ZESHEL&#x27;s mention categories, and comple-
+ments the established setting taxonomy and entity-
+frequency strata (De Cao et al., 2021) as an axis
+along which to compare ED systems.
+For training, off-policy distillation transfers bet-
+ter than RLVR under shift, whereas RLVR leads
+in few-shot adaptation by specializing to the target
+domain. On ED at this scale, the familiar SFT-
+memorizes / RL-generalizes reading (Chu et al.,
+2025) runs the wrong way.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scale and model coverage.Our study spans 0.6–
+4B backbones from two model families (Qwen3
+and Gemma-4), distilled from 26–31B teachers.
+The recommendations we draw are specific to this
+range: we cannot say whether the paradigm order-
+ing we observe holds for 8B+ students, different
+LLM-based rerankers, or whether it is stable across
+architectures we did not test. Nonetheless, our
+scale selection remains aligned with the typical
+sizes of rerankers, with larger model sizes being
+mostly limited to generative paradigms.
+Benchmarks and shift.We evaluate on English
+only, with domain shift instantiated by ZESHEL&#x27;s
+Wikia domains. While evaluation was conducted
+on four distinct domains, these are fictional uni-
+verses with small, self-contained KBs, which is one
+particular kind of shift; whether our true zero-shot
+conclusions transfer to shifts of a different charac-
+ter remains open. Results on </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>biomedical acronym
+disambiguation, which shifts both domain and task,
+suggest that the paradigm ordering does.
+10https://github.com/samyhaff/ed-study
+11https://hf.co/collections/samyhaff/ed-study
+Coverage of the training design space.Our
+main comparison covers two GKD endpoints, sup-
+plemented by a 2×2 ablation; intermediate settings
+remain unexplored. RLVR is represented by GRPO
+alone, and all runs use LoRA rather than full fine-
+tuning. Hyperparameters were held fixed across
+paradigms for comparability rather than tuned per
+paradigm, which may not favor each equally.
+Statistical scope.Each configuration corre-
+sponds to a single training run, so variance across
+seeds and data orderings is not quantified. The
+claims we draw, however, are orderings that repro-
+duce across three model sizes, two model families,
+and independent domains, rather than differences
+between individual runs; the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per-domain results on
+ZESHEL, the results on GLADIS and the cross-
+family replication each constitute an independent
+instantiation. Multi-seed replication of the full grid
+would multiply the training compute several-fold.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +574,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

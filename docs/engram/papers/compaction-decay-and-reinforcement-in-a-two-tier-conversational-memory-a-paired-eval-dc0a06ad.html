@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/compaction-decay-and-reinforcement-in-a-two-tier-conversational-memory-a-paired-eval-2b42c48f.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Compaction, decay and reinforcement in a two-tier conversational memory: a paired evaluation against retrieval-augmented generation</h1>
           <p class="hero-copy">Osamudiamen Edogun, Joshua Obigwe, Irfan Mehmood</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,308 @@
             <p>A conversational agent that remembers has to decide what to keep. Retrieval-augmented generation keeps the transcript and searches it; the alternative is to compact each turn into atomic facts and search those. We compare the two on LoCoMo, with both arms answering all 1,985 questions in one window, against the same...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This paper presents an exemplary paired experimental framework that rigorously tests LLM memory mechanisms, disconfirms several candidate architectural additions with powered negative results, and independently validates judge rulings against string-level overlap metrics.</p>
+      <p>The authors clearly acknowledge construct validity constraints due to synthetic transcripts in LoCoMo, the common-mode dependence on shared models (DeepSeek-V4-Pro generator and Kimi-K2.6 judge), run drift across non-deterministic hosted APIs, and sample size bounds across the ten synthetic dialogues.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:17:55.010265+00:00.</p>
+        <p>Coverage: 55692 of 55692 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A conversational agent that remembers has to decide what to keep. Retrieval-augmented generation
+keeps the transcript and searches it; the alternative is to compact each turn into atomic facts and
+search those. We compare the two on LoCoMo (Maharana et al., 2024), with both arms answering all
+1,985 questions in one window, against the same stores, with the same generator and judge, and both
+predictions on one row, which licenses McNemar&#x27;s exact test on the 512 questions where they disagree
+(McNemar, 1947; Dietterich, 1998).
+On the four categories comparable work reports, compaction scores 71.4 per cent against 64.6, a lead
+of 6.8 points (p = 5.5e-08) at 34 per cent fewer prompt tokens. On all five, including the adversarial
+set comparable work drops, the lead falls to 2.0 and stops being significant, because the baseline leads
+adversarial by 14.6.
+That loss has a structure. Our lead </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>falls as the reference answer demands more source wording, 9.6
+points ahead at one or two reference words and 3.1 behind past eight, with token overlap moving the
+same way, so the judge is not the cause. Compaction keeps what a fact asserts and discards how it was
+said, so it wins where the answer is a value and loses where it is a phrasing. We also report four negative
+results with their power calculations.
+Keywords: conversational memory, retrieval-augmented generation, agent memory, paired evaluation,
+McNemar&#x27;s test, context economy</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which cannot support a paired test and here
+discards most of the resolution: the arms agree on
+1,473 of 1,985 questions, so a test on the totals tests
+the wrong quantity. We ran both arms in one window
+against the same persisted stores, with the same gen-
+erator and judge, and wrote both predictions to one
+row, so every comparison below is McNemar&#x27;s exact
+test on the discordant pairs.
+We contribute the protocol, a measured account of
+what compaction buys and costs at 34 per cent lower
+context spend, the finding that the advantage falls
+with reference-answer length and reverses past eight
+words, four negative results with the power calcula-
+tions that make them negative rather than merely un-
+observed, and a correction to a latency claim we made
+from unpaired runs. The per-question predictions of
+both arms are released, so every figure here can be
+recomputed without an API </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both arms answered every question inside a single
+window. For each question the harness retrieved with
+our arm, generated, retrieved with the baseline, gen-
+erated, and wrote both predictions, both context sizes
+and both latencies to one row, which the judge then
+scored.
+Three details make the pairing sound. Stores are
+never written in place: the benchmark opens them
+through a read-only wrapper that clears the pending-
+reinforcement buffer before closing, so a pass leaves
+the store byte-identical. Without this, question 900
+would be answered against a store that questions 1 to
+899 had modified, and a rerun would not reproduce.
+Both arms see the same store state, since they are in-
+vokedbacktobackononequestion, sothereisnodrift
+in model version, provider throttling or index state
+between them; throttling was recorded per call and
+was zero for both. And both predictions are judged
+in the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>same call sequence with the arms unlabelled,
+because a judge that scores one arm on Monday and
+the other on Thursday is measuring the judge as much
+as the arms (Zheng et al., 2023).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A model judge marks each prediction against the ref-
+erence as correct or incorrect. Judge-based scoring is
+standard on this benchmark and carries known biases,
+verbosity among them (Zheng et al., 2023). Three
+choices reduce the exposure. Both arms receive the
+same answer-format instruction, so neither is system-
+atically more verbose: median prediction length is 20
+characters for both and the ninetieth percentile 50
+against 51. Both are judged in the same call sequence
+with the arms unlabelled. And Section 5.3 repeats the
+central analysis with token-overlap F1 (Rajpurkar et
+al., 2016), which has no model in the loop.
+Accuracy differences are tested with McNemar&#x27;s ex-
+act test, two-sided, on the discordant pairs (McNe-
+mar, 1947), following the standard argument for com-
+paring two learners on one sample (Dietterich, 1998):
+where the arms agree 1,473 times out of 1,985, the
+512 </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>disagreements are the entire evidence. We report
+the exact binomial tail rather than the chi-squared
+4
+T able 1:Paired LoCoMo result, 1,985 questions, both arms in one window against the same stores. Intervals are Wilson
+95 per cent. Discordant counts are questions won and lost. Context is mean retrieved tokens.
+Category n NMAFC RAG Lead Won/lost McNemar p Context
+single-hop 281 50.9 [45.1, 56.7] 45.6 [39.8, 51.4] +5.3 51/36 0.133 980 vs 1,486
+temporal 321 71.7 [66.5, 76.3] 46.1 [40.7, 51.6] +25.5 101/19 1.1e-14 943 vs 1,422
+multi-hop 96 57.3 [47.3, 66.7] 44.8 [35.2, 54.7] +12.5 15/3 0.0075 961 vs 1,410
+open-domain 841 79.8 [76.9, 82.4] 80.3 [77.4, 82.8] -0.5 71/75 0.804 967 vs 1,461
+adversarial 446 35.9 [31.6, 40.4] 50.4 [45.8, 55.1] -14.6 38/103 4.1e-08 960 vs 1,486
+scored (4) 1,539 71.4 [69.1, 73.6] 64.6 [62.2, 66.9] +6.8 238/133 5.5e-08 964 vs 1,454
+all (5) 1,985 63.4 [61.3, 65.5] </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deployment:DeepSeek-V4-Pro
+serves extraction and generation in both arms,
+OpenAI&#x27;stext-embedding-3-small(1,536 dimen-
+sions) serves embeddings in both, andKimi-K2.6
+serves as judge — chosen because it is the only non-
+DeepSeek model family the endpoint serves, so the
+model being scored is not scoring itself. All runs were
+executedbetweenAugustandSeptember2026against
+these deployments. The endpoint sits behind a batch-
+ing proxy, so outputs vary between identical calls even
+at temperature zero; the released per-question pre-
+dictions are therefore the record of the runs, not any
+rerun of them. Retrieved-context size is in tokens,
+approximated as characters divided by four; the ap-
+proximation is crude and applied identically to both
+arms, so what is claimed is the ratio rather than the
+absolute.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The temporal category carries the result. A lead of
+25.5 points on 321 questions, with 101 won and 19
+lost, is larger than the entire scored-four lead and
+survives any reasonable correction for multiple com-
+parisons.
+The cause is in the extractor rather than the re-
+trieval. LoCoMo temporal questions are phrased re-
+latively: &quot;two weekends before 17 July 2023&quot;, &quot;the
+month after she started the new job&quot;. The baseline
+retrieves a chunk containing the relative phrase and
+asks the generator to do the arithmetic at answer
+time, on text that may not contain the anchor date.
+Our extractor does it at write time, once, with the
+session date in hand, and stores an absolute date, so
+the advantage is bought when the fact is written and
+collected at query time.
+The failure mode is visible in the baseline&#x27;s own
+predictions. Asked when a speaker painted a sunrise,
+it answers &quot;last year&quot;; when she </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>made of
+The adversarial category is the loss, and its structure
+is the most useful finding in this paper.
+Our first reading was that it is a refusal problem,
+our arm declining where the baseline attempts an an-
+5
+T able 2:The paired lead as a function of reference-answer length. The split is on the reference, so it is fixed before
+either arm runs.
+Reference length n (all 5) Lead, all 5 p n (scored 4) Lead, scored 4 p
+1 to 2 words 683 +6.0 0.0027 532 +9.6 1.2e-05
+3 to 4 words 498 +0.8 0.781 375 +7.5 0.0023
+5 to 8 words 510 +2.5 0.305 404 +8.2 0.0017
+9 or more words 294 -6.1 0.057 228 -3.1 0.410
+WR WR WR RUPRUH
+ZRUGVLQWKHUHIHUHQFHDQVZHU
 
-        <ul></ul>
+
+
+
+
+
+
+
+10$)&amp;OHDGRYHU5$*SRLQWV</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>overlap with the reference on those
+85 is 0.129 for us and 0.765 for the baseline. We are
+not failing to answer; we are answering in different
+words.
+The structure of that failure is in the length of the
+reference answer. Table 2 and Figure 2 split all 1,985
+questions by how many words the reference contains.
+The lead falls as the reference gets wordier, and
+on the scored four it crosses zero somewhere past
+eight words. Inside the adversarial category alone the
+gradient is steeper: at one or two reference words we
+score 51.0 per cent against 57.6, and at nine or more
+we score 19.7 against 36.4.
+The right panel of Figure 2 gives an independent
+check with no judge in it. Mean token-overlap F1
+(Rajpurkar et al., 2016) favours our arm on temporal
+(0.620 against 0.446) and multi-hop (0.365 against
+0.239), ties on single-hop, and favours the baseline on
+adversarial (0.340 against 0.443). The </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>judge and the
+overlap metric agree, so the pattern is not a judging
+artefact.
+The mechanism follows from what compaction
+does. Extraction preserves the assertion and discards
+the phrasing, so when the reference is a value, a date,
+a name, a place, our representation holds exactly that
+value while the baseline has to find it inside a chunk;
+when the reference is a phrasing, the baseline holds it
+verbatim and can echo it while our arm reconstructs it
+from a summary that deleted the words. Asked what
+a speaker was excited about in her adoption process,
+against a reference of &quot;creating a family for kids who
+need one&quot;, the baseline answers &quot;making a family for
+kids who need one&quot; and we answer &quot;inspired by her
+friend&#x27;s positive experience&quot;. Both describe the same
+enthusiasm; one shares six words with the reference.
+Appendix D gives eleven further cases, the first the
+filter returned in each </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Four mechanisms were built, measured, and either
+switched off or left unwired. Each cost a paid bench-
+marking run, and each is reported with the sample
+size that makes it a negative result rather than an
+absence of evidence. Appendix E gives the counts
+and p-values.
+Ranking by decay weight, which is what having a
+decay curve was for, costs 5.3 points of answer reach-
+ability whenω ww(d)is added to Equation 3. The
+curve therefore earns its place by controlling what
+is stored rather than by ordering what is retrieved.
+The archival search gate, which consulted the archive
+only when the working tier&#x27;s best score fell below
+a threshold, never usefully fires, and widening the
+archive&#x27;s budget behind it hurts recall, so it was re-
+moved.
+A deterministic list-shape gate, measured paired
+on the 214 questions where it fires, scored 36.4 per
+cent against the shipped setting&#x27;s 36.9 at 1,286 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens
+against968, p=1.0. Itshipsasalibraryfunctionthat
+nothing calls. An earlier reading on 108 questions had
+looked worth +5.6 points, where the minimum detect-
+able effect is 9.4, so it was nine coin flips.
+Two answer-shape clauses in the prompt, both
+aimed at the loss of Section 5.3, cancelled. A short-
+phrase instruction gained 5.4 points on adversarial
+and lost 4.0 on temporal, for 0.0 across 1,984 ques-
+tions; an exact-wording instruction gained 0.2 and
+lost 3.4 across 767. The clause that recovers word-
+iness costs precision at close to the same rate.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The protocol of Section 4.2 was not free, and it
+changed two conclusions. It corrected the latency
+claim, where two unpaired runs had produced means
+differingbyafactorofseveralandthepairedmeasure-
+ment shows the arms indistinguishable through p90;
+the unpaired comparison was measuring provider con-
+ditions on two different days.
+It also made the negative results interpretable.
+Three of the four mechanisms in Section 5.6 look pos-
+itive at small sample sizes, and the list gate looked
+worth +5.6 points on 108 questions. Only a design
+that puts both arms on the same 214 questions, and
+countswinsandlossesratherthantotals, exposesthat
+as noise. The rule we take from it is to avoid sizing
+an experiment on this benchmark below about 800
+questions unless the effect sought is larger than three
+points.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Construct validity. LoCoMo is synthetic, so it may
+not reproduce the interruptions, corrections and topic
+drift of a real transcript. Its adversarial references are
+long paraphrases, and a benchmark whose references
+were short values would report a larger lead for us on
+exactly the same system.
+Internal validity. Both arms share a generator, an
+embedding model and a judge, so a defect in any of
+the three is common-mode and cancels in the paired
+comparison. It does not cancel in the absolute num-
+bers, which should not be compared against published
+figures obtained with different models.
+External validity. Ten conversations is a small pop-
+ulation, though 1,985 questions is not a small sample.
+The per-conversation spread is 17 points wide for our
+arm and 16 for the baseline, so a study on one con-
+versation could report almost anything.
+Statistical validity. We run seven </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>category-level
+tests plus two totals without a family-wise correction.
+Three survive any correction that is not absurd: tem-
+poral, adversarial and the scored-four total, all at p
+below 1e-07. Single-hop at 0.133 and the all-five total
+at 0.085 are reported as undetermined at this sample
+size.
+Reproducibility and scope. Model outputs are not
+deterministic, and cross-run drift here, measured on a
+category-level comparison repeated a week apart, was
+0.040 in accuracy, so effects smaller than about four
+points should not be trusted across runs even where
+the sample size resolves them within one. Ingesting
+the ten conversations costs several hours of paid in-
+ference, so the ablations of Section 5.6 ran against
+already-persisted stores; any effect that would have
+changed what was written at ingestion time is out-
+side what they can see.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compared a compacting two-tier conversational
+memory against transcript retrieval on 1,985 LoCoMo
+questions, both arms in one window against the same
+stores, both predictions on one row. Compaction
+leads by 6.8 points on the four categories comparable
+work reports, at 34 per cent less retrieved context,
+and by 2.0 across all five, which the test does not
+separate from zero.
+The category we lose has a structure that general-
+ises past this benchmark. Our advantage falls as the
+reference demands more source wording, 9.6 points
+ahead at one or two words and 3.1 behind past eight,
+with token overlap moving the same way. Compac-
+tion keeps what was asserted and discards how it was
+said, and that is the whole trade.
+Two directions follow. A router predicting
+reference-answer shape from the question alone could
+pay for hydration only where the gradient says it is
+worth it, and Section 5.4 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gives the price. An extractor
+preserving a short verbatim span alongside each as-
+sertion would attack the loss at its source rather than
+at the prompt, where Section 5.6 shows it cannot be
+attacked.
+The protocol is the part we would most like to see
+adopted: two arms, one window, one row per ques-
+tion, a test on the discordant pairs. It costs one
+benchmarking run instead of two, and it is the dif-
+ference between a result and a pair of numbers.
+Data and code availability
+The per-question predictions of both arms,
+for every run quoted here, are released at
+https://github.com/BigBrown10/nmafc-paper,
+together with every script and JSON file listed in
+Appendix F. Every number in every table can be
+recomputed withpython analysis.pyand every
+figure withpython make_figures.py, using the
+standard library, matplotlib and the released JSON.
+Neither script calls a model or requires an API key.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +374,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models</title>
+  <meta name="description" content="Daily Paper Scout briefing for agentic memory, deep research agents, and memory mechanisms.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main class="page" id="main-content">
+
+        <header class="archive-hero paper-detail-hero">
+          <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
+          <h1>Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models</h1>
+          <p class="hero-copy">Siqi Zhu, Zhanyang Jin, Suozhi Huang, Jiaxuan You</p>
+          <div class="paper-detail-actions">
+            <a class="paper-link" href="https://arxiv.org/abs/2612.25599v1">Open paper</a>
+            <a class="paper-detail-link" href="do-loops-count-as-reasoning-steps-on-the-nature-of-recurrence-in-pretrained-looped-l-b9a40d79.json">Download paper JSON</a>
+          </div>
+        </header>
+        <section class="paper-detail-layout">
+          <section class="detail-panel">
+            <p class="section-kicker">Authors</p>
+            <p>Siqi Zhu, Zhanyang Jin, Suozhi Huang, Jiaxuan You</p>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Publication/date metadata</p>
+            <dl class="detail-metadata">
+              <div><dt>Display date</dt><dd>Published 2026-12-15</dd></div>
+              <div><dt>Publication date</dt><dd>2026-12-15</dd></div>
+              <div><dt>Publication year</dt><dd>2026</dd></div>
+              <div><dt>Publication date source</dt><dd>huggingface</dd></div>
+              <div><dt>Publication date precision</dt><dd>day</dd></div>
+              <div><dt>Publication date confidence</dt><dd>medium</dd></div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Sources</p>
+            <ul><li>Hugging Face Daily Papers</li><li>arXiv</li></ul>
+            <div class="secondary-links"><a href="https://arxiv.org/abs/2612.25599">arXiv</a></div>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Why included</p>
+            <p>Research topics: Foundational advances, LLM training and reasoning</p>
+          </section>
+
+          <section class="detail-panel wide">
+            <p class="section-kicker">Abstract / summary</p>
+            <p>Looped language models scale test-time computation by repeatedly applying a shared block of Transformer layers. What does each loop compute in a pretrained language model? We examine the next-token predictions and hidden states of open-weight models after each loop and intervene on the hidden states. We find that lo...</p>
+          </section>
+          <section class="detail-panel wide quality-detail-panel">
+      <h2>Passed AI screen</h2>
+      <p>This paper presents a thorough, well-controlled analysis of recurrent computation in transformers, clarifying common misconceptions regarding latent chain-of-thought reasoning with rigorous empirical and mechanistic evidence.</p>
+      <p>The authors clearly acknowledge that their study is restricted to open-weight models and primarily focuses on multi-hop fact lookup and math reasoning, leaving broader reasoning domains to future work.</p>
+      <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
+      <details><summary>Quality evidence and provenance</summary>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:08:30.278565+00:00.</p>
+        <p>Coverage: 61978 of 61978 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Looped language models scale test-time compu-
+tation by repeatedly applying a shared block of
+Transformer layers. What does each loop com-
+pute in a pretrained language model? We exam-
+ine the next-token predictions and hidden states
+of open-weight models after each loop and inter-
+vene on the hidden states. We find that loops do
+not generally correspond one-to-one to reasoning
+steps. A later loop refines an existing prediction
+far more often than it changes it: in every model
+it keeps the top-ranked token and raises its prob-
+ability for 42% to 68% of generated tokens and
+replaces it for 3% to 22%. Gains in reasoning
+accuracy saturate near the default loop count, and
+the most likely next token stabilizes whether the
+hidden state converges, drifts, or cycles. Late
+loops still build representations for later tokens,
+which non-looped models build in their early lay-
+ers. In our </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models
+before the hidden state converges or stabilize while it con-
+tinues to evolve. This leads to our central question:What
+does each loop compute in pretrained looped language
+models?
+To answer this question, we study eight open-weight mod-
+els from five families: Ouro-1.4B &amp; Ouro-2.6B (Zhu
+et al., 2026a), Huginn-0125-3.5B (Huginn) (Geiping et al.,
+2025), Parcae-770M (Parcae) (Prairie et al., 2026), Dory-
+1.0-4B (Dory) (Fishman et al., 2026), and Inkling-2-Mini-
+Base (Inkling-B), Inkling-2-Mini (Inkling-F) &amp; TML-d24-
+varloop-research (Inkling-V) (Thinking Machines Lab,
+2026). We examine predictions and hidden states after each
+loop, intervene on states and individual layer executions,
+and compare scaling the loop count with scaling CoT length.
+In the models studied, loops do not generally </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correspond
+one-to-one to reasoning steps. Our main findings are:
+• Loops predominantly refine existing predictions.In
+every model, a loop refines 42% to 68% of token pre-
+dictions and changes the top-ranked token of 3% to
+22%. Of the math answers that loops correct, at most
+16% first pass through an intermediate result. Later
+loops still read intermediate results, and reasoning ac-
+curacy saturates near the default loop count for short
+and long chains alike.
+• Late loops build representations for subsequent to-
+kens.Even when late loops rarely change the current
+token prediction, they continue to produce representa-
+tions that subsequent tokens attend to, whereas non-
+looped models build them in their early layers.
+• Predictions stabilize under different latent dynam-
+ics.The most likely next token stabilizes within the
+default loop count in six of the eight models while hid-
+den states </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning
+We run all models at their default loop counts T : 4 loops
+for the two Ouro models, 32 for Huginn, 8 for Parcae, 2
+for Dory, and 3 for the three Inkling models. Inkling-B and
+Inkling-F were trained with exactly three loops, Ouro with
+a loss on the output of every loop, and the other four models
+with sampled loop counts, one to five for Inkling-V . Under
+the one-hop-per-loop schedule (Equation (2)), intermediate
+results would appear one loop after another (P1), and ques-
+tions with more steps would need more loops (P2). Models
+answer directly from a fixed prompt, so multi-step reasoning
+should occur within the model&#x27;s latent computation rather
+than through CoT. The tasks are lookups of one to ten hops
+over relations listed in the prompt, 220 chains of two to four
+real-world facts (Zhong et al., 2024), and math word prob-
+lems with two to six solution steps from GSM8K (Cobbe
+et </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1 2 4 8 16 32 64
+Loop
+20
+60
+100Accuracy (%)
+ Random guess
+Hop 2
+Hop 3
+1 2 3 4 5 6 8 10
+Hops
+20
+60
+100Accuracy (%)
+Loops
+1
+2
+3
+5
+10
+1 4 16 64
+Loop
+0
+30
+60
+Accuracy (%)
+2 3 4 2 3 4
+Hops
+0
+30
+60
+Acc. gain (pp)
+1 loop → default Default
+→ 2×
+1 2 4 8 16 32
+Swap after loop
+0
+25
+50
+75
+Switched (%)
+1 2 3
+Loop
+Edit First hop
+Final answerRandom edit
+a Probe, 3-hop lookup b Lookups, Inkling-V
+c Math d Fact chains
+e Subject swap f First-hop edit, Inkling-V
+Ouro-1.4B
+Ouro-2.6B
+Huginn
+Parcae
+Dory
+Inkling-B
+Inkling-F
+Inkling-V
+Figure 3.Later loops read intermediate results, and gains
+in reasoning accuracy saturate near the default loop count.
+(a)Probe accuracy for the second- and third-hop entities.(b)
+Lookup accuracy of Inkling-V by number of hops and loops.(c)
+Math accuracy, with markers at T loops.(d)Accuracy gain from
+one loop to T loops, and the range among models of the change
+from doubling T </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(shaded). Faded models score close to random
+guessing.(e)Two-hop questions whose answer switches when the
+subject states of a paired question are swapped in after a given
+loop.(f)Questions whose first-hop and final answers follow an
+edit of the first-hop entity at loop 1. Grey: a random edit.
+token after each loop (Figure 2a). From loop 2 to loop T ,
+a loop refines 42% to 68% of the token predictions and
+changes the top-1 token of 3% to 22%. In the solutions
+that Inkling-V writes to 663 questions, its two later loops
+still refine 11% and 9% of the predictions when the top-1
+probability must rise by at least five points, and change 4.8%
+and 3.7%. Most of its 16,228 token changes involve lexical
+choices, and 6% involve a number or an arithmetic operator.
+Answers corrected by loops mostly show refinement, and
+few pass through an intermediate result (P1).On the
+714 math questions, loops </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>correct 50 to 452 answers per
+model and 9 in Parcae, each wrong after loop 1 and right
+after loop T (Figure 2b). A stepwise trace, an intermediate
+result before the final answer, appears in 2% to 16% of
+them. In every model, at least four times as many corrected
+answers show refinement. The evidence is strongest in
+Dory and Inkling-V , where the initial preference averages
+10.0 and 8.2 points. It averages about one point in Ouro-
+1.4B and Inkling-B, and its 95% interval includes zero in
+Ouro-2.6B, Huginn, and Inkling-F, so their shares carry
+little evidence. In the hidden state, a linear probe reads the
+second- and third-hop entities of three-hop lookups in the
+same loops (Figure 3a). In Inkling-V both rise together to
+3
+Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models
+66% and 64% after three loops, and in Inkling-F both jump
+from the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>random-guess level to above 85% at the third loop.
+The same probe finds one hop per loop in a small looped
+Transformer trained to take one hop per loop.
+Later loops use intermediate reasoning results.After
+a given loop and every later one, we use activation patch-
+ing (Meng et al., 2023; Biran et al., 2024) to replace the
+subject-token states of a two-hop fact question with those of
+a question that uses the same relations but has a different an-
+swer (Figure 3e). Ouro-2.6B switches to the other answer in
+43% of questions when the swap starts after loop 1, and still
+in 31% when only its final loop computes on the swapped
+states. The three Inkling models show the same gradual
+decline, while in Huginn a swap after loop 1 switches no
+more answers than a swap after the final loop, and Parcae
+and Dory switch at most 11%. Later loops also read the
+result of the first hop, the bridge entity </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Figure 3f). We ask
+Inkling-V who wroteSin Cityand then for the nationality
+of &quot;that entity&quot;, and after loop 1 we add to the states of the
+first question a steering vector (Rimsky et al., 2024) that
+points from the original author to another. The prompts that
+define the vector only name the two authors, so the model
+has to compute the new nationality. At loop 3, the model
+names the new entity in 109 of 176 questions and chooses
+the answer that fits it in 89. A random edit produces 7 and
+18.
+Longer chains need more loops only on in-context
+lookups (P2).On lookups, three loops raise the three-hop
+accuracy of Inkling-V from 32% to 82% and its four-hop
+accuracy from 19%, the random-guess level, to 41% (Fig-
+ure 3b). Fact chains and math questions show no such trend.
+One loop already answers 139 of the 220 fact chains in
+Dory and 126 in Inkling-V , where random guessing gives 44.
+Across </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>models, accuracy gains show no consistent increase
+with the number of hops (Figure 3d). In Ouro-1.4B, Ouro-
+2.6B, Inkling-F, and Inkling-B, the facts of these chains
+gain more when asked alone as one-hop questions (30 to
+65 points) than the chains do (20 to 49), so their loops
+help recall a fact at least as much as they help chain facts.
+Inkling-V is the exception, as its facts gain 5 points and
+its chains 19. Doubling T changes accuracy by −9 to +11
+points, and every 95% interval includes zero (shaded). Math
+accuracy likewise peaks near the default (Figure 3c). In five
+of the six models that answer more than a tenth of the math
+questions, accuracy on four- to six-step solutions comes
+within a point of its peak no later than accuracy on two-step
+solutions. Loops do not generally correspond one-to-one
+to reasoning steps, and Section 6 further explores whether
+loops can replace CoT </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>States Keep Moving
+If the block were contractive (Section 2), the state would
+converge (P3). If convergence were what stabilizes pre-
+dictions, they would settle only once the state is nearly
+at rest (P4), which contraction alone does not imply. To
+see whether the state approaches a fixed point, we run each
+model on 16 prompts for 128 loops and measure therelative
+state change δt (Equation (3)). Each model also writes its
+own answers to math questions, where we measure the rela-
+tive state change and thechange rate, the share of generated
+tokens whose top-1 prediction changes at a loop.
+The state converges, drifts, or cycles (P3).Projected
+on its first two principal components, the mean state of
+each model traces one of three shapes (Figure 4), which the
+relative state change quantifies (Figure 5a). Dory, Parcae,
+and Huginnconvergewithin these 128 loops: their state
+change falls toward </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>zero, and by loop 37 their distance to
+the state at loop 128 is below 1% of what it was at loop 1
+(Figure 5c). The two Ouro modelsdrift: at loop 64 a loop
+still moves their state by more than a tenth of its norm, and
+this distance is still above 90%. Inkling-F approximately
+cycles: it moves by about half its norm or more in every
+loop, yet ends up only 13% of its norm away from where it
+stood three loops earlier. Inkling-V and Inkling-B converge
+in their mean path, while individual positions still move by
+about 8% and 16% per loop.
+Top-1 predictions stabilize within the default loop count
+whether the state converges, drifts, or cycles (P4).In
+six of the eight models, loop T changes the top-1 prediction
+of only 0.5% to 4.0% of tokens (Figure 5b). In that loop the
+state moves by 1% in Parcae, 20% in Ouro-1.4B, and 37% in
+Inkling-V (Figure 5d), and both Ouro states are then farther
+from </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>their state at loop 128 than after loop 1 (Figure 5c), so
+stable predictions do not need a converged state. Inkling-F
+and Inkling-B are less stable, as their third loop still changes
+18% and 23% of tokens. By loop 32 these rates fall to 5%
+and 4%, although each loop still moves the cycling state of
+Inkling-F by 35%. Beyond T loops, the change rate of the
+two Ouro models climbs back to 15% or more at loop 32.
+Small state changes are an unreliable stopping criterion.
+We run all eight models on the 220 fact chains for 128 loops
+and stop each question once the state change has stayed
+below 5% for three consecutive loops (Figure 6a). The rule
+stops every question of Huginn, Parcae, and Dory, yet 157,
+176, and 92 of their answers are still wrong at loop 128. For
+Ouro-2.6B it stops 47 questions between loops 10 and 21.
+Of these, 33 are answered correctly at the stop and 35 at the
+default four </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We call one execution of layer ℓ in loop t acell, and charac-
+terize each cell usingattention entropy,update direction
+(the cosine between its update and its input), andskip ef-
+fect(the loss added when the cell passes its input through
+unchanged). For each measure, we split its variance among
+the T×L cells into parts explained by the layer, by the
+loop, and by their interaction, mt,ℓ =µ+a ℓ +b t +c t,ℓ. A
+layer share near 100% means the same value in every loop.
+For reference, we split three non-looped LLMs, Qwen3-
+1.7B and Qwen3-4B (Yang et al., 2025) and SmolLM2-1.7B
+(Allal et al., 2025), into four depth segments treated like
+loops.
+5
+Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models
+1
+8
+1
+4
+0 50 100
+Ouro-1.4B
+Ouro-2.6B
+Huginn
+Parcae
+Dory
+Inkling-B
+Inkling-F
+Inkling-V
+Qwen3-1.7B
+Qwen3-4B
+SmolLM2-1.7B
+50 100 50 100 0 0.5 1
+0
+50
+90
+Cum. </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>keep their attention entropy and update
+direction in every loop, while their skip effect depends
+on the loop.On a grid of loops by layers, the attention
+entropy of Parcae forms vertical stripes, one shade per layer
+in every loop, whereas the segments of Qwen3-1.7B show
+none (Figure 7a). The first loop alone starts from the prelude
+output. Without it, the layer share exceeds 95% for attention
+entropy and 97% for update direction in the seven models
+with more than two loops, and with it the share stays above
+half (Figure 7b). In the non-looped LLMs, the position of
+a layer inside its segment explains at most 18% for atten-
+tion entropy and a third for update direction. What a cell
+contributes depends on its loop. In the same grid, the skip
+effect of Parcae runs in horizontal bands that cut through
+the stripes, near zero in the first five loops and largest in the
+last. In the looped </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>models, the interaction of layer and loop
+explains 23% to 62% of the variance in skip effect, which
+for Ouro-1.4B reaches the 53% to 68% of the non-looped
+LLMs.
+Late loops build representations for later tokens after
+the current prediction has stabilized.Late layers of non-
+looped LLMs mostly sharpen the current prediction and
+leave little that later tokens read (Csord´as et al., 2025), and
+late loops, which rarely change the top-1 prediction, might
+do the same. We skip a cell only on the first part of a text
+and score the predictions on the rest, so that the added loss
+isolates what the cell leaves for later tokens (Figure 7c). In
+the non-looped references, 90% of the cumulative effect is
+reached by a relative depth of 0.25 to 0.39, and in the looped
+models only by 0.75 to 0.95. The last loop alone accounts
+for 24% to 35% of it in Dory, the two Ouro models, and
+the three Inkling </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>models. We restrict the intervention to
+positions where the last two loops predict the same token.
+Even at these positions, skipping the final loop increases the
+loss on subsequent tokens, particularly in Dory and Ouro.
+Cross-loop connections and the training schedule shape
+the state dynamics.What accounts for the different
+hidden-state dynamics across models? We examine cross-
+loop connections and training schedules.Message gate.
+Each shared layer of Inkling admits a message from its
+previous loop through a learned gate, which in Inkling-F
+drops from about 0.6 to 0.3 at every third loop, in step with
+the cycle, and in Inkling-V stays flat (Figure 8a). When
+we keep the gate of Inkling-F from dropping, the relative
+state change at late loops falls from 68.2% to 30.0% and the
+dips in the loss nearly flatten (Figure 8b), although every
+state still lies closest to where it stood three loops </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>More loops improve accuracy under tight token budgets
+and reduce reasoning length.Inkling-V writes a CoT
+before answering 128 GSM8K questions, and we vary the
+limit on CoT length and the loops per token, which stay
+within the one to five loops of its training (Figure 10a).
+Without a CoT, three loops answer 64 questions, five loops
+56, and one loop 44. Of the 84 questions that one loop
+misses, three loops recover 23 and an unrestricted CoT 78.
+Under a 192-token limit, three loops answer 111 and one
+loop 98. Without a limit, they answer 119 and 120 questions,
+No
+CoT
+In
+CoT
+After
+CoT
+0
+50
+100Accepted (%)
+1 10 100
+Concurrent requests
+−40
+−20
+0</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mem-
+ory under three budgets per model with KV sharing.(e)Accuracy
+by method, as mean and range over the budgets.(f)Throughput
+with both methods, relative to the better individual method. Parcae,
+which solves about 1% of these questions, is left out of (c, e).
+and the model writes 173 CoT tokens per question with three
+loops and 260 with one. The CoT content remains the main
+source of accuracy, as replacing each CoT with as many
+filler tokens (dots) (Pfau et al., 2024) leaves one loop at 43
+correct answers and three loops at 65. A longer CoT also
+gives the better trade-off between accuracy and compute,
+which we count in FLOPs summed over all tokens of a
+question (Figure 10b). Of the ten settings with three or five
+loops, nine are matched or beaten by a one-loop setting that
+costs fewer FLOPs. The exception is three loops without a
+CoT, with 64 questions at 0.94 TFLOPs against 51 for </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the
+best cheaper one-loop setting. At 1.87 TFLOPs, one loop
+without a limit answers 120 questions and five loops under
+a 32-token limit 67.
+Early-loop drafts reduce latency at low concurrency.
+If later loops mostly confirm what an early loop favors,
+the coda can read a draft token from that loop for the re-
+maining loops to verify, which is self-speculative decoding
+(Leviathan et al., 2023; Elhoushi et al., 2024; Cho et al.,
+2026; Zhu et al., 2026b) (Figure 9). Theacceptanceof
+a loop-1 draft, the probability mass its output distribution
+shares with that at T loops, is 93% to 99% for the final result
+in Ouro, Dory, and Inkling-V when a reference solution pre-
+cedes it, and 35% to 81% when the model answers directly
+(Figure 11a). We serve all eight models at constant concur-
+rency, each request writing a GSM8K solution. Drafts are
+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models
+read at loop ⌈T /2⌉and verified at loop T , which confirms
+92% to 98%. For a single request, the median time per
+output token (TPOT) falls by 8% to 37% (Figure 11b). At
+the largest concurrency that fits in 120 GiB with and with-
+out speculative decoding, it falls by 2% to 8% for Huginn
+and the two Ouro models, and Dory, Parcae, and the three
+Inkling models become 6% to 12% slower. Speculative de-
+coding removes no computation and costs throughput once
+requests saturate the GPU (Li &amp; Lu, 2026).
+Sharing the KV cache of a later loop raises throughput
+under a memory limit.A looped model stores keys and
+values (KV) for every loop at every position, and sharing the
+cache of the last loop has been proposed to shrink it (Geiping
+et al., 2025; Zhu et al., 2026a; Lu et al., 2026). Each model
+writes </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its own solutions to 128 GSM8K questions with every
+position running all loops, but later tokens read only one
+loop&#x27;s cache at earlier positions (Figure 11c). The first
+loop&#x27;s cache costs 5 to 48 points of accuracy, so an early
+loop that already holds the final prediction of most tokens
+has not yet written what later tokens read (Figure 7c). In
+every model, the cache of some later loop loses at most 3.1
+points, and the last loop is not always the best source, as
+both Ouro models lose a single question with the loop-2
+cache but 9 and 8 with that of loop 4. In serving, generated
+tokens keep the cache of one such loop. With each method
+at its best concurrency under the same memory budget,
+sharing raises throughput by 2% to 32% in 23 of the 24
+combinations of model and memory budget (Figure 11d).
+On 512 other GSM8K questions, averaged over the budgets,
+sharing changes accuracy by −3.8 to </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this paper we investigated what loops compute in pre-
+trained looped language models and whether they can re-
+place CoT. Loops do not generally correspond one-to-one
+to reasoning steps, and longer chains need more loops only
+on in-context lookups. A loop refines an existing predic-
+tion far more often than it changes it, and later loops read
+intermediate results while they refine. Predictions stabilize
+under different latent dynamics, and late loops keep build-
+ing representations for later tokens. Loops can shorten a
+CoT, and at matched compute a longer CoT is more accu-
+rate. This motivates allocating the loop and token budget
+jointly, drafting tokens from early loops, and sharing the KV
+cache of one later loop. Our study is limited to open-weight
+models. The reasoning tasks are multi-hop fact questions
+and math problems, and other domains remain to be tested.
+Future work could </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1.Models and loop configurations used in our experiments. Layer counts are listed as before / within / after the loop. The three
+Inkling models use sparse MoE with 8 of 128 experts activated per token, accounting for 24.5B of their 26.4B total parameters across
+all experts. Inkling-B is the model before the post-training that gave Inkling-F, and Inkling-V runs at the three loops of its released
+configuration.
+Name Open-weight model Parameters Layers (before / loop / after) Hidden size Default loops Layer executions
+Ouro-1.4Bouro-1.4b1.4B 0 / 24 / 0 2048 4 96
+Ouro-2.6Bouro-2.6b2.6B 0 / 48 / 0 2048 4 192
+Huginnhuginn-01253.5B 2 / 4 / 2 5280 32 132
+Parcaeparcae-770m0.77B 6 / 6 / 6 1280 8 60
+Dorydory1.0-4b-bf164.0B 8 / 20 / 8 2560 2 56
+Inkling-Binkling-2-mini-base26.4B (MoE) 6 / 12 / 6 2304 3 48
+Inkling-Finkling-2-mini26.4B (MoE) 6 / 12 / 6 2304 3 </blockquote></details></li></ul>
+      </details>
+      <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
+    </section>
+          <section class="detail-panel wide structured-card-panel">
+            <p class="section-kicker">Structured research card</p>
+            <dl class="detail-metadata structured-card-fields">
+            <div>
+              <dt>Research categories</dt>
+              <dd>Foundational advances, LLM training and reasoning</dd>
+              <dd class="structured-provenance">Provenance: topic classifier</dd>
+            </div>
+
+            <div>
+              <dt>Research relevance</dt>
+              <dd>Research topics: Foundational advances, LLM training and reasoning</dd>
+              <dd class="structured-provenance">Confidence: medium · Provenance: rule</dd>
+            </div>
+
+            <div>
+              <dt>Limitations / uncertainty</dt>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
+              <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
+            </div>
+            </dl>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Review metadata</p>
+            <ul>
+              <li>Decision: Highly relevant</li>
+              <li>Internal screening score: 99/100</li>
+              <li>Screening category: Foundational advances, LLM training and reasoning</li>
+              <li>Tags: Foundational advances, LLM training and reasoning</li>
+            </ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Provenance</p>
+            <ul><li>Metadata sources: huggingface, arxiv</li><li>Latest revision / source update: unknown</li><li>Publication date source: huggingface</li><li>Publication date precision: day</li><li>Publication date confidence: medium</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-17 10:53:08</li><li>Last seen by Paper Scout: 2026-12-17 10:54:07</li></ul>
+            <ul><li>arXiv: 2612.25599</li><li>Hugging Face Daily Papers IDs: 2612.25599</li><li>arXiv IDs: 2612.25599</li></ul>
+          </section>
+          <section class="detail-panel">
+            <p class="section-kicker">Exports</p>
+            <p><a href="do-loops-count-as-reasoning-steps-on-the-nature-of-recurrence-in-pretrained-looped-l-b9a40d79.json">Download paper JSON</a></p>
+            <details class="paper-more">
+              <summary>Citation text</summary>
+              <p>Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models. Siqi Zhu, Zhanyang Jin, Suozhi Huang, Jiaxuan You. 2026-12-15. https://arxiv.org/abs/2612.25599v1</p>
+            </details>
+          </section>
+        </section>
+
+  </main>
+</body>
+</html>

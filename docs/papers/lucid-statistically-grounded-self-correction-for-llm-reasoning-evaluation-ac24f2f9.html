@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>LUCID: Statistically Grounded Self-Correction for LLM Reasoning Evaluation</h1>
           <p class="hero-copy">Satiyabooshan Murugaboopathy, Adel Daoud, Connor T. Jerzak</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,528 @@
             <p>Cheap language-model raters grade chain-of-thought reasoning at scale, yet systematic step-rating errors can skew reasoning audits and solution rankings. We introduce LUCID (Loop for Unbiased Calibration via Inference-time Diagnosis), which pairs prompt self-correction with Design-based Supervised Learning (DSL). Wi...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>This work makes a clear, well-scoped, and statistically rigorous contribution to addressing LLM evaluator bias and reasoning verification without requiring parameter updates. The evaluation is methodologically sound, claims are carefully qualified, and limitations are properly addressed.</p>
+      <p>The limitations are explicitly analyzed: prompt feedback loosens conservative decision thresholds without boosting intrinsic class-balanced separation, depends on human reference quality, and exhibits diminishing returns for regression estimation at very large sample sizes.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:26:50.513504+00:00.</p>
+        <p>Coverage: 115572 of 115572 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cheap language-model raters grade chain-
+of-thought reasoning at scale, yet systematic
+step-rating errors can skew reasoning au-
+dits and solution rankings. We introduce
+LUCID(Loop forUnbiasedCalibration via
+Inference-timeDiagnosis), which pairs prompt
+self-correction with Design-based Supervised
+Learning (DSL). Without retraining or weight
+access, LUCIDcalibrates binary step ratings
+by aligning predicted and expert soundness
+rates. From a small expert-labeled set, LUCID
+summarizes rater bias in plain text and prompts
+the rater to re-grade unseen steps. For example,
+on PRM800K, GPT-5-mini grades too strictly,
+under-rating computation, verification, and
+late-trace steps most acutely. In one pass,
+LUCIDshrinks GPT-5-mini&#x27;s calibration gap
+from 7.8 to 0.9 percentage points in absolute
+predicted–expert rate difference. LUCIDalso
+halves false alarms (sound steps rated unsound)
+and lifts </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>error-detection F1,− by 32%, where
+F1,− measures F1 on unsound steps. LU-
+CIDretains these gains with 1,000 diagnostic
+steps or overall-gap feedback alone. The loop
+also transfers across models and domains:
+it applies GPT-5-mini&#x27;s bias profile to lift
+GLM-5.2&#x27;s PRM800K accuracy, and it narrows
+calibration gaps for overly strict but capable
+raters across math, science, web, and logic
+benchmarks. Because prompt feedback shifts
+thresholds without improving class-balanced
+discrimination (balanced-class sound/unsound
+separation), LUCIDfilters re-grading with pre-
+/post-checks that skip already calibrated raters
+and roll back ineffective passes. Finally, we
+reuse that expert set with raw corpus ratings in
+DSL for calibration and regression debiasing,
+and apply DSL to pair-labeled steps for sound-
+step transitions. DSL&#x27;s out-of-fold (cross-fitted)
+soundness probabilities lift best-of-K </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Flips false alarm (×→✓), catches true errors
+Post-check(freshV):| ˆδ(1)V |&lt;|ˆδ(0)V |?
+if yes, pass→keep ˆY (1); if no, fail→revert ˆY (0)
+if yes, pass
+(b) Calibration gap vs. unsound-step detection
+0 2 4 6 8 10
+Calibration gap| ˆδE |(pp,←better)
+0
+.05
+.10
+.15
+.20
+Error detectionF 1,− (→better)
+Uncorrected
+7.8pp,0.146
+LUCID(1 round)
+0.9pp (8.7×),0.192(+32%)
+Global threshold
+Post-hoc type flips
+Platt / log. reg.
+Figure 1:LUCIDoverview. (a)From expert-labeled steps D, LUCIDdiagnoses evaluator bias (overall ˆδD, per-type
+ˆδD,c, position correlation r) and feeds it back for one re-rating pass ( ˆY (0)i → ˆY (1)i ), with guards: a pre-check
+(cluster-robust SE) skips calibrated raters, and a post-check on fresh expert-labeled validation set V reverts non-
+improving passes. DSL reuses D for cross-fitted calibration ( ˆµi) and doubly-robust regression debiasing ( eYi).
+(b)On PRM800K (eval set E, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>neval=1,000), non-LLM baselines (dashed: global rate shift, random per-type flips,
+Platt/logistic regression; Section 5.1, Table 28) either cut the calibration gap |ˆδE |=|E| −1 Pi∈E ( ˆYi −Y i) at
+the cost of F1,− (F1 on unsound Yi=0) or collapse to always-sound ( ˆYi: rater; Yi: expert). LUCID(solid green)
+re-grades step content to improve both (8.7×smaller gap,+32%F 1,−).
+labeling?
+We introduce LUCID(Loop forUnbiased
+Calibration viaInference-timeDiagnosis). From
+expert-labeled steps, LUCIDsummarizes where the
+rater errs, appends that summary to the grading in-
+structions, and prompts the rater to re-grade unseen
+steps (Figure 1a). On PRM800K (Lightman et al.,
+2024) (human step-level math labels), one LUCID
+pass shrinks GPT-5-mini&#x27;s marginal calibration gap
+(|predicted−expert soundness rate| ) 8.7-fold and
+raises unsound-step detection (F1,−, the F1 score
+on unsound steps) by 32%. </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>design a closed-loop procedure that diagnoses
+rater bias from expert labels, converts it into
+plain-text feedback, and prompts the rater
+to re-grade. On PRM800K, one pass cuts
+the calibration gap from 7.8pp to 0.9pp and
+raises F1,− by 32% without retraining. Un-
+like prior heuristic-critique methods, LUCID
+grounds feedback in expert-labeled bias diag-
+nosis, pairs re-grading with DSL debiasing,
+and guards deployment with pre-/post-checks
+that verify significant initial bias and roll back
+ineffective passes (Figure 1a; Section 3.1).
+Here, we find that one round captures most of
+the available gain (85.3% ± 0.4pp), driven by
+the diagnosed calibration message.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ing.Extending Audinet de Pieuchon et al.
+(2025) to 594,690 PRM800K steps graded
+by GPT-5-mini, we first diagnose how the
+rater errs. On the held-out set, GPT-5-mini
+exhibitsstructuredsigned bias (predicted
+minus expert soundness rate; negative =
+under-rating): among six step types, it under-
+rates computation (−14.6pp) and verification
+(−11.9pp) most sharply, and its bias steepens
+in late positions (position–error correlation
+r=−0.25 ). Across four-run ablations,
+overall-gap feedback alone matches prompt-
+ing with this structured profile, yet the profile
+still reveals whether errors reflect blanket
+strictness or concentrate in specific step types,
+and DSL uses its step features for corpus-
+wide calibration. On regressions at n= 200 ,
+DSL beats PPI and cuts coefficient root mean
+squared error (RMSE, vs. all-expert fit) 7.2×
+below expert-only fits, reachingRMSE&lt;0.5
+with 2.4× fewer labels </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Procedure.Across N reasoning steps (normal-
+ized trace position posi ∈[0,1] ), the rater assigns
+initial ratings ˆY (0)i = ˆYi ∈ {0,1}and step types
+si ∈ {1, . . . , C}(C= 6 on PRM800K; Sec-
+tion 3.2), while experts label a diagnostic subset
+D (|D|=n diag) with Yi ∈ {0,1}. To avoid over-
+correcting calibrated raters or keeping failed passes
+(Section 5.2), each round τ∈ {0,1, . . .}runs three
+main phases guarded by two checks (Figure 1a).
+First, on D, LUCIDcomputes overall signed
+bias ˆδD =|D| −1 Pi∈D( ˆY (τ)i −Y i) (negative =
+under-rating; |ˆδD| is the marginal calibration gap)
+with cluster-robust SE (Section 3.4), per-type bi-
+ases ˆδD,c =|D c|−1 Pi∈Dc( ˆY (τ)i −Y i) over Dc =
+{i∈ D:s i =c} , and the Pearson correlation r
+betweenpos i and ˆY (τ)i −Y i.
+Second (Stage 1, pre-check), LUCIDproceeds
+only if |ˆδD|&gt;2 SE and |ˆδD|&gt;2 pp (else keeping
+ˆY (τ) ), formatting these statistics </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(without CIs) via
+a fixed plain-text template.
+Third, prompted with that feedback, the rater re-
+grades disjoint evaluation steps E (neval = 1,000
+on PRM800K; 500 on multi-domain benchmarks)
+and a fresh expert-labeled validation batch V (100–
+500 steps) to produce ˆY (τ+1) .
+Finally (Stage 2, post-check), LUCIDkeeps
+ˆY (τ+1) only if |ˆδ(τ+1)V |&lt;| ˆδ(τ)V |, rolling back toˆY (τ) otherwise. Here, we find that one round
+captures most of the available gain (Section 5.1).
+Feedback format.When Stage 1 passes, LUCID
+populates a three-part plain-text bias summary; to
+benchmark all-N diagnosis before restricting to D
+on PRM800K, our canonical prompt statesoverall
+calibration,&quot;You predict 83.1% of steps correct,
+but the true rate is 91.3% (you under-rate by 8.2pp
+overall)&quot;;per-type biases,&quot;You under-rate com-
+putation steps by 14.8pp and verification steps by
+14.5pp&quot;; andposition trend,&quot;You also </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Alongside re-grading on an unlabeled corpus, we
+reuse D with ˆY topredictcalibrated expert sound-
+ness Yi ∈ {0,1}across all N steps anddebias
+regressions relating step features to soundness (and
+sound-step transitions on pair-labeled samples; Sec-
+tion 3.3). Each step i∈ {1, . . . , N}has expert
+label Yi ∈ {0,1}on D plus proxy LLM rating
+ˆYi ∈ {0,1}and step type si (Setup, Computa-
+tion, Inference, Verification, Strategy, Restatement;
+Table 23). We form Xi ∈R p+1 from si, posi,
+log token length leni, difficulty, and an intercept
+(Appendix B). Our debiasing target is the logistic
+parameter θ∈R p+1 solving E[u(Yi, Xi;θ)] = 0
+for score u(Yi, Xi;θ) =X i(Yi −σ(X ⊤i θ)) (σ: sig-
+moid).
+Both PPI and DSL debiasθ using (Xi, ˆYi) across
+all N steps and Yi on D (|D|=n , matching ndiag
+when shared), where bi =1{i∈ D} and πi =
+Pr(bi = 1|X i, ˆYi) =n/N . PPI adds the mean
+labeled residual on D to the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>plug-in score. DSL fits
+a two-foldcross-fittedgradient-boosted outcome
+model ˆµi = ˆµ(Xi, ˆYi) predicting expert soundness
+µ(Xi, ˆYi) =E[Y i |X i, ˆYi]—holding out whole
+problems per fold so ˆµi is an out-of-fold probabil-
+ity (also used for corpus calibration and ranking)—
+forms doubly-robust pseudo-outcomes eYi = ˆµi +
+bi
+πi (Yi−ˆµi), and solvesPNi=1 u( eYi, Xi;θ) = 0 (Ap-pendix A). Against all-N expert fit θ∗, we evaluate
+expert-only ˆθexp (on D), uncorrected imputation
+ˆθimp (on all ˆYi), PPI, and DSL via RMSE(ˆθ) =
+(|J |−1 Pj∈J (ˆθj −θ ∗j )2)1/2 over identifiable coor-
+dinatesJ(Appendix A).</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To characterize valid reasoning flow, we estimate
+how often consecutive sound steps transition
+from type c to c′. Index the M consecutive
+within-trace pairs by ℓ∈ {1, . . . , M}, linking
+(i(ℓ), i(ℓ) + 1) with LLM-assigned step types
+(sℓ,1, sℓ,2) = (s i(ℓ), si(ℓ)+1)∈ {1, . . . , C}2 and
+joint expert soundness Aℓ =Y i(ℓ)Yi(ℓ)+1 ∈ {0,1}.
+Pairs at different trace positions need not
+share a distribution, so we define the target
+through the limiting share of sound c-to-c′
+pairs among the M consecutive pairs, λcc′ =
+limM→∞ 1M PMℓ=1 Pr(sℓ,1 =c, sℓ,2 =c ′, Aℓ = 1)
+(assumed to exist):
+Tcc′ = λcc′PC
+c′′=1 λcc′′
+.(1)
+For identically distributed pairs, Tcc′ = Pr(sℓ,2 =
+c′ |s ℓ,1 =c, Aℓ = 1). We form T ∗ by normalizing
+sound-pair counts ( Aℓ = 1) within each starting
+type, and ˆTuncorr (pair-level analogue of ˆθimp) us-
+ing predicted sound pairs ( ˆAℓ = ˆYi(ℓ) ˆYi(ℓ)+1 = 1).
+Parallel to (bi, πi, µ), </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>let bA,ℓ ∈ {0,1}indicate
+expert labels on both endpoints of pair ℓ, and let
+Wℓ collect observed pair features ( sℓ,1, sℓ,2, both
+predictions, and sampling covariates). We also de-
+fine πA(Wℓ) = Pr(b A,ℓ = 1|W ℓ) (abbreviated
+πA,ℓ) and µA(Wℓ) =E[A ℓ |W ℓ]. We cross-fit
+ˆµA,ℓ = ˆµA(Wℓ) by problem and set ˆπA,ℓ to the
+known design (or cross-fitted) probability. Follow-
+ing Egami et al. (2023, Proposition 2) and Bang and
+Robins (2005), we then construct the pair pseudo-
+outcome eAℓ = ˆµA,ℓ+ bA,ℓˆπA,ℓ (Aℓ−ˆµA,ℓ) and estimate
+Tcc′ as the ratio of summed pseudo-outcomes for
+c-to-c′ pairs to all pairs leavingc:
+ˆTcc′ =
+P
+ℓ:sℓ,1=c 1{sℓ,2 =c ′} eAℓ
+P
+ℓ:sℓ,1=c eAℓ
+.(2)
+Under the sampling and regularity conditions in
+Appendix C, ˆTcc′ is consistent if either the pair
+inclusion probabilities or the conditional probabil-
+ity that both steps are sound is correctly specified.
+When pairs are sampled </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Data.We use PRM800K (Lightman et al., 2024):
+∼800K human step-level correctness labels (on
+a {−1,0,+1} incorrect/neutral/correct scale) for
+MATH (Hendrycks et al., 2021) solutions. After
+filtering and binarizing ( Yi = 1 if rating = +1 ,
+else Yi = 0), we obtain N= 594,690 steps across
+90,340 traces and G= 11,267 problems. GPT-
+5-mini (OpenAI, 2025) grades and classifies all
+N steps at temperature 0, and we test cross-model
+transfer on GLM-5.2 (Z.ai, 2026) (Appendix J). For
+cross-dataset and multi-domain transfer, we evalu-
+ate on ProcessBench (Zheng et al., 2025), Entail-
+mentBank (Dalvi et al., 2021), Mind2Web (Deng
+et al., 2023), and ProofWriter (Tafjord et al., 2021).
+Features.Each step has p= 9 covariates (Xi ∈
+R10 with intercept): step type (5 one-hot dummies
+for the C= 6 categories), normalized position,
+log step length, and difficulty (2 dummies; see Ap-
+pendix B). An augmented </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Because 91.6% of evaluation steps are sound, raw
+accuracy alone misleads: an always-positive predic-
+tor reaches 91.6% while catching no errors (F1,− =
+0). Alongside step accuracy (Table 1), we there-
+fore report the marginal calibration gap ( |ˆδE |=
+|E| −1 Pi∈E ( ˆYi −Y i)) and unsound-step F1,−
+(treating unsound steps Yi = 0 as positive; Table 2).
+For downstream evaluation, we rank candidate tra-
+jectories with DSL&#x27;s cross-fitted step probabilities.
+Setting Original Corrected∆Cost
+PRM800K (GPT-5-mini) 79.0% 85.7%+6.7pp $0.30
+PRM800K (GLM-5.2) 84.4% 87.5%+3.1pp $0.30
+ProcessBench 81.4% 86.6%+5.2pp $0.30
+DSLRMSE(n=200) 6.09 0.84−5.25 —
+Table 1: Headline results (∆ =Corrected−Original ).
+One round of self-correction closes the PRM800K cali-
+bration gap 8.7× (7.8pp→0.9pp; signed bias −7.8pp→
+−0.9pp) at $0.30 API cost. Because 91.6% of eval-
+uation steps are sound, shifting the </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rater&#x27;s threshold
+raises raw accuracy substantially, whereas accuracy on a
+class-balanced subset moves only from 57.1% to 58.3%
+(Appendix J.1). This contrast shows that threshold cali-
+bration drives the raw-accuracy gain. At n=200, DSL
+cuts regression RMSE from 6.09 (Expert-only) to 0.84
+(7.2×, mainly atn≲1,000; Section 5.3).
+−15 −10 −5 0 5 10
+Rating Bias (pp)
+Computation
+Verification
+Inference
+Strategy
+Setup
+Restatement
+Original
+Corrected
+Figure 2: Self-correction pulls severe per-type rating
+biases (red) toward zero (green) on PRM800K, led
+by computation ( −14.6→ −3.6pp) and verification
+(−11.9→ −3.0pp).
+Metric Original Corrected
+Calibration gap (overall)↓7.8pp 0.9pp
+Computation gap↓14.6pp 3.6pp
+Verification gap↓11.9pp 3.0pp
+Inference gap↓10.8pp 6.2pp
+Unsound detectionF 1,− ↑0.146 0.192
+Table 2: Calibration gap (|ˆδE |) and error-detection met-
+rics on PRM800K (neval=1,000). </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>On PRM800K, one LUCIDpass cuts GPT-5-mini&#x27;s
+calibration gap nearly ninefold and lifts unsound-
+step detection ( F1,−) by nearly a third (Tables 1
+and 2; cross-benchmark summary in Table 32;
+worked trace in Table 33). Across four runs, LUCID
+yields stable step-accuracy gains and converges in
+one pass, with a second round adding little (Ta-
+ble 27). On an independent 5,000-step evaluation
+set, LUCIDreproduces both the accuracy gain and
+the concentration of improvements in computa-
+tion and verification (Table 27). At $0.30 in API
+calls atop the shared expert budget, LUCIDbeats
+expert-only estimation at matched labeling cost
+and—unlike fine-tuned verifiers—avoids retraining
+when rater behavior shifts (Table 24).
+Per-type and position improvements.Uncor-
+rected GPT-5-mini is well calibrated on early fram-
+ing steps (setup, strategy) and early positions, but
+grows monotonically stricter </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the final quintile versus under a
+third in the first (Table 30; Appendix H).
+Downstream validation: trajectory filtering.
+To test downstream selection across 7,348 MATH
+problems, we rank each problem&#x27;s candidate traces
+by mean step score and measure best-of-K (top-K)
+accuracy: whether any top- K trace gets the right
+answer. LUCID&#x27;s prompt loop re-rates only 1,000
+sampled steps in binary form, whereas corpus-wide
+ranking requires scoring every trace and benefits
+from continuous tie-breaking scores. We therefore
+score all steps with DSL&#x27;s cross-fitted outcome
+model. These DSL-calibrated probabilities nearly
+double top-1 accuracy over raw GPT-5-mini rat-
+ings and match expert labels through best-of-5
+(Figure 3; fullK= 1–10curve in Table 25).
+Why DSL can match the expert oracle.Two
+factors explain why DSL-calibrated proxy scores
+match the expert oracle in Figure 3. First, we evalu-
+ate </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1 2 3 4 5 8 10
+Best-of-K Selection
+0
+20
+40
+60
+80
+100
+Trajectory Selection Accuracy (%)
+Matches Expert
+(tie-breaking)
+ Original GPT-5-mini
+Expert Step Labels
+DSL-Calibrated (n=1,000)
+Figure 3: Best-of- K selection on 7,348 MATH prob-
+lems. DSL-calibrated scores ( n=1,000, green) beat
+GPT-5-mini by +13.7pp (K=1) and +19.5pp (K=2),
+matching Expert labels atK≤5.
+the binary gap).
+Baselines.Returning to binary step re-grading on
+our skewed evaluation set, accuracy-maximizing
+calibrators (Platt scaling, logistic regression [LR],
+and MiniLM) hit the majority-class ceiling by pre-
+dicting every step sound and catching no errors
+(Figure 1b; Table 28). Rate-adjustment baselines
+apply the diagnosed bias without re-reading text,
+using either a global threshold shift (matching the
+overall soundness rate) or post-hoc random flips
+matched by step type and position. These adjust-
+ments close the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>calibration gap and match or beat
+LUCID&#x27;s raw accuracy. However, because both
+content-blind adjustments discard true error detec-
+tions alongside false alarms, they cut unsound-step
+F1,− nearly in half. With the same bias summary,
+LUCIDre-grades each step on content, halving
+false alarms while preserving unsound-step recall.
+Among the inference-time methods in Table 28,
+only LUCIDimproves both calibration and error
+detection.
+Still, on a class-balanced subsample with equal
+sound and unsound counts, LUCID&#x27;s accuracy and
+F1,− remain within noise (Appendix J.1; balanced
+accuracy (Recall++Recall−)/2 in Table 28). This
+invariance confirms that LUCIDcalibrates the deci-
+sion threshold without sharpening discrimination.
+By contrast, detection-oriented Qwen3.5-LoRA
+(Qwen Team, 2026; Hu et al., 2022) verifiers (0.8B–
+9B) reach slightly higher F1,− and balanced ac-
+curacy at smaller scales at </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cross-model transfer.Applying feedback diag-
+nosed from GPT-5-mini&#x27;s ratings directly to GLM-
+5.2 (Z.ai, 2026) still improves step accuracy on
+PRM800K (Table 1; Table 37). GLM-5.2 starts
+much closer to overall calibration than GPT-5-mini
+yet shares the tendency to under-rate computation
+and verification steps, so its smaller gain tracks its
+milder initial bias (Table 36).
+Cross-dataset transfer (ProcessBench).On
+ProcessBench (16,548 steps across GSM8K,
+MATH, OlympiadBench, and OmniMath), one
+LUCIDpass (with the same feedback template)
+lifts GPT-5-mini&#x27;s accuracy by over five percent-
+age points and beats few-shot baselines across
+k= 1–10 examples (Tables 1, 38, and 39). Across
+splits, gains track initial miscalibration: accuracy
+rises over ten points on worst-calibrated Omni-
+Math but slips slightly on near-ceiling GSM8K
+(Table 38).
+Multi-domain.Across three non-mathematical
+benchmarks </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with domain-specific taxonomies
+(ndiag =n eval = 500 ; Table 3), LUCIDhelps
+wherever a capable rater grades too strictly: it cuts
+EntailmentBank&#x27;s calibration gap by 41% and lifts
+Mind2Web gold trajectories (all valid, 10.8% initial
+acceptance) to 97.4%, confirming threshold strict-
+ness as a key bottleneck. Conversely, unchecked
+feedback severely over-corrects calibrated bal-
+anced Mind2Web (0.4pp initial gap) and leaves
+ProofWriter unchanged where errors reflect logical
+derivation skill deficits (Table 21). Without tuning,
+the two-stage rule (Section 3.1; Table 3, &quot;Rule&quot;)
+separates these regimes: though ˆδD =−5.2 pp on
+both balanced Mind2Web and EntailmentBank,
+Step Accuracy Calib. Gap (| ˆδE |)
+Domain Orig Corr∆Orig Corr Rule
+PRM800K (math) (Lightman et al., 2024) 79.0% 85.7%+6.7pp 7.8pp 0.9pp apply, keep
+EntailmentBank (science) (Dalvi et al., 2021) 94.2% 96.6%+2.4pp 5.8pp 3.4pp </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Sample efficiency across expert budgets.Turn-
+ing from prompt transfer to PRM800K step-level
+regressions (Section 3.2), DSL cuts coefficient
+RMSE over 7× at n= 200 vs. expert-only fits,
+beats PPI, and reaches RMSE&lt;0.5 with un-
+der half the labels (Figure 4; Table 34). Near
+n≈1,200 , both match; expert-only modestly
+edges out our fixed GBDT at n≈2,900–17,000
+before reconverging at largen(Table 8).
+Transition matrices and clustered inference.
+Within-trace and within-problem dependence af-
+fects both point estimates and uncertainty. For
+consecutive pairs, ˆTuncorr undercounts transitions
+into computation and inference and overcounts
+those into strategy relative to T ∗ (Figure 9), while
+DSL cuts relative Frobenius error by about two-
+thirds (Figure 11; Appendix I). Problem-clustered
+SEs triple independent-step SEs across regression
+estimators (Table 29).
+Diagnostic robustness.Beyond DSL, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LUCIDcloses the calibration loop at inference time:
+it diagnoses rater bias from expert-labeled steps,
+converts it into plain-text feedback, and prompts
+re-grading without retraining or weight access. On
+PRM800K, one pass cuts GPT-5-mini&#x27;s calibration
+gap nearly ninefold and lifts unsound-step F1,−
+by nearly a third, transferring across models and
+domains. Meanwhile, balanced ablations confirm
+that prompt feedback calibrates strictness without
+sharpening discrimination. Accordingly, LUCID&#x27;s
+pre-/post-checks admit re-grading for strict capable
+raters, skip calibrated ones, and roll back passes
+under skill deficits. Beyond re-grading, reusing
+that expert set with raw ratings in DSL lifts best-of-
+K selection via cross-fitted probabilities to match
+expert labels, cuts regression RMSE up to 7.2×
+at n≲1,000 , and (on pair-labeled steps) cuts the
+error of sound-step transition estimation by </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Calibration ceiling and downstream scope.
+LUCIDloosens a rater&#x27;s threshold without sharp-
+ening the rater&#x27;s separation between sound and
+flawed steps. As a result, the rater still triggers
+residual false alarms (sound steps rated unsound,
+i.e., soundness false negatives) on computation
+and inference, keeping overall accuracy below
+the 91.6% majority-class ceiling. Trivial calibra-
+tion baselines therefore win on raw accuracy by
+predicting every step sound while catching no
+errors (Section 5.1). When practitioners have
+open model weights and prioritize balanced-class
+discrimination, supervised fine-tuning outperforms
+prompt self-correction (Table 28).
+Regarding our deployment rule, although our
+pre- and post-correction checks skip calibrated
+raters and revert ineffective passes, we cannot yet
+distinguish rater conservatism from missing skill
+beforerunning a re-grading pass.
+Finally, on </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>downstream scope, we rank candi-
+date traces in our best-of-K experiment with DSL&#x27;s
+cross-fitted outcome model rather than prompt-
+corrected ratings; evaluating trajectory selection on
+LUCID&#x27;s re-ratings directly will require re-grading
+all candidate traces.
+Evaluator coverage and run variance.We eval-
+uate two model families, GPT-5-mini and GLM-
+5.2 (Section 5.2); other model families such as
+Claude or DeepSeek may show different biases
+or prompt sensitivity. In addition, outside the
+four-run PRM800K replications and ablations (Ta-
+ble 27), benchmark accuracies come from single
+temperature-0 passes and carry minor API run-to-
+run variance.
+Reference labels and step taxonomy.Both LU-
+CIDand DSL calibrate toward the human reference
+(here, PRM800K annotations) instead of objective
+soundness. Moderate label noise only attenuates
+LUCID&#x27;s correction (Appendix G.5), whereas sys-
+tematic </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.4pp) and
+an independent 5,000-step replication disjoint from both the diagnostic and primary evaluation sets (per-type bias–
+gain r= 0.54 across the six types). A multi-round run on the 1,000-step set converges at round 1 (84.3%→85.3%,
++1.0pp), with round 2 adding no further gain.
+Method Accuracy∆F 1,− Recall− F1,+ Balanced
+Original GPT-5-mini 79.0% — 0.146 0.214 0.880 52.9%
+Self-correction 85.7%+6.7pp 0.192 0.202 0.921 56.0%
+Global threshold shift 84.6%+5.6pp 0.083 0.083 0.916 50.0%
+Post-hoc type flips 86.7%+7.7pp 0.076 0.065 0.928 50.3%
+Post-hoc type×pos flips 85.8%+6.8pp 0.075 0.069 0.923 49.9%
+Platt scaling 91.6%+12.6pp 0.00 0.00 0.956 50.0%
+Always predict 1 91.6%+12.6pp 0.00 0.00 0.956 50.0%
+Fine-tuned LR 91.6%+12.6pp 0.00 0.00 0.956 50.0%
+Fine-tuned MiniLM 91.6%+12.6pp 0.00 0.00 0.956 50.0%
+Qwen3.5-0.8B (LoRA) 81.4%+2.4pp 0.238 0.345 0.894 62.0%
+Qwen3.5-2B (LoRA) 66.2%−12.8pp </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gap without
+LLM re-rating but halving F1,− (Section 5). The Qwen3.5-LoRA verifiers are the only baselines that donot
+maximize accuracy: we train them with class-weighted loss and select checkpoints byF1,− (unsound-step detection)
+on a held-out validation set. We report all metrics on the same held-out 1,000-step evaluation set. Even so, these
+four models detect only a fraction of the unsound steps ( F1,− 0.18–0.24) and remain below the majority-class
+accuracy ceiling. Two of the four (0.8B, 2B) exceed self-correction&#x27;sF1,− (0.238, 0.228 vs. 0.192), but they achieve
+substantially lower accuracy. Balanced accuracy =(Recall + + Recall−)/2accounts for class imbalance.
+Method Naive SE Cluster SE Ratio
+Expert-only 0.032 0.104 3.3×
+PPI 0.041 0.142 3.5×
+DSL 0.038 0.115 3.0×
+Table 29: Step-level regression standard errors at n=
+1,000 under independent-step and problem-clustered
+calculations.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +606,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

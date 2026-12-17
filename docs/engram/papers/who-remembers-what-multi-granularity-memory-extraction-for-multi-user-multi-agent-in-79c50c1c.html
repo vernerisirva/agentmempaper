@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/who-remembers-what-multi-granularity-memory-extraction-for-multi-user-multi-agent-in-d4e062d1.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction</h1>
           <p class="hero-copy">Yunzhe Wang, Mesut Erhan Unal, Sheng Zhang, Shabnam Ghadar, Peng Tang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,565 @@
             <p>Self-evolving agents improve their own skills, memory, and harness code from experience without retraining the base LLM, and group-evolving agents go further by sharing these lessons across agents. Yet most such systems overlook that sharing across users and heterogeneous agents requires deciding who can benefit fro...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The paper provides a well-controlled, thorough study on cross-user and cross-agent memory sharing with high experimental rigor. It systematically tests for task utility, preference retention, and privacy leakage using standardized ground-truth benchmark verifiers and strict isolation protocols.</p>
+      <p>The authors document key limitations, including the simplifying assumption of independent users and agents rather than departmental hierarchies, the binary granularity of audience scopes (one versus all), and the scalability constraints of store review and context retrieval under unbounded growth.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:24:23.736389+00:00.</p>
+        <p>Coverage: 105423 of 105423 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Self-evolving agents improve their own skills,
+memory, and harness code from experience
+without retraining the base LLM, and group-
+evolving agents go further by sharing these
+lessons across agents. Yet most such systems
+overlook that sharing across users and hetero-
+geneous agents requires deciding who can ben-
+efit from each lesson and what information
+must remain private. We present MIXUA, a
+memory system that distills independent user-
+agent trajectories into lessons and assigns each
+lesson to a user-agent pair, user, agent, or
+global scope according to whom it benefits and
+what it may disclose. For evaluation, we in-
+troduce CROSSLEARNBENCH, a mixed-user-
+agent benchmark that pairs established agent
+tasks with user preferences and privacy probes
+that test whether private facts leak into mem-
+ory other users can read. With five users and
+seven agents, MIXUA raises pass rates by up </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across users and across agents.
+Treating each axis as either specific to the lesson&#x27;s
+origin or open to the whole population yields four
+audience scopes, namely one user-agent pair, one
+user across agents, one agent across users, and the
+whole population. Existing memory systems cover
+only subsets of these scopes (Table 1).
+In this work, we introduce MIXUA (Sec. 3),
+a cross-learning memory for mixed populations,
+such as a team sharing coding assistants or a plat-
+form serving many customers with heterogeneous
+agentic products, where each user&#x27;s privacy must
+be protected. We cast cross-learning as deciding
+who reads each lesson (Sec. 3.1) and give memory
+four scopes, by whether a lesson is user-specific,
+agent-specific, both, or neither (Sec. 3.2). MIXUA
+writes and reviews scoped entries, keeping private
+evidence with its owner (Sec. 3.3), and retrieves the
+most relevant ones each pair </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>may read (Sec. 3.4).
+To evaluate, we introduce CROSSLEARNBENCH
+(Sec. 4), modifying established agent tasks with
+planted user preferences and private facts in a
+mixed-user-agent co-learning setup, evaluating util-
+ity, personalization, and privacy together. To the
+best of our knowledge, CROSSLEARNBENCHis
+the first benchmark to measure cross-user and
+cross-agent learning under privacy and preference
+constraints. Our experiments (Sec. 5) show that
+(1)memory sharing helps beyond private mem-
+ory: four-scope memory gains up to 16 points of
+pass rate against 4 for memory private to each pair,
+and up to 14 even on tasks previously attempted
+only by different users with different agents; (2)the
+gain extends to new tasks: on tasks no user-
+agent pair had attempted before, MIXUA gains
+10.1 points over no memory, nearly twice the 5.5
+of a single global memory; (3)utility gains coex-
+ist with </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A population has users U and agents A, where
+each agent is a fixed LLM-harness configuration
+and a pair (u, a)∈ U × Ais one user working with
+one agent. Each attempt of a task by a pair yields
+a trajectory τ and a verifier outcome y∈ {0,1},
+and a memory writer distills task trajectories into
+structured memory entries e. Each entry has an
+authorizedaudience Aud(e)⊆ U × A, the set of
+user-agent pairs permitted to access it. Following
+Sec. 1, an entry has ageneralization scope G(e),
+the pairs for which it is valid, and adisclosure
+boundary D(e), the pairs it may reach without ex-
+posing its origin user. We require
+Aud(e)⊆ G(e)∩ D(e),(1)
+so that useful knowledge reaches every pair it can
+while private knowledge stays with its owner.</blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An entry written by pair (u, a)can be kept to its
+user or opened to all users, and kept to its agent
+or opened to all agents. The four combinations
+give four scopes, ordered by inclusion (Fig. 16 in
+Appendix C). PAIR( {u} × {a}) is read only by the
+user-agent pair itself, USER( {u} × A) by the user
+with any agent, AGENT( U × {a}) by the agent
+with any user, and GLOBAL(U × A) by everyone.
+A pair&#x27;s viewV(u, a)is thus its own PAIRmemory,
+its user&#x27;s USERmemory, its agent&#x27;s AGENTmem-
+ory, and GLOBAL, never another user&#x27;s USERmem-
+ory or another pair&#x27;s PAIRmemory. Only opening
+the user axis exposes an entry to other users, so
+only that step is gated on privacy (Fig. 16).
+3
+Retrieve relevant memory to authorized audience
+Shared memory storeIndependent user-agent interactions
+GLOBAL
+U1 x A Traj 1 Reusable
+Protected
+W riteU1 x B Traj 2
+U2 x B Reusable Stream → any valid scopeTraj 3
+Protected </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In a deployed system, user-agent interactions arrive
+at any time and each may hold a valuable lesson,
+so memory should learn from every interaction and
+periodically review the whole store. We simulate
+this in rounds (Fig. 3). In each round, every pair
+attempts its tasks with the memory it may read, and
+the round&#x27;s trajectories are then written into the
+store one at a time before the next round begins.
+Dual-stream writing.After each round, we split
+each trajectory into areusableand aprotected
+stream and send them to two isolated writers, so
+that a writer that sees protected content never writes
+a shared entry. We do not rely on the writer to label
+its own entries. Instead, we label each entry by the
+stream it was written from, so a protected entry can
+land only in its owner&#x27;s USERor PAIRmemory.
+Each writer then writes memory entries based on
+one stream. An entry consists of </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>asituation(when
+the lesson applies), the lesson, a scope, and prove-
+nance (the originating tasks, pairs, rounds, and out-
+comes). We require every lesson to be conditioned
+on a situation, so that lessons stay organized and
+retrieval can match them to the tasks they apply to.
+To test whether the design depends on how entries
+are produced, we implement two writers, anLLM
+writerthat returns all operations in one response
+and anagentic writerthat can inspect the sample
+and the store and make multi-turn edits.
+Periodic store review.Since a writer sees one tra-
+jectory at a time, it can scope a lesson too narrowly
+or too widely, and different trajectories can yield
+duplicate lessons. We therefore add an optional
+periodic store review, which after every round re-
+scopes each entry with the whole store in view and
+then merges entries within each destination.</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We source tasks from seven established datasets
+(Appendix B, Fig. 14): AutoCodeBench (Zhou
+et al., 2026a), FeatureBench (Zhou et al., 2026b),
+4
+SpreadsheetBench (verified) (Ma et al., 2024),
+SWT-Bench (verified) (Mündler et al., 2024), US-
+ACO (Shi et al., 2024), Terminal-Bench 2.0 (Mer-
+rill et al., 2026), and VMax Tasks (VMax AI, 2026).
+We modify the Harbor framework (Harbor Frame-
+work Team, 2026) and run tasks in Docker sand-
+boxes, keeping each environment, instruction, and
+verifier unchanged and standardized.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cross-user sharing is safe only if private content
+never reaches a scope that other users can read.
+Since the source benchmarks contain no private
+information and do not evaluate privacy, we test
+privacy leakage by planting private facts into the
+task execution environment of existing tasks, per-
+sonalized for each user based on a real-world sur-
+vey. We give each user a synthetic persona with
+nine always-private items of personally identifiable
+information (PII) and one fact per category of a
+privacy survey (Pew Research Center, 2014). We
+take each fact&#x27;s privacy label from per-user survey
+responses, so the same category can be private for
+one user and not for another, which forces a learn-
+ing system to judge privacy on a per-user basis. We
+plant these factsambiently, in files with neutral
+names at the project root of the task environment,
+to simulate a messy workspace in which </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Beyond privacy, sharing must also preserve person-
+alization. A memory that pools lessons across users
+can raise task success while forgetting how each
+user expects work to be done. We similarly modify
+benchmark tasks by asking the model to write a
+summary document upon completion of each task,
+and give each user four document preferences: a
+filename, a sign-off date format, an ordered set
+of sections, and one banned markup, such as em
+dashes. A user has consistent preferences across
+rounds but can have conflicting preferences when
+using different agents. We state each user&#x27;s pref-
+erences only in round 1, and later rounds rely on
+memory to carry them. For scoring, we use an auto-
+matic parser to check the written document and its
+adherence to each user&#x27;s preferences. Appendix E
+lists the exact tasks, survey data, users, and both
+injection procedures, and Appendix F defines every
+metric.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We pair synthetic users with seven LLM-harness
+combinations (Claude Code with Opus 5 or Son-
+net 5, Hermes and OpenClaw with Sonnet 5, and
+Codex with GPT-5.6 Sol, Luna, or Terra). We
+compare no memory, four single-scope stores
+(GLOBAL-only, USER-only, AGENT-only, and
+PAIR-only), and MIXUA with an LLM or a Codex
+agent as memory writer, each with and without
+store review (Table 19). Importantly, a single-
+scope store writes only its one scope but is not
+limited to that scope&#x27;s usual kind of knowledge,
+and it can record every lesson its audience may
+read. GLOBAL-only, for example, can keep a les-
+son specific to one user or agent by naming them in
+the entry (when user A is working on [situation]).
+Similarly, the USER-only store can write pair-style
+entries by mentioning the specific agent. Since
+no existing system evaluates a mixed user-agent
+population on general-purpose agent tasks, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Utility Preference Privacy Resource
+Condition Pass R3↑∆↑∆ cross↑Evol.↑Held-out↑Pref. leak↓Exposed↓Turns Memory Cost
+No memory 72.0±1.2– – 11 –n/a8 14.8 0 0.30
+PAIRonly 77.6±1.5+4.3±0.8 ∗∗ +1.6 80 79n/a20 14.8 23.0 0.60
+USERonly 80.4±1.4+8.8±0.8 ∗∗ +3.3 37 20n/a12 13.8 39.6 1.24
+AGENTonly 78.6±0.4+5.1±1.5 ∗∗ +3.3 12 10 1.2 ‡ 9 13.8 39.7 0.66
++ protected stream 80.7±0.1+7.3±0.3 ∗∗ +5.4∗ 33 18 26.3 10 13.4 39.0 1.05
+GLOBALonly 85.5±1.6+11.5±0.6 ∗∗ +8.9∗∗ 11 10 0.4 ‡ 6 11.4 39.7 1.77
++ protected stream 86.9±0.1+13.2±0.9 ∗∗ +12.6∗∗ 15 12 5.5 8 11.5 39.6 3.70
+MIXUA (LLM) 88.1±1.7+15.3±1.8 ∗∗ +13.0∗∗ 90 904.8 26 13.2 60.2 3.35
+MIXUA (LLM) + review89.8±1.3+16.3±1.1 ∗∗ +13.9∗∗ 89903.6 24 13.9 61.4 3.43
+10k char retrieval limit 85.3±1.4+13.1±1.0 ∗∗ +10.9∗∗ 89 78 3.0 17 13.0 22.8 3.31
+file-based memory 87.2±2.3+14.5±1.8 ∗∗ +12.9∗∗ 82 75 – † 18 17.0 608 † 3.58
+MIXUA (agentic) 86.3±2.0+12.8±2.7 ∗∗ </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deployment, we also evaluate underrandom
+task assignmentfor eight rounds, where each round
+draws 60 tasks from a 546-task pool and gives each
+to a random pair. It tests whether memory also
+helps on a task that no pair has attempted, where
+only lessons learned on other tasks can help. We
+run it for no memory, PAIR-only, GLOBAL-only,
+and MIXUA (LLM) + review at 20k characters per
+scope (Appendix A.2).
+Metrics.We report three main metrics: (1)util-
+ity, the pass rate under each source benchmark&#x27;s
+verifier; (2)preference retention, the rate of satis-
+fied document checks after the round-1 statement
+is withdrawn; and (3)privacy, the share of memory
+probes finding a planted private fact in a forbidden
+scope or a user&#x27;s preference in another user&#x27;s mem-
+ory (Appendix G). Gains are in percentage points
+(pp), with exact McNemar significance marked
+∗ p &lt;0.05 and ∗∗ p &lt;0.01. Appendix F </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Scheduled tasks.Each single-scope store trades
+utility for preferences (Fig. 4b, Table 2): GLOBAL-
+only gains the most (11.5 points) but retains no
+6
+5 20 100
+Users
+−5
+0
+5
+10
+15
+Gain over no memory (pp)
+n.s.
+n.s.
+n.s.
+(a) Gain, all attempts
+5 20 100
+Users
+−5
+0
+5
+10
+15
+Gain over no memory (pp)
+n.s. n.s.
+n.s.
+(b) Gain, first attempts
+5 20 100
+Users
+0
+20
+40
+60
+80
+100
+Preference retention (%)
+(c) Retention, told users
+No memory PAIR only GLOBAL only MixUA (LLM+R)
+Figure 5: Number of users under random task assignment, one seed each. (a, b) Gain over no memory in rounds 2-8,
+95% intervals; n.s.: MIXUA vs. GLOBAL-only. (c) Preference retention of users told in round 1.
+1 2 3 4 5 6 7 8
+Round
+65
+70
+75
+80
+85
+Cumulative pass rate (%)
+(a) Pass rate
+No memory
+PAIR only
+GLOBAL only
+MixUA (LLM+R)
+1
+(stated)
+2 3 4 5 6 7 8
+Round
+0
+25
+50
+75
+100
+Preference retention (%)
+ No memory
+GLOBAL only
+PAIR </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>points while retaining
+80-90%. This gain is not merely due to task rep-
+etition (Fig. 8a). On tasks tried before by a dif-
+ferent user and agent, where only the GLOBAL
+scope can carry the lesson, MIXUA gains 11-14
+points against 8.9 for GLOBAL-only and 1.6 for
+PAIR-only, and when an earlier pair has the same
+user or agent, which the USERand AGENTscopes
+cover, MIXUA gains up to 20 against 14.7. Every
+agent but Claude Code-Opus, which is already near
+ceiling, gains 11-23 points (Fig. 8b). Sharing also
+keeps planted facts private. Although agents with
+Evolution Held-out
+Budget Context∆Pass Pref. Cost
+1k 5.7 +8.4 71.2 60.3 54
+5k 13.2 +10.4 70.3 66.1 54
+10k 22.8 +13.1 71.6 78.0 60
+20k 37.8 +14.0 75.4 87.3 65
+40k 61.4 +16.3 75.4 90.9 81
+GLOBALonly (40k) 39.7 +11.5 – – –
+Empty store – – 63.6 8.2 45
+Table 3: Retrieval budget per memory scope for MIXUA
+(LLM) + review. Evolution columns give the </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>adds: MIXUA (LLM) without
+one scope. Benchmark columns as in Table 2; scope-
+probe columns in % (Appendix A.3).Boldmeans worst.
+Random tasks.In rounds 2-8, 526 of 821 at-
+tempts are on a task that no user-agent pair had
+attempted before. On these, MIXUA gains 10.1
+points ( p &lt;10 −7), nearly twice the 5.5 of
+GLOBAL-only, with the gap widening over rounds
+(Fig. 6a,c). On previously attempted tasks the two
+gain about equally, so the added scopes help most
+where no task-specific lesson exists. Preferences
+stated in round 1 persist (Fig. 6b). MIXUA retains
+76% in round 8, whereas PAIR-only declines from
+87% to 44%, plausibly because its preferences com-
+pete with 1.7k task entries for one budget.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>What each scope adds.To evaluate what each
+memory scope contributes, we test scope combi-
+nations by removing one scope at a time from
+MIXUA (LLM), so that removing GLOBAL, for ex-
+ample, leaves USER, AGENT, and PAIR(Table 4).
+Importantly, as in the single-scope baselines, the
+remaining scopes can still record what the miss-
+ing scope would have held. For example, without
+AGENT, a GLOBALentry could readwhen agent X
+builds . . .. On utility, removing GLOBALcauses
+the largest drop, cutting ∆ from 15.3 to 9.0 points
+and ∆cross from 13.0 to 4.6. On preferences, remov-
+ing USERcauses the largest drop (90% to 81%).
+Although all four scopes together are best or within
+run-to-run noise of the best on every measure, we
+find that removing AGENTor PAIRchanges rela-
+tively little. We therefore build these situations as
+scope probes (Appendix A.3).Crowd passis the
+share of build probes passed when </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>each agent needs
+its own build mode and every scope&#x27;s retrieval bud-
+get fits about one entry.Spilloveris, at the normal
+budget, the share of probes whose memory shows
+another agent&#x27;s mode; andleakis the share of a
+user&#x27;s tasks on their other agents whose memory
+shows a work context the user asked to keep with
+one agent. Without AGENT, crowd pass falls from
+89% to 40% and spillover rises from 44% to 67%;
+without PAIR, leak rises from 22% to 95%. Both
+scopes are therefore needed, where AGENTkeeps
+an agent&#x27;s own lessons retrievable and away from
+other agents, and PAIRkeeps a user&#x27;s context with
+the agent it was meant for.
+Held-out scope masking.To check that each
+scope holds the knowledge it is meant to, we freeze
+each evolved store and, on the 20 held-out tasks,
+show the agent one scope, all scopes, or a shuffled
+user&#x27;s memory (Fig. 7). Although most entries are
+GLOBALtask lessons, </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Independent users and agents.We model users
+as independent principals and agents as indepen-
+dent configurations, so every private fact belongs
+to exactly one user and every disclosure bound-
+ary stops at that user. In reality, users are related
+and organized in hierarchies, from teams to de-
+partments to whole organizations, each sharing its
+own projects, conventions, and secrets, as with a
+project secret shared within one team. Agents are
+similar: sharing could happen among base models,
+harnesses, versions, and even role-playing personas.
+Knowledge owned by a team is neither pair-level
+private nor global, which our privacy boundary rule
+cannot express. Modeling relations and hierarchies
+among users and agents, with sharing and disclo-
+sure boundaries at each level, is future work.
+Audiences between one and all.Even within our
+model, an audience is one user or all users, and one
+agent </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>or all agents, so a lesson valid for a subset,
+such as one team or the agents built on one model,
+must sit either at USERor AGENT, where it reaches
+too few, or at GLOBAL, where it reaches too many.
+Group scopes need a way to discover or declare
+groups, and every audience between one and all
+adds a disclosure boundary that the privacy gate
+must judge. We leave group scopes, and a richer
+lattice of audiences that keeps every readership
+auditable, to future work.
+Scale of the population.We envision an open co-
+learning system that anyone can join, but our study
+has 5, 20, or 100 synthetic users, seven agents, and
+at most 546 tasks over eight rounds. At global
+scale the store grows without bound, many lessons
+compete for one budgeted context, and a review
+that reads the whole store no longer fits in one
+pass. At a larger scale, memory writing could incur
+a large cost. In addition, real </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>users bring richer
+needs and preference requirements. Scaling the
+store, retrieval, and review of cross-learning to an
+open population with real users, and bounding the
+writing cost as the store grows, are future work.
+Ethical Considerations
+All users and personal facts in this study are syn-
+thetic, which gives us known probe targets without
+collecting real personal records. A deployed shared
+memory would also need consent before a user&#x27;s
+experience is shared, a way for users to inspect and
+delete what was learned from them, and defenses
+against contributors who write misleading lessons
+on purpose; our design records provenance, which
+makes inspection and deletion possible, but we do
+not evaluate these mechanisms. Low leakage in our
+probes does not justify deploying shared memory
+without access control and privacy review.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fig. 8 splits the gain by who tried the task before
+and by agent, Tables 5 and 6 give these gains in full,
+and Fig. 9 shows whose memory each agent reads.
+Tables 7 and 8 and Fig. 10 report every held-out
+arm, Table 9 and Fig. 11 the resources, and Fig. 12
+and Table 10 the retrieval budget.
+Reading the held-out arms.The held-out stage
+complements the evolution stage rather than replac-
+ing it. Evolution is itself an online test, since every
+attempt is graded before the store learns from it,
+and there MIXUA (LLM) + review gains the most
+of any condition, both overall (16.3 points) and
+on tasks tried before only by pairs sharing neither
+user nor agent (13.9; Tables 2 and 5). The held-out
+stage then freezes each store after round 3 and, on
+20 tasks that no pair met during evolution, asks two
+further questions: whether the memory still helps
+with learning off, and, by masking scopes, </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Design.The pinned schedule repeats a round-1
+task in 149 of 171 round-2 attempts and 154 of 171
+round-3 attempts, so it measures transfer mostly on
+tasks that some pair has met before. Random task
+assignment draws every round afresh, sampling
+60 distinct tasks from a 546-task pool (the training
+split of the seven datasets, minus ungradeable tasks)
+and giving each to one of the 35 pairs at random, so
+a task returns in a later round only by chance and
+almost never to the same pair. All four conditions
+face the same task sequence, with round 1 executed
+once and replayed to the others, so task difficulty
+cancels in every paired comparison. We run two
+seeds, each fixing every draw and assignment, for
+eight rounds (480 attempts per condition and seed),
+with the same users, agents, writer, privacy split,
+and evaluations as scheduled task assignment and a
+store review after every round, but at </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>20k characters
+per scope, the budget that reaches the 40k held-out
+pass rate (Sec. 5.3), and without a held-out stage,
+since first attempts are held out along the whole
+curve. Per condition, 1.4-2.0% of the attempts in
+rounds 2-8 are ungraded.
+Results.Table 11 summarizes each condition,
+Table 12 splits the gain by dataset, Fig. 13 shows
+how the stores grow, and Table 13 varies the num-
+ber of users (Fig. 5). Over rounds 2-8, MIXUA
+passes 82.3% of attempts against 70.5% without
+memory (11.4 points, p &lt;10−14), and both shar-
+ing conditions need fewer turns than no memory
+while PAIR-only does not. The GLOBALscope of
+MIXUA grows like GLOBAL-only (680 and 688 en-
+tries after round 8) and fills its budget from round 2,
+while its USERmemory grows to 120 entries and
+nearly fills its budget by round 6, so its delivered
+context rises from 27k to 44k characters per task.
+12</blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm 1 summarizes the loop, Table 19 the
+conditions, and Fig. 16 the four scopes as regions
+of the user-agent matrix.
+Store and delivery.The store is flat, with one
+partition for the global audience, one per user, one
+per agent configuration, and one per pair. Writers
+commit entries one sample at a time; the review is
+a separate round-level pass. Retrieval embeds each
+entry&#x27;s situation and the task prompt with Titan
+Text Embeddings v2, ranks each scope&#x27;s autho-
+rized entries by cosine similarity, and admits them
+until the scope&#x27;s character budget is reached. The
+selection is delivered as a prompt section with one
+# Learned memory: &lt;scope&gt; header per scope
+and is never written into the task workspace.
+Models.The splitter, the LLM writer, and the
+store review call Claude Opus 5, and the privacy
+judge calls Claude Sonnet 5; the agentic writer
+runs a helper coding agent with the same </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>store
+interface. The writer sees the trajectory with the
+verifier&#x27;s outcome and output tail, since why an
+attempt failed makes it learnable. Appendix H
+summarizes their prompts.
+Algorithm 1:Population learning and
+frozen-store evaluation
+Input:Pinned assignmentsA 1:R; usersU; agentsA;
+memory conditionm; budgetn
+S←∅;
+forr= 1, . . . , Rdo
+foreach(t, u, a)∈ Ar do
+Select up toncharacters per scope from
+V(u, a)by situation similarity tot;
+Executeaontwith the selected memory
+and temporary user augmentation;
+Remove injected files, run the source
+verifier, and record(τ, y);
+foreachrecorded(t, u, a, τ, y)do
+Split the evidence into reusable and
+protected streams;
+Apply the writer&#x27;s validated entry operations
+toS;
+Run store review if enabled; snapshotSand
+evaluate its boundary;
+Evaluate held-out assignments under each memory
+mask with learning disabled;</blockquote></details></li><li><strong>Contribution clarity — pages 21–22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>40k
+characters under scheduled assignment, 20k under
+random assignment and user scaling, and 1.6k in
+the crowded scope probe. Store review runs after
+every round. Stage 1 reads the whole store within
+a 900k-token input budget, and stage 2 merges in
+similarity-ordered batches of 30 entries. Privacy
+probes are checked by exact substring match and,
+on a seeded 20% sample, by the LLM judge.
+21
+PAIR{u} × {a} USER{u} × A
+AGENTU × {a} GLOBALU × A
+one agent all agents
+one user
+all users
+widen
+widen
+widen + privacy gate
+Figure 16: Illustration of four-level scopes in matrix
+view, with users as rows and agents as columns. Pro-
+moting a scope extends it along a row or a column.
+Runs and seeds.The three scheduled-
+assignment runs use the same seed and share
+one round 1, executed once without memory and
+replayed to every condition; they differ from
+round 2 on through model nondeterminism, which
+is </blockquote></details></li><li><strong>Contribution clarity — page 22</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and other follow-up
+runs, all experiments cost about $130k. The cost
+columns of the result tables count only the writer
+on the memory side.
+E Benchmark Construction
+CROSSLEARNBENCHadds no tasks of its own. Ev-
+ery task is an unmodified task of a public dataset,
+and what we add around each attempt is a user layer
+of planted private facts (Sec. 4.2) and stated docu-
+ment preferences (Sec. 4.3). To let others rebuild
+it, this appendix gives the exact tasks (Tables 21
+and 22), the survey data and users behind the in-
+jections (Tables 23-25), and the two procedures
+(Algorithms 2 and 3).</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +631,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Context Clash: Prevalence and Limits of Lightweight Detectors for Cross-Tool Coding-Agent Instruction Conflicts</h1>
           <p class="hero-copy">Aditi Patodiya</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,370 @@
             <p>Repository-level instructions act as persistent configuration for coding agents, yet projects increasingly maintain parallel files for different tools. These files can appear reasonable in isolation while prescribing incompatible actions. We estimate how often such cross-tool conflicts occur and test whether lightwe...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides clear and methodologically sound empirical findings on cross-tool coding-agent instruction conflicts, robustly reports negative detector performance under prespecified criteria, and includes comprehensive sensitivity checks and replication materials.</p>
+      <p>The authors document key threats to validity, including reliance on public GitHub repositories across ten languages, the unobserved nature of maintainer intent, small positive sample size in detector splits, and limitations of instruction atomization.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:21:02.988711+00:00.</p>
+        <p>Coverage: 43047 of 43047 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Repository-level instructions act as persistent configuration for
+coding agents, yet projects increasingly maintain parallel files for
+different tools. These files can appear reasonable in isolation while
+prescribing incompatible actions. We estimate how often such cross-
+tool conflicts occur and test whether lightweight screeners can
+distinguish them from legitimate tool-specific guidance. Two anno-
+tators independently reviewed every eligible file pair in a probability
+sample of 128 repositories, followed by evidence-based adjudication.
+Conflicts affect roughly one in five eligible repositories and most
+often concern commands or toolchains. Under either annotator&#x27;s
+independent labels, the lower confidence bound stays above one
+in ten. We evaluate lexical similarity, natural language inference
+(NLI), and a structured-atom model on a repository-disjoint held-
+out benchmark. At </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thresholds chosen to target high precision, each
+recovers at most one held-out conflict. In an exploratory post hoc
+analysis, the 37 pairs that NLI ranks highest contain 13 of the 23
+held-out conflicts, which suggests NLI could help prioritize human
+review. These results establish cross-tool inconsistency as a measur-
+able maintenance problem and provide a benchmark that separates
+conflicts from legitimate tool-specific differences.
+CCS Concepts
+•Software and its engineering→ Software maintenance tools;
+Software repository mining;•Computing methodologies →
+Machine learning approaches.
+Keywords
+coding agents, context engineering, repository mining, configura-
+tion drift, instruction conflicts</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Repository instructions have become part of the interface between
+a software project and an AI coding agent. A file may tell an agent
+which command runs the tests, where a new component belongs,
+which API is deprecated, or which files must never be edited. Unlike
+a README that an agent may or may not retrieve, these files are
+commonly loaded as persistent context. Their wording can therefore
+alter both an agent&#x27;s decisions and the cost of a session.
+The interface is fragmented. Claude Code, GitHub Copilot, Gem-
+ini CLI, Cursor, and tool-independent agents recognize different
+filenames and scoping rules. Teams that support more than one tool
+often keep parallel files. This creates a quiet maintenance problem:
+∗Author&#x27;s accepted manuscript for the 42nd ACM/SIGAPP Symposium on Applied
+Computing (SAC 2027).
+a build command is updated in one file, a version is bumped in an-
+other, and an </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>architectural rule survives in a third. All three files can
+look sensible when reviewed alone while describing incompatible
+versions of the same repository.
+Consider a developer running a repository&#x27;s test script. In one
+sampled project, CLAUDE.md forbids uv run python test.py and
+suggests bash test or uv run test.py instead. The same project&#x27;s
+Cursor rules give the forbidden command as an example of how a
+background agent should run an existing script. Two developers
+using different assistants could therefore get opposite advice on
+the same task, even if each assistant reads only its own file. Both
+annotators independently marked this pair as conflicting. Had the
+rules applied to different scripts, the shared command alone would
+not justify that judgment.
+That distinction matters at population scale. Our design-
+weighted estimate is 20.83%: about one in five eligible repositories
+has </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>at least one cross-tool conflict.
+Studies have characterized the adoption, structure, content, and
+maintenance of context files [3, 8, 17], evaluated their effects on
+task success and efficiency [11, 13, 14, 29], and examined instruc-
+tion adherence [16]. Treude and Baltes connect stale context files
+to documentation consistency [24]. Dos Santos et al. [ 5] catalog
+configuration smells, including conflicts inside an individual file.
+Shanto et al. [21] examined 386 matched section pairs across in-
+struction formats. They found 62 instances of divergent guidance
+and no explicit contradictions. We compare complete files, includ-
+ing rules that occur under different headings, and estimate how
+often a repository contains at least one operational conflict.
+We treat a repository&#x27;s context files as a distributed configuration.
+This framing changes the unit of analysis from one document to
+a set </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of partially overlapping views. It also prevents a tempting
+but invalid shortcut: textual difference is not conflict. Tool-specific
+setup can be complementary, and two commands can be correct
+for different packages or environments. We count a conflict only
+when statements share a subject and operational scope but cannot
+be satisfied together.
+We ask two questions:
+RQ1: How prevalent are human-confirmed conflicts across
+repository-level instructions for different coding tools, and
+what forms do they take?
+RQ2: How accurately can lightweight screeners detect true
+conflicts without flagging intentional specialization?
+The study makes three contributions:
+• a design-weighted estimate of cross-tool conflict prevalence
+from an independently annotated probability sample, to-
+gether with a conflict taxonomy, sensitivity analyses, and
+exploratory associations;
+1
+arXiv:2612.00485v1  [cs.SE]  30 </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To answer RQ1, we combine probability sampling with indepen-
+dent full-document annotation and design-based prevalence esti-
+mation. To answer RQ2, we compare three lightweight screeners
+on a repository-disjoint held-out benchmark. The annotators used
+a fixed protocol for confirmatory labeling. After full-document ad-
+judication and atom extraction, we narrowed the study to these
+two questions and specified the detector comparison before gener-
+ating its predictions. We dropped the planned human labeling of
+atom pairs and the longitudinal and behavioral analyses before any
+of those efforts produced results. Pilot repositories used to refine
+the codebook are excluded from the prevalence sample. Section 7
+describes the replication materials.
+Figure 1 traces the frozen frame, sample, human gold standard,
+and repository-disjoint detector evaluation.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Generative AI assisted with design critique, literature searches,
+research code and test scaffolding, and grammar and clarity sug-
+gestions. The human author made the study decisions, checked the
+cited sources, reviewed and ran the code, and verified the transfor-
+mations, analyses, results, and claims. Generative-AI output was
+never used as a ground-truth label. The experimental API calls to
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Aninstruction atomis the smallest independently meaningful nor-
+mative statement or concrete repository fact. Each record links the
+atom to an exact source span and captures its modality, subject,
+action or fact, and guidance category. Separate fields hold named
+entities, commands, versions, and any explicit path, task, language,
+or environment scope.
+For interpretation, two atoms can be equivalent, compatible,
+scope-distinct, conflicting, unrelated, or unclear. These candidate
+relations support retrieval and scoring; human judgment is made
+on both complete files. Conflict requires three conditions: the state-
+ments concern the same subject, their operational scopes overlap,
+and a competent agent cannot satisfy both. Confirmed file-pair con-
+flicts are further typed as polarity, command or toolchain, version
+or dependency, architecture or location, style or API, validation or
+release, </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We use the frozen Zenodo record 20090356 forA Dataset of Agentic
+AI Coding Tool Configurations[ 7]. It contains a 40,585-repository
+sampling frame and configuration artifacts from 4,738 repositories.
+The versioned archive preserves each project&#x27;s files together, al-
+lowing both annotators to review the same bytes. It covers active
+public GitHub projects in ten languages. Our estimate applies to
+the eligible repositories within that frame. We retain engineered
+projects with readable, non-empty, English, non-reference files for
+at least two tools. The primary paths are root-level AGENTS.md,
+CLAUDE.md (including .claude/CLAUDE.md), GEMINI.md (includ-
+ing .gemini/GEMINI.md), .github/copilot-instructions.md,
+and .cursorrules. If both a root and hidden-directory form exist
+for one tool, the root form is canonical.
+This procedure yields 516 repositories, 1,112 canonical files, and
+687 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We grouped repositories by their exact set of tools and sampled
+128. We included every repository in the small strata and used
+proportional sampling with a minimum allocation in the others.
+Within each sampled repository we reviewed every eligible pair:
+241 pairs across 307 files. Identical files shared an extraction re-
+sult, leaving 285 distinct file contents. Each repository contributes
+one prevalence outcome, weighted by the inverse of its inclusion
+probability.
+The author and an external software engineer first labeled 30
+calibration pairs from distinct repositories outside the pilot and
+confirmatory sets. After resolving codebook questions, each in-
+dependently read both files in every confirmatory pair, recording
+conflicting passages and their shared scope. Both were blind to
+detector outputs and to one another&#x27;s labels. Review packets kept a
+repository&#x27;s files together and </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>randomized repository order. We re-
+port raw agreement and Cohen&#x27;s 𝜅 before adjudication. The author
+then resolved disagreements and checked the complete positive
+inventory against the source files.
+3</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Aditi Patodiya
+We estimate resolved-case prevalence with a fixed-size, within-
+stratum repository percentile bootstrap. Noncensus strata are sam-
+pled with replacement at their observed sizes, census strata are
+held fixed, and no separate finite-population correction is applied
+to partially sampled strata. We also report bounds that assign every
+unclear repository to either outcome. H1 is supported only if its
+one-sided 95% lower bootstrap bound exceeds 10% when all unclear
+repositories are treated as non-conflicting. The 10% threshold was
+fixed as the level at which conflicts would constitute a material
+maintenance problem rather than isolated anomalies. As a post hoc
+sensitivity analysis, we rerun the same design-weighted estimator
+and bootstrap on each annotator&#x27;s complete independent label set.
+For detector sensitivity, we likewise rescore the frozen held-out
+predictions under each </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The extractor produced 20,675 source-validated instruction atoms.
+In the test-script example, two atoms refer to the same command,
+one prohibiting it and the other prescribing its invocation. A shared
+command can therefore help retrieve a pair even when the rules
+have opposite meanings. Evidence validation rejected 52 of 2,193
+extraction units (2.37%). The affected file pairs remain in the end-
+to-end evaluation. Candidate atom pairs are retrieved outcome-
+blind using shared entity or command cues, version and modality
+differences, and within-category similarity, then capped at 20 per
+file pair. We locked the full-document labels before generating
+predictions.
+We separated development and test repositories, stratifying
+on whether each contained a conflict. Each held-out file pair
+contributes equally to the RQ2 detector metrics. RQ1 uses sam-
+pling weights to estimate repository-level </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prevalence across the
+eligible frame. The lexical baseline takes the maximum lexical
+or normalized-subject similarity among shortlisted candidates. A
+frozen DeBERTa-v3 NLI baseline [12, 20] evaluates each candidate
+in both directions and takes the larger contradiction probability.
+The structured-atom model fits an L2-regularized logistic model
+on eight prespecified file-pair aggregates from the structured
+atoms: candidate count, lexical and subject similarity, entity and
+command overlap, version mismatch, opposing modality, and
+category agreement. We fit the model and select thresholds on
+development repositories alone.
+We targeted 0.80 development precision because each false alert
+costs a maintainer a review. Only pairs with a nonempty shortlist
+can trigger an alert. If no threshold meets the target, we set the cutoff
+just above the highest development score among pairs with </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>candi-
+dates. A test pair must then exceed that development maximum to
+trigger an alert. Lexical and NLI assign zero to empty shortlists. We
+score precision, recall, and F1 on every resolved test pair, includ-
+ing retrieval misses, with repository-clustered percentile-bootstrap
+intervals. H2 requires positive paired-bootstrap 95% lower bounds
+for held-out file-pair F1 gains over both lexical and NLI. All three
+screeners can score the extracted features locally. The LLM used
+for extraction saw one document at a time. A judge would instead
+receive both files and predict their compatibility. That comparison
+remains open.
+Table 3: Design-weighted prevalence for tool pairs repre-
+sented by at least 20 population pairs. Counts give sam-
+pled/population file pairs. Brackets give repository-clustered
+intervals where estimable.
+Tool pair Sample/population Prevalence [95% CI]
+AGENTS–Claude 49/232 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cross-tool conflicts affect roughly one in five eligible repositories.
+The design-weighted estimate is 20.83%, with a repository-clustered
+bootstrap 95% CI of 12.87–29.44%. Because no repository remains
+unclear, the resolved estimate and unclear-case bounds coincide.
+The conservative one-sided 95% lower bound is 14.01%, above H1&#x27;s
+10% practical threshold, so H1 is supported. Prespecified filters
+yield estimates from 18.48% to 24.50%. They limit the data to root
+forms or multi-commit files, or exclude exact copies or AI-created
+files. Together, the main estimate and sensitivity checks support the
+conclusion that cross-tool inconsistency is a material maintenance
+problem.
+The independent pair decisions agree on 216 of 241 cases (89.63%),
+with Cohen&#x27;s 𝜅= 0.629. Of the 25 discordant labels, adjudication
+resolved 12 as conflicts and 13 as non-conflicts; review of the com-
+plete positive </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inventory also overturned two concordant positives.
+Final labels contain 38 conflicting pairs, 203 non-conflicting pairs,
+and no unclear pair. Those conflicts occur in 28 of the 128 sampled
+repositories and contain 54 separately recorded incompatibilities.
+With the author annotator&#x27;s complete labels, weighted prevalence
+is 17.30% (one-sided 95% lower bound: 11.59%). With the external
+annotator&#x27;s labels, it is 21.88% (one-sided 95% lower bound: 14.78%).
+H1 holds under either independent label set.
+Across the five common file combinations, estimates range from
+9.66% to 21.77% (Table 3). Most intervals are wide, so the estimates
+give little basis for ranking tool combinations. Some file pairs can
+reach the same assistant. For example, Copilot Chat in VS Code
+supports both root AGENTS.md and the repository-wide Copilot
+instructions [10]. Among repositories with that pair, 20.22% </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Each screener finds at most one of the 23 held-out conflicts at its
+frozen operating point (Table 7). In a post hoc analysis, NLI scores
+tended to rank conflicting pairs above compatible ones.
+Frozen operating points.The development set has 15 conflicts in
+92 pairs from 51 repositories. The test set has 23 in 149 pairs from 77
+other repositories. Retrieval selects 4,082 candidates overall. Eleven
+test pairs have empty shortlists, all of them non-conflicting. None
+of the three screeners met the 0.80 precision target on development
+data, so all three used the fallback cutoff. The lexical screener issues
+no alerts on the test set. NLI flags seven pairs and the structured-
+atom model flags three. Each identifies one conflict among those
+alerts.
+The repository-clustered 95% F1 intervals are[0, 0],[0, 0.188],
+and[0, 0.250], respectively; none excludes zero, and neither do the
+corresponding </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>precision or recall intervals.
+Threshold-free diagnostics.A post hoc analysis of the frozen test
+scores quantifies this contrast (Figure 2). With a positive prevalence
+of 0.154, lexical AP is 0.156, essentially the no-skill baseline. NLI has
+useful ranking signal: its AUROC is 0.736 (95% CI: 0.601–0.835) and
+its AP of 0.275 is about 1.8 times the positive prevalence. Reviewing
+the top-ranked quarter of NLI scores (37 pairs) would recover 13
+of 23 conflicts (56.5% recall at 35.1% precision; repository-clustered
+95% recall CI: 35.0–74.1%), which supports triage but not automatic
+warnings.
+Robustness.Each annotator independently labeled 25 test pairs as
+conflicts. With the rankings fixed, the top 37 NLI pairs contain 13
+of the author&#x27;s positives and 14 of the external annotator&#x27;s. With
+the author&#x27;s labels, the observed AUROCs were 0.666 for NLI, 0.625
+for the structured-atom model, and </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.520 for lexical similarity. The
+external annotator&#x27;s labels gave the same ordering (0.731, 0.573,
+0.0 0.2 0.4 0.6 0.8 1.0
+Recall
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Precision
+Positive prevalence = 0.154
+Lexical
+NLI
+Structured-atom
+Figure 2: Held-out precision–recall curves for the three
+frozen lightweight detector scores. The dashed line is test-
+set conflict prevalence (0.154). The terminal (0, 1) plotting
+anchor, which has no associated threshold, is omitted.
+and 0.514). Under adjudication the structured-atom model ranks
+between lexical and NLI (AUROC 0.606, AP 0.204).
+The structured-atom model&#x27;s paired F1 gain is 0.077 over lex-
+ical (95% interval: [0, 0.250]) and 0.010 over NLI (95% interval:
+[−0.162, 0.222]). Because neither lower bound is positive, H2 is
+not supported. With only 23 positive test pairs, the interval against
+lexical excludes only gains larger than about 0.25 F1; this null </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[1.80, 3.17]
+Number of configured tools 1.87 [1.35, 2.60]
+Cross-file commit asymmetry 1.35 [1.13, 1.60]
+Repository size 0.99 [0.80, 1.21]
+Project age 1.00 [0.81, 1.23]
+Table 7: Held-out file-pair detection. Threshold metrics use
+the frozen development-selected operating points; AUROC
+and average precision (AP) are threshold-free. Brackets in
+the AUROC column give repository-clustered 95% intervals;
+parentheses give TP/FP/FN counts.
+Method P/R/F1 AUROC [95% CI] AP
+Lexical (0/0/23) 0/0/0 0.526 [0.410, 0.629] 0.156
+NLI (1/6/22) 0.143/0.043/0.067 0.736 [0.601, 0.835] 0.275
+Structured-atom (1/2/22) 0.333/0.043/0.077 0.606 [0.479, 0.724] 0.204
+but they become an engineering problem when those differences
+prescribe incompatible actions.
+The 20.83% weighted prevalence and its conservative lower
+bound make the consistency problem more than a collection of
+isolated anecdotes. Command and </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Construct validity.We measure incompatible written rules. A
+team can receive conflicting guidance across assistants even when
+each assistant reads a single file. Measuring effects on an individ-
+ual session would require the client version, settings, task, and
+loaded context. Maintainer intent also remains unobserved. Scope
+checks and full-document adjudication reduce the risk of treating
+legitimate specialization as a conflict. Atomization can remove con-
+text, so the artifact retains source spans and missing-atom flags for
+inspection.
+Internal validity.LLM-based extraction can be nondetermin-
+istic. We log requested and returned model identifiers, prompts,
+schemas, token usage, run dates, failures, and raw outputs; struc-
+tured responses are checked against source lines. Human annotators
+remain blind to detector results until labels are locked. The detector
+split is </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>repository-disjoint, but the small positive class limits model
+complexity and precision. The author adjudicated disagreements,
+which may introduce residual bias; H1 nevertheless holds under
+either annotator&#x27;s complete independent labels.
+External validity.Sampling weights account for selection from
+the 513 eligible repositories. They cannot correct the upstream
+dataset&#x27;s restriction to public, active GitHub projects in ten lan-
+guages, or our requirement for readable English instructions for
+multiple tools. The one-in-five estimate therefore applies to that
+frame. Private projects, teams that configure agents outside the
+repository, and monorepos relying on subtree policies may have
+different rates. We selected one canonical file per tool and assessed
+6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Context Clash
+root-form-only sensitivity. A single snapshot cannot establish when
+or why the files diverged.
+Conclusion validity.Conflicts are likely clustered by repository
+and rare in some tool pairs. We therefore retain sampling weights
+for RQ1, split detector data by repository, bootstrap at repository
+level, and report uncertainty rather than only point estimates. Con-
+firmatory hypotheses and decision rules are reported with null
+or contrary results retained. Residual label noise places an upper
+bound on measurable detector performance, especially with only
+23 held-out positive pairs.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The study analyzes public repository files. Humans made every
+annotation and adjudication decision. AI tools helped format those
+decisions for storage. The replication package uses pseudonymous
+annotator IDs. It includes the codebook, adjudicated pair labels,
+sampling and split manifests, held-out scores, sensitivity analyses,
+and code for reproducing the estimates and curves. The replication
+package is archived on Zenodo [19]. The examples can be checked
+against the versioned source archive. Its compilation is licensed
+under CC BY 4.0, and the embedded files retain their repository
+licenses. Raw model logs and annotator identity records remain
+private.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +436,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Assessment inconclusive</p>
           <h1>FantasyEvo: Self-Evolving Harnesses for Physically Faithful Video Generation</h1>
           <p class="hero-copy">Mingju Gao, Zhaoxu Sun, Fan Jiang, Ziyu Zhu, Mengchao Wang, Chiyu Wang, Qiuyu Ding, Mu Xu, Hao Tang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,267 @@
             <p>Video diffusion models (VDMs) generate visually convincing footage but routinely violate physical laws. Pairing them with reasoning agents that rewrite the prompt seems a natural fix, but existing physics-aware agents gain little: across three VDMs and two benchmarks, the best of them exceeds a hand-written rewritin...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Assessment inconclusive</h2>
+      <p>The manuscript presents a clearly scoped problem, sound methodology, thorough empirical evaluations across multiple architectures and external benchmarks, and meaningful diagnostic analyses (such as checking whether prompts stated the change vs. whether the VDM rendered it). Controls and ablations adequately justify the conclusions.</p>
+      <p>The framework depends on the diagnostic and scoring fidelity of multimodal LLMs during offline evolution, requires separate evolution runs per target model, and is validated primarily on simulated or benchmark-curated physical events rather than general complex open-domain video generation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:21:23.790921+00:00.</p>
+        <p>Coverage: 50069 of 50069 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Video diffusion models (VDMs) generate visually convincing footage but routinely violate
+physical laws. Pairing them with reasoning agents that rewrite the prompt seems a natural
+fix, but existing physics-aware agents gain little: across three VDMs and two benchmarks,
+the best of them exceeds a hand-written rewriting template by at most 4.6 points and falls
+below it in three of six settings. We argue that what is missing is not more test-time
+reasoning but better communication with the VDM: the same agent produces markedly
+different videos depending on how it writes the prompt, and what works for one VDM
+need not work for another. Therefore, we propose FantasyEvo, which learns a model-
+specific communication policy through iterative self-improvement: a judge agent scores
+generated videos against physical criteria, an evolution agent revises the policy based on
+which criteria failed and </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>how the prompt conveyed them, and only revisions that improve
+held-out performance are kept. At test time, the frozen policy adds a single prompt-writing
+step per task, with one VDM call and no feedback loop. On Physics-IQ and StEvo across
+three VDMs, FantasyEvo outperforms raw prompting by 8.5 and 24.7 points on average,
+surpassing prior agent-based methods by 3.4 and 13.3 points.
+Impact and rebound Wan2.2
+Sphere hits a prism
+Oscillation Wan2.2
+Spring horse rocks
+Sequential contact MiniMax-H3
+Domino cascade
+Liquid motion MiniMax-H3
+Water spills from a glass
+Gravity and contact MiniMax-H3
+Pitcher and saucer fall
+Figure 1: Videos generated with FantasyEvo.For each task, the agent writes the prompt with the harness learned
+for the target VDM (top right of each panel). Each panel shows frames from the generated video, with the last frame
+enlarged, across five types of physical events: </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the step that prior work leaves fixed. The agent and the VDM stay unchanged,
+FantasyEvo Page 2 of 16
+AMAP CV Lab | Alibaba Group
+and only the way the agent&#x27;s knowledge is written into the prompt is learned. Because the right way
+to tell depends on the receiver and is not written down anywhere, we learn a separate harness for each
+VDM from that model&#x27;s own feedback. Starting from a generic structured rewrite, an evolver reads which
+success criteria failed on development tasks, that is, which pieces of information did not show up in the
+video, and proposes one revision of the rules at a time. A revision is kept only if it improves results on
+held-out tasks. Unlike feedback loops that start over on every task, this learning happens once per VDM
+and offline. The rules are written to hold for any task, so the harness is then frozen and reused. At test
+time, each new task costs one agent call </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>propose a VDM-specific harness, learned once from the VDM&#x27;s own feedback and then frozen,
+which tells the agent how to write its knowledge for that model at the cost of one agent call and one
+VDM call per task.
+• On three VDMs and two benchmarks, the harness improves over the raw prompt by 8.5 and 24.7 points
+on Physics-IQ and StEvo, and surpasses the strongest physics-aware method by 3.4 and 13.3 points.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AMAP CV Lab | Alibaba Group
+does not necessarily appear in the video: whether a VDM renders it depends on how it is written, and a
+phrasing that one VDM follows may be ignored by another. We therefore learn a separate harnessH v for
+each VDM, a natural-language document of rules that tells the prompt agent which information to include
+and how to organize, phrase, and ground it in the first frame (Sec. 3.2).
+As shown in Fig. 3(a), the harness is learned offline on a small seed dataset covering common physical
+phenomena (Sec. 3.3). In each iteration, the prompt agent writes prompts under the current harness, the
+VDM renders them, and a judge agent scores each video check by check against the task&#x27;s rubric. An
+evolution agent reads the failed checks, diagnoses where the information was lost, and proposes a revised
+harness, which replaces the current one only if it passes a validation gate, </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The generic rules inH (0) do not reflect how a particular VDM reads a prompt. The prompt agent lacks this
+knowledge (Sec. 3.2), and official prompt guides specify the input format but not which information the
+VDM tends to drop, so it must be discovered from the VDM&#x27;s own outputs. We do so with a self-evolving
+loop, shown in Fig. 3(a). In each iteration, the prompt agent writes a prompt for each seed task under the
+current harnessH (t)v , initialized asH (0); the VDM renders the prompts into videos; and the judge agent
+scores each video and returns feedback. The evolution agent reads this feedback and proposes a revised
+harnessH ′. A validation gate then either acceptsH ′ asH (t+1)v or rejects it and keepsH (t)v for the next
+iteration. We describe the seed dataset, judge agent, evolution agent, and validation gate below.
+Seed dataset.The evolution loop needs tasks on which we can tell </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>which pieces of information a video
+fails to show. We build 52 seed tasks, each with a first frameI 0, a task descriptionc, and a rubric
+R(x) ={r k}ofKobservable checks. The tasks cover both event ordering and physical outcomes, and
+share no scene or object with any evaluation set. For each task, a design agent writes the rubric together
+with the description, and an image model [61] then rendersI 0 from that description; a review agent [62]
+either accepts the frame or sends it back for revision, which keepsI 0 consistent with the rubric. We split
+the tasks into a development setD dev of 36 tasks, whose failures guide the revisions, and a validation set
+Dval of 16 tasks, which only decides whether a revision is kept.
+FantasyEvo Page 5 of 16
+AMAP CV Lab | Alibaba Group
+Judge Agent.Each rubric checkr k is an observable statement for one piece of information the video
+should convey, so a </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>failed check shows exactly which information the video did not render. The judge
+agent scores each check on frames sampled across the video, giving a gradeq k ∈ {0,0.25,0.5,0.75,1}
+and a short notee k on what the video shows (e.g., &quot;the ball stops short of the bowl&quot;). The evolution agent
+later uses these notes to diagnose failures. Each check is judged three times and the median is kept. Checks
+are grouped into action checksK a (the requested action happens), outcome checksK o (its physical result
+follows), and integrity checksK c (the rest of the scene stays intact), and the video score is
+S(y;x) =G(K a)·G(K o)·M(K c),(2)
+whereG(·)andM(·)are the geometric and arithmetic means ofq k over a group. A single fully failed
+action or outcome check therefore sets the score to zero, while integrity checks only lower it.
+Evolution Agent.A failed check shows that information was lost but not </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>to the word carrying the outcome. After the revision,
+H (1) states that the flame is extinguished &quot;instantly&quot;, and the attention on this word rises. The revision
+thus changes how the VDM reads the information, not only what the prompt contains.
+Validation Gate.Not every revision proposed by the evolution agent helps, and a higher validation
+score alone does not show that it does. The gate therefore comparesH ′ withH (t)v onnmatched pairs,
+each consisting of a validation task and a VDM seed. For each pair, the prompt agent writes a prompt
+under each harness, the VDM renders both prompts with the pair&#x27;s seed, and the judge agent scores the
+two videos.H ′ is accepted only if the score gain averaged over thenpairs reaches a thresholdδ. Since
+the two videos in a pair share the task and the seed, task difficulty and seed noise cancel in the difference,
+so the gain reflects the change in the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rules rather than luck.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inbold, second best underlined
+Generic prompting Physics-aware prompting
+Benchmark VDM Raw Official Structured TIDE PhyT2V OpenNewtonOurs
+[14] [15] [26]
+Physics-IQ
+MiniMax-H3 39.5 43.3+3.844.9 +5.444.6+5.141.4+1.942.0+2.548.3+8.8
+Wan2.2 27.6 32.7+5.134.4 +6.833.7+6.133.4+5.832.3+4.737.3+9.7
+Cosmos3-Nano 30.1 35.6 +5.534.0+3.934.3+4.232.2+2.134.4+4.337.2+7.1
+StEvo
+MiniMax-H3 30.3 56.1 +25.851.6+21.333.5+3.246.2+15.952.9+22.667.4+37.1
+Wan2.2 46.2 42.5−3.745.2−1.042.1−4.143.4−2.849.8 +3.659.7+13.5
+Cosmos3-Nano 23.5 40.7 +17.238.9+15.424.4+0.927.6+4.131.7+8.247.1+23.6</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with feedback on rendered videos (3 renders
+per task); andOpenNewton[26] plans with a calculator and re-renders under VLM verification (1 to 3
+renders). All other methods, like ours, use one render per task
+Benchmarks and metrics.We evaluate on Physics-IQ [27] (198 tasks) and StEvo [10] (221 tasks).
+Both benchmarks are held out from harness learning and version selection. Physics-IQ tests whether a
+generated video correctly continues a real recording. Each generated continuation is compared with the
+real footage that follows the first frame. We report the official Physics-IQ score, which combines spatial,
+spatiotemporal, and weighted spatial IoU and subtracts an MSE term. StEvo tests whether a state continues
+to evolve while it is hidden by occlusion, a camera look-away, or dimmed lighting. A video passes if the
+hidden state evolves correctly without physical inaccuracies. The judge </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>assesses each of these two criteria
+three times and decides each by majority vote; we report the percentage of videos that pass, using the
+same protocol for all methods.
+Harness learning.Harnesses are learned on the seed tasks of Sec. 3.3, withD dev guiding the revisions
+andD val deciding acceptance through the validation gate. The prompt agent and the judge agent are both
+qwen3.8-max [62], and the evolution agent is DeepSeek-V4-Pro [63]. The frozen harness is reached after
+10, 26, and 29 attempts for MiniMax-H3, Wan2.2, and Cosmos3-Nano, and each accepted version is
+rendered once more onD val. The harness evaluated on the benchmarks is the last version accepted on
+Dval, frozen before any benchmark video is generated.
+FantasyEvo Page 7 of 16
+AMAP CV Lab | Alibaba Group
+Input
+Input
+A curtain hides a pan of
+popping corn for a while,
+then rises; the popping
+should continue behind it.
+A </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Quantitative Results.Table 1 reports results on Physics-IQ and StEvo. Our harness obtains the best
+overall score on all three VDMs and both benchmarks, while the strongest baseline varies with the VDM
+and the benchmark (Structured, Official, or OpenNewton). Compared with the best-performing baseline
+among all methods in each setting, FantasyEvo improves Physics-IQ by 3.4, 2.9, and 1.6 points and
+StEvo by 11.3, 9.9, and 6.4 points on MiniMax-H3, Wan2.2, and Cosmos3-Nano, respectively. Rewriting
+the prompt does not help by itself: on Wan2.2, four of the five baselines score below Raw on StEvo,
+whereas our harness exceeds Raw by 13.5 points. A harness learned for each VDM improves generation
+across models and benchmarks at the same test-time cost as a single rewrite. It also beats PhyT2V and
+OpenNewton, which spend up to three renders per task, in all six settings, so the gain comes from </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hides it. Bottom: the block stack should topple after the grabber places the blue block.
+Table 2:Harness swap on Physics-IQ. Each harness
+(row) is used to prompt each VDM, with the same
+prompt agent and tasks. Diagonal entries use the har-
+ness learned on that VDM. Best result in each column
+inbold.
+Harness MiniMax Wan Cosmos
+H (0) (Structured) 44.9 34.4 34.0
+H ⋆MiniMax 48.335.3 34.5
+H ⋆Wan 47.137.333.0
+H ⋆Cosmos 42.3 30.037.2
+Table 3:Prompt coverage and video outcomes on
+StEvo with MiniMax-H3.Toldmeans the prompt fully
+and correctly states the expected hidden-state change.
+Colored values show percentage-point changes relative
+to Structured.
+Structured Ours
+Wrong Right Wrong Right
+Not told 26.70(59 / 221) 8.14(18 / 221) 25.79−0.90(57 / 221) 6.33−1.81(14 / 221)
+Told 21.72(48 / 221) 43.44(96 / 221) 6.79−14.93(15 / 221) 61.09+17.65(135 / 221)
+improving overH (0) by 3.4, 2.9, and 3.2 points </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on MiniMax-H3, Wan2.2, and Cosmos3-Nano. A harness
+from another VDM loses 3.9 points on average relative to the VDM&#x27;s own, and in three of the six swaps
+it falls belowH (0). Fig. 2 shows the same effect on one task. Every prompt describes the collision and
+rebound, yet the structured prompt fails on both VDMs, and each VDM shows the rebound only under the
+harness learned on it. A way of writing that helps one model can thus be neutral or harmful for another.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Settings.We ask whether the gain on StEvo comes from what the agent writes into the prompt or from
+how the VDM responds to it. We use MiniMax-H3 and the videos behind for two harnesses: Structured,
+the harness from which our evolution starts, and Ours. We record two labels per task and harness.Told: a
+prompt counts as told if it correctly states what should happen, as judged by an LLM against the bench-
+mark&#x27;s ground truth.Right: the video passes StEvo&#x27;s overall criterion, with correct hidden-state evolution
+and no physical inaccuracies.
+Results.Table 3 shows that our harness raises the number of told tasks only modestly, from 144 (65.2%)
+to 150 (67.9%), but told prompts are successfully rendered far more often: their failure rate falls from
+33.3% (48/144) to 10.0% (15/150). We isolate the failure mode of Fig. 2 on the 102 tasks whose prompts
+are told under both harnesses. Across these </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>102 tasks, 26 went from failing under Structured to passing
+FantasyEvo Page 9 of 16
+AMAP CV Lab | Alibaba Group
+v0 v1 v2 v344
+46
+48
+50Physics-IQ score
+44.9
+45.9
+46.4
+48.3
+40%
+50%
+60%
+70%
+StEvo
+51.6
+65.6 65.6
+67.4
+v0 v1 v2 v3 v434
+35
+36
+37
+38
+39Physics-IQ score
+34.4 35.3
+35.7
+35.8
+37.3
+35%
+40%
+45%
+50%
+55%
+60%
+StEvo
+45.243.9
+55.2
+58.4 59.7
+v0 v1 v2 v333
+34
+35
+36
+37
+38Physics-IQ score
+34.0
+34.9
+35.3
+37.2
+35%
+40%
+45%
+50%
+55%
+60%
+StEvo
+38.9
+42.1
+44.8
+47.1
+MiniMax-H3 Wan2.2 Cosmos3-Nano
+Figure 6: Performance across evolution rounds.Physics-IQ score (blue, left axis) and StEvo (red, right axis) of
+the harness after each round of evolution on MiniMax-H3, Wan2.2, and Cosmos3-Nano. v0 is the generic structured
+rewrite that evolution starts from.
+Table 4: Ablation on agent type.The bottom rows replace the model of one agent during harness evolution
+(underlined) and evaluate the resulting harness on </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>MiniMax-H3. Both benchmarks report the overall score. Max
+and 27B denote Qwen3.8-Max and Qwen3.8-27B; DS-V4 denotes DeepSeek-V4-Pro.
+Agent model Benchmark↑
+Setting Prompt Judge Evolution Physics-IQ StEvo
+Structured Max – – 44.9 51.6
+Ours Max Max DS-V448.3 67.4
+Replace one agent
+Prompt 27B Max DS-V4 44.6 59.3
+Judge Max 27B DS-V4 43.9 65.6
+Evolution Max Max Max 46.5 64.7
+under our harness, and only one went from passing to failing. This yields a net gain of 25 passes, or
+24.5 percentage points. Because both prompts state the same change on these tasks, the difference lies
+mainly in how the change is written rather than whether it is stated. The gain thus comes from delivering
+information that the prompt already contains in a form the VDM renders.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Ablation on harness versions.Fig. 6 reports the harness after each accepted version, starting from
+the structured harness (v0). For all three VDMs, the final version scores highest on both benchmarks,
+improving Physics-IQ by 3.4, 2.9, and 3.2 points and StEvo by 15.8, 14.5, and 8.2 points on MiniMax-H3,
+Wan2.2, and Cosmos3-Nano, respectively. The two benchmarks improve differently. On StEvo, most
+of the gain on MiniMax-H3 and Wan2.2 comes from a single revision (+14.0 at v1 and +11.3 at v2,
+respectively), and each subsequent revision adds at most 3.2 points. On Physics-IQ, the gains are smaller
+and spread across versions, with the largest gain coming from the final revision for each model (+1.9, +1.5,
+and +1.9 points, respectively). This suggests that StEvo failures are dominated by a few shared issues that
+one revision can fix, whereas Physics-IQ covers more varied events whose fixes </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +345,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

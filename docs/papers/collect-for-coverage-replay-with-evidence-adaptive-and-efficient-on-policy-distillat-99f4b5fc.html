@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents</h1>
           <p class="hero-copy">Haowen Hou, Gen Li, Ruilin Li, Yicheng Liu, Zhen Huang, Shuai Dong, Congcong Wang, Kaiwen Tuo, Hongrui Wu, Zelin Peng, Kanghui Tian, Ji Zhao, Dianyi Wang, Jiaqi Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,231 @@
             <p>Fully online on-policy distillation (OPD) is costly for long-horizon agents because each update depends on fresh environment rollouts. Prefix replay offers an efficient alternative by sampling current-student responses from stored histories, reducing idle time for long-tail rollouts and allowing each collected traje...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work addresses a clear bottleneck in agent distillation with an elegant, well-characterized algorithmic pipeline, providing solid ablation studies and robust benchmark gains on established evaluation suites.</p>
+      <p>Limitations are clearly stated, including the static nature of the frozen initial student roll-in pool over training and the lack of live environment execution for replayed student responses.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:25:05.515065+00:00.</p>
+        <p>Coverage: 47542 of 47542 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Fully online on-policy distillation (OPD) is costly for long-horizon agents because each update
+depends on fresh environment rollouts. Prefix replay offers an efficient alternative by sampling
+current-student responses from stored histories, reducing idle time for long-tail rollouts and allow-
+ing each collected trajectory to support multiple updates. However, our analysis of the complete
+prefix replay pipeline identifies two limitations in long-horizon settings. In trajectory collection,
+teacher-only trajectories miss student-induced histories, while broader history coverage can re-
+duce teacher reliability. In trajectory reuse, fixed position-based schedules cannot identify critical
+decisions that may occur at any trajectory depth. We introduce CARE-OPD (Collect for cov-
+erAge, Replay with Evidence) to address both limitations. Student-seeded teacher completions
+and response-level </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confidence gating expand history coverage while filtering unreliable updates.
+Hindsight replay allocation then uses downstream execution evidence to select consequential turns.
+Across long-horizon tasks Software Engineering and Deep Research, CARE-OPD outperforms on-
+line OPD and prior prefix replay baselines. On SWE-bench Verified, it raises task success to
+59.5% while reducing end-to-end training time by 45% and environment actions by 44% relative
+to asynchronous online OPD.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>feedback and the final outcome can support the value of earlier
+decisions. After each rollout, we append a selection query to the rollout teacher and reuse its trajectory KV
+cache to select these evidence-supported turns efficiently.
+Together, these components form CARE-OPD (Collect for coverAge, Replay with Evidence). CARE-OPD
+addresses trajectory collection and reuse through reliability-controlled history coverage and hindsight replay
+allocation. Under matched hardware, CARE-OPD reduces end-to-end training time by 45% and executes 56%
+as many environment interactions as fully online OPD. On two long-horizon tasks SWE and Deep Research,
+it improves task success over all prefix replay and fully online OPD methods. We make three contributions:
+(1)We analyze the complete prefix replay pipeline as two design problems: collecting student-relevant histo-
+ries with reliable teacher </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>High
+τ₂ τ₂ Low
+τ₃ τ₃ High
+Student roll-in, Teacher continuation Update: Accept Reject
+2) Hindsight replay allocation Selected teacher turn
+τ₁ Hindsight judge
+τ₂ Condition on whole trajectory and outcome
+τ₃ Reuse rollout KV cache
+50 55 60 65
+Async OPD
+Prefix Replay
+CARE-OPD
+57.1±0.4
+53.7±1.1
+59.5±0.3
+SWE-bench Verified (%) ↑
+0 2 4 6
+Async OPD
+Prefix Replay
+CARE-OPD
+5.5
+2.9
+3.0
+E2E time (h) ↓
+0 100 200 300 400
+Async OPD
+Prefix Replay
+CARE-OPD
+308.1
+169.5
+171.2
+Environment actions (k) ↓
+0 50 100
+SWE
+DeepResearch
+72.2
+20.3
+Collection trajectory turns
+Fig. 1Overview of CARE-OPD.Left:Factorization of prefix replay in agent OPD (above). Method overview
+(below).Right:The plots compare SWE-bench Verified task success, end-to-end time, and environment actions on
+Qwen3.5 family. The bottom panel reports mean collection trajectory length on SWE and Deep Research. Async
+OPD denotes online </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Prefix replay is on-policy for the sampled response but off-policy for its stored history. A teacher-only pool
+omits states caused by earlier student actions, and one early deviation can change many later observations.
+We extend the candidate history distribution with student-seeded teacher completions. A frozen student
+snapshot generates an initial trajectory segment, after which the teacher continues from the resulting history.
+For each trajectoryi, we drawz i ∼Bernoulli(α), whereαis the student-seeded trajectory fraction. If
+zi = 0, the teacher generates the full trajectory. Ifzi = 1, we sample the student roll-in length uniformly as
+Ki ∼Uniform{1, . . . , Kmax}. The student acts through turnKi, and the teacher completes the trajectory
+from turnK i + 1. Letπθ0 denote the frozen student used for collection. The behavior policy is
+πcoli (· |ht) =
+(
+πθ0 (· |ht), z i = 1andt≤K i,
+πT (· </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(v),(5)
+whereLis the response length andVis the token vocabulary. For rejection fractionγ∈[0,1], letτ γ(B)be
+theγ-quantile of confidence scores in minibatchB. We accept the update when
+gγ(h, y;B) =I[PT (h, y)≥τ γ(B)].(6)
+The gate rejects the lowest-confidence fractionγand keeps the effective batch size predictable. It treats
+confidence as a proxy for teacher certainty rather than response correctness. A rejected response contributes
+no gradient, but its prefix remains available for later replay. Because OPD already computes the teacher
+logits in Equation 5, the gate adds little inference cost.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reliability-controlled coverage determines where replay can occur, but long trajectories still contain many
+candidate turns with limited training value. We allocate replay after each trajectory terminates, when later
+observations and the final outcome are available. A model-based judge receives the task, complete trajectory,
+execution feedback, outcome, and a fixed selection budget. It selects teacher-generated turns whose diagnosis,
+correction, or verification is supported by later evidence.
+For trajectoryi, letE i denote the eligible teacher-generated turn indices. Given selection fractionr, the judge
+returns a subsetSi ⊆ Ei of sizem i =⌈r|E i|⌉. This defines
+qalloc(t|τ i) = I[t∈ Si]mi .(7)
+The fixed within-trajectory fraction avoids score calibration across tasks. During training, we first sample a
+trajectory and then one of its selected turns, preventing long trajectories from </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>receiving extra weight solely
+because they contain more turns.
+5
+We assign each turn a temporary identifier and append one selection query after the rollout terminates. The
+query reuses the rollout teacher&#x27;s trajectory KV cache. We remove the temporary identifiers and selector
+output before replay, so the student receives the original prefix without future evidence.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Data and benchmarks.We study two long-horizon agentic tasks: Software Engineering (SWE) and Deep
+Research. ForSoftware Engineering, we partition SWE-Gym [21] into a training set and a validation
+set of 100 tasks. We collect all training trajectories from the training set and evaluate task success on
+SWE-bench Verified [11]. ForDeep Research, as high-quality data is important, we use a dataset curated
+from public sources with a quality-control pipeline, detailed in Appendix A. We evaluate answer accuracy on
+BrowseComp-Plus [3], using Qwen3-Embedding-8B as the retriever and gpt-oss-20b as the judge.
+Agent scaffolds.For SWE, we use OpenHands as the agent scaffold and retain its default system prompt
+and tools [24]. For Deep Research, we customize the Uni-Agent scaffold [6] and provide three tools:search,
+open, andfind. SFT and OPD training both use a 128K context limit and a 150-turn </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SWE-bench
+Verified↑
+BrowseComp-
+Plus↑
+SWE-bench
+Verified↑
+Reference models
+Teacher 67.2 57.8 43.0
+Initial student 53.2 42.5 10.8
+Offline teacher imitation
+SFT 54.7±0.446.1±1.517.6±1.0
+Online OPD
+Full trajectory (all turns) 56.3±0.647.2 ±0.618.7±0.8
+One random turn 57.7 ±0.347.1±0.220.3 ±0.5
+Prefix replay
+Vanilla prefix replay 53.7±1.145.9±1.317.1±0.8
+ReOPD (position decay) 53.9±0.245.5±0.918.3±1.0
+CARE-OPD (ours) 59.5±0.349.6±0.523.0±0.5
+Models.We conduct experiments using two model families, Qwen3.5 and Qwen3. ForQwen3.5, Qwen3.5-
+9B is the student and Qwen3.5-27B is the teacher, with thinking enabled. ForQwen3, Qwen3-8B is the
+student and Qwen3-Coder-30B-A3B-Instruct is the teacher. Qwen3-8B and Qwen3-Coder-30B-A3B-Instruct
+use different native tool-call formats, making direct OPD ineffective, so we first cold-start Qwen3-8B as
+detailed in Appendix C. We report the cold-start model as </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We compare synchronous online OPD, asynchronous online OPD, vanilla prefix replay, and CARE-OPD
+under identical GPU, environment worker, and batch size configurations. Appendix B reports the detailed
+hyperparameters. End-to-end time includes every stage needed to obtain the trained student. For CARE-
+OPD, this consists of trajectory collection, hindsight replay allocation, and replay training. Environment
+actions count all attempted trajectories, including unsuccessful collection attempts.
+Table 2SWE end-to-end training efficiency and task success. Task success is reported in percent. Parentheses give
+ratios relative to synchronous online OPD with one distilled turn.
+Method E2E time (h)↓Env. actions (k)↓Task success↑
+Sync OPD, one turn 7.5±0.5(1.0×)309.9±5.4(1.0×)57.7 ±0.3
+Async OPD, one turn 5.5±0.1(0.7×)308.1±3.4(1.0×)57.1±0.4
+Async OPD, all turns </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>5.8±0.1(0.8×)314.8±8.9(1.0×)56.5±1.4
+Vanilla prefix replay2.9±0.2(0.4×)169.5±0.9(0.5×)53.7±1.1
+CARE-OPD 3.0 ±0.1(0.4×)171.2 ±3.3(0.6×)59.5±0.3
+Table 2 shows that asynchronous one-turn OPD reduces end-to-end time by 27% relative to synchronous one-
+turn OPD while achieving comparable task success (57.1% vs. 57.7%). However, it executes nearly the same
+number of environment actions (308.1k vs. 309.9k) and retains the latency tail of full environment rollouts.
+By decoupling environment interaction from student training, vanilla prefix replay and CARE-OPD reduce
+end-to-end time by 61% and 60% relative to synchronous one-turn OPD, and by 47% and 45% relative to
+asynchronous one-turnOPD. Bothreplaymethodsalso execute approximately45% fewer environment actions
+than either online baseline because each collected trajectory supports repeated prefix updates. CARE-OPD
+takes 3.0 hours and executes </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>after the switch. Relative to later turns, the first three
+turns have a lower meanPT by 2.1 points and raise the meanHT by 39.4 mnat. The early low-confidence
+(&lt;90%) and high-entropy (&gt;400mnat) rates are 35.1% and 16.5%, compared with 26.2% and 9.3% over all
+post-switch turns. This localized shift motivates the response-level reliability control.
+Table 3Interaction between history coverage and response acceptance on SWE-bench Verified. We report task
+success (%).
+History pool
+No confidence
+gate
+Confidence
+gate
+Teacher-only 53.7±1.154.5±0.8
+Student-seeded 55.1±0.557.1±1.5
+Confidence gating complements expanded history coverage.We next measure how history coverage
+and response acceptance affect downstream training. Table 3 forms a2×2comparison between teacher-
+only and student-seeded trajectory pools, with or without confidence gating. The student-seeded pool uses
+our default fractionα= </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 4Controlled comparison of replay-allocation rules on SWE-bench Verified.
+Allocation rule
+Retained
+turns
+Task success
+(%)
+Uniform replay 100% 53.7±1.1
+Random subset 40% 53.7±0.4
+Best position decay (ReOPD) weighted 53.9±0.2
+Separate critic 40%57.6±2.0
+Teacher hindsight 40% 57.3±0.8
+We vary replay allocation strategies. Table 4 compares five allocation rules. Uniform replay samples all
+eligible turns, while random subset selection retains 40% of the turns in each trajectory without using their
+content. Best position decay uses the best-performing ReOPD setting in our sweep (κ= 0.9) in Appendix E.
+The separate critic uses a stronger critic model Qwen3.5-122B-A10B for hindsight replay allocation, whereas
+our judge appends one selection query to the rollout teacher and reuses its trajectory KV cache. Both
+model-based selectors use the same 40% per-trajectory budget.
+Trajectory evidence </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rule assigns most replay mass to the first few turns, whereas hindsight replay allocation spreads
+replay across the first several dozen turns and retains a longer tail. These later turns include corrections,
+recovery actions, and verification steps supported by subsequent execution evidence. Their value depends on
+what happened in the trajectory rather than on a fixed depth schedule.
+The rollout teacher nearly matches a separate critic.The separate critic reaches 57.6%, only 0.3
+points above our 57.3%. Reusing the rollout teacher therefore nearly matches the stronger independent critic
+while avoiding an additional full-trajectory prefill. Appendices F and E report the hyperparameter and
+position-decay sweeps, respectively.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations.Although our student-seeded collection broadens history coverage, it uses a frozen initial
+student and bounded roll-ins, while the student changes during training. The replay pool may therefore
+becomelessrepresentativeovertime. Periodicallyrefreshingthepoolcouldreducethismismatchatadditional
+environmentcost. Replayedresponsesarenotexecuted, leavingtheirvalidityandenvironmentalconsequences
+unobserved. Teacher confidence measures distributional certainty rather than response correctness. Future
+work could selectively execute uncertain responses or develop execution-aware correctness estimators.
+Conclusion.On-policy distillation is expensive for long-horizon agents because each update typically re-
+quires a fresh environment rollout. We study prefix replay as an efficient alternative, and our analysis
+identifies two central design problems: trajectory collection and trajectory </blockquote></details></li><li><strong>Contribution clarity — pages 14–15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectory fractionα, rejec-
+tion fractionγ, and hindsight selection fractionr. Each sweep varies one hyperparameter, and holds the
+remaining settings fixed. The selected settings areα= 0.1,γ= 0.1, andr= 0.4. We do not tune the
+maximum student roll-in lengthK max. Instead, we set it to the mean trajectory length observed during
+collection so that the roll-in range scales with the task horizon. For Qwen3.5, this rule givesKmax = 72on
+SWE andK max = 20on Deep Research.
+14
+Table 8Sensitivity of CARE-OPD on SWE-bench Verified. Each block reports the sweep settings and corresponding
+task success for one hyperparameter. Bold marks the settings used in the final method.
+Hyperparameter Sweep setting Task success (%)
+Student-seeded fractionα
+0.1 59.5±0.3
+0.3 59.1±0.3
+0.5 58.8±1.3
+Rejection fractionγ
+0.1 59.5±0.3
+0.3 58.9±0.7
+0.5 57.7±0.6
+Hindsight fractionr
+0.2 57.5±0.5
+0.4 59.5±0.3
+0.6 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +297,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

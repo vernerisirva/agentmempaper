@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>PRFT: Prefix Rejection Fine-Tuning for Multimodal Reasoning Distillation</h1>
           <p class="hero-copy">Bin-Jie Zhang, Jia-Hao Tang, A. Wang, M. Zheng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,480 @@
             <p>In multimodal reasoning distillation, post-training methods such as supervised fine-tuning (SFT) enable a student vision-language model (VLM) to learn stronger reasoning capabilities from a teacher model. However, on complex figures, teacher trajectories decouple visual deduction from text termination: the teacher r...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study offers a solid conceptual insight into multimodal reasoning distillation, backed by rigorous experimental comparisons, multi-seed variance analyses, and clear diagnostic ablations across multiple benchmarks.</p>
+      <p>The manuscript transparently discusses limitations, noting that single-step probing is tailored to closed-form options, that forced-cap endpoints can close the performance gap on full traces, and that vision encoder ambiguity requires visual adaptation.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:25:19.873977+00:00.</p>
+        <p>Coverage: 81108 of 81108 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In multimodal reasoning distillation, post-training methods
+such as supervised fine-tuning (SFT) enable a student vision-
+language model (VLM) to learn stronger reasoning capa-
+bilities from a teacher model. However, on complex figures,
+teacher trajectories decouple visual deduction from text ter-
+mination: the teacher resolves key visual cues early in the
+reasoning prefix, whereas fine-grained visual ambiguities
+trigger repetitive self-checking in the tail until hitting the
+token limit. Because standard SFT selects and supervises
+trajectories at the endpoint, filtering by final answers (as in
+rejection fine-tuning, RFT) discards valid teacher prefixes
+whenever rollouts fail to finish, while full-trace supervision
+forces the student to imitate repetitive tail loops. To address
+both limitations, we proposePrefix Rejection Fine-Tuning
+(PRFT), a simple and general prefix-supervised SFT </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>frame-
+work built on two core designs. First,Prefix Rewardprobes
+cached teacher prefix states in a single step to rescue un-
+finished trajectories whose early deduction already points
+to the correct answer. Second,Prefix Credit Assignment
+supervises only the informative reasoning prefix, removes the
+repetitive tail, and appends a clean stop-and-answer tran-
+sition. Across student scales, in-domain and out-of-domain
+scientific VQA splits, and zero-shot external chart and math
+benchmarks, PRFT improves student natural accuracy over
+standard RFT by +6.7% on Qwen3.5-4B (68.0%→74.7% )
+and +4.7% on Qwen3.5-9B (70.8%→75.5% ) while cutting
+thinking tokens by roughly half (1.97×–2.25×), outperform-
+ing existing SFT variants and online reinforcement learning
+baselines.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>discards valid teacher prefixes whenever rollouts fail
+to finish and still trains the student to copy repetitive tails on
+surviving traces.
+To fully utilize teacher trajectories, SFT must select and
+supervise reasoning at the prefix rather than the endpoint,
+retaining valid early deductions while removing repetitive
+tails. Motivated by this insight, we proposePrefix Rejection
+Fine-Tuning (PRFT), a prefix-supervised SFT framework
+that combines two core designs (Figs. 1 and 2). For tra-
+jectory selection,Prefix Rewardbranches cached teacher
+prefix states to check in a single step whether early reason-
+ing has already resolved the answer, rescuing unfinished
+trajectories that RFT discards. For token supervision,Prefix
+Credit Assignmentrestricts training loss to the informative
+reasoning prefix, masks out the repetitive tail, and appends
+a clean stop-and-answer transition so the student </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Prefix Rejection Fine-Tuning (PRFT)is a prefix-
+supervised SFT framework that shifts both trajectory se-
+lection and token supervision from the trajectory ending to
+the reasoning prefix (Fig. 2). We first analyze why endpoint-
+based SFT and RFT break down on complex visual inputs
+2
+(a) Teacher rollout
+?
+Image +
+Question
+Frozen
+teacher
+Reasoning prefixRepetitive tail
+k
+Cached prefix
+KV Cₖ
+Generation cap
+Standard RFT
+Discard
+Correct finish ≤ k
+(b) Prefix reward
+1-step readout (unfinished at k)
+Cached
+prefix
+Answer cue
+6 tokens ABCD
+p(B) = 0.83
+Gold match?
+B = B
+Yes
+Keep shortest
+positive
+No
+Discard
+(c) Prefix credit assignment SFT target
+Kept prefix ≤ k Stop + answer
++y
+Student VLM
+SFT update
+Illustrative behavior
+Standard RFT
+Repetition
+PRFT (ours)
+STOP Clean stop
+Concise
+Credit weight
+1.0
+0.5
+0
+RFT (uniform)
+Stop + answer
+PRFT (ours)
+Zero credit
+Early prefix Boundary Repetitive </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tail
+Trajectory position
+Positives (n rollouts) Rpre = 1
+τᵢ
+τⱼ …
+Figure 2.PRFT framework.(a) Teacher rollout:A frozen teacher generates each rollout once and caches its prefix states (reasoning prefix
+up to boundary k, followed by a repetitive tail that hits the generation cap without answering).(b) Prefix reward:For rollouts unfinished at k,
+PRFT branches the cached prefix states with a short answer cue to decode the teacher&#x27;s option distribution in a single step (&lt;1% online
+warm-cache compute overhead) and retains the shortest positive prefix.(c) Prefix credit assignment:PRFT assigns uniform positive credit
+(1.0) to prefix tokens (t≤k ) and zero credit to the repetitive tail (t &gt; k, unlike full-trace Standard RFT, dashed; optional visual-gain token
+weighting is ablated in Tab. 3a), and appends a clean stop-and-answer transition so the student learns concise, self-terminating </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Problem formulation and cached prefix readout.Given
+an image-question input x and gold answer y, a teacher
+model generates a reasoning trajectory τ= (t 1, . . . , tL),
+where τ≤k = (t 1, . . . , tk) denotes the reasoning prefix up
+to boundary k. If τ finishes naturally within k tokens, we
+directly use its output answer as ˆyk; otherwise, we branch
+the teacher&#x27;s cached key-value states at prefix τ≤k, append a
+short answer cue, and decode the teacher&#x27;s predicted answer
+ˆyk in a single forward pass (Fig. 2):
+ˆyk = Readout(x, τ≤k).(1)
+Because the prefix states ofτ≤k are already computed during
+trajectory generation, this single-step readout adds negligible
+compute under prefix caching and directly connects trajec-
+tory selection with token supervision.
+Design 1: Prefix Reward for trajectory selection.In-
+stead of waiting for natural termination at the end of the
+trajectory, we select </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>training trajectories using thePrefix
+3
+Method Trajectory Selection Token Supervision Acc. (%) Maj@4 (%) Finish (%) Think Tokens Token Change
+Qwen3.5-4B — Untrained Controls
+Untrained Base – – 61.0 71.1 74.9 5,649↑27.2%
+Forced Cap Readout [20, 38] – – 73.2 76.8 74.9 ∗ 5,649↑27.2%
+Confidence Early Exit – – 73.2 76.5 – 3,988↓10.2%
+Qwen3.5-4B — SFT Family
+Direct-Answer SFT RFT pool (6,656) Answer label only 71.0 71.4 100.0 0↓100%
+Standard RFT [44] Natural endpoint (6,656) Full trace (uniform) 68.0 73.5 86.4 4,441 Baseline
+Student Self-Distillation (SDFT [47]) † Student endpoint Full student trace 71.5 – 99.5 1,740↓60.8%
+Top-16 Logit KL (OPD [2, 13]) Teacher prefixes (9,366) Top-16 forward KL 72.3 – 98.9 2,254↓49.2%
+PUMA [27] First correct probe (9,366) Early prefix (714tgt) 70.4 – 99.9 1,070↓75.9%
+SETTLE[6] First stable probe (9,366) Early prefix (739tgt) 70.9 72.8 99.9 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1,032↓76.8%
+Qwen3.5-4B — RL Family
+GRPO [31] † Student group (12 rds) Group advantage 70.0 – 96.5 2,564↓42.3%
+Length-Penalty RL [18] Student group Advantage + length pen. 69.7 – 99.9 1,353↓69.5%
+DAPO [43] Dynamic group (6 rds) Group advantage 71.5 74.9 98.4 2,084↓53.1%
+S-GRPO [11] Student group Early-exit reward 66.4 73.1 84.2 4,582↑3.2%
+Qwen3.5-4B — PRFT (Ours)
+PRFT (Matched-Row, Step Cut) Prefix Reward (6,656) Prefix Credit 73.7 76.8 98.8 2,188 ↓50.7%
+PRFT (Shared-Pool, Budget Cut) Prefix Reward (7,621) Prefix Credit 74.7 76.2 100.0 2,257 ↓49.2%
+Qwen3.5-9B — Scale-Up
+Untrained Base (9B) – – 65.4 74.8 79.2 5,171↑18.7%
+Standard RFT (9B) [44] Natural endpoint (6,656) Full trace (uniform) 70.8 76.7 87.4 4,355 Baseline
+PRFT (Matched-Row, 9B) Prefix Reward (6,656) Prefix Credit 75.5 77.4 99.8 1,934 ↓55.6%
+Teacher Reference (1 decode seed)
+Teacher Ref. / QWEN3.5-27B – – 72.5 – 84.3 </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4,602↑3.6%
+Table 1.Main comparison across SFT and RL post-training paradigms at 4B and 9B scales on VERISCIQA Main ( 1,200 items).
+Reported metrics are single-sample natural accuracy (Acc.,4 decoding seeds unless marked † for 2 seeds), 4-sample majority voting accuracy
+(Maj@4, &#x27;–&#x27; where 4-seed votes are unavailable), natural completion rate within the 12,000-token cap (Finish; ∗Forced Cap Readout shares
+Base&#x27;s 74.9% natural finish and reaches 99.0% answer availability via forced cap readout), and effective thinking tokens (training scopes
+and forced-cap comparison in Secs. A and B). Standard RFT lags behind on-policy RL (GRPO, DAPO) because tail loops lower completion
+(86.4% Finish), whereas PRFT achieves near-100% completion and surpasses both SFT (+5.7% Matched-Row, +6.7% Shared-Pool) and
+RL (+3.2%to+4.7%) while cutting thinking tokens by roughly half.
+RewardR pre(τ, y)∈ </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>{0,1}:
+Rpre(τ, y) =1
 
-        <ul></ul>
+ˆyk =y
+
+,(2)
+which equals 1 whenever the prefix τ≤k has already reached
+the gold answer y (either by finishing naturally within k
+tokens or via the single-step readout ˆyk in Eq. (1) passing
+the option-renormalized confidence filter), and 0 otherwise.
+When multiple rollouts per question achieve Rpre = 1, we
+select the shortest positive prefix. By evaluating correctness
+at the prefix rather than the endpoint, Prefix Reward res-
+cues unfinished teacher deductions on hard visual problems
+without extra sampling.
+Design 2: Prefix Credit Assignment for token supervision.
+To prevent the student model Pθ (with trainable parameters
+θ) from imitating repetitive tail loops,Prefix Credit As-
+signmentassigns uniform positive weight wt = 1 to tokens
+within the prefix ( t≤k ; optional visual-gain weighting
+wt ∝1 + max(∆ t,0) is ablated in Tab. 3a) and assigns
+zero weight to all </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tail tokens ( wt = 0 for t &gt; k; Fig. 2c).
+Removing the repetitive tail beyond k and appending a clean
+stop-and-answer transition for y yields the unified PRFT
+SFT loss:
+LPRFT(θ) =−R pre(τ, y)
+ kX
+t=1
+wt logP θ(tt |x, t&lt;t)
++ logP θ(y|x, τ ≤k)
+!
+.
+(3)
+Here the first term supervises only the informative prefix
+tokens t1, . . . , tk, while the second term trains the student
+to stop and output the answer y right after τ≤k, turning
+unfinished rollouts into concise targets.
+Offline prefix boundary rules and task generality.The
+prefix boundary k balances complete deduction against con-
+cise termination: cutting too early removes intermediate
+steps, whereas cutting too late retains repetitive tail checking.
+Because prefix readout (Eq. (1)) leaves τ intact and Prefix
+Credit Assignment (Eq. (3)) masks tokens after k, we evalu-
+ate two simple deterministic boundary rules offline without
+extra </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets and models.We evaluate on VERISCIQA [ 21]
+using an 11,702-question training pool ( 9,702 sampled at
+a 3,328-token limit and 2,000 at 8,192), a 1,627-question
+Hard-Tail Pool (n=8), four paper-disjoint evaluation splits
+(Main 1,200, Held-Out 1,379 with 1,053 visually dependent
+items, Unseen Reserve 1,216 spanning 20 STEM subjects
+and 11 chart types, and OOD Caption-Free Visual 369),
+and a 2,306-question teacher-rejected Hard-Tail diagnostic
+slice (0 overlap with Standard RFT, Prefix Credit Only, Step
+Cut, and Full Pool SFT), alongside zero-shot transfer to
+MATHVISTA[ 23], CHARTQA [ 26], and MATHVISION[ 35].
+We analyze prefix pass rates across four teacher models
+(QWEN3.5-9B, 27B, 35B-A3B [ 30], and INTERNVL2-
+26B [ 9, 10]) and evaluate QWEN3.5-27B distillation into
+QWEN3.5-4B and 9B students (training status of cross-
+family INTERNVL2-4B/PHI-3 [ 1, 9] checkpoints is sum-
+marized </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in Sec. A). All students are trained with LoRA [15]
+(r=64, α=128, lr 10−4, batch size 32) for three epochs from
+the same base checkpoint at a3,072-token prefix budget on
+NVIDIA H100 GPUs (Sec. A).
+Baselines and evaluation metrics.We compare four
+method families from the same base checkpoint: (i)Un-
+trained Controls:Untrained Base, Forced Cap Read-
+out [20, 38], and Confidence Early Exit; (ii)SFT Family:
+Direct-Answer SFT, Standard RFT [44], SDFT [ 47], Top-16
+Logit KL (OPD [ 2, 13]), and Early-Exit SFT (PUMA [ 27],
+SETTLE[ 6]); (iii)RL Family:GRPO [ 14, 31], Length-
+Penalty RL [18], DAPO [ 43], and S-GRPO [ 11]; and (iv)
+PRFT (Ours):Matched-Row Step Cut ( 6,656 rows, 624
+steps) and Shared-Pool Budget Cut (7,621 rows, 714 steps).
+We report single-sample naturalAccuracy (%)(averag-
+ing 4 decoding seeds under a 12,000-token limit, scoring
+parsed post-&lt;/think&gt; answers), 4-sample majority </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>voting
+Maj@4 (%)[ 36], natural completion rateFinish (%)(re-
+sponses stopping before the token limit), effectiveThinking
+Tokens, and teacherPass Rate (%)(questions yielding a
+valid training target).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outperforms tested SFT and RL at half the to-
+kens.PRFT resolves both limitations within standard SFT
+(Tab. 1). At strictly matched training rows and steps (6,656
+questions, 624 updates), PRFT (Matched-Row, Step Cut)
+reaches73.7%natural accuracy (76.8%Maj@4,+5.7%
+over Standard RFT) while cutting thinking tokens by50.7%
+(2,188 vs. 4,441). Retaining traces without early paragraph
+breaks in PRFT (Shared-Pool, Budget Cut; 7,621 rows, 714
+steps) further reaches74.7%accuracy (+6.7%over Stan-
+dard RFT and+3.2%over DAPO) with 100.0% natural
+completion and 49.2% fewer thinking tokens (2,257, 1.97×
+reduction). Because the student learns early visual deduc-
+tion without inheriting tail loops, the 4B student surpasses
+the 27B teacher under natural termination ( 72.5%, 84.3%
+Finish; note forced cap readout on the 27B teacher reaches
+81.3%).
+PRFT scales to 9B students and speeds up inference.
+The </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Matched-Row Step Cut and Budget/Full-Pool PRFT surpass both paradigms.(c)Single-step prefix
+probing expands teacher pass rate on both9,702-question (27B) and11,702-question (9B) pools without extra sampling.
+(a) Split / Benchmark Held-Out H.-O. Vis. Reserve† OOD Vis. Hard-Tail MathVista ChartQA
+Standard RFT (SFT) 69.5 – 69.4 85.5 22.7 78.1 59.7
+On-Policy RL (DAPO) 71.1 67.7 – – 30.3 75.0 59.6
+Prefix Credit Only 72.5 68.6 72.6 85.6 32.2 – –
+PRFT (Step Cut) 73.2 – 73.2 86.2 35.3 79.2 60.4
+PRFT (Budget / Full∗) 74.3∗ 70.4∗ – 86.6∗ 35.7∗ 81.8 68.6
+(b) Input Modality (Main) Image + Cap. Image Only Caption Only Neither Img. Drop
+Untrained Base 61.0 57.9 35.4 32.6−25.6%
+On-Policy RL (DAPO) 71.5 68.3 36.8 33.4−34.7%
+Prefix Credit Only 71.3 68.8 39.8 36.1−31.5%
+PRFT (Full Pool) 73.2 72.0 40.3 – −32.9%
+PRFT (Step Cut) 73.7 – 42.7 37.1 −31.0%
+Answer-Only SFT (w/o Prefix) 74.8 71.1 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>53.250.4−21.6%
+Table 2.Generalization across internal splits, external bench-
+marks, and input modalities (QWEN3.5-4B, Accuracy %).(a)
+Verified results across Held-Out ( 1,379), Held-Out Visually De-
+pendent (1,053), Unseen Reserve ( 1,216; †3-seed mean), OOD
+Caption-Free (369), teacher-rejected Hard-Tail (2,306), and zero-
+shot MATHVISTA( 1,000) and CHARTQA ( 2,500). Entries marked
+∗ correspond to Full-Pool Step Cut; MATHVISTA/CHARTQA re-
+port Budget Cut (full breakdown with MATHVISIONin Tab. 10).(b)
+Removing the figure (Caption Only ) causes a &gt;31% accuracy
+drop across reasoning models, whereas removing captions (Image
+Only) drops PRFT (Full Pool) by only1.2%(73.2%→72.0%).
+QWEN3.5-9B (Tab. 1, Matched-Row 6,656 rows), where
+PRFT reaches75.5%accuracy (+4.7%over Standard RFT,
+77.4%Maj@4) while cutting thinking tokens by 2.25×
+(4,355→1,934 , 99.8% Finish). As detailed in Sec. B,
+forced </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>PRFT generalizes to unseen domains and external bench-
+marks.Across verified internal splits and external bench-
+marks in Tab. 2a and Fig. 3b, PRFT consistently outper-
+forms Standard RFT and DAPO. On VERISCIQA, gains
+hold across Held-Out (73.2%–74.3% vs. 69.5% RFT), Un-
+seen Reserve (73.2% 3-seed mean vs. 69.4% RFT), OOD
+Caption-Free ( 86.2%–86.6% vs. 85.5% RFT), and the
+teacher-rejected Hard-Tail slice (35.3%–35.7% vs. 22.7%
+RFT,+12.6% to +13.0%). In zero-shot evaluation (sin-
+gle decoding seed; protocol and MATHVISIONboundary in
+Sec. C), PRFT (Budget Cut) reaches81.8%on MATHVISTA
+and68.6%on CHARTQA with 100% completion while
+generalizing to open-ended numerical questions (74.8% on
+MATHVISTAFree-Form).
+PRFT preserves visual reliance rather than shortcut col-
+lapse.To verify visual dependence, Tab. 2b ablates image
+and caption inputs at test time on Main ( 1,200 items). Re-
+moving the </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Both Prefix Reward and Prefix Credit Assignment are
+essential.Table 3a isolates the effect of each design in
+PRFT. Applying Prefix Credit Assignment alone on nat-
+urally finished teacher traces ( Prefix Credit Only )
+6
+(a) Component AblationAcc. (%) Gain Think Tokens Option Bias
+Standard RFT (Baseline) 68.0 Base 4,441 4.8%
+Unfiltered SFT (All Traces, 1 ep.) 71.9+3.9%2,068 5.9%
+Answer-Only SFT (w/o Prefix) 74.8+6.8%025.4%
++ Prefix Credit Only (w/oR pre) 71.3+3.3%2,131 2.7%
++ Prefix Reward (PRFT, Full Pool) 73.2+5.2%1,8493.5%
++ Prefix Reward (PRFT, Step Cut) 73.7+5.7%2,188 3.2%
++ Visual-Gain Weighting 74.2+6.2%2,308 3.4%
++ Vision LoRA 74.5+6.5%2,2201.6%
+PRFT (Shared-Pool, Budget Cut) 74.7 +6.7%2,257 6.3%
+(b) Kept Prefix LengthAcc. (%) Gain Think Tokens Option Bias
+Earliest Correct (PUMA) 70.4+2.4%1,070 8.3%
+Earliest Stable (SETTLE) 70.9+2.9%1,032 8.1%
+Random Correct Step 71.9+3.9%1,364 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4.9%
+Latest Step Boundary (Shared Pool) 73.2+5.2%1,8652.8%
+Full Budget Prefix (PRFT, Budget Cut) 74.7 +6.7%2,257 6.3%
+Table 3.Ablation of PRFT components and kept prefix length
+on QWEN3.5-4B Main. Option Biasis the max-minus-min nat-
+ural accuracy spread across gold options A–D.(a)Prefix Credit
+Only removes tail loops to match online RL, while adding Prefix
+Reward injects rescued hard prefixes to surpass both SFT and RL
+with low option bias.(b)Retaining a more complete reasoning
+prefix monotonically improves student accuracy, whereas stripping
+the prefix (Answer-Only SFT) induces a25.4%option bias.
+(a) Keeping More Prefix
+70%
+72%
+74%
+76%
+PUMA Settle Rand. Step Budget
+Prefix boundary rule (early→full)
+70.4
+70.9
+71.9
+73.2
+74.7Student accuracy (%)
+(b) Accuracy by Option (A–D)
+50%
+60%
+70%
+80%
+Option A Option B Option C Option D
+Ground-truth answer option
+Answer-Only PRFT (Step)
+Figure </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4.Effect of kept prefix length and prefix supervision.(a)
+Keeping a more complete reasoning prefix steadily improves stu-
+dent accuracy across boundary rules (70.4%→74.7% ).(b)Train-
+ing on answers without the prefix (Answer-Only) induces severe
+imbalance across gold options A–D (25.4% spread), whereas PRFT
+(Step Cut) stays balanced (3.2%spread).
+Test-Time Thinking Budget (Tokens)
+Method (QWEN3.5-4B)512 1024 1536 2048 2560 3072Cap Think Tok
+Untrained Base – 66.7 69.0 69.9 70.7 71.3 73.2 5,649
+Standard RFT (SFT) 64.8 68.7 70.8 72.1 72.5 72.8 73.9 4,441
+GRPO (RL, 2 seeds) 65.9 69.3 70.3 70.8 71.3 71.3 71.2 2,564
+DAPO (RL) – 68.9 70.4 71.3 71.8 71.5 72.0 2,084
+Prefix Credit Only 65.5 69.4 70.5 71.3 71.5 71.4 71.6 2,131
+PRFT (Full Pool) – 71.4 72.5 73.0 73.0 73.1 73.21,849
+PRFT (Step Cut)68.8 72.5 73.5 73.7 73.873.9 73.8 2,188
+PRFT (Budget Cut)–72.573.473.7 73.8 74.3 74.62,257
+Table </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4.Student accuracy (%) across test-time thinking budgets
+on Main (1,200 items).&#x27;–&#x27; indicates budgets not executed for that
+checkpoint. PRFT outperforms Standard RFT, online RL (GRPO,
+DAPO), and Prefix Credit Only at every measured budget, reaching
+near-ceiling accuracy by1,024–1,536tokens.
+removes tail-loop supervision and halves student thinking
+tokens (4,441→2,131 ), lifting SFT accuracy by+3.3%to
+match online RL. This shows that standard SFT trails online
+RL largely because uniform full-trace supervision teaches
+(a) Teacher Sampling (27B,9,702q)Solved Q. Pass Rate (%) Sampling Cost Pass Gain
+Standard RFT (n=1) 4,583 47.21.00×Baseline
+Standard RFT (n=2resampling) 5,203 53.62.00×+6.4%
+PRFT (n=1, prefix probe) 7,620 78.51.00×+31.3%
+PRFT (n=2, Budget Cut) 8,337 85.91.00×/ rollout +38.7%
+(b) Teacher Token Limit (2,000q)Mean Tok RFT Pass (%)PRFT Pass (%)Rescued
+2,048 1,719 41.6 49.9 </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>+166
+3,072 (Default) 2,306 52.077.8 +516
+4,096 2,798 58.2 78.7 +409
+8,192 4,237 72.0 81.0 +181
+12,000 (2.2×compute) 5,071 79.083.5 +90
+(c) Teacher Model FamilyPool / Style RFT Pass (%)PRFT Pass (%)Rescued
+QWEN3.5-27B11.7k / Long think 56.980.0 +2,740
+QWEN3.5-9B11.7k / Std. think 51.772.5 +2,478
+QWEN3.5-35B-A3B9.4k (n=1) / Ext. think 54.9 – –
+INTERNVL2-26B11.7k / Concise CoT 55.655.7+9
+Table 5.Ablation of teacher sampling efficiency, token lim-
+its, and teacher model families.(a)Single-step prefix probing
+allows n=1 PRFT sampling ( 78.5%) to beat n=2 RFT resam-
+pling (53.6%) at half the sampling cost ( 85.9% ungated / 84.2%
+at τ=0.6 for n=2).(b)PRFT at a 3,072-token limit matches the
+pass rate of Standard RFT at a 12,000-token limit.(c)Prefix Re-
+ward rescues over 2,400 unfinished traces on thinking teachers
+while leaving concise INTERNVL2-26B traces unchanged (on the
+matched </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presentedPrefix Rejection Fine-Tuning (PRFT), a
+simple and general prefix-supervised SFT framework for
+multimodal reasoning distillation. Standard endpoint-based
+SFT and RFT break down on complex scientific figures be-
+cause visual deduction finishes early in the reasoning prefix
+whereas fine-grained visual ambiguities trigger repetitive tail
+checking, causing endpoint discard on unfinished rollouts
+and tail imitation on surviving full traces. Coupling a cached
+single-stepPrefix RewardwithPrefix Credit Assignment
+evaluates correctness directly from the prefix, removes repet-
+itive tail loops, and appends a clean stop-and-answer tran-
+sition, training 4B and 9B student models to surpass tested
+SFT variants and online RL baselines under natural decoding
+while cutting thinking tokens by roughly half.
+Limitations and future work.First, our single-step pre-
+fix readout targets closed-form </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and multiple-choice training
+signals; extending Prefix Reward to open-ended derivations
+requires multi-token prefix readouts with semantic answer
+matching (as reflected by PRFT&#x27;s lower open-ended score on
+competition-level MATHVISIONrelative to DAPO). Second,
+under external forced readout at the full 12,000-token cap,
+Standard RFT narrows or closes the accuracy gap at roughly
+2× the token cost, indicating that PRFT&#x27;s primary strength
+lies in internalizing concise self-terminating reasoning and
+tight-budget accuracy. Third, when a frozen vision encoder
+misbinds dense monochrome line styles or overlapping sym-
+bols in scientific plots, prefix pruning eliminates looping but
+requires vision-side adaptation to resolve perceptual ambi-
+guity.</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(a) Three-Seed Stability (4B) Seed 17 Seed 29 Seed 43 3-Seed Mean Finish (%)
+Main Test (1,200items×4decodes =4,800outputs / seed; Natural /B=512)
+Standard RFT 68.0 / 64.8 68.2 / 66.5 68.5 / 65.7 68.2 / 65.7 86.7
+Prefix Credit Only 71.3 / 65.572.7/ 67.4 73.2 / 67.3 72.4 / 66.8 98.7
+PRFT (Step Cut) 73.7 / 68.8 72.6 /68.9 73.6 / 69.2 73.3 / 68.9 99.5
+Unseen Reserve (1,216items×4decodes =4,864outputs / seed; Natural /B=512)
+Standard RFT 69.0 / 66.9 70.4 / 67.5 69.0 / 67.7 69.4 / 67.4 86.6
+Prefix Credit Only 72.0 / 68.472.9/ 67.8 73.0 / 68.4 72.6 / 68.2 98.5
+PRFT (Step Cut) 73.0 / 69.4 72.3 /68.7 74.3 / 69.1 73.2 / 69.1 99.3
+(b) Natural vs. Forced Cap (%) Main Held-Out Hard-Tail 9B Main Main Finish
+Untrained Base 61.0 / 73.2 61.2 / 74.5 14.1 / 32.9 65.4 / 75.5 74.9%
+Standard RFT (SFT) 68.0 / 73.9 69.5 /75.622.7 / 33.8 70.8 /76.786.4%
+On-Policy RL (DAPO) 71.5 / 72.0 71.1 / 71.4 30.3 / 31.2 – </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>forced-cap (+2.0%) evaluation.
+C. External Benchmarks and Shortcut Diagnos-
+tics
+Zero-shot protocol on external benchmarks.Table 10
+and Fig. 7a evaluate five fixed QWEN3.5-4B checkpoints
+zero-shot on MATHVISTA[ 23], CHARTQA [ 26], and MATH-
+VISION[ 35] under identical thinking-mode decoding (T=
+1.0, top-p= 0.95 , top-k= 20 , presence penalty 1.5, 12,000-
+token cap, single seed 2001; note this differs from greedy
+leaderboard decoding). Predictions are scored with determin-
+istic JSON/boxed/final-answer extraction and author normal-
+ization on MATHVISTAand MATHVISION(without an LLM
+extractor) and standard 5% relaxed numerical matching on
+CHARTQA.
+On MATHVISTAand CHARTQA, PRFT (Budget Cut)
+reaches81.8%and68.6%with 100% completion and &lt;
+0.7% parse failures (vs. 11.0% on MATHVISTAfor RFT),
+running 3.28× and 2.47× fasterthan RFT. Post-hoc lexical
+inspection shows that part of the CHARTQA </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>91.2% 2,909 / 55.0m 59.7 65.9 / 53.5 98.7% 1,015 / 87.2m 46.7 45.8 / 48.3 56.6% / 8,065
+On-Policy RL (DAPO) 75.0 74.675.497.3% 1,801 / 48.7m 59.6 67.2 / 51.9100.0% 541/ 38.1m54.0 54.7 / 52.673.7% / 6,467
+PRFT (Step Cut) 79.2 84.3 73.3 99.3% 1,758 / 37.6m 60.4 64.9 / 55.9 99.9% 790 / 53.6m 47.7 49.5 / 44.7 96.4% / 2,941
+PRFT (Budget Cut) 81.8 87.8 74.8 100.0% 1,710 / 16.7m 68.6 69.8 / 67.5 100.0% 784 /35.3m 48.4 53.2 / 40.4 100.0% / 2,842
+Table 10.Zero-shot transfer to external visual reasoning benchmarks (single decoding seed 2001).Evaluated on MATHVISTA( 540
+multiple-choiceMCand 460 open-endedFree), CHARTQA ( 1,250 Hum.and 1,250 Aug.open-ended chart questions), and MATHVISION
+(190 MCand 114 Freecompetition math items on B200). PRFT (Budget Cut) achieves 100% completion across all three benchmarks,
+outperforms SFT and RL on MATHVISTA( 81.8%, 3.28× faster than RFT) and CHARTQA ( 68.6%, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +546,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

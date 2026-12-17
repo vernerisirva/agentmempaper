@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · Awaiting second AI review</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>CoT-Proxy: Cross-Format Transfer for Distilling Long-Horizon Policies</h1>
           <p class="hero-copy">Dawid J. Kopiczko, Tijmen Blankevoort, Yuki M. Asano</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,387 @@
             <p>Reasoning models become long-horizon agents through reinforcement learning or, more cheaply, through fine-tuning on a stronger teacher&#x27;s trajectories, which contain the teacher&#x27;s chain-of-thought as well as its actions. The standard fine-tuning approach imitates both, yet the strongest teachers are closed models who...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>The first scientific assessment is complete; the independent second assessment is pending, so no promotion decision exists yet.</p>
-      <p>No promotion without an independent second assessment.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a clear, well-scoped contribution with thorough empirical validation across multiple model sizes and domains. The experiments feature robust baselines, systematic ablations, and rigorous statistical hypothesis testing without circular evaluation or unsupported claims.</p>
+      <p>The authors transparently discuss the necessity of stripping visible commentary to parsed actions, the reliance on out-of-domain rather than in-domain replay buffers, and legal/ethical considerations regarding provider terms of service when distilling closed API outputs.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: full_text.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
         <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
-        <p>Assessed: 2026-12-16T00:18:50.043844+00:00.</p>
+        <p>Assessed: 2026-12-17T11:05:33.104682+00:00.</p>
         <p>Coverage: 71049 of 71049 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
-        <ul></ul>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reasoning models become long-horizon agents through reinforcement learning or,
+more cheaply, through fine-tuning on a stronger teacher&#x27;s trajectories, which con-
+tain the teacher&#x27;s chain-of-thought as well as its actions. The standard fine-tuning
+approach imitates both, yet the strongest teachers are closed models whose chain-
+of-thought is hidden behind an API. We show that the chain-of-thought can be left
+out altogether and that the long-horizon policy can be distilled from the teacher&#x27;s
+actions alone. The student is trained on these trajectories with its reasoning block
+left empty, while a KL loss on a replay buffer of its own generations limits drift
+from its initial model. Surprisingly, the policy learned from these trajectories with
+an empty reasoning block carries over to inference with thinking enabled, where
+the student reasons in its own style while acting like the teacher, an </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>effect we call
+cross-format transfer. Distilling the actions of Qwen3.6-27B raises the task suc-
+cess of Qwen3-4B on AppWorld from 7% to 18% and that of Qwen3-32B from
+12% to 25%. We further introduce CoT-proxies, short summaries of the teacher&#x27;s
+reasoning placed after the empty reasoning block, which raise Qwen3-4B further,
+to 35%. Since neither actions nor CoT-proxies need the hidden chain-of-thought,
+the recipe applies unchanged to closed teachers. Distilling GPT-5.6 Luna from
+its visible outputs and the reasoning summaries its API returns raises Qwen3-4B
+from 7% to 48% on AppWorld and from 3% to 28% on SWE-bench Verified.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>possible in practice.
+Our contributions are as follows.
+• We propose a recipe that distills a teacher&#x27;s long-horizon policy into a post-trained rea-
+soning student from the teacher&#x27;s actions alone, with an empty reasoning block in every
+training target and a KL replay term that holds the student near its initial model. On App-
+World and SWE-bench Verified the policy transfers to a 4B and a 32B student, which then
+execute it with their own reasoning at inference.
+• We propose CoT-proxies, short summaries of the teacher&#x27;s reasoning that give the student
+a signal about the teacher&#x27;s CoT without having it imitate the CoT itself. Added to action-
+only training, they improve task success in every setting.
+• We show that action-only and CoT-proxy training apply to closed teachers, whose CoT is
+hidden behind an API, and demonstrate it on GPT-5.6 Luna, using only its visible outputs
+and the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inference only the opening token is prefilled, allowing the student to
+generate its own reasoning before acting (green). The inference row illustrates the intended structure,
+not a constraint enforced on generated responses. Earlier turns of a trajectory are rendered in the
+same representation as the target turn.
+Distilling the policy from actions.Each teacher turn is rendered into one of three training targets,
+illustrated in Figure 1. Thefull-CoTtarget is the conventional one, in which the think block holds
+the teacher&#x27;s reasoning and everything after the opening token is supervised, the reasoning as well
+as the closing token and the action. Theaction-onlytarget instead prefills an empty think block and
+supervises only the action that follows it. The empty block receives no loss, so it conditions the
+supervised tokens without teaching the student to produce an empty block itself. The </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>chosen rep-
+resentation is applied to every turn of a trajectory, including the earlier assistant turns that form the
+context of a later one, so that an action-only example never exposes the teacher&#x27;s reasoning through
+its history. At inference every student, whatever its training target, generates with its thinking en-
+abled. Only the opening token is prefilled, the student fills the think block with its own reasoning,
+and that reasoning is kept in the history of later turns. We call the transfer of a policy learned from
+targets without reasoning to this inference settingcross-format transfer.
+CoT-proxies.TheCoT-proxytarget puts part of the teacher&#x27;s reasoning back, but outside the think
+block and in condensed form. It keeps the empty think block of the action-only target and inserts
+a short summary of the teacher&#x27;s reasoning, wrapped in a&lt;summary&gt;block, between the empty
+block and the </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>action. The summary is meant to capture the decision behind the action rather than the
+reasoning itself, and it never enters the think block. For the open teacher we obtain the summaries
+offline by asking the teacher to condense each turn&#x27;s own reasoning into at most two sentences, given
+only that turn&#x27;s thought and neither the action nor later observations. For the closed teacher, in our
+case an OpenAI model, we use the reasoning summaries that its API returns alongside the visible
+output, without any further processing. Appendix A describes the full summarization pipeline,
+including the prompts.
+Replay regularization.To limit changes to the student&#x27;s existing capabilities, we regularize it
+toward its initial checkpoint on a fixed replay corpus. Before fine-tuning, the initial student generates
+responses to a pool of prompts from outside the target environment, so that the </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>regularization anchors
+the student to its general behaviour rather than to the task being distilled, and every training update
+then mixes a small number of these replay samples with the teacher samples. Teacher samples
+receive cross-entropy supervision on their target, while replay samples receive a KL penalty that
+pulls the trained student&#x27;s next-token distribution toward that of the initial student on the same saved
+responses. A related approach recovers capability lost to fine-tuning by on-policy distillation from
+the initial model (Lu &amp; Thinking Machines Lab, 2025); our penalty instead uses a fixed corpus of
+the initial model&#x27;s generations and needs no sampling during training.
+3
+Preprint.
+Table 1: Task success of students distilled from the open teacher with each training target, on the
+AppWorld test-normal split (168 tasks, 56 scenarios) and on SWE-bench Verified (500 tasks). </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every
+number is the mean over three seeds, with the standard deviation provided for the scores. Turns is
+the mean number of model responses per task. In budget is the share of trajectories that end before
+exhausting the token budget of the accumulated context.
+AppWorld SWE-bench
+Model Target TGC (%) SGC (%) Turns
+In budget
+(%)
+Verified
+(%) Turns
+In budget
+(%)
+Qwen3.6-27B (teacher) – 60.7±1.632.1±1.816.3 95.2 69.3±0.444.1 85.4
+Qwen3-4B Initial 7.3±1.91.8±1.813.6 98.8 2.7±0.610.2 93.2
+Full-CoT 29.2 ±3.37.7 ±2.723.7 80.4 3.9±0.863.3 56.3
+Action-only 17.9±1.66.5±2.116.8 99.8 5.5 ±0.858.0 84.3
+CoT-proxy34.5±3.714.3±5.423.1 96.815.1±1.454.9 47.5
+Qwen3-32B Initial 11.5±1.53.6±1.812.9 92.3 5.8±0.214.8 80.1
+Full-CoT 27.8 ±5.96.0±2.721.1 65.1 21.1 ±2.352.9 40.1
+Action-only 25.4±2.77.1 ±1.813.8 92.9 14.3±0.832.1 38.2
+CoT-proxy29.8±6.89.5±4.516.4 90.521.7±0.848.1 50.3
+LetTandRbe the supervised </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>token positions of the teacher and replay samples in one update,
+withN t =|T |andN r =|R|, and for a positionileth i be its context andy i its target token. We
+minimize
+L(θ) =− 1Nt Xi∈T logp θ(yi |h i) + 1Nr Xi∈R KL(pinit(· |hi)∥p θ(· |hi)),(1)
+where the KL is taken over the full vocabulary and each sum is normalized by its own token count.
+With LoRA fine-tuning (Hu et al., 2022), which we use in all experiments,p init comes from the
+same base model with the adapter disabled, which costs an extra forward pass but no second copy of
+the weights. The penalty needs logits from the initial student only, never from the teacher, and it uses
+a fixed offline corpus rather than fresh environment interaction, which is what makes it applicable
+to closed teachers. Replay construction and implementation details are given in Appendix B.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Environments.We study policy distillation in two long-horizon environments. AppWorld
+(Trivedi et al., 2024) asks an agent to operate everyday applications through their APIs on behalf of
+a user, and we use its test-normal split of 168 tasks grouped into 56 scenarios, reporting task goal
+completion (TGC), which we also call task success, and scenario goal completion (SGC), which re-
+quires every task of a scenario to succeed. SWE-bench Verified (Jimenez et al., 2024) asks an agent
+to resolve a GitHub issue in a repository through shell commands, and we report the resolved rate
+over its 500 tasks. Our AppWorld harness follows the ReAct setup of the AppWorld release, with
+the one-shot demonstration from LOOP (Chen et al., 2025), and our SWE harness is adapted from
+mini-swe-agent (Yang et al., 2024). Every model, whether teacher, initial student or trained student,
+is evaluated in the same </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>harness with the same prompts, budgets and grader, so that the models we
+compare differ only in how they were trained.
+Students and teachers.The students are Qwen3-4B-Thinking-2507, referred to as Qwen3-4B,
+and Qwen3-32B (Yang et al., 2025), both post-trained reasoning models that reason in a think block
+by default. The open teacher is Qwen3.6-27B (Qwen Team, 2026) and the closed teacher is GPT-</blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>encrypted reasoning items carried across turns.
+Teacher data.Teacher data comes from rolling out each teacher on training tasks that are disjoint
+from the evaluation tasks. On AppWorld these are the 90 tasks of the official training split, and each
+teacher is run three times on each of them, which gives 270 trajectories per teacher, with 3,704 turns
+for the open teacher and 4,218 for the closed one. On SWE-bench we draw 250 training tasks from
+4
+Preprint.
+Table 2: Task success of students distilled from the closed teacher, which has no full-CoT configura-
+tion as its reasoning is hidden. The CoT-proxy configuration uses the reasoning summaries returned
+by the API. The AppWorld recipe and evaluation are identical to Table 1, and every AppWorld num-
+ber is a three-seed mean, with its standard deviation for the scores. The SWE-bench students are
+trained on a larger set of teacher </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>trajectories for five passes (Section 3) and are single runs, as is the
+teacher&#x27;s SWE-bench score. Turns is the mean number of model responses per task. In budget is the
+share of trajectories that end before exhausting the token budget of the accumulated context.
+AppWorld SWE-bench
+Model Target TGC (%) SGC (%) Turns
+In budget
+(%)
+Verified
+(%) Turns
+In budget
+(%)
+GPT-5.6 Luna (teacher) – 89.3±1.282.1±3.117.1 99.8 88.2 16.8 91.2
+Qwen3-4B Initial 7.3±1.91.8±1.813.6 98.8 2.7±0.610.2 93.2
+Action-only 35.1 ±3.919.0 ±7.414.9 99.0 18.0 31.0 90.2
+CoT-proxy48.2±1.031.0±2.719.7 96.827.828.3 62.4
+Qwen3-32B Initial 11.5±1.53.6±1.812.9 92.3 5.8±0.214.8 80.1
+Action-only 44.4 ±5.019.0 ±4.516.1 91.3 27.8 18.6 50.8
+CoT-proxy59.1±2.833.9±5.420.4 90.935.238.5 63.2
+SWE-rebench (Badertdinov et al., 2026) after removing the twelve repositories that SWE-bench is
+built from, so that no evaluation repository </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>appears in training, and the open teacher is run once on
+each of them, which gives 250 trajectories with 8,993 turns. For the closed teacher on SWE-bench
+we collect more data. We draw 500 training tasks in the same way and run the teacher eight times
+on each, and we keep only the 2,970 of the 4,000 trajectories that resolve their task. Students are
+trained on this set for five passes with the recipe otherwise unchanged, and because of its cost we run
+this setting with a single seed. A teacher&#x27;s visible response usually contains more than the action,
+such as a sentence announcing the next step or explaining a result. This text is reasoning in another
+form, and keeping it would blur the comparison between training on actions alone and training on
+the CoT as well, so in every target we strip the visible response down to the parsed action, written
+as a single code block. Section 5 shows </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that keeping this text also lowers task success.
+Training.One recipe is used for every configuration, student, teacher and environment. Each
+environment is a separate experiment, in which the student is trained on that environment&#x27;s teacher
+data and evaluated on its test tasks. A training sample is an entire teacher trajectory rendered in the
+chosen target, with the loss covering the supervised tokens of every complete assistant turn in it,
+as laid out in Figure 1. A trajectory longer than the training context is cut to the longest prefix of
+complete turns that fits for every target, so the three targets of a trajectory supervise the same turns.
+We fine-tune LoRA adapters (Hu et al., 2022) for eight epochs over these trajectories, and each
+update mixes 17 of them with 3 replay samples, so replay accounts for 15% of an update. The replay
+pool contains 1,000 generations of the initial </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>student on prompts from OpenR1-Math (Hugging Face,
+2025) and OpenAssistant (K¨opf et al., 2023), covering mathematics, chat and instruction following,
+and a disjoint set of 100 generations is held out for measuring drift. The remaining hyperparameters
+are listed in Appendix B.
+Evaluation.Every checkpoint is evaluated with thinking enabled, so that the student fills its think
+block before each action, under a budget of 50 interactions on AppWorld and 75 steps on SWE-
+bench, 8,192 output tokens per turn, and a context of 65,536 tokens (40,960 for Qwen3-32B). To
+check how much of the student&#x27;s original capability survives training, we evaluate the same check-
+points on three single-turn benchmarks and measure their drift from the initial model. The bench-
+marks are AIME 2025 (AIME, 2025), with four samples per problem for 120 answers in total,
+IFEval (Zhou et al., 2023), which scores </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whether a response follows verifiable instructions, and a
+stratified subset of 1,000 questions from MMLU-Pro (Wang et al., 2024). Drift is measured as the
+KL divergence from the initial model to the student, in nats per token, on the 100 held-out continu-
+ations. We report the mean and standard deviation over three seeds. For a trained student, each seed
+is a separate training and evaluation run; for a baseline, it is a separate evaluation run.
+5
+Preprint.
+Table 3: Replay fraction and capability retention for the Qwen3-4B student trained on AppWorld
+with open-teacher data. AIME25, IFEval and MMLU-Pro are the single-turn benchmarks with
+reported accuracy. KL is the held-out divergence from the initial model to the student in units of
+10−3 nats per token, where lower is better. Every cell averages three training seeds, each evaluated
+once, and the better run of each pair is in bold.
+Target </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Replay TGC (%) AIME25 (%) IFEval (%) MMLU-Pro (%) KL (×10 −3)
+Initial – 7.3±1.974.7±2.187.9±0.273.0±0.60
+Full-CoT 0% 28.2±4.868.9±1.387.1±1.172.4±0.942.1±0.4
+Full-CoT 15%29.2±3.374.2±1.487.9±0.972.6±1.22.7±0.0
+Action-only 0% 14.3±3.071.1±0.587.9±1.272.1±0.812.0±0.4
+Action-only 15%17.9±1.671.7±0.888.0±0.572.4±0.61.3±0.0
+CoT-proxy 0% 29.4±5.371.4±4.386.8±0.773.4±0.527.4±0.6
+CoT-proxy 15%34.5±3.773.3±0.087.4±0.773.8±0.62.2±0.0</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tables 1 and 2 contain the main results for the open and the closed teacher. In every table a number
+is the mean over three seeds, followed by its standard deviation. Appendix D.4 tests the differences
+between targets with paired statistics over tasks and seeds.
+Actions alone transfer the policy.The action-only configuration in Table 1 shows that a policy
+can be learned from targets that contain no reasoning at all. On AppWorld, task success for Qwen3-
+4B increases from 7.3% to 17.9% and for Qwen3-32B from 11.5% to 25.4%. On SWE-bench it
+increases from 2.7% to 5.5% for Qwen3-4B and from 5.8% to 14.3% for Qwen3-32B. In every one
+of these evaluations the student fills its think block before it acts, so the learned policy is carried out
+by the student&#x27;s own reasoning.
+Full-CoT training, which keeps the teacher&#x27;s reasoning in the target, is ahead of action-only training
+in two of the four </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>settings, by 11 points for the 4B student on AppWorld and by 7 points for the
+32B student on SWE-bench. In the other two settings the two targets are within three points of
+each other. Dropping the teacher&#x27;s reasoning therefore costs task success in some settings but not
+in others, and the next paragraph shows that CoT-proxies recover this loss. The full-CoT student
+also takes the most turns per task of the trained students in every setting, yet it is the best in none of
+them, so the additional steps do not turn into success. On AppWorld it is also the student that most
+often exhausts its token budget, in 20% of the trajectories for Qwen3-4B and 35% for Qwen3-32B
+against at most 10% for the other trained students, which suggests that it struggles to bring its tasks
+to an end. Ending within the budget does not imply success, however: the initial models end within
+the budget in 80–99% of </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the trajectories and yet solve the fewest tasks.
+CoT-proxies add to what actions alone teach.Adding a summary of the teacher&#x27;s reasoning
+after the empty think block raises Qwen3-4B from 17.9% to 34.5% on AppWorld and from 5.5% to
+15.1% on SWE-bench. The CoT-proxy students have the highest mean in every column of Table 1,
+although their lead over full-CoT training is statistically significant only for Qwen3-4B on SWE-
+bench. The signal costs no reasoning tokens, since the student still never trains on the teacher&#x27;s
+reasoning, and the summaries are far shorter than the reasoning they condense, on average 26 tokens
+against 124 on AppWorld and 20 against 81 on SWE-bench.
+The recipe transfers to a closed teacher .Table 2 repeats the AppWorld experiment with GPT-5.6
+Luna as the teacher, a stronger model that solves 89.3% of the test tasks against 60.7% for the open
+teacher. Its reasoning is </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>hidden, and its API returns a summary of that reasoning together with the
+visible response. The action-only target is therefore built from the visible responses alone, and the
+CoT-proxy target places the API summary between the empty think block and the action, in the same
+position as the summaries we generate for the open teacher. Action-only training again transfers the
+policy, raising task success from 7.3% to 35.1% for Qwen3-4B and from 11.5% to 44.4% for Qwen3-
+32B, and CoT-proxy training raises it further, to 48.2% and 59.1%, respectively. On SWE-bench,
+where the closed teacher resolves 88.2% of the tasks against 69.3% for the open one, we train on the
+6
+Preprint.
+Table 4: AppWorld task success (%) of Qwen3-4B with open-teacher data and 15% replay when the
+replay pool is out of domain or in domain, three training seeds per cell. The out-of-domain column
+repeats the runs of Table 1; </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the in-domain column replaces the replay pool by the initial student&#x27;s
+own AppWorld training trajectories.
+Target Out-of-domain replay In-domain replay
+Initial 7.3±1.97.3±1.9
+Full-CoT 29.2 ±3.311.1±1.2
+Action-only 17.9±1.67.3±1.9
+CoT-proxy34.5±3.78.3 ±1.6
+larger set of closed-teacher trajectories. Action-only training raises Qwen3-4B from 2.7% to 18.0%
+and Qwen3-32B from 5.8% to 27.8%, and CoT-proxy training reaches 27.8% and 35.2%, in a single
+run each. The same recipe therefore distills a closed teacher in both environments even though its
+reasoning stays hidden.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Beyond the targets themselves, the recipe rests on four choices: the replay regularization, the place-
+ment of the summary outside the think block, the source of the summary, and the removal of the
+teacher&#x27;s visible text. This section tests each of them with additional training runs of the 4B student
+on AppWorld, keeping everything else in the recipe fixed.
+Replay fraction.Table 3 trains each target with and without replay regularization. Without re-
+play, full-CoT training lowers AIME accuracy from 74.7% to 68.9% and raises the held-out KL
+divergence from the initial model from 0.003 to 0.042 nats per token. The action-only and CoT-
+proxy targets lose less on AIME without replay, while their divergence rises in the same way, and
+replay removes that rise as well. On IFEval and MMLU-Pro every configuration stays within about
+one point of the initial model, and the regularized run is </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ahead in each pair as well.
+Replay also brings a small gain in task success. On AppWorld it rises from 28.2% to 29.2% for full-
+CoT, from 14.3% to 17.9% for action-only and from 29.4% to 34.5% for CoT-proxy. The regularized
+run is ahead in every pair, although the differences lie within the seed spread.
+Replay domain.Table 4 replaces the out-of-domain replay pool with an in-domain one, built by
+running the initial student three times on each of the 90 AppWorld training tasks and sampling
+1,000 of its responses, each kept with the context it was generated in. Task success drops for the
+three targets, and the action-only student ends at the 7.3% of the initial model. Regularizing toward
+the initial model on the target domain holds the student&#x27;s policy on that domain in place, which is
+exactly what training is meant to change. The replay data therefore has to come from outside the
+target </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environment.
+Summary placement.Table 5 tests whether the CoT-proxy gain depends on where the summary is
+placed. For this we train a summary-as-CoT variant on the same teacher trajectories and summaries
+as the CoT-proxy target, but instead of placing each turn&#x27;s summary after an empty think block, we
+place it inside the think block, where the full-CoT target has the teacher&#x27;s reasoning. The student
+is then trained on these targets exactly as on full-CoT targets, with only the opening token prefilled
+and the summary, the closing token and the action supervised, so the summary serves as a short
+chain-of-thought. With the open teacher&#x27;s summaries this variant reaches 23.4% against 34.5% for
+CoT-proxies, and with the closed teacher&#x27;s summaries 33.9% against 48.2%. It also falls below
+full-CoT training, at 29.2% for the open teacher. A summary is therefore a poor substitute for the
+teacher&#x27;s </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reasoning inside the think block, but a useful signal outside it as a CoT-proxy.
+Summary source.The summaries of the open teacher are written by the teacher model itself
+with thinking enabled, and almost all of the generation cost is the annotator&#x27;s own reasoning (Ap-
+pendix A). Table 6 replaces this annotator while keeping the trajectories, the actions and the recipe
+fixed. Summaries written from the same teacher reasoning by Qwen3-4B-Instruct, a model of the
+7
+Preprint.
+Table 5: AppWorld task success of Qwen3-4B with 15% replay when the same teacher summary is
+placed after the empty think block (CoT-proxy) or inside it (summary as CoT), three training seeds
+per cell. The summary-as-CoT variant keeps the same summary text and the same actions but places
+the summary inside the think block and supervises it as the full-CoT target supervises the teacher&#x27;s
+thought. The remaining entries </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>repeat the runs of Tables 1 and 2.
+Teacher Target TGC (%)
+– Initial 7.3±1.9
+Qwen3.6-27B Full-CoT 29.2 ±3.3
+Qwen3.6-27B CoT-proxy34.5±3.7
+Qwen3.6-27B Summary as CoT 23.4±3.6
+GPT-5.6 Luna CoT-proxy48.2±1.0
+GPT-5.6 Luna Summary as CoT 33.9 ±1.6
+Table 6: AppWorld task success of Qwen3-4B with open-teacher data when the summaries of the
+CoT-proxy target come from different sources, three training seeds per cell. The first three rows
+summarize the teacher&#x27;s reasoning with different annotators; the post-hoc explanation is written by
+the default annotator from the task, the last observation and the action, without teacher&#x27;s reasoning.
+GPU-hours are the wall-clock time of the annotation jobs on one H100.
+Summary source GPU-hours TGC (%) SGC (%)
+Teacher reasoning, Qwen3.6-27B with thinking (default) 7.5 34.5 ±3.714.3 ±5.4
+Teacher reasoning, Qwen3-4B-Instruct 0.0836.9±3.115.5±4.5
+Teacher </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the better signal, but an explanation written after the fact remains useful when
+neither the reasoning nor a summary of it is available.
+Visible text.Every target strips the teacher&#x27;s visible response down to the parsed action (Sec-
+tion 3). Table 7 instead keeps the visible response as the teacher wrote it, including the text around
+the action. This lowers task success in every configuration. Full-CoT training changes little, from
+29.2% to 28.2%, while CoT-proxy training loses 10 to 12 points for both teachers and action-only
+training falls to about 5%, below the 7.3% of the initial model. The teacher&#x27;s visible text is there-
+fore not a substitute for a CoT-proxy, and the targets that leave the think block empty depend on its
+removal.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>paper, or the whole
+visible response, three training seeds per cell. The first column repeats the runs of Tables 1 and 2.
+Teacher Target Visible text removed Visible text kept
+Qwen3.6-27B Full-CoT29.2±3.328.2±4.8
+Qwen3.6-27B Action-only17.9±1.64.6±0.9
+Qwen3.6-27B CoT-proxy34.5±3.724.6±1.2
+GPT-5.6 Luna Action-only35.1±3.95.6±3.1
+GPT-5.6 Luna CoT-proxy48.2±1.036.1±5.9
+10 100 1,000 10,000
+0.05
+0.10
+0.15
+0.20
+0.25
+Think-block length (tokens, log scale)
+Fraction of responses
+Initial
+Full-CoT
+Action-only
+CoT-proxy
+Teacher (training data)
+Figure 2: Length of the closed think block per response for the Qwen3-4B students of Table 1 on
+AppWorld, pooled over the three seeds, and of the teacher&#x27;s thoughts in the AppWorld training data
+(dashed). Each curve is the fraction of responses per bin on a logarithmic token axis.
+training therefore comes from what the summaries teach about the policy and </blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To test whether CoT-proxy students use what the summaries say, we train further Qwen3-4B students
+on the open teacher&#x27;s AppWorld and SWE-bench trajectories with the CoT-proxy recipe, with the
+summaries randomly permuted across all turns of all training trajectories, so that each turn carries
+a well-formed summary written for another step. All other training text, the retained turns and the
+loss masks are identical to CoT-proxy. Table 14 shows that the shuffled-summary students do not
+come close to CoT-proxy: they are 5 points above action-only on AppWorld and below it on SWE-
+bench. The gain of CoT-proxy therefore comes from the content of the summaries rather than from
+the presence of a summary block.
+19
+Preprint.
+Table 13: SWE-bench Verified task success and mean number of model responses per task for the
+initial Qwen3-32B model and its CoT-proxy student of Table 1, evaluated with </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thinking enabled and
+disabled on the same checkpoints. Every number is the mean over three seeds, with the standard
+deviation for the scores.
+Configuration Thinking Verified (%) Turns
+Initial enabled 5.8±0.214.8
+Initial disabled 4.2±1.338.6
+CoT-proxy enabled 21.7±0.848.1
+CoT-proxy disabled 5.1±1.664.5
+Table 14: Task success of Qwen3-4B students trained on the open teacher&#x27;s trajectories, on App-
+World and SWE-bench Verified. The first four rows are from Table 1; the last row uses the CoT-
+proxy recipe with summaries shuffled across all training turns and trajectories. Every number is the
+mean over three seeds with its standard deviation.
+Training target AppWorld TGC (%) SWE-bench Verified (%)
+Initial 7.3±1.92.7±0.6
+Full-CoT 29.2±3.33.9±0.8
+Action-only 17.9±1.65.5±0.8
+CoT-proxy 34.5±3.715.1±1.4
+CoT-proxy, shuffled summaries 23.0±3.53.7±1.1</blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(percentage points; AppWorld
+TGC and SWE-bench Verified), averaged over three seed-matched runs. Confidence intervals are
+from a paired bootstrap over tasks (scenarios on AppWorld); p-values are from a paired permutation
+test, Holm-corrected within the open-teacher and the closed-teacher comparisons. Bold marksp &lt;
+0.05.
+Teacher Model Benchmark Comparison∆(pp) 95% CIp(Holm)
+Qwen3.6-27B Qwen3-4B AppWorld CoT-proxy−Action-only+16.7[+10.1, +23.4] 0.002
+CoT-proxy−Full-CoT +5.4 [−0.8, +11.5] 0.56
+Full-CoT−Action-only+11.3[+4.8, +17.5] 0.009
+Action-only−Initial+10.5[+6.2, +15.3] 0.002
+CoT-proxy−Initial+27.2[+20.0, +34.5] 0.002
+Qwen3.6-27B Qwen3-4B SWE-bench CoT-proxy−Action-only+9.6[+7.5, +11.8] 0.002
+CoT-proxy−Full-CoT+11.2[+9.1, +13.5] 0.002
+Full-CoT−Action-only−1.6 [−3.0,−0.3] 0.18
+Action-only−Initial+2.8[+1.5, +4.2] 0.002
+CoT-proxy−Initial+12.4[+10.1, +14.9] 0.002
+Qwen3.6-27B Qwen3-32B </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>

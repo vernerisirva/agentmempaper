@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/retrofitting-unbounded-context-onto-stock-language-models-9ae8cc07.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Retrofitting Unbounded Context onto Stock Language Models</h1>
           <p class="hero-copy">Mark Oskin</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,488 @@
             <p>A language model that never had to forget would keep every document it has read and every turn it has spoken, and answer from any of it. This paper shows that two stock models can do that on unmodified weights by manipulating their geometry. Rotary attention turns each pair of key dimensions, a plane, at its own rat...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents exceptionally thorough empirical analyses, explicit ablation checks, open-source integration into a standard deployment runtime (llama.cpp), clear theoretical and geometric positioning, and transparent reporting of negative results and benchmark trade-offs.</p>
+      <p>The manuscript includes a dedicated limitations section detailing constraints: scope limited to two rotary models, dependency on lexical overlap, loss of multi-hop bridging, slight throughput regression below the native window, and host memory requirements of ~130 GiB per million tokens [E37277a9bbefb8396-B0135, E37277a9bbefb8396-B0139, E37277a9bbefb8396-B0140].</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:22:48.938776+00:00.</p>
+        <p>Coverage: 188309 of 188309 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A language model that never had to forget would keep every document it has read and every
+turn it has spoken, and answer from any of it. This paper shows that two stock models can do
+that on unmodified weights by manipulating their geometry. Rotary attention turns each pair
+of key dimensions, aplane, at its own rate. The slow planes turn once in thousands of tokens
+and carry the address a query matches when it reads a far key. The fast planes turn once in a
+few tokens, and the order of the tokens inside a span is already written into the span&#x27;s keys and
+values by the time the span leaves the near window. At distance the position blurs, and what
+attention reads is a bag rather than a sequence.
+Each attention head learns a function. A &quot;copy head&quot; finds an earlier occurrence of the
+current token and copies from it, weighting a longer aligned match more. A head turns itself off
+by attending </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model generates fetches its units mid-generation with one exact re-encode.
+The same geometry compresses the store: keeping 28 of 64 key planes at four bits loses no read
+on Mistral-7B, although the engine keeps the store uncompressed. Implemented in llama.cpp
+on Mistral-7B and Llama-3.1-8B, the design reads planted single needles at 99–100 of 100 and
+three-key discrimination at 88–100 of 100 from 32K to one million tokens. On RULER it scores
+70.8 against 69.9 for dense attention on Llama-3.1-8B at 128K (a near window alone scores 14.8)
+and 67.8 against 75.5 on Mistral-7B at 32K. At 128K it prefills at 1.85 times and decodes at
+1.65–1.68 times stock speed. Two-hop questions reach parity with dense attention on Llama-
+3.1-8B (92 against 92 at 128K) and stay 25 points below it on Mistral-7B at 32K (66 against
+91), bounded by the first hop, which the near window alone loses.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A language model is trained to attend over a fixed number of tokens, its context window (e.g.
+32,768 tokens for Mistral-7B, 131,072 for Llama-3.1-8B). Everything the model can use about a
+1
+arXiv:2611.10141v1  [cs.CL]  6 Nov 2026
+document must fit in that window, and a long document, a code base or a long conversation often
+does not. Training a model to a longer window costs more in proportion, and so does serving it,
+since the memory attention keeps grows with the window. We ask whether a model that was never
+trained beyond its window can read a history of any length anyway, with no retraining and no
+change to its weights. This paper shows that two stock models can, and that the reason lies in
+how attention already treats the distant part of its window. The idea present here is generally
+applicable to a wide class of language transformers.
+Attention works by matching. For every token </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the model has read it keeps a key and a value;
+to produce the next token it compares a query against every key and reads the values of the keys
+that match best. Position enters through rotary encoding [169]: each key is turned by an angle
+proportional to its position, in many independent planes that turn at different rates. The fast
+planes turn once every few tokens and tell neighbors apart; the slow planes turn once in thousands
+of tokens and tell regions of the document apart. We measured two stock models, Mistral-7B [79]
+and Llama-3.1-8B [63], and find that beyond a near window of a few thousand tokens only the slow
+planes still matter. A distant token is matched by the words it carries and by its rough region
+rather than by its exact position, so its key can be presented at any position inside the trained
+window and still be found, and the order of the tokens inside a distant span </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>was already written
+into the span&#x27;s keys and values while the span was near. The far part of the window is therefore a
+bag of spans rather than a sequence, and a bag can be filled with whatever the model needs rather
+than with whatever came last.
+What a far read needs is specific. It is lexical: a distant passage is found by a word it shares
+with the question, and a passage that is only described, with no word in common with the question,
+is not found at distance by any model we measured, a 70B model included, although descriptions
+do work near the question. It is bound at one moment: when several passages of the same form
+compete, the one the model reads is the one present when the key word of the question is encoded,
+so a passage fetched later is not read until the question is encoded again. And the values are the
+payload: a wrong value is worse than no value at all. This behavior </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>means we need not understand
+the concepts behind a token to fill the far window with useful history; we need only match on the
+tokens themselves.
+This paper describes how to do that. We split the window into two parts, near and far. The
+near window is the last 8,192 tokens, kept at their true positions as the model would normally
+see them. The far window is a fixed band of 16,384 slots inside the trained range whose contents
+we choose for each request. Every key and value that leaves the near window is stored on the
+host exactly as written; the GPU cannot hold a million tokens of them, but host memory can.
+We index this history by its unusual words, those whose surprisal under a running model of the
+document exceeds a threshold, and keep each word&#x27;s last 16 occurrences with the sentence around
+each. When a request arrives we look up its unusual words, fill the far window with the </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sentences
+in which they last occurred, and only then encode the request, so that the passages are present
+when the question is read. When the model generates an unusual word while answering, we fetch
+that word&#x27;s sentences as well, rewind to the start of the request, and encode the request and the
+tokens generated so far again with the sentences present; the result is identical to what a fresh
+pass would produce. Every setting is derived from the model&#x27;s configuration. Figure 1 follows one
+passage through the store, the look-up and the far window. We implemented this as a small patch
+to llama.cpp [59].1
+The engine reads planted needles, a seven-digit code hidden in a long document and asked for
+by name, at 99 to 100 of 100 from 32K to one million tokens, and when three codes of the same
+1Our patch is released as open source athttps://github.com/mark-oskin/unbounded-attention.
+2</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>form are planted and one is asked for, at 88 to 100 of 100. On RULER [74], a public long-context
+benchmark of thirteen tasks, it scores 70.8 against 69.9 for ordinary full attention on Llama-3.1-8B
+at 128K, and 67.8 against 75.5 on Mistral-7B at 32K. At 128K it reads a document at 1.85 times
+the speed of unmodified llama.cpp and produces tokens at 1.65 to 1.68 times its speed, because
+every query attends over about 25K cells rather than 128K, and a million tokens run on one H200
+at 8,222 tokens per second of reading and 149 of generation. The limits are specific: a question
+whose answer needs two hops is bounded on Mistral-7B by the first hop, which the near window
+alone loses, and a description alone does not match at distance, as under full attention, unless the
+model first names the thing in the near window. The technique generalizes beyond one document:
+the far window holds keys and </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In this section we explore how a stock transformer uses attention: where its attention goes, which
+reads carry information, and what a read needs from the key it lands on. We collect the data
+in this section from two stock models: Mistral-7B [79], trained to 32K, and Llama-3.1-8B [63],
+trained to 128K, with Llama-3.1-70B where model size is the question. We fine-tune nothing and
+change no weight. We measure with two code bases: a PyTorch harness with full control of the
+cache and its masks, and a modified llama.cpp with the cached positions editable. Several of our
+measurements present a far unit to the model at a fixed position just past the near window instead
+of at its true distance, calledplaced in rangebelow; Section 2.3 shows that the placement changes
+nothing about what is read. The section opens with an accounting of what attention spends its
+mass on (Section 2.1) and then </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Through training, attention heads specialize: each learns input and output projections that make
+it perform a function. Before changing how they work, it is worth asking what they do now. We
+took a census of all 1,024 heads of Mistral-7B over 100 windows of 2,048 tokens drawn from four
+held-out Project Gutenberg novels, 102,400 queries in all; every share below is for windows of that
+length. For each head and each query, we assign the head&#x27;s mass to one of twelve operations by
+where the key sits relative to the query: the query&#x27;s own token, the previous token, each of the
+tokens two to eight back, the bands 9–16 and 17–64 back, an induction target (the token after the
+4
+last occurrence of the current token, keyed on the token or on a mid-layer state), a copy target (an
+earlier occurrence of the current token, or the token before it), the matching quote or bracket, a
+sentence or paragraph </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>start, a number or format token, and content tokens 65 or more back. Mass
+on the sinks (the beginning-of-sequence token, the window&#x27;s first 64 positions, newlines, and any
+key taking more than 5 percent of the window&#x27;s mass) is excluded from every share and counted
+separately as the head&#x27;s rate of abstention. Mass on function tokens 65 or more back matches none
+of the twelve and is the residual. Table 1 gives the pooled shares, Table 2 the heads and the sinks
+behind them, and Figure 2 shows how the shares move with depth. &quot;Far&quot; in the census means 65
+or more tokens back inside a 2K window; &quot;at range&quot; in the rest of the paper means beyond the
+8K near window. The link between the two is by layer rather than by distance: the layers whose
+heads read far content inside the window are the layers where a planted item is read at range, as
+the lookup paragraph below shows; head-level overlap </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>between the two was not measured.
+Every head needs asink. This is a token that is (nearly) always in the history that the head
+can focus on when it is not going to return a result. During the softmax, if no other result is
+worth carrying into the residual the sink is chosen, and its value is innocuous. Without the sink
+the head injects useless noise into the residual and that noise degrades the prediction accuracy.
+Sixty percent of the raw mass lands on the sink keys, most of all in the early layers (Figure 2,
+right; Table 2). The sinks have enormous residual norms [173, 195]: at layer 2 of Mistral-7B the
+beginning-of-sequence token&#x27;s residual and the first newline&#x27;s are hundreds of times the median
+token&#x27;s, while later newlines are ordinary. The mass they hold is not a read: spreading a head&#x27;s
+sink mass uniformly over its last 64 keys costs more than zeroing the head at the layers </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tested,
+so the sink sets the softmax floor, and a head that puts its mass there has chosen to say nothing.
+Besides the sink, the first few dozen tokens of the document serve asanchors: keys that carry no
+content the query needs but hold the softmax&#x27;s denominator where the model expects it, and the
+far function tokens of Table 1 play the same role. The anchor is less specific than the sink, and the
+first few dozen tokens suffice.
+Table 1:Where non-sink attention mass goes, pooled over all 1,024 heads of Mistral-7B on 102,400 queries
+from 100 windows of 2,048 tokens. Each head&#x27;s mass on each query is assigned to the operation whose
+key it lands on; sinks are excluded from every share. The twelve named operations cover 82.7 percent of
+the non-sink mass. Function tokens 65 or more tokens back match none of them and hold the remaining
+17.3 percent.
+family operation share family operation </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>share
+routing self (the query&#x27;s own token) 7.2% lookup far content, 65 or more back18.4%
+routing previous token 8.1% anchoring far function tokens, 65 or more back 17.3%
+routing tokens 2–8 back 18.1% induction token after the last occurrence 1.7%
+routing tokens 9–16 back 6.4% induction same, keyed on a mid-layer state 1.7%
+routing tokens 17–64 back 12.7% copy an earlier occurrence of the token 1.5%
+structure sentence or paragraph start 2.5% copy the token before that occurrence 1.0%
+structure number and format tokens 3.2% structure the matching quote or bracket 0.1%
+Routing that builds the current position&#x27;s state, the query&#x27;s own token, the previous eight tokens
+and the two local bands, is half of the non-sink mass. The far content read is under a fifth, far
+function tokens about the same, and induction, copy and the structural operations together about a
+tenth. The heads carrying that </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mass are mixtures rather than instances of one operation (Table 2):
+by the share of a head&#x27;s mass on its best operation, almost every head is diffuse, and the median
+head&#x27;s best operation holds under a quarter of its non-sink mass. Ranked by best operation, nearly
+half of the heads read far content first and most of the rest route locally. The mass has a long
+tail across heads as well: a third of the heads carry half of the non-sink mass. A head spreads its
+5
+Table 2:The heads and the sinks behind the census. The same 1,024 heads and 102,400 queries as Table 1.
+A head&#x27;s best operation is the one that takes the largest share of its non-sink mass.
+measure result
+the heads (all 1,024 of Mistral-7B)
+purity, by the share of a head&#x27;s mass
+on its best operation
+1 near-pure, 18 mixed, 1,005 diffuse (residual excluded); 1, 91 and 932
+with far function tokens counted as an operation; the median </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>head&#x27;s best
+operation holds 23 percent of its non-sink mass
+best operation, heads ranked far content 490; the previous token 214; the band 17–64 back 208; the
+query&#x27;s own token 69; the other six operations 43 together
+the long tail of mass across heads 323 heads carry half of the non-sink mass, 619 carry 80 percent, 860 carry
+95 percent
+the twelve operations folded into four
+families
+191 heads near-pure local, 159 mixing two families, 674 mixing local
+reading with far content and far function tokens
+heads with a lift of at least 3 on a
+single-token aligned match (Table 4)
+107; of them 101 scale with the match length by at least 1.5 times, five are
+flat and one falls; the duplicate alignment gives the same picture (pooled
+1.72, 3.80 and 6.08 atm= 1, 2 and 3; the heads that fall there are layer-0
+heads); all 13 shared reader heads scale
+the sinks
+share of raw mass on the sink keys 0.598 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>over the 102,400 queries; 84 percent at layer 2, 35–39 percent at
+layers 0 and 13
+rate of abstention per head (at least
+90 percent of the mass on the sinks)
+quartiles 0.4, 3.8 and 22.6 percent
+residual norm of the sink tokens at
+layer 2, against the median token&#x27;s
+the beginning-of-sequence token 614 times, the first newline 712 times; the
+second, third and tenth newlines and the median over 502 newlines about
+one times
+spreading a head&#x27;s sink mass
+uniformly over its last 64 keys
+costs more than zeroing the head at layers 0 and 8
+0 20 40 60 80 100
+share of non-sink attention mass, percent
+layers 0-7
+layers 8-15
+layers 16-23
+layers 24-31
+all layers
+26 17 10 19 22
+6 25 24 12 18 15
+9 29 19 11 19 13
+10 24 14 13 19 20
+7 26 19 12 18 17
+self
+previous token (1-8 back)
+local (9-64 back)
+induction, copy, structure
+far content (65+ back)
+far function tokens (65+ back)
+0 10 20 </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>30
+layer
+0
+20
+40
+60
+80
+100share of raw mass on the sinks, percent
+mean 60
+Figure 2:Left: the six families of Table 1 as shares of non-sink mass, by layer group and pooled. The
+mix hardly moves with depth: routing (self, previous and local) holds 48–57 percent in every group, the far
+content read 18–19 percent, far function tokens 13–22 percent. Right: the share of raw mass, sinks included,
+that lands on the sink keys at each layer, 60 percent on average, 84 percent at layer 2 and 35–39 percent at
+layers 0 and 13.
+6
+mass smoothly over distance, so the near-purity that head-labeling studies report [34, 181] appears
+here only when the local operations are merged into families. Every head runs several operations
+at once, and the softmax decides which one is heard.
+The self, previous-token and local operations move information into the current position. They
+do not forecast, per se, but </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>rather act as functions that gather information that might be used
+(Table 3). For each of the five biggest operations, the 16 heads carrying most of its mass were
+turned into a rule in two forms, &quot;copy what followed the current token inside the attended span&quot;
+and &quot;the token after the attended span,&quot; and scored by the top-1 agreement with the model the
+rule adds to a fixed lexical forecaster on held-out positions, with the heads chosen on the other
+half of the novels. The self, previous-token and near-band operations add almost nothing in either
+form, and the 17–64 band adds less than the best control that uses no attention. Every operation
+in this family reads within 64 tokens of the query.
+The far content read is the one operation whose attended span forecasts the next token beyond
+what a count of earlier occurrences already gives. We chose sixteen reader heads, copy heads in
+the plain </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>sense that each reads from an earlier occurrence of the current token, on one half of
+the four novels and tested them on the other half, in both directions; 13 of the 16 are chosen on
+both halves, all in layers 15 to 22 (Figure 3). The rule &quot;copy what followed the current token at
+the occurrence these heads attend to&quot; fires at a tenth to a fifth of positions and adds more top-1
+agreement than any rule built without attention (Table 3). Figure 4 sets it against the same copy
+with the occurrence chosen without attention: the latest occurrence, the occurrence with the most
+frequent successor, a random occurrence, and all heads summed each recover part of the gain; four
+text-only choosers of the occurrence land within a tenth of a point of each other at a little over
+half of what the heads give, and the heads still add most of their gain on top of the best of them.
+These are the retrieval </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>heads of Wu et al. [191] seen from the forecasting side. The same exhaustive
+search over all heads finds that every one of the best-forecasting heads does so through this copy,
+never through the token after the span, and that they sit in the middle and late layers. A planted
+item read at range lands on the same layers: a working read of a far needle in the harness puts its
+attention on the far keys with a peak at layer 15.
+The reader heads do not simply match the last few tokens before the query. A text-only rule
+that picks the earlier occurrence with the longest matching suffix, the same tokens before the
+occurrence as before the query, picks the same occurrence as the heads about half the time. Where
+the two differ and the heads are right, about a tenth of the cases, the occurrence the heads copy
+from usually shares no preceding token with the query at all, and it is usually not the </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>most recent
+occurrence (Table 3). It is typically the same scene or the same referent, tens to hundreds of tokens
+back: &quot;to pay the&quot; is completed from &quot;to tell the [coach]&quot; in the chariot scene just before, and
+&quot;said the&quot; from &quot;said my convict to the [sergeant]&quot; hundreds of tokens back. The heads choose by
+content that a suffix match does not see. The claim has limits. The cases where the two differ
+are, by construction, cases of low suffix overlap, and the base rate of such occurrences among all
+candidates was not measured, so the heads choose beyond suffix matching rather than apart from
+it. The comparison also considers only earlier occurrences of the current token; that the far read
+is lexical at all rests on the verbatim-against-description rows at the end of this section and in
+Section 2.6. Section 2.3 shows that the read is position-free as well.
+Induction, keyed on the token or </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>on a mid-layer state, copy of an earlier occurrence and of its
+predecessor, and the structural operations (quotes and brackets, sentence and paragraph starts,
+number and format tokens) hold about a tenth of the non-sink mass between them. Feucht et al.
+[51] separate, by ablation, a token route that copies verbatim from a concept route that carries
+meaning across paraphrase and translation. The census is consistent with that account from the
+outside, as a behavioral dissociation: the token route is a count, which token followed the current
+7
+0
+5
+10
+15
+20
+25
+30
+heads whose main operation
+is the far-content read
+24
+0 2 4 6 8 10 12 14 16 18 20 22 24 26 28 30
+layer
+reader heads
+earners
+top-40 earners (copy inside the attended span)
+the 16 reader heads (either book pair)
+shared by both book pairs (13)
+Figure 3:Where the far readers live. Top: the number of heads in each layer whose best </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>operation is the
+far content read, 490 of 1,024 in all; every layer has some, 145 of them in layers 15–22. Bottom: the 16
+reader heads chosen on either half of the novels (open circles) and the 13 chosen on both (filled), the union
+in layers 12–22 and the shared 13 in layers 15–22; and the 40 heads whose attended span forecasts the next
+token best (squares), every one of which forecasts by copying what followed the current token inside its span.
+0.0 0.2 0.4 0.6 0.8 1.0 1.2 1.4 1.6 1.8
+gain in top-1 agreement with the model, percentage points
+16 reader heads (attention)
+longest token suffix
+longest class suffix (Brown 256)
+learned 8-token similarity
+latest occurrence
+occurrence with the count-top successor
+random earlier occurrence
+all 1,024 heads summed, sinks out
+attention picks
+the occurrence
+text-only
+choosers
+controls
+direction A direction B
+Figure 4:What the reader heads&#x27; choice of </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The far match does not use the key&#x27;s position (Table 7). On Mistral-7B with read-time edits of
+the cached positions, single planted needles read in full under 25 different edits, including every
+far key moved to one position and the needle moved to the far edge of the trained range; moved
+12
+Table 6:The plane ladder. Mistral-7B at 32K in the harness,n= 16documents, one seven-digit needle
+and two same-format competitors per document, the far unit placed in range and visible from the first token
+of the question; keys kept in theirkslowest planes at four bits (groups of 32, per-head centering), values at
+four bits. Bytes are the counted size of one token&#x27;s keys and values at each rung; the 64-plane row is the full
+bf16 key and value.
+planes kept (of 64) bytes per token single needle three-key loss, nats
+64 (bf16, uncut) 131 KB 16/16 16/16 2.1944–2.1948
+40 33.0 KB 16/16 16/16 </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The near window (W= 8,192tokens) of the attention window is stored densely and in the order the
+transformer would normally see it. The sink and the pinned prefix of the first 128 document tokens
+are kept for the anchoring mass of Section 2.1, and kept at slots inside the trained range. What goes
+into the remainder of the window, the far window ofS= 16,384slots, we vary dynamically. Every
+cell the model sees sits at a position inside the trained range, because a key presented beyond the
+range is unreadable (Section 2.3): a fetched key is presented just beyond the near window regardless
+of where it really was, and inside the range that placement is free. Table 14 holds the measurements
+behind this section.
+The host store.Every token that leaves the near window keeps its real keys and values on
+the host, 131 KB per token at f16 across the 32 layers. The store is unbounded, and nothing </blockquote></details></li><li><strong>Contribution clarity — page 21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>store
+uncompressed. In the engineWis a lower bound: prefill above 24,706 tokens runs in 1,024-token batches,
+so a query seesWtoW+ 1,023recent tokens.
+knob value (Mistral-7B /
+Llama-3.1-8B)
+rule, from the model card the measurement behind it
+trained rangeL32,768 / 131,072 the hard ceiling: refuse ifW+S+
+prefix+ 2&gt;L
+a key presented outside the range is un-
+readable: the sink at its true distance costs
++0.58/+1.15nats at 1M, at a slot the loss
+is flat to 1M (Section 2.3)
+near windowW,
+slot bandS
+8,192 / 16,384 split the context budgetW:S=
+1 : 2; with one given derive the
+other and re-check againstL
+the measured setting; halving the band at
+128K costs single needles (0.875 against
+1.000,n= 16)
+pinned prefix 128 the first 128 tokens of the docu-
+ment, at slots
+the measured setting; at true distance the
+prefix costs 3.9–5 nats at 1M
+key planes kept 28 of 64 (harness,
+Mistral-7B; the
+engine </blockquote></details></li><li><strong>Contribution clarity — page 24</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The engine&#x27;s share of the work is small, because the model does the reading; the engine moves cells
+and maintains the store and the index. We implemented the design in llama.cpp [59] as one small
+change to the library and a driver that holds every policy. The library gains an entry point that
+moves a cache cell to a new position, re-rotating its key by the difference, together with read and
+write accessors for a cell&#x27;s key and value and an accessor for the rotary base; nothing else in the
+library changes, and with the design off the binary is the stock engine. The driver captures the
+keys and values that roll off the window and streams them to the host, builds the word index as the
+document is prefilled, gathers and places units at the hand-off and at events, and re-encodes the
+request and the generated tail over a late arrival. Every knob of Table 13 is derived from the model
+card at </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We measure the implementation in llama.cpp on stock model files, on one H200, with the question
+placed at the end of a long document. Three planted tasks and one public benchmark carry the
+numbers. Asingle needleis a seven-digit code introduced by a handle word (&quot;the secret code
+for the ... is&quot;), planted far back and asked for by its handle, the arrival test of the needle
+protocol [88].Three-key discriminationplants three same-format codes and asks for one by its
+handle: the discrimination test, the one that competition breaks. Atwo-hopquestion names an
+item whose far unit names the code, with the bridge sentence inside the window: the answer needs
+a first hop (produce the bridge word) and then the far read; we score the bridge word as well as the
+code. Every planted row hasn= 100documents from one item seed and we read it with a Wilson
+95 percent interval; within one seed, a difference </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>inside the intervals is parity, never a gain. Two
+references bound each row: dense attention (stock llama.cpp with the whole cache resident, where
+it fits) and the window-only floor (the near window and the pinned prefix with no retrieval). We
+run RULER [74] from its official generator, 13 tasks atn= 100each, scored by its own string-match
+metric, and measure throughput against stock llama-bench in the same job. A second floor, run
+where the comparison needs it, holds a 24,576-token window with no retrieval: the design&#x27;s whole
+GPU budget of window and far window, spent on recency.</blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Mistral-7B&#x27;s result and not Llama-3.1-8B&#x27;s. Retrieval is not the bound in
+either case: the surprisal gate never fired, since the handles sit far above the admission threshold,
+and no needle was cut.
+26
+Table 17:Single needles and three-key discrimination, exact matches of 100 with Wilson 95 percent inter-
+vals, one item seed. Dense is stock llama.cpp with the whole cache; the floor is the near window and pinned
+prefix with no retrieval; the matched floor is a 24,576-token window, the design&#x27;s whole GPU budget, with
+no retrieval, run at 128K.†Dense Mistral-7B at 128K is four times its trained range.‡A dense 1M cache
+does not fit one H200.
+task model context design fetched tokens dense floor matched floor
+single needle Mistral-7B 32K 99 [95–100] 1,142 99 [95–100] 18 [12–27]
+single needle Mistral-7B 128K 100 [96–100] 1,768 0 [0–4] † 0 [0–4] 11 [6–19]
+single needle Llama-3.1-8B 32K 99 </blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context design dense floor matched floor fetched tokens
+code / word code / word code / word code / word per request
+Mistral-7B 32K 66 / 73 91 / 95 0 / 75 1,080
+Mistral-7B 128K 59 / 59 0 / 0 † 0 / 78 0 / 84 1,759
+Llama-3.1-8B 32K 87 / 46 94 / 85 0 / 64 1,104
+Llama-3.1-8B 128K 92 / 52 92 / 89 0 / 72 0 / 68 1,610</blockquote></details></li><li><strong>Contribution clarity — page 27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 19 holds the 13 RULER tasks on Llama-3.1-8B at 128K and Mistral-7B at 32K. On Llama-
+3.1-8B the design&#x27;s aggregate is a point above dense attention, far above the window-only floor and
+well above the matched floor, the design&#x27;s whole GPU budget spent on recency. The single-needle
+tasks are at or near perfect, except the third on Mistral-7B, where both arms fall to the seventies.
+The multi-key tasks, the stress tasks, read above dense attention on the first two and a few points
+below it on the third, where the design misses the usual bar of 50 by three points [74]; multi-value
+and multi-query read above dense attention by about ten points. The design loses the tasks that
+chain through content, variable tracking and the first question-answering task, the same limit as the
+first hop above. On Mistral-7B at 32K the aggregate is about eight points below dense attention,
+and the largest </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>18.0+0.0100.0 100.0 22.0+0.0
+single needle 2 98.0 100.0 8.0 19.0−2.0100.0 100.0 28.0+0.0
+single needle 3 100.0 90.0 5.0 15.0+10.077.0 72.0 21.0+5.0
+multi-key 1 99.0 87.0 8.0 18.0+12.096.0 93.0 28.0+3.0
+multi-key 2 71.0 59.0 5.0 19.0+12.058.0 76.0 22.0−18.0
+multi-key 3 47.0 53.0 3.0 9.0−6.053.0 73.0 17.0−20.0
+multi-value 91.3 78.5 8.0 16.8+12.894.8 99.2 23.2−4.5
+multi-query 96.5 86.2 9.2 18.3+10.389.0 94.5 23.2−5.5
+variable tracking 62.0 82.2 14.2 24.4−20.278.2 88.8 26.2−10.6
+common words 0.7 0.6 0.9 0.8+0.13.8 26.6 2.5−22.8
+frequent words 76.0 74.7 77.7 73.7+1.359.7 79.7 44.7−20.0
+question answering 1 41.0 60.0 20.0 22.0−19.037.0 39.0 19.0−2.0
+question answering 2 38.0 37.0 31.0 31.0+1.035.0 40.0 32.0−5.0
+aggregate (13 tasks)70.8069.86 14.77 21.91+0.9467.8075.52 23.76−7.72</blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>decode
+after it, tokens per second, with the design&#x27;s ratio to stock, and the memory the design holds. Stock llama.cpp
+does not fit a 1M cache on one H200.
+model context stock prefill / decode design prefill ratio design decode ratio re-encodes / 128
+Mistral-7B 8K 11,017 / 234.1 10,324 0.94 228 0.97 0
+Mistral-7B 32K 8,850 / 180.2 8,084 0.91 184 1.02 0
+Mistral-7B 128K 4,819 / 91.1 8,920 1.85 150 1.65 4
+Llama-3.1-8B 8K 11,003 / 226.8 10,319 0.94 214 0.95 0
+Llama-3.1-8B 32K 8,835 / 175.4 8,048 0.91 161 0.92 1
+Llama-3.1-8B 128K 4,833 / 89.4 8,938 1.85 150 1.68 3
+Mistral-7B 1M does not fit 8,222 149 1
+memory: the GPU cache is 24,705–25,728 cells per layer at every length (window, far window and pinned prefix);
+the host store is 131 KB per token at f16, 128.5 GiB of keys and values at 1M, and the process peaks at 132.6
+GiB on the 1M needle runs
+28</blockquote></details></li><li><strong>Contribution clarity — page 29</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At one million tokens, 32 times Mistral-7B&#x27;s trained range and eight times Llama-3.1-8B&#x27;s, the
+design reads every single needle and all but one three-key discrimination, fetching a few thousand
+tokens per request. The engine prefills the million tokens at 8,222 tokens per second and decodes
+at 149, with a re-encode every hundred-odd generated tokens, and the host store holds the million
+tokens&#x27; keys and values in about 130 GiB. The sink must be kept exact through the moves of a
+million-token prefill (Section 4.2).</blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The first hop limits two-hop questions. They reach parity with dense attention on Llama-3.1-8B
+at 128K and stay well below it on Mistral-7B at 32K (Table 18). The limit is the first hop, and in
+the engine it is the near window rather than the far window: at 32K the bridge word is produced
+about as often with the needle resident as by the window-only floor, and far more often under dense
+attention, so the near window alone loses most of the hop and the far window a little; at 128K
+the far window&#x27;s share grows. On Llama-3.1-8B the answer is right far more often than the bridge
+word is produced, so the first-hop reading bounds Mistral-7B&#x27;s result rather than Llama-3.1-8B&#x27;s.
+Table 22 sorts the misses with the far seed off by cause: on Mistral-7B most are units resident
+without the bridge word being produced, and on Llama-3.1-8B most were handles outside the seed,
+a class the far seed </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the most
+recent far tokens, and on reads that compete on format rather than on words that content costs: the
+description read through naming on Mistral-7B loses nearly a third of its reads against a far window
+of fetched units alone (Table 21), and two of the three multi-key RULER tasks on Mistral-7B at
+32K lose about twenty points to dense attention (Table 19). Measuring the description match with
+a far window that holds only fetched units remains future work (Section 6).
+The RULER results are mixed. The design&#x27;s aggregate is a point above dense attention on
+Llama-3.1-8B at 128K and eight points below it on Mistral-7B at 32K (Table 19). The usual bar of
+50 on every multi-key task is missed by three points on the third multi-key task; the tasks that chain
+through content, variable tracking and the first question-answering task, fall below dense attention
+on Llama-3.1-8B; the volume </blockquote></details></li><li><strong>Contribution clarity — page 31</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tasks, common and frequent words, fall below it on Mistral-7B, where
+the window-unit flag recovers part of the loss (Table 14). The matched floor, a 24,576-token window
+with no retrieval, scores far below the design on Llama-3.1-8B at 128K, so the aggregate comes
+from the far window rather than from the budget. The remaining controls the RULER bar asks for,
+a random store and the published training-free systems InfLLM [194] and ReAttention [114], were
+not run against the same items; and a needle that shares no word with its question, the NoLiMa
+setting [134], is outside what a lexical index can fetch without the naming step of Section 6.
+Throughput below the trained range misses its target of parity with the stock engine. Prefill and
+steady decode each cost under ten percent there (Table 20), from the copy that streams rolled-off
+keys and values to the host and from the window-only </blockquote></details></li><li><strong>Contribution clarity — pages 31–32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>prefill above 24.7K tokens.
+The host store implemented in llama.cpp is unbounded and uncompressed, and holds about 130
+GiB at one million tokens on Mistral-7B. This is a practical limit on serving an unbounded context.
+The compression of Section 3.2 cuts the store four and a half times, and beyond that the remedy
+31
+is a further tier: spill the store to disk and page units in as the index names them, which the word
+index already makes possible, since a unit is fetched by its words rather than scanned.
+The scope is two 7–8B models of one architecture family, one item seed per row, and a 70B we
+measured only under full attention in the harness. Every model is rotary and dense, and the design
+refuses multi-head latent attention and linear-bias models by construction. Single-seed differences
+are read as parity, never as gains. The residency rule is measured on short answers; tokens </blockquote></details></li><li><strong>Contribution clarity — page 32</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that
+regain attention late in a long reasoning trace [216] are outside the measured regime, which is why
+the re-encode carries a per-turn budget. The census of Section 2.1 is over 2,048-token windows,
+and its sink share and far-content class depend on that length. The order-at-write half of the plane
+account rests on the writer-reader weights and a collapsed-position order question rather than on
+a write-time perturbation.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +554,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

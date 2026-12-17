@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning</h1>
           <p class="hero-copy">Binjie Zhang, Jiahao Tang, Ling Xing, Alex Jinpeng Wang, Mike Zheng Shou</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,572 @@
             <p>Multi-agent collaboration has become an effective test-time paradigm for complex reasoning in vision-language models (VLMs), yet existing methods execute a fixed chain of agents on every input regardless of question difficulty. On easy multimodal questions, running additional agents causes overthinking and wastes to...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript provides a well-motivated, methodologically sound, and rigorously evaluated framework addressing clear failure modes of test-time visual reasoning without uncorroborated assertions or circular dependencies.</p>
+      <p>The authors transparently report key limitations, including premature exits caused by uncalibrated raw softmax confidence on occasional arithmetic shortcuts, clipping issues with fixed crop margins on scientific chart axes, and formatting sensitivity across visual backbones.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:16:15.016088+00:00.</p>
+        <p>Coverage: 99738 of 99738 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Multi-agent collaboration has become an effective test-time
+paradigm for complex reasoning in vision–language models
+(VLMs), yet existing methods execute a fixed chain of agents
+on every input regardless of question difficulty. On easy
+multimodal questions, running additional agents causes
+overthinking and wastes tokens; on hard questions, pass-
+ing unfinished flawed reasoning text across agents accumu-
+lates and propagates early visual errors. To overcome both
+limitations, we proposeRELAY(Readout-Driven Early
+Stopping and Visual Relay), a simple, training-free early-
+stopping framework for multimodal multi-agent reasoning
+based on two core designs. First, we introduce Readout-
+Driven Early Stopping: while the initial agent is reason-
+ing, we periodically read out its tentative answer and stop
+generation early once the prediction stabilizes with high
+confidence. Second, we design </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Context-Reset Visual Re-
+lay: when early readouts fail to stabilize with high con-
+fidence, we stop the initial agent early and reset the con-
+text by discarding its unfinished reasoning text. We then
+crop task-relevant image regions and pass only the visual
+information to a verification agent to re-evaluate the ques-
+tion in a clean context. Coupling these two designs saves
+tokens on easy questions and prevents error propagation
+on hard ones. Across MMStar, MathVista, and WeMath
+on Qwen3-VL-8B and 4B, RELAY improves accuracy by
+3.1% and 3.4% overLatentMAS, reduces decoding token
+cost by 24%–39%, and accelerates end-to-end inference by
+1.37×–1.60×, while transferring to text-based reasoning
+via Stage 1 early stopping without accuracy degradation
+relative toLatentMAS.</blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>designs. First,
+we introduceReadout-Driven Early Stopping: while the
+initial agent is reasoning, we periodically probe its tenta-
+tive answer and stop generation early once the prediction
+stabilizes with high confidence, avoiding overthinking and
+redundant agent calls on easy questions. Second, we de-
+signContext-Reset Visual Relay: when early readouts fail
+to converge on hard questions, we stop the initial agent
+early, discard its unfinished reasoning text, and pass local-
+ized task-relevant image crops to a verification agent in a
+clean context. Because resetting the context decouples ver-
+ification from the first agent&#x27;s stopping step, we further in-
+troduceOffline Trace-Replay Policy Search (TRPS)to re-
+play cached development traces and select early-stopping
+thresholds in seconds without extra VLM inference.
+We evaluate RELAY across standard multimodal bench-
+marks (MMStar [4], </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Motivating observations.Why do existing multi-agent
+paradigms struggle on visual reasoning? Our empirical
+analysis on Qwen3-VL-8B reveals a sharp divergence be-
+tween fast-converging trajectories and unresolved long-tail
+trajectories (Fig. 2). When global visual features suffice,
+most visual questions converge early, settling within 256
+tokens or finishing by 512; in contrast, when fine-grained
+visual details are ambiguous, generation drags into a long
+tail (&gt;512 tokens) that consumes several times more tokens
+while accuracy drops sharply (Fig. 2a). Furthermore, in
+an oracle diagnostic on 12 selected development questions
+where the initial agent misreads visual details, appending
+a verified visual clue to its flawed reasoning trace yields
+41.3% accuracy, whereas resetting the context lets the agent
+Settles
+early
+(≤256)
+Finishes
+by itself
+(256–512)
+Long tail
+(&gt;512)
+Solver generation </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>length (tokens)
+0
+50
+100Percentage (%)
+28%
+48%
+24%
+78.8% 77.9%
+58.7%
+(a) Long-Tail Error Accumulation
+Question Distribution Accuracy
+−20% Acc.
+avg. 1,499 tok
+Keep Flawed
+Trace
+Reset
+Context
+Verified visual clue
+(oracle diagnostic)
+0
+50
+100Verification Acc. (%)
+41.3%
+90.7%
+(b) Context Reset
+Avoids Anchoring
++49.3%
+via Context
+Reset
+Figure 2.Empirical motivation on Qwen3-VL-8B.(a) Long-
+Tail Error Accumulation:Bars show question distribution and the
+Solver&#x27;s accuracy on the 921-question test set. Over 75% of ques-
+tions finish within 512 tokens at∼78% accuracy, whereas unre-
+solved long-tail cases (&gt;512tokens, avg. 1,499) drop by∼20%
+in accuracy.(b) Context Reset Avoids Anchoring:In an oracle di-
+agnostic on 12 development questions (25 states, 3 samples per
+state) given the same verified visual clue, the next agent reaches
+41.3% accuracy when keeping the flawed trace, compared with
+90.7% </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Offline TRPS
+Cached
+traces Lock thresholds
+Image
+Encode
+once
+Visual KV
+cache
+Early exit
+Solver
+Temporary probe
+Stable and
+confident?
+cut
+Yes
+Visual relay
+Reset Perceiver Verifier Answer or
+Re-solve
+Keep thinkingStage 2
+Replay readoutsBoth stages
+Shared
+Early stop
+Answer
+Question
+⨁
+Logits
+Reuse cache
+Figure 3.Design overview of RELAY.Online inference moni-
+tors the Solver via periodic latent readouts to stop generation early
+once the answer stabilizes with high confidence (Stage 1), and
+stops unconverged runs early to reset the context and relay local-
+ized Perceiver crops to a trace-free Verifier (Stage 2). Because
+readout probing and context reset decouple verification from the
+Solver&#x27;s stopping step, Offline TRPS can replay cached traces to
+lock stopping thresholds without extra VLM inference.
+ing trace, andC crop denotes the localized image crops from
+the Perceiver. By resetting the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>context inH V (τS ∩H V =
+∅) instead of appending the Solver&#x27;s unfinished reasoning
+text, this design reuses the encoded visual featuresRwhile
+eliminating error anchoring from flawed reasoning traces.
+Latent Answer Readout Probe.To monitor an agent&#x27;s
+predicted answer during generation without disrupting its
+reasoning flow, we introduce a lightweightLatent Answer
+Readout Probe(latent readout, Fig. 3). After the agent
+generates a certain number of tokens, we branch a tem-
+porary copy of its current KV cacheC t, append a short
+answer-extraction prompt, and run a single forward pass to
+read out its tentative answerˆat and confidencec t:
+(ˆat, ct) = Readout(Ct).(2)
+The temporary KV branch is discarded immediately after
+each readout so that the agent&#x27;s ongoing generation remains
+unchanged (see appendix for details).
+Two-stage routing by readout-estimated difficulty.We
+use the Latent Answer </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Readout Probe to estimate difficulty
+during generation and route queries through two stages
+(Fig. 3). VLMs solving easy visual questions are prone
+tooverthinking, where continuing generation after the an-
+swer converges wastes tokens and can degrade accuracy;
+conversely, when solving hard visual questions, early per-
+ceptual errors accumulate and trap the model in a repetitive
+reasoning loop. Based on whether early readouts stabilize
+with high confidence, RELAY triggersStage 1 (Readout-
+Driven Early Stopping)once the answer converges early
+on easy questions andStage 2 (Context-Reset Visual Re-
+lay)when early readouts fail to converge on hard questions.
+Stage 1: Early stopping on stabilized answers.Stage 1
+stops generation early on easy questions where global visual
+features already suffice (Fig. 3). As the Solver reasons (ex-
+iting naturally if it finishes early), RELAY periodically </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>per-
+forms latent readouts (Eq. (2)) to track its tentative answer
+and confidence. Once consecutive readouts agree on the
+same answer and the confidence exceeds a stopping thresh-
+old, the Solver halts immediately and returns that answer.
+Combining high confidence filtering with checkpoint agree-
+ment prevents premature exits on uncertain guesses while
+cutting redundant tail generation.
+Stage 2: Context-reset visual relay.When coarse-
+grained global visual tokens are insufficient for accurate
+reasoning, early readouts from the Solver fail to stabilize
+with high confidence (Sec. 3.1). This non-convergence typ-
+ically reflects missing fine-grained visual details rather than
+insufficient text steps; continuing from the original trace
+without resetting only accumulates early errors and lowers
+accuracy.
+Therefore, Stage 2 stops the Solver early once its read-
+outs fail to converge, records </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>its tentative answer, andre-
+sets the contextby discarding the unfinished reasoning trace
+(Fig. 3, Stage 2). The Perceiver then localizes and zooms in
+on task-relevant image regions, passing the cropped regions
+with the shared visual cache and question to the Verifier
+in a clean context (Eq. (1)). On this clean visual context,
+the Verifier first performs a one-step latent readout (Quick
+Check, Eq. (2)): if this readout confirms the Solver&#x27;s ten-
+tative answer with high confidence, RELAY outputs it im-
+mediately; otherwise, the Verifier solves the question from
+scratch on the clean visual context, recovering accuracy on
+hard visual cases while avoiding long-tail token waste.
+Why offline policy search is needed and feasible.While
+Stage 1 and Stage 2 govern online execution, the overall
+trade-off between accuracy and token cost depends on the
+early-stopping token steps and confidence </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>thresholds across
+both stages. Setting these thresholds manually by heuristics
+is suboptimal, whereas searching them online in standard
+sequential MAS requires re-running multi-agent VLM in-
+ference for every candidate configuration because changing
+when the first agent stops alters the text passed downstream.
+4
+Method Agents Accuracy (%) Avg. Tokens Token Change vs. 4-Agent MAS
+MMStar MathVista WeMath All
+Qwen3-VL-8B (3 seeds, 921 test questions)
+Single VLM (Default) 1 67.4 81.8 72.1 72.4 529↓23.2% (0.77×)
+Self-Consistency (3 Chains) 3 68.1 84.1 76.0 74.7 1,788↑159.5% (2.60×)
+TextMAS (4-Agent) 4 62.7 81.1 66.4 68.2 1,373↑99.3% (1.99×)
+LatentMAS (2-Agent, Planner–Judger) 2 65.8 81.4 70.8 71.2 706↑2.4% (1.02×)
+LatentMAS (4-Agent, Default) 4 65.0 80.8 69.8 70.3 689 Baseline (1.00×)
+RELAY (w/o TRPS, Heuristic) 1–3 68.5 82.9 72.2 73.1 641 ↓7.0% (0.93×)
+RELAY (Ours, w/ TRPS) 1–3 68.3 81.8 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>74.0 73.5 526 ↓23.6%(0.76×)
+Qwen3-VL-4B (3 seeds, 921 test questions)
+Single VLM (Default) 1 65.2 81.3 70.6 70.8 580↓19.9% (0.80×)
+Self-Consistency (3 Chains) 3 65.5 84.6 77.9 74.6 1,437↑98.7% (1.99×)
+TextMAS (4-Agent) 4 61.2 79.8 67.3 67.7 1,292↑78.6% (1.79×)
+LatentMAS (2-Agent, Planner–Judger) 2 62.6 77.8 69.4 68.6 723↓0.1% (1.00×)
+LatentMAS (4-Agent, Default) 4 62.7 79.6 69.9 69.3 723 Baseline (1.00×)
+RELAY (w/o TRPS, Heuristic) 1–3 63.7 81.1 74.0 71.6 513 ↓29.1% (0.71×)
+RELAY (Ours, w/ TRPS) 1–3 63.7 83.4 75.5 72.7 441 ↓39.1%(0.61×)
+InternVL3.5-8B-HF (1 paired seed, 921 test questions)
+Single VLM (Default) 1 65.5 84.1 67.8 70.5 194↓94.2% (0.06×)
+TextMAS (4-Agent) 4 62.4 82.1 68.9 69.3 3,376 Baseline (1.00×)
+RELAY (w/o TRPS, Zero-Shot) 1–3 68.1 85.1 68.3 71.9 827 ↓75.5% (0.25×)
+RELAY (Ours, w/ TRPS) 1–3 69.8 85.6 67.8 72.4 740 ↓78.1%(0.22×)
+Table 1.Main multimodal reasoning </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>resultsacross MMStar [4], MathVista [31], and WeMath [37]. Gray bands distinguish backbones;
+blue bands highlight RELAY variants, with bold denoting the full TRPS-calibrated RELAY policy. Token changes (↓reduction,↑increase)
+are computed from full-precision means relative to the 4-agent sequential baseline for each backbone. RELAY improves accuracy over
+4-agentLatentMASandTextMASwith substantially fewer tokens, whereas Self-Consistency (3 Chains) attains higher accuracy at
+2.0×–2.6×token cost. See appendix for InternVL3.5-8B-HF cap-readout controls and paired intervals.
+Training-free threshold selection via trace replay.In
+RELAY , our two core designs make offline search tractable
+(Fig. 3, top): because Stage 1&#x27;s latent readout does not al-
+ter ongoing generation and Stage 2&#x27;s Visual Relay resets
+the context, the Perceiver crops and Verifier outputs depend
+only on the shared visual </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>cache and question, remaining in-
+variant to the Solver&#x27;s stopping step. We therefore cache
+the Solver trajectory and clean-context Visual Relay outputs
+once on a development set, and runOffline Trace-Replay
+Policy Search (TRPS)to replay candidate configurations
+under a token-cost constraint without weight updates or ex-
+tra VLM rollouts, locking a single frozen policy for test
+evaluation (see appendix for details).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets and models.We evaluate multimodal reason-
+ing on 921 frozen test questions across MMStar [4] (354),
+MathVista [31] (201), and WeMath [37] (366), plus three
+high-resolution development benchmarks: V*Bench [53],
+HR-Bench [48], and MME-RealWorld-Lite [68]. All
+agent roles (Solver, Perceiver, Verifier) share one frozen
+VLM in bf16: Qwen3-VL-8B-Instruct [3] (primary, 3
+seeds), Qwen3-VL-4B-Instruct [3] (zero-shot scale transfer,
+3 seeds), and InternVL3.5-8B-HF [49] (visual-family trans-
+fer with a Qwen3 text decoder, 1 paired seed). For text-
+only reasoning, we evaluate 900 test problems (300 each
+from ARC-Easy, ARC-Challenge [5], and GSM8K [6]) on
+Qwen3-8B [56].
+Implementation and locked parameters.In RELAY , the
+Solver and Verifier decode up to 2,048 tokens (while de-
+fault Single VLM, TextMAS, and LatentMAS multimodal
+baselines retain their original 4,096-token cap; text </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evalu-
+ation uses 2,048 tokens across all methods). Latent read-
+outs (Eq. (2)) use &quot;Therefore, the final answer
+is\boxed{&quot; (10 tokens on Qwen3-VL) for the Solver
+and &quot;The final answer is\boxed{&quot; (7 tokens)
+for Quick Check. In Stage 2, the Perceiver predicts up to
+5
+300 500 700 900 1100 1300
+Average Decoding Tokens per Question
+68
+70
+72
+74Test Accuracy (%)
+After-Finish Trigger
+(Conf. Proxy: 74.2%, 710)
+Stage 1 Only (C1)
+(73.5%, 564)
+Heuristic (cut1024)
+(73.1%, 641)
+Naive Cut (512)
+(71.8%, 332)
+Single VLM
+(72.4%, 529)
+LatentMAS (4-Agent)
+(70.3%, 689)
+TextMAS (4-Agent)
+(68.2%, 1,373)
+↖  Better (Higher Acc., Fewer Tokens)
+(a) Accuracy vs. Token Cost (Qwen3-VL-8B)
+RELAY (Ours)
+73.5%, 526 tok
+0.95 0.99 0.995 0.9982 0.9995
+Stage 1 Stopping Confidence Threshold (τs)
+73.8
+74.0
+74.2
+74.4
+74.6
+74.8
+75.0Development Accuracy (%)
+(b) Stage 1 Threshold Sensitivity (8B Dev)
+Stable Plateau [0.99, </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confidence thresholds[0.99,0.9982]form a stable accuracy plateau above the unstopped
+Solver baseline.(c) End-to-end B200 latency (91 paired items):RELAY runs1.60×faster than 4-agent LatentMAS and2.59×faster than
+4-agent TextMAS on 8B (1.37×and2.41×on 4B).
+two bounding boxes (≤128tokens); parsed boxes with
+union area≤50%of the image are expanded3×and re-
+sized toward[448,1280]px subject to a2×upscaling cap
+and visual token budget. Offline TRPS on the 367-item
+Qwen3-VL-8B development set locks the Stage 1 read-
+out steps at{128,256}tokens with confidence threshold
+τs = 0.9982, and triggers Stage 2 visual relay at512tokens
+with Quick Check thresholdτ g = 0.9across benchmarks
+(see appendix for threshold ablations and InternVL3.5-8B-
+HF calibration).
+Baselines and metrics.We compare three baseline
+groups: (1)Single-agent and ensemble:Single VLM and
+Self-Consistency [50] (majority voting over </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RELAY outperforms fixed sequential MAS in both ac-
+curacy and token efficiency.On Qwen3-VL-8B (Tab. 1,
+Fig. 4a), fixed 4-agent pipelines (TextMAS and Latent-
+MAS) consume more decoding tokens than a single VLM
+yet achieve lower accuracy, and increasing latent depth to
+40 or 80 steps inflates compute without meaningful accu-
+racy gain (see appendix). This degradation occurs because
+unconditional agent chains overthink easy visual questions
+while propagating early perceptual mistakes across agents
+on hard ones. In contrast, RELAY reaches73.5%accuracy
+(+3.1% over 4-agent LatentMAS, 95% image-cluster CI
+[+1.4,+4.9]) while cutting decoding token cost by23.6%
+(0.76×, CI[0.71,0.82]). Compared with Single VLM, RE-
+LAY attains+1.0%higher point accuracy (CI[−0.8,+3.0])
+at matched token cost (526vs.529tokens), while Self-
+Consistency (3 Chains) reaches74.7%at3.4×the tokens
+of RELAY .
+RELAY </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>transfers across model scales and visual model
+families.Transferring the 8B-selected policy directly to
+Qwen3-VL-4B (Tab. 1), RELAY improves accuracy by
++3.4%(CI[+1.7,+5.0]) over 4-agent LatentMAS while
+cutting decoding tokens by39.1%(0.61×, CI[0.57,0.65]),
+and outperforms 4-agent TextMAS by+5.0%at0.34×
+cost. Smaller VLMs are more vulnerable to long-chain drift
+and cross-agent anchoring, yielding larger efficiency and
+accuracy gains at the 4B scale.
+On InternVL3.5-8B-HF (visual-family transfer with a
+Qwen3 text decoder, 1 paired seed; Tab. 1), dev-calibrated
+RELAY (τs=0.99, τg=1.0) improves accuracy over default
+4-agent TextMAS by+3.1%while cutting token cost by
+78.1%(0.22×). Two boundaries clarify this transfer (full
+6-row breakdown and CIs in appendix): (1) when TextMAS
+is upgraded with an end-of-cap answer readout, accuracy is
+comparable (72.4%vs.73.1%, CI[−3.2,+2.0]) while RE-
+LAY </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retains the78.1%token savings, and relative to Single
+VLM (194tokens), RELAY uses3.81×tokens (+2.0%, CI
+[−0.8,+4.6]); (2) without prompt adaptation, the Perceiver
+fails to emit a valid JSON box on68.8%of questions (pri-
+marily from verbose text hitting the 128-token cap), causing
+81.8%of Stage 2 handovers to fall back to global-image re-
+solving.
+6
+Method (Qwen3-8B) ARC-E ARC-C GSM8K All Tokens Token Change vs. LatentMAS
+Single LLM (Default) 97.9 91.8 90.3 93.3 740↑16.3% (1.16×)
+TextMAS (4-Agent) 99.0 95.0 94.6 96.2 2,277↑257.7% (3.58×)
+LatentMAS (4-Agent) 95.7 92.4 91.2 93.1 637 Baseline (1.00×)
+RELAY (Ours) 98.6 94.1 92.2 95.0 508 ↓20.2%(0.80×)
+Table 2.Generalization to text-based reasoning benchmarks
+on Qwen3-8Bacross 300 test questions each from ARC-Easy,
+ARC-Challenge, and GSM8K. Operating via Stage 1 early stop-
+ping alone, RELAY improves accuracy over 4-agent LatentMAS
+while </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(23.7tokens or4.5%on 8B;18.8tokens or
+4.3%on 4B) because they reuse the Solver&#x27;s KV cache in a
+single forward pass. By cutting long-tail decoding and re-
+dundant agent calls, RELAY runs1.60×faster than 4-agent
+LatentMAS and2.59×faster than 4-agent TextMAS on 8B
+(13.31s vs.21.25s and34.46s), and1.37×faster than La-
+tentMAS and2.41×faster than TextMAS on 4B (12.61s
+vs.17.34s and30.36s), while remaining comparable in la-
+tency to a single unstopped Solver (CoT+guard:14.52s
+on 8B,11.84s on 4B; 95% latency-ratio CIs include1.0).</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Stage 1 early stopping transfers to text-only reasoning.
+On text-only benchmarks where Stage 2 image cropping is
+inactive (Tab. 2), RELAY operates via Stage 1 early stop-
+ping alone. Just as in multimodal tasks, standard LLMs and
+sequential MAS continue generating redundant steps after
+reaching the correct answer. Halting once latent readouts
+stabilize improves average accuracy by+1.9%over 4-agent
+LatentMAS while cutting decoding tokens by20.2%, and
+improves over Single LLM by+1.6%with31.4%fewer to-
+kens. Full 4-agent TextMAS achieves higher text accuracy
+(96.2%) but requires4.48×the tokens of RELAY (2,277
+vs.508).
+Method / Ablation Variant (Qwen3-VL-8B) Acc. (%) Tokens Relative Cost
+RELAY (Full Two-Stage, Ours) 73.5 526 1.00×</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>w/o Stage 1 &amp; 2 (Solver Only, CoT+guard) 73.9 5961.13×
+w/o Stage 2 (Stage 1 Early Stop Only) 73.5 5641.07×
+w/o Consistency Check (Confidence Only) 73.4 5130.98×
+w/o Confidence Filter (Consistency Only) 69.6 3360.64×
+Cut at 512 tok w/o Verifier (Naive Cut) 71.8 3320.63×</blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Confidence filtering is critical for reliable Stage 1 early
+stopping.In Tab. 3 (Group 1; see appendix), Stage 1
+alone cuts token cost relative to Solver Only (564vs.596
+tokens,−0.4%accuracy, CI[−0.8,−0.1]). Removing the
+confidence filter (consistency only) drops accuracy sharply
+by3.9%(73.5%→69.6%), because an uncertain Solver
+can repeat the same tentative guess across early checkpoints
+before finishing its reasoning. Confidence filtering elimi-
+nates these premature exits and yields a broad plateau across
+7
+Evaluation Setting Context Reset? Visual Input Acc. (%) Dec. Proc.
+Perception-Error
+(12 dev q., 25 states)
+No (Keep Trace) Verified Clue (Oracle) 41.31.00×1.00×
+Yes (Reset) Verified Clue (Oracle) 90.7 (+49.3)1.10×1.85×
+Standard-Res Relay
+(512 tok, 921 test)
+No (Cut at 512) None (No Verifier) 71.8 (−1.7)0.63×–
+Yes (Reset) Global Image (Indep.) 74.0 (+0.5)1.23×–
+Yes (Reset) Perceiver </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Crops + QC 73.5 (Ours) 1.00×–
+High-Res Dev Sets
+(V*Bench, HR-Bench,
+MME-RW-Lite)
+No (Keep Trace) Global (2-Ag. LatentMAS) 69.91.00×1.00×
+No (Keep Trace) Perceiver Local Crops 69.9 (+0.0)1.78×0.43×
+Yes (Reset) Random Local Crops 65.9 (−3.9)1.07×0.38×
+Yes (Reset) Perceiver Crops 74.0 (+4.1)1.04×0.39×
+Table 4.Factor analysis of Context Reset and Perceiver Lo-
+cal Cropsacross the oracle perception-error diagnostic, standard-
+resolution test relay, and high-resolution development sets (40
+V*Bench, 40 HR-Bench averaged across 4K/8K and 4 option rota-
+tions, 300 MME-RealWorld-Lite; see appendix for per-benchmark
+results). Dec. and Proc. denote relative decoding and shared-root
+processed token ratios within each group.
+checkpoint pairs (Fig. 4b). Removing consistency check-
+ing alone leaves test accuracy nearly unchanged (73.4%,
+−0.04%, CI[−0.19,+0.11]) at0.98×cost; the frozen pol-
+icy retains </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>two-checkpoint agreement alongside confidence
+filtering.
+Early handover balances accuracy and token cost
+against naive truncation and after-finish triggers.In
+Tab. 3 (Groups 1–2) and Fig. 4a, simply truncating unre-
+solved runs at 512 tokens without verification (Naive Cut)
+causes a1.7%accuracy drop (71.8%), showing that uncon-
+verged trajectories benefit from visual re-evaluation. Con-
+versely, waiting until the Solver completes its full trajec-
+tory before triggering verification (completion-confidence
+After-Finish Trigger proxy:74.2%,710tokens) or verify-
+ing every input unconditionally (74.6%,937tokens) raises
+token cost to1.35×–1.78×. RELAY uses25.9% fewer to-
+kensthan the after-finish proxy (526vs.710tokens) with
+comparable accuracy (73.5%vs.74.2%).
+Quick Check and Offline TRPS reduce verification over-
+head.In Tab. 3 (Group 3; see appendix for full structural
+and threshold </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tables), Quick Check reduces decoding to-
+kens by12.7%(526vs.603tokens) with similar observed
+accuracy (73.5%vs.73.5%, CI[−0.58,+0.64]), while re-
+placing local crops with an independent-seed global-image
+Verifier increases token cost by23%(647tokens,74.0%
+accuracy). Because context reset decouples verification
+from the Solver&#x27;s stopping step, Offline TRPS replays all
+16 cached threshold configurations across 7 cross-dataset
+and cross-scale development tasks in1.38 seconds(selector
+stage, without extra VLM rollouts). In exploratory replay
+on the cached development sets, cross-dataset and cross-
+scale threshold selection reduces decoder cost by25%–
+31%while accuracy intervals remain wide ([−1.8,+1.7]
+on 4B;[−2.2,+1.9]on 8B; see appendix).
+RELAY (Ours) Solver Continues
+Execution Path Share Acc. (%) Tokens Acc. (%) Tokens</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Context reset and localized Perceiver crops are both es-
+sential on high-resolution tasks.Table 4 disentangles
+context reset from localized visual crops. On the 12-
+question oracle diagnostic, supplying the same verified vi-
+sual clue in a reset context raises accuracy from41.3%to
+90.7%(+49.3%, at1.10×decoding tokens). On the high-
+resolution development sets, providing Perceiver crops
+while keeping the Solver&#x27;s trace brings no gain over 2-agent
+global-image LatentMAS (69.9%vs.69.9%, at1.78×de-
+coding cost), whereas resetting the context with random
+crops degrades accuracy to65.9%(−3.9%). Combining
+context reset with Perceiver crops reaches74.0%macro ac-
+curacy (+4.1%over 2-agent LatentMAS and+8.0%over
+random crops) while cutting shared-root processed visual
+and text tokens to0.39×(at1.04×decoding tokens), with
+especially strong gains on V*Bench (89.2%; see appendix).
+Execution path </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>both is-
+sues, RELAY combines Readout-Driven Early Stopping to
+halt converged runs early with Context-Reset Visual Relay
+to re-evaluate unconverged runs on localized image crops
+in a clean context, and usesOffline Trace-Replay Policy
+Search (TRPS)to select stopping thresholds offline with-
+out extra VLM inference. Experiments across multimodal,
+high-resolution visual, and text benchmarks show that RE-
+LAY improves accuracy over fixed sequential MAS while
+substantially reducing decoding token cost and inference la-
+tency across model scales.
+Limitations and future work.Despite these gains, RE-
+LAY has three main limitations. First, Stage 1 relies
+directly on the frozen VLM&#x27;s raw softmax confidence,
+which in rare cases can stop prematurely on overconfident
+arithmetic shortcuts before a later self-correction. Sec-
+ond, Stage 2 uses a uniform context margin when crop-
+ping regions, which </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Steph)
+11: Record tentative answerˆa h,stop Solver, andreset context(discard
+Solver text).
+12: Crop task-relevant regionsC crop via Perceiver and form clean Verifier
+contextH V =R⊕C crop ⊕q.
+13: Apply one-stepReadout(Quick Check) onH V to obtain(ˆaV , cV ):
+14:ifˆa V = ˆah andc V ≥τ g then returnˆah
+15:end if
+16:returnfresh answer generated by Verifier from scratch onH V .
+A. Algorithmic Formulation and Implementa-
+tion Details
+Two-step Offline TRPS formulation and selection rule.
+Algorithm 1 summarizes the online inference and of-
+fline threshold selection procedure of RELAY . Letθ=
+(t1, t2, h, τs, τg)∈Θdenote the Stage 1 readout steps,
+Stage 2 handover step, and confidence thresholds. Given
+cached development tracesD dev, Offline Trace-Replay Pol-
+icy Search (TRPS, Sec. 3.2) maximizes development ac-
+curacy subject to a 95% bootstrap upper confidence bound
+bU0.95 on the relative token </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluation uses official test indices 300–
+599 (300 items each) from ARC-Easy, ARC-Challenge, and
+GSM8K over 3 seeds.
+Group Benchmark / Backbone Stage 1 Stop Natural (&lt;512) Quick Check Clean Re-Solve Stage 2 Total
+By Task (8B)
+MMStar (N=354) 40.0% 52.4% 2.5% 5.1%7.6%
+MathVista (N=201) 27.9% 46.9% 12.1% 13.1%25.2%
+WeMath (N=366) 16.6% 43.7% 10.8% 28.9%39.7%
+By Backbone
+Qwen3-VL-8B (All) 28.0% 47.7% 7.9% 16.3% 24.2%
+Qwen3-VL-4B (All) 14.3% 68.6% 3.3% 13.8% 17.1%
+InternVL3.5-8B-HF (All) 25.2% 48.5% 0.0% 26.3% 26.3%
+Table 7.Execution path distribution across benchmarks and
+VLM backboneson the 921-question test set (Natural includes
+0.4%overview exits on Qwen3-VL and0.8%cap exits on
+InternVL3.5-8B-HF). RELAY automatically scales Stage 2 visual
+relay from7.6%on MMStar to39.7%on WeMath.
+Backbone Method Seed 1 Seed 2 Seed 3 Mean Acc. Avg. Tokens
+Qwen3-VL-8B
+Single VLM (Default) 73.2 71.9 72.2 </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(CoT+guard) 8.08 s 5.54 s 18.98 s 11.84 s0.94×
+LatentMAS (4-Agent) 11.39 s 9.88 s 27.26 s 17.34 s1.37×faster
+TextMAS (4-Agent) 21.11 s 21.78 s 44.11 s 30.36 s2.41×faster
+Table 13.Per-benchmark end-to-end B200 GPU wall-clock la-
+tency (seconds per question)across 91 paired test questions at
+batch size 1 on Qwen3-VL-8B and Qwen3-VL-4B. Speedups are
+computed from full-precision means (17.335/12.607 = 1.375→
+1.37×on 4B). RELAY accelerates fixed sequential multi-agent in-
+ference across all three benchmarks and both scales, while remain-
+ing within sampling variance of single-agent Solver Only (95%
+latency-ratio CIs[0.75,1.10]on 8B and[0.87,1.29]on 4B).
+covers initial image encodingR, latent readouts, Perceiver
+box prediction, crop encodingC crop, Quick Check, and
+Verifier decoding. Note that these latency measurements
+reflect the 91-item standard-resolution paired subset rather
+than all 921 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +638,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

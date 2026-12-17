@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>AS1Bench: Evaluating System-One Decisions Across the Agent Lifecycle</h1>
           <p class="hero-copy">Zifei Shan, Yao Zhou, Haolin Yan, Dahai Peng, Lifan Zhao, Jizhan Fang, Qian Chen</p>
           <div class="paper-detail-actions">
@@ -39,7 +39,7 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Sources</p>
-            <ul><li>arXiv</li></ul>
+            <ul><li>arXiv</li><li>Hugging Face Daily Papers</li></ul>
             <div class="secondary-links"><a href="https://arxiv.org/abs/2612.22634">arXiv</a></div>
           </section>
           <section class="detail-panel">
@@ -52,16 +52,180 @@
             <p>Agentic systems make numerous local decisions throughout execution, such as skill selection, memory relevance, rubric grading, response verification, and safety checks. The rise of System-One decision models opens new opportunities for agents in both efficiency and effectiveness, but an agent-native benchmark spanni...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study provides a comprehensive, rigorous benchmark addressing an important gap in evaluating modular System-One models across the agent lifecycle. The evaluation design is robust, with exhaustive ablations, calibration analyses, and balanced reporting of model strengths and failure modes.</p>
+      <p>The authors clearly acknowledge key limitations, including the text-only fixed-state nature that excludes multi-step dynamic execution and closed-loop planning, potential teacher panel bias, and possible training contamination from public datasets.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:07:25.563297+00:00.</p>
+        <p>Coverage: 125184 of 125184 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Agentic systems make numerous local decisions throughout execution, such as skill selection, mem-
+ory relevance, rubric grading, response verification, and safety checks. The rise of System-One
+decision models opens new opportunities for agents in both efficiency and effectiveness, but an
+agent-native benchmark spanning this entire lifecycle is missing. We present AS1Bench, a bench-
+mark organized around the agent lifecycle with a common interface. The benchmark contains
+15,696 text items across 8 domains and 80 tasks, with each item typed as categorical selection, bi-
+nary judgment, or ordinal scoring. The tasks are adapted from established benchmarks, generated
+from programmatic rules, or extracted from agent trajectories and open-environment rollouts. For
+dataset quality control, we use two frontier language models to verify items through unanimous
+agreement, enforcing three-way </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agreement with reference labels where available. We evaluate 18
+open-weight and proprietary decision models, with aggregate accuracy ranging from 44.3% to
+76.2% with substantial headroom across both open and proprietary systems. Seventeen of the
+18 decision models score lower on agent-native items than on adapted items, with the gap con-
+centrated in long-trajectory completion verification. Multi-step failure localization and execution
+reflection triggering also remain key bottlenecks. At four matched parameter scales from 2B to
+27B, the strongest dedicated decision model exceeds the corresponding direct-output Qwen3.5
+judge by 6.0–8.3 percentage points. We release the benchmark, predictions, and scoring code to
+support evaluation of System-One models for agents.
+Date: December 15, 2026
+Dataset: https://huggingface.co/datasets/tencent/AS1Bench</blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>corpora or synthetic documents, not from agent
+execution trajectories [ 4, 23, 56]. None of these benchmarks systematically evaluates the same model across
+the full sequence of operational decisions an agent faces from initialization to termination.
+We introduceAS1Bench (AgentSystemOneBench mark), structured around the agent lifecycle across eight
+capability domains (Figure 1): Memory, Relevance, Skill, Rules, Safety, Trace scoring, Rubrics, and Response
+quality. The benchmark comprises 15,696 items across 80 tasks, of which 4,287 are agent-native: extracted
+from agent trajectories and open-environment rollouts, with references grounded directly in environment
+2
+verifiers, observed outputs, or failure annotations. Our inclusion criterion focuses on a decision&#x27;s functional
+role in agent execution, retaining gating decisions such as retrieval relevance and input moderation while
+excluding </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>static trivia, open-ended prose rewriting, and ungrounded semantic similarity. Every item is
+cast into one of three structured output types following the System-One interface convention: Choice for
+categorical selection, Noul for binary yes/no judgment, or Score for ordinal rating, enabling consistent
+exact-match evaluation across all eight domains.
+The benchmark items are constructed from three complementary sources under a uniform evaluation protocol.
+First, we adapt established benchmarks into explicit operational decision roles and generate cases from
+programmatic rules, covering memory lifecycle operations, passage relevance, tool choice, safety boundaries,
+and rubric compliance. Second, we extract verifier- and execution-grounded decisions from τ 2-bench and the
+Harbor evaluation framework, spanning trajectory completion, error categorization, read-window checks, and
+artifact rule </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>verification. Third, we derive failure-attribution and execution-stage decisions (retry comparison,
+termination, and reflection triggering) from publicly available multi-agent and terminal-agent traces. For
+dataset quality control, two frontier language models independently verify each candidate against its state.
+Across 96.2% of items, we require three-way agreement with the reference label; on the remaining 3.8%
+without a decision-point annotation, labels are assigned by unanimous dual-teacher consensus (Section 3.3;
+Appendix E).
+We evaluate 18 open-weight and proprietary decision models alongside five direct general LLM-as-judge
+baselines, namely the Qwen3.5 series (2B–27B) and DeepSeek-V3.1-Terminus, on all 15,696 items using a
+common exact-match metric (Section 5.6). Decision-model accuracy ranges from 44.3% to 76.2%, leaving
+substantial headroom across both open and proprietary </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>An item is a tuple (s, q, A, g): an observed state s, a question q identifying the local decision, an answer space
+A, and a reference answer g. States include memory excerpts, retrieved passages, tool catalogs, proposed com-
+mands, policy–case pairs, execution observations, trajectories, and responses paired with evaluation criteria.
+Item metadata identify the source, task, capability family, language, and output primitive.
+Following the System-One decision interface [ 84], the three primitives are Choice (select one candidate),
+Noul (binary yes/no judgment), and Score (ordinal rating). A candidate may name a tool, an action
+strategy, a safety dimension, a failure step, or the counterfactual effect a retrieved memory has on a task.
+Binary decisions include write gating, retrieval triggering, candidate-memory selection, passage relevance,
+tool-set sufficiency, action permission, and task </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Every item passes dual-teacher verification using two models from distinct families, DeepSeek-V4-Flash and
+GLM-5.3-Flash, which independently evaluate each item against its state. Across 15,094 items (96.2% of
+AS1Bench), including 2,838 recast memory items whose labels map deterministically from upstream annota-
+tions, an item is retained only when both teachers agree with the reference. On the remaining 602 memory
+items (3.8%), where upstream run logs locate a decision moment without an authoritative label, the refer-
+ence is assigned directly by unanimous dual-teacher consensus; Appendix E (Table 10) documents the exact
+per-task label provenance across all 35 memory tasks.
+The dual-teacher screen retained 72.0% of termination candidates, 76.0% of reflection-trigger candidates, and
+83.5% of retry-comparison candidates in the audit sample. Four experts reviewed a sample of 396 items </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>across
+constructed subsets. Agreement with the screened labels was 94.1%. Appendix F examines the sensitivity of
+execution-stage results to teacher selection.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Type Model All Macro Mem Rel Skill Rule Safe Trace Rubr Qual
+Decision
+Models
+Piccolo-27B [ 1] 76.2 77.4 77.9 83.0 91.5 95.1 90.7 60.0 78.0 42.9
+WeMM-JEV [66] 75.6 77.6 78.3 83.9 91.9 96.0 92.9 55.2 78.3 44.1
+AutoTrust-Decider-Pro-27B [5] 72.6 73.8 82.6 83.0 88.9 94.5 90.7 49.9 69.8 30.8
+Jev-1.13.0 [ 84] 71.6 74.8 75.2 83.4 89.2 96.4 92.5 47.9 70.0 44.1
+Piccolo-9B [ 1] 68.3 72.0 61.6 80.3 90.2 93.3 87.0 49.3 71.6 42.5
+Jev-Omni [ 2] 67.9 70.4 72.5 78.9 83.3 93.9 89.1 49.6 56.1 39.6
+Piccolo-4B [ 1] 65.9 70.0 57.9 79.4 88.6 91.5 86.6 46.6 68.3 40.9
+AutoTrust-Decider-Pro-35B [6] 65.9 69.1 66.5 80.7 86.6 95.1 90.8 42.8 62.9 27.1
+Intern-Decision-4B [ 104]‡ 64.7 66.9 51.8 83.9 83.5 82.1 86.8 58.3 57.1 32.0
+jevify-4b [ 59] 64.3 67.8 50.1 80.3 82.4 84.8 84.7 54.6 64.5 40.7
+imajev-4b [ 51] 62.1 67.7 50.9 79.4 85.8 93.9 83.9 42.3 64.8 40.7
+plumb-4b [ 15] 58.1 62.1 50.8 78.0 82.4 79.9 78.7 40.6 52.6 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Overall accuracy . Across 18 decision models, accuracy ranges from 44.3% to 76.2% (Table 2). Piccolo-27B
+leads WeMM-JEV by 0.6 points ( p = 0.03 by paired McNemar test). Both outperform the next two models,
+AutoTrust-Decider-Pro-27B and Jev-1.13.0 ( p &lt; 0.001 for each comparison). The difference between the two
+leaders is concentrated in one domain. Piccolo-27B answers 187 more items correctly on Trace scoring, while
+WeMM-JEV answers 98 more correctly across the other seven domains combined.
+Accuracy and latency across model sizes. The accuracy frontier runs from Laya-421M through Open-
+Jev-2B to the Piccolo family (Figure 2). Within the 4B dense tier, accuracy spans 8.5 points. The sparse
+AutoTrust-Decider-Pro-35B activates roughly 3B parameters per token and scores 65.9%, level with the best
+dense 4B model. Its dense 27B sibling reaches 72.6%. The sparse model also answers faster than </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Seventeen of the 18 decision models scored lower on agent-native items than on adapted items (Table 3). The
+three τ 2 completion tasks account for two thirds of the agent-native subset. Removing them leaves 1,444
+items on which only four models score below their adapted accuracy. The median difference across models
+shifts from −21.5 to +3.9 points. Much of the aggregate gap thus comes from verifying complete trajectories.
+The effect also depends on the kind of decision. In binary judgments, the agent-native subset includes all
+three completion tasks. On ordinal ratings, 17 models score higher on agent-native items. Agent-native
+ratings summarize recorded rubric checks, while the adapted ratings reflect human assessments of response
+quality. The two groups therefore differ in how much judgment the reference itself requires.
+Trajectory completion also changes the ranking. Spearman </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Cross-step evidence integration and conservative under-triggering. Local checks approach ceiling,
+whereas integrating evidence across steps does not (Appendix Tables 22–23). Leading models reach 99.7%
+on execution error-category classification and 90.6% on binary artifact rule checks, yet locating the decisive
+failure step in a multi-agent log peaks at 57.5% with a field mean of 30.7% against 13.1% chance. Memory
+retrieval exposes both cross-step difficulty and severe under-triggering. On a 65-item procedure-retrieval task
+where every screened item requires retrieval, thirteen of eighteen models predict no on every item, leaving a
+mean accuracy of 6.9% with only Laya-421M (56.9%) and AutoTrust-Decider-Pro-27B (52.3%) triggering on
+more than half the items. On a 239-item conversational retrieval task, the best model reaches 78.7% against
+a 47.7% mean.
+Where models locate failures. On the </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Matched-scale and cross-scale comparisons. At each matched scale from 2B to 27B, the strongest
+decision model exceeds its direct Qwen3.5 counterpart by 6.0–8.3 points (Table 2). Four 4B models surpass
+Qwen3.5-9B, and Piccolo-9B comes within two points of Qwen3.5-27B. Four decision models outperform
+Qwen3.5-27B and six outperform DeepSeek-V3.1-Terminus. The matched-scale advantage persists across the
+subsets in Appendix Table 19.
+11
+Judge model no-CoT CoT ∆CoT Mean tok Matched decision (All) CoT − Dec
+Qwen3.5-27B 70.2 75.1 +4.9 2,984 Piccolo-27B (76.2) −1.1
+Qwen3.5-9B 60.3 70.0 +9.6 4,232 Piccolo-9B (68.3) +1.7
+Qwen3.5-4B 58.4 69.0 +10.6 4,029 Piccolo-4B (65.9) +3.1
+Qwen3.5-2B 49.2 54.0 +4.8 6,854 Open-Jev-2B (57.5) −3.5
+Table5 Direct (no-CoT) versus chain-of-thought (CoT) Qwen3.5 judges on all 15,696 items. ∆CoT = CoT − no-CoT
+and CoT − Dec are computed prior to rounding; Mean tok is the </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Decision-model benchmarks. Four public suites now rank decision models under a typed interface, and
+each organizes its items around a different question. The Decision Index [ 56] ranks models by private tests of
+the skills in 37 public benchmarks and of new domains, with chance correction and a one-second latency gate.
+JevBench [ 9] combines chance-corrected accuracy with calibration, latency, and cost axes over a sealed hard
+tier. The Artificial Analysis Decision Index [ 4] scores the probability a model assigns to its answer through
+a Brier-based Decision Score, and adds document-level decisions and an invariance test. DecisionBench [ 23]
+groups 43 tasks into nine application families with three primitives and reports accuracy, calibration error,
+and likelihood per task. All four draw their items from standalone corpora or synthetic documents, whereas
+AS1Bench keeps the same typed </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Coverage and ecological validity . AS1Bench does not cover every decision an agent encounters in de-
+ployment. Planning, indirect prompt injection in observations, recovery-action selection, and learning from
+completed tasks remain unmeasured or only partially represented, and the benchmark is text-only even where
+evaluated models support additional modalities. In addition, fixed-state local accuracy does not directly mea-
+sure end-to-end agent success: while completion tasks tie local predictions to environment verifier outcomes,
+establishing how accuracy on each remaining domain predicts closed-loop task success is left to future work,
+and an environment verifier may inspect database or filesystem state only partially reflected in a dialogue
+transcript. Domain sizes are also uneven, with the Relevance domain containing only 223 binary Chinese
+items, so aggregate micro-accuracy is </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>weighted toward the five largest domains.
+Labeling, screening, and contamination. Because AS1Bench combines environment verifiers, exe-
+cutable rules, upstream annotations, and unanimous dual-teacher consensus where source labels are absent
+(Appendix E), label precision varies across tasks. Unanimous dual-teacher screening removes noisy or ambigu-
+ous candidates, but it may also retain shared teacher biases and discard genuinely difficult borderline cases
+(Appendix F). Finally, because the benchmark is built from public datasets and open trajectories without
+a private holdout split, and 13 tasks (5,054 items) draw in whole or in part from upstream training splits,
+training-data contamination cannot be ruled out; we report agent-native, adapted, shared-tool-excluded, and
+training-split-excluded analyses in Section 5.2 to expose ranking sensitivity.
+Evaluation scope. The interfaces expose </blockquote></details></li><li><strong>Contribution clarity — page 26</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>abstentions. The original pair endorsed 659 candidates. Among the other 265, the teachers
+disagreed with each other on 155 and agreed against the reference on 110. On a stratified repeat sample,
+DeepSeek-V4-Flash reproduced 91.3% of its original verdicts ( n = 104) and GLM-5.3-Flash reproduced 83.3%
+(n = 102).
+Endorsement on kept and rejected items. Kimi-K2.6 and MiniMax-M3 endorse more than 97% of
+retained labels (Table 12). Qwen3 and DeepSeek-V3.2 are more selective. The largest differences arise
+on candidates where the original teachers disagreed. Here the first pair endorse roughly two thirds of the
+references, compared with about one quarter for the second pair.
+Kept (gold) Rejected (gold)
+Alternative teacher Family Endorse Endorse of which disagr.
+Kimi-K2.6 Moonshot 97.6 (641/657) 55.9 (138/247) 67.4 (95/141)
+MiniMax-M3 MiniMax 98.2 (646/658) 56.4 (145/257) 71.1 </blockquote></details></li><li><strong>Contribution clarity — pages 26–27</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(106/149)
+Qwen3-30B-A3B-Instruct Alibaba 77.8 (513/659) 23.8 (63/265) 22.6 (35/155)
+DeepSeek-V3.2 DeepSeek 83.0 (547/659) 22.6 (60/265) 27.1 (42/155)
+Panel majority ( ≥3/4) — 89.5 — —
+Panel unanimous (4/4) — 68.7 — —
+Table12 Alternative-teacher endorsement (%) of the original gold label on the 924-candidate execution-stage batch.
+&quot;Kept&quot; gives the share of valid votes endorsing gold across the 659 kept items; &quot;Rejected&quot; gives the corresponding
+shares across the 265 rejected items overall and within the 155 inter-teacher disagreement items (denominators below
+659, 265, or 155 reflect abstentions).
+Counterfactual filtering. Requiring at least two endorsements and three valid votes retains 784 of the
+924 candidates, including 649 accepted by the original pair. Requiring three endorsements retains 656, close
+26
+to the original total of 659. Only 590 items are common to both sets, so similar </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +258,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>
@@ -110,8 +274,8 @@
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Provenance</p>
-            <ul><li>Metadata sources: arxiv</li><li>Latest revision / source update: 2026-12-14</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 00:09:08</li><li>Last seen by Paper Scout: 2026-12-16 15:16:38</li></ul>
-            <ul><li>arXiv: 2612.22634</li><li>arXiv IDs: 2612.22634</li></ul>
+            <ul><li>Metadata sources: arxiv, huggingface</li><li>Latest revision / source update: 2026-12-14</li><li>Publication date source: arxiv</li><li>Publication date precision: day</li><li>Publication date confidence: high</li><li>Relevance source: local semantic and mechanism screening</li><li>Curation note: unknown</li><li>First seen by Paper Scout: 2026-12-16 00:09:08</li><li>Last seen by Paper Scout: 2026-12-17 10:56:39</li></ul>
+            <ul><li>arXiv: 2612.22634</li><li>arXiv IDs: 2612.22634</li><li>Hugging Face Daily Papers IDs: 2612.22634</li></ul>
           </section>
           <section class="detail-panel">
             <p class="section-kicker">Exports</p>

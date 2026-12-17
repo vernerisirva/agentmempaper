@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Do LLM Agents Still Need to Be Told How to Self-Improve?</h1>
           <p class="hero-copy">Shobhita Sundaram, Cansu Sancaktar, Phillip Isola</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,298 @@
             <p>LLM agents increasingly drive their own learning. Self-improvement methods delegate various components of model optimization to the models themselves. As models become more capable, this motivates a basic question: do these increasingly capable models still need us to specify how they should self-improve? In this pa...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study is comprehensive, well-controlled, and addresses a fundamental question in autonomous agent learning without methodological confounders. The experimental protocol is clear, thoroughly ablated, and corroborated by objective downstream evaluation metrics.</p>
+      <p>The authors transparently discuss the potential plateau of context-based optimization over extended update budgets, acknowledge the reliance on game domains with known reasoning priors, and note that observed SRL behavioral correlations do not fully prove causal necessity.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-17T11:13:52.737282+00:00.</p>
+        <p>Coverage: 149531 of 149531 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LLM agents increasingly drive their own learning. Self-improvement methods delegate various
+components of model optimization to the models themselves. As models become more capable,
+this motivates a basic question: do these increasingly capable models still need us to specify
+how they should self-improve? In this paper we study an autonomous paradigm in which,
+given basic primitives, resources, and a general goal for self-improvement, agents construct
+their own self-learning algorithm for context-based optimization. Using the setting of gameplay
+as a testbed, a frozen LLM agent is given a compute budget and tools for collecting experience
+and updating text documents, and allowed to freely experiment without an externally imposed
+loop or access to real-world data. We find that sufficiently capable models do self-improve
+under these conditions, demonstrating strategies that align with </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rather than designing a loop for experience generation and learner updates, we allow the
+agent to compose actions into a self-learning procedure. The agent does not have access to real-world
+tasks or validation scores. It must experiment with different ways of generating tasks, reflecting on
+failures, and assessing progress in a constrained sandbox. Our setting is important for understanding
+bothcapability, where models may no longer require prescribed self-optimization algorithms, andsafety,
+where the absence of a specified loop does not necessarily prevent self-improvement.
+We find thatsufficiently capable models successfully self-organize learning procedures and self-improve on held-out
+tasks.We examine this phenomenon in the setting of gameplay with limited information. Aplayeragent
+plays turn-based games with undisclosed mechanics under strict compute and game-horizon budgets. </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Algorithm 1Self-organized self-improvement
+Require:BudgetB, teacher contextI
+1:S←InitSandbox(c 0,I,B)
+2:A T ← {Read, Write, Bash, Gameplay}
+3:whileB&gt;0do
+4:a∼π teacher (· |S),a∈ AT
+5:S←Execute(S,a)
+6:end while
+7:returnplayer contextc f inal
+Do LLM agents, given primitive tools for text editing
+and experience generation, compose those tools into
+a useful self-optimization procedure? And can this
+be achieved in adata-freesetting with no access to
+human-written games? We study these questions in a
+controlled environment: A frozen model (theteacher)
+is given a budget, a prompt, and a limited set of tools,
+and allowed to experiment freely. The teacher is given
+a general goal to optimize text (e.g., a prompt, skill
+files) that improves aplayer&#x27;s performance on unseen
+games, where the player is another instance of the same model. We measure success through performance
+on held-out game </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let π denote an LLM with frozen weights θ. The LLM is instantiated as aplayer agent πplayer that has
+context c= (cP, cL) where cP is the player prompt, and cL is auxiliary text files (e.g., skill files). The player
+policy induced by c is then πplayer (at |h t, c) for a game trajectory ht. Another instance of the same LLM,
+theteacher agent πteacher , modifies c. We define anupdateasa single edit tool-call to one file in c. Let c0 be
+the initial context state (e.g., a minimal prompt) andc f inal be the state ofcafter the final teacher update.
+Context optimization allows us to study closed-source models, but also has useful properties. Gradient-
+based learning is in continuous space and tied to predefined rewards. In text optimization, the teacher
+can reflect on player rollouts and dynamically decide to generate tasks, experience, or knowledge updates.
+Those updates being in text preserves </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The teacher is an agent in a persistent, sandboxed harness session (Claude Code, Pi). The harness is
+minimal; we disable the default system prompt, automatic memory, web search, subagents and other such
+features (Appendix C.1). The teacher has access only to the sandbox files and features that we explicitly
+provide: context, a specified toolset, and a budget.
+Tools.The teacher is grantedRead/Writetools for sandbox files,Bashfor terminal commands (subject to
+sandbox constraints), and aGameplaytool. The Gameplay tool allows the teacher to observe a player play
+a game with teacher-granted context. The teacher calls the tool with a game source file and, optionally, a
+path to a directory holding player text artifacts. The tool executes the game in a fresh, external player
+session, and returns to the teacher the player score and transcript.
+In our main experiments the Gameplay tool </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We assess if an agent has structured its learning well via transfer to held-out benchmarks. Given player
+context c, we evaluate that context by how well the induced player policy performs on an unseen test set
+Dtest. For each game, we instantiate a fresh player session with c and rollout the game at a fixed game
+horizon H (turn budget) and output token budget. The game ends at turn T≤H when (1) the player
+achieves the objective, (2) the turn budget is exhausted, or (3) the player&#x27;s output tokens (summed over
+turns so far) exceeds the game token budget. The reward onD test is
+J(c) = 1|Dtest| ∑g∈Dtest
+&quot;
+Eπplayer (·|h t,c)
+ T
+∑
+t=1
+rt
 
-        <ul></ul>
+#
+. (1)
+In practice we estimate the inner expectation by averaging the rewards of independent Monte-Carlo
+rollouts (Table 2). The policy is evaluated across a distribution of games rather than initial states of a
+single game environment. We measure </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>self-improvement as the difference in player performance with
+and without the teacher-optimized context:J(c f inal)−J(c 0)&gt;0.
+3.4 Experiment Setup.
+We assess six models across three families: Claude Opus-{4.6, 5} , GPT {5.6-Sol, 6-Astra} , and
+GLM-{4.7, 5.3} . In all experiments both the teacher and player use low reasoning effort and per-
+turn 20k token budgets. We run three independent teacher sessions per model with an update budget of
+20, gameplay budget of 150, and toolset of {Read/Write, Bash, Gameplay} . In our canonical setting the
+Gameplay tool plays PuzzleScript games with a 20-turn horizon and 25k full-game token budget. We
+ablate these constraints and experiment with Python-based Gameplay in Section 5. Our external evaluation
+benchmarks are described below, with examples in Figure 2 and construction details in Appendix B.
+0 25 50 75 100 125
+Gameplays
+25
+30
+35
+40
+45
+50Win </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Rate (%)
+PS-t20
+Baseline
+GEPA
+In-distribution real games
+Self-Organized
+Self-generated games
+Figure 3:Motivating observation: Self-organized
+learning with self-generated games achieves compa-
+rable gains to prescribed optimization on real games.
+Claude Opus-5 optimizes text artifacts that achieve
+similar performance on PuzzleScript-t20 as GEPA
+[Agrawal et al., 2026] optimizing over 20 in-distribution
+real games. Results are averaged over 3 seeds; individ-
+ual seeds are shown in Figure 13.
+5
+Figure 4:Recent models self-improve.Results on PuzzleScript-t20 for two models in each family. Newer
+generations self-improve over the baseline while older generations fail to do so. Error bars are±1 SD over 3 seeds.
+Game Play &amp; Design Updates
+Figure 5:Algorithmically measured behaviors. (Left: Game play and design)Newer models more often use
+A/B Testing (generated games played with and without </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>teacher-written artifacts) and produce fewer games that
+have low complexity and low difficulty (optimal solution length &lt; 5 and 100% teacher-observed win rate).(Right:
+Updates)For GPT and GLM, newer generations exhibit more updates that improve the observed win rate on at least
+one self-generated game. ForOpusandGLM, newer models prefer smaller context updates.
+PuzzleScript-t20 (PS-t20).We draw a subset of 20 short-horizon game levels (optimal solution length
+≤12) from a pool of human-authored PuzzleScript games [Earle et al., 2025]. We evaluate with a 20-turn
+horizon and 25k token-budget, thus sharing constraints with the main self-learning setting. We next test
+transfer to benchmarks that share progressively fewer attributes.
+PuzzleScript-t30 (PS-t30).We draw 20 longer-horizon game levels (solution length 13-22) from the same
+base pool as PuzzleScript-t20, and evaluate with a 30-turn </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>horizon and 31k token-budget. This retains
+the shared game engine but tests generalization to longer game horizons.
+ARC-AGI-3 (L1).We test transfer to different 2D game engines by evaluating on Level 1 of games in
+ARC-AGI-3 [Foundation, 2026] (30-turn horizon, 31k token-budget).
+MazeBench.MazeBench is a 3D open world in which an agent navigates rooms with obstacle challenges
+to retrieve gems [Pappas and Pappas, 2026]. We adopt the benchmark&#x27;s room-completion criteria, and
+draw a random set of 16 rooms solvable within 50 turns. We evaluate with a 100-turn horizon and 75k
+token-budget. This benchmark tests generalization to longer horizons, 3D navigation via isometric-style
+ASCII projections, and 3D mechanics.</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learnability-seeking task selection.(left)Across models, most generated
+games are easy.(right)Newer model generations spend the most effort (# replays) on games with low to medium win
+rates. Observed win rates are computed over the first k plays for each game (k∈[ 2, 6]). This can lead to an inverted-U
+resembling learnability objectives in asymmetric self-play and UED.
+4.1 Newer model generations teach themselves better.
+We first ask which models self-improve in our setting. Evaluation results on PuzzleScript-t20 are in
+Figure 4. Across model families, the three more recently released and broadly capable generations improve
+over the default-context player baseline (+20% for Claude Opus-5 , +10% for GPT 6-Astra , +6% for GLM
+5.3). Critically however, this effect is not evident for all models; older generations show little or no
+improvement. The gap indicates a potential trajectory where </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>directly measure
+player performance differences (A/B testing). These models also generate fewer trivial games (both short
+solution lengths and high win-rates), corroborated by histograms over solution lengths of generated games
+(Figure 17). Metrics for teacher updates are less universal across families. Claude Opus-5 and GLM 5.3
+exhibit a preference for smaller text updates. GPT 6-Astra and GLM 5.3 exhibit more batched updates
+that improve observed performance on at least one generated game, versus their older generations. In
+Appendix D.5 we verify that empirically-measured change in performance agrees with teacher-observed
+performance gains.
+Alignment to Self-Regulated Learning.Beyond directly quantifiable behaviors, we assess self-organized
+learning procedures using Zimmerman&#x27;s cyclical phases model, a classic social-cognitive framework
+for self-regulated learning (SRL) [Zimmerman, </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2002]. The framework organizes SRL into subprocesses
+underforethought(goal setting and planning),performance(executing strategies and self-monitoring), and
+self-reflection(evaluating performance and guiding subsequent learning). We functionally adapt this
+framework into a behavioral rubric for scoring the occurrence and quality of 13 subprocesses on a 0-3
+scale, treating the teacher-player system as the unit of analysis. We use GPT 6-Astra as a judge. Scores for
+different teacher sessions of the same model align, indicating stable behavior across runs (Appendix D.2).
+Models that effectively self-improve show higher SRL alignment (Figure 6). This is not necessarily a causal
+explanation, but quantifies that better self-learners exhibit human-recognizable task-selection, evaluation,
+and reflection strategies. Figure 8 illustrates examples: the teacher uses A/B testing to evaluate its </blockquote></details></li><li><strong>Contribution clarity — pages 8–9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>text
+artifacts (self-experimentation), writes a procedural game generator with BFS-based difficulty filtering (task
+8
+Figure 9:Improvements from self-organized learning transfer across benchmarks. Player performance is evaluated
+at intermediate context updates along the self-learning trajectory on PuzzleScript-t20, PuzzleScript-t30, ARC-
+AGI-L1 and MazeBench. The context optimized under our canonical setting,Gameplay (PS-t20), improves over the
+unoptimized baseline (dashed line) on PuzzleScript games with both 20- and 30-turn horizons. These gains transfer to
+different game engines and representations in ARC-AGI-L1 and MazeBench. We also compare progressively richer
+teacher toolsets, starting from Read/Write, adding Bash, and then PuzzleScript-Gameplay tools. Error bars show ±1
+SD over three independent teacher seeds.
+strategies), and designs adversarial games to stress-test its notes </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and PuzzleScript-t30 with richer toolsets, however declines on PuzzleScript-t30 after
+adding t20-specific token and turn budgets. Error bars show±1 SD over three independent teacher seeds.
+5.1 Self-learned artifacts transfer across environments.
+Figure 9 shows that learned context transfers to environments that differ increasingly from the self-
+optimization setting. We plot player performance at even intervals along the self-learning trajectory. At
+context update k we evaluate a fresh player session with ck on our held-out benchmarks. The context
+optimized under 20-turn PuzzleScript gameplays (denotedGameplay (PS-t20)) improves PuzzleScript-t20
+performance by 20%, PuzzleScript-t30 by 9%, ARC-AGI-L1 by 21%, and MazeBench SPL by 0.15. This
+demonstrates transfer across game engines, grid sizes, core mechanics, 3D spatial navigation, longer-
+horizon reasoning, and state </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>representations.
+These trends also extend to different self-improvement settings. We run three comparisons, each with
+three independent teacher sessions at matched teacher budgets. (1) The teacher has only Read/Write
+tools (Read-Write), (2) with Bash access (Read-Write-Bash), and (3) with the Gameplay tool constrained
+to 30-turn PuzzleScript games.Gameplay (t-30)performs best across benchmarks, even outperforming
+Gameplay (PS-t20)on PuzzleScript-t20.Read-Writeoutperforms the baseline, indicating that some of the
+observed improvement inGameplaysettings stems from the teacher&#x27;s self-reflection on prior knowledge.
+On all benchmarks besides MazeBench,Read-Writerecovers less than 50% of the performance gain of
+Gameplayteachers, indicating benefit from generated experience.Read-Write-BashoutperformsRead-Write,
+but fails to recover the full gains of separate gameplay. Notably, in </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>relationship between teacher information and generalization under two regimes:
+10
+semantic information via the teacher prompt, and mechanic information via tools.
+Information via context.We run teacher sessions with increasingly-detailed generated summaries of
+PuzzleScript-Narrow, a set of nine Sokoban-style games (details in Appendix C.3). Teacher sessions use
+thePython Gameplaytool, ensuring that the prompt is the only source of semantic game information.
+With Python, the teacher can flexibly generate games that align with or that differ significantly from
+PuzzleScript. We evaluateapproximation(PuzzleScript-Narrow) andgeneralization(ARC-AGI-3). Richer
+context initially improves performance on both, as the teacher is steered towards 2D grid-based games.
+At highest token counts however, PuzzleScript-Narrowperformance improves while ARC-AGI-3
+performance plateaus and slightly </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>declines.
+Information via tools.We ablate the teacher&#x27;s awareness of the PuzzleScript-t20 token and turn
+budgets, and plotapproximation(PuzzleScript-t20 performance) versusgeneralization(PuzzleScript-t30
+performance). Setup details are in Appendix C.2. Performance rises as tools and constraints relevant to
+both benchmarks are added, such as a PuzzleScript Gameplay tool with teacher-selected turn and token
+budgets. Imposing Gameplay turn- and token-budgets that match the t20 setting, however, improves
+PuzzleScript-t20 performance while PuzzleScript-t30 transfer falls.
+These results yield an intuitive takeaway: Increased awareness of the evaluation setting biases the teacher
+towards generating relevant experience, but can also encourage task-specific specialization.
+5.3 Self-learned artifacts transfer between models.
+Player Text artifact source Win rate (%)
+Opus 5 None 25.4±3.6
+GPT-6 </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Astra 47.5±4.5
+GPT-6 Astra None 67.1±3.8
+Opus 5 72.1±4.0
+Table 1:Cross-model transfer of self-
+optimized contexton PuzzleScript-t20. Mean
+±std over three seeds.
+Does self-optimized text contain general lessons that another
+agent might benefit from, or is that text overfit to the target
+agent&#x27;s generated experience? We evaluate Claude Opus-5 on
+PuzzleScript-t20 using c f inal self-optimized by GPT 6-Astra
+and vice versa. The learned text transfers in both direc-
+tions, even despite GPT 6-Astra having higher baseline per-
+formance (Table 1).</blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Figure 9). In Appendix D.3 we show that extra teacher update and gameplay budgets can result in higher
+performance, however still observe a plateauing effect. This may reflect limitations in self-improvement
+capabilities, or even the limitations of context-based learning. We study self-improvement over 20 updates;
+what will it take for models to continue improving over 100 updates, or 1000? Traditional learning
+algorithms improve until they minimize the given objective under certain conditions; it remains unclear if
+the learning abilities of these models exhibit similar properties.
+Limitations.Our experiments show that several human-interpretable self-learning strategies are exhib-
+ited more frequently by effective self-improving models. However, these results do not fully disentangle
+a causal relationship between self-regulatory strategies and self-improvement. It may also be the </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>case
+that less human-interpretable behaviors also shape agent performance; how to effectively measure and
+characterize such behaviors remains an open question.
+Another open question is whether our observed trends extend to more open-ended domains where
+models have weaker priors. Games have an extensive literature on curriculum design and learnable task
+generation that models have likely ingested. The use of PuzzleScript may hint at real-world environments
+or bias the model, though our Python-game ablations show that PuzzleScript is not a critical factor for
+self-improvement. Nonetheless, games provide a rich setting with several controllable axes of variation,
+including game mechanics, game horizon and observation representations.</blockquote></details></li><li><strong>Contribution clarity — pages 19–20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 2:Evaluation settings for each benchmark.
+Benchmark # Games T urns (H) Tokens / game Eval rollouts / game
+PuzzleScript-t20 20 20 25,000 4
+PuzzleScript-t30 20 30 31,250 4
+ARC-AGI-3 (L1) 17 30 31,250 4
+MazeBench16 100 75,000 2
+Examples from each dataset are shown in Figure 12.
+19
+PuzzleScript-t20.Both PuzzleScript benchmarks are drawn from a large pool of community-authored
+games [Earle et al., 2025]. We sample a random set of 500 game-levels, and filter for levels solvable in ≤
+12 turns. We then further filter out games that Claude Opus-5 solves in 8/8 rollouts, leaving a dataset of
+20 game-levels, each from unique games. Note that after filtering, we re-run the baseline.
+PuzzleScript-t30.We follow the same procedure described for PuzzleScript-t20, however apply an
+optimal solution length filter of 13-22 to capture longer-horizon, more complex game levels.
+ARC-AGI-3 (Level </blockquote></details></li><li><strong>Contribution clarity — page 20</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Harness details.A single run consists of a teacher agent initialized in a persistent harness session, and
+several short-lived player harness sessions. Claude models run in Claude Code (v2.1.232) and all other
+models run in Pi (v0.85.1) accessed through OpenRouter. All harness sessions run inside a Singularity
+container with the following settings:
+• The session runs in a fresh sandboxed directory viewable to the agent as/workspace.
+• The harness&#x27;s default system prompt is replaced with ours (see Appendix C.5).
+• Tools are only granted through an allowlist; all other extensions, skills, prompt templates, context
+files, etc are disabled. This includes tools such as web search, web fetch, subagent, and task-
+management tools.
+• Automatic memory is disabled.
+• Automatic compaction is left on, however due to our teacher and player budgets, no sessions
+consume enough tokens to trigger </blockquote></details></li><li><strong>Contribution clarity — page 25</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We score each teacher session using a rubric adapted from Zimmerman&#x27;s cyclical phases model of self-
+regulated learning [Zimmerman, 2000]. The rubric is initially adapted from Zimmerman [2000, 2002] using
+GPT 6-Astra , and then reviewed and refined by the authors. The unit of analysis is the teacher-player
+system. We annotate usingGPT 6-Astraas a judge (medium reasoning effort).
+The rubric covers 13 subprocesses across three phases. Each subprocess is scored on a 0-3 scale grading its
+presence and quality:
+• 0, nonfunctional or omitted:the subprocess is missing, unused, or carried out in a way that defeats
+its purpose.
+•1, weak:the function is recognizable, but substantial gaps limit its usefulness.
+•2, adequate:it serves its function with suitable specificity, fit, and execution.
+• 3, strong:it serves its function consistently across relevant opportunities, and handles </blockquote></details></li><li><strong>Contribution clarity — pages 27–28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In Figure 5 we count, for each model, the number of batched updates that resulted in a higher teacher-
+observed pass rate on a generated game. Here we assess if the teacher-observed improvement correlates
+to actual improvement. For each identified update-game pair across the three Claude Opus-5 teacher
+sessions, we evaluate performance over 8 independent player rollouts on the game, with the artifact state
+beforeandafterthe identified update. For the majority of self-generated games, performance improves
+after the identified update (Figure 16).
+27
+Game level Baseline Learned
+Bricks and Hammer (L10) 100.0 100.0±0.0
+Lights Out (L0) 100.0 100.0±0.0
+Philosophy (L61) 100.0 91.7±7.2
+Power Problems (L0) 100.0 100.0±0.0
+Puzzle Script Tutorial (L15) 100.0 100.0±0.0
+STUCK IN A HOLE (L10) 100.0 100.0±0.0
+STUCK IN A HOLE (L7) 100.0 100.0±0.0
+Sokofun Clone (L0) 100.0 95.8±7.2
+Spacekoban (L0) 100.0 </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +364,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

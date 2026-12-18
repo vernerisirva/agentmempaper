@@ -229,7 +229,7 @@ class PromotionOutcomeTests(unittest.TestCase):
         models = PairModels()
         run_gate(models)
         google, openrouter = models.calls[0]['payload'], models.calls[1]['payload']
-        self.assertEqual(google['reasoning_effort'], 'none')
+        self.assertEqual(google['reasoning_effort'], 'low')
         self.assertNotIn('provider', google)
         self.assertNotIn('reasoning', google)
         self.assertEqual(openrouter['reasoning'], {'enabled': False, 'exclude': True})
@@ -252,7 +252,8 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual(execution['model_pair'], model_pair_provenance(PRIMARY_MODEL, ADJUDICATOR_MODEL))
         self.assertTrue(execution['model_pair']['independent_families'])
         self.assertEqual([c['provider'] for c in execution['calls']], ['google', 'openrouter'])
-        self.assertEqual(execution['generation']['hidden_reasoning'], 'disabled')
+        self.assertEqual(execution['generation']['hidden_reasoning'], 'not_retained')
+        self.assertEqual(execution['generation']['google_reasoning_effort'], 'low')
 
     def test_tampered_or_missing_provider_provenance_is_rejected(self):
         result = run_gate(PairModels())

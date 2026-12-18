@@ -170,6 +170,28 @@ class DeferredAdjudication(unittest.TestCase):
         self.assertEqual(result.execution['outcome'], 'adjudication_deferred')
         return result, models
 
+    def test_legacy_google_request_is_verified_but_never_resent(self):
+        with patch('paper_scout.promotion_gate.GOOGLE_REASONING_EFFORT', 'none'):
+            legacy, old = self.deferred_by_budget()
+        generation = legacy.execution['generation']
+        generation.pop('google_reasoning_effort')
+        generation['hidden_reasoning'] = 'disabled'
+        current, new = self.deferred_by_budget()
+        self.assertEqual(dict(old.payloads[0], reasoning_effort='low'), new.payloads[0])
+        client = RoleModels()
+        with patch.dict('os.environ', ENV, clear=True):
+            result = roundtrip(resume_adjudication(roundtrip(legacy), http=client))
+            validate_receipt(result)
+            self.assertEqual([p['model'] for p in client.payloads], [ADJUDICATOR_MODEL])
+            self.assertEqual(result.execution['calls'][0], legacy.execution['calls'][0])
+            self.assertEqual(result.execution['generation'], generation)
+            for original, other in ((legacy, current), (current, legacy)):
+                tampered = roundtrip(original)
+                tampered.execution['generation'] = other.execution['generation']
+                with self.assertRaises(ValueError):
+                    resume_adjudication(tampered, http=client)
+            self.assertEqual(len(client.payloads), 1)
+
     def test_budget_deferral_keeps_the_primary_and_costs_no_retry(self):
         result, models = self.deferred_by_budget()
         self.assertEqual([p['model'] for p in models.payloads], [PRIMARY_MODEL])

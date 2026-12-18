@@ -29,6 +29,7 @@ import os
 from typing import Any
 
 from paper_scout.promotion_protocol import MODEL_PROVIDERS, PROVIDERS
+from paper_scout.provider_errors import ProviderHealth
 
 PREFLIGHT_VERSION = "credential-preflight-v1"
 BUDGET_VERSION = "operational-budget-v4"
@@ -139,7 +140,7 @@ def credential_preflight(primary_model: str | None = None,
 #: Reasons from RunBudget.may_assess that end the whole run rather than one track.
 #: Defined beside may_assess so a caller classifying a refusal cannot drift from the
 #: strings it actually returns; the walk imports this rather than repeating the literals.
-RUN_LEVEL_STOP_REASONS = frozenset({"provider_configuration_error", "provider_route_unavailable",
+RUN_LEVEL_STOP_REASONS = frozenset({"provider_circuit_open", "provider_configuration_error", "provider_route_unavailable",
                                     "daily_paper_limit_reached", "provider_rate_limited", "scientific_provider_unavailable", "run_paper_limit_reached", "daily_reservation_expired", "openrouter_ceiling_reached",
                                     "openrouter_projection_exceeds_ceiling", "unknown_model_cost",
                                     "provider_daily_usage_unavailable"})
@@ -182,6 +183,7 @@ class RunBudget:
     usage_probe: Any = field(default=None, repr=False, compare=False)
     tight_route_probe: Any = field(default=None, repr=False, compare=False)
     tight_route_status: str | None = None
+    provider_health: ProviderHealth = field(default_factory=ProviderHealth, repr=False, compare=False)
     router_responses: dict = field(default_factory=dict, repr=False, compare=False)
 
     def record_router_response(self, call, seconds):
@@ -397,6 +399,7 @@ class RunBudget:
             "openrouter_calls": self.openrouter_calls,
             "tight_route_status": self.tight_route_status,
             "router_responses": self.router_responses,
+            "provider_health": self.provider_health.summary(),
             "gemini_calls": self.gemini_calls,
             "gemini_input_tokens": self.gemini_input_tokens,
             "gemini_output_tokens": self.gemini_output_tokens,

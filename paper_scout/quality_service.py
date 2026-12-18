@@ -105,17 +105,29 @@ def assess_and_store_candidate(
             except Exception as exc:  # noqa: BLE001 - full-text enrichment is optional.
                 if isinstance(exc, ManuscriptTooLarge) and arxiv_key:
                     oversized.add(arxiv_key)
-                extraction_errors.append(f"{candidate.title}: {exc}")
-                LOGGER.info("Full-text enrichment unavailable for %s via %s: %s", candidate.title, url, exc)
-    selected = select_assessment_text(
-        candidate,
-        document,
-        max_prompt_characters=config.full_text.max_prompt_characters,
-        max_section_characters=config.full_text.max_section_characters,
-    )
-    if document is not None and config.assessment.version == ASSESSMENT_VERSION:
-        selected = replace(selected, coverage={**selected.coverage,
-                           "manuscript_identity": identity_from_document(candidate, document)})
+                extraction_errors.append(f"{canonical_id}: {type(exc).__name__}")
+                LOGGER.info("Full-text enrichment unavailable for %s (%s)", canonical_id, type(exc).__name__)
+
+    def select(source):
+        return select_assessment_text(
+            candidate, source,
+            max_prompt_characters=config.full_text.max_prompt_characters,
+            max_section_characters=config.full_text.max_section_characters,
+        )
+
+    try:
+        selected = select(document)
+        if document is not None and config.assessment.version == ASSESSMENT_VERSION:
+            selected = replace(selected, coverage={**selected.coverage,
+                               "manuscript_identity": identity_from_document(candidate, document)})
+    except (UnicodeError, RecursionError, OverflowError) as exc:
+        # Only conversion of an acquired document can take this fallback.
+        # The full coverage gate retains a technical receipt without dispatch.
+        if document is None or config.assessment.version != ASSESSMENT_VERSION:
+            raise
+        extraction_errors.append(f"{canonical_id}: {type(exc).__name__}")
+        document = None
+        selected = select(None)
     matching = store.get_current_quality_assessment(
         canonical_id,
         assessment_version=config.assessment.version,

@@ -315,6 +315,17 @@ class ProviderContractTest(unittest.TestCase):
         for name in ("Screen broad research listings", "Collect public research attention",
                      "Run discovery and metadata update"):
             self.assertIn("!inputs.import_arxiv", by_name[name]["if"])
+            self.assertIn("!inputs.assessment_only", by_name[name]["if"])
+        self.assertEqual(workflow["on"]["workflow_dispatch"]["inputs"]["assessment_only"]["default"], "false")
+        guard = by_name["Validate assessment recovery mode"]
+        self.assertLess(steps.index(guard), steps.index(by_name["Restore private Paper Scout state"]))
+        for condition in ("!inputs.run_assessment", "inputs.import_arxiv", "inputs.deploy_only",
+                          "inputs.allow_state_initialize"):
+            self.assertIn(condition, guard["if"])
+        for name in ("Verify restored state integrity", "Reserve daily assessment budget in private state",
+                     "Bounded scientific assessment", "Persist private Paper Scout state", "Build public site",
+                     "Check scientific assessment health"):
+            self.assertNotIn("!inputs.assessment_only", by_name[name]["if"])
         self.assertNotIn("GEMINI_API_KEY", discovery.get("env", {}))
         self.assertNotIn("OPENROUTER_API_KEY", discovery.get("env", {}))
         from paper_scout.config import ACTIVE_TRACKS

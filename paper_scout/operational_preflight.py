@@ -183,6 +183,7 @@ class RunBudget:
     usage_probe: Any = field(default=None, repr=False, compare=False)
     tight_route_probe: Any = field(default=None, repr=False, compare=False)
     tight_route_status: str | None = None
+    tight_route_key: tuple | None = field(default=None, repr=False, compare=False)
     provider_health: ProviderHealth = field(default_factory=ProviderHealth, repr=False, compare=False)
     router_responses: dict = field(default_factory=dict, repr=False, compare=False)
 
@@ -310,14 +311,16 @@ class RunBudget:
             # A shorter paper may still fit. Keep the shared walk open.
             raise CostCeilingExceeded("request_price_exceeds_remaining_budget")
 
-    def check_tight_route(self, model, prices, *, retry):
+    def check_tight_route(self, model, prices, *, retry, excluded=()):
         # One catalogue read per walk for the pinned DeepSeek offer. An unavailable
         # contract retry is paper-local. At the end of the allowance, avoid starting
         # a long series of new primaries whose adjudications cannot be dispatched.
         if self.tight_route_probe is None:
             return
-        if self.tight_route_status is None:
-            result = self.tight_route_probe(model, prices)
+        key = (model, tuple(sorted(prices.items())), tuple(excluded))
+        if self.tight_route_status is None or self.tight_route_key != key:
+            result = self.tight_route_probe(model, prices, tuple(excluded))
+            self.tight_route_key = key
             self.tight_route_status = {True: "listed", False: "no_affordable_route", None: "catalogue_unavailable"}[result]
         if self.tight_route_status != "listed":
             if not retry:

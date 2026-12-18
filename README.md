@@ -455,7 +455,12 @@ deferred primary requests are reconstructed with their original setting solely
 to verify their stored request hashes. OpenRouter reasoning stays disabled.
 The assessor retains only the final answer and numeric usage, including any
 reported reasoning token count. Hidden reasoning is never forwarded or stored.
-OpenRouter enforces server-side price caps. Gemini spend is bounded by its
+DeepSeek adjudication excludes the Alibaba route after repeated paid responses
+omitted required JSON fields on December 18. The exclusion applies to all
+[variants of that route](https://openrouter.ai/docs/guides/routing/provider-selection)
+and to the constrained price check. Recheck schema compliance on a controlled
+sample before re-enabling it. OpenRouter enforces server-side price caps.
+Gemini spend is bounded by its
 allocation instead and its reported usage carries tokens without a per-call charge.
 Such a call records `billing_cost: UNKNOWN` with an explicit allocation basis rather
 than a fabricated monetary amount.

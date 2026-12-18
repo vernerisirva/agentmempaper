@@ -41,6 +41,9 @@ PRICE_LIMITS = {'deepseek/deepseek-v4-pro-0813': (1.65, 4.95),
                 'anthropic/claude-sonnet-4.6': (3.3, 16.5),
                 'anthropic/claude-opus-4.6': (5.5, 27.5)}
 TIGHT_PRICES = {'prompt': .26, 'completion': .80, 'request': 0}
+# December 18: repeated paid responses omitted required scientific fields.
+# Re-admit only after a controlled check against the unchanged schema.
+EXCLUDED_ROUTES = {ADJUDICATOR_MODEL: ("alibaba",)}
 
 
 @dataclass(frozen=True)
@@ -176,6 +179,8 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
         payload['reasoning'] = {'enabled': False, 'exclude': True}
         payload['provider'] = {'require_parameters': True,
                                'max_price': {'prompt': input_price, 'completion': output_price}}
+        if role == 'adjudicator' and settings.model in EXCLUDED_ROUTES:
+            payload['provider']['ignore'] = list(EXCLUDED_ROUTES[settings.model])
         budget = active_run_budget.get()
         if budget is not None:
             payload['provider']['max_price']['request'] = 0
@@ -240,7 +245,8 @@ def _check_dispatch(budget, role, settings, calls, payload):
             budget.check_openrouter_request(calls, payload)
             prices = payload['provider']['max_price']
             if prices == TIGHT_PRICES and settings.model == ADJUDICATOR_MODEL:
-                budget.check_tight_route(settings.model, prices, retry=any(c['kind'] == role for c in calls))
+                budget.check_tight_route(settings.model, prices, retry=any(c['kind'] == role for c in calls),
+                                         excluded=payload['provider'].get('ignore', ()))
 
 
 def _before_connect(exc):

@@ -124,6 +124,51 @@ class AssessmentRecovery(unittest.TestCase):
                 if charge is None:
                     self.assertIsNotNone(daily_budget.reserve_day(db, day + timedelta(days=2)))
 
+    def test_schema_incompatible_route_cannot_enable_tight_offer_or_retry(self):
+        def available(*routes, excluded=('alibaba',)):
+            offers = [{**route, 'pricing': {'prompt': '0.00000020', 'completion': '0.00000060'}}
+                      for route in routes]
+            data = json.dumps({'data': {'endpoints': offers}}).encode()
+            with patch.object(daily_budget, 'urlopen', return_value=BytesIO(data)):
+                return daily_budget.tight_route_available(ADJUDICATOR_MODEL, TIGHT_PRICES, excluded)
+
+        for excluded in ({'tag': 'alibaba'}, {'tag': 'alibaba/us-east-1'}, {'provider_name': 'Alibaba'}):
+            self.assertFalse(available(excluded))
+            self.assertTrue(available(excluded, excluded=()))
+            self.assertTrue(available(excluded, {'tag': 'wafer/us'}))
+        models = RoleModels(change=misquote)
+        result = gate(models, budget=RunBudget(tight_route_probe=lambda *_: True))
+        validate_deferred_receipt(result)
+        self.assertEqual(len(models.payloads), 3)
+        self.assertNotIn('provider', models.payloads[0])
+        for payload in models.payloads[1:]:
+            self.assertEqual(payload['model'], ADJUDICATOR_MODEL)
+            self.assertTrue(payload['provider']['require_parameters'])
+            self.assertEqual(payload['provider']['ignore'], ['alibaba'])
+            self.assertEqual(payload['provider']['sort'], 'price')
+            self.assertEqual(payload['provider']['max_price']['request'], 0)
+        self.assertEqual(models.payloads[-1]['provider']['max_price'], TIGHT_PRICES)
+        self.assertAlmostEqual(_role_usage(result)['openrouter_usd'], .002)
+
+    def test_price_probe_matches_the_wire_exclusions_and_caches_malformed_catalogue(self):
+        from paper_scout.promotion_gate import _check_dispatch
+        with patch.object(daily_budget, 'urlopen', return_value=BytesIO(b'{"data":{"endpoints":[null]}}')) as fetch:
+            budget = RunBudget(tight_route_probe=daily_budget.tight_route_available)
+            for _ in range(2):
+                result = gate(RoleModels(change=misquote), budget=budget)
+                validate_deferred_receipt(result)
+            self.assertEqual(budget.tight_route_status, 'catalogue_unavailable')
+            fetch.assert_called_once()
+        probe = Mock(return_value=True)
+        budget = RunBudget(tight_route_probe=probe)
+        settings = SimpleNamespace(provider='openrouter', model=ADJUDICATOR_MODEL)
+        payload = {'provider': {'max_price': TIGHT_PRICES}, 'max_tokens': 4096}
+        _check_dispatch(budget, 'primary', settings, [], payload)
+        probe.assert_called_once_with(ADJUDICATOR_MODEL, TIGHT_PRICES, ())
+        payload['provider']['ignore'] = ['alibaba']
+        _check_dispatch(budget, 'adjudicator', settings, [], payload)
+        probe.assert_called_with(ADJUDICATOR_MODEL, TIGHT_PRICES, ('alibaba',))
+
     def test_unavailable_price_offer_skips_only_the_retry_and_counts_the_first_call(self):
         for price, expected in [("0.00000054912", False), ("0.00000013860", True)]:
             data = {"data": {"endpoints": [{"pricing": {"prompt": price, "completion": str(3 * float(price))}}]}}
@@ -139,7 +184,7 @@ class AssessmentRecovery(unittest.TestCase):
             self.assertEqual(result.execution["budget_stop"], "no_affordable_route")
             self.assertTrue(budget.may_assess("another")[0])
             self.assertEqual(_role_usage(result)["openrouter_usd"], .001)
-        probe.assert_called_once_with(ADJUDICATOR_MODEL, TIGHT_PRICES)
+        probe.assert_called_once_with(ADJUDICATOR_MODEL, TIGHT_PRICES, ('alibaba',))
         result.execution["calls"][1]["usage"]["cost_usd"] = 0
         with self.assertRaises(ValueError):
             validate_deferred_receipt(result)

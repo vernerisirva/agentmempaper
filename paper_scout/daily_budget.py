@@ -10,10 +10,7 @@ import sys
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
-from paper_scout.operational_preflight import (
-    DEFAULT_OPENROUTER_RUN_CEILING_USD, ESTIMATED_OPENROUTER_USD_PER_PAPER,
-    EXCLUDED_ROUTES, MAX_PAPERS_PER_DAY,
-)
+from paper_scout.operational_preflight import DEFAULT_OPENROUTER_RUN_CEILING_USD, ESTIMATED_OPENROUTER_USD_PER_PAPER, MAX_PAPERS_PER_DAY
 
 
 def utc_day():
@@ -164,7 +161,7 @@ def provider_daily_budget():
     return usage, min((remaining for _, remaining in limits), default=None)
 
 
-def tight_route_available(model, prices):
+def tight_route_available(model, prices, excluded=()):
     """Negative preflight for a constrained offer. The provider still enforces the caps."""
     try:
         with urlopen(f"https://openrouter.ai/api/v1/models/{model}/endpoints", timeout=10) as response:
@@ -172,9 +169,11 @@ def tight_route_available(model, prices):
         if not isinstance(endpoints, list):
             return None
         for endpoint in endpoints:
+            if not isinstance(endpoint, dict):
+                return None
             # A base slug in provider.ignore covers its regional variants, too.
             slug = endpoint.get("tag") or endpoint.get("provider_name") or ""
-            if str(slug).lower().partition("/")[0] in EXCLUDED_ROUTES.get(model, ()):
+            if str(slug).lower().partition("/")[0] in excluded:
                 continue
             pricing = endpoint["pricing"]
             # The catalogue uses dollars/token, routing uses dollars/million.

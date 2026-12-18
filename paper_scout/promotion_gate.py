@@ -14,7 +14,7 @@ import uuid
 
 from paper_scout.evidence_context import build_evidence_context, digest
 from paper_scout.http import HttpClient, HttpRequestError
-from paper_scout.operational_preflight import active_run_budget, CostCeilingExceeded, EXCLUDED_ROUTES
+from paper_scout.operational_preflight import active_run_budget, CostCeilingExceeded
 from paper_scout.promotion_protocol import (
     ASSESSMENT_VERSION, GATE_VERSION, INDEPENDENCE_CONTRACT, PRIMARY_MODEL,
     ADJUDICATOR_MODEL, RUBRIC, RECEIPT_VERSION, agreement, canonical_json, parse_response,
@@ -41,6 +41,9 @@ PRICE_LIMITS = {'deepseek/deepseek-v4-pro-0813': (1.65, 4.95),
                 'anthropic/claude-sonnet-4.6': (3.3, 16.5),
                 'anthropic/claude-opus-4.6': (5.5, 27.5)}
 TIGHT_PRICES = {'prompt': .26, 'completion': .80, 'request': 0}
+# December 18: repeated paid responses omitted required scientific fields.
+# Re-admit only after a controlled check against the unchanged schema.
+EXCLUDED_ROUTES = {ADJUDICATOR_MODEL: ("alibaba",)}
 
 
 @dataclass(frozen=True)
@@ -242,7 +245,8 @@ def _check_dispatch(budget, role, settings, calls, payload):
             budget.check_openrouter_request(calls, payload)
             prices = payload['provider']['max_price']
             if prices == TIGHT_PRICES and settings.model == ADJUDICATOR_MODEL:
-                budget.check_tight_route(settings.model, prices, retry=any(c['kind'] == role for c in calls))
+                budget.check_tight_route(settings.model, prices, retry=any(c['kind'] == role for c in calls),
+                                         excluded=payload['provider'].get('ignore', ()))
 
 
 def _before_connect(exc):

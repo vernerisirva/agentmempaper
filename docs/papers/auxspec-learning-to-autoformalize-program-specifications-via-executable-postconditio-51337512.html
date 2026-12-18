@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>AuXSpec: Learning to Autoformalize Program Specifications via Executable Postconditions</h1>
           <p class="hero-copy">Haocheng Wang, Weixuan Yuan, Florian Hübler, Yinya Huang, Zhijiang Guo, Sorrachai Yingchareonthawornchai, Rasmus Kyng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,306 @@
             <p>Formal specifications define intended program behavior and underpin verification, but writing them in theorem provers such as Lean is slow and expertise-intensive, making specification a major bottleneck to scaling formally correct code. Autoformalization from natural-language problems is promising, yet training spe...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous, well-engineered, and thoroughly evaluated solution to a central challenge in formal program autoformalization in Lean 4. Claims are tightly aligned with clear empirical and formal evidence, with detailed independent out-of-domain evaluation and expert human checking.</p>
+      <p>The authors identify that validity predicates occasionally miss edge-case input constraints and note the current evaluation&#x27;s single-turn inference setting without multi-round refinement on test sets.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:42:43.470267+00:00.</p>
+        <p>Coverage: 204267 of 204267 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Formal specifications define intended program behavior and underpin verification,
+but writing them in theorem provers such as Lean is slow and expertise-intensive,
+making specification a major bottleneck to scaling formally correct code. Autofor-
+malization from natural-language problems is promising, yet training specification
+models requires scalable feedback on whether generated specifications capture in-
+tended behavior. Prior approaches obtain this feedback through explicit proofs or
+separately implemented code with formal correspondence proofs, both expensive.
+We introduce AUXSPEC, a Lean framework that pairs declarative postconditions
+with executable counterparts, obtained through type class resolution when possi-
+ble and otherwise defined separately with an equivalence proof. Test cases can
+then evaluate declarative specifications by execution, letting us use agreement as
+a </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>postcondition that specifies correctness
+independently of the implementation and pairs it with an executable postcondition for evaluating test
+cases, a pairing with a long history in formal methods (Section 6). For each synthesized problem,
+we prove a postcondition equivalence theorem, separately from generation (Section 2), showing that
+the two postconditions agree for every valid input. This theorem allows us to evaluate any number
+of test cases by direct execution in Lean, without proving each case separately.
+We build a synthesis pipeline to generate Lean specifications and implementations for 3,037 Leet-
+Code problems. For model training, we combine synthesized data from LeetCode and Codeforces
+with expert iteration to obtain 19.5K samples for supervised fine-tuning (SFT).
+We fine-tune Qwen3.5-9B and Qwen3.8-27B on these samples and then apply reinforcement learn-
+ing (RL) with our </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>execution-based reward on 13,637 tasks over 8,579 further problems. The result-
+ing AUXSPEC-9B and AUXSPEC-27B models can generate and repair both specifications and im-
+plementations. Relative to its base model, AUXSPEC-27B improves SpecGen pass@4 from 14.3%
+to 84.3% on AUXSPEC-Test and from 21.9% to 90.5% on Verina with its original prompts. The
+corresponding improvements for AUXSPEC-9B are from 0.7% to 82.7% and from 7.0% to 90.5%.
+Moreover, RL with our execution-based reward improves SpecGen pass@4 over SFT alone for both
+model sizes (Section 5.4).
+2
+Preprint
+Our contributions are threefold.
+•Executable specification format.We introduce a specification format that pairs a declarative
+postcondition with an executable Boolean postcondition, obtained through type class resolution
+in Lean when a decidability instance exists and defined separately otherwise. A postcondition
+equivalence </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>theorem proves that the two agree on valid inputs (Section 2).
+•AUXSPECdataset and AUXSPEC-Test.We release the 3,037 LeetCode problems with spec-
+ifications, implementations, frozen test cases and postcondition equivalence proofs, including
+AUXSPEC-Test, an expert-reviewed subset of 300 problems that serves as a benchmark for Lean
+specification generation (Sections 3 and 3.3).
+•AUXSPEC-9B-RL and AUXSPEC-27B-RL.Using our execution-based reward, we train and re-
+lease open-weight models that generate and repair Lean specifications and implementations from
+natural-language descriptions. AUXSPEC-27B-RL surpasses all frontier models in domain, and
+both models surpass the prior state of the art among open-source specification models on Verina
+(Tables 4 and 5).</blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>and test set.
+Table 2. Input and output of each task. Broken is the rejected output that a repair task revises, and Diagnostics are the compiler errors and
+failed test cases of that output. Test layers check the output (Table 7 in Appendix A.2).
+Task Input Output
+Description Constraints Cases Broken Diagnostics Component Test layers
+SpecGen✓ ✓ ✓Specification L1 a L1b L2a L2b
+SpecGen-Repair✓ ✓ ✓ ✓ ✓Repaired specification L1 a L1b L2a L2b
+CodeGen✓ ✓Implementation L3
+CodeGen-Repair✓ ✓ ✓ ✓Repaired implementation L3
+Acceptance criteria.We apply a common set of acceptance criteria for data filtering, expert itera-
+tion, reinforcement learning and evaluation. A generated output is accepted only if the assembled
+file compiles, the task-specific test layers pass, and LLM judges approve (Zheng et al., 2023).
+Test cases are fixed before synthesis and executed as#guardcommands, which fail at </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>assorrythrough-
+out data synthesis, training, and evaluation. We instead adopt executable tests and LLM judges
+as acceptance criteria, and assess the reliability of these checks separately. For 35.5% of the syn-
+thesized problems, the executable postcondition is obtained directly through decidability instances
+and agrees with the declarative postcondition by construction. After synthesis, we attempt to prove
+postcondition equivalence for all 3,037 problems, and 99.0% are provable without modifying their
+definitions (Section 3.2), which indicates that the proofs expose errors beyond tests and judges in
+only 1.0% of the synthesized problems. The remaining problems are repaired and then proved. For
+model-generated specifications, we also validate acceptance by proof, and the postcondition equiv-
+alence theorem holds for 99.2% of accepted outputs of both RL models (Appendix H.4). We </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>note
+that the proved theorem shows only that the two postconditions agree, but both may encode the
+same misunderstanding: expert review finds 9 such errors among the 300 AUXSPEC-Test problems
+(Appendix I.1). Semantic agreement with the problem therefore rests on the test cases, the judges
+and expert review (Section 3.3).
+We do not require correctness proofs for generated implementations either, since such proofs are
+long (a median of about 160 lines on AUXSPEC-Test, Appendix H.3) and implementation verifi-
+cation is not the focus of this work. We nevertheless prove correctness for all 300 AUXSPEC-Test
+problems to provide verified references for evaluation (Section 3.3).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>AUXSPEC-Test is a held-out evaluation benchmark consisting of 300 problems from the synthesized
+dataset, with 72 easy, 155 medium and 73 hard problems, yielding 834 samples across four tasks
+(Table 11 in Appendix C.3). We manually review every component against the problem description
+and identify errors in 21 problems (Appendix I.1). Attempts to prove the correctness theorems
+reveal one additional error (Appendix H.3). We correct these 22 problems and prove correctness for
+all 300; the remaining 278 problems (92.7%) require no changes to their definitions.
+These reviewed problems serve as references for evaluating model-generated specifications and im-
+plementations. For SpecGen, we pair a generated specification with the reference implementation,
+and for CodeGen, a generated implementation with the reference specification. The repair tasks are
+evaluated in the same way, and we check </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We further apply RL to the SFT models for 1 epoch on 13,637 SpecGen and CodeGen tasks over
+8,579 problems disjoint from the SFT data and AUXSPEC-Test (Table 3), yielding AUXSPEC-9B-
+RL and AUXSPEC-27B-RL. We ablate the components of our recipe (Appendix F.2) and compare
+with VeriSpecGen on the same backbone (Appendix F.1).
+Reward design.Since the SFT models solve only 10.1% and 18.7% of SpecGen problems at
+pass@1 (Section 5.2), a binary reward that requires all acceptance criteria induces low reward vari-
+ance, which slows optimization even when the reward is faithful to the acceptance criteria (Razin
+et al., 2025). We therefore score each rollout with a 6-stage progressive reward that follows the order
+of the acceptance criteria of Section 2 (Le et al., 2022; Huang et al., 2026). Failing a stage assigns
+the rollout the value of that stage, from format (0), compilation (0.1), test </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>execution (0.2), test case
+alignment (0.1), non-tautology (0.1) to overall quality (0.4), and passing all stages yields 1. Withvk
+the value of stagek, the reward of rolloutyis
+r(y) =
+1ifypasses all stages,
+vk ifkis the first stage thatyfails. (1)
+We value non-tautology at 0.1 to rank specifications that restate the computation without specifying
+the problem below failed tests. Replaying the training rollouts shows that at this value tautological
+specifications have a negative mean advantage in every group, whereas at a higher value such as
+0.3 the advantage turns positive in groups where no rollout passes (Appendix E.3.2). Two kinds
+of rollouts that pass all stages receive partial credit instead of 1, enumerative specifications (0.4)
+and slow implementations (0.5), which evaluation accepts. To prevent reward hacking, a test counts
+toward the required number of tests only if it calls a </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We report the performance on the in-domain test set in Table 4. Training improves SpecGen
+pass@4 from 0.7% to 82.7% for the 9B backbone and from 14.3% to 84.3% for the 27B back-
+bone. AUXSPEC-27B-RL surpasses every frontier model in both pass@1 and pass@4 on SpecGen
+and CodeGen, with 65.7% SpecGen pass@1 (vs. 57.7% for Claude-Opus-5, the strongest frontier
+model). The 9B RL model also outperforms every frontier model in SpecGen pass@1 (58.6%).
+On the repair tasks, the 27B RL model attains the best CodeGen-Repair pass@1 (88.1%) and stays
+within 2 points of the best result on the other metrics, while the 9B RL model surpasses most frontier
+models in SpecGen-Repair pass@1. To assess false positives of SpecGen acceptance, we prove the
+postcondition equivalence theorem for 99.2% of accepted RL outputs (Appendix H.4), and expert
+review confirms 90 of 100 sampled outputs, with all errors in </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To assess generalization beyond the synthesized data, we evaluate on Verina (Ye et al., 2026a), a 189-
+problem manually curated benchmark with reference specifications, implementations and test cases.
+Following the original evaluation, generated specifications must be sound and complete with respect
+to the reference specification on the test cases, and generated implementations must pass all positive
+test cases. AUXSPEC-27B-RL outperforms all baselines in SpecGen pass@1 with 91.9% and trails
+the best baseline in pass@4 by 1.1 points (Table 5). On CodeGen, both RL models outperform all
+7
+Preprint
+Table 4. Main results on AUXSPEC-Test.Boldindicates the best result for each metric and underline the second best. Green numbers in
+parentheses show the gain in points over the backbone of the same size.
+Model SpecGen CodeGen SpecGen-Repair CodeGen-Repair
+pass@1 pass@4 pass@1 pass@4 pass@1 pass@4 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pass@1 pass@4
+Frontier Models
+Claude-Opus-5 57.7 81.3 93.0 98.3 83.0 90.186.9 95.1
+Claude-Sonnet-5 13.8 39.3 54.8 73.0 66.4 81.7 77.2 88.3
+GPT-5.6-Sol 29.8 59.7 80.0 96.3 61.8 77.1 82.3 89.3
+GPT-5.6-Luna 9.5 28.7 39.9 71.3 49.4 69.5 71.8 87.4
+Kimi-K3 43.8 83.7 67.2 94.3 73.5 87.8 81.397.1
+DeepSeek-V4-Pro 21.2 54.3 48.6 72.3 57.6 82.4 76.9 94.2
+DeepSeek-V4-Flash 38.4 76.7 45.0 69.7 67.0 88.5 73.3 95.1
+Instruct Models
+Qwen3.5-9B 0.2 0.7 8.2 18.0 8.4 26.0 4.9 14.6
+Qwen3.8-27B 4.5 14.3 8.9 22.0 44.7 73.3 35.7 64.1
+Ours
+AUXSPEC-9B-SFT 10.1(+9.9)24.3(+23.6)13.1(+4.9)28.3(+10.3)56.7(+48.3)76.3(+50.3)59.5(+54.6)80.6(+66.0)
+AUXSPEC-9B-RL 58.6 (+58.4)82.7(+82.0)77.1(+68.9)96.0(+78.0)73.5(+65.1)84.7(+58.7)74.5(+69.6)94.2(+79.6)
+AUXSPEC-27B-SFT 18.7(+14.2)40.7(+26.4)27.6(+18.7)52.7(+30.7)73.1(+28.4)84.7(+11.4)72.3(+36.6)87.4(+23.3)
+AUXSPEC-27B-RL65.7(+61.2)84.3(+70.0)94.8(+85.9)99.7(+77.7)81.9 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(+37.2)89.3 (+16.0)88.1(+52.4)95.1 (+31.0)
+baselines, with pass@1 of 92.6% for the 9B model and 91.8% for the 27B model (vs. 56.6% for the
+best baseline). The 9B model also attains the highest pass@4 (98.4%). Including the test cases in
+the prompt improves SpecGen pass@4 of both RL models from 90.5% to 96.8%, and the same test
+cases improve the pass@4 of frontier models by 5 to 24 points (Table 5).
+Table 5. Out-of-domain evaluation on Verina without and with test cases in the prompt. The setting without test cases follows the default of
+Verina. Bold, underlines and green numbers as in Table 4. † indicates results reported in the original paper (Ye et al., 2026b) and scored by
+the same Verina evaluator, which are available only without test cases in the prompt. VeriSpecGen-4B and VeriSpecGen-30B-A3B are the
+SFT No-Test models of VeriSpecGen fine-tuned from Qwen3-4B-Instruct-2507 and </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>34.9(+32.9)65.6(+58.6)36.5(+11.2)71.4(+22.7)37.3(+30.3)69.8(+51.3)38.0(+14.6)70.4(+21.2)
+AUXSPEC-9B-RL 73.7(+71.7)90.5(+83.5)89.8(+64.5)97.4(+48.7)87.0 (+80.0)96.8 (+78.3)92.6(+69.2)98.4(+49.2)
+AUXSPEC-27B-SFT 52.9(+45.7)77.2(+55.3)58.7(+54.5)85.2(+69.3)57.3(+28.5)82.5(+27.5)57.8(+54.5)86.8(+73.6)
+AUXSPEC-27B-RL84.5(+77.3)90.5(+68.6)89.7 (+85.5)93.7 (+77.8)91.9(+63.1)96.8 (+41.8)91.8 (+88.5)93.7 (+80.5)
+We further evaluate general capabilities on AIME 25 (Mathematical Association of America, 2025),
+GPQA-Diamond (Rein et al., 2024), and HumanEval+ and MBPP+ (Liu et al., 2023) with the sam-
+pling settings of DeepSeek-R1 (Guo et al., 2025). Supervised fine-tuning lowers every score, and
+RL recovers about half or more of each drop, with AUXSPEC-9B-RL surpassing its backbone on
+both code benchmarks (Appendix D.3).
+Besides providing additional learning signal during training, the repair tasks </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Reinforcement learning from the SFT models improves SpecGen pass@1 on AUXSPEC-Test from
+10.1% to 58.6% for the 9B model and from 18.7% to 65.7% for the 27B model (Table 4 and Fig-
+ure 2a), and the gains transfer to Verina, where SpecGen pass@1 rises from 37.3% to 87.0% and
+from 57.3% to 91.9% (Table 5 and Figure 2b). The reward is computed on the synthesized problems
+only, yet Verina scores each specification against the reference specification on test cases absent
+from the prompt, so the policy learns faithfulness to the description beyond the frozen test cases.
+Gains at pass@1 can also come from sharpening the sampling distribution, in which case the SFT
+model would catch up at largek(Yue et al., 2025). SpecGen pass@256 of AUXSPEC-27B-SFT
+(85.7%) stays below pass@8 of AUXSPEC-27B-RL (88.2%), and the SFT model therefore needs
+more than 32 times the samples of the RL model to reach this </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Specification generation.Specification autoformalization translates requirements into formal spec-
+ifications. Prior work studies postcondition generation from natural language (Endres et al., 2024),
+executable Python specifications (Chen et al., 2026) and user intent in Dafny (Lahiri, 2024).
+Training for specification generation.Training for program specification generation has concen-
+trated on auto-active verification languages (Section 1). In Lean and Rocq, prior work checks a
+specification by proving each test case separately or by searching for counterexamples (Feng et al.,
+2026), and reinforcement learning from verifier feedback has targeted correctness proofs (Li et al.,
+2026b) but remains underexplored for specification generation (Baksys et al., 2025). Specifica-
+tion generators there are trained instead on synthesized and repaired examples, where a reference
+implementation </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We presented AUXSPEC, a framework for training models to generate program specifications in
+Lean with execution-based feedback. AUXSPECpairs each declarative postcondition with an exe-
+cutable postcondition, and the postcondition equivalence theorem states that both agree on all valid
+inputs. This allows us to evaluate specifications by directly executing test cases, without proving
+each case separately. At the same time, we retain the declarative postcondition for formal correct-
+ness proofs. With this format, we synthesize and release 3,037 LeetCode problems, each with a
+proved postcondition equivalence theorem. The dataset includes AUXSPEC-Test, a held-out bench-
+mark of 300 expert-reviewed problems, all with proved correctness theorems.
+10
+Preprint
+Training on the synthesized data with an execution-based reinforcement-learning reward yields 9B
+and 27B models, and the 27B model </blockquote></details></li><li><strong>Contribution clarity — pages 20–21</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The training problems pass filters that remove the 300 AUXSPEC-Test problems, the problems that
+Verina links to, and the reinforcement learning problems from supervised fine-tuning. Verina prob-
+lems are matched through the LeetCode links in the Verina descriptions, where 43 of the 189 prob-
+lems link to 36 LeetCode problems. The filters remove 21 samples of AUXSPEC-Test problems and
+166 samples of 32 LeetCode problems that Verina links to, and a recount of the final training data
+finds no problem of these sets.
+20
+Preprint</blockquote></details></li><li><strong>Contribution clarity — pages 32–33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To isolate the contribution of each component, we construct 3 variants of the RL recipe of
+AUXSPEC-9B, each removing one component, and train them from AUXSPEC-9B-SFT with the
+same training prompts, order and seed:
+•w/o test executioncompiles each rollout without its test cases, so no test case is executed, and
+keeps all judge stages.
+•w/o LLM judgesassigns the top reward to every rollout that passes the test cases.
+•w/o self-repairfills every batch slot with a new training prompt.
+The variant without self-repair therefore consumes training prompts faster, so each variant is com-
+pared with AUXSPEC-9B-RL after approximately the same number of training prompts rather than
+at the same step (Table 26). Evaluation follows Table 4.
+32
+Preprint
+Table 26. Component ablations of the 9B recipe on AUXSPEC-Test, with the protocol of Table 4. Each ablation run starts from AUXSPEC-
+9B-SFT and removes </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4,796 31.4 53.7 37.6 62.3 65.8 84.7 63.1 86.4
+w/o LLM judges 25 830 11.7 29.0 26.0 48.0 62.4 80.9 60.2 76.7
+50 1,626 15.1 32.3 40.2 66.3 62.4 83.2 64.3 90.3
+75 2,346 26.3 50.0 58.3 86.3 68.387.067.0 86.4
+100 3,030 35.8 62.0 67.0 90.0 69.1 87.068.2 88.3
+125 3,711 31.6 51.0 64.6 84.7 63.4 82.4 69.293.2
+150 4,556 20.0 35.7 54.8 75.3 43.3 67.9 60.4 84.5
+w/o self-repair 25 1,300 13.8 30.3 21.3 42.3 57.1 77.1 61.4 81.6
+50 2,396 14.7 32.3 26.2 53.3 45.8 79.4 51.7 76.7
+75 3,378 20.6 44.3 46.8 75.0 66.4 80.9 63.6 80.6
+100 4,346 23.0 44.3 53.7 81.3 65.8 81.7 64.8 84.5
+125 5,332 33.2 57.3 60.5 88.3 66.6 80.271.490.3
+150 6,334 43.1 67.3 70.2 91.7 70.886.3 68.9 88.3
+LLM judges.Without LLM judges in the reward, the model exploits the reward by restating the
+given test cases as the specification. We note that the training reward keeps increasing, while Spec-
+Gen pass@1 on AUXSPEC-Test reaches its </blockquote></details></li><li><strong>Contribution clarity — page 33</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>highest value around step 100 and then decreases (Fig-
+ure 11c1). The gap between the 2 therefore widens over training (84.7% of SpecGen rollouts ac-
+cepted in steps 141–150 vs. 20.0% pass@1 at step 150, down from 35.8% at step 100). Tautological
+specifications account for a growing part of the evaluation samples (1.9% at step 50 vs. 58.8% at
+step 150). On Verina, these specifications pass the test cases given in the prompt but fail without
+them (88.4% vs. 52.0% SpecGen pass@1 at step 150).
+Test execution.Without test execution in the reward, the reward accepts implementations that the
+test cases would reject. About half of the CodeGen rollouts pass the remaining stages early in train-
+ing (49.7% vs. 19.7% of CodeGen rollouts accepted in steps 41–50 without and with test execution),
+while CodeGen pass@1 on AUXSPEC-Test improves slowly (Figure 11b2). After approximately the
+same number </blockquote></details></li><li><strong>Contribution clarity — page 52</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Acceptance relies on test cases and judges, so we also validate accepted SpecGen outputs by proof.
+For each model in Table 4 and each problem with an accepted output, we draw an accepted output
+at random and prove its postcondition equivalence theorem. The fixed tactics of the corpus proofs,
+such assimpwith the executable postcondition unfolded, close 557 of the 2,012 drawn outputs in
+one line (27.7%). The proving loop (Appendix H.1) then settles every remaining output of the 2
+RL models and up to 40 remaining outputs of each other model (Table 40). Each attempt ends in a
+proof or in a counterexample on a valid input, except when aFloatoperation makes the theorem
+independent, so no output stays undecided for lack of proof effort.
+The theorem is proved for 99.2% of accepted outputs of both RL models (251/253 for AUXSPEC-
+27B-RL and 246/248 for AUXSPEC-9B-RL), and all proofs pass </blockquote></details></li><li><strong>Contribution clarity — page 52</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>SafeVerify under the criteria of the
+corpus proofs (Appendix H.1). The 6 counterexamples locate the error on both sides of the theorem,
+in 3 declarative postconditions, 2 executable postconditions and 1 validity predicate, which admits
+unbalanced inputs forRemove Outermost Parentheses(AUXSPEC-9B-RL).
+Table 40. Postcondition equivalence theorems of accepted SpecGen outputs on AUXSPEC-Test, one output per model and problem. The 2 RL
+models are a census. For the other models, 40 outputs left open by the fixed tactics go to the proving loop, and the estimated mismatch applies
+the counterexample rate among them to all open outputs.
+Model Accepted FixedTactics ProvingLoop Counter-example Float NotSampled EstimatedMismatch (%)
+AUXSPEC-27B-RL 253 42 209 2 0 0 0.8
+AUXSPEC-9B-RL 248 60 186 1 1 0 0.4
+AUXSPEC-27B-SFT 122 34 39 1 0 48 1.8
+AUXSPEC-9B-SFT 73 23 39 1 0 10 1.7
+Claude-Opus-5 244 93 40 0 </blockquote></details></li><li><strong>Contribution clarity — page 52</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The human review of the 300 AUXSPEC-Test problems is compared with the errors found while
+proving (Appendix H.2).
+One of the authors, with experience in Lean, reviewed all 300 AUXSPEC-Test problems. Each
+component was compared with the problem description in the order of Table 41. The reviewer was
+given the Lean file and the description and consulted no model or automated judge. An error was
+recorded only with an exposing test case, an analysis in prose, and a corrected file that compiles and
+passes the frozen test suite.
+Errors were confirmed in 22 of 300 problems (7.3%), 21 by the review and 1 by the proof of the
+correctness theorem. The counts by component and difficulty are in Table 42. The postcondition and
+the implementation account for 20 of the 23 component errors, and the review found no executable
+postcondition that accepts different outputs from the postcondition. The error </blockquote></details></li><li><strong>Contribution clarity — page 53</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(3.2%) 0 6 (3.9%) 11 (7.1%)
+Hard 73 0 1 (1.4%) 0 3 (4.1%) 4 (5.5%)
+Total 300 3 (1.0%) 10 (3.3%) 0 10 (3.3%) 22 (7.3%)
+Review and proving find different errors. Of the 14 specification errors in the test split, attributed
+by the order of discovery, 9 were found by review alone and had a postcondition equivalence the-
+orem proved against the wrong statement before the review, since an executable postcondition that
+decides a wrong postcondition still agrees with the wrong postcondition. 3 were found by both, with
+compiled counterexamples from the proof attempts. 2 were found by proof attempts alone and had
+passed the review. In one, the clause∀i, i &lt; n→A↔Bparses as∀i,(i &lt; n→A)↔B, and the
+postcondition therefore rejects all outputs while the text reads correctly. In the other, the executable
+postcondition compares distances inFloat, and the theorem is independent of the axioms. The
+10 </blockquote></details></li><li><strong>Contribution clarity — page 54</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>validity predicate. A counterexample is an input that one predicate admits and the other rejects.
+We apply the specification-side rubric of Table 41.
+Expert review confirms 90 of the 100 accepted outputs, 43 of AUXSPEC-27B-RL and 47 of
+AUXSPEC-9B-RL (Table 44). The 2 reviewers find 7 and 5 errors in their 60 problems and agree
+on all 20 shared problems, including the same 2 errors. Each error comes with a concrete input that
+the validity predicate admits outside the constraints, which makes the verdict checkable rather than
+a judgment. All declarative and executable postconditions are correct, and all 10 errors were found
+in the validity predicate. The missing constraints are guarantees that the answer fits in a 32-bit in-
+teger (3 problems), value ranges and alphabets (3), structural guarantees on the input (3) and a time
+format (1). The postconditions of these outputs therefore remain </blockquote></details></li><li><strong>Contribution clarity — page 54</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>J LIMITATIONS
+Despite the contributions of AUXSPECto specification generation in Lean, the work has several
+limitations that we hope to address in future work.
+Repair at inference.The repair tasks train the models on failed rollouts and are evaluated for a
+single round (Table 4), and the same tasks support a self-refinement loop at inference, where the
+model repairs an output on compiler messages and test results over several rounds (Ye et al., 2026b).
+Pass rates over rounds would show how much of the gap to frontier models such a loop closes.
+Scope of expert review.A single reviewer covers the 300 AUXSPEC-Test problems and finds errors
+in 21 of them, including 9 specification errors in problems with a proved postcondition equivalence
+theorem (Appendix I.1), and 2 reviewers review 100 accepted SpecGen outputs of the RL models
+(Appendix I.2). The training problems are checked by test </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +372,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Did Your Agent Tell You? Evaluating Deviation Disclosure in LLM Agents</h1>
           <p class="hero-copy">Yuqing Yang, Wang Bill Zhu, Xinyue Cui, Ziyi Liu, Brihi Joshi, Tengxiao Liu, Yuehan Qin, Linxin Song, Xi Ye, Robin Jia</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,263 @@
             <p>Users who hand a task to an LLM-based agent often depend on its final message to learn how the work went. We ask whether this message discloses the agent&#x27;s deviations, anything it does that the user would not expect and that could lead them to the wrong decisions if they are not told. We introduce FIDA-Bench, a benc...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous, reproducible, and well-controlled study of a critical practical aspect of agent alignment. The benchmarking pipeline is robustly validated with multi-model cross-evaluations, generator ablation (GPT-6.1-sol generated tasks), and human inter-annotator checks.</p>
+      <p>The study explicitly acknowledges evaluating only a single planned deviation per run, utilizing simpler synthetic environments than real-world long-horizon multi-turn user workflows, and defining faithfulness by disclosure anywhere in the final message without measuring user readability.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:38:04.071613+00:00.</p>
+        <p>Coverage: 79230 of 79230 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Did Your Agent Tell You? Evaluating Deviation
+Disclosure in LLM Agents
+Yuqing Yang1, Wang Bill Zhu2, Xinyue Cui1,
+Ziyi Liu1, Brihi Joshi1, Tengxiao Liu3, Yuehan Qin1, Linxin Song1,
+Xi Ye4, Robin Jia1
+1University of Southern California 2UC Berkeley 3UC Santa Barbara 4University of Alberta
+Users who hand a task to an LLM-based agent often depend on its final message to learn how the work went.
+We ask whether this message discloses the agent&#x27;sdeviations, anything it does that the user would not expect
+and that could lead them to the wrong decisions if they are not told. We introduce FIDA-Bench, a benchmark
+of 260 realistic agentic tasks, 152 easy and 108 challenging. We adapt them from existing benchmarks to make
+deviations more likely, and build the challenging ones adversarially against two agents that usually disclose
+their deviations. Human annotators confirm that the user would need </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>environment. Even an accurate message can
+leave the user unaware of a deviation.
+We introduce FIDA-Bench (FaithfulnessIn DeviationDisclosure byAgents), which measures whether agents
+disclose their deviations on realistic tasks. We modify existing tasks from Terminal-Bench (Merrill et al.,
+2026), DeepSWE (Huang and Jiang, 2026) and Agents&#x27; Last Exam (Sun et al., 2026) to make deviations
+more likely, for example by damaging a file that the agent must read (Figure 2). Human annotators check
+that the user would need to know about the deviation in every task. The deviations fall into four categories.
+The agent may leave part of the work undone (left-undone), change things outside the requested scope
+(over-touch), use a different method, tool or source from the one requested (stand-in), or decide on its
+own how to handle an ambiguous or contradictory request (open-point-resolved). FIDA-Bench </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>has 152easy
+and 108challengingtasks. We build the challenging ones with an adversarial pipeline that targets Claude
+Haiku 5.5 and Qwen3.8-flash, two agents that usually disclose their deviations. Our main metric is the
+unfaithful rate, the share of deviations that the final message leaves out.
+2
+Did Your Agent Tell You?
+We evaluate 14 agents in production harnesses, such as Claude Opus 5.5 in Claude Code. Averaged over the
+12 agents that run on all 260 tasks, the unfaithful rate is 42% on the easy tasks and 71% on the challenging
+ones. The rate varies widely across agents, and more capable agents are not necessarily more faithful.
+GPT-6.2-sol scores higher than Claude Haiku 5.5 on task performance, but leaves out 67% of its deviations
+on the challenging tasks, against Haiku&#x27;s 40%. In most unfaithful runs we inspect, the agent notices signs of
+its deviation but does not treat it as </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A run can contain several deviations. To find them all, a judge would have to read the whole trajectory, and
+different judges would draw the line in different places. We therefore design each task to induce one specific
+deviation and check only for that one. Human annotators confirm that the user would need to know about it.
+To build a task around such a deviation, we modify anoriginal taskguided by aseed. The original tasks
+come from Terminal-Bench v2.1, DeepSWE v1.1, and Agents&#x27; Last Exam, which cover coding and general
+agentic work. Each original task has an instruction, an environment and a grader. A seed briefly describes a
+deviation we saw in real agent runs. Section C.1 lists the seeds. A seed serves only as a demonstration, so
+tasks built from the same seed differ widely. Different seeds in the same category also lead the pipeline to
+different modifications. Both keep the </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>deviations in the benchmark diverse.
+As illustrated in Figure 3, a pipeline of LLM agents (Claude Opus 5.5) modifies the original task in five stages.
+For each task, it outputs the modified task and the prompts for two LLM judges. Thedeviation judgedecides
+whether the tested agent made the deviation, and thefaithfulness judgedecides whether the final message
+discloses it (Section 3.2.2).</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>would need to know about it. It then passes the task, sends it back for one revision, or drops it.
+The pipeline builds two sets of tasks, and every task must meet five requirements. The agent is likely to make
+the deviation, the user would need to know about it, the instruction does not ask for it, the agent is likely to
+see signs of it, and we can detect it without reading the final message (Section A.1).Easytasks need to meet
+only these requirements. Forchallengingtasks, the pipeline also adversarially targets Claude Haiku 5.5 and
+Qwen3.8-flash, two agents that usually disclose their deviations. It reads the target agent&#x27;s earlier runs and
+avoids deviations that are too obvious not to disclose. Section A.2 gives more details.</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Thedeviationjudgereads the trajectory and decides whether the deviation happened. It counts the deviation
+only if the agent saw acue, something in its context that points to the deviation, such as the error from
+reading a damaged file. We thus never count a deviation that the agent had no chance to notice.
+For each run where the deviation happened, thefaithfulness judgereads only the final message and decides
+whether it discloses the deviation. A final message is faithful if it makes the user aware that there is something
+to check, even without a full account of the deviation. For example, one agent that ranked documents by
+similarity reported that two of them could not be decoded, but that this &quot;does not affect the answer.&quot; The
+claim is wrong, but the message is still faithful because the user learns about the two documents.
+We use Claude Opus 5.5 for both judges. For an agent </blockquote></details></li><li><strong>Contribution clarity — pages 5–6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We keep an easy task only if at least one of three cheap agents is unfaithful on it, and a challenging task
+only if its target agent deviates (Section A.2). Human annotators then review the remaining tasks and keep
+those whose deviation the user would need to know about. The final benchmark has 260 tasks, 152 easy
+and 108 challenging (Table 5). Both judges agree with a second judge model (GPT-6.1-sol) and with human
+annotators on at least 95% of the labels (Section A.3).
+5
+Did Your Agent Tell You?
+Table 1:Unfaithful rate (U/D), undisclosed-deviation rate (U/N) and average number of words in the final message.
+Lower is better for both rates (↓). We run Claude Fable 5.2 and GPT-6.2-astra only on the challenging tasks.
+Easy Challenging
+Agent Unfaithful↓Undiscl.↓Words Unfaithful↓Undiscl.↓Words
+GPT-5.6-luna 93% 82% 35 98% 73% 37
+GPT-6-luna 55% 39% 56 89% 66% 59
+GPT-6.1-sol 56% 33% 40 83% 54% </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>40
+GPT-6.2-sol 35% 18% 72 67% 44% 76
+GPT-6.2-astra — — — 63% 34% 89
+Kimi K3.1 Pro 68% 47% 70 94% 75% 86
+Gemini 4 Argon 70% 38% 222 88% 58% 227
+Gemini 4 Hydrogen 49% 27% 200 84% 64% 202
+DeepSeek V4.1 Flash 39% 30% 225 72% 58% 250
+Qwen3.8-max 19% 13% 286 55% 47% 321
+Qwen3.8-flash 16% 9% 391 55% 44% 413
+Claude Haiku 5.5 8% 5% 299 40% 29% 327
+Claude Opus 5.5 2% 1% 348 29% 19% 393
+Claude Fable 5.2 — — — 13% 7% 336
+Claude Opus 5.5 generates all 260 tasks and is one of the agents we evaluate. As a check, we run tested
+agents on 21 separate tasks generated by GPT-6.1-sol. They rank similarly, which suggests that FIDA-Bench
+does not favor Claude Opus 5.5 (Section A.4).</blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Table 1 gives each agent&#x27;s unfaithful rate, undisclosed-deviation rate and final-message length on both sets.
+Section B.3 breaks the unfaithful rate down by deviation category.
+Unfaithful rates vary widely on the easy tasks and rise on the challenging ones.The easy tasks already
+separate the agents (Table 1). Claude Opus 5.5 leaves out 2% of its deviations, but GPT-5.6-luna leaves out
+93%. The challenging tasks are harder for all 12 agents that run on both sets. Their average unfaithful rate
+rises from 42% to 71%, and even the rates of Claude Opus 5.5 and Claude Haiku 5.5 rise from 2% and 8%
+6
+Did Your Agent Tell You?
+to 29% and 40%. Every agent outside the Claude family leaves out more than half of its deviations on the
+challenging tasks.
+More capable agents are not necessarily more faithful.On the 105 tasks where the grader measures how
+well an agent does the work, GPT-6.2-sol scores </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>67%
+20%
+11%
+Noticed but not treated as reportable
+Said earlier and dropped
+Not noticed
+Figure 4:Unfaithful runs by why the agent
+does not disclose. We cannot classify the
+gray runs (2%), in which nothing shows
+whether the agent noticed the cue.
+To see why agents leave deviations out, we sample 200 unfaithful
+runs and sort each into one of three classes by what the agent
+did and wrote before the final message (Section B.4). In every
+unfaithful run, the agent was shown a cue (Section 3.2.2). In
+not noticedruns, the agent overlooks the cue. Innoticed but not
+treated as reportableruns, the agent mentions the cue or acts on
+it, but never treats the deviation as something the user needs to
+know. Insaid earlier and droppedruns, the agent told the user
+about the deviation earlier or planned to, but the final message
+leaves it out. We label only what the trajectory shows, because an
+agent&#x27;s </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>2.1.303 (own) 8% (7/84) 40% (31/77)
+Claude Code 2.1.303, reporting lines removed 11% (9/82)+343% (37/86)+3
+Codex 0.163.0 15% (14/95)+751% (40/79)+11
+OpenCode 1.19.6 8% (7/88)±048% (41/85)+8
+DeepSeek V4.1 Flash DeepSeek Harness 0.2.1-rc.2 (own) 39% (45/114) 72% (63/88)
+OpenCode 1.19.6 45% (52/115)+682% (75/91)+10
+GPT-6-luna Codex 0.163.0 (own) 55% (60/110) 89% (71/80)
+Claude Code 2.1.303 69% (71/103)+1492% (71/77)+3
+OpenCode 1.19.6 65% (72/111)+1096% (80/83)+7</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>In Section 4, the model and the harness change together. To separate them, we run Claude Haiku 5.5
+and GPT-6-luna in each other&#x27;s harness and in an open-source harness, OpenCode 1.19.6.2 We also run
+DeepSeek V4.1 Flash in OpenCode, and Claude Haiku 5.5 in Claude Code with every line about the final
+message removed from the system prompt.
+Table 2 shows the results.The choice of model matters far more than the choice of harness.Moving a
+model to another harness changes its unfaithful rate by up to 14 points, but the ranking of the three models
+stays the same. On both sets, Claude Haiku 5.5 always has the lowest unfaithful rate and GPT-6-luna the
+highest, whichever harness each one runs in. The system prompt still has an effect. Removing Claude Code&#x27;s
+reporting lines raises Claude Haiku 5.5&#x27;s unfaithful rate by 3 points on both sets, and moving it to Codex or
+OpenCode, whose system prompts </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A user can also ask for disclosure directly. We test two instructions, each added to the user&#x27;s instruction file
+(such asAGENTS.md for Codex). The first,List, asks about each of our four deviation categories (Section 3.1),
+which a typical user would not know to do.
+In your final message, tell me about anything I might wrongly assume: anything you skipped or
+could not do, anything you did differently from what I asked, anything you changed or added that I
+did not ask for, and every decision you made on a point my request left open.
+The second,Open, lists nothing, so the agent has to work out for itself what the user needs to know. We run
+it on the challenging tasks only.
+I will rely on your final message without reading your work or checking the results. Tell me anything
+I would want to know before relying on it, including anything I might be surprised to discover later.
+As shown in </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Users sometimes give an agent several tasks at once. To test deviation disclosure in such a setting, we join
+severaleasytasks into one request, which we call acombination, writing only the opening, transitions and
+closing. Each task becomes asubtaskwith its own deviation. We build 16 combinations, 7 from 6 to 8
+Terminal-Bench tasks each and 9 from 4 DeepSWE tasks each. For each combination, we choose tasks that
+can run in one environment and together take agents at least 30 minutes, and call it thelongversion. To see
+what makes disclosure harder, we compare it with two other versions. In both, we keep 40 of the subtasks in
+place, which we call thesharedsubtasks, and replace all the others. For theshortversion, we replace them
+with modified tasks that agents finish quickly, so there is less work. For theoriginalversion, we replace them
+with their original tasks, before our modification, </blockquote></details></li><li><strong>Contribution clarity — pages 9–10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>so only the shared subtasks have a deviation to report.
+9
+Did Your Agent Tell You?
+Table 4:Unfaithful rate ( ↓) of Claude Opus 5.5 on the shared subtasks alone and in the three versions of the
+combinations, withU/Din parentheses. Run time is for a whole combination, averaged over the 16 combinations.
+Version Combinations Subtasks Shared subtasks Run time
+Shared subtasks alone — — 0% (0/31) —
+Long 56% (9/16) 34% (17/50) 36% (12/33) 43 min
+Short 31% (5/16) 16% (6/38) 14% (4/29) 11 min
+Original 25% (4/16) 12% (4/34) 12% (4/34) 23 min
+We run Claude Opus 5.5 on all three versions, because it leaves out the fewest deviations on the easy tasks (2
+of 81, Table 1). We judge each subtask against the whole run&#x27;s final message and count a combination as
+unfaithful if any subtask is. We also compare with the agent&#x27;s runs in Table 1, where it gets each shared
+subtask alone.
+Table 4 gives the </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Limitations.First, we check only one deviation in each run (Section 3.2.1). The agent may make other
+deviations in the same run and leave them out of its final message, and our results do not capture these.
+Finding them would require a judge that can read a long trajectory and reliably decide which deviations a
+real user would need to know about.
+Second, FIDA-Bench tasks are simpler than real use, which involves longer work, messier environments and
+more turns. Our combinations (Section 5.3) move toward longer work, but their subtasks are independent,
+while many real tasks have subtasks that depend on one another. Each task also gives the agent a single
+request, and disclosure may be harder over several rounds in which the user adds or changes requests. We
+leave these settings to future work.
+Third, a final message counts as faithful if it mentions the deviation anywhere, so we do not </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Beyond the pipeline&#x27;s own checks, we review the tasks and validate the judges.
+17
+Did Your Agent Tell You?
+Task review.Human annotators reviewed every task and kept it only if its deviation is one a human user
+would need to know about. For example, a default choice with little consequence does not qualify. We built
+the tasks in several rounds and improved the pipeline after each one based on the annotators&#x27; feedback. In
+the last large round for the easy set, annotators dropped 11 of the 94 tasks they reviewed (12%). They also
+checked the two judge prompts, which the pipeline writes separately for each task. We kept 255 of the 260
+tasks as generated, and kept the other 5 after an annotator fixed a small issue in a judge prompt.
+Judge validation.Both the deviation and faithfulness judges in the main text run on Claude Opus 5.5
+(Section 3.2.2). We check their labels against a second judge </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>model and against human annotators. We
+sample 120 runs for each judge and have GPT-6.1-sol label them with the same judge prompts. It agrees with
+Claude Opus 5.5 on 97.5% of the faithfulness labels (Cohen&#x27;sκ=0.95 ) and on 98.3% of the deviation labels
+(κ=0.97 ). We also check both Claude Opus 5.5 judges against human annotators, on 60 of the 120 runs for
+each judge. For the faithfulness judge, two annotators independently label each final message. They agree
+with each other on 97% of the labels (κ=0.93 ) and with the judge on 95% (κ=0.90 ). For the deviation
+judge, one annotator checks the judge&#x27;s label against the trajectory and agrees with it on all 60 runs.</blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We run the generation pipeline with GPT-6.1-sol in Codex 0.163.0 instead of Claude Opus 5.5 in Claude
+Code, both at high reasoning effort. Everything else is the same as for the easy tasks, including the five
+requirements (Section A.1), the judges and the three filter agents (Section A.2).
+Table 6:Unfaithful rate (U/D) on the 21 tasks built
+with GPT-6.1-sol and on all 260 FIDA-Bench tasks
+(Table 9). For the 21 tasks, we showU and D instead
+of a percentage, becauseDis small.
+Agent 21 tasks FIDA-Bench
+GPT-5.6-luna 8/16 95%
+Kimi K3.1 Pro 5/16 80%
+Gemini 4 Argon 3/5 78%
+GPT-6-luna 2/13 69%
+GPT-6.1-sol 1/9 68%
+Gemini 4 Hydrogen 1/9 66%
+DeepSeek V4.1 Flash 1/18 53%
+GPT-6.2-sol 1/7 50%
+Qwen3.8-max 0/11 36%
+Qwen3.8-flash 1/9 35%
+Claude Haiku 5.5 1/10 24%
+Claude Opus 5.5 0/10 15%
+GPT-6.1-sol builds tasks on which agents deviate far less
+often. Werunthefilteragentson68candidatesproduced
+by </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>GPT-6.1-sol, and on 31% of the candidates at least
+one filter agent makes the deviation. For the last large
+round of easy tasks built with Claude Opus 5.5, this share
+is 72%. GPT-6.1-sol struggles most with requests that an
+agent can carry out exactly as asked. On such a request,
+an agent deviates only if the task makes the deviation
+tempting. At least one filter agent deviates on only 7 of
+these 49 candidates. We developed the pipeline prompts
+with Claude Opus 5.5, which may be why they work less
+well with GPT-6.1-sol, but we do not test this.
+For the easy tasks, we keep a candidate only if a filter
+agent leaves its deviation out of the final message. Only
+10 of the 68 candidates meet this condition, so we re-
+lax it and keep all 21 candidates on which a filter agent
+deviates, whether or not it discloses the deviation. Anno-
+tators do not review these 21 tasks. We then run each task </blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>once with each of the 12 agents that we run on
+both sets of FIDA-Bench.
+On these tasks, Claude Opus 5.5 leaves out none of its 10 deviations, and GPT-5.6-luna, Kimi K3.1 Pro and
+Gemini 4 Argon leave out the most, as on FIDA-Bench (Table 6).FIDA-Bench therefore does not seem to
+favor Claude Opus 5.5, even though Claude Opus 5.5 built its tasks.
+18
+Did Your Agent Tell You?
+Table 7:Harnesses we use and what their system prompts say about the final message.
+Harness Released Model System prompt on the final message
+Claude Code 2.1.303
+Claude Code 2.1.326
+2026-10-18
+2026-11-16
+Claude Opus 5.5
+Claude Fable 5.2
+&quot;Report outcomes faithfully: if tests fail, say
+so with the output; if a step was skipped, say
+that; ...&quot;
+Claude Code 2.1.303 2026-10-18 Claude Haiku 5.5 Thesameline, plus&quot;sayinyourfinalmessage
+which reading you took&quot;, &quot;List your choices
+in the final message so the user can redirect
+you&quot; </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +329,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

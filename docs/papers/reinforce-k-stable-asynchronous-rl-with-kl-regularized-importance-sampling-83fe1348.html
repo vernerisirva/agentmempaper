@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling</h1>
           <p class="hero-copy">Jian Hu, Yifan Zhang, Binfeng Xu, Hao Zhang, Linglin Jing, Shaokun Zhang, Yunheng Zou, Huiying Li, Jan Kautz, Yi Dong</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,168 @@
             <p>Asynchronous reinforcement learning (RL) lets a language model keep learning while its rollouts are still being generated, at the price of a mismatch: the rollout engine and the learner assign different probabilities to the same token, because the engine&#x27;s weights are older (weight lag) and its numerical kernels dif...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript presents a rigorous theoretical contribution coupled with clear, well-controlled experimental validation on demanding benchmarks. The implementation details are complete, and comparisons against established baselines substantiate all primary claims.</p>
+      <p>The authors identify limitations regarding the hyperparameter beta as a soft constraint where excessive values may impede learning, though the constant beta=1e-3 functioned across tasks, leaving adaptive schedules to future research.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:33:19.621060+00:00.</p>
+        <p>Coverage: 54700 of 54700 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Asynchronous reinforcement learning (RL) lets a language model keep learning while its rollouts are
+still being generated, at the price of a mismatch: the rollout engine and the learner assign different
+probabilities to the same token, because the engine&#x27;s weights are older (weight lag) and its numerical
+kernels differ (kernel mismatch). Common corrections such as masks and clipping buy stability by
+giving up exactness, while trainer–inference invariance (TII) keeps importance sampling (IS) exact by
+engineering the kernel mismatch away, which is hard even with a coding agent and leaves weight lag
+untouched. We propose REINFORCE-K, a much simpler method: it keeps unclipped IS and adds one
+loss term, a reverse-KL penalty that keeps the learner close to the probabilities the engine recorded,
+whichever source the mismatch comes from. The penalty targets what makes IS unstable: we prove </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that,
+for bounded ratios, it bounds the variance of the importance weights, while the reward update of each
+token stays unbiased. On long-horizon tool-calling agents in real software environments, a far harder
+task than reasoning, REINFORCE-K gives the best held-out result on a 35B mixture-of-experts model, and
+it keeps a weaker, dense 9B model training where a sample mask collapses. In a controlled comparison
+on a reasoning task, with no kernel engineering, it trains as stably and as accurately as IS with TII where
+token caps and masks collapse and a sample mask degrades, and it remains stable at larger policy lags.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>REINFORCE-K keeps the unclipped IS objective and adds a penalty on the reverse KL divergence of
+the learner from the rollout policy. It minimizes
+ℒ(𝜃) =−E 𝜇
+[︀
+𝐴 𝑤(𝜃)
+]︀
+⏟  ⏞
+unclipped IS
++𝛽 𝐷KL(𝜋𝜃‖𝜇)⏟  ⏞
+reverse-KL penalty
+,(6)
+where the expectation and the KL average over the tokens of the rollouts (Eq. (8) gives both means),
+𝐴 is the advantage of Sec. 2, and𝛽 sets the strength of the penalty. The reference𝜇 is the engine
+4</blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>token, and its gradient(log𝑤)𝑠 grows only
+logarithmically in the ratio, while that of a variance penalty(𝑤−1) 2 grows as𝑤2: the penalty adds
+no large weights of its own.
+Implementation.In a PPO or GRPO trainer such as verl (Sheng et al., 2024),REINFORCE-K is a
+small change: remove the ratio clip, as in REINFORCE Zero, and add one term (Alg. 1). It needs
+no mismatch mask, no reference model, no extra forward pass and no kernel port: both terms use
+log-probabilities that the trainer already has. For each prompt we sample𝐺 responses and give every
+token of response𝑖 the group-mean advantage𝐴𝑖 =𝑅 𝑖−𝐺−1∑︀𝑗∈𝒢(𝑖) 𝑅𝑗 (Liu et al., 2025b), where
+𝒢(𝑖) holds the responses to the same prompt. For a batch of𝐵 responses with𝑇𝑖 tokens each, the loss
+is
+̂︀ℒ=− 1𝐵 ∑︁𝑖 1𝑇𝑖 ∑︁𝑡 𝐴𝑖 𝑤𝑖𝑡 + 𝛽𝑁 ∑︁𝑖,𝑡 12 (log𝑤 𝑖𝑡)2,(8)
+where 𝑁= ∑︀𝑖 𝑇𝑖 counts the tokens of the batch: the usual policy loss (seq-mean-token-mean) </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Unclipped IS has no bias (Eq. (4)); what makes it unstable is the variance of its weights,Var𝑞(𝑤) =
+E𝑞[(𝑤−1) 2](Eq. (5)). At a history, the KL estimate of Eq. (7) is half of
+𝜀2 =E 𝑞[︀(log𝑤) 2]︀.(10)
+The two expressions differ only in𝑤−1 against log𝑤, and these agree when the ratio is close to
+one, so the penalty measures the variance of the weights. With𝑝= (0.5,0.5) and 𝑞= (0.6,0.4) , for
+example,𝜀 2 = 0.040andVar 𝑞(𝑤) = 0.042. Theorem 1 makes this precise.
+Theorem 1(The penalty bounds the variance of IS).Suppose the ratio of every token at a history
+lies in the band[𝑒−𝑐, 𝑒𝑐]for some𝑐 &gt;0, and let𝜅(𝑥) = (𝑒 𝑥−1)/𝑥. Then
+𝜅(−𝑐)2 𝜀2 ≤Var 𝑞(𝑤)≤𝜅(𝑐) 2 𝜀2.(11)
+If moreover|𝐴|≤𝐴 max and‖𝑠‖≤𝑠 max, the IS update𝑤 𝐴 𝑠, whose mean is𝑔⋆ (Eq.(4)), has
+varianceVar 𝑞(𝑤 𝐴 𝑠) =E𝑞‖𝑤 𝐴 𝑠−𝑔⋆‖2, which satisfies
+Var𝑞(𝑤 𝐴 𝑠) =E𝑝
+[︀
+𝑤‖𝐴 𝑠‖2]︀−‖𝑔 ⋆‖2
+≤𝐴 2max𝑠2max(︀1 +𝜅(𝑐) 2𝜀2)︀.(12)
+The proof is short (App. A): on </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling
+Table 1:Bias and variance of each correction for a single token at one history, where the biases can be
+compared term by term. Every row, score centering included, leaves out the sequence-level bias from the
+distribution of histories (Sec. 4).Bias: the expected reward update minus the per-token target𝑔⋆ (Eq. (3)).
+Variance: against𝑉0 =𝐴 2max𝑠2max, the on-policy bound.𝐶: the largest weight a cap or a token mask leaves;
+E𝑀: the mean over the responses a sample mask keeps. The last three rows share one reward update, of
+variance at most(1 +𝜒 2(𝑝‖𝑞))𝑉 0: under IS,1 +𝜒 2 =E 𝑝[𝑤]≤max𝑤, which nothing limits; under
+REINFORCE-K,𝜒 2≤𝜓(𝑐)𝐷 KL(𝑞‖𝑝)for weights up to𝑒 𝑐 (Sec. 3.2): on average in our main run (Sec. 5.3,
+App. B),1.002𝑉 0 for weights up to 2,1.06𝑉0 up to 100.
+Correction Bias Variance
+Token cap (TIS)−E 𝑝[(1−𝑚)𝐴 </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We run two tasks, with rollouts from vLLM engines (Kwon et al., 2023). The agent task trains
+Qwen3.5-35B-A3B, a mixture-of-experts (MoE) model, and Qwen3.5-9B, a weaker dense model
+(Qwen Team, 2026), as agents in the real software environments of skill2env-lite (skill2env, 2026).
+The reasoning task trains DeepSeek-R1-Distill-Qwen-1.5B (DeepSeek-AI, 2025) on MATH problems
+(Qi et al., 2025, 2026), as REINFORCE Zero does (Hu et al., 2026a); there, three main runs use
+unclipped IS at policy lag 2 and differ only in what keeps it stable.REINFORCE-Kadds the penalty
+with 𝛽= 10 −3. IS + seq maskdrops a response whose mismatch exceeds a threshold (Hu et al.,
+2026b). IS + TIIruns batch-invariant kernels in engine and trainer. Four further runs serve as
+baselines: IS aloneadds nothing to unclipped IS, TIScaps the ratio (Yao et al., 2025),IcePop
+masks tokens whose ratio leaves a fixed range (Ling </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling
+reasoning task. For each model four runs differ only in the loss:REINFORCE-K,IS + seq maskand
+score centering, as above, andSC + reverse KL, which adds the penalty to score centering (Sec. 4.4).
+Training is short, a few hundred steps, yet separates the corrections. We evaluate on the held-out
+tasks of TBLite (OpenThoughts-Agent Team et al., 2026) and report solved@1, the share of attempts
+that pass every check of the verifier, for the 35B model at steps 100, 200 and 300 and at each run&#x27;s
+best checkpoint.
+REINFORCE-K gives the best held-out result.Training the 35B MoE model is stable, and the
+corrections differ in how far they get (Fig. 3a, b). The best checkpoint ofREINFORCE-K, at step 300,
+solves 62.2% of the held-out tasks, 14.7 points above the base model, against 13.0 for the seq mask,
+11.5 for SC + reverse </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>KL and 9.1 for score centering; the mean verifier reward gives the same order
+(App. C).
+A weaker model is unstable, andREINFORCE-Kholds it.As a complement, the dense 9B model is
+small for a task this complex, and its training is unstable: runs collapse easily (Fig. 3c, d). The seq
+mask pulls ahead for a while and pays for it: its KL takes off, and its per-step reward falls to zero
+within ten steps. Score centering stalls: its training reward peaks at 0.55 and falls back to 0.47 by
+step 110. With score centering as the reward term, the same penalty keeps the KL low for 63 steps,
+until it jumps after a single large-gradient update and the run ends; its reward stays near 0.39: it is
+the IS term that learns. UnderREINFORCE-K the KL stays flat over the whole run of 178 steps, while
+the training reward rises from 0.43 to a peak of 0.61, and its checkpoint of step 100 solves 5.6 points
+more of </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>step 1,586) standard 98 † – – – –
+Score centering standard 4 1,858 5,000 56.2 29.1
+IS + seq mask standard 135 1,7812,00055.8 26.9
+IS + TII (REINFORCE Zero) TII31,529 8,000 56.6 27.1
+REINFORCE-K(IS + reverse KL) standard3 1,524 2,000 56.8 29.2</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>4c).
+The penalty holds.With REINFORCE-K the rollout–learner KL stays at3–4×10 −4 and held-out
+accuracy at 54.8–56.8% throughout 10,000 steps of training. The penalty is the one term that pulls
+the learner back toward its rollouts: IS alone is the same run without it.
+REINFORCE-K converges fastest.Its training reward reaches 0.95 after 1,524 steps, the fastest on
+standard kernels and level with TII (1,529); the seq mask needs 17% more steps and score centering
+22% more (Tab. 2). Its best checkpoint, the highest in Tab. 2, comes at step 2,000: by then its accuracy
+has saturated, and it holds through step 10,000 while that of the seq mask falls (Fig. 1b). At step
+2,000 score centering is still at 53.9% on the held-out benchmarks and 25.9% on AIME, against 56.8%
+and 29.2%, and reaches 56.2% and 29.1% only at step 5,000 (Fig. 4c). Score centering also needs
+the engine&#x27;s 32 most likely </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>REINFORCE-K: Stable Asynchronous RL with KL-Regularized Importance Sampling
+that receive new weights only every 64 steps, the KL of IS + TII drifts upward: after step 2,000 it
+is 2–7 times that of the same run with the penalty, which stays at5–7×10 −4 at no cost in held-out
+accuracy (55.8–56.9% with the penalty, 55.4–56.5% without). The penalty thus helps IS with TII as
+well: under a large lag and a large learning rate, it is what keeps the KL stable.</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>TII is the reference for stable unclipped IS, and it costs a kernel port.REINFORCE-Kreaches the same
+point on standard kernels (Tab. 2, Fig. 1). At their best checkpoints the held-out accuracy is 56.8%
+against 56.6% and AIME 29.2% against 27.1%, gaps within a run&#x27;s movement between neighboring
+checkpoints, and the rollout–learner KL at step 5,000 is3×10 −4 in both runs. One loss term gives
+the stability and accuracy of TII without the port.
+1 10 102 103 104 105
+Multiple of the median under IS + TII</blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The penalty is a soft constraint: every step also pulls toward the rollout policy, and too large a
+coefficient 𝛽 slows learning. With𝛽= 10 −3 we saw no such cost on the reasoning task:REINFORCE-K
+converges fastest (Tab. 2), and added to IS + TII the penalty costs no held-out accuracy (Sec. 5.4).
+The same value served both tasks and all three models. Adapting𝛽 during training is left to future
+work.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We work at one history, with𝑤=𝑝/𝑞and𝜀 2 =E 𝑞[(log𝑤) 2], and assume|log𝑤|≤𝑐on every token.
+Step 1: a function that compares𝑤−1 with log𝑤.Let 𝜅(𝑥) = (𝑒 𝑥−1)/𝑥 for 𝑥̸= 0 and 𝜅(0) = 1,
+so that𝑒 𝑥−1 =𝜅(𝑥)𝑥for every𝑥. Since𝜅(𝑥) = ∫︀ 10 𝑒𝜆𝑥 𝑑𝜆, it is positive and increases with𝑥.
+Step 2: one token.Put 𝑥= log𝑤 , so that𝑤−1 =𝑒 𝑥−1 =𝜅(𝑥)𝑥 . As−𝑐≤𝑥≤𝑐 and 𝜅 increases,
+𝜅(−𝑐)≤𝜅(𝑥)≤𝜅(𝑐), hence
+𝜅(−𝑐)2(log𝑤) 2 ≤(𝑤−1) 2 ≤𝜅(𝑐) 2(log𝑤) 2.
+Step 3: average over the tokens.The weights average to one,E𝑞[𝑤] = 1 , so their variance is
+Var𝑞(𝑤) =E 𝑞[(𝑤−1) 2]. Taking E𝑞 of the three terms of Step 2 gives Eq. (11). The right-hand
+inequality uses only𝑥≤𝑐 . Likewise (𝑤−1) 2≤𝜓(𝑐) (𝑤−1−log𝑤) for 𝑤≤𝑒 𝑐: the ratio of the two
+sides, which tends to 2 as𝑤→1 , increases with𝑤, as its derivative has the sign of(𝑤−1)𝜑(𝑤−1) ,
+where 𝜑(𝑧) = 2(𝑧−log(1 +𝑧))−𝑧 2/(1 +𝑧) has 𝜑(0) = 0 and 𝜑′(𝑧) =𝑧 2/(1 +𝑧) 2≥0 . Taking E𝑞,
+withE 𝑞[𝑤−1] </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Notes on the comparison.Table 3 lists the configuration. In Tab. 2, AIME is the score of the
+checkpoint chosen by held-out accuracy, so AIME 2026 has no part in the choice; Fig. 1b and Fig. 4c
+show the main runs at every saved checkpoint.
+Rollout–learner KL.For a sampled token with engine probability 𝜇𝑡 =𝜇(𝑎 𝑡 |ℎ 𝑡) and learner
+probability 𝜋𝑡 =𝜋 𝜃(𝑎𝑡|ℎ 𝑡), the Bernoulli KL (Qi et al., 2026) is𝑑Bern(𝜇𝑡, 𝜋𝑡) =𝜇 𝑡 log 𝜇𝑡𝜋𝑡 + (1−
+𝜇𝑡) log 1−𝜇𝑡1−𝜋𝑡. The rollout–learner KL is its mean over the tokens of each response, then over responses.
+Reducing a next-token distribution to the two outcomes {sampled token, any other token} can only
+lower a KL divergence, so it is a lower bound on the per-token divergence𝐷KL(𝜇‖𝜋 𝜃). The seq mask
+thresholds the per-response mean of the same quantity. Table 2 and Fig. 1 report the mean over the
+500 steps before each checkpoint; Fig. 5 shows means over </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>log-probabilities the engine returned with the rollout
+Policy lag Number of rollout batches kept in flight: 2 or 16. At lag 64 the pool is that of lag 2 and the
+engines receive new weights every 64 steps
+Evaluation MATH-500, AMC23, OlympiadBench, Minerva, AIME 2025 (He et al., 2024; Hendrycks
+et al., 2021; Lewkowycz et al., 2022) (1,516 problems) and AIME 2026, on the weights
+saved every 1,000 steps: pass@1 over 16 samples, temperature 0.6, top-𝑝0.95, the
+training prompt and 8,192 new tokens. Held-out accuracy is the macro average over the
+first five; AIME is the mean of AIME 2025 and 2026
+REINFORCE-K Standard kernels; reverse-KL penalty, estimated by 𝛽2 (log𝑤) 2 on every sampled token,
+𝛽= 10 −3
+IS + seq mask Standard kernels; a response is dropped from the reward loss when its rollout–learner KL
+exceeds 0.05
+IS + TII vLLM in batch-invariant mode with matching trainer kernels; no extra </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +234,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

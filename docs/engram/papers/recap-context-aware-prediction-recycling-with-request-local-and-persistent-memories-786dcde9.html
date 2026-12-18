@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/recap-context-aware-prediction-recycling-with-request-local-and-persistent-memories-786dcde9.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>RECAP: Context-Aware Prediction Recycling with Request-Local and Persistent Memories for Multimodal Speculative Decoding</h1>
           <p class="hero-copy">Hengjie Zhu, Dayan Wu, Xinze Liu, Peng Fu, Zheng Lin, Weiping Wang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,550 @@
             <p>Recycling a target model&#x27;s own predictions offers a training-free source of proposals for speculative decoding. In vision-language models, however, existing recycling indexes predictions by the last token alone, conflating predictions computed under different images and prefixes; we find that such reuse fails most o...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study delivers a well-motivated, mathematically grounded, and rigorously evaluated systems contribution to speculative decoding. The baseline comparisons are fair and extensive, the ablations isolate the mechanisms responsible for the speedups, and the limitations are explicitly discussed.</p>
+      <p>The manuscript explicitly addresses its operational scope, noting that experiments are restricted to greedy, batch-size-one decoding on 7B models, leaving concurrent serving, batched inference, video modalities, and larger backbones unexamined.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:55:22.263362+00:00.</p>
+        <p>Coverage: 68333 of 68333 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recycling a target model&#x27;s own predictions
+offers a training-free source of proposals for
+speculative decoding. In vision-language mod-
+els, however, existing recycling indexes pre-
+dictions by the last token alone, conflating
+predictions computed under different images
+and prefixes; we find that such reuse fails
+most often at image-sensitive decoding states.
+Longer keys reduce this aliasing but match
+fewer states. We introduce RECAP , which
+stores target predictions under one-, two-, and
+three-token keys: contextual memories live
+only for the current request and are thus im-
+plicitly conditioned on its image, while token-
+level memory persists across requests to retain
+coverage. At each lookup, entropy-confidence
+weighting fuses the retrieved predictions ac-
+cording to their key specificity and concentra-
+tion. Best-first search composes the fused tran-
+sitions into a candidate tree, </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>supplemented by
+suffix-matched continuations, and one target
+pass verifies the tree under greedy decoding.
+Without training or an auxiliary draft model,
+RECAP achieves mean speedups over autore-
+gressive decoding of 1.66× and 1.56× across
+seven single-turn benchmarks on Qwen2.5-VL-
+7B and LLaV A-1.6-7B, exceeding the strongest
+training-free baseline, Token Recycling (1.51×
+and 1.37×). Our implementation is avail-
+able in https://github.com/Senmo996/RECAP-
+official-code.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ken, a mismatch we callcondition aliasing. Along
+the prefix,her →head, cached after&quot;a red hat cov-
+ers her&quot;, is reused after&quot;blue shoes protect her&quot;,
+where the target selectsfeet(Figure 1). Along the
+image, a prefix such as&quot;the sign reads&quot;must con-
+tinue with whatever text the current image shows.
+Reuse also fails at image-sensitive states: in coun-
+terfactual diagnostics on 700 Qwen2.5-VL images,
+replacing the image changes the root prediction for
+34.9% of fully rejected drafts but for only 12.4%
+of drafts that accept five or more tokens.
+Longer keys reduce aliasing but recur less often:
+they recall the target token more reliably when they
+match, yet match far fewer decoding states. We
+call this tension thespecificity–coverage trade-off.
+Suffix-matching methods such as Prompt Lookup
+Decoding and SAM Decoding condition on longer
+contexts (Somasundaram et al., 2025; Hu et al.,
+2025), but </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Context-Aware
+Predictions), a training-free framework built on
+these two controls (Figure 2). It stores target pre-
+dictions under one-, two-, and three-token keys;
+the two contextual maps live for a single request,
+whereas the token-level map persists across re-
+quests. Because a specific row may be diffuse
+while a shorter row is sharply peaked, RECAP does
+not simply prefer the longest key: it weights each
+retrieved row by a specificity prior scaled by an
+entropy-based confidence and mixes the rows, rein-
+forcing shared candidates while retaining confident
+alternatives. Best-first search composes the fused
+transitions into a candidate tree, and a suffix au-
+tomaton adds short continuations from the prompt
+and committed history. One target pass verifies
+the tree, commits the longest matching path, and
+writes the predictions of every evaluated node back
+to memory.
+Our contributions are </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>as follows:
+• We identifycondition aliasingin multimodal
+prediction recycling and show that token-
+indexed reuse fails most often at image-
+sensitive states.
+• We propose RECAP , a training-free frame-
+work that distinguishes prefixes through multi-
+length keys with entropy-confidence fusion
+and images through request-local and persis-
+tent memories.
+• RECAP achieves mean speedups of 1.66×
+and 1.56× on Qwen2.5-VL-7B and LLaV A-
+1.6-7B across seven single-turn benchmarks,
+and 1.89×and 1.59×on MMSpec, exceeding
+the strongest training-free baseline in mean
+speedup.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let I be the image, p the prompt, and y&lt;t the gen-
+erated prefix, with textual history h= (p, y &lt;t).
+Greedy decoding with the VLM Pθ over vocabu-
+laryVselects
+yt = arg maxz∈V Pθ(z|I, h),(1)
+Speculative decoding verifies a proposed se-
+quence or tree in parallel, commits the longest
+prefix matching Equation 1, and emits one addi-
+tional target-selected token (Leviathan et al., 2023),
+so accepting a draft tokens yields a+ 1 output to-
+kens per pass. RECAP preserves this commitment
+rule while building proposals from recycled target
+predictions.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>At each evaluated position, the target assigns logit
+ℓz to token z. We retain the K highest-scoring
+tokens as SK. A storedprediction rowconsists of
+SK and its normalized distribution
+bP(z) = exp(ℓz)P
+v∈SK exp(ℓv) , z∈ S K,(2)
+with zero mass on all other tokens. Each row thus
+inherits the conditioning of its source image and
+prefix.
+Rows are addressed by the last one, two, or three
+tokens of h. For suffix (u, v, x), these keys re-
+trieve U[x], C[v, x], and G[u, v, x]. Thus,covers
+her,warms her, andprotect hershare the token key
+herbut access distinct contextual rows (Figure 1),
+reducing condition aliasing.
+Context refinement.Let Hj be the final j his-
+tory tokens, and let R∗K(Hj) denote the maximum
+expected recall of the target&#x27;s greedy token for se-
+lectors using only Hj and at most K candidates.
+SinceH j is a deterministic function ofH j+1,
+R∗K(Hj)≤R ∗K(Hj+1), j= 1,2.(3)
+A </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>finer-context selector can reproduce every coarse-
+context decision, but in a finite memory finer keys
+are observed less often; retaining shorter rows sup-
+plies coverage where longer keys are missing, as
+in hierarchical language models (Teh, 2006). Ap-
+pendix F gives the proof.
+Memory scope.Contextual maps C and G reset
+per request, making the current image and prompt
+implicit parts of the retrieval condition, whereas U
+persists within an inference stream and supplies ear-
+lier transitions when local memory is sparse. Prefill
+seeds U, tree verification refreshes all three maps,
+and each key retains its most recently assigned row.</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let (M1, . . . , Mr) denote the rows available for
+history h, ordered from most to least specific ( G,
+C, U). RECAP fuses them byentropy-confidence
+weighting: each row&#x27;s weight is the product of a
+specificity prior, with α1 ≥α 2 ≥α 3 &gt;0 , and
+an entropy-based confidence, defined as the row&#x27;s
+inverse effective support:
+cj(h) = exp
+h
+−H
 
-        <ul></ul>
+bPMj
+i
+,
+wj(h) = αjcj(h)Pr
+i=1 αici(h) ,
+(4)
+where H(P) =− Pz P(z) logP(z) . The prior
+favors specific matches, and confidence favors con-
+centrated predictions. Priors follow specificity rank
+among available rows: if only C and U match, they
+receive α1 and α2. Weights are recomputed at ev-
+ery tree node without additional target evaluations
+or learned parameters. Confidence measures con-
+centration under the source condition, not direct
+alignment with the current image.
+The normalized weights define the mixture
+m(z|h) =
+rX
+j=1
+wj(h) bPMj (z).(5)
+We </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models Methods MMT SEED SciQA OCR ChartQA MathVista TextVQA Average
+S τ S τ S τ S τ S τ S τ S τ S τ
+Qwen2.5-VL
+7B-Instruct
+PLD 1.16 1.19 0.89 1.05 1.24 1.13 1.22 1.20 1.14 1.25 1.49 1.22 0.97 1.09 1.16 1.16
+Lookahead 1.15 1.60 0.93 1.35 1.44 2.14 1.11 1.62 1.10 1.62 1.20 1.60 0.94 1.26 1.12 1.60
+Tree Recycling 1.20 1.47 1.07 1.49 1.23 1.54 1.29 1.68 1.27 1.72 1.41 1.70 1.06 1.41 1.22 1.57
+Token Recycling 1.59 2.57 1.25 2.58 1.60 2.60 1.51 2.82 1.54 2.89 1.86 2.84 1.21 2.63 1.51 2.71
+SAM 1.11 1.24 1.06 1.34 1.15 1.36 1.20 1.33 1.23 1.57 1.21 1.38 1.05 1.26 1.14 1.35
+SAM+ViSkip 1.04 1.25 0.99 1.27 1.07 1.29 1.04 1.28 1.16 1.50 1.14 1.36 0.99 1.22 1.06 1.31
+RECAP 1.69 2.81 1.27 2.78 1.72 2.84 1.67 3.31 1.75 3.30 2.19 3.27 1.34 2.81 1.66 3.02
+LLaV A-1.6
+Vicuna-7B
+PLD 1.01 1.34 0.91 1.14 1.09 1.23 1.28 1.53 1.02 1.34 1.19 1.40 0.89 1.11 1.06 1.30
+Lookahead 0.80 1.74 0.70 1.48 0.94 2.11 0.91 </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models and workloads.Evaluation uses
+Qwen2.5-VL-7B-Instruct (Bai et al., 2025) and
+LLaV A-1.6 Vicuna-7B (Liu et al., 2024a) on an
+NVIDIA A100-SXM4-80GB GPU. Generation is
+greedy at batch size one, with at most 200 new
+tokens. We fix 1,000 inputs for each single-turn
+benchmark: MMT-Bench (Ying et al., 2024),
+SEED-Bench (Li et al., 2023), ScienceQA (Lu
+et al., 2022), OCRBench (Liu et al., 2024b),
+ChartQA (Masry et al., 2022), MathVista (Lu
+et al., 2024), and TextVQA (Singh et al., 2019).
+MMSpec adds 600 inputs from six categories,
+extending coverage to multi-turn conversations
+(Shen et al., 2026). For the main results, each
+benchmark, including MMSpec, forms one
+5</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Models Methods General VQA Text VQA Captioning Charts Reasoning Multi-turn Overall
+S τ S τ S τ S τ S τ S τ S τ
+Qwen2.5-VL
+7B-Instruct
+PLD 1.06 1.05 1.21 1.13 1.14 1.15 1.20 1.31 1.28 1.34 1.34 1.27 1.23 1.22
+Lookahead 1.11 1.37 1.04 1.29 1.44 1.64 1.21 1.77 1.91 2.28 1.39 1.80 1.36 1.71
+Tree Recycling 1.12 1.40 1.10 1.32 1.22 1.37 1.21 1.64 1.38 1.66 1.25 1.56 1.22 1.51
+Token Recycling 1.51 2.571.31 2.491.80 2.51 1.38 2.60 1.77 2.64 1.57 2.60 1.56 2.57
+SAM 1.05 1.14 1.13 1.13 1.03 1.07 1.14 1.54 1.18 1.31 1.08 1.23 1.10 1.24
+SAM+ViSkip 0.97 1.16 1.00 1.12 0.95 1.06 1.06 1.55 1.07 1.29 0.99 1.24 1.00 1.24
+RECAP 1.77 2.69 1.26 2.49 2.00 2.60 1.86 3.02 2.16 2.97 2.09 2.80 1.89 2.77
+LLaV A-1.6
+Vicuna-7B
+PLD 1.03 1.10 1.06 1.08 1.09 1.17 1.21 1.54 1.37 1.79 1.33 1.82 1.21 1.48
+Lookahead 0.93 1.41 0.85 1.25 0.87 1.34 1.02 1.66 1.03 1.72 0.90 1.43 0.92 1.46
+Tree Recycling 1.12 1.43 1.17 1.40 </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ap-
+proaches: Prompt Lookup Decoding (PLD; Soma-
+sundaram et al., 2025), Lookahead Decoding (Fu
+et al., 2024), Token Recycling (Luo et al., 2025),
+Tree Recycling, SAM Decoding (Hu et al., 2025),
+and SAM+ViSkip (Shen et al., 2026). Token Recy-
+cling and Tree Recycling run token-indexed recy-
+cling (Luo et al., 2025) on the same prefill and ver-
+ification path as RECAP . Token Recycling follows
+the published configuration: a Top-8 adjacency ma-
+trix retained across requests drafts a static 80-node
+tree, and the matrix is cleared after warmup and at
+each benchmark boundary, as is U. Tree Recycling
+is a lighter variant that expands a smaller static tree
+from a request-local Top- 4 matrix. All methods
+use fixed input manifests and an autoregressive ref-
+erence from the same backbone. Their settings are
+listed in Appendix A.
+Metrics.We reportspeedup S= 1N PNi=1 rmi as
+the mean of paired </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>throughput ratios, defined by
+rmi = nmi /T minARi /T ARi .(9)
+For each generation unit, nmi and T mi are the
+output-token count and total generation time for
+method m. The autoregressive reference is denoted
+AR, andNis the number of generation units.
+Ouracceptance length τ includes the additional
+target-selected token:
+τ= 1 + 1N NXi=1 ¯ai,(10)
+where ¯ai averages draft tokens accepted per verifi-
+cation iteration for uniti.
+When target evaluations are exact, RECAP pre-
+serves greedy decoding without loss.</blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RECAP leads every single-turn model–benchmark
+comparison in speedup and acceptance (Table 1).
+Qwen&#x27;s mean speedup across seven benchmarks is
+1.66×, compared with 1.51×for Token Recycling,
+the strongest baseline by mean speedup. LLaV A&#x27;s
+corresponding values are 1.56× and 1.37×. The
+gains cover reasoning, chart understanding, and
+text-centric inputs: Qwen reaches 2.19×on Math-
+Vista and1.75×on ChartQA, while LLaV A reaches
+1.81× on OCRBench and 1.71× on MathVista.
+Alongside its consistent lead in S, RECAP has the
+highest τ throughout. Its mean acceptance lengths
+of 3.02 and 2.92 exceed Token Recycling&#x27;s 2.71
+and 2.55, the strongest baseline acceptance aver-
+ages.
+On MMSpec (Table 2), RECAP reaches overall
+speedups of 1.89×on Qwen and 1.59×on LLaV A,
+exceeding Token Recycling, the strongest baseline
+on both models, at 1.56×and 1.43×. RECAP leads
+in both speedup and acceptance length </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model Method Params GiBτ SAR
+DREAM 607M 1.13 3.68 1.26 41.9
+ViSpec 451M 0.84 3.74 1.05 61.2LLaV A
+RECAP 0 0 2.92 1.56 29.9
+ViSpec 890M 1.66 3.76 1.18 57.0Qwen RECAP 0 0 3.02 1.66 39.4
+Table 3: Deployment cost and decoding performance
+on the seven single-turn benchmarks in Table 1. Params
+and GiB denote drafter parameter counts and 16-
+bit GPU weight storage; AR is mean autoregressive
+throughput (tokens/s). DREAM and ViSpec use re-
+leased checkpoints with top-4, depth-6, 32-node trees
+and a faster AR harness, so their S is not directly com-
+parable with that of RECAP.
+egories except Qwen text VQA, where Token Re-
+cycling reaches 1.31× against 1.26×, while both
+methods round to τ= 2.49 . Overall acceptance
+lengths for RECAP are 2.77 and 2.85. Multi-turn
+conversation yields 2.09×on Qwen, second only to
+complex reasoning at 2.16×, and 1.73×on LLaV A,
+its largest category speedup.
+Comparison </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Matched-budget ablations test which parts of the
+design contribute to throughput (Table 4). The MM-
+Spec subset comprises 120 inputs, 20 per category,
+expanding to 160 generation turns, and is evalu-
+ated with Qwen2.5-VL-7B. Policies share a tree
+Comparison Gain (%,↑)
+Candidate search
+Best-first vs. fixed expansion+4.90
+Memory design
+Context backoff vs. unigram+3.03
+Uniform fusion vs. backoff+0.75
+Specificity priors vs. uniform fusion+2.80
+Entropy confidence vs. fixed priors† +0.73/+1.09
+Persistent vs. resetU+5.42
+Sequence reuse
+Suffix insertion vs. none† +0.61
+Table 4: Paired throughput effects of individual com-
+ponents. Unmarked rows use the 120-input MMSpec
+subset with Qwen2.5-VL-7B; the persistence row aver-
+ages five runs. † marks four-dataset controls (200 inputs
+per model for confidence, reported as Qwen/LLaV A;
+400 inputs for suffix insertion). Backoff selects the most
+specific </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>row available at a query.
+builder and a 63-node transition budget. Reported
+gains average input-paired throughput changes af-
+ter pooling each input&#x27;s turn-level token counts and
+times. Except for the confidence comparison, these
+controls use the fixed-prior special case (cj = 1),
+so each comparison isolates one component.
+Contextual backoff improves throughput over
+unigram recycling by 3.03%, and an indepen-
+dent repeat of the same 120-input comparison
+yields 2.42%. Uniform fusion improves backoff
+by 0.75%, and specificity priors improve uniform
+fusion by 2.80%. Across five runs, retaining to-
+ken memory across requests improves throughput
+over per-request reset by 5.42% on average, rang-
+ing from 4.36% to 7.18%. Request-stream controls
+are detailed in Appendix D.
+In four-dataset controls, entropy-confidence
+weighting adds a smaller gain over fixed priors:
+0.73% mean throughput on Qwen </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Retains Coverage
+Replay comprises 23,811 states from 400 inputs,
+with 100 each from ChartQA, TextVQA, OCR-
+Bench, and MMT-Bench. Retrieval begins with
+empty memories and accesses only rows from ear-
+lier states.Query coverageis the fraction of states
+with a matching row.Conditional Recall@ 8 is
+recall of the reference next token among those cov-
+ered states.
+Stored rows preserve useful source-image in-
+formation. To test this, we fix the query image,
+question, and prefix and vary the image used to
+compute earlier predictions. On jointly covered
+queries with eight candidates per source, matching-
+image rows outperform swapped-image rows in
+fused Recall@8 by 0.89–6.35 percentage points
+across datasets (Appendix C).
+All four datasets show higher conditional recall
+and lower coverage with finer keys (Figure 3(a)).
+On OCRBench, U coverage is 54.9% and G cov-
+erage is 18.6%, while recall </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Our evidence covers greedy, batch-one genera-
+tion with image-based inputs on two 7B VLMs.
+Larger models, concurrent serving, and video re-
+main untested operating regimes. Default speci-
+ficity priors, confidence weighting, and tree set-
+tings may yield different latency–memory trade-
+offs across hardware and request lengths. The re-
+ported efficiency concerns generation throughput
+and does not establish downstream task accuracy
+or application-level latency distributions.
+Ethical considerations
+This work studies inference efficiency using ex-
+isting models and public evaluation data and in-
+troduces no new human-subject data collection.
+Deployments should follow the applicable model
+and dataset licenses and isolate online prediction
+memories at appropriate user or service boundaries.
+Faster inference does not remove the need to assess
+outputs for the intended application.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Model execution.Qwen and LLaV A run in
+bfloat16 and float16, respectively, on the workloads
+of Section 4.1. Timing covers prefill and decoding,
+excluding data loading and report aggregation.
+RECAP defaults.We use Top- 8 rows, width
+8, depth 10, and 63 transition candidates ex-
+cluding the root. Available rows receive pri-
+ors (0.70,0.20,0.10) by decreasing specificity;
+entropy-confidence weighting multiplies each
+prior by the row&#x27;s confidence and normal-
+izes the products (Equation 4). Depth priors
+are (0.68,0.63,0.50,0.43,0.40,0.38) , then 0.38.
+Prefix-sharing suffix insertion adds at most four
+tokens beyond the transition cap, giving at most 68
+packed nodes including the root; controls described
+as suffix-inclusive instead count suffix nodes within
+the 63-node cap. Special image tokens and dupli-
+cate children are filtered.
+10</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Memory updates and packed verification.Pre-
+fill seeds U from each eligible prompt token&#x27;s first
+occurrence; C/G start empty. All evaluated rows
+refresh memory, retaining each key&#x27;s first batch
+occurrence and replacing older entries. Packed po-
+sitions follow path depth; accepted-path key/value
+entries continue decoding. Stream and policy states
+are isolated and reset after warmup; in the main re-
+sults, U is also cleared at each benchmark boundary,
+so no predictions carry over between benchmarks.
+Baselines.PLD uses 4-token keys and at most
+10 draft tokens; Lookahead uses decoding/branch
+lengths 64/12. Token Recycling follows the of-
+ficial implementation (Luo et al., 2025): a zero-
+initialized Top-8 adjacency matrix fills the static
+imbalanced &quot;2.2.2&quot; tree ( 80 candidates, depth 6)
+layer by layer, and every verified node writes its
+Top-8 target predictions back to the matrix. </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>U C G U C G
+ChartQA 44.5 23.2 14.8 64.5 81.7 86.6
+TextVQA 26.3 7.4 3.4 52.5 73.5 78.3
+OCRBench 54.9 30.4 18.6 63.6 84.2 90.6
+MMT-Bench 45.6 19.7 11.2 56.9 77.9 84.4
+Table 5: Coverage and conditional Recall@ 8 during
+empty-initialization replay. Queries are evaluated before
+their corresponding memory updates.
+MMSpec controls.In MMSpec ablations, the
+ratio for inputjpools its multi-turn records:
+Ra/bj =
+P
+i∈j nai / Pi∈j T aiP
+i∈j nbi / Pi∈j T bi .(11)
+Gains are reported as 100(meanj Ra/bj −1) . Re-
+sampling and repeated request orders reuse the
+same inputs. Their variation therefore reflects this
+fixed evaluation set, not independent-dataset uncer-
+tainty.
+Offline replay.Offline replay queries before up-
+dating, includes unmatched empty-memory states,
+and compares proposals with saved native target
+continuations. Trees respect a 63-node cap and are
+rebuilt to the smallest actual count </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>uses Qwen2.5-VL-7B traces from 100
+images per single-turn benchmark, totaling 700.
+We compute equal-benchmark averages and10,000
+within-benchmark image-cluster bootstrap resam-
+ples. The counterfactuals hold text prefixes fixed
+while recomputing representations with mean-
+image and matched wrong-image controls.
+12
+Dataset Offline matched continuation length Online fusion + suffix / fusion
+Fusion + Suffix Difference Gain (%,↑)τ: before→after
+ChartQA 1.123 1.313 0.190+0.83 2.80→2.88
+TextVQA 0.355 0.413 0.059+0.07 2.18→2.18
+OCRBench 1.417 1.538 0.120−0.67 2.66→2.62
+MMT-Bench 0.750 0.866 0.116+2.23 2.40→2.44
+Table 7: Suffix-retrieval controls. Offline matching omits root and correction tokens; online gains and acceptance
+lengthτuse Equations 9–10.
+Dataset Throughput gain (%,↑)
+Blocked Alternating
+ChartQA5.69±0.59 3.91±0.77
+TextVQA0.92±1.10 0.68±1.13
+OCRBench4.77±1.04 </blockquote></details></li><li><strong>Contribution clarity — page 14</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Profiling uses the same A100-SXM4-80GB GPU
+and AMD EPYC 9654 CPU for both models,
+with PyTorch 2.7.1, CUDA 12.6, and four CPU
+threads. Ten inputs per diagnostic dataset fol-
+low Appendix A. Orders 17/29 interleave caps
+31/63/127, resetting isolated states after warmup
+VariantS(×,↑)τ(↑)
+RECAP(lexical)1.632.67
+RECAP+ semantic fallback 1.612.78
+RECAP+ recency fallback 1.61 2.75
+Table 12: Root fallback on MMSpec with Qwen2.5-VL-
+7B. All variants use fixed-prior fusion (cj = 1). Longer
+accepted continuations accompany lower speedup. Best
+column values are bold.
+and between repeats. Profiling uses the fixed-prior
+special case (cj = 1); entropy-confidence weight-
+ing additionally evaluates one row entropy per re-
+trieved row at multi-source queries. In an isolated
+host microbenchmark of the reference Python fu-
+sion over 512 multi-source queries, this raises fu-
+sion time from 7.3 to 14.5µ s </blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Variant Qwen LLaV A
+ChartQA TextVQA OCR MMT MeanτChartQA TextVQA OCR MMT Meanτ
+RECAP +0.65 +1.24 +1.43 −0.41 +0.73 2.93 +2.30 +0.34 +1.71 +0.01 +1.09 2.90
+w/o confidence+0.00 +0.00 +0.00 +0.00 +0.00 2.91 +0.00 +0.00 +0.00 +0.00 +0.00 2.88
+w/o prior+0.37 +0.56 +1.38−0.93 +0.35 2.91 +0.26−0.67 +0.31−0.92−0.25 2.85
+Uniform+0.01 +0.37 +2.34 +0.22 +0.73 2.90−0.47 +0.18 +2.29−0.06 +0.48 2.86
+Confidence gate−1.10 +1.52−1.33−1.72−0.66 2.83−2.27−1.56−1.25−2.53−1.90 2.76
+Table 13: Online fusion ablations, reporting mean input-paired throughput changes (%) against w/o confidence and
+acceptance length τ. Each model processes 200 inputs, 50 per dataset, under two orders. Policies share memory
+scope, candidate limits, and suffix insertion; timing includes weighting. Full RECAPis shaded.
+Variant ChartQA TextVQA OCR MMT
+RECAP +0.00 +0.00 +0.01 −0.01
+w/o confidence+0.00 +0.00 +0.00 +0.00
+w/o prior−0.08 </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>confidence gating on Qwen replay states with source disagreement. Points show
+Recall@8 differences; bars give 95% confidence intervals from 2,000 paired image-cluster bootstrap resamples.
+The dashed line marks zero gain, andnis the number of disagreement states.
+0.5 1 1.5 2 2.5 3 3.5
+Per-input throughput speedup (×)
+MMT-Bench
+SEED-Bench
+ScienceQA
+OCRBench
+ChartQA
+MathVista
+TextVQA
+&gt; 1×
+98.8%
+96.9%
+98.5%
+90.0%
+88.4%
+91.3%
+81.9%
+(a) Qwen2.5-VL-7B
+0.5 1 1.5 2 2.5 3 3.5
+Per-input throughput speedup (×)
+&gt; 1×
+88.2%
+96.9%
+89.4%
+88.9%
+99.2%
+98.4%
+95.0%
+(b) LLaV A-1.6-7B
+Median P10–P90 AR parity (1×)
+Figure 8: Per-input throughput speedup on the seven single-turn benchmarks (1,000 inputs per model and bench-
+mark). Points mark medians and segments span P10–P90 of the input-level ratios. Dashed lines mark parity with
+AR; the percentages report inputs with strictly higher throughput than paired </blockquote></details></li><li><strong>Contribution clarity — pages 17–18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Distributions
+MMSpec latency.Following MMSpec (Shen
+et al., 2026), we compare paired AR/RECAP gen-
+eration times from Table 2. Input i contributes
+T (m)i = PRir=1 t(m)ir over Ri turns. Each t(m)ir
+includes prefill and decoding, excluding prompt
+preparation and output text decoding. All 600 in-
+puts enter bFm(t) =N −1 PNi=1 1[T (m)i ≤t] with-
+out filtering.
+RECAP lowers median and upper-tail latency
+(Figure 6; Table 15). Qwen/LLaV A P95 falls by
+47.69%/42.17%, and 87.33%/97.83% of inputs
+are faster than paired AR.
+Single-turn speedup.For each single-turn
+benchmark in Table 1, we summarize all 1,000
+17
+Model Dataset Two available sources Three available sources
+Calls Mean(w 1, w2)Calls Mean(w 1, w2, w3)
+Qwen ChartQA 15,101(0.764,0.236)12,072(0.697,0.197,0.105)
+TextVQA 12,689(0.772,0.228)8,353(0.700,0.197,0.103)
+OCRBench 20,883(0.758,0.242)19,394(0.693,0.199,0.108)
+MMT-Bench </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>1.66 2.86 88.9
+ChartQA 0.89 1.49 3.19 88.4 1.23 1.56 1.97 99.2
+MathVista 1.10 2.02 3.55 91.3 1.25 1.65 2.26 98.4
+TextVQA 0.59 1.15 2.40 81.9 1.06 1.26 1.56 95.0
+Table 18: Distributions of paired throughput ratios for RECAP on the seven single-turn benchmarks (1,000 inputs
+per dataset and model). P10/P50/P90 report speedup factors; the final column for each model gives the percentage
+of inputs with strictly higher throughput than paired AR.
+paired throughput ratios from Equation 9 without
+filtering (Figure 8; Table 18). These are empir-
+ical input-level percentiles, not uncertainty inter-
+vals. Median speedup exceeds one on every bench-
+mark for both models, and81.9–98.8% of Qwen in-
+puts and 88.2–99.2% of LLaV A inputs have higher
+throughput than paired AR. The distributions nev-
+ertheless vary across tasks: Qwen reaches a median
+of 1.66× on MMT-Bench, with 98.8% of inputs
+benefiting, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +616,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

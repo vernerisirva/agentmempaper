@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../../index.html">Research feed</a> <a href="../../most-cited.html">Most cited</a> <a href="../../trending.html">Trending AI &amp; LLM</a> <a href="../../leaderboard.html">Popularity leaderboard</a> <a href="../../coverage.html">Coverage</a> <a href="../../archive.html">Archive</a> <a href="../../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment · <a href="../../papers/tokenizer-myths-and-where-to-find-them-c41f660e.html">Current research card and receipt</a></p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Tokenizer Myths and Where To Find Them</h1>
           <p class="hero-copy">Rylan Schaeffer, Sanmi Koyejo</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,501 @@
             <p>Tokenization is a fundamental component of modern language models: before a model sees data, its tokenizer has already determined how the data appears. We identify and challenge three myths in the tokenization research literature. Myth #1: Bits-Per-Byte (BPB) is agnostic to the tokenizer and/or the vocabulary size:...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript identifies foundational misconceptions in contemporary language modeling research with impeccable mathematical derivations, empirical validation across multiple corpora, and thorough forensic reanalysis of published benchmark suites. It satisfies all criteria for a curated library pass.</p>
+      <p>The work carefully articulates scope limitations, noting that the trilemma holds for lossless autoregressive distributions, that generative benchmarks cannot be partitioned algebraically like multiple-choice tasks, and that compression remains a valid objective specifically for data storage rather than discrimination far from the true data distribution.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:32:58.600802+00:00.</p>
+        <p>Coverage: 126053 of 126053 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tokenization is a fundamental component of modern language models: before a
+model sees data, its tokenizer has already determined how the data appears. We
+identify and challenge three myths in the tokenization research literature. Myth
+#1: Bits-Per-Byte (BPB) is agnostic to the tokenizer and/or the vocabulary size:
+BPB is tokens per byte times bits per token, and the two factors do not cancel; us-
+ing untrained models, we show that BPB prefers some tokenizers over others: the
+model has learned nothing, but the tokenizer–model pair has. Myth #2: lower BPB
+means a better model: On untrained models, BPB strongly prefers some vocab-
+ulary sizes, even though accuracy remains at chance, and on real models trained
+on the same data, BPB correlates weakly with downstream performance. Myth
+#3: different &quot;tokenizer-agnostic&quot; metrics yield consistent results: The &quot;unigram-
+normalized loss&quot; is not </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokenizer-agnostic; its reported correlation of0.989with
+BPB comes from a confounder and falls to0.057once fixed; from the same data
+the two metrics select different vocabularies at each model size. We present a
+tokenizer trilemma: no metric can score only the true distribution best, give the
+same predictions the same score, and tie all untrained models, so choosing a met-
+ric is choosing a research question. We conclude with a caution for reading the
+tokenization literature and a conjecture for future work.</blockquote></details></li><li><strong>Contribution clarity — pages 1–2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>metrics that permeat the literature.
+The incorrect first belief is thatBPBis agnostic to the tokenizer and its vocabulary size (Myth #1,
+Section 2); it fails the same untrained-model test that the per-token loss also fails. To make the
+point, we consider randomly initialized models which are approximately uniform under modern
+parameterizations such asµP (Appendix H).BPBis tokens per byte times bits per token, and the
+two factors move in opposite directions as the vocabulary grows, which permits aBPBminimum
+1
+arXiv:2611.04215v1  [cs.CL]  3 Nov 2026
+Preprint
+256 32K 1M
+Vocabulary Size V
+8
+12
+16
+20Bits Per Token
+256 32K 1M
+Vocabulary Size V
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Tokens Per Byte
+256 32K 1M
+Vocabulary Size V
+3
+4
+5
+6
+7
+8Bits Per Byte</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>V⋆ ≈ 24K
+Figure 1:Myth #1: Bits-Per-Byte Is Agnostic to the Tokenizer and/or Its V ocabulary Size.
+For untrained models that output uniform distributions, BPB on held-out test data prefers certain
+vocabulary sizes over others (right). For uniform distributions, BPB is a product of two functions:
+the number of bits per token, which increases with vocabulary size (left), and the number of tokens
+per byte, which decreases with vocabulary size (center). The product has a minimum (right). Corpus:
+FineWeb-Edu-dedup, English (Penedo et al., 2024).
+(around24K on English web text; Penedo et al., 2024). Thus, aBPBcomparison across tokenizers
+includes a head start from the tokenizer alone, even when the model has learned nothing.
+The second incorrect belief is that a lowerBPBmeans a better model (Myth #2, Section 3). Un-
+trained models on standard benchmarks exhibitBPBwhich moves by more than 6 </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>likelihood, divides by the token countN τ :
+NLL(τ, p) = L(τ, p)Nτ .(2)
+The community has ruled out usingNLLto compare models with different tokenizers becauseNLL
+divides the total loss by the number of tokensN τ , and different tokenizers cut the same text into
+different numbers of tokens. Consider untrained models that, underµP and its modern successors,
+are approximately uniform overV τ tokens (Appendix H). For the uniform modelp unif:
+NLL(τ, punif ) = 1Nτ
+DX
+d=1
+N (d)τX
+n=1
+−log 1Vτ = logV τ .(3)
+In this case,NLLdeclares that the &quot;best&quot; model is the one with the smallest vocabulary size, even
+though all models are equally untrained.Token-averaged NLL is not agnostic to the tokenizer .
+As a solution, the research community turned to Bits-Per-Byte (BPB) 1, which divides the total log
+loss by the byte countBrather than the token countN τ :
+BPB(τ, p) = L(τ, p)B = NτB|{z}
+tokens per </blockquote></details></li><li><strong>Contribution clarity — pages 3–4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>byte
+× L(τ, p)Nτ .| {z }
+token-averaged NLL
+(4)
+1For our purposes, the base (nats or bits) is irrelevant; changing base multiplies every score by the same
+positive constant and reorders nothing. Our maths present nats per byte for notational simplicity, and our
+experiments reportBPBto match the literature and for numerical results to be correct.
+3
+Preprint
+256 32K 1M 32M
+Vocabulary Size V
+8
+12
+16
+20
+24Bits Per Token
+256 32K 1M 32M
+Vocabulary Size V
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Tokens Per Byte
+256 32K 1M 32M
+Vocabulary Size V
+2
+3
+4
+5
+6
+7
+8Bits Per Byte
+On Untrained
+Models, BPB
+Prefers SuperBPE
+Over BPE
+at Equal V</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>that place uniform
+probability on each of theirVτ tokens and ask whetherBPBscores all model-tokenizer pairs equally:
+BPB(τ, punif ) = L(τ, punif )B = 1B DXd=1 N (d)τXn=1 −log 1Vτ = NτB|{z}
+tokens per byte
+×logV τ .
+| {z }
+nats per token
+(5)
+BPBdepends on the tokenizer intwoways: (1) how many tokens the tokenizer produces per byte,
+and (2) how many bits the tokenizer-model pair spends per token. The first factor decreases with
+vocabulary size while the second increases with it, and the two generally don&#x27;t cancel: on a real
+English pretraining corpus (Penedo et al., 2024) with BPE tokenizers (Gage, 1994; Sennrich et al.,
+2016),BPBis minimized near vocabulary size∼24K (Figure 1); among untrained models that have
+learned nothing,BPBranks some tokenizer-model pairs strictly above others. Untrained models do
+not tie underBPB, soBPBis not agnostic to the tokenizer either.
+If a metric were </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>agnostic to the tokenizer, models that have learned nothing would tie. They do
+not. On this corpus the minimum sits near24K. On four other corpora (code, French, Hindi, and
+Russian), with the same BPE pipeline trained on each, the minimum sits anywhere from 504 (Hindi)
+to117K (Russian; Table 2 in Appendix B). On a fifth, Chinese, no minimum appears in a sweep to
+1.05 million. Under SuperBPE (Liu et al., 2025), which merges across pre-token boundaries once
+the vocabulary passes a transition pointt, the minimum moves to about34million fort= 262K
+(Figure 2), a stress test of the metric rather than a recommendation. Fromtto1.05million, where
+our BPE sweep ends, SuperBPE scores lower than BPE at every vocabulary size. At1.05million,
+the gap between the untrained models is1.74 BPB. At a vocabulary size of200K, the released
+BPE and SuperBPE (t= 180K) tokenizers of Liu et al. (2025) differ </blockquote></details></li><li><strong>Contribution clarity — pages 4–5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LowerBPBmeans a shorter code for the evaluated text; it does not imply better downstream per-
+formance. We show this with standard evaluation protocols.
+We construct81nested BPE tokenizers, with vocabulary sizes ranging from2 8 to2 20, and score
+uniform distributions on standard tasks: MMLU (Hendrycks et al., 2021), MMLU-Pro (Wang et al.,
+4
+Preprint
+256 32K 1M
+3
+6
+9Bits Per Byte
+MMLU
+n = 14,042
+256 512
+6
+8
+V⋆ = 413
+256 32K 1M
+3
+6
+9
+MMLU-Pro
+n = 12,032
+256 512
+6
+8
+V⋆ = 484
+256 32K 1M
+4
+8
+12
+GPQA (Diamond)
+n = 198
+256 512
+7
+8
+V⋆ = 361
+256 32K 1M
+3
+6
+9
+ARC-Easy
+n = 2,376
+256 512
+6
+8
+V⋆ = 413
+256 32K 1M
+3
+6
+9
+HellaSwag
+n = 10,042
+256 512
+6
+8
+V⋆ = 413
+256 32K 1M
+Vocabulary Size V
+0.2
+0.4
+0.6
+0.8
+1.0Accuracy
+256 32K 1M
+Vocabulary Size V
+256 32K 1M
+Vocabulary Size V
+256 32K 1M
+Vocabulary Size V
+256 32K 1M
+Vocabulary Size V
+acc acc_norm Random Guessing, 95% Always First Choice
+Figure 3:Myth #2: </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>fraction of
+items whose answer is listed first, at every vocabulary size, while its code length moves between
+4.34and10.00bits-per-byte. On answer text,BPBis minimized between8K and39K (Figure 4),
+whereas accuracy is flat at chance and never peaks at theBPBminimum. The reason is that the
+uniform model charges every token the samelogV τ : when accuracy compares the options of one
+item,logV τ cancels, butBPBmultiplies it by tokens per byte. To understand where the jagged
+edges of Figure 3 emerge from, see a simple mathematical derivation in Appendix C.
+These measurements concern models that have learned nothing.
+Among trained models that differ in the tokenizer,BPBand task scores are weakly coupled
+on the same text.We use the model-tokenizer pairs of Meister (2026): one 24-layer network
+trained with 85 tokenizers 2 on the same documents in the same order; the tokenizer also changes
+the </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>parameter count (0.98B to 1.60B) and the number of tokens trained on (9.0B to 10.5B). On
+four standard benchmarks, BLiMP (Warstadt et al., 2020), GSM8K (Cobbe et al., 2021), MBPP
+(Austin et al., 2021), and HumanEval (Chen et al., 2021), we measure each model&#x27;sBPBon each
+benchmark&#x27;s own text: every problem followed by its reference answer, in the prompt format that
+produced the released scores, and for BLiMP the grammatical sentence of each pair. We score the
+reference answer because the log-likelihood of gold reference solutions tracks pass@kon generative
+benchmarks as pretraining scales (Schaeffer et al., 2026).BPBand the score are then computed
+from the same benchmark. See Appendix F for more information.
+The correlations are weak and noisy on every benchmark (Figure 5). The Pearson correlation be-
+tweenBPBand the score is+0.02for BLiMP, with a95%bootstrap interval </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>of[−0.27,+0.31];
+2One tokenizer is an outlier; without it, no Pearson correlation moves by more than0.093(Appendix F).
+6
+Preprint
+2.0 2.2 2.4 2.6
+Bits Per Byte of
+the Grammatical Sentences
+0.80
+0.82
+0.84
+BLiMP Accuracy
+r = +0.02 [ −0.27, +0.31]
+ρ = −0.06 [ −0.29, +0.17]
+n = 84
+0.66 0.68 0.70
+Bits Per Byte of
+Problem + Answer
+0.02
+0.03
+0.04
+0.05
+GSM8K Exact Match
+r = −0.30 [ −0.46, −0.11]
+ρ = −0.23 [ −0.44, +0.00]
+n = 75
+0.48 0.50
+Bits Per Byte of
+Problem + Answer
+0.04
+0.06
+0.08
+0.10
+MBPP Pass@1
+r = −0.22 [ −0.46, +0.08]
+ρ = −0.18 [ −0.41, +0.07]
+n = 75
+0.60 0.62
+Bits Per Byte of
+Problem + Answer
+0.00
+0.05
+0.10
+HumanEval Pass@1
+r = −0.28 [ −0.53, −0.02]
+ρ = −0.29 [ −0.50, −0.06]
+n = 75
+BPE Unigram Other Outlier Tokenizer Least-Squares Line, 95% Band
+Figure 5:Myth #2: Lower Bits-Per-Byte Means a Better Model (Trained Models).Each point is
+one model-tokenizer pair from Meister (2026): every </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>code length of the correct
+string into three terms:
+−logp(y ⋆ |x)| {z }
+whatBPBcharges
+=−logp(F|x)| {z }
+format compliance
++−logp(Y=c ⋆ |F, x)| {z }
+answer discrimination
++−logp(y ⋆ |Y=c ⋆, F, x)| {z }
+exact rendering
+.(6)
+We call these the format term, the decision term, and the rendering term. Under forced choice,
+accuracy (acc) depends only on the distribution over the options, which the format term does not
+change. For the uniform model of Figure 4, MMLU&#x27;s correct answers average44.3bytes and cost
+about135bits at the vocabulary size that minimizes itsBPB, about39K:95.5in the format term
+and40.0in the decision term, because this model favors the option with the fewest tokens. Moving
+the vocabulary from39K to2 20 adds27.8bits to the same answers,20.0of them in the format term,
+while accuracy stays at chance.
+On trained models, most of theBPBdifference between tokenizers lies in the </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>format term.If
+a change of tokenizer moved only the format term,BPBwould move and accuracy would not. We
+measure which term moves more on 49 released models from two sets, in each of which the tokenizer
+varies: TokSuite (Altıntas ¸ et al., 2026), 16 runs of 14 tokenizers trained for the same number of
+tokens, and TokEval (Meister, 2026), 33 runs of 24 tokenizers trained on the same documents in the
+same order. Each model is scored on four benchmarks, MMLU, ARC-Easy, HellaSwag, and GPQA,
+once on the option letter and once on the answer text. Each option is one string, so the rendering
+3Across tokenizers, a score spreads only1.2to2.4times its run-to-run noise (Appendix F).
+7
+Preprint
+0 0.5 1
+MMLU
+ARC-Easy
+HellaSwag
+GPQA
+Format Term
+Moves More
+Decision Term
+Moves More
+Answer Text
+0 0.5 1
+Format Term
+Moves More
+Decision Term
+Moves More
+Option Letter
+Which Term Moves With BPB Across </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tokenizers?
+Slope of the Decision Term on BPB
+TokSuite, 14 Tokenizers TokEval, 24 Tokenizers
+Figure 6:Myth #2, Continued: Lower Bits-Per-Byte Means a Better Model (Where the Differ-
+ences Lie).Each marker is the least-squares slope of the decision term onBPBacross the tokenizers
+of one set, with its95%bootstrap interval; the format term&#x27;s slope is one minus it. Most of the dif-
+ference lies in the format term, which accuracy ignores, not in the decision term, which it reads.
+term is zero, and the other two terms can be computed exactly (Appendix G). Figure 6 gives the
+slope of the decision term onBPBacross tokenizers in all sixteen conditions.
+In all sixteen conditions, the decision term&#x27;s slope is below one half, so the format term carries more
+of the difference; only on HellaSwag answer text does the slope&#x27;s interval reach above one half. On
+answer text, the decision term&#x27;s slope lies </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predictionPgets a strictly better expected score than every other prediction
+(Gneiting &amp; Raftery, 2007); the log loss behindBPBis strictly proper.
+Proposition 1(No score is both strictly proper and blind to rendering).If two or more responses
+have the same outcome, no score is both strictly proper for the distribution over exact responses and
+a function of ¯Qalone.
+Proof.Choose an outcomeathat two or more responses reach. LetQ 1 ̸=Q 2 give every outcome
+the same probability but spread the probability ofadifferently over the responses that reach it. Then
+¯Q1 = ¯Q2, so a function of ¯QgivesQ 1 andQ 2 the same expected score under every true distribution.
+But underP=Q 1, a strictly proper score givesQ 1 a strictly better expected score thanQ 2.
+The two predictions in the proof differ only in the rendering term of Equation (6). This term matters
+when many strings reach one outcome, as in </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Pearson r Within That Size)
+33M ( r =−0.61)
+302M ( r = +0.32)
+85M ( r = +0.48)
+632M ( r = +0.26)
+151M ( r = +0.12)
+1.13B ( r =−0.04)
+Figure 7:Myth #3: Different &quot;Tokenizer-Agnostic&quot; Metrics Yield Consistent Results (Corre-
+lation).The56points of Figure 11 of Tao et al. (2024), digitized and colored by model size, with
+least-squares fits and95%confidence bands (bootstrap on the left and right; analytic in the center,
+where each model size has few points). Left: pooled,L u and BPC correlate atr= 0.989. Cen-
+ter: within each model size, where the points differ in vocabulary size, the correlation ranges from
+−0.61to+0.48. Right: with each size&#x27;s mean removed from both metrics,r= 0.057. The pooled
+correlation comes from differences between model sizes; within a size, little remains.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>CONSISTENTRESULTS
+Not all tokenizer papers use Bits-Per-Byte. Roh et al. (2020) proposed the unigram-normalized
+perplexity to compare language models with different vocabulary sizes, and Tao et al. (2024) refor-
+mulated it as a loss to fit scaling laws for the vocabulary size:
+Lu(τ, p) = 1Nτ
+DX
+d=1
+N (d)τX
+n=1
+−log p
 
-        <ul></ul>
+t(d)n |t (d)&lt;n
+uτ
+
+t(d)n  ,(7)
+whereu τ (t)is the frequency of tokent.L u is the model&#x27;s loss per token minus that of the tokenizer&#x27;s
+unigram distribution. To justify the metric, Tao et al. (2024) report thatL u is highly correlated with
+bits per character (BPC; on one text, BPC isBPBtimes a constant): Pearsonr= 0.989across their
+models (their Figure 11; reproduced in our Figure 7, left).
+This claim has three problems.
+Unigram-normalized loss is not tokenizer-agnostic.Roh et al. (2020) call their metric &quot;inde-
+pendent of the vocabulary size&quot; and conclude that a </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>difference in it &quot;purely comes from the ability
+of LM&quot;. Tao et al. (2024) call their loss &quot;vocabulary-insensitive&quot; and write that the difference in
+Lu &quot;comes from the ability of the language model itself&quot;. A 2026 survey of tokenization listsL u
+among the metrics that &quot;can be used to compare across different tokenizers&quot; and writes that normal-
+izing the loss &quot;by the vocabulary&#x27;s unigram distribution [...] corrects for vocabulary size&quot; (Cognetta
+et al., 2026). However, by the same argument as forBPB, none of these claims hold. Splitting the
+logarithm in Equation (7) gives
+Lu(τ, p) = BNτ|{z}
+bytes per token
+×
+h
+BPB(τ, p)−BPB(τ, uτ )
+i
+.(8)
+Lu is the difference between the model&#x27;sBPBand that of its tokenizer&#x27;s unigram model, converted
+back to a per-token quantity. It measures improvement over a reference, a legitimate question; what
+fails is the claim that it removes tokenizer effects. </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>&quot;Tokenizer-Agnostic&quot; Metrics Yield Consistent Results (Minima).
+Left and center: the56digitized runs of Figure 11 of Tao et al. (2024) against vocabulary size; stars
+mark each model size&#x27;s minimum, and hollow diamonds show candidate vocabularies for five runs
+whose match is ambiguous. Right: the vocabulary at each minimum. BPC is always lowest at the
+largest vocabulary trained, and its optimum may lie beyond it (arrows);L u is lowest inside the grid.
+Unigram-normalized loss and BPC pick different vocabularies from the same data.
+The correlation between metrics comes from model size, not from the metrics.When com-
+puting the correlation between unigram-normalized loss and BPB, Tao et al. (2024) use multiple
+model sizes from33M to1.13B (non-vocabulary) parameters. As scaling laws tell us, larger mod-
+els reach lower losses (Kaplan et al., 2020; Hoffmann et al., 2022). This produces a </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>strong global
+correlation betweenL u andBPB(Figure 7, left). We digitized Figure 11 and labeled each point
+with its model size. 4 However, the point ofL u is to compare vocabulariesat a fixed model size,
+which pooling model sizes cannot test. Within each model size, the correlation ranges from−0.61
+to+0.48(Figure 7, center). With each size&#x27;s mean removed, the Pearson correlation falls to0.057
+(Figure 7, right).5
+The two metrics select different vocabularies from the same data.Even if neither metric is
+tokenizer-agnostic, one might hope that they select the same vocabularies. However, this is not the
+case.L u is lowest inside the grid, between10,240and48,128, and its minimum moves up and down
+with model size (Figure 8, left). In comparison, BPC is lowest at the largest vocabulary trained for
+every model size,96,256: the best evaluated point, not a located optimum (Figure 8, center). </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Thus,
+from the same data, the two metrics select different vocabularies at each model size. Tao et al. (2024)
+also test the vocabulary that their law predicts on downstream tasks (their Table 2), but this test does
+not settle the disagreement: it compares one trained model per vocabulary, their own law says the
+two models have almost the same loss, and the predicted vocabulary comes from a units error in the
+released fitting code (Appendix E).</blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>split the text;
+(P3) Untrained models tie: models that have learned nothing, such asp unif, get the same score
+under every tokenizer.
+NLLbreaks (P2), because two pairs with the same predictions can split a text into different numbers
+of tokens, and it breaks (P3) by Equation (3).BPBrepairs (P2), because its denominatorBbelongs
+to the text, not to the tokenizer. This is why the community switched toBPB, and why it believes
+BPBis tokenizer-agnostic. But Figure 1 shows thatBPBbreaks (P3).
+Why no metric can have all three.Uniform pairs do not make the same predictions. BPE builds its
+vocabulary from data, so common byte sequences become single tokens, and a uniform model over
+that vocabulary gives common text a higher probability before any training.The model has learned
+nothing, but the pair has.A metric with (P1) and (P2) judges pairs only by their predictions, and
+it must tell different </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>predictions apart. So it cannot score these uniform pairs as equal: one tokenizer
+gets a head start. A tokenizer that learns nothing from data shows the contrast: cut text into blocks
+ofkbytes, and every uniform pair scores exactly8bits per byte, for everyk. 6
+Theorem 1(The tokenizer trilemma).If two lossless tokenizers, each with its untrained reference
+model, make different predictions, no metric has all of (P1), (P2), and (P3).
+Proof sketch.Let text be drawn from the predictions of the first uniform pair. Because the first
+tokenizer is lossless, some autoregressive model on it, not necessarily of a given size, copies the
+predictions of the second uniform pair. By (P1), the first uniform pair beats that copy; by (P2),
+the copy scores the same as the second uniform pair. So the two uniform pairs do not tie, which
+breaks (P3). Appendix D gives the full result, in which each untrained </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>reference is conditioned on
+the length of the text.
+Every metric in this paper gives up at least one property, and each choice answers a differ-
+ent question.BPBkeeps (P1) and (P2) and gives up (P3), which is Myth #1; it answerswhich
+pair encodes this text in fewer bits?Subtracting each tokenizer&#x27;s untrained score keeps (P1) and
+(P3) and gives up (P2); it answershow far did each model move from its own tokenizer&#x27;s starting
+point?The unigram-normalized loss of Myth #3 is a score of this second kind, with each tokenizer&#x27;s
+unigram model as the reference. Metrics that give up different properties can rank the same runs
+differently, as Myth #3 shows. Keeping (P2) and (P3) means giving some different predictions the
+same score, which gives up (P1). Code length and accuracy face the same conflict at the level of the
+task (Proposition 1, Myth #2): a score under which only the truth scores best </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Read the Tokenization Literature with Caution.The tokenization literature needs careful read-
+ing: results that appear to conflict often answer different questions. Modifying tokenization can
+introduce several degrees of freedom at once, for example by decoupling compute from the number
+of unique training bytes, and this makes experiments hard to compare. Papers can rest a claim on
+weak evidence: Tao et al. (2024) support their predicted vocabulary with a downstream gain between
+two vocabularies to which their own released law assigns almost the same loss (Appendix E). Papers
+can also be mutually inconsistent: Tao et al. (2024) and Limisiewicz et al. (2026) reach opposing
+prescriptions for how to optimally scale vocabulary size, but without identifying or explaining the
+factors responsible for the apparent contradiction.
+BPBmeasures one thing well: how many bits a tokenizer-model pair </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>different numbers
+of BPE tokens.
+Theorem 2(Theorem 1, formal).Letτ 1 andτ 2 be lossless tokenizers onXwhose references predict
+distinct distributions,Q 0τ1 ̸=Q 0τ2. No metric on pairs built fromτ 1 andτ 2 has (P1), (P2), and (P3).
+Proof.LetP=Q 0τ1, and letp ′ be a model withq τ1,p′ =Q 0τ2, which exists by representability.Then
+EP S(τ1, p0τ1 ;X) (P1)&lt;E P S(τ1, p′;X) (P2)=E P S(τ2, p0τ2 ;X),
+so the two references do not tie underP, which contradicts (P3).</blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tao et al. (2024) support their predicted vocabulary with a downstream comparison in their Table 2.
+Two models with2.87B non-vocabulary parameters, trained with the same1.2×10 21 FLOPs, differ
+in vocabulary:32K, and the predicted optimum,35K. At this fixed budget, the vocabulary also
+changes how many tokens each model trains on and how many characters of text those tokens cover.
+The35K model&#x27;s reported average accuracy over seven benchmarks is0.6points higher (Figure 9).
+This gain does not support the law that predicts it, for three independent reasons: two concern the
+statistics, and one concerns the released fitting code.
+The law says the two models are the same.Evaluated at this setting, the released loss model
+of their Approach 3 predicts values ofL u for the two vocabularies that differ by4.5×10 −5 nats
+per token: the changes in its vocabulary term and its data term almost cancel. </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>models answer the same items. The
+paper releases no per-item outputs and no repeated training runs, so the released summaries do not
+establish a reproducible accuracy advantage or permit the preferred paired analysis.
+The predicted vocabulary comes from a units error .The released fitting code converts characters
+to tokens by evaluating the tokens-per-character function atV /1000instead ofV. We refit the law
+with the released procedure: L-BFGS-B minimizes a Huber loss from each of486starting points,
+and the fit kept is the one with the lowest relative squared error among those whose two exponents
+lie between0.1and1. Refit with each run&#x27;s actual token count, the same law describes the training
+losses about as well (R2 = 0.968, against0.972), but its optimum at this budget moves to about20K,
+and it predicts that35K is slightly worse than32K. SimilarR 2 values do not locate this </blockquote></details></li><li><strong>Contribution clarity — page 28</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>optimum:
+refits that hold it anywhere from10K to64K reach anR 2 within0.001of the best. It stays below
+32K, though: with the actual token counts, the released procedure selects an optimum below32K
+on two computing platforms and in each of60refits that leave out one training run. Each of2,486
+starting points predicts that35K is worse than32K. The code, both conversions, the objective, the
+starting points, the selected coefficients, and these checks are inresults/reanalysis/in the
+code repository, which will be released.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +567,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

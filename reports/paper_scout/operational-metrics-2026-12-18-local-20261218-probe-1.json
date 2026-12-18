@@ -1,0 +1,489 @@
+{
+  "adjudication": {
+    "adjudication_resumption_attempts": 0,
+    "adjudications_deferred": 0,
+    "adjudications_resumed": 0,
+    "adjudicator_vetoes": 0,
+    "audit_adjudications": 0,
+    "audit_disagreement_rate": null,
+    "audit_disagreements": 0,
+    "completed_adjudication_spend_usd": 0.0,
+    "cumulative_audit": {
+      "adjudicator_vetoes": 140,
+      "audit_disagreement_rate": null,
+      "audit_disagreements": 0,
+      "audit_selected": 0,
+      "audits_completed": 0,
+      "primary_uncertain_completed": 10,
+      "required_adjudications": 293
+    },
+    "dual_model_assessments": 0,
+    "estimated_unconditional_extra_usd": null,
+    "mean_adjudication_cost_usd": null,
+    "policy": "conditional-adjudication-v1",
+    "priced_adjudications": 0,
+    "primary_assessments": 0,
+    "primary_only_assessments": 0,
+    "primary_pass_rate": null,
+    "primary_passes": 0,
+    "primary_uncertain": 0,
+    "required_adjudications": 0
+  },
+  "assessment": {
+    "attempts_by_queue": {
+      "backlog": 1,
+      "recent": 0,
+      "trending": 0
+    },
+    "coverage_failures": 1,
+    "credential_skipped_without_row_tracks": 0,
+    "nominees_missing_from_store": 0,
+    "nominees_not_walked": 7,
+    "non_promoted": 0,
+    "papers_attempted": 1,
+    "papers_successfully_assessed": 0,
+    "papers_walked": 2,
+    "promoted": 0,
+    "results_by_queue": {
+      "backlog": {
+        "completed": 0,
+        "known_openrouter_usd": 0.0,
+        "promoted": 0,
+        "walked": 2
+      },
+      "recent": {
+        "completed": 0,
+        "known_openrouter_usd": 0.0,
+        "promoted": 0,
+        "walked": 0
+      },
+      "trending": {
+        "completed": 0,
+        "known_openrouter_usd": 0.0,
+        "promoted": 0,
+        "walked": 0
+      }
+    },
+    "retries_exhausted": 0,
+    "retry_eligible_failures": 2,
+    "skipped_before_model": 1,
+    "technical_failures": 2,
+    "unavailable_manuscripts": 0
+  },
+  "budget": {
+    "daily_attempt_limit": 300,
+    "gemini_calls": 1,
+    "gemini_input_tokens": 0,
+    "gemini_monetary_cost": "UNKNOWN / MSc allocation",
+    "gemini_output_tokens": 0,
+    "max_papers_per_run": 1,
+    "max_papers_per_track": 300,
+    "openrouter_calls": 0,
+    "openrouter_ceiling_usd": 3.0,
+    "openrouter_spend_usd": 0.0,
+    "papers_assessed_per_track": {
+      "engram": 1
+    },
+    "papers_assessed_total": 1,
+    "prior_daily_attempts": 4,
+    "prior_daily_spend_usd": 0.02766722,
+    "provider_health": {
+      "counts": {
+        "unsupported_parameter": 1
+      },
+      "examples": [
+        {
+          "attempt": 1,
+          "category": "unsupported_parameter",
+          "estimated_input_tokens": 36372,
+          "http_status": 400,
+          "manuscript": "paper-826648cd38abb498",
+          "model": "gemini-3.8-flash",
+          "provider": "google",
+          "provider_code": null,
+          "reason": "UNSUPPORTED_MINIMAL_THINKING",
+          "request_bytes": 146854,
+          "retry": "not_replayed",
+          "retry_after_seconds": null
+        }
+      ]
+    },
+    "reservation_day_utc": "2026-12-18",
+    "router_responses": {},
+    "stopped_reason": "provider_configuration_error",
+    "tight_route_status": null,
+    "version": "operational-budget-v4"
+  },
+  "completed_at": "2026-12-18T18:11:01.677149+00:00",
+  "cost": {
+    "deepseek_calls": 0,
+    "deepseek_cost_usd": 0.0,
+    "deepseek_input_tokens": 0,
+    "deepseek_output_tokens": 0,
+    "gemini_calls": 1,
+    "gemini_input_tokens": 0,
+    "gemini_monetary_cost": "UNKNOWN / MSc allocation",
+    "gemini_output_tokens": 0,
+    "route_rejections_before_inference": 0,
+    "unattributed_calls": 0,
+    "unknown_cost_calls": 0
+  },
+  "discovery": {
+    "high_relevance_candidates": 7700,
+    "papers_discovered": 11180
+  },
+  "limits": {
+    "backlog_after_days": 7,
+    "max_acquisition_walk_per_track": 600,
+    "max_papers_per_run": 300,
+    "max_papers_per_track": 300
+  },
+  "policy_versions": {
+    "credential_preflight": "credential-preflight-v1",
+    "operational_budget": "operational-budget-v4",
+    "operational_eligibility": "operational-eligibility-v1",
+    "selection": "research-scope-backlog-and-trending-v7"
+  },
+  "preflight": {
+    "missing_roles": [],
+    "reason": "credentials_present",
+    "roles": [
+      {
+        "credential_env": [
+          "GEMINI_API_KEY"
+        ],
+        "credential_present": true,
+        "model": "gemini-3.8-flash",
+        "provider": "google",
+        "role": "primary"
+      },
+      {
+        "credential_env": [
+          "OPENROUTER_API_KEY",
+          "PAPER_SCOUT_LLM_API_KEY"
+        ],
+        "credential_present": true,
+        "model": "deepseek/deepseek-v4-pro-0813",
+        "provider": "openrouter",
+        "role": "adjudicator"
+      }
+    ],
+    "scientific_assessment_permitted": true,
+    "version": "credential-preflight-v1"
+  },
+  "retry_policy": {
+    "in_run_retries_unchanged": "primary 1, adjudicator 2, 3 requests total",
+    "max_operational_attempts": 3,
+    "retry_cooldown_hours": 20,
+    "technical_outcomes": [
+      "credential_unavailable",
+      "evidence_validation_failure",
+      "integrity_failure",
+      "manuscript_unavailable",
+      "not_assessed",
+      "protocol_failure",
+      "support_verification_pending",
+      "text_coverage_failure",
+      "transport_failure"
+    ],
+    "version": "operational-eligibility-v1"
+  },
+  "selection": {
+    "assessment_candidates": 9,
+    "tracks": {
+      "agent_memory": {
+        "backlog_eligible": 3,
+        "completed_scientific_assessment": 725,
+        "eligible": 5,
+        "high_relevance": 7325,
+        "nominated": [
+          {
+            "canonical_id": "openalex:W7169633646",
+            "queue": "backlog",
+            "rank": 6965,
+            "relevance": 99,
+            "screen_topics": [
+              "Agentic AI",
+              "Agentic memory",
+              "Self-improving AI"
+            ],
+            "selection": {
+              "canonical_id": "openalex:W7169633646",
+              "completed_scientific_assessment": false,
+              "last_attempt_at": null,
+              "last_outcome": null,
+              "policy": "operational-eligibility-v1",
+              "reason": "never_assessed",
+              "retry_eligible": true,
+              "technical_attempts": 0
+            },
+            "title": "Self-Improvements in Modern Agentic Systems: A Survey",
+            "track": "agent_memory",
+            "trend": 0
+          },
+          {
+            "canonical_id": "doi:10.48550/arxiv.2609.12655",
+            "queue": "backlog",
+            "rank": 6678,
+            "relevance": 99,
+            "screen_topics": [
+              "Agentic AI",
+              "Agentic memory",
+              "Continual learning"
+            ],
+            "selection": {
+              "canonical_id": "doi:10.48550/arxiv.2609.12655",
+              "completed_scientific_assessment": false,
+              "last_attempt_at": null,
+              "last_outcome": null,
+              "policy": "operational-eligibility-v1",
+              "reason": "never_assessed",
+              "retry_eligible": true,
+              "technical_attempts": 0
+            },
+            "title": "LifeMem: Enabling Lifelong Experience Reuse for LLM Agents",
+            "track": "agent_memory",
+            "trend": 0
+          },
+          {
+            "canonical_id": "arxiv:2611.04215",
+            "queue": "backlog",
+            "rank": 6215,
+            "relevance": 98,
+            "screen_topics": [
+              "Foundational advances"
+            ],
+            "selection": {
+              "canonical_id": "arxiv:2611.04215",
+              "completed_scientific_assessment": false,
+              "last_attempt_at": null,
+              "last_outcome": null,
+              "policy": "operational-eligibility-v1",
+              "reason": "never_assessed",
+              "retry_eligible": true,
+              "technical_attempts": 0
+            },
+            "title": "Tokenizer Myths and Where To Find Them",
+            "track": "agent_memory",
+            "trend": 0
+          },
+          {
+            "canonical_id": "arxiv:2612.26255",
+            "queue": "recent",
+            "rank": 52,
+            "relevance": 97,
+            "screen_topics": [
+              "Agentic AI"
+            ],
+            "selection": {
+              "canonical_id": "arxiv:2612.26255",
+              "completed_scientific_assessment": false,
+              "last_attempt_at": "2026-12-17T11:07:59.441666+00:00",
+              "last_outcome": "protocol_failure",
+              "policy": "operational-eligibility-v1",
+              "reason": "retry_eligible",
+              "retry_eligible": true,
+              "technical_attempts": 1
+            },
+            "title": "JevAgent: Bringing Decision Models into Agent Systems",
+            "track": "agent_memory",
+            "trend": 3.362
+          },
+          {
+            "canonical_id": "arxiv:2612.21750",
+            "queue": "recent",
+            "rank": 593,
+            "relevance": 99,
+            "screen_topics": [
+              "Self-improving AI"
+            ],
+            "selection": {
+              "canonical_id": "arxiv:2612.21750",
+              "completed_scientific_assessment": false,
+              "last_attempt_at": null,
+              "last_outcome": null,
+              "policy": "operational-eligibility-v1",
+              "reason": "never_assessed",
+              "retry_eligible": true,
+              "technical_attempts": 0
+            },
+            "title": "CLOVER: Verifying Recursive Self-Improvement in Open-Ended Question Answering",
+            "track": "agent_memory",
+            "trend": 0
+          }
+        ],
+        "outside_reviewed_ids": 0,
+        "ranked": 10622,
+        "retry_blocked": 136,
+        "scope_deferred": 0,
+        "skipped_before_model": [
+          {
+            "canonical_id": "openalex:W7169633646",
+            "outcome": "text_coverage_failure",
+            "rank": 6965
+          },
+          {
+            "canonical_id": "arxiv:2612.26255",
+            "outcome": "provider_configuration_error",
+            "rank": 52
+          },
+          {
+            "canonical_id": "doi:10.48550/arxiv.2609.12655",
+            "outcome": "provider_configuration_error",
+            "rank": 6678
+          },
+          {
+            "canonical_id": "arxiv:2611.04215",
+            "outcome": "provider_configuration_error",
+            "rank": 6215
+          },
+          {
+            "canonical_id": "arxiv:2612.21750",
+            "outcome": "provider_configuration_error",
+            "rank": 593
+          }
+        ],
+        "suppressed": 0
+      },
+      "deep_research": {
+        "backlog_eligible": 1,
+        "completed_scientific_assessment": 167,
+        "eligible": 2,
+        "high_relevance": 320,
+        "nominated": [
+          {
+            "canonical_id": "arxiv:2607.13104",
+            "queue": "backlog",
+            "rank": 283,
+            "relevance": 99,
+            "screen_topics": [
+              "Agentic AI",
+              "Agentic memory",
+              "Self-improving AI"
+            ],
+            "selection": {
+              "canonical_id": "arxiv:2607.13104",
+              "completed_scientific_assessment": false,
+              "last_attempt_at": null,
+              "last_outcome": null,
+              "policy": "operational-eligibility-v1",
+              "reason": "never_assessed",
+              "retry_eligible": true,
+              "technical_attempts": 0
+            },
+            "title": "Self-Improvements in Modern Agentic Systems: A Survey",
+            "track": "deep_research",
+            "trend": 0
+          },
+          {
+            "canonical_id": "arxiv:2612.21750",
+            "queue": "recent",
+            "rank": 9,
+            "relevance": 99,
+            "screen_topics": [
+              "Self-improving AI"
+            ],
+            "selection": {
+              "canonical_id": "arxiv:2612.21750",
+              "completed_scientific_assessment": false,
+              "last_attempt_at": null,
+              "last_outcome": null,
+              "policy": "operational-eligibility-v1",
+              "reason": "never_assessed",
+              "retry_eligible": true,
+              "technical_attempts": 0
+            },
+            "title": "CLOVER: Verifying Recursive Self-Improvement in Open-Ended Question Answering",
+            "track": "deep_research",
+            "trend": 0
+          }
+        ],
+        "outside_reviewed_ids": 0,
+        "ranked": 499,
+        "retry_blocked": 90,
+        "scope_deferred": 0,
+        "skipped_before_model": [
+          {
+            "canonical_id": "arxiv:2607.13104",
+            "outcome": "already_attempted_this_run",
+            "rank": 283
+          },
+          {
+            "canonical_id": "arxiv:2612.21750",
+            "outcome": "provider_configuration_error",
+            "rank": 9
+          }
+        ],
+        "suppressed": 0
+      },
+      "engram": {
+        "backlog_eligible": 2,
+        "completed_scientific_assessment": 39,
+        "eligible": 2,
+        "high_relevance": 55,
+        "nominated": [
+          {
+            "canonical_id": "doi:10.48550/arxiv.2609.12655",
+            "queue": "backlog",
+            "rank": 47,
+            "relevance": 99,
+            "screen_topics": [
+              "Agentic AI",
+              "Agentic memory",
+              "Continual learning"
+            ],
+            "selection": {
+              "canonical_id": "doi:10.48550/arxiv.2609.12655",
+              "completed_scientific_assessment": false,
+              "last_attempt_at": null,
+              "last_outcome": null,
+              "policy": "operational-eligibility-v1",
+              "reason": "never_assessed",
+              "retry_eligible": true,
+              "technical_attempts": 0
+            },
+            "title": "LifeMem: Enabling Lifelong Experience Reuse for LLM Agents",
+            "track": "engram",
+            "trend": 0
+          },
+          {
+            "canonical_id": "arxiv:2611.04215",
+            "queue": "backlog",
+            "rank": 35,
+            "relevance": 98,
+            "screen_topics": [
+              "Foundational advances"
+            ],
+            "selection": {
+              "canonical_id": "arxiv:2611.04215",
+              "completed_scientific_assessment": false,
+              "last_attempt_at": null,
+              "last_outcome": null,
+              "policy": "operational-eligibility-v1",
+              "reason": "never_assessed",
+              "retry_eligible": true,
+              "technical_attempts": 0
+            },
+            "title": "Tokenizer Myths and Where To Find Them",
+            "track": "engram",
+            "trend": 0
+          }
+        ],
+        "outside_reviewed_ids": 0,
+        "ranked": 59,
+        "retry_blocked": 0,
+        "scope_deferred": 0,
+        "skipped_before_model": [
+          {
+            "canonical_id": "arxiv:2611.04215",
+            "outcome": "provider_configuration_error",
+            "rank": 35
+          }
+        ],
+        "suppressed": 0
+      }
+    }
+  },
+  "started_at": "2026-12-18T18:10:07.624827+00:00",
+  "version": "operational-run-v5"
+}

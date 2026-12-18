@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Experience-Handoff Reinforcement Learning for Recursive Self-Improvement</h1>
           <p class="hero-copy">Doyoung Kim, Byeongguk Jeon, Kailin Zhang, Sherry Yang</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,404 @@
             <p>It is common to train Large Language Models (LLMs) for agentic tasks with Reinforcement Learning (RL) from scalar rewards. However, this throws away the fine-grained information about the environment that the agent experienced during the trial (e.g., error logs). To utilize this rich information, recent works wrap t...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The study contributes a well-formulated, methodologically sound framework for learning experience handoffs in agentic RL. The evaluations are rigorous, with controlled baselines and clear empirical justification.</p>
+      <p>Limitations are transparently addressed, noting the reliance on isolate-able handoff artifacts, evaluations restricted to models under 4B parameters, and potential safety risks in autonomous agents.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:43:49.781885+00:00.</p>
+        <p>Coverage: 167103 of 167103 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>It is common to train Large Language Models (LLMs) for agentic tasks with Re-
+inforcement Learning (RL) from scalar rewards. However, this throws away the
+fine-grained information about the environment that the agent experienced during
+the trial (e.g., error logs). To utilize this rich information, recent works wrap the
+agent in a harness that refines its own inputs through reflection or compaction and
+hands past experience to future rollouts, but the construction of the handed-off
+artifacts (e.g., a playbook) is itself not learned. We want the best of both worlds:
+gradient updates from a scalar reward, while also utilizing environment informa-
+tion to hand off experience. As a concrete testbed, we fix the Agentic Context
+Engineering (ACE) harness and train one model to act, reflect, and curate task-
+local playbooks. Our method, ACE-RL, evaluates candidate experience-handoff
+artifacts </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>by their downstream effect on future actor rollouts, and co-optimizes
+the role-specific behaviors (action generator, insight reflector, and playbook cu-
+rator) under a fixed scaffold. Across agentic benchmarks, ACE-RL achieves
+higher held-out performance than baseline methods. The results suggest that agent
+training should optimize not only the actions in the current rollout, but also the
+model-written experience that future rollouts inherit.
+(a) Actor RL(e.g., GRPO) (b) RSI harness(e.g., ACE) (c) Experience-handoff RL(ours)
+TrainingTest time
+Query Actor Reward
+gradient
+Query Actor Answer
+frozen weights
+(no training)
+Context c1 c2 c3
+harness
+Context′
+next attempt
+c1 c2 c3
+harness(ii)
+Context′ Rewardrollout(i)
+gradient to each component
+Context c1 c2 c3
+trained harness
+Context′
+next attempt
+✓trained×rich handoff ×trained✓rich handoff ✓trained✓rich handoff
+Figure 1:Experience-Handoff </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(Figure 2).
+Each way therefore has what the other lacks: RL updates weights from a verifiable signal but hands
+off only a scalar, and harnesses hand off rich experience but never learn to write it. This paper asks:
+Can a model learn, from task outcomes alone, both to act and to write
+the experience that its future self will inherit?
+We refer to this kind of training asexperience-handoff RL(EHRL). As a testbed we fix the ACE
+harness (Zhang et al., 2025b) and train one model for its three roles: theactorthat solves the task, the
+reflectorthat extracts insights from a trajectory, and thecuratorthat edits a task-localplaybookfor
+the next attempt. One property makes this training work:the final playbook is verifiable. Handing a
+candidate playbook to a fresh actor rollout and reading the task verifier scores it without a learned
+reward model, following the success behind RLVR. Our method, </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>ACE-RL, pairs this reward witha
+comparison group for every role: each reflection is compared with other reflections of the same
+trajectory and each edit with other edits of the same insight, instead of every output in a chain sharing
+the chain&#x27;s final reward.
+At equal training compute on Mastermind, MBPP, AppWorld, and MiniSWEBench, ACE-RL&#x27;s
+held-out reward in the harness is above that of baseline methods, including actor-only RL without the
+harness and end-to-end training through the harness with a learned critic. We also show ACE-RL
+performs better than the actor-only GRPO checkpoint in the same harness, which simulates the
+common practice of running a model inside a hand-built harness that it was never trained for. We also
+show that the lead of RSI@K over GRPO&#x27;s pass@ K maintains up to K= 8 , proposing that the
+helpfulness of the playbook adaptation extrapolates beyond the training </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The harness in this paper is a task-local variant of Agentic Context Engineering (ACE) (Zhang et al.,
+2025b). One model πθ serves three roles under fixed role instructions ιact, ιref , ιcur. Let q be a task
+instance and P its currentplaybook, a short list of natural-language tips that is prepended to the
+actor&#x27;s input. Onehandoff iterationconsists of
+τ∼π θ(· |ιact(q, P)),(act) (1)
+z∼π θ(· |ιref (τ)),(reflect) (2)
+u∼π θ(· |ιcur(P, z)), P ′ = Apply(P, u).(curate) (3)
+The actor trajectory τ interleaves generated actions with environment observations, andRq(τ)∈[0,1]
+is its reward from the benchmark&#x27;s task verifier. The reflector reads the trajectory, including its reward
+and whatever the environment revealed (test failures, tool errors, termination reason) and writes
+aninsight z. The curator reads the incumbent playbook and the insight and emits structured edit
+operations u (add, update, or </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>outcomeafterthe playbook
+update:
+max
+θ
+JACE(θ) :=E (q,P)∼µ Eτ,z,u,˜τ∼πθ
 
-        <ul></ul>
+Rq(˜τ)
+
+.(5)
+Here ˜τ∼π θ(· |ιact(q, P′)) is a fresh attempt under the proposed playbook P ′, and µ is the
+distribution of pairs (q, P)that training visits, where P is the playbook that task q inherited from its
+earlier encounters (P0 at the start and after each reset). The reward of Eq. (5) is paid only for ˜τ, yet it
+depends on all four samples of the chain: the seed τ supplies the evidence, z what is extracted from
+it, u how the playbook changes, and ˜τwhether the actor uses the change. A single Rq(˜τ)does not
+say which of the four was at fault; Section 3 gives each its own reward.
+Figure 2 shows why this objective is needed, as a preview of Section 5 that simulates how a harness
+is used in practice. First, the base model is placed in the harness as it is: it gains little from its
+own playbook edits. Second, </blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let P be the current playbook of task q and πθold the collection policy shared by all roles. A curator
+outputuyields a candidateP ′ = Apply(P, u). We define itshandoff valueby executing it:
+˜τ∼π θold (· |ιact(q, P′)), bV(P ′) =R q(˜τ).(6)
+This is a single rollout estimate of the conditional downstream value in Eq. (5). A curator output
+receives the value of its playbook; a reflection receives the mean value of the admissible playbooks
+curated from it; every actor rollout, whether sampled under the incumbent playbook or under a
+candidate, receives its own task reward:
+rcur(u) = bV(Apply(P, u)), r ref (z) = 1|C(z)| Xu∈C(z) bV(Apply(P, u)), r act(τ) =R q(τ),
+(7)
+where C(z) is the set of admissible sampled edits derived from z, with rref (z) = 0 when this set
+is empty; inadmissible edits, including edits that leave the playbook unchanged, receive reward
+0 (Appendix D). Because actor </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Group-relative advantages need several outputs sampled from the same input. Algorithm 1 and
+Figure 3 build these groups for task q with playbook P : N seed rollouts of (q, P); M reflections of
+one seed τj⋆, j⋆ ∼Unif[N] ; C edits of one usable reflection zh, chosen uniformly, and one edit of
+each other usable reflection; and one fresh rollout per admissible edit (Eq. 6), which joins the seed
+rollouts in the actor group.
+Each output i receives Ai = (ri −µ G)/(σG +ϵ), where µG and σG are the reward mean and standard
+deviation of its role&#x27;s group G2: actions against the other actor rollouts of q, reflections against the
+other reflections of τj⋆, and edits against the other edits of (P, zh). A failed seed can therefore still
+yield a positively rewarded reflection. Groups with constant rewards are dropped, and the outputs of
+all three roles are optimized in one clipped update of the shared </blockquote></details></li><li><strong>Contribution clarity — page 6</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We train Qwen3-0.6B in non-thinking mode (Qwen Team, 2025) on Mastermind and MBPP (Austin
+et al., 2021), and Qwen3-4B-Instruct-2507 on AppWorld (Trivedi et al., 2024) and MiniSWEBench
+(Yang et al., 2024; Jimenez et al., 2023); Appendix E describes the tasks, splits, and reward design.
+Every actor episode has 20 turns (6 on MBPP) in training and evaluation. ACE-RL&#x27;s 8 actor rollouts
+per task are N= 4 seed rollouts and up to four rollouts that score candidate playbooks: M= 2
+reflections of one seed, C= 3 edits of one reflection and one edit of the other (With N= 4 , M= 2 ,
+and C= 3 , a task yields at most four candidates, so the actor group holds at most eight rollouts, as in
+GRPO.). Each task&#x27;s playbook is reset every F= 3 encounters. Delayed-joint PPO samples one
+reflection and one edit per actor rollout. All methods share the harness code, verifiers, and optimizer
+settings, and </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experience-Handoff Reinforcement Learning for Recursive Self-Improvement
+Table 2:Test reward at equal training compute: pass@3 without the harness (top) and RSI@3 in it
+(bottom), three actor episodes per task either way. Checkpoints as in Appendix F.1; bold: column
+maximum.
+Qwen3-0.6B Qwen3-4B-Instruct
+Method Eval Mastermind MBPP AppWorld MiniSWEBench
+Base model pass@3 0.431±0.0140.396±0.0410.252±0.0520.146±0.029
+PPO (Schulman et al., 2017) pass@3 0.000±0.0000.715±0.0360.106±0.0350.000±0.000
+GRPO (Shao et al., 2024) pass@3 0.686±0.0100.867±0.0270.624±0.0600.245±0.040
+ERL (Shi et al., 2026) pass@3 0.615±0.0100.509±0.0430.418±0.0590.234±0.038
+Base model RSI@3 0.527±0.0150.387±0.0450.246±0.0580.180±0.039
+GRPO (Shao et al., 2024) RSI@3 0.739±0.0120.820±0.0330.597±0.0660.260±0.044
+Delayed-joint PPO (Li et al., 2026) RSI@3 0.659±0.0110.500±0.0470.000±0.0000.010±0.010
+ACE-RL(ours) </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>RSI@30.775±0.0140.987±0.0110.667±0.0630.340±0.048
+0 0.5 1 1.5
+0.5
+0.6
+0.7
+training EFLOPs
+test reward
+Mastermind
+0 0.2 0.4 0.6
+0.4
+0.6
+0.8
+training EFLOPs
+MBPP
+0 5 10
+0
+0.2
+0.4
+0.6
+training EFLOPs
+AppWorld
+0 1 2 3 4
+0
+0.1
+0.2
+0.3
+training EFLOPs
+MiniSWEBench
+PPO GRPO ERL Delayed-joint PPO ACE-RL
+Figure 4:Held-out test reward against training compute(cumulative update FLOPs, including the
+critic for PPO-based methods): pass@3 for PPO, GRPO, and ERL; RSI@3 for delayed-joint PPO
+and ACE-RL. Curves end at the compute budget (Appendix F.1). Each curve starts at the base model
+at 0 EFLOPs, evaluated the same way, except GRPO on MiniSWEBench; there ACE-RL&#x27;s steps 5,
+15, 25, and 35 are from a second seed (Appendix F.1). Bands: 1 SEM over tasks.
+next attempt&#x27;s reward Rq(˜τi), turned into GAE advantages by a critic initialized from the policy,
+without group normalization or reward-based playbook </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Checkpoints are evaluated with frozen weights on held-out tasks at actor temperature 0.7. Vanilla
+evaluation draws eight independent actor episodes per task without any harness, and pass@ K is
+the expected best reward of K of them.Harnessedevaluation runs eight sequential visits: each is
+one actor episode under the current playbook, followed by one reflection and one curator edit that
+is applied for the next visit, with no separate candidate-scoring rollout. RSI@K is the best reward
+among the first K visits; the reported test reward of both uses K= 3 . All comparisons are at equal
+training compute, the cumulative update FLOPs of actor (plus critic for PPO and delayed joint PPO);
+Appendix F.1 gives the compute budget and the checkpoint chosen for each run. Each method is
+trained once, and error bars are one standard error over held-out tasks.</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experience-Handoff Reinforcement Learning for Recursive Self-Improvement
+0 0.5 1 1.5
+0.6
+0.7
+training EFLOPs
+test reward (RSI@3)
+Mastermind
+0 0.2 0.4 0.6
+0.4
+0.6
+0.8
+training EFLOPs
+MBPP
+0 5 10
+0.2
+0.4
+0.6
+training EFLOPs
+AppWorld
+0 1 2 3 4
+0.2
+0.3
+training EFLOPs
+MiniSWEBench
+GRPO in the harness ACE-RL
+Figure 5:Actor-only GRPO run in the harness: test RSI@3 against training compute, with
+ACE-RL&#x27;s role prompts. Bands: 1 SEM over tasks.
+sequential visits in the harness for the methods trained through it (RSI@3). ACE-RL has the highest
+test reward on all four benchmarks.
+Actor-only RL and ERL.Paired over tasks, ACE-RL&#x27;s RSI@3 is above GRPO&#x27;s pass@3 by
+0.089±0.015 on Mastermind, 0.120±0.026 on MBPP,0.042±0.041 on AppWorld, and0.095±0.034
+on MiniSWEBench (±1 SEM). ERL, which hands its revised prompts off only through the weights,
+is below GRPO on all four benchmarks. PPO is also below GRPO </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>A common practice is to post-train the actor with outcome-only RL and then run it inside a hand-built
+harness it was not trained for. We show that the practice may be effective on some benchmark, but
+ACE-RL still leads the performance on matched training compute. Deploying the GRPO checkpoint
+in the ACE harness narrows its gap to ACE-RL on Mastermind, slightly on MiniSWEBench, and
+not on MBPP or AppWorld (Figure 5); within the budget it scores at least its own pass@1 without the
+harness at every Mastermind and MBPP checkpoint and at 39 of 47 on AppWorld. Though ACE-RL
+still gets the lead; At equal compute it reaches 0.74 against ACE-RL&#x27;s 0.78 on Mastermind (paired
++0.037±0.018 ), 0.82 against 0.99 on MBPP (+0.167±0.032 ), 0.60 against 0.67 on AppWorld
+(+0.070±0.055), and0.26against0.34on MiniSWEBench (+0.080±0.039).</blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Training resets each task&#x27;s playbook every F= 3 encounters, so from the fourth visit on the actor
+reads playbooks with more rounds of edits than any seen in training. We compare RSI@K, the best of
+K sequential visits, with GRPO&#x27;s pass@ K, the best of K independent rollouts (Brown et al., 2024),
+which spends the same K actor episodes without a handoff (Figure 6). ACE-RL&#x27;s RSI@ K keeps
+rising past K= 3 and stays above GRPO&#x27;s pass@ K at every K on all four benchmarks, ending
+at 0.81, 0.99, 0.81, and 0.40 against 0.78, 0.91, 0.68, and 0.30 at K= 8 . From K= 3 to K= 8
+it gains 0.03, 0.00 (MBPP is at its ceiling), 0.14, and 0.06, against 0.09, 0.04, 0.06, and 0.06 for
+pass@K, so the gap narrows on Mastermind, holds on MiniSWEBench, and widens on AppWorld.
+8</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We are also curious whether ACE-RL&#x27;s harness optimization itself is effective, or it&#x27;s just actor
+adaptation that has been improved. To find out, we repeat ACE-RL&#x27;s harnessed evaluation with every
+edit discarded, so each visit reads the empty playbook and the visits become independent attempts of
+the same actor (Figure 7). The difference between the two runs is the playbook&#x27;s own contribution,
+with the actor held fixed. The playbook adaptation helps across benchmarks: within the training
+horizon, applying edits raises RSI@K at K= 2 and K= 3 on all four, most clearly on AppWorld
+(0.105±0.041 at K= 2 ) and MiniSWEBench ( 0.090±0.040 at K= 3 ; ±1 SEM). On MBPP
+the gain is small because both runs are near the ceiling ( 0.987 and 0.977 at K= 3 ). Beyond the
+horizon, the difference stays at or above zero at every K from 4 to 8 on MiniSWEBench, MBPP,
+and AppWorld, and on MiniSWEBench applying </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We formulated experience-handoff RL, which trains one model both to act and to write the experience
+that its future attempts inherit, and ACE-RL, which makes this practical within GRPO&#x27;s actor-rollout
+budget through a verifiable reward for the executed playbook and a comparison group for every
+role. At equal training compute on four benchmarks, ACE-RL reaches the highest held-out reward,
+above actor-only RL, ERL, and end-to-end training through the harness with a learned critic, and
+above a GRPO-trained model run in the same harness. The gain does not fade with more attempts:
+ACE-RL&#x27;s RSI@ K stays above GRPO&#x27;s pass@ K up to K= 8 , beyond the three visits seen in
+training. Appendices A and H discuss related work and limitations.</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>REPRODUCIBILITY STATEMENT
+The full training pipeline and hyperparameters are given in Appendix D, benchmark settings, splits,
+and reward design in Appendix E, compute budgets and error bars in Appendix F.1, and all prompts
+in Appendix C. All experiments use publicly available models (Qwen3-0.6B and Qwen3-4B-Instruct-
+2507) and benchmarks. We will release the training and evaluation code upon publication.</blockquote></details></li><li><strong>Contribution clarity — page 15</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>B CHAIN-WISESAMPLING: DELAYED-JOINTACE-RL
+The sampling tree of Section 3.2 is one way to estimate the gradient of Eq. (5) from executed
+playbooks. This appendix analyzes and evaluates the simplest alternative, which we calldelayed-joint
+ACE-RL: it keeps the verifiable playbook reward of Section 3.1 but forms one chain per actor rollout
+instead of one comparison group per role. The empirical comparison below covers Mastermind,
+MBPP, and AppWorld; on MiniSWEBench delayed-joint ACE-RL has only older-serving evaluations,
+shown as a reference. The compared runs differ in more than the grouping: delayed-joint ACE-RL
+samples eight seed rollouts, trains the actor only on them, and uses the earlier handoff prompts,
+whereas ACE-RL uses the budget-matched tree of Section 3.2 and the current prompts.</blockquote></details></li><li><strong>Contribution clarity — page 16</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0 0.5 1 1.5
+0.6
+0.7
+training EFLOPs
+test reward (RSI@3)
+Mastermind
+0 0.2 0.4 0.6
+0.4
+0.6
+0.8
+training EFLOPs
+MBPP
+0 5 10
+0.2
+0.4
+0.6
+training EFLOPs
+AppWorld
+0 1 2 3 4
+0.2
+0.3
+training EFLOPs
+MiniSWEBench
+Delayed-joint ACE-RL ACE-RL
+Figure 8:Delayed-joint ACE-RL versus ACE-RL: held-out test reward (RSI@3) against training
+EFLOPs, up to the compute budget. Both curves start at the base model (0 EFLOPs). Bands: 1 SEM
+over tasks.
+Table 4:Test reward (RSI@3) at equal training compute, chosen as in Table 2: delayed-joint
+ACE-RL at steps 160, 170, 340, and 40. Mean±SEM over tasks; bold: column maximum.
+Method Mastermind MBPP AppWorld MiniSWEBench
+Delayed-joint ACE-RL 0.743±0.0120.760±0.0380.526±0.0670.250±0.044
+ACE-RL 0.775±0.0140.987±0.0110.667±0.0630.340±0.048
+Both designs learn to use the harness (Figure 8). Comparing each ACE-RL checkpoint with delayed-
+joint ACE-RL&#x27;s last evaluation at </blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>With the verifiable playbook reward held fixed, the choice between chain-wise comparison and
+per-role groups changes the variance of the handoff credit, not its target. In our runs at equal compute
+the two designs are close on Mastermind, and ACE-RL is ahead on MBPP, mostly at the first visit,
+on AppWorld at almost every checkpoint, and on MiniSWEBench within task-level noise; because
+the runs also differ in actor sampling, actor credit, and handoff prompts, these results do not isolate
+the effect of the grouping. Per-role groups remove the seed contribution to advantage variance under
+the assumptions of Appendix B.2, and ACE-RL reaches these results with half the actor rollouts of
+the chain-wise design. Measuring that variance directly, and establishing with additional training
+runs when it pays off, is left to future work.
+17</blockquote></details></li><li><strong>Contribution clarity — page 38</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>From the future-only objective to delayed credit.We first derive the policy gradient of Eq. (5),
+then identify the approximations used by ACE-RL. Write s= (q, P), X=R q(τ), and Y=R q(˜τ)
+for the initial and subsequent actor rewards. The input distribution s∼µ is held fixed for this
+local derivation. The objective concerns the value of one sampled candidate; selecting the best of
+several candidates defines a different outer execution law. Assume differentiable policies, parameter-
+independent environment dynamics and rewards, and conditions allowing differentiation under the
+expectation. All scores below are evaluated at the same policy, with role prompts and the deterministic
+formatter suppressed:
+S0 =∇ θ logπ θ(τ|q, P), S r =∇ θ logπ θ(z|q, P, τ),
+Sc =∇ θ logπ θ(u|P, z), S 1 =∇ θ logπ θ(˜τ|q, P′).(10)
+An actor score sums over its generated action tokens; environment observations </blockquote></details></li><li><strong>Contribution clarity — pages 39–40</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>variance. Replacing mul-
+tiple curator descendants by one has the same property when inadmissible outcomes are counted
+39
+Experience-Handoff Reinforcement Learning for Recursive Self-Improvement
+consistently. Let T be a realized full tree, with reflector and curator group contributions Gri and Gcij.
+Uniformly selectingI∈[N]andH∈[M]gives
+EI [GrI | T] = 1N Xi Gri,E I,H [GcIH | T] = 1N MXij Gcij.(21)
+These identities preserve raw score means with action-independent baselines, fixed scales, and
+matching role weights; sums require inverse inclusion-probability weights. Sampling an intact group
+also preserves the average of its normalized, clipped loss if that group&#x27;s distribution is unchanged.
+Reducing the descendant samples used to compute its rewards does not satisfy that qualification.
+Scope of equivalence for the implemented surrogate.Empirical GRPO normalization is nonlin-
+ear. Even mean </blockquote></details></li><li><strong>Contribution clarity — page 40</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>mean conditional value is v, n descendants have expected
+valid-only average [1−(1−p) n]v, counting an empty valid set as zero. Its mean depends on n;
+counting invalid edits as zeros in the original denominator would instead give pv for every n. Finally,
+a loss divided by the total retained token count changes role weights when branches are removed.
+Selecting among usable reflections and filtering groups can change inclusion probabilities as well.
+Exact sampling identities therefore do not imply equivalence of this random ratio to the full-tree
+estimator. The implemented method is a sparse component-wise GRPO surrogate with conditional
+handoff credit and current actor learning; its sampling and credit approximations are explicit rather
+than an asserted equality of expected gradients.
+From the full tree to the sparse tree.The full tree above samples M reflections of every actor
+rollout, C </blockquote></details></li><li><strong>Contribution clarity — page 42</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>E BENCHMARKS ANDREWARDDESIGN
+We use four benchmarks that span short feedback loops and long-horizon tool use (Table 6). All
+roles share one model per benchmark, the playbook is initially empty, and every reward lies in [0,1] .
+The information a playbook can carry differs across benchmarks: implied constraints on the hidden
+code, failing assertions and edge cases, API dependencies and entity bookkeeping, and relevant files
+and failure causes. The 0.6B model is small enough that recursive self-improvement is weak before
+training (Figure 2); the 4B instruct model tests whether an already post-trained model shows the same
+train–inference mismatch.
+Mastermind.Each game draws a secret code of length L∈ {3,4,5} over digits {0, . . . , D−1}
+with D∈ {4,5,6} , from a fixed generator seed; the 200 training and 100 held-out games share
+no seeds. The agent submits L space-separated digits per turn </blockquote></details></li><li><strong>Contribution clarity — page 43</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Experience-Handoff Reinforcement Learning for Recursive Self-Improvement
+Table 5: Shared training hyperparameters. Baseline-specific settings: PPO and delayed-joint PPO
+add a critic initialized from the policy (learning rate 10−5, GAE with γ= 1 , λ= 0.95 , 10 warm-up
+steps) and disable group filtering so the critic sees constant-reward batches.
+Setting Value
+Tasks per step / actor rollouts per task 8 / 8
+ACE-RL seed rolloutsN; reflector, curator samples(M, C)4; 2, 3
+Candidate evaluations per candidate 1
+Playbook reset intervalF3 encounters
+Playbook length cap 2,048 tokens
+Sampling temperature 0.7 (MiniSWEBench eval actor: 0.6)
+Actor learning rate10 −6
+PPO epochs per batch / actor mini-batch 1 / 64 rollouts
+Clip(δ −, δ+), dual clipc(0.2,0.28), 3
+KL loss / entropy bonus none / none
+Loss aggregation token mean
+Group over-generation factor 2
+Training steps 300 (ACE-RL and GRPO on AppWorld: </blockquote></details></li><li><strong>Contribution clarity — page 43</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>500)
+Turns per actor episode 20 (MBPP: 6)
+Checkpoint and evaluation interval every 10 steps
+Training runs per method 1
+Hardware per run 2 GPUs (H100 or H200; H200 for AppWorld and MiniSWEBench)
+Table 6:Benchmark settings.Turn limits are per actor episode; timeouts are per training trajectory.
+Benchmark Model Reward per episode Turns Timeout Train / held-out Playbook content
+Mastermind Qwen3-0.6B
+(non-thinking)
+best guess score
+(e+v/2)/L;1when solved
+20 30 min 200 / 100 constraints implied
+by prior guesses
+MBPP Qwen3-0.6B
+(non-thinking)
+best fraction of the 3 unit tests
+passed
+6 30 min 374 / 100 failing assertions,
+edge cases
+AppWorld Qwen3-4B-
+Instruct-2507
+1iff the task&#x27;s state checks
+pass
+20 20 min 90 / 57 (dev) API dependencies,
+entity bookkeeping
+MiniSWEBench Qwen3-4B-
+Instruct-2507
+0/0.05/0.2/1(see text) 20 2 h 100 / 100 (Verified) relevant files, failure
+causes
+MBPP.We use the </blockquote></details></li><li><strong>Contribution clarity — page 44</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>with one actor episode, one reflector call,
+and one curator call; no additional rollout scores the curator&#x27;s edit. RSI@K and pass@K therefore
+use the sameKactor episodes, and RSI@Kadditionally usesKreflector andKcurator calls.</blockquote></details></li><li><strong>Contribution clarity — page 46</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>H LIMITATIONS
+ACE-RL requires a harness whose handoff artifacts can be resampled and evaluated in isolation;
+agents that entangle acting, summarizing, and remembering in one generation fall back to chain-level
+credit, which our delayed-joint variant approximates. ACE-RL matches GRPO&#x27;s actor rollouts per
+task, but its reflector and curator calls still add generation to each step; our compute comparison
+(Appendix F.1) counts update FLOPs only. The playbook is task-local, and we do not study transfer
+of experience across tasks. Our evidence concerns models up to 4B parameters, one training run per
+method, and four benchmarks; the edits-discarded control on AppWorld is evaluated only beyond
+its compute budget, and the MBPP results use an environment whose feedback shows the scored
+assertions (Appendix E); whether the same recipe is needed, or sufficient, at frontier scale is open.
+Finally, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +470,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams</h1>
           <p class="hero-copy">Hui Liu, Ziwei Wu, Ziwei Dong, Yan Han, Juanhui Li, Xing Wu, Hongye Sun, Rui Mao, Zhiji Liu, Qi He</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,313 @@
             <p>Recursive self-improvement (RSI) enables AI agents to revise their own configurations using feedback on their behavior, offering a path to automated improvement with less manual engineering. In industrial systems, this improvement must continue as user needs and operating conditions change. Providing high-quality fe...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The manuscript addresses an important challenge in agentic self-improvement with a disciplined, well-engineered architectural mechanism. Experiments provide convincing comparative baselines and thorough ablations, with claims appropriately bounded.</p>
+      <p>The authors adequately discuss key limitations, acknowledging that application to new environments requires manual scoping of editable components, scoring metrics, and task-selection criteria, and that theoretical guarantees rely on error-symmetry assumptions that do not hold for arbitrary systematic corruptions.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:31:58.289125+00:00.</p>
+        <p>Coverage: 68436 of 68436 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Recursiveself-improvement(RSI)enablesAIagentstorevisetheirownconfigurationsusingfeedback
+on their behavior, offering a path to automated improvement with less manual engineering. In
+industrial systems, this improvement must continue as user needs and operating conditions change.
+Providing high-quality feedback for such ongoing evolution can require costly human review or
+specialized evaluation infrastructure. A more natural choice is to leverage feedback that is generated
+through everyday user and system interactions and can reflect the evolving needs and conditions
+of the deployment environment. Yet these readily available signals are often noisy, e.g., incomplete,
+inconsistent, or incorrect. Although many RSI methods have demonstrated gains by repeatedly
+optimizing agents against reliable feedback on fixed task sets, applying the same process to noisy
+feedback can reward a </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>modification for reproducing an error in the feedback that motivated it, even
+when it does not help on subsequent tasks. To tackle the challenge of continual improvement from
+noisy feedback, we introduceRoVeRSI in this work, arolling-verified workflow forrecursiveself-
+improvement. RoVeRSI proposes changes from incoming feedback and evaluates their effects on
+subsequent tasks that did not inform their generation or selection. Evidence accumulated across
+these tasks guides merging, while continued verification of merged changes supports their retention,
+revision, or removal. Both learning and verification use the same noisy feedback stream, without
+requiring a separate source of clean supervision. Experiments on an internal industrial dataset and a
+public continual-learning benchmark show thatRoVeRSIcan evolve incrementally as new batches of
+noisy feedback arrive, achieving higher </blockquote></details></li><li><strong>Contribution clarity — pages 2–3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>whether
+its apparent benefit receives support beyond the feedback that produced it. Requiring extensive validation
+on continually refreshed data before adopting each change, however, can slow the agent&#x27;s evolution. We
+thereforeaskwhetheranagentcanlearnincrementallyfromcontinuouslyarriving, imperfectfeedbackwhile
+using subsequent tasks to reassess the changes it has made. The objective is to preserve as much as possible
+of the improvement obtainable with clean feedback while relying only on the noisy stream during evolution.
+2
+In this work, we introduceRoVeRSI, a rolling-verified workflow for recursive self-improvement from noisy
+feedback streams. RoVeRSI uses incoming feedback to propose candidate changes and verifies them on
+tasks in later batches. Tasks used to propose or select a change are excluded from its verification. On each
+verification task, the agent is run with and without </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>the change, and both outputs are scored against the
+same observed feedback. Evidence from these comparisons accumulates across batches, and a candidate
+change is merged into the agent&#x27;s configuration only when the evidence in its favor reaches a predefined
+merge threshold. Both learning and verification use the same noisy feedback stream, without requiring a
+separate source of clean supervision. A simplified noise analysis explains when feedback errors weaken
+these comparisons without reversing their average direction.
+A change that helps when first merged may behave differently as further changes are incorporated.RoVeRSI
+checks merged changes on later tasks by comparing the current agent with a version in which the change
+and its dependents are removed. To support selective removal,RoVeRSIrecords each change&#x27;s declared
+prerequisites in a dependency graph and maintains a version history </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>for each affected component. When
+later evidence supports removal, the system removes the change and any other changes that depend on it,
+directly or indirectly. Earlier component versions are restored where needed, while changes outside the
+dependency group remain in place. Verification results also guide the candidate changesRoVeRSIproposes
+next.
+Weevaluate RoVeRSIonaninternalindustrialrootcauseanalysisdatasetandthepublicBankingL1scenario
+of ServeLearnBench (Zheng et al., 2026a). We add noise to the feedback in both datasets and compare
+performance under clean and noisy feedback. Across both datasets, several strong RSI baselines show
+substantial drops in held-out performance under noisy feedback compared with their clean-feedback results.
+In the evaluated runs,RoVeRSIachieves the highest held-out performance under noisy feedback among the
+compared methods and a smaller clean–noisy </blockquote></details></li><li><strong>Contribution clarity — page 3</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gap than the clean-feedback leaders. Its improvement over the
+initial agent under noisy feedback is 76.8% and 89.5% of the improvement obtained with clean feedback on
+the internal and public datasets, respectively.
+We summarize our contributions as follows. (1) We study RSI from continuously arriving, imperfect task
+feedback, focusing on how errors in proposal feedback can become persistent agent changes. (2) We propose
+RoVeRSI, which separates the tasks used to generate or select each change from the later tasks used to verify
+it, and combines this verification with continued monitoring and dependency-aware removal without a
+separate source of clean supervision. (3) Experiments on an internal industrial root cause analysis dataset
+and a public continual-learning benchmark show thatRoVeRSIachieves the highest held-out performance
+under noisy feedback among the evaluated RSI methods </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Tasks arrive in batchesBt ={(I j, ˜︁Yj)}Ntj=1, where Ij is a task input and˜︁Yj is its observed feedback. LetAt
+denote the agent&#x27;s configuration at the start of batcht, and leto(A t,I j) denote its output. The configuration
+contains editable components such as instructions, operating rules, skills, or code modules. A fixed scoring
+function s(A;I,Y)∈[0, 1] measuresagreementbetweenanagent&#x27;soutputandthegroundtruth Y. Replacing
+Y with ˜︁Y gives the score against the observed feedback. We consider feedback that provides a task-level
+evaluation target, such as a corrected decision or an issue description, so that the same target can score
+alternative outputs rather than only rate the served response. During evolution, the method receives only
+˜︁Yj, which may contain a certain level of noise. Its objective is to improve the agent&#x27;s performance under the
+current task distribution,
+Jt(A) =E </blockquote></details></li><li><strong>Contribution clarity — pages 6–7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Candidate verification determines whether a proposed
+change should be merged into the agent&#x27;s configuration. Existing RSI methods often evaluate candidate
+6
+configurations on a predefined task set and use the resulting scores to guide subsequent changes (Xia et al.,
+2026; Lee et al., 2026). However, when the tasks used to generate or select a candidate are also used to verify
+it, the apparent improvement can reflect fitting their feedback rather than an advantage on new tasks, as
+detailed in Appendix A.1. This is particularly problematic when the source feedback is incorrect, because a
+change can be rewarded for reproducing that error rather than improving the agent&#x27;s behavior.RoVeRSI
+therefore verifies candidateu on newly arriving tasks from batches after its proposal batchtu, witht&gt;t u.
+The source tasks recorded inEu are not counted as verification evidence.
+On each verification </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>task,RoVeRSIcompares the current agent with a version that applies the candidate
+change. Let A denote the current configuration and writeA⊕u for the configuration obtained by executing
+u&#x27;s recordedAdd,Replace, orRemoveoperation on its target component, leaving the other components
+unchanged. This is a temporary configuration for evaluation, not a merge into the current agent. Both
+configurations receive the same input, and their outputs are scored against the same observed feedback. The
+candidate&#x27;s score advantage over the current agent on that task is then measured by the paired difference
+Du(I; ˜︁Y) =s(A⊕u;I, ˜︁Y)−s(A;I, ˜︁Y).(2)
+A positive difference favors applying the change, while a negative difference favors leaving the configuration
+unchanged. A zero difference gives no preference between the configurations; in particular, identical outputs
+necessarily receive identical scores. </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>These differences measure agreement with observed feedback, whereas
+verificationaimstodeterminewhetherachangeimprovesperformanceagainstthegroundtruth. Anincorrect
+feedback item can favor the worse output, so a single positive difference does not establish that the change
+is beneficial. For a fixed pair of configurations with binary exact-match scores, our analysis shows that
+sufficiently infrequent, symmetric feedback errors weaken the expected comparison without reversing its
+direction, as detailed in Appendix A.2.
+RoVeRSItherefore accumulates score differences across tasks before deciding whether to merge a candidate.
+Forbinaryscores, Du ∈ {−1, 0,+1},and RoVeRSIstartsfrom Su =0 andaccumulatesthenonzerodifferences
+as a net count
+Su ←S u +D u(I; ˜︁Y).(3)
+The candidate is merged whenSu reaches a positive merge thresholdHmerge, and rejected when it reaches
+−Hreject. Between these </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Candidate verification uses paired comparisons on tasks from later batches to decide whether a proposed
+change should be merged into the current configuration, as described in Section 3.3. As further changes
+are merged, some may depend on earlier ones, and the original comparison may no longer describe the
+effect of retaining an earlier change in the current configuration.RoVeRSItherefore continues to evaluate
+merged changes by comparing the current agent with a version that removes the change and any changes
+that depend on it. Evidence from these comparisons determines whether to retain or remove them.
+To construct the comparison configuration,RoVeRSIfirst uses the dependency graph from Section 3.2 to
+identify the change being checked and all changes that depend on it. LetU denote the set of currently
+retained merged changes, and letcl(u) contain u and every change that depends on it, </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>directly or indirectly.
+After excludingcl(u) from U, RoVeRSIstarts from the initial configurationA0 and applies the remaining
+recorded edits in the order they were merged. Formally,
+A⊖u=Compose
+(︁
+A0,U\cl(u)
+)︁
+,(4)
+7
+where Compose denotes this reconstruction. All other retained changes remain in place. This is a temporary
+configurationforevaluation;thecurrentagentisupdatedonlywhenaccumulatedevidencesupportsremoval.
+Themonitoringcomparisonisthen Du(I; ˜︁Y) =s(A;I, ˜︁Y)−s(A⊖u;I, ˜︁Y). Ifotherchangesdependon u, they
+are also removed in the comparison, so the score difference measures their combined effect withu, not the
+effect ofualone.
+To decide whether to remove these changes,RoVeRSIaccumulates recent evidence against keeping them. A
+long history of favorable comparisons should not prevent removal when the change&#x27;s effect later becomes
+unfavorable. For binary scores,RoVeRSItherefore </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Datasets.We evaluate on an internal industrial Root Cause Analysis (RCA) dataset and the Banking L1
+scenario of ServeLearnBench (Zheng et al., 2026a). RCA concerns issue detection in a user-facing system,
+while Banking L1 evaluates banking decisions across four windows with changing operating rules. Each
+dataset has a clean-feedback setting and a noisy-feedback setting. For RCA, the clean setting contains 148
+examples with correct feedback; the noisy setting retains these examples and adds 48 variants with missing,
+vague, incomplete, orincorrectfeedback, giving196observationsintotal. BothServeLearnBenchsettingsuse
+the same 336 examples in the same order. They share correct feedback references for 308 examples; for the
+remaining 28, the noisy setting replaces the correct reference with an incorrect decision from a fixed policy.
+Both settings are evaluated using clean feedback on 76 RCA </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>histories to evaluate and improve exploration strategies
+for self-improvement. We also report the performance of the initial agentA0 without self-improvement.
+Implementation Details.The initial agent A0 and all evolved agents usegpt-5.6-terra withmediumrea-
+soning effort to perform tasks. All RSI pipelines usegpt-5.6-terra withmediumreasoning effort to propose
+and revise changes. To verify a change during evolution, we run the agent with and without it and score
+both outputs against the same observed feedback. For RCA, the LLM judge usesgpt-5.6-sol withmaximum
+reasoning effort to score issue coverage. For ServeLearnBench, the benchmark&#x27;s verifier compares the agent&#x27;s
+final account state with the state produced by the reference decision. We use these same scoring procedures
+on the test sets, with clean feedback as the reference.</blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Method RCA ServeLearnBench
+Noisy Clean Noisy Clean
+GEPA 53.95 57.24 69.10 93.26
+ACE 58.99 61.18 52.81 52.81
+RRSI 61.84 70.1870.22 84.83
+Meta-Harness 57.89 67.98 88.2098.31
+DREAM-RSI 55.92 61.84 89.89 98.31
+RoVeRSI 64.25 68.42 92.70 97.75
+Initial Agent 50.44 49.44
+Table 1. Performance under noisy and clean feedback.
+Noisy and Clean denote feedback used during evolution; all
+test feedback is clean. The initial agent&#x27;s score applies to
+both settings. All scores are multiplied by 100. Best and
+second-best scores in each column are bold and underlined,
+respectively; ties share a rank.
+Table 1 shows three main patterns in the evaluated
+runs.
+First, noisy feedback generally weakens agent evo-
+lution.Agents evolved with noisy feedback gener-
+ally achieve lower scores than those evolved with
+clean feedback. The decrease occurs for every eval-
+uated RSI method on RCA and for all but ACE </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Variant RCA ServeLearnBench
+Noisy Clean Noisy Clean
+RoVeRSI 64.25 68.42 92.70 97.75
+Without verification62.28(-1.97) 69.30(+0.88) 85.96(-6.74) 98.88(+1.13)
+Without monitoring64.25(0.00) 68.42(0.00) 91.01(-1.69) 97.75(0.00)
+Without both58.77(-5.48) 72.15(+3.73) 86.52(-6.18) 98.88(+1.13)
+Table 2. Ablation of candidate verification and post-merge monitoring.RoVeRSIuses both stages.Without verification
+merges changes after proposal screening without checking them on later tasks.Without monitoringdisables post-merge
+checks and removal;Without bothdisables both stages. Parentheses give score changes relative toRoVeRSI; red indicates
+a decrease and green an increase.
+Second, strong clean-feedback performance does not guarantee robustness to noise.The effect of noise
+differs across methods and can change their relative ranking. On ServeLearnBench, GEPA outperforms
+RRSI with clean feedback but </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To understand how the two verification stages contribute toRoVeRSI, we disable candidate verification and
+post-merge monitoring separately and together. The variant without candidate verification merges changes
+immediately after proposal screening but retains subsequent monitoring and removal. The variant without
+monitoring checks candidate changes on later tasks before merging but does not monitor or remove them
+afterward. With both stages disabled, changes are merged after screening and are not monitored afterward.
+The proposer, screening procedure, models, data streams, and test sets remain unchanged. Table 2 compares
+these variants under clean and noisy feedback.
+Undernoisyfeedback,thecontributionofeachstagediffersacrossdatasets.Usingbothstagesimprovesthe
+score over disabling both by 5.48 points on RCA and 6.18 points on ServeLearnBench. Candidate verification
+checks whether a </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>proposal&#x27;s apparent benefit persists on tasks beyond those used to generate or select it. On
+noisy ServeLearnBench, disabling this stage while retaining monitoring lowers the score from 92.70 to 85.96.
+The variants without candidate verification merge more changes, including more proposals derived from
+incorrect feedback. Keeping monitoring alone yields a similar score to disabling both stages, indicating that
+checking changes after merging does not replace assessing them beforehand in this setting.
+Monitoringevaluateswhetheramergedchangeremainsbeneficialwhencombinedwithotherchangesinthe
+agent&#x27;s evolving configuration. On noisy ServeLearnBench, disabling monitoring while retaining candidate
+verification lowers the score from 92.70 to 91.01. In the full run, monitoring removes an electronics-rule
+10
+0 7 14 21 28
+0
+20
+40
+60 60
+47
+39
+Batch
+(a) Proposed
+changes
+0 7 14 21 28
+0
+4
+8
+12
+7
+Other </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>two: 0
+Batch
+(b) Under
+verification
+0 7 14 21 28
+0
+8
+16
+24 22
+21
+14
+Batch
+(c) Merged
+changes
+0 7 14 21 28
+0
+4
+8
+12
+10
+1
+0
+Batch
+(d) Rejected, expired,
+or removed
+RoVeRSI Without verification Without both
+Figure 4. Change dynamics during evolution on ServeLearnBench.Each panel covers the same batches under noisy
+feedback. Panels (a) and (c) show cumulative proposals and merges. Panel (b) counts candidates still under verification
+after each batch. Panel (d) counts rejections, expiries, and monitoring removals:RoVeRSI&#x27;s total of ten comprises two
+rejections, seven expiries, and one removal.
+changethathadnarrowedtheapprovalrangetofitincorrectfeedback;thevariantwithoutmonitoringretains
+this change. This case connects the performance difference to a specific correction made after merging.
+On noisy RCA, both single-stage variants also score above the variant without either stage, but the </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Inthissection,weexaminehowdifferentverificationstagesaffectagentevolutionbytrackingwhichproposed
+changes are merged and retained. Using ServeLearnBench as an example, Figure 4 shows this process on the
+noisy stream, comparingRoVeRSIwith the variants without candidate verification and without either stage.
+Verification separates proposing a change from merging it.Figures 4a and 4c show how proposals translate
+into merged changes. Without candidate verification, changes that pass proposal screening are merged
+immediately. InRoVeRSI, 30 candidates pass screening, but only 14 are merged by the end of the stream,
+compared with 21 without candidate verification and 22 without either stage. This separation matters under
+noisy feedback because a candidate can pass screening by matching an incorrect target. Among these 30
+screened candidates, 14 were generated or selected using feedback that </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>For RSI in industrial systems, computational cost matters alongside performance because self-improvement
+is an ongoing process. We therefore examine evolution cost together with the resulting test performance
+under both noisy and clean feedback. Figure 5 plots each method&#x27;s test score against its total recorded input
+and output tokens during evolution. The totals include task execution, proposing changes, verification,
+monitoring, and judging where applicable, but exclude final test evaluation.
+Under noisy feedback,RoVeRSIoccupies the highest-scoring point on the observed Pareto frontier on both
+datasets. It achieves a higher score with fewer tokens than GEPA, Meta-Harness, and DREAM-RSI on both
+datasets,andalsooutperformsRRSIatlowercostonRCA.Forexample,itsevolutioncostonServeLearnBench
+isapproximately37%lowerthanMeta-Harnessand63%lowerthanDREAM-RSI.Thelower-costalternatives
+achieve </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We studied recursive self-improvement from the noisy feedback streams available in industrial systems and
+introduced RoVeRSI. By verifying candidate changes on later tasks,RoVeRSIseparates the feedback that
+motivates a proposal from the evidence used to merge it. After merging, monitoring checks changes together
+with their dependents as the configuration evolves. Both stages use the observed feedback stream without
+requiringseparatecleansupervision. IntheevaluatedrunsonaninternalRCAdatasetandServeLearnBench,
+RoVeRSIachieves the highest noisy-feedback test scores among the compared methods while remaining
+competitive under clean feedback. Ablations and change trajectories support using later-task evidence to
+12
+guide which changes are adopted and retained under noisy feedback. The cost analysis placesRoVeRSIon
+the observed noisy-feedback Pareto frontier on both datasets. These findings </blockquote></details></li><li><strong>Contribution clarity — page 13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>support continued verification
+as a practical approach to improving agents from imperfect feedback.
+Limitations.Although RoVeRSI uses the same proposal, verification, and monitoring workflow across
+datasets, applying it to a new task still requires task-specific adaptation. The editable agent components,
+the procedure for scoring outputs against feedback, and the selection of relevant verification tasks must
+be tailored to the data and task requirements. These choices reflect the diversity of feedback formats and
+operating requirements in industrial applications, but also introduce setup effort when moving to a new
+domain. Reducing this effort through more automated task-specific configuration, and evaluating how well
+configurations transfer across applications, are important directions for future work.</blockquote></details></li><li><strong>Contribution clarity — page 17</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>To isolate the effect of feedback errors, consider two fixed configurationsA+ and A− on tasks withK≥2
+allowed outputs and one correct outputY. Both configurations produce an allowed output, and scoring
+uses exact agreement,s(A;I,Y) =1{o(A,I) =Y} . The same outputs are scored againstY and the observed
+feedback ˜︁Y. Let ∆ be their expected score difference againstY, and let˜︁∆ be the corresponding difference
+against ˜︁Y. Both expectations refer to the same verification task distribution.
+Proposition: direction under symmetric feedback errors.Suppose that, conditional on the task, its correct
+output, and both agent outputs, feedback equalsY with probability1−ρ and otherwise names each of the
+K−1incorrect outputs with equal probability. The error rateρis the same across tasks. Then
+˜︁∆=
+(︃
+1− KρK−1 )︃ ∆.(6)
+Consequently, the two differences have the same sign whenρ&lt;(K−1)/K . For binary </blockquote></details></li><li><strong>Contribution clarity — page 18</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>answerb and error rate1−ρ , if every error reports the other answer. No number of additional
+observations can distinguish these worlds using their feedback alone. Thus, the proposition explains why
+some noisy feedback remains useful; it does not establish robustness to arbitrary feedback errors. It concerns
+expecteddifferencesforfixedconfigurationswithbinaryexact-matchscores,noteveryfinite-sampledecision,
+graded LLM-judge scores, or the full evolving agent. The effects of the more varied feedback errors in our
+datasets are evaluated empirically.</blockquote></details></li><li><strong>Contribution clarity — pages 18–19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The Banking L1 scenario covers card transactions, credit-limit changes, and outbound transfers. Its 336
+serving tasks are arranged in four windows of 84 tasks. Some decisions require operating rules absent from
+the supplied documents, and these rules can change between windows. The clean and noisy settings use the
+18
+same tasks in the same order. The noisy setting replaces 28 references with decisions from a fixed incorrect
+banking policy, while the other 308 references remain correct. This gives an error rate of 8.3% and creates
+consistent policy errors rather than independent random mistakes. Every run on a given task uses the same
+observed reference, including candidate verification and monitoring. The learning process receives the
+resulting scores, not the hidden reference decisions.
+At the end of each window, we evaluate the agent on that window&#x27;s test set. There are 178 test tasks </blockquote></details></li><li><strong>Contribution clarity — page 19</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>in
+total: 84 require learning rules absent from the documents, and 94 are fully specified by the documents. The
+benchmark verifier assigns a score of one if the agent&#x27;s final account state matches the state produced by the
+correct reference decision, and zero otherwise. We report the mean score across these 178 tasks, multiplied
+by 100. All test evaluations use correct references.</blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -82,7 +379,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

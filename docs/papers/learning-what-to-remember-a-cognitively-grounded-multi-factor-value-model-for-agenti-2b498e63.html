@@ -13,7 +13,7 @@
 
         <header class="archive-hero paper-detail-hero">
           <div class="top-nav"><a class="brand" href="../index.html">Paper Scout</a><nav aria-label="Research resources"><a href="../index.html">Research feed</a> <a href="../most-cited.html">Most cited</a> <a href="../trending.html">Trending AI &amp; LLM</a> <a href="../leaderboard.html">Popularity leaderboard</a> <a href="../coverage.html">Coverage</a> <a href="../archive.html">Archive</a> <a href="../about.html">Assessment methods</a></nav></div>
-          <p class="eyebrow">Paper Scout assessment · Queued for assessment</p>
+          <p class="eyebrow">Paper Scout assessment · Passed AI screen</p>
           <h1>Learning What to Remember: A Cognitively Grounded Multi-Factor Value Model for Agentic Memory</h1>
           <p class="hero-copy">Zhibao Chen, Qian Cheng</p>
           <div class="paper-detail-actions">
@@ -52,16 +52,305 @@
             <p>Long-running LLM agents accumulate histories far larger than any context window, forcing triage over what to encode, forget, and retrieve under a fixed budget. Production systems usually rely on query similarity or recency, both mis-specified for forgetting because eviction occurs at consolidation time, before the f...</p>
           </section>
           <section class="detail-panel wide quality-detail-panel">
-      <h2>Queued for assessment</h2>
-      <p>Scientific quality has not yet been assessed.</p>
-      <p>Manuscript evidence has not been reviewed.</p>
+      <h2>Passed AI screen</h2>
+      <p>The work addresses a clear architectural challenge in long-term agent memory, exposes a critical evaluation artefact in existing benchmarks, uses robust evaluation controls (bootstrapping, causal profiling, bug auditing), and provides reproducible local scripts.</p>
+      <p>The manuscript transparently discusses limitations, including the reliance on a single local reader/judge stack for QA, the inactivity of three factors in the local annotator, and the failure of zero-shot cross-benchmark transfer.</p>
       <p>Publication: preprint. arXiv manuscript identifier; no external publication established by the available metadata.</p>
       <details><summary>Quality evidence and provenance</summary>
-        <p>Manuscript evidence assessed: false. Scope: not assessed.</p>
-        <p>Assessor: none. Assessment version: none. Gate: not assessed.</p>
-        <p>Assessed: not assessed.</p>
-
-        <ul></ul>
+        <p>Manuscript evidence assessed: true. Scope: full_text.</p>
+        <p>Assessor: hybrid. Assessment version: quality-promotion-v2. Gate: dual-promotion-v5.</p>
+        <p>Assessed: 2026-12-18T18:31:41.140551+00:00.</p>
+        <p>Coverage: 47321 of 47321 eligible manuscript characters; omitted body: 0. Extraction complete: True.</p>
+        <ul><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Long-running LLM agents accumulate interaction histories far larger than any context window. Under
+a fixed memory budget, the agent must decide what to encode deeply, what to forget, and what to
+retrieve. Production memory stacks usually rely onsemantic similarityto the current query or onrecency.
+Both heuristics are mis-specified for forgetting because eviction occurs at consolidation time,beforethe
+future query is known. We propose amulti-factor memory value function V (m) =
+∑︁
+iwifi(m)
+over seven interpretable factors drawn from cognitive psychology: emotional intensity, goal relevance,
+value alignment, self/user relevance, task utility, reliability, and usage history. Its non-negative weights
+are learned from downstream retention objectives using a gradient-free optimiser. We also identify a
+methodological pitfall in query-defined retention benchmarks. Scoring relevance against the </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>held-out
+evaluation question (anoraclethat sees the future query) inflates similarity-based retention to0.979
+offline (91.2%streaming) on LongMemEval-S and90.2%on LoCoMo, which measuresretrievalrather
+than forgetting. Under a realisticblindconsolidation policy, similarity to the ongoing session topic falls to
+0.286offline (14.3%streaming on LongMemEval-S;35.8%on LoCoMo) and policy rankings invert on both
+benchmarks. On the479-case offline LongMemEval-S benchmark (30%keep fraction), learned weights
+retain 0.770±0.011 of gold evidence versus0.658for uniform weights,0 .518for the strongest single
+factor (self-relevance), and0.350for turn-level recency. A strict out-of-fold per-case bootstrap (B=6,000)
+puts every paired95%confidence interval above zero, while an MLP over the same four active factors ties
+the linear model (+0.003± 0.013). Under a causal, token-budgeted streaming replay </blockquote></details></li><li><strong>Contribution clarity — page 1</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(8,192tokens,229
+evidence-disjoint LongMemEval-S test questions), learned weights retain64.8%of gold evidence versus
+48.1%for uniform weights (+16.7 pp,95%CI[11 .5, 21.9]) and55.1%for a tuned role-and-recency baseline
+(+9.8 pp,[3 .2, 16.2]). Switching from full-history to causal prefix profiling lowers retention by3.3 pp.
+Across all229held-out questions in paired end-to-end QA with a fixed local retriever and9B reader,
+learned retention reaches34.9%accuracy versus26 .2%for uniform weights (+8.7 pp,95%CI[2 .6, 14.8])
+and32 .3%for role-and-recency (+2.6 pp,[−4.3, 9.6]). Zero-shot transfer of frozen LongMemEval weights
+to symmetric two-speaker LoCoMo dialogues (1,527questions) does not improve over recency (34.9%vs.
+36.1%retention) or uniform QA (12.5%vs.25 .0%). These results indicate that learned weights capture
+workload structure rather than universal constants. All code and evaluation </blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>[17].
+Evaluating forgetting honestly also requires separating retrieval from consolidation. On benchmarks such
+as LongMemEval [18] and LoCoMo [10], the &quot;gold&quot; evidence for a question is definedrelative to that question.
+If a forgetting policy scores relevance against the held-out evaluation question, it acts as anoraclethat sees
+the future query. Similarity alone then retains97.9%of gold offline (91.2%streaming) on LongMemEval-S and
+90.2%on LoCoMo, leaving no room for multi-factor gains. In the realisticblindregime, where consolidation
+sees only past and current-session context, similarity to the ongoing session topic drops to28.6%offline (14.3%
+streaming on LongMemEval-S;35.8%on LoCoMo), and policy rankings invert on both benchmarks. Any
+valid evaluation of agent forgetting must therefore separate oracle retrieval ceilings from blind consolidation.
+Contributions.</blockquote></details></li><li><strong>Contribution clarity — page 2</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>LongMemEval-S cases (30%keep), learned weights retain0.770± 0.011versus0 .658(uniform),0 .518(best
+single factor), and0.350(turn-level recency), with strict out-of-fold bootstrap95%CIs above zero and an
+MLP tie (+0.003± 0.013). Under causal, token-budgeted streaming (8,192tokens,229evidence-disjoint
+test questions), learned weights retain64.8%versus48 .1%(uniform) and55 .1%(role+recency), and
+raise full229-question paired QA accuracy over uniform (34.9%vs.26 .2%,95%CI[+2 .6, +14.8] pp).
+Zero-shot transfer to LoCoMo (1,527questions) does not beat recency or uniform QA, delineating the
+workload-specific scope of learned weights.
+2</blockquote></details></li><li><strong>Contribution clarity — page 4</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>evaluated workload rather
+than causal effect sizes.
+Table 1: The seven memory-value factors. Four factors are populated by the API-free annotator used in our
+experiments; the remaining three require an external value profile, an LLM judge, or online access logs and
+are held at0here (section 6).
+Factor Operational definition (API-free form) Live here?
+emotional intensityclip(|∆V aff|·(0.5 + ∆A),0,1)via rule extractor yes
+goal relevance 12(︁1 + cos(em,egoal))︁ yes
+self/user relevance 12(︁1 + cos(em,µuser))︁ yes
+reliability provenance prior (0.7user-stated,0.4assistant;0.55symmetric) yes
+value alignment match to a user/agent value profile no (0)
+task utility marginal task-success contribution (answerer feedback) no (0)
+usage historyr/(1 +r), whereris retrieval count no (0)
+Heree m∈R 384 is anℓ2-normalised sentence embedding of turn text (all-MiniLM-L6-v2; 14). The
+emotional extractor maps </blockquote></details></li><li><strong>Contribution clarity — page 5</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Let a memory policy parameterised bywrun over a set of training episodes and return a scalar objective
+R(w)(mean gold-evidence retention under the target keep budget). Because discrete eviction is non-
+differentiable, we maximiseR(w)with a deterministic-seed stochastic hill-climber (algorithm 1), a simple
+coordinate-perturbation alternative to CMA-ES [7] suited to low-dimensional search.
+All real-data experiments use the same optimiser hyperparameters: single uniform initialisationw← 1
+(no random restarts),T= 120iterations, initial perturbation scaleσ0=0.5, annealing factorγ=0.92, and fixed
+random seed1. Best-so-far training return is monotone non-decreasing by construction. Search is restricted
+to the active factors populated by the annotator so inert zero-valued coordinates do not accumulate arbitrary
+weights.
+5</blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>Setup.We evaluate all479usable cases of LongMemEval-S [18] that contain at least one flaggedhas_answer
+gold turn (∼ 500turns per case). Every turn is annotated with the four active API-free factors (table 1),
+ranked byV (m), and truncated to the topκ = 30%turns. Following our v2 protocol, we run20resampled
+50/50train/test splits (240test cases per split). We report split mean± standard deviation alongside strict
+out-of-fold confidence intervals. Two goal anchors isolate the contrast between retrieval and forgetting while
+holding all other factors fixed:
+• Oracle:e goal is the embedding of the held-out evaluation question. It sees the future query and acts as a
+retrieval ceiling unavailable during consolidation.
+• Blind:e goal is the centroid of the ongoing session&#x27;s user turns (the session topic available at consolidation
+time).
+Because this offline protocol computesµuser over each </blockquote></details></li><li><strong>Contribution clarity — page 7</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>0.497; self_only 0.518).
+learned_V retains 0.770±0.011 , beating uniform_V (0.658) and every single-factor baseline on all20/20
+splits.
+learned
+V
+uniform
+V
+self
+only
+reliability
+only
+recency
+(turn)
+goal
+only
+emotion
+only
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Gold-evidence retention
+0.770
+0.979
+0.286
+Random chance (0.30) Oracle (peeks at Q) Blind (consolidation-time only)
+Figure 2:Blind vs. oracle gold retention on offline LongMemEval-S(κ = 30%,479usable cases,20
+splits, mean±1std). Scoring against the held-out question (oracle) saturatesgoal_only at0 .979, whereas
+scoring against the consolidation-time session topic (blind) dropsgoal_only to0.286while learned_V retains
+0.770. Recency has no oracle variant.
+Strict out-of-fold uncertainty intervals.An audit of our v2 bootstrap script found that fitting weights
+on the first239cases and resampling across all479cases mixed training cases into the bootstrap </blockquote></details></li><li><strong>Contribution clarity — pages 7–8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>pool.
+That leakage slightly inflated paired gaps (e.g.+0.120vs. the split mean difference of+0.112) and omitted
+self_only. In V3, we replace it with a strict out-of-fold (OOF) per-case bootstrap (B=6,000). Each case&#x27;s
+retention is averaged only over splits where it appeared in the held-out test set (all479cases covered; minimum
+7
+Table 3: Offline LongMemEval-S gold retention (κ = 30%,479usable cases; mean ± std across20resampled
+50/50test splits,240cases per split). Self-, reliability-, and emotion-only are regime-invariant by construction.
+Policy Oracle (peeks atQ) Blind (realistic)
+learned_V0.993±0.0050.770±0.011
+uniform_V0.939±0.011 0.658±0.011
+self_only0.518±0.017 0.518±0.017
+reliability_only0.497±0.020 0.497±0.020
+recency_session –0.368±0.021
+recency_turn (strict) –0.350±0.019
+goal_only0.979±0.006 0.286±0.021
+emotion_only0.201±0.017 0.201±0.017
+random (keep30%) –0.300
+4and mean10 </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>.0held-out appearances), with zero training-case leakage. Every paired gap excludes zero
+(P (∆&gt; 0) = 1.000): learned_V exceeds uniform_V by+0.116(95%CI[0 .087, 0.145]), self_only by+0.255
+([0.219, 0.291]), reliability_only by+0.273([0 .229, 0.314]), recency_session by+0.398([0 .349, 0.446]),
+and recency_turn by+0.416([0 .365, 0.465]). Evaluating the single fixed239-case fit strictly on its unseen
+240-case held-out half gives the same positive ordering against every baseline (+0.096 [0.059, 0.133]vs. uniform;
++0.198 [0.147, 0.248]vs. self-only;+0 .234 [0.179, 0.288]vs. reliability-only;+0 .318 [0.244, 0.392]vs. turn-level
+recency).
+Simplex-normalised weights and nonlinear ablation.Across the20offline splits, simplex-normalised
+weights (eq. (4)) average0.449± 0.034for reliability,0 .388± 0.049for emotional intensity,0.163± 0.030for
+self/user relevance, and0.000± 0.000for blind goal </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>relevance (raw means0.64, 0.55, 0.23, 0.00). Driving blind
+goal relevance to zero shows that the session-centroid anchor adds no incremental signal on this workload; it
+does not imply that explicit task-stack goal representations would be uninformative. To test whether pairwise
+interactions among these four features help, we replaced the linear scorer with a[16, 16]MLP trained by
+pairwise logistic ranking loss under the same20-split blind protocol. The MLP retains0.773± 0.011versus
+0.770± 0.011for the linear model (paired difference+0.003± 0.013, winning on55%of splits). Under these
+four live factors, dataset, and offline protocol, nonlinear capacity adds no measurable gain over the linear
+scorer.
+Keep-fraction sweep and emotion-extractor audit.Figure 3 sweeps κ∈{ 0.1,..., 0.5} across five
+budgetsandincludesboth self_onlyandstrictturn-levelrecency(omittedfromthev2plot). </blockquote></details></li><li><strong>Contribution clarity — page 8</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>learned_Vleads
+across all tight and moderate budgets (κ≤ 0.4:0 .292, 0.632, 0.770, 0.839). Atκ = 0.5, reliability_only
+(0.898) matches learned_V (0.896) because roughly half of all turns are user-authored and contain over90%
+of annotated gold.
+Code auditing also uncovered a regex defect in the emotional extractor (signal_extractor.py, line 83):
+its all-caps pattern[A-Z]{4,} ran under re.IGNORECASE, firing on99.8%of LongMemEval-S turns instead
+of true uppercase emphasis. Replacing it with case-sensitive\b[A-Z]{4,}\b lowers the trigger rate to6.4%.
+Re-running the full20-split offline evaluation with this fix shiftslearned_V by only−0.007(from0 .770±0.011
+to0 .763± 0.011; simplex weights0.474reliability,0 .355emotion,0 .170self,0 .001goal). uniform_V stays
+unchanged at0.657± 0.012. The offline gain is therefore not an artefact of the regex bug; as section 4.3
+shows next, enforcing a token </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>user turns saturate the budget.
+Strict causal streaming protocol.We evaluate two benchmarks under equal MiniLM WordPiece token
+budgets:4 ,096, main budget8,192, and16,384tokens. Each turn&#x27;s cost equals its untruncated WordPiece
+length plus8metadata tokens.
+• LongMemEval-S (cleaned):Sessions are sorted chronologically and truncated strictly before each
+question&#x27;s timestamp. Of500cases,21have no flagged gold turns and21lose all gold turns at the
+timestamp cutoff (another22lose partial gold), leaving458usable questions. To prevent shared-session
+leakage, we group questions into connected components by shared gold session IDs and gold turn text.
+Prior pilot cases and their components stay in the fit split, producing a disjoint229-fit /229-test partition
+(218independent evidence clusters in test). In the test set,401/429(93 .5%) of annotated gold turns are
+user-authored </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>versus54,148/109,124(49.6%) of all turns, so speaker role must be controlled explicitly.
+• LoCoMo zero-shot transfer:We evaluate all1 ,527non-adversarial questions with traceable turn
+evidence across the10dialogues in locomo10.json [10] (after excluding446adversarial and13unresolved-
+evidence items). Because LoCoMo contains symmetric two-speaker dialogues without a user/assistant
+asymmetry, both speakers receive equal reliability (0.55) and separate cumulative profiles. We apply the
+frozen LongMemEval weights without refitting.
+At the end of each session, features for newly arriving turns are computed from cumulative speaker centroids
+and the current-session topic centroid, then frozen. Previously retained and newly arriving turns are evicted
+irreversibly to fit the token budget, breaking ties in favour of newer turns. Alongsidelearned, uniform,
+recency, blind_topic, oracle_stream, and </blockquote></details></li><li><strong>Contribution clarity — page 9</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>a write-time importance+recency+topic heuristic, we tune a
+role_recency baseline (session_idx +α·I [user], selectingα=30on the fit split; on LoCoMo this reduces
+to pure recency). Every policy feeds the same MiniLM cosine retriever (top12turns within a2,048-token
+read cap) to measureread evidence, the fraction of gold surfaced to the reader. All95%confidence intervals
+use6 ,000-draw cluster-paired bootstraps (by evidence component on LongMemEval-S and by dialogue on
+LoCoMo).
+Streaming retention and causal profiling audit.Table 4 and fig. 4(a) report main-budget (8,192-token)
+retention and retrieved evidence across both benchmarks:</blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>tokens, learned (64.8%retain,56 .5%read) beats uniform by+16 .7 pp ([11.5, 21.9]; read+13 .3 pp,
+[8.5, 18.0]) and beats tunedrole_recency by+9.8 pp ([3.2, 16.2]; read+7.6 pp,[1 .2, 13.9]). Standalone
+streaming single factors show that no individual cue matches the learned combination:emotion retains
+7.3%, self_relevance 14.1%, goal_relevance 14.3%, and reliability 55.5%. Under token-budgeted
+eviction, learned simplex weights concentrate on reliability (0.552) and self-relevance (0.419), while goal
+relevance (0.015) and emotional intensity (0.013) drop near zero because verbose turns pay their full token
+cost. Across budgets,learned ties role_recency at4 ,096tokens (+0.3 pp,[−7.2, +8.2]) and widens its
+lead to+22.9 pp ([18.4, 27.4]) at16,384tokens. Excluding the11test questions with partial pre-cutoff
+gold loss preserves the ordering (63.5%learned vs.53 .7%role+recency vs.47 .3%uniform). </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>gives34.9%retention versus35 .4%for uniform (−0.5 pp,[−2.3, +1.2]) and36.1%for recency (−1.2 pp,
+[−4.6, +1.7]). Retrieved evidence drops by−5.2 pp (12.0%vs.17 .2%,95%CI[ −7.7,− 2.9]). Without an
+asymmetric speaker reliability cue, the LongMemEval weights favour centroid-typical utterances over rare
+factual turns.
+Table 4: Causal token-budgeted streaming replay at the main8,192-token budget on held-out LongMemEval-S
+(n=229,218evidence clusters) and zero-shot LoCoMo (n=1,527,10dialogues).Retainis gold retained in
+memory;Readis gold surfaced by the fixed top-12(2,048-token) MiniLM cosine retriever.
+LongMemEval-S (n=229) LoCoMo transfer (n=1,527)
+Policy (8,192 tokens) Retain Read Retain Read
+Oracle similarity (streaming, peeksQ)91.2% 75.4% 90.2% 31.3%
+Blind session-topic similarity (streaming)14.3% 13.7% 35.8% 15.6%
+Learned 4-factor (streaming)64.8%56.5% 34.9% 12.0%
+Uniform 4-factor </blockquote></details></li><li><strong>Contribution clarity — page 10</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>(streaming)48.1% 43.2% 35.4% 14.6%
+Role + recency (streaming,α=30)55.1% 48.9% 36.1% 17.2%
+Pure recency (streaming)9.1% 8.5% 36.1% 17.2%
+Emotion + topic + recency proxy5.0% 4.8% 38.1% 18.4%
+Offline learned, full-history profile68.0% 59.5% 34.2% 12.2%
+Offline learned, causal prefix profile64.7% 56.5% 34.9% 12.0%
+End-to-end paired QA.To test whether retention gains improve final answers, we evaluatelearned,
+uniform, and role_recency at the8,192-token streaming budget. All three policies share the same frozen
+MiniLM retriever, local Qwen3.5 9B reader (temperature0, seed42), and blind local Gemma 4 31B judge
+(which never sees policy labels). On LongMemEval-S we scoreall229held-out test questions(675distinct re-
+trieved contexts). Across those675contexts,8used the768-token length retry,1used repeat_penalty=1.15,
+and1used a logged truncated-length fallback on a single repetitive arithmetic </blockquote></details></li><li><strong>Contribution clarity — pages 10–11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>loop. On LoCoMo we evaluate
+the stratified48-question (144-context) paired sample.
+Table 5 and fig. 4(b) report the paired QA accuracy. On full held-out LongMemEval-S (n=229), learned
+answers 80/229 (34.9%) correctly versus60/229(26 .2%) for uniform (paired difference+8 .7 pp,95%
+CI[+2 .6, +14.8];35wins,179ties,15losses). Against the tuned role_recency baseline (74/229,32 .3%),
+learnedleads by+2.6 ppwith a95%CI spanning zero ([−4.3, +9.6];39wins,157ties,33losses). Per-category
+scores explain why the overall gap narrows.learned gains most onmulti-session (n=71:35 .2%vs.22 .5%
+10
+role+recency and23.9%uniform) and knowledge-update (n=35:68 .6%vs.57 .1%and54 .3%), where older
+cross-session facts must survive eviction. By contrast,role_recency edges ahead onsingle-session-user
+(n=29:62 .1%vs.51 .7%) and temporal-reasoning (n=55:25 .4%vs.21 .8%). On LoCoMo zero-shot transfer
+(n=48), negative </blockquote></details></li><li><strong>Contribution clarity — page 11</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>retrieval transfer carries into QA:learned scores6 /48(12 .5%) versus12/48(25 .0%) for
+uniform (−12.5 pp,95%CI[ −20.0,− 4.1]) and ties recency at6 /48. Even when two contested uniform
+answers are re-scored as incorrect upon manual check, uniform remains ahead at10/48.
+Table 5: End-to-end paired QA accuracy at the8,192-token streaming budget (identical MiniLM retriever,
+Qwen3.5 9Breader, blindGemma 4 31Bjudge;6,000-draw cluster-paired95%CIs).
+Benchmark Learned Uniform Role+rec. Paired gap (Learned minus baseline)
+LongMemEval-S (n=229)34.9%(80)26.2%(60)32.3%(74) vs. Unif:+8.7pp[+2.6,+14.8]
+vs. Role+rec:+2.6pp[−4.3,+9.6]
+LoCoMo transfer (n=48)12.5%(6)25.0%(12)12.5%(6) vs. Unif:−12.5pp[−20.0,−4.1]
+vs. Role+rec:0.0pp[−8.9,+7.8]
+4,096 8,192 (main) 16,384
+T oken budget (MiniLM WordPiece)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0Held-out gold-evidence retention
+(a) LongMemEval-S causal streaming (n=229)
+Oracle </blockquote></details></li><li><strong>Contribution clarity — pages 11–12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>The oracle/blind lesson holds across benchmarks.Our most general result does not depend on any
+specific value function. When gold evidence is defined relative to a future query, scoring retention by similarity
+to that query measures an upper bound on retrieval rather than forgetting quality. On both LongMemEval-S
+(+76.9 pp streaming;+69 .3 pp offline) and LoCoMo (+54.5 pp streaming), leaking the future query inverts
+the ranking between similarity and blind consolidation policies. Honest evaluations of agent forgetting should
+enforce three rules: (i) strict question-timestamp truncation and consolidation-time causal visibility, (ii) real
+token budgets with irreversible eviction, and (iii) paired reporting of oracle retention, blind retention, and
+retrieved evidence.
+11
+Learned weights reflect workload structure, not universal constants.Because weights are fitted to
+a downstream retention </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>objective, they capture regularities of the training workload. On LongMemEval-S,
+user utterances carry93.5%of annotated gold and questions probe user-specific facts across distant sessions.
+Token-budgeted learning accordingly places97%of simplex weight on provenance reliability (0.552) and
+user-centroid relevance (0.419), gaining+9.8 pp retention over role+recency and+8.7 pp end-to-end QA
+accuracy over uniform weighting. When those frozen weights are applied zero-shot to LoCoMo, where two
+speakers have symmetric reliability, the advantage disappears and retrieved evidence drops by5.2 pp. This
+negative transfer indicates that memory value is workload-conditioned and must be fitted or adapted to each
+deployment&#x27;s role structure and evidence distribution.
+Retention is necessary, not sufficient, for end-to-end QA.On LongMemEval-S, the margin over
+role_recency narrows along the pipeline:+9.8 </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>We state explicitly what our experiments support and what remains open.
+L1: End-to-end QA uses a single local reader and judge.V3 evaluates end-to-end QA across all
+229held-out LongMemEval-S test questions and48LoCoMo transfer questions, finding a+8.7 pp QA gain
+over uniform weighting on LongMemEval-S (95%CI[+2.6, +14.8]). All QA runs use one9B local reader
+(Qwen3.5 9B ) and one automated judge (Gemma 4 31B ). Absolute accuracy (34.9%) and the smaller+2.6 pp
+margin overrole_recency therefore reflect both memory retention and reader/retriever limits. Testing larger
+readers, multiple judges, and direct QA-return optimisation remains open.
+L2: Three of seven factors remain inert in the API-free annotator.Value alignment, task
+utility, and usage history stay at0(table 1) because they require an explicit value profile, answerer-level
+credit assignment, or multi-episode access logs. Our </blockquote></details></li><li><strong>Contribution clarity — page 12</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>results therefore measure only what four local factors
+recover. Activating the remaining three factors may improve performance or introduce feedback bias (such as
+rich-get-richer usage reinforcement) and requires debiased logging.
+L3: Zero-shot transfer fails across dialogue structures.Our LoCoMo transfer test shows that
+weights fitted on asymmetric user-assistant histories (LongMemEval-S) do not transfer zero-shot to symmetric
+two-speaker dialogues (34.9%vs.36 .1%recency retention;12 .5%vs.25 .0%uniform QA). In-domain refitting
+on LoCoMo and evaluations on non-chat agentic workloads (such as software engineering, tool use, and web
+navigation) remain open.
+L4: Evaluated operations and anchor choices.All retention experiments rank candidates directly
+byV (m)under turn-count or token budgets. We do not empirically test the substrate&#x27;s four-tier encoding
+assignment or the multiplicative </blockquote></details></li><li><strong>Contribution clarity — pages 12–13</strong><p>Canonical source cited in the scientific promotion review.</p><p>Assessor’s interpretation: unreviewed. Source integrity verified; scientific judgments are recorded separately.</p><details><summary>Canonical source evidence</summary><blockquote>age-and-usage formula in eq. (5). Likewise, our blind goal anchor uses the
+12
+ongoing session&#x27;s user-turn centroid; explicit consolidation-time goal representations (such as a task stack)
+could shift the weight placed on goal relevance.
+L5: Linear scoring, simple optimisation, and proxy extractor limits.On the four active offline
+factors, an MLP ablation ties the linear scorer (+0.003± 0.013), supporting linearity in this low-dimensional
+setting; larger feature sets could expose nonlinear interactions. Our optimiser (algorithm 1) is a single-start
+stochastic hill-climber without random restarts, so stronger black-box optimisers or simplex-constrained
+rankers could alter fitted weights. Finally, the lexical emotional extractor is a coarse proxy for emotional
+consolidation, and its upstream case-insensitivity defect required explicit auditing in sections 4.2 and 4.3.
+In addition, </blockquote></details></li></ul>
       </details>
       <p>Automated scientific assessment is separate from human peer review and independent experimental reproduction.</p>
     </section>
@@ -94,7 +383,7 @@
 
             <div>
               <dt>Limitations / uncertainty</dt>
-              <dd>Only title, abstract/summary, metadata, screening rules, and curation were used; full text was not analyzed.</dd>
+              <dd>Structured research-card claims use title, abstract/summary, metadata, screening rules, and curation. A separate scholarly-quality assessment used bounded full-text excerpts, but unsupported claim, method, or evidence fields remain unextracted.</dd>
               <dd class="structured-provenance">Confidence: high · Provenance: rule</dd>
             </div>
             </dl>

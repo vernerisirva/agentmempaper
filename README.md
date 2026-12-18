@@ -448,10 +448,14 @@ fail closed. Adding a model requires reviewing its family, provider, capabilitie
 price cap. Missing either credential leaves the paper unassessed with zero calls. No
 credentials are committed, serialized into receipts or published.
 
-Both providers receive the same contract — temperature 0, strict JSON schema, and no
-hidden reasoning requested, returned or persisted — spelled with each provider's own
-parameter names, since each rejects the other's. OpenRouter enforces server-side price
-caps; Google's endpoint has no equivalent parameter, so Gemini spend is bounded by its
+Both providers receive temperature 0 and a strict JSON schema. Gemini 3.8 Flash
+uses `reasoning_effort=low`, its [lowest supported thinking level](https://aistudio.google.com/docs/thinking).
+The Google compatibility endpoint rejected `none` in December 2026. Historical
+deferred primary requests are reconstructed with their original setting solely
+to verify their stored request hashes. OpenRouter reasoning stays disabled.
+The assessor retains only the final answer and numeric usage, including any
+reported reasoning token count. Hidden reasoning is never forwarded or stored.
+OpenRouter enforces server-side price caps. Gemini spend is bounded by its
 allocation instead and its reported usage carries tokens without a per-call charge.
 Such a call records `billing_cost: UNKNOWN` with an explicit allocation basis rather
 than a fabricated monetary amount.

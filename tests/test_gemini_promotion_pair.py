@@ -229,7 +229,7 @@ class PromotionOutcomeTests(unittest.TestCase):
         models = PairModels()
         run_gate(models)
         google, openrouter = models.calls[0]['payload'], models.calls[1]['payload']
-        self.assertEqual(google['reasoning_effort'], 'none')
+        self.assertEqual(google['reasoning_effort'], 'low')
         self.assertNotIn('provider', google)
         self.assertNotIn('reasoning', google)
         self.assertEqual(openrouter['reasoning'], {'enabled': False, 'exclude': True})
@@ -252,7 +252,29 @@ class ProvenanceTests(unittest.TestCase):
         self.assertEqual(execution['model_pair'], model_pair_provenance(PRIMARY_MODEL, ADJUDICATOR_MODEL))
         self.assertTrue(execution['model_pair']['independent_families'])
         self.assertEqual([c['provider'] for c in execution['calls']], ['google', 'openrouter'])
-        self.assertEqual(execution['generation']['hidden_reasoning'], 'disabled')
+        self.assertEqual(execution['generation']['hidden_reasoning'], 'not_retained')
+        self.assertEqual(execution['generation']['google_reasoning_effort'], 'low')
+
+    def test_resumed_google_adjudicator_archives_its_old_generation_settings(self):
+        from paper_scout.promotion_gate import resume_adjudication
+        from paper_scout.promotion_protocol import validate_receipt
+        env = {**ENV, 'PAPER_SCOUT_QUALITY_LLM_MODEL': ADJUDICATOR_MODEL,
+               'PAPER_SCOUT_QUALITY_ADJUDICATOR_MODEL': PRIMARY_MODEL}
+        client = PairModels(fail='adjudicator')
+        with patch('paper_scout.promotion_gate.GOOGLE_REASONING_EFFORT', 'none'):
+            deferred = run_gate(client, env)
+        generation = deferred.execution['generation']
+        generation.pop('google_reasoning_effort')
+        generation['hidden_reasoning'] = 'disabled'
+        client.fail = None
+        with patch.dict('os.environ', env, clear=True):
+            result = resume_adjudication(deferred, http=client)
+        validate_receipt(result)
+        self.assertEqual(len(client.calls), 3)
+        self.assertEqual(client.calls[-1]['payload']['reasoning_effort'], 'low')
+        self.assertEqual(result.execution['generation']['google_reasoning_effort'], 'low')
+        self.assertEqual(result.execution['deferred_attempts'][0]['generation'], generation)
+        self.assertEqual(deferred.execution['generation']['hidden_reasoning'], 'disabled')
 
     def test_tampered_or_missing_provider_provenance_is_rejected(self):
         result = run_gate(PairModels())

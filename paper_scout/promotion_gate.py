@@ -33,6 +33,7 @@ LOGGER = logging.getLogger(__name__)
 
 MAX_INPUT_BYTES = 600_000
 MAX_OUTPUT_TOKENS = 4096
+GOOGLE_REASONING_EFFORT = "low"
 # Ceiling rates checked against public provider endpoints; no tools/cache writes.
 # OpenRouter enforces these server side. Google's endpoint has no equivalent
 # price-cap parameter, so Gemini spend is bounded by its own allocation instead.
@@ -153,7 +154,7 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
 """
     content = {'canonical_id': context.canonical_id, 'source_content_hash': context.source_hash,
                'context_id': context.context_id, 'coverage': coverage, 'manuscript': context.text}
-    # Keep the primary byte-identical for resuming historical Gemini receipts.
+    # Keep the primary content encoding stable for historical request reconstruction.
     # Keep the complete evidence namespace and manuscript. Put the three exact
     # identifiers the reviewer must return together after the long document.
     if role == 'adjudicator' and settings.model == ADJUDICATOR_MODEL:
@@ -168,9 +169,8 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
                             {'role': 'user', 'content': user_text}],
                'response_format': {'type': 'json_schema', 'json_schema': {
                    'name': 'promotion_' + role + '_v2', 'strict': True, 'schema': schema(role)}}}
-    # Both providers express the same contract: no hidden reasoning is requested,
-    # returned or persisted. They spell it with different parameter names, and
-    # each rejects the other's, so the switch is by provider, not by model string.
+    # Gemini 3.8 Flash requires thinking. The compatibility API maps "none"
+    # to an unsupported minimal level. Only final structured answers are used.
     if settings.provider == 'openrouter':
         input_price, output_price = PRICE_LIMITS[settings.model]
         payload['reasoning'] = {'enabled': False, 'exclude': True}
@@ -186,7 +186,7 @@ No previous adjudication is supplied; do not infer or preserve its conclusion.
                     # dispatch check. Rates are USD per million tokens.
                     payload['provider']['max_price'].update(TIGHT_PRICES)
     elif settings.provider == 'google':
-        payload['reasoning_effort'] = 'none'
+        payload['reasoning_effort'] = GOOGLE_REASONING_EFFORT
     else:
         raise ValueError('unknown scientific provider')
     if len(json.dumps(payload).encode('utf-8')) > MAX_INPUT_BYTES:
@@ -522,7 +522,9 @@ def assess_promotion(candidate, selected, seed, mode, http=None):
                        model_pair=model_pair_provenance(primary_settings.model, adjudicator_settings.model),
                        independence_contract=INDEPENDENCE_CONTRACT,
                        generation={'temperature': 0, 'max_output_tokens': MAX_OUTPUT_TOKENS,
-                                   'hidden_reasoning': 'disabled', 'max_request_bytes': MAX_INPUT_BYTES})
+                                   'hidden_reasoning': 'not_retained', 'max_request_bytes': MAX_INPUT_BYTES})
+        if 'google' in (primary_settings.provider, adjudicator_settings.provider):
+            receipt['generation']['google_reasoning_effort'] = GOOGLE_REASONING_EFFORT
         if selected.scope not in {'full_text', 'partial_full_text'}:
             return pending('manuscript_unavailable', 'Manuscript unavailable; no scientific decision.')
         identity = selected.coverage.get('manuscript_identity', {})
@@ -625,10 +627,24 @@ def resume_adjudication(deferred, http=None):
     # The coverage the adjudicator will read must be exactly what the primary read: the
     # rebuilt primary request has to reproduce the request hash bound into the receipt.
     rebuilt = request_payload('primary', primary_settings, context, coverage)
+    if primary_settings.provider == 'google':
+        generation = receipt['generation']
+        if generation.get('hidden_reasoning') == 'disabled' and 'google_reasoning_effort' not in generation:
+            # Hash verification only. Never dispatch a legacy request or change its receipt.
+            rebuilt['reasoning_effort'] = 'none'
+        elif (generation.get('google_reasoning_effort') != GOOGLE_REASONING_EFFORT
+              or generation.get('hidden_reasoning') != 'not_retained'):
+            raise ValueError('inconsistent deferred Google generation settings')
     if digest(json.dumps(rebuilt, ensure_ascii=False, sort_keys=True)) != receipt['calls'][0]['request_sha256']:
         raise ValueError('deferred request coverage differs from the primary request')
     previous = {'deferred_at': deferred.assessed_at, 'kind': plan.pop('deferred_kind'),
                 'reason': plan.pop('deferred_reason'), 'calls': receipt['calls'][1:]}
+    if adjudicator_settings.provider == 'google':
+        # With the reversed role order Google is making a new judgment. Keep
+        # any earlier generation declaration with its archived attempts.
+        previous['generation'] = receipt['generation']
+        receipt['generation'] = dict(receipt['generation'], hidden_reasoning='not_retained',
+                                     google_reasoning_effort=GOOGLE_REASONING_EFFORT)
     for key in ('budget_stop', 'error_type'):
         if key in receipt:
             previous[key] = receipt.pop(key)

@@ -91,7 +91,7 @@ class RetryTests(unittest.TestCase):
                 self.assertEqual(payload['reasoning'], {'enabled': False, 'exclude': True})
                 self.assertNotIn('reasoning_effort', payload)
             else:
-                self.assertEqual(payload['reasoning_effort'], 'none')
+                self.assertEqual(payload['reasoning_effort'], 'low')
                 self.assertNotIn('provider', payload)
                 self.assertNotIn('reasoning', payload)
             self.assertEqual(fmt['schema'], schema(role))
